@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>セマンティックセグメンテーション｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/07-semantic-segmentation-unet/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="セマンティックセグメンテーション｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/07-semantic-segmentation-unet/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="セマンティックセグメンテーション｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ04 コンピュータビジョン", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/"}, {"@type": "ListItem", "position": 3, "name": "セマンティックセグメンテーション", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/07-semantic-segmentation-unet/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "セマンティックセグメンテーション", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/07-semantic-segmentation-unet/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item active" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><div class="nav-lessons"><a href="../../../phases/04-computer-vision/01-image-fundamentals/index.html">01 画像の基礎 — ピクセル、チャンネル、色空間</a><a href="../../../phases/04-computer-vision/02-convolutions-from-scratch/index.html">02 畳み込みを自分で実装する</a><a href="../../../phases/04-computer-vision/03-cnns-lenet-to-resnet/index.html">03 CNN — LeNetからResNetまで</a><a href="../../../phases/04-computer-vision/04-image-classification/index.html">04 画像分類</a><a href="../../../phases/04-computer-vision/05-transfer-learning/index.html">05 転移学習とファインチューニング</a><a href="../../../phases/04-computer-vision/06-object-detection-yolo/index.html">06 Object Detection — YOLO from Scratch</a><a class="active" href="../../../phases/04-computer-vision/07-semantic-segmentation-unet/index.html">07 セマンティックセグメンテーション — U-Net</a><a href="../../../phases/04-computer-vision/08-instance-segmentation-mask-rcnn/index.html">08 インスタンスセグメンテーション — Mask R-CNN</a><a href="../../../phases/04-computer-vision/09-image-generation-gans/index.html">09 画像生成 — GAN（敵対的生成ネットワーク）</a><a href="../../../phases/04-computer-vision/10-image-generation-diffusion/index.html">10 画像生成 — 拡散モデル</a><a href="../../../phases/04-computer-vision/11-stable-diffusion/index.html">11 Stable Diffusion — アーキテクチャとファインチューニング</a><a href="../../../phases/04-computer-vision/12-video-understanding/index.html">12 ビデオ理解 — 時間的モデリング</a><a href="../../../phases/04-computer-vision/13-3d-vision-nerf/index.html">13 3D Vision — Point Clouds &amp; NeRFs</a><a href="../../../phases/04-computer-vision/14-vision-transformers/index.html">14 Vision Transformers（ViT）</a><a href="../../../phases/04-computer-vision/15-real-time-edge/index.html">15 リアルタイムビジョン — エッジデプロイ</a><a href="../../../phases/04-computer-vision/16-vision-pipeline-capstone/index.html">16 完全なビジョン基盤を構築する — キャプストーン</a><a href="../../../phases/04-computer-vision/17-self-supervised-vision/index.html">17 自己教師あり vision — SimCLR、DINO、MAE</a><a href="../../../phases/04-computer-vision/18-open-vocab-clip/index.html">18 オープンボキャブラリ（Open-vocabulary）視覚 — CLIP</a><a href="../../../phases/04-computer-vision/19-ocr-document-understanding/index.html">19 OCR &amp; Document Understanding</a><a href="../../../phases/04-computer-vision/20-image-retrieval-metric/index.html">20 画像検索とメトリック学習</a><a href="../../../phases/04-computer-vision/21-keypoint-pose/index.html">21 キーポイント検出とポーズ推定（Keypoint Detection &amp; Pose Estimation）</a><a href="../../../phases/04-computer-vision/22-3d-gaussian-splatting/index.html">22 3D Gaussian Splatting from Scratch</a><a href="../../../phases/04-computer-vision/23-diffusion-transformers-rectified-flow/index.html">23 Diffusion Transformerと整流フロー</a><a href="../../../phases/04-computer-vision/24-sam3-open-vocab-segmentation/index.html">24 SAM 3とオープンボキャブラリ分割</a><a href="../../../phases/04-computer-vision/25-vision-language-models/index.html">25 Vision-Language Models — The ViT-MLP-LLM Pattern（Vision-Language Models — ViT-MLP-LLMのパターン）</a><a href="../../../phases/04-computer-vision/26-monocular-depth/index.html">26 単眼深度・幾何推定</a><a href="../../../phases/04-computer-vision/27-multi-object-tracking/index.html">27 マルチオブジェクトトラッキングとビデオメモリ</a><a href="../../../phases/04-computer-vision/28-world-models-video-diffusion/index.html">28 World Models &amp; Video Diffusion（世界モデルとビデオ拡散）</a></div><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/04-computer-vision/index.html">04 コンピュータビジョン</a><span>/</span><span>セマンティックセグメンテーション — U-Net</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">セマンティックセグメンテーション — U-Net</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 4 Lesson 03 (CNNs)、Phase 4 Lesson 04 (Image Classification)</span></div>
+</header>
+<article class="content">
+<div class="motto">セグメンテーションはすべてのピクセルでの分類です。U-Net は、ダウンサンプリングするエンコーダとアップサンプリングするデコーダを組み合わせ、それらの間でスキップ接続を配線することでそれを可能にします。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>セマンティック、インスタンス、パノプティックなセグメンテーションを区別し、与えられた問題に適したタスクを選ぶ</li><li>エンコーダブロック、ボトルネック、転置畳み込みを用いたデコーダ、スキップ接続を備えたU-NetをPyTorchでゼロから構築する</li><li>ピクセル単位のクロスエントロピー、Dice損失、医療・産業セグメンテーションの現在のデフォルトである結合損失を実装する</li><li>クラスごとの IoU と Dice の指標を読み、悪いスコアが小さな物体の再現率、境界の精度、あるいはクラス不均衡のどれに由来するかを診断してください。</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">分類は1枚の画像に対して1つのラベルを出力します。検出は1枚の画像に対していくつかの箱を出力します。セグメンテーションは1ピクセルあたり1つのラベルを出力します。サイズ<code>H x W</code>の入力では、出力は<code>H x W</code>（セマンティック）または<code>H x W x N_instances</code>（インスタンス）の形のテンソルです。それは1つではなく、1枚の画像あたり数百万の予測です。</p><p>分割の構造が、ほぼすべての密な予測のビジョン製品を支えている理由です。医療画像（腫瘍マスク）、自動運転（道路、レーン、障害物）、衛星（建物フットプリント、作物境界）、文書解析（レイアウトゾーン）、ロボティクス（把持可能領域）などです。それらのタスクのどれも、物の周りに箱を置くだけでは解けません。正確なシルエットが必要です。</p><p>アーキテクチャ上の問題は、述べるのは簡単ですが解くのは簡単ではありません。ネットワークに、画像のグローバルな文脈（このシーンはどんな種類か）と局所的なピクセル詳細（どのピクセルが道路でどのピクセルが舗装か）を同時に見る必要があります。標準的なCNNは文脈を得るために空間的に圧縮し、その詳細を捨ててしまいます。両方を得たのはU-Netの設計でした。</p><h2 id="the-concept" class="">概念</h2><h3 id="semantic-vs-instance-vs-panoptic">セマンティック vs インスタンス vs パノプティック</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
+    IN["Input image"] --&gt; SEM["Semantic&lt;br/&gt;(pixel → class)"]
+    IN --&gt; INS["Instance&lt;br/&gt;(pixel → object id,&lt;br/&gt;only foreground classes)"]
+    IN --&gt; PAN["Panoptic&lt;br/&gt;(every pixel → class + id)"]
+
+    style SEM fill:#dbeafe,stroke:#2563eb
+    style INS fill:#fef3c7,stroke:#d97706
+    style PAN fill:#dcfce7,stroke:#16a34a</div></div></div></details><ul><li><strong>意味的</strong>は「このピクセルは道路、あのピクセルは車です」と言います。隣り合う2台の車は1つのブロブに崩壊します。</li><li><strong>インスタンス</strong> は「このピクセルは車 #3、さっきのピクセルは車 #5」と言う。背景の「stuff」（「stuff」＝空、道路、草）は無視する。</li><li><strong>パノプティック</strong>は両者を統合します: すべてのピクセルにクラスラベルが付与され、すべてのインスタンスに一意の ID が付与され、stuff（背景的な物体）と things（個別の物体）の両方がセグメンテーションされます。</li></ul><p>このレッスンではセマンティックを扱います。次のレッスン（Mask R-CNN）はインスタンスを扱います。</p><h3 id="the-u-net-shape">U-Net の形状</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">flowchart LR
+    subgraph ENC["Encoder (contracting)"]
+        E1["64&lt;br/&gt;H x W"] --&gt; E2["128&lt;br/&gt;H/2 x W/2"]
+        E2 --&gt; E3["256&lt;br/&gt;H/4 x W/4"]
+        E3 --&gt; E4["512&lt;br/&gt;H/8 x W/8"]
+    end
+    subgraph BOT["Bottleneck"]
+        B1["1024&lt;br/&gt;H/16 x W/16"]
+    end
+    subgraph DEC["Decoder (expanding)"]
+        D4["512&lt;br/&gt;H/8 x W/8"] --&gt; D3["256&lt;br/&gt;H/4 x W/4"]
+        D3 --&gt; D2["128&lt;br/&gt;H/2 x W/2"]
+        D2 --&gt; D1["64&lt;br/&gt;H x W"]
+    end
+    E4 --&gt; B1 --&gt; D4
+    E1 -. skip .-&gt; D1
+    E2 -. skip .-&gt; D2
+    E3 -. skip .-&gt; D3
+    E4 -. skip .-&gt; D4
+    D1 --&gt; OUT["1x1 conv&lt;br/&gt;classes"]
+
+    style ENC fill:#dbeafe,stroke:#2563eb
+    style BOT fill:#fef3c7,stroke:#d97706
+    style DEC fill:#dcfce7,stroke:#16a34a</div></div></div></details><p>エンコーダーは空間解像度を4回半減し、チャネルを2倍にします。デコーダーは逆で、空間解像度を4回2倍にし、チャネルを半減します。スキップ接続は、すべての解像度で一致するエンコーダーの特徴とデコーダーの特徴を連結します。最後の 1x1  conv がフル解像度で <code>64 -&gt; num_classes</code> をマップします。</p><p>なぜスキップ接続が必要なのか：デコーダはピクセルレベルの予測を出そうとする時点では、すでに小さな特徴マップしか見ていない。スキップがなければ、エンコーダで圧縮されてしまった情報のため、エッジを正確に局所化できない。スキップ接続は、エンコーダが下降時に計算した高解像度の特徴マップをデコーダに渡す。</p><h3 id="transposed-vs-bilinear-upsample">転置畳み込み vs 双線形アップサンプリング</h3><p>デコーダーは空間次元を拡張する必要があります。2つの選択肢：</p><ul><li><strong>転置畳み込み</strong>（<code>nn.ConvTranspose2d</code>）— 学習可能なアップサンプル。歴史的なU-Netのデフォルト。ストライドとカーネルサイズが均等に割り切れない場合、チェック柄のアーティファクトを生成する可能性がある。</li><li><strong>バイリニアアップサンプル + 3x3 conv</strong> — スムーズなアップサンプルに続いてconv。アーティファクトが少なく、パラメータも少なく、今の現代的なデフォルト。</li></ul><p>どちらも実世界に見られます。最初の U-Net には bilinear の方が安全です。</p><h3 id="cross-entropy-on-a-pixel-grid">ピクセルグリッド上のクロスエントロピー（Cross-entropy on a pixel grid）</h3><p><span class="math-inline" data-math="inline">C</span> クラスのセマンティックセグメンテーションでは、モデル出力は <code>(N, C, H, W)</code> です。ターゲットは整数クラス ID を持つ <code>(N, H, W)</code> です。クロスエントロピーは分類の場合と同一で、すべての空間位置に適用されるだけです：</p><div class="math-display" data-math="display">\text{Loss} = \mathop{\mathrm{mean}}\limits_{(n, h, w)} \left[ -\log\left( \mathop{\mathrm{softmax}}(\text{logits}[n, :, h, w])[\text{target}[n, h, w]] \right) \right]</div><p>PyTorchの<code>F.cross_entropy</code>はこの形状をネイティブに処理する。リシェイプは不要。</p><h3 id="dice-loss-and-why-you-need-it">Dice損失と、それが必要な理由</h3><p>クロスエントロピーはすべてのピクセルを等しく扱う。1つのクラスがフレームを支配している場合（医用画像：99%が背景、1%が腫瘍）はそれは誤りである。ネットワークはどこでも背景を予測して99%の精度を出せても、それでは役に立たない可能性がある。</p><p>Dice損失は、予測マスクと真のマスクの間の重なりを直接最適化することでこれを解決する：</p><div class="math-display" data-math="display">\begin{aligned}
+\mathop{\mathrm{Dice}}(p, y) &amp;= \frac{2 \sum (p \cdot y)}{\sum p + \sum y + \epsilon} \\
+\text{Dice}_{\text{loss}} &amp;= 1 - \text{Dice}
+\end{aligned}</div><p>ここで <code>p</code> はクラスの sigmoid/softmax 確率マップであり、<code>y</code> はバイナリの正解マスクである。損失は重なりが完全に一致するときだけゼロになる。比率ベースであるため、クラスの不均衡は無関係である。</p><p>実践では、<strong>combined loss</strong> を使用します：</p><div class="math-display" data-math="display">L = L_{\text{cross\_entropy}} + \lambda \cdot L_{\text{dice}} \qquad (\lambda \approx 1)</div><p>クロスエントロピーは学習初期に安定した勾配を与える。Diceは学習の終盤をマスク形状の実際の一致に集中させる。この組み合わせは医用画像のデフォルトであり、クラス不均衡なデータセットのいずれでも打ち負かすのは難しい。</p><h3 id="evaluation-metrics">評価指標</h3><ul><li><strong>ピクセル精度</strong> — 正しく予測されたピクセルの割合。安価。分類におけるaccuracyと同じ理由で、不均衡データでは破綻する。</li><li><strong>IoU per class</strong> — 各クラスのマスクに対するIntersection over Union（Intersection over Union）。クラス全体で平均するとmIoUになる。</li><li><strong>Dice(F1 on pixels)</strong> — IoU に似ている。<span class="math-inline" data-math="inline">\text{Dice} = 2 \cdot \text{IoU} / (1 + \text{IoU})</span>。医療画像は Dice を好み、コミュニティは IoU を好むが、両者は単調に関連する。</li><li><strong>境界F1</strong> — 予測された境界が正解の境界にどれだけ近いかを測り、わずかなずれでもペナルティを与える。半導体検査のような高精度タスクで重要。</li></ul><p>mIoU だけでなくクラスごとの IoU を報告する。平均 IoU は、9 クラスが 85% にあるときに 1 クラスを 15% で隠してしまう。</p><h3 id="input-resolution-trade-off">入力の解像度トレードオフ</h3><p>U-Net のエンコーダは解像度を4回半減させるため、入力は16で割り切れる必要がある。医療画像はしばしば 512x512 や 1024x1024。自動運転のクロップは 2048x1024。U-Net のメモリコストは <code>H * W * C_max</code> に比例し、1024x1024 でボトルネックチャネルが1024の場合、順伝播だけですでに VRAM のギガバイト単位を使う。</p><p>2つの標準的な回避策：</p><ol><li>入力タイル化 — 256x256のタイルをオーバーラップ付きで処理し、ステッチする。</li><li>ボトルネックを、空間解像度をより高く保ちつつ受容野を広げる dilated 畳み込み（DeepLab 系）で置き換える。</li></ol><p>最初のモデルの場合、256x256 入力と 64 チャネルベースの U-Net は 8 GB VRAM で快適に学習できます。</p><div class="lesson-figure" data-figure="segmentation-flood"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">segmentation-flood</span><span class="figure-note">静的ビルドでは対話型フィギュアは省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-encoder-block">ステップ 1: エンコーダブロック（Encoder block）</h3><p>バッチノルムとReLU付きの2つの3x3畳み込み。最初の畳み込みはチャネル数を変更し、2つ目は維持します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+class DoubleConv(nn.Module):
+    def __init__(self, in_c, out_c):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Conv2d(in_c, out_c, kernel_size=3, padding=1, bias=False),
+            nn.BatchNorm2d(out_c),
+            nn.ReLU(inplace=True),
+            nn.Conv2d(out_c, out_c, kernel_size=3, padding=1, bias=False),
+            nn.BatchNorm2d(out_c),
+            nn.ReLU(inplace=True),
+        )
+
+    def forward(self, x):
+        return self.net(x)">Copy</button><code><span class="syn-keyword">import</span> torch
+<span class="syn-keyword">import</span> torch.nn <span class="syn-keyword">as</span> nn
+<span class="syn-keyword">import</span> torch.nn.functional <span class="syn-keyword">as</span> F
+
+<span class="syn-keyword">class</span> DoubleConv(nn.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, in_c, out_c):
+        super().__init__()
+        <span class="syn-keyword">self</span>.net = nn.Sequential(
+            nn.Conv2d(in_c, out_c, kernel_size=<span class="syn-number">3</span>, padding=<span class="syn-number">1</span>, bias=<span class="syn-keyword">False</span>),
+            nn.BatchNorm2d(out_c),
+            nn.ReLU(inplace=<span class="syn-keyword">True</span>),
+            nn.Conv2d(out_c, out_c, kernel_size=<span class="syn-number">3</span>, padding=<span class="syn-number">1</span>, bias=<span class="syn-keyword">False</span>),
+            nn.BatchNorm2d(out_c),
+            nn.ReLU(inplace=<span class="syn-keyword">True</span>),
+        )
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.net(x)</code></pre><p>このブロックは全体で再利用されます。BN の beta がバイアスを扱うため <code>bias=False</code> です。</p><h3 id="step-2-down-and-up-blocks">ステップ2：ダウンブロックとアップブロック</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='class Down(nn.Module):
+    def __init__(self, in_c, out_c):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.MaxPool2d(2),
+            DoubleConv(in_c, out_c),
+        )
+
+    def forward(self, x):
+        return self.net(x)
+
+
+class Up(nn.Module):
+    def __init__(self, in_c, out_c):
+        super().__init__()
+        self.up = nn.Upsample(scale_factor=2, mode="bilinear", align_corners=False)
+        self.conv = DoubleConv(in_c, out_c)
+
+    def forward(self, x, skip):
+        x = self.up(x)
+        if x.shape[-2:] != skip.shape[-2:]:
+            x = F.interpolate(x, size=skip.shape[-2:], mode="bilinear", align_corners=False)
+        x = torch.cat([skip, x], dim=1)
+        return self.conv(x)'>Copy</button><code><span class="syn-keyword">class</span> Down(nn.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, in_c, out_c):
+        super().__init__()
+        <span class="syn-keyword">self</span>.net = nn.Sequential(
+            nn.MaxPool2d(<span class="syn-number">2</span>),
+            DoubleConv(in_c, out_c),
+        )
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.net(x)
+
+
+<span class="syn-keyword">class</span> Up(nn.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, in_c, out_c):
+        super().__init__()
+        <span class="syn-keyword">self</span>.up = nn.Upsample(scale_factor=<span class="syn-number">2</span>, mode=<span class="syn-string">"bilinear"</span>, align_corners=<span class="syn-keyword">False</span>)
+        <span class="syn-keyword">self</span>.conv = DoubleConv(in_c, out_c)
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x, skip):
+        x = <span class="syn-keyword">self</span>.up(x)
+        <span class="syn-keyword">if</span> x.shape[-<span class="syn-number">2</span>:] != skip.shape[-<span class="syn-number">2</span>:]:
+            x = F.interpolate(x, size=skip.shape[-<span class="syn-number">2</span>:], mode=<span class="syn-string">"bilinear"</span>, align_corners=<span class="syn-keyword">False</span>)
+        x = torch.cat([skip, x], dim=<span class="syn-number">1</span>)
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.conv(x)</code></pre><p>空間のみの形状チェック（<code>shape[-2:]</code>）は、16で割り切れない次元を持つ入力に対応します。安全な <code>F.interpolate</code> は、連結前にテンソルを整列させます。完全な形状を比較すると、チャンネル数の違いでも発火してしまい、これはサイレントな補間ではなく、明確なエラーであるべきです。</p><h3 id="step-3-the-u-net">ステップ3：U-Net</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='class UNet(nn.Module):
+    def __init__(self, in_channels=3, num_classes=2, base=64):
+        super().__init__()
+        self.inc = DoubleConv(in_channels, base)
+        self.d1 = Down(base, base * 2)
+        self.d2 = Down(base * 2, base * 4)
+        self.d3 = Down(base * 4, base * 8)
+        self.d4 = Down(base * 8, base * 16)
+        self.u1 = Up(base * 16 + base * 8, base * 8)
+        self.u2 = Up(base * 8 + base * 4, base * 4)
+        self.u3 = Up(base * 4 + base * 2, base * 2)
+        self.u4 = Up(base * 2 + base, base)
+        self.outc = nn.Conv2d(base, num_classes, kernel_size=1)
+
+    def forward(self, x):
+        x1 = self.inc(x)
+        x2 = self.d1(x1)
+        x3 = self.d2(x2)
+        x4 = self.d3(x3)
+        x5 = self.d4(x4)
+        x = self.u1(x5, x4)
+        x = self.u2(x, x3)
+        x = self.u3(x, x2)
+        x = self.u4(x, x1)
+        return self.outc(x)
+
+net = UNet(in_channels=3, num_classes=2, base=32)
+x = torch.randn(1, 3, 256, 256)
+print(f"output: {net(x).shape}")
+print(f"params: {sum(p.numel() for p in net.parameters()):,}")'>Copy</button><code><span class="syn-keyword">class</span> UNet(nn.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, in_channels=<span class="syn-number">3</span>, num_classes=<span class="syn-number">2</span>, base=<span class="syn-number">64</span>):
+        super().__init__()
+        <span class="syn-keyword">self</span>.inc = DoubleConv(in_channels, base)
+        <span class="syn-keyword">self</span>.d1 = Down(base, base * <span class="syn-number">2</span>)
+        <span class="syn-keyword">self</span>.d2 = Down(base * <span class="syn-number">2</span>, base * <span class="syn-number">4</span>)
+        <span class="syn-keyword">self</span>.d3 = Down(base * <span class="syn-number">4</span>, base * <span class="syn-number">8</span>)
+        <span class="syn-keyword">self</span>.d4 = Down(base * <span class="syn-number">8</span>, base * <span class="syn-number">16</span>)
+        <span class="syn-keyword">self</span>.u1 = Up(base * <span class="syn-number">16</span> + base * <span class="syn-number">8</span>, base * <span class="syn-number">8</span>)
+        <span class="syn-keyword">self</span>.u2 = Up(base * <span class="syn-number">8</span> + base * <span class="syn-number">4</span>, base * <span class="syn-number">4</span>)
+        <span class="syn-keyword">self</span>.u3 = Up(base * <span class="syn-number">4</span> + base * <span class="syn-number">2</span>, base * <span class="syn-number">2</span>)
+        <span class="syn-keyword">self</span>.u4 = Up(base * <span class="syn-number">2</span> + base, base)
+        <span class="syn-keyword">self</span>.outc = nn.Conv2d(base, num_classes, kernel_size=<span class="syn-number">1</span>)
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        x1 = <span class="syn-keyword">self</span>.inc(x)
+        x2 = <span class="syn-keyword">self</span>.d1(x1)
+        x3 = <span class="syn-keyword">self</span>.d2(x2)
+        x4 = <span class="syn-keyword">self</span>.d3(x3)
+        x5 = <span class="syn-keyword">self</span>.d4(x4)
+        x = <span class="syn-keyword">self</span>.u1(x5, x4)
+        x = <span class="syn-keyword">self</span>.u2(x, x3)
+        x = <span class="syn-keyword">self</span>.u3(x, x2)
+        x = <span class="syn-keyword">self</span>.u4(x, x1)
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.outc(x)
+
+net = UNet(in_channels=<span class="syn-number">3</span>, num_classes=<span class="syn-number">2</span>, base=<span class="syn-number">32</span>)
+x = torch.randn(<span class="syn-number">1</span>, <span class="syn-number">3</span>, <span class="syn-number">256</span>, <span class="syn-number">256</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"output: {net(x).shape}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"params: {sum(p.numel() for p in net.parameters()):,}"</span>)</code></pre><p>出力形状 <code>(1, 2, 256, 256)</code> — 入力と同じ空間サイズで、<code>num_classes</code> チャネル。<code>base=32</code> で約 7.7M パラメータ。</p><h3 id="step-4-losses">ステップ4: 損失関数</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def dice_loss(logits, targets, num_classes, eps=1e-6):
+    probs = F.softmax(logits, dim=1)
+    targets_one_hot = F.one_hot(targets, num_classes).permute(0, 3, 1, 2).float()
+    dims = (0, 2, 3)
+    intersection = (probs * targets_one_hot).sum(dim=dims)
+    denom = probs.sum(dim=dims) + targets_one_hot.sum(dim=dims)
+    dice = (2 * intersection + eps) / (denom + eps)
+    return 1 - dice.mean()
+
+
+def combined_loss(logits, targets, num_classes, lam=1.0):
+    ce = F.cross_entropy(logits, targets)
+    dc = dice_loss(logits, targets, num_classes)
+    return ce + lam * dc, {"ce": ce.item(), "dice": dc.item()}'>Copy</button><code><span class="syn-keyword">def</span> dice_loss(logits, targets, num_classes, eps=1e-<span class="syn-number">6</span>):
+    probs = F.softmax(logits, dim=<span class="syn-number">1</span>)
+    targets_one_hot = F.one_hot(targets, num_classes).permute(<span class="syn-number">0</span>, <span class="syn-number">3</span>, <span class="syn-number">1</span>, <span class="syn-number">2</span>).float()
+    dims = (<span class="syn-number">0</span>, <span class="syn-number">2</span>, <span class="syn-number">3</span>)
+    intersection = (probs * targets_one_hot).sum(dim=dims)
+    denom = probs.sum(dim=dims) + targets_one_hot.sum(dim=dims)
+    dice = (<span class="syn-number">2</span> * intersection + eps) / (denom + eps)
+    <span class="syn-keyword">return</span> <span class="syn-number">1</span> - dice.mean()
+
+
+<span class="syn-keyword">def</span> combined_loss(logits, targets, num_classes, lam=<span class="syn-number">1.0</span>):
+    ce = F.cross_entropy(logits, targets)
+    dc = dice_loss(logits, targets, num_classes)
+    <span class="syn-keyword">return</span> ce + lam * dc, {<span class="syn-string">"ce"</span>: ce.item(), <span class="syn-string">"dice"</span>: dc.item()}</code></pre><p>Diceはクラスごとに計算してから平均する（macro Dice）。<code>eps</code>は、バッチに存在しないクラスでゼロ除算を防ぐ。</p><h3 id="step-5-iou-metric">ステップ5：IoUメトリック</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='@torch.no_grad()
+def iou_per_class(logits, targets, num_classes):
+    preds = logits.argmax(dim=1)
+    ious = torch.zeros(num_classes)
+    for c in range(num_classes):
+        pred_c = (preds == c)
+        true_c = (targets == c)
+        inter = (pred_c &amp; true_c).sum().float()
+        union = (pred_c | true_c).sum().float()
+        ious[c] = (inter / union) if union &gt; 0 else torch.tensor(float("nan"))
+    return ious'>Copy</button><code>@torch.no_grad()
+<span class="syn-keyword">def</span> iou_per_class(logits, targets, num_classes):
+    preds = logits.argmax(dim=<span class="syn-number">1</span>)
+    ious = torch.zeros(num_classes)
+    <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> range(num_classes):
+        pred_c = (preds == c)
+        true_c = (targets == c)
+        inter = (pred_c &amp; true_c).sum().float()
+        union = (pred_c | true_c).sum().float()
+        ious[c] = (inter / union) <span class="syn-keyword">if</span> union &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> torch.tensor(float(<span class="syn-string">"nan"</span>))
+    <span class="syn-keyword">return</span> ious</code></pre><p>長さ C のベクトルを返す。<code>nan</code> はバッチに存在しないクラスを示す — mIoU を計算するとき、それらで平均しない。</p><h3 id="step-6-synthetic-dataset-for-end-to-end-verification">ステップ6：エンドツーエンド検証用の合成データセット</h3><p>色付きの背景に形状を生成し、ネットワークにピクセル色ではなく形状を学習させる。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import numpy as np
+from torch.utils.data import Dataset, DataLoader
+
+def synthetic_segmentation(num_samples=200, size=64, seed=0):
+    rng = np.random.default_rng(seed)
+    images = np.zeros((num_samples, size, size, 3), dtype=np.float32)
+    masks = np.zeros((num_samples, size, size), dtype=np.int64)
+    for i in range(num_samples):
+        bg = rng.uniform(0, 1, (3,))
+        images[i] = bg
+        masks[i] = 0
+        num_shapes = rng.integers(1, 4)
+        for _ in range(num_shapes):
+            cls = int(rng.integers(1, 3))
+            color = rng.uniform(0, 1, (3,))
+            cx, cy = rng.integers(10, size - 10, size=2)
+            r = int(rng.integers(4, 12))
+            yy, xx = np.meshgrid(np.arange(size), np.arange(size), indexing="ij")
+            if cls == 1:
+                mask = (xx - cx) ** 2 + (yy - cy) ** 2 &lt; r ** 2
+            else:
+                mask = (np.abs(xx - cx) &lt; r) &amp; (np.abs(yy - cy) &lt; r)
+            images[i][mask] = color
+            masks[i][mask] = cls
+        images[i] += rng.normal(0, 0.02, images[i].shape)
+        images[i] = np.clip(images[i], 0, 1)
+    return images, masks
+
+
+class SegDataset(Dataset):
+    def __init__(self, images, masks):
+        self.images = images
+        self.masks = masks
+
+    def __len__(self):
+        return len(self.images)
+
+    def __getitem__(self, i):
+        img = torch.from_numpy(self.images[i]).permute(2, 0, 1).float()
+        mask = torch.from_numpy(self.masks[i]).long()
+        return img, mask'>Copy</button><code><span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+<span class="syn-keyword">from</span> torch.utils.data <span class="syn-keyword">import</span> Dataset, DataLoader
+
+<span class="syn-keyword">def</span> synthetic_segmentation(num_samples=<span class="syn-number">200</span>, size=<span class="syn-number">64</span>, seed=<span class="syn-number">0</span>):
+    rng = np.random.default_rng(seed)
+    images = np.zeros((num_samples, size, size, <span class="syn-number">3</span>), dtype=np.float32)
+    masks = np.zeros((num_samples, size, size), dtype=np.int64)
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(num_samples):
+        bg = rng.uniform(<span class="syn-number">0</span>, <span class="syn-number">1</span>, (<span class="syn-number">3</span>,))
+        images[i] = bg
+        masks[i] = <span class="syn-number">0</span>
+        num_shapes = rng.integers(<span class="syn-number">1</span>, <span class="syn-number">4</span>)
+        <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(num_shapes):
+            cls = int(rng.integers(<span class="syn-number">1</span>, <span class="syn-number">3</span>))
+            color = rng.uniform(<span class="syn-number">0</span>, <span class="syn-number">1</span>, (<span class="syn-number">3</span>,))
+            cx, cy = rng.integers(<span class="syn-number">10</span>, size - <span class="syn-number">10</span>, size=<span class="syn-number">2</span>)
+            r = int(rng.integers(<span class="syn-number">4</span>, <span class="syn-number">12</span>))
+            yy, xx = np.meshgrid(np.arange(size), np.arange(size), indexing=<span class="syn-string">"ij"</span>)
+            <span class="syn-keyword">if</span> cls == <span class="syn-number">1</span>:
+                mask = (xx - cx) ** <span class="syn-number">2</span> + (yy - cy) ** <span class="syn-number">2</span> &lt; r ** <span class="syn-number">2</span>
+            <span class="syn-keyword">else</span>:
+                mask = (np.abs(xx - cx) &lt; r) &amp; (np.abs(yy - cy) &lt; r)
+            images[i][mask] = color
+            masks[i][mask] = cls
+        images[i] += rng.normal(<span class="syn-number">0</span>, <span class="syn-number">0.02</span>, images[i].shape)
+        images[i] = np.clip(images[i], <span class="syn-number">0</span>, <span class="syn-number">1</span>)
+    <span class="syn-keyword">return</span> images, masks
+
+
+<span class="syn-keyword">class</span> SegDataset(Dataset):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, images, masks):
+        <span class="syn-keyword">self</span>.images = images
+        <span class="syn-keyword">self</span>.masks = masks
+
+    <span class="syn-keyword">def</span> __len__(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">return</span> len(<span class="syn-keyword">self</span>.images)
+
+    <span class="syn-keyword">def</span> __getitem__(<span class="syn-keyword">self</span>, i):
+        img = torch.from_numpy(<span class="syn-keyword">self</span>.images[i]).permute(<span class="syn-number">2</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>).float()
+        mask = torch.from_numpy(<span class="syn-keyword">self</span>.masks[i]).long()
+        <span class="syn-keyword">return</span> img, mask</code></pre><p>3つのクラス：背景（0）、円（1）、四角（2）。ネットワークは形状を区別することを学ぶ必要があります。</p><h3 id="step-7-training-loop">ステップ7：トレーニングループ</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def train_one_epoch(model, loader, optimizer, device, num_classes):
+    model.train()
+    loss_sum, total = 0.0, 0
+    iou_sum = torch.zeros(num_classes)
+    for x, y in loader:
+        x, y = x.to(device), y.to(device)
+        logits = model(x)
+        loss, _ = combined_loss(logits, y, num_classes)
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+        loss_sum += loss.item() * x.size(0)
+        total += x.size(0)
+        iou_sum += iou_per_class(logits, y, num_classes).nan_to_num(0)
+    return loss_sum / total, iou_sum / len(loader)">Copy</button><code><span class="syn-keyword">def</span> train_one_epoch(model, loader, optimizer, device, num_classes):
+    model.train()
+    loss_sum, total = <span class="syn-number">0.0</span>, <span class="syn-number">0</span>
+    iou_sum = torch.zeros(num_classes)
+    <span class="syn-keyword">for</span> x, y <span class="syn-keyword">in</span> loader:
+        x, y = x.to(device), y.to(device)
+        logits = model(x)
+        loss, _ = combined_loss(logits, y, num_classes)
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+        loss_sum += loss.item() * x.size(<span class="syn-number">0</span>)
+        total += x.size(<span class="syn-number">0</span>)
+        iou_sum += iou_per_class(logits, y, num_classes).nan_to_num(<span class="syn-number">0</span>)
+    <span class="syn-keyword">return</span> loss_sum / total, iou_sum / len(loader)</code></pre><p>合成データセットで10〜30エポックこれを実行し、形状クラスのmIoUが0.9を超えるのを観察する。<code>nan_to_num(0)</code>はバッチに存在しないクラスをゼロとして扱うことに注意。正確なクラス別IoUには、存在でマスクし、ここでの平均ではなく評価時にバッチ間で<code>torch.nanmean</code>を使用する。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>本番向けには、<code>segmentation_models_pytorch</code>（"smp"）が、標準のすべてのセグメンテーションアーキテクチャを、任意の torchvision または timm バックボーンと組み合わせます。3行：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import segmentation_models_pytorch as smp
+
+model = smp.Unet(
+    encoder_name="resnet34",
+    encoder_weights="imagenet",
+    in_channels=3,
+    classes=3,
+)'>Copy</button><code><span class="syn-keyword">import</span> segmentation_models_pytorch <span class="syn-keyword">as</span> smp
+
+model = smp.Unet(
+    encoder_name=<span class="syn-string">"resnet34"</span>,
+    encoder_weights=<span class="syn-string">"imagenet"</span>,
+    in_channels=<span class="syn-number">3</span>,
+    classes=<span class="syn-number">3</span>,
+)</code></pre><p>実務ではこれも知っておくとよい：</p><ul><li><strong>DeepLabV3+</strong> は最大プーリングベースのダウンサンプリングを dilated conv に置き換えて、ボトルネックが解像度を保持できるようにします。衛星データと運転データで境界がより高速です。</li><li><strong>SegFormer</strong>は畳み込みエンコーダーを階層型Transformerに置き換えます。多くのベンチマークで現在のSOTAです。</li><li><strong>Mask2Former</strong> / <strong>OneFormer</strong>は、セマンティック、インスタンス、パノプティック分割を単一のアーキテクチャで統合する。</li></ul><p>3つとも<code>smp</code>または<code>transformers</code>でのドロップイン代替で、同じデータローダーを使う。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/prompt-segmentation-task-picker.md</code> — 与えられたタスクに対して semantic / instance / panoptic セグメンテーションのどれを選ぶか、ならびにアーキテクチャ名を特定するプロンプト。</li><li><code>outputs/skill-segmentation-mask-inspector.md</code> — クラス分布、予測マスクの統計、および過小予測か境界がぼやけているクラスを報告するスキル。</li></ul><h2 id="exercises" class="">演習</h2><ol><li><strong>(Easy)</strong> 二値セグメンテーション（foreground 対 background）向けに <code>bce_dice_loss</code> を実装する。合成の二クラスデータセットで、foreground がピクセルの 5% のときに、結合損失が BCE 単独より速く収束することを検証する。</li><li><strong>(中級)</strong> <code>nn.Upsample</code> + conv のアップブロックを <code>nn.ConvTranspose2d</code> のアップブロックに置き換える。両方を合成データセットで学習し、mIoUを比較する。転置畳み込み版でチェッカーボード状のアーチファクトがどこに現れるか観察する。</li><li><strong>(難)</strong> 実在のセグメンテーションデータセット（Oxford-IIIT Pets、Cityscapes のミニ分割、医療サブセットなど）を使い、U-Net を <code>smp.Unet</code> の参照より 2 IoU ポイント以内に学習する。クラスごとの IoU を報告し、損失に Dice を追加することで最も恩恵を受けるクラスを特定する。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>意味的セグメンテーション</td><td class="col-says">「すべてのピクセルにラベルを付ける」</td><td>ピクセルごとのCクラスへの分類；同じクラスのインスタンスは統合される</td></tr><tr><td>インスタンスセグメンテーション</td><td class="col-says">「すべてのオブジェクトにラベルを付ける」</td><td>同じクラスの異なるインスタンスを分離する。フォアグラウンドのみ</td></tr><tr><td>パノプティックセグメンテーション</td><td class="col-says">「セマンティック + インスタンス」</td><td>すべてのピクセルにクラスが割り当てられ、すべての物体インスタンスにも一意のIDが割り当てられます</td></tr><tr><td>スキップ接続</td><td class="col-says">「U-Netブリッジ」</td><td>エンコーダ特徴を、解像度が一致するデコーダ特徴へ連結します。高周波のディテールを保持します</td></tr><tr><td>転置畳み込み</td><td class="col-says">「逆畳み込み」</td><td>学習可能なアップサンプリング。チェッカーボード状の artifacts を生成する可能性がある</td></tr><tr><td>Dice損失</td><td class="col-says">「オーバーラップ損失」</td><td>1 - 2</td></tr><tr><td>mIoU</td><td class="col-says">「平均交差領域比（Mean intersection over union）」</td><td>クラス全体の平均IoU。セグメンテーションのコミュニティ標準の指標</td></tr><tr><td>境界 F1</td><td class="col-says">「境界精度」</td><td>境界ピクセルのみで計算されるF1スコア；精度が重要なタスクで重要</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/1505.04597" target="_blank" rel="noopener">U-Net: Convolutional Networks for Biomedical Image Segmentation (Ronneberger et al., 2015)</a> — 元の論文。誰もがコピーする図は2ページ目にある</li><li><a href="https://arxiv.org/abs/1411.4038" target="_blank" rel="noopener">Fully Convolutional Networks (Long et al., 2015)</a> — セグメンテーションを初めてエンドツーエンドの conv 問題にした論文</li><li><a href="https://github.com/qubvel/segmentation_models.pytorch" target="_blank" rel="noopener">segmentation_models_pytorch</a> — 本番向けセグメンテーションの参照。すべての標準アーキテクチャとすべての標準損失を含む</li><li><a href="https://www.kaggle.com/code/iafoss/unet34-submission-tta-0-699-new-public-lb" target="_blank" rel="noopener">iafoss, Unet34 submission with TTA (Kaggle notebook)</a> — 実在のセグメンテーションコンペティションにおけるU-Netのテスト時拡張（TTA）</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜU-Netはエンコーダとデコーダの間にスキップ接続を必要とするのですか？</div><button type="button" class="quiz-opt">転置畳み込みには追加の入力が必要だから</button><button type="button" class="quiz-opt">PyTorchの形状（shape）慣習に一致させるため</button><button type="button" class="quiz-opt">エンコーダは文脈を得るために空間的な詳細を圧縮します。デコーダはエンコーダの高解像度特徴マップへのアクセスなしには鋭い境界を再構成できず、スキップがまさにそれを提供します</button><button type="button" class="quiz-opt">学習を速くするため</button><div class="quiz-exp">スキップ（skips）がなければ、U-Netのデコーダーは非常に低解像度のボトルネックからH x Wの予測を生成しており、鮮明なエッジを解決できません。スキップ結合（skip connections）は、エンコーダの高解像度・低セマンティックな特徴をデコーダーの低解像度・高セマンティックな特徴につなぎ合わせ、すべての出力段階でコンテキストとディテールが利用可能にします。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">セグメンテーションタスクは99%が背景ピクセル、1%が腫瘍ピクセルである。通常のクロスエントロピーで学習してピクセル精度99%に達した。何が起きたのか？</div><button type="button" class="quiz-opt">損失関数が誤って実装されました</button><button type="button" class="quiz-opt">モデルは収束しました</button><button type="button" class="quiz-opt">モデルはすべてのピクセルで背景を予測するよう学習しました。ピクセル精度は多数派クラスに支配され、実際に重要なクラスを無視します</button><button type="button" class="quiz-opt">オプティマイザーが失敗しました</button><div class="quiz-exp">不均衡データセットにおけるピクセル精度は無意味な指標。ネットワークは常に背景を予測して簡単な99%を集め、腫瘍マスクを空にする。対処：クロスエントロピーをDice損失（オーバーラップベースでスケール非依存）と組み合わせ、フォアグラウンドのクラスごとにIoU/Diceを報告する。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">同じクラスの個々の車を互いに区別するタスクタイプはどれですか？</div><button type="button" class="quiz-opt">どちらも同じ出力を生成する</button><button type="button" class="quiz-opt">意味的セグメンテーション</button><button type="button" class="quiz-opt">インスタンスセグメンテーション</button><button type="button" class="quiz-opt">どちらでもない — それには検出モデルが必要である</button><div class="quiz-exp">意味的セグメンテーションはすべてのピクセルにクラスをラベル付けするが、同じクラスの接するインスタンスを1つの塊にまとめる。インスタンスセグメンテーションはインスタンスIDを保持するので、車1台、人1人、りんご1つごとに別の予測マスクになる。パノプティックセグメンテーションは両者を統合する。stuffには意味的ラベル、thingsにはインスタンスID。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">U-Netのバイリニアアップサンプル+3x3畳み込みを、kernel_size=2、stride=2のConvTranspose2dに置き換えたところ、出力にチェッカーボード状の人工物が現れました。なぜですか？</div><button type="button" class="quiz-opt">転置畳み込みはPyTorchで壊れている</button><button type="button" class="quiz-opt">学習率が低すぎた</button><button type="button" class="quiz-opt">kernel_sizeがstrideで割り切れない場合、出力ピクセルは入力ピクセルから不等な寄与を受け、出力にチェッカー模様のように見える周期的なパターンが生じる</button><button type="button" class="quiz-opt">バッチ正規化は、転置畳み込みの前に追加する必要がある</button><div class="quiz-exp">チェッカーボード状のアーティファクトは、転置畳み込みの受容野の重なりが出力位置間で均一でないことから生じます。kernel_size = stride * n（例：カーネル4、ストライド2）を使うか、転置畳み込みをバイリニアアップサンプル + 畳み込みに置き換えるとアーティファクトが消えます。これが現在のデフォルトがバイリニア + 畳み込みである理由です。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">10クラス分割タスクでmIoU = 0.78を報告します。なぜクラス別IoUも公開すべきですか？</div><button type="button" class="quiz-opt">平均 IoU は個々のクラスの失敗を隠す。mIoU 0.78 は、8クラスが 0.9、2クラスが 0.3 であることと整合的であり、すべてのクラスが 0.78 付近にある場合とはまったく異なるデプロイの物語になる</button><button type="button" class="quiz-opt">クラスごとのIoUはPyTorchで必要とされる</button><button type="button" class="quiz-opt">医療画像にのみ必要です</button><button type="button" class="quiz-opt">クラスごとのIoUは常にmIoUより高い</button><div class="quiz-exp">集約平均はクラス別スコアの分布を圧縮し、それはまさにモデルが本番投入に適しているかを読者が判断するために必要なものである。もともと強いモデル内の 2 つの弱いクラスが、意図したタスクに対してシステムを使用不能にする可能性がある。平坦なプロファイルは、モデルに一様なデータ改善が必要であることを意味する。常に平均と併せてクラス別メトリクスを公開する。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/04-computer-vision/06-object-detection-yolo/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">Object Detection — YOLO from Scratch</div></a><a class="pg-next" href="../../../phases/04-computer-vision/08-instance-segmentation-mask-rcnn/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">インスタンスセグメンテーション — Mask R-CNN</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

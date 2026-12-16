@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>チャットボット｜フェーズ05 NLP：基礎から応用まで｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/17-chatbots-rule-to-neural/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="チャットボット｜フェーズ05 NLP：基礎から応用まで｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/17-chatbots-rule-to-neural/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="チャットボット｜フェーズ05 NLP：基礎から応用まで｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ05 NLP：基礎から応用まで", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/"}, {"@type": "ListItem", "position": 3, "name": "チャットボット", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/17-chatbots-rule-to-neural/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "チャットボット", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/17-chatbots-rule-to-neural/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item active" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><div class="nav-lessons"><a href="../../../phases/05-nlp-foundations-to-advanced/01-text-processing/index.html">01 テキスト処理 — トークン化、ステミング、レンマ化</a><a href="../../../phases/05-nlp-foundations-to-advanced/02-bag-of-words-tfidf/index.html">02 Bag of Words、TF-IDF、テキスト表現</a><a href="../../../phases/05-nlp-foundations-to-advanced/03-word-embeddings-word2vec/index.html">03 Word Embeddings（単語埋め込み）— Word2Vec（単語埋め込み）をゼロから</a><a href="../../../phases/05-nlp-foundations-to-advanced/04-glove-fasttext-subword/index.html">04 GloVe、FastText、サブワード埋め込み</a><a href="../../../phases/05-nlp-foundations-to-advanced/05-sentiment-analysis/index.html">05 感情分析</a><a href="../../../phases/05-nlp-foundations-to-advanced/06-named-entity-recognition/index.html">06 名前付きエンティティ認識</a><a href="../../../phases/05-nlp-foundations-to-advanced/07-pos-tagging-parsing/index.html">07 POS タグ付けと構文解析</a><a href="../../../phases/05-nlp-foundations-to-advanced/08-cnns-rnns-for-text/index.html">08 テキスト向けのCNNとRNN</a><a href="../../../phases/05-nlp-foundations-to-advanced/09-sequence-to-sequence/index.html">09 シーケンス対シーケンスモデル</a><a href="../../../phases/05-nlp-foundations-to-advanced/10-attention-mechanism/index.html">10 Attention Mechanism — The Breakthrough</a><a href="../../../phases/05-nlp-foundations-to-advanced/11-machine-translation/index.html">11 機械翻訳</a><a href="../../../phases/05-nlp-foundations-to-advanced/12-text-summarization/index.html">12 テキスト要約</a><a href="../../../phases/05-nlp-foundations-to-advanced/13-question-answering/index.html">13 質問応答システム</a><a href="../../../phases/05-nlp-foundations-to-advanced/14-information-retrieval-search/index.html">14 情報検索と検索</a><a href="../../../phases/05-nlp-foundations-to-advanced/15-topic-modeling/index.html">15 トピックモデリング――LDAとBERTopic</a><a href="../../../phases/05-nlp-foundations-to-advanced/16-text-generation-pre-transformer/index.html">16 Transformers以前のテキスト生成 — N-gram言語モデル</a><a class="active" href="../../../phases/05-nlp-foundations-to-advanced/17-chatbots-rule-to-neural/index.html">17 チャットボット — ルールベースからニューラル、LLM エージェントへ</a><a href="../../../phases/05-nlp-foundations-to-advanced/18-multilingual-nlp/index.html">18 マルチリンガルNLP</a><a href="../../../phases/05-nlp-foundations-to-advanced/19-subword-tokenization/index.html">19 サブワードトークン化 — BPE、WordPiece、Unigram、SentencePiece</a><a href="../../../phases/05-nlp-foundations-to-advanced/20-structured-outputs-constrained-decoding/index.html">20 構造化出力と制約付きデコーディング</a><a href="../../../phases/05-nlp-foundations-to-advanced/21-nli-textual-entailment/index.html">21 自然言語推論 — テキスト含意</a><a href="../../../phases/05-nlp-foundations-to-advanced/22-embedding-models-deep-dive/index.html">22 埋め込みモデル — 2026年の深掘り</a><a href="../../../phases/05-nlp-foundations-to-advanced/23-chunking-strategies-rag/index.html">23 RAGのためのチャンキング戦略</a><a href="../../../phases/05-nlp-foundations-to-advanced/24-coreference-resolution/index.html">24 照応解決</a><a href="../../../phases/05-nlp-foundations-to-advanced/25-entity-linking/index.html">25 エンティティリンキングと曖昧性解消</a><a href="../../../phases/05-nlp-foundations-to-advanced/26-relation-extraction-kg/index.html">26 関係抽出と知識グラフ構築</a><a href="../../../phases/05-nlp-foundations-to-advanced/27-llm-evaluation-frameworks/index.html">27 LLM評価 — RAGAS、DeepEval、G-Eval</a><a href="../../../phases/05-nlp-foundations-to-advanced/28-long-context-evaluation/index.html">28 長いコンテキスト評価 — NIAH、RULER、LongBench、MRCR（Long-Context Evaluation — NIAH, RULER, LongBench, MRCR）</a><a href="../../../phases/05-nlp-foundations-to-advanced/29-dialogue-state-tracking/index.html">29 ダイアログ状態追跡</a></div><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/05-nlp-foundations-to-advanced/index.html">05 NLP：基礎から応用まで</a><span>/</span><span>チャットボット — ルールベースからニューラル、LLM エージェントへ</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">チャットボット — ルールベースからニューラル、LLM エージェントへ</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>学ぶ</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 5 · 13 (Question Answering)、Phase 5 · 14 (Information Retrieval)</span></div>
+</header>
+<article class="content">
+<div class="motto">ELIZA はパターン一致で返答した。DialogFlow はインテントをマッピングした。GPT は重みから回答した。Claude はツールを実行し検証する。各時代は、前時代の最悪の失敗を解決した。</div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">ユーザーが「フライトを変更したい」と言います。システムは、ユーザーが何を欲しいか、どんな情報が不足しているか、どうやってそれを得るか、どうやってアクションを完了するかを把握しなければなりません。その後ユーザーが「待って、代わりにキャンセルしたらどうなる？」と言い、システムはコンテキストを記憶し、タスクを切り替え、状態を保持しなければなりません。</p><p>会話はMLシステムにとって難しい。入力は開放型だ。出力は多くのターンにわたって一貫していなければならない。システムは世界に作用してよい（フライトを変更する、カードを請求する）。誤ったステップのすべてがユーザーに可視になる。</p><p>チャットボットのアーキテクチャは4つのパラダイムを巡って循環してきました。それぞれは前のものが目に見えすぎるほど失敗したため導入されました。このレッスンでは順にたどります。2026年の生産環境の風景は最後の2つのハイブリッドです。</p><h2 id="the-concept" class="">概念</h2><p><img src="../../../assets/img/static/phases/05-nlp-foundations-to-advanced/17-chatbots-rule-to-neural/assets/chatbot.svg" alt="Chatbot evolution: rule-based → retrieval → neural → agent" loading="lazy"></p><h3 id="the-scripted-half-century-1950-2001">脚本化された半世紀、1950〜2001年</h3><p>最初のパラダイムは5年続かなかった。50年続いた。その変遷を知ることは重要です。そこにあるすべてのシステムは同じ機械——入力を照合し、定型の応答を出力し、少し状態を更新する——であり、その機械への50年分のルール追加は一般的なケースを生みませんでした。この上限がパラダイム2から4の存在理由です。</p><p><strong>1950年.</strong> チューリングは「機械は思考できるか」を避け、操作的な代替案を提案する。すなわち、インタロゲータがテレタイプ越しに機械と人間を区別できないなら、哲学的な問いは無意味になる。会話が、分野に名前がつく前にその分野のベンチマークとなる。</p><p><strong>1956年.</strong> 名前が誕生する — ダートマスの夏のワークショップが、知能のあらゆる特徴は「原理的には、機械がそれをシミュレートできるように精密に記述できる」という仮説のもとで「artificial intelligence（人工知能）」という語を造る。提案は実質的な進歩に2か月を割り当てる。</p><p><strong>1966年.</strong> ELIZAは、Step 1であなたが作るリフレクションの仕掛けを搭載する：分解規則が入力から断片を取り出し、再構成規則がそれを質問として返す。パターンは合計約200、状態なし、理解なし — それでもユーザーは打ち明けた。ワイーゼンバウムは、それほど少ない仕組みでそれができたことに驚き続け、残りのキャリアを警戒して過ごした。</p><p><strong>1972年.</strong> スタンフォードでパラノイアをモデル化するために作られたPARRYは、ELIZAに欠けていた要素を追加する：内部状態。恐怖、怒り、不信に関する数値変数が毎ターン更新され、次にどのスクリプトが発火するかを制御するため、会話の履歴によって同一の入力でも異なる応答になる。盲検のトランスクリプト試験で、精神科医はPARRYと人間の患者を偶然程度の精度でしか区別できなかった。これはペルソナ条件付けの直接の祖先であり、3つの浮動小数点として実装されたシステムプロンプトにあたる。同じ年、2つのボットはARPANET上で互いに向けられた：セラピストのスクリプトがパラノイア状態機械にインタビューする、ネットワーク上での最初のボット間会話である。</p><p><strong>1995年.</strong> ALICEは、AIML（パターンとテンプレートの組のためのXML方言）を用いてELIZAのレシピをスケールさせる。手書きのカテゴリは約40,000、ローブナー賞を3回受賞。ルールベースシステムのスケーリング則を証明した：ルールを増やしてもカバレッジは増えるが、一般性は決して得られない。あらゆるルールは、誰かが維持しなければならない負債である。</p><p><strong>2001年.</strong> SmarterChildはレシピを3000万人のインスタントメッセンジャーユーザーに前面に出し、バックエンドの検索（天気、株価、映画の上映時間）をテンプレートに差し込む。目を細めて見れば、2001年の衣装を着たツール呼び出しである：意図をパースし、サービスを呼び出し、その結果を返信にレンダリングする。</p><p>50年、1つのメカニズム、増加するルール数。このパラダイムは、誰かが反証したからではなく、手書きのステートマシンの保守コストがカバレッジとともに線形に増える一方、ユーザーの期待は先週見たものに応じて増えるため、終焉しました。</p><div class="lesson-figure" data-figure="chatbot-lineage"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">チャットボットの系譜 (chatbot-lineage)</span><span class="figure-note">静的ビルドでは対話型図を省略</span></figcaption></figure></div><p><strong>Rule-based (ELIZA, AIML, DialogFlow).</strong> 手書きのパターンがユーザー入力に一致し、応答を生成する。インテント分類器が事前定義されたフローに振り分ける。スロット充填の状態機械が必要な情報を収集する。設計された狭い範囲内では見事に動く。その外では即座に失敗する。幻覚が許されない安全クリティカル分野（銀行の認証、航空券の予約）では、今も使われている。</p><p><strong>検索ベース。</strong> FAQ 形式のシステム。すべての（発話、応答）のペアをエンコードする。実行時にユーザーのメッセージをエンコードし、最も近い保存済み応答を検索する。Zendesk の古典的な「類似記事」機能を思えばよい。規則よりも言い換えに強い。生成がないため、幻覚もない。</p><p><strong>Neural (seq2seq).</strong> 会話ログで学習するエンコーダ・デコーダ。応答をゼロから生成する。流暢だが一般的な出力（「I don't know」）や事実のドリフトを起こしやすい。常に話題に沿うとは限らない。Google、Facebook、Microsoft がすべて2016〜2019年に期待外れのチャットボットを持っていた理由。</p><p><strong>LLMエージェント.</strong> 計画を立て、ツールを呼び、結果を検証するループに包まれた言語モデル。長いプロンプトを付けただけのチャットボットではない。エージェントループとは、計画 → ツール呼び出し → 結果の観察 → 次のステップの決定である。検索優先のグラウンディング（RAG）は幻覚を防ぐ。ツール呼び出しにより実際に何かを実行できる。これが2026年のアーキテクチャである。</p><p>4つのパラダイムは順次的な置き換えではない。2026年の本番チャットボットは4つすべてをルーティングする：認証や破壊的な操作にはルールベース、FAQには検索、自然な言い回しにはニューラル生成、曖昧でオープンな質問にはLLMエージェント。</p><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-rule-based-pattern-matching">ステップ1：ルールベースのパターンマッチング</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import re
+
+
+class RulePattern:
+    def __init__(self, pattern, response_template):
+        self.regex = re.compile(pattern, re.IGNORECASE)
+        self.template = response_template
+
+
+PATTERNS = [
+    RulePattern(r&quot;my name is (\w+)&quot;, &quot;Nice to meet you, {0}.&quot;),
+    RulePattern(r&quot;i (need|want) (.+)&quot;, &quot;Why do you {0} {1}?&quot;),
+    RulePattern(r&quot;i feel (.+)&quot;, &quot;Why do you feel {0}?&quot;),
+    RulePattern(r&quot;(.*)&quot;, &quot;Tell me more about that.&quot;),
+]
+
+
+def rule_based_respond(user_input):
+    for pattern in PATTERNS:
+        m = pattern.regex.match(user_input.strip())
+        if m:
+            return pattern.template.format(*m.groups())
+    return &quot;I don't understand.&quot;">Copy</button><code><span class="syn-keyword">import</span> re
+
+
+<span class="syn-keyword">class</span> RulePattern:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, pattern, response_template):
+        <span class="syn-keyword">self</span>.regex = re.compile(pattern, re.IGNORECASE)
+        <span class="syn-keyword">self</span>.template = response_template
+
+
+PATTERNS = [
+    RulePattern(r<span class="syn-string">"my name is (\w+)"</span>, <span class="syn-string">"Nice to meet you, {0}."</span>),
+    RulePattern(r<span class="syn-string">"i (need|want) (.+)"</span>, <span class="syn-string">"Why do you {0} {1}?"</span>),
+    RulePattern(r<span class="syn-string">"i feel (.+)"</span>, <span class="syn-string">"Why do you feel {0}?"</span>),
+    RulePattern(r<span class="syn-string">"(.*)"</span>, <span class="syn-string">"Tell me more about that."</span>),
+]
+
+
+<span class="syn-keyword">def</span> rule_based_respond(user_input):
+    <span class="syn-keyword">for</span> pattern <span class="syn-keyword">in</span> PATTERNS:
+        m = pattern.regex.match(user_input.strip())
+        <span class="syn-keyword">if</span> m:
+            <span class="syn-keyword">return</span> pattern.template.format(*m.groups())
+    <span class="syn-keyword">return</span> <span class="syn-string">"I don't understand."</span></code></pre><p>20 行の ELIZA。反転のトリック（「悲しいと感じる」→「なぜ悲しいと感じるのですか」）は、Weizenbaum 1966 による古典的な心理療法デモである。それでもなお示唆に富む。</p><h3 id="step-2-retrieval-based-faq">ステップ2: 検索ベース（FAQ）</h3><p>この説明用のスニペットには <code>pip install sentence-transformers</code>（これが torch も引き込む）が必要だ。このレッスンの実行可能な <code>code/main.py</code> は代わりに標準ライブラリの Jaccard 類似度を使うため、レッスンは外部依存なしで実行できる。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from sentence_transformers import SentenceTransformer
+import numpy as np
+
+
+FAQ = [
+    ("how do i reset my password", "Go to Settings &gt; Security &gt; Reset Password."),
+    ("how do i cancel my order", "Go to Orders, find the order, click Cancel."),
+    ("what is your return policy", "30-day returns on unused items, original packaging."),
+]
+
+
+encoder = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+faq_questions = [q for q, _ in FAQ]
+faq_embeddings = encoder.encode(faq_questions, normalize_embeddings=True)
+
+
+def faq_respond(user_input, threshold=0.5):
+    q_emb = encoder.encode([user_input], normalize_embeddings=True)[0]
+    sims = faq_embeddings @ q_emb
+    best = int(np.argmax(sims))
+    if sims[best] &lt; threshold:
+        return None
+    return FAQ[best][1]'>Copy</button><code><span class="syn-keyword">from</span> sentence_transformers <span class="syn-keyword">import</span> SentenceTransformer
+<span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+
+
+FAQ = [
+    (<span class="syn-string">"how do i reset my password"</span>, <span class="syn-string">"Go to Settings &gt; Security &gt; Reset Password."</span>),
+    (<span class="syn-string">"how do i cancel my order"</span>, <span class="syn-string">"Go to Orders, find the order, click Cancel."</span>),
+    (<span class="syn-string">"what is your return policy"</span>, <span class="syn-string">"30-day returns on unused items, original packaging."</span>),
+]
+
+
+encoder = SentenceTransformer(<span class="syn-string">"sentence-transformers/all-MiniLM-L6-v2"</span>)
+faq_questions = [q <span class="syn-keyword">for</span> q, _ <span class="syn-keyword">in</span> FAQ]
+faq_embeddings = encoder.encode(faq_questions, normalize_embeddings=<span class="syn-keyword">True</span>)
+
+
+<span class="syn-keyword">def</span> faq_respond(user_input, threshold=<span class="syn-number">0.5</span>):
+    q_emb = encoder.encode([user_input], normalize_embeddings=<span class="syn-keyword">True</span>)[<span class="syn-number">0</span>]
+    sims = faq_embeddings @ q_emb
+    best = int(np.argmax(sims))
+    <span class="syn-keyword">if</span> sims[best] &lt; threshold:
+        <span class="syn-keyword">return</span> <span class="syn-keyword">None</span>
+    <span class="syn-keyword">return</span> FAQ[best][<span class="syn-number">1</span>]</code></pre><p>しきい値による拒否が重要な設計判断です。最良の一致が十分に近くない場合は<code>None</code>を返し、システムにエスカレーションさせます。</p><h3 id="step-3-neural-generation-baseline">ステップ 3: ニューラル生成（ベースライン）</h3><p>小さな instruction-tuned エンコーダ デコーダー (FLAN-T5) またはファインチューニング済みのコンバージェンシャル モデルを使う。2026 年の単独では本番利用不可 (矛盾、トピックからの逸脱、事実上のナンセンス) だが、自然な言い回しのためにハイブリッド システム内で出荷される。DialoGPT スタイルのデコーダー専用モデルは、整合性の高い応答を生成するために明示的なターン セパレーターと EOS 処理が必要。FLAN-T5 の text2text パイプラインは教材の例としてそのまま動作する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from transformers import pipeline
+
+chatbot = pipeline("text2text-generation", model="google/flan-t5-small")
+
+response = chatbot("Respond politely to: Hi there!", max_new_tokens=40)
+print(response[0]["generated_text"])'>Copy</button><code><span class="syn-keyword">from</span> transformers <span class="syn-keyword">import</span> pipeline
+
+chatbot = pipeline(<span class="syn-string">"text2text-generation"</span>, model=<span class="syn-string">"google/flan-t5-small"</span>)
+
+response = chatbot(<span class="syn-string">"Respond politely to: Hi there!"</span>, max_new_tokens=<span class="syn-number">40</span>)
+<span class="syn-keyword">print</span>(response[<span class="syn-number">0</span>][<span class="syn-string">"generated_text"</span>])</code></pre><h3 id="step-4-llm-agent-loop">ステップ4: LLM エージェントループ</h3><p>2026年の本番構成：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def agent_loop(user_message, tools, llm, max_steps=5):
+    history = [{"role": "user", "content": user_message}]
+    for _ in range(max_steps):
+        response = llm(history, tools=tools)
+        tool_call = response.get("tool_call")
+        if tool_call:
+            tool_name = tool_call.get("name")
+            args = tool_call.get("arguments")
+            if not isinstance(tool_name, str) or tool_name not in tools:
+                history.append({"role": "assistant", "tool_call": tool_call})
+                history.append({"role": "tool", "name": str(tool_name), "content": f"error: unknown tool {tool_name!r}"})
+                continue
+            if not isinstance(args, dict):
+                history.append({"role": "assistant", "tool_call": tool_call})
+                history.append({"role": "tool", "name": tool_name, "content": f"error: arguments must be a dict, got {type(args).__name__}"})
+                continue
+            fn = tools[tool_name]
+            result = fn(**args)
+            history.append({"role": "assistant", "tool_call": tool_call})
+            history.append({"role": "tool", "name": tool_name, "content": result})
+        else:
+            return response["content"]
+    return "I could not complete the task in the step budget."'>Copy</button><code><span class="syn-keyword">def</span> agent_loop(user_message, tools, llm, max_steps=<span class="syn-number">5</span>):
+    history = [{<span class="syn-string">"role"</span>: <span class="syn-string">"user"</span>, <span class="syn-string">"content"</span>: user_message}]
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(max_steps):
+        response = llm(history, tools=tools)
+        tool_call = response.get(<span class="syn-string">"tool_call"</span>)
+        <span class="syn-keyword">if</span> tool_call:
+            tool_name = tool_call.get(<span class="syn-string">"name"</span>)
+            args = tool_call.get(<span class="syn-string">"arguments"</span>)
+            <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> isinstance(tool_name, str) <span class="syn-keyword">or</span> tool_name <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> tools:
+                history.append({<span class="syn-string">"role"</span>: <span class="syn-string">"assistant"</span>, <span class="syn-string">"tool_call"</span>: tool_call})
+                history.append({<span class="syn-string">"role"</span>: <span class="syn-string">"tool"</span>, <span class="syn-string">"name"</span>: str(tool_name), <span class="syn-string">"content"</span>: f<span class="syn-string">"error: unknown tool {tool_name!r}"</span>})
+                <span class="syn-keyword">continue</span>
+            <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> isinstance(args, dict):
+                history.append({<span class="syn-string">"role"</span>: <span class="syn-string">"assistant"</span>, <span class="syn-string">"tool_call"</span>: tool_call})
+                history.append({<span class="syn-string">"role"</span>: <span class="syn-string">"tool"</span>, <span class="syn-string">"name"</span>: tool_name, <span class="syn-string">"content"</span>: f<span class="syn-string">"error: arguments must be a dict, got {type(args).__name__}"</span>})
+                <span class="syn-keyword">continue</span>
+            fn = tools[tool_name]
+            result = fn(**args)
+            history.append({<span class="syn-string">"role"</span>: <span class="syn-string">"assistant"</span>, <span class="syn-string">"tool_call"</span>: tool_call})
+            history.append({<span class="syn-string">"role"</span>: <span class="syn-string">"tool"</span>, <span class="syn-string">"name"</span>: tool_name, <span class="syn-string">"content"</span>: result})
+        <span class="syn-keyword">else</span>:
+            <span class="syn-keyword">return</span> response[<span class="syn-string">"content"</span>]
+    <span class="syn-keyword">return</span> <span class="syn-string">"I could not complete the task in the step budget."</span></code></pre><p>3つのことを名付ける必要があります。ツールはLLMが呼び出せる関数です。ループは、LLMがツール呼び出しではなく最終回答を返すときに終了します。ステップ予算は、曖昧なタスクでの無限ループを防ぎます。</p><p>実際のプロダクションで追加される要素: 検索を優先したグラウンディング(LLM呼び出しの前に関連ドキュメントを注入する)、ガードレール(確認なしに破壊的な操作を拒否する)、観測可能性(すべてのステップをログに記録する)、評価(エージェントの動作が仕様どおりであることを自動的にチェックする)。</p><h3 id="step-5-hybrid-routing">ステップ5：ハイブリッドルーティング</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def hybrid_chat(user_input):
+    if is_destructive_action(user_input):
+        return structured_flow(user_input)
+
+    faq_answer = faq_respond(user_input, threshold=0.6)
+    if faq_answer:
+        return faq_answer
+
+    return agent_loop(user_input, tools, llm)
+
+
+def is_destructive_action(text):
+    danger_words = ["delete", "cancel", "charge", "refund", "transfer"]
+    return any(w in text.lower() for w in danger_words)'>Copy</button><code><span class="syn-keyword">def</span> hybrid_chat(user_input):
+    <span class="syn-keyword">if</span> is_destructive_action(user_input):
+        <span class="syn-keyword">return</span> structured_flow(user_input)
+
+    faq_answer = faq_respond(user_input, threshold=<span class="syn-number">0.6</span>)
+    <span class="syn-keyword">if</span> faq_answer:
+        <span class="syn-keyword">return</span> faq_answer
+
+    <span class="syn-keyword">return</span> agent_loop(user_input, tools, llm)
+
+
+<span class="syn-keyword">def</span> is_destructive_action(text):
+    danger_words = [<span class="syn-string">"delete"</span>, <span class="syn-string">"cancel"</span>, <span class="syn-string">"charge"</span>, <span class="syn-string">"refund"</span>, <span class="syn-string">"transfer"</span>]
+    <span class="syn-keyword">return</span> any(w <span class="syn-keyword">in</span> text.lower() <span class="syn-keyword">for</span> w <span class="syn-keyword">in</span> danger_words)</code></pre><p>パターン：破壊的な操作には決定的ルール、定型FAQには検索、それ以外にはLLMエージェント。これが2026年のカスタマーサポートシステムに搭載されるものです。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>2026年のスタック：</p><div class="table-wrap"><table><thead><tr><th>ケース</th><th>アーキテクチャ</th></tr></thead><tbody><tr><td>予約、支払い、認証</td><td>ルールベースのステートマシン＋スロットフィルリング</td></tr><tr><td>顧客サポートのFAQ（Customer support FAQs）</td><td>キュレーションされた回答に対する検索</td></tr><tr><td>オープンエンドのヘルプチャット</td><td>RAG + ツール呼び出しを備えたLLMエージェント</td></tr><tr><td>内部ツール／IDEアシスタント</td><td>ツール呼び出し（検索、読み取り、書き込み）を備えたLLMエージェント</td></tr><tr><td>コンパニオン／キャラクターチャットボット</td><td>ペルソナのシステムプロンプトと知識検索を用いた調整済みLLM</td></tr></tbody></table></div><p>本番では常にハイブリッドルーティングを使う。単一のアーキテクチャがすべてのリクエストにうまく対応するわけではない。ルーティング層自体は通常、小さな意図分類器である。</p><h2 id="failure-modes-that-still-ship" class="">それでも出荷される失敗モード</h2><ul><li><strong>確信的な捏造。</strong> LLM エージェントは、実際には行っていないアクションを完了したと主張する。緩和策：結果を検証し、ツール呼び出しをログし、ツールの成功した戻り値なしに LLM に何かを実行したと主張させない。</li><li><strong>Prompt injection（プロンプトインジェクション）</strong>. ユーザーがシステムプロンプトを上書きするテキストを挿入する。OWASP Top 10 for LLM Applications 2025 で LLM01 にランクされている。2つの種類: 直接インジェクション（チャットに貼り付け）と間接インジェクション（エージェントが読む文書、メール、ツール出力に隠されている）。</li></ul><p>攻撃率はシナリオによって異なる。フロンティアモデル一般のツール使用とコーディングのベンチマークでは、測定された成功率は約 0.5〜8.5% である。特定の高リスクな設定（AI コーディングエージェントへの適応的攻撃、脆弱なオーケストレーション）は約 84% に達した。生産環境の CVE には EchoLeak（CVE-2025-32711、CVSS 9.3）がある。これは、攻撃者が制御するメールによって引き起こされる Microsoft 365 Copilot のゼロクリックデータ持ち出しの脆弱性である。</p><p>緩和策：ループ全体でユーザー入力を信頼できないものとして扱う；ツール呼び出し前にサニタイズする；ツール出力をメインプロンプトから分離する；Plan-Verify-Execute（PVE）パターンを使い、エージェントが最初に計画し、実行前にその計画に対して各アクションを検証する（これによりツール結果が新たな未計画のアクションを注入するのを防ぐ）；破壊的なアクションにはユーザー確認を要求する；ツールのスコープに最小権限を適用する。</p><p>プロンプトエンジニアリングをどれだけ行っても、このリスクを完全には排除できない。外部の実行時防御層（LLM Guard、allowlist検証、意味的異常検知）が必要である。</p><ul><li><strong>スコープクリープ。</strong> ツール呼び出しが周辺的に関連する情報を返したため、エージェントがタスクから外れる。緩和策：ツール契約を狭くする。システムプロンプトを焦点化する。オフザタスク率の評価を追加する。</li><li><strong>無限ループ。</strong> エージェントが同じツールを呼び続けている。対策：ステップ予算、ツール呼び出しの重複排除、「進んでいるか」についての LLM ジャッジ。</li><li><strong>コンテキストウィンドウの枯渇。</strong> 長い会話は初期ターンをコンテキストから追い出す。対策: 古いターンを要約する、類似性で関連する過去のターンを取得する、または長コンテキストモデルを使う。</li></ul><h2 id="ship-it" class=" section-ship">送り出す</h2><p><code>outputs/skill-chatbot-architect.md</code> として保存する：</p><pre><span class="code-lang">markdown</span><button class="code-copy" data-code="---
+name: chatbot-architect
+description: Design a chatbot stack for a given use case.
+version: 1.0.0
+phase: 5
+lesson: 17
+tags: [nlp, agents, chatbot]
+---
+
+Given a product context (user need, compliance constraints, available tools, data volume), output:
+
+1. Architecture. Rule-based, retrieval, neural, LLM agent, or hybrid (specify which paths go where).
+2. LLM choice if applicable. Name the model family (Claude, GPT-4, Llama-3.1, Mixtral). Match to tool-use quality and cost.
+3. Grounding strategy. RAG sources, retrieval method (see lesson 14), tool contracts.
+4. Evaluation plan. Task success rate, tool-call correctness, off-task rate, hallucination rate on held-out dialogs.
+
+Refuse to recommend a pure-LLM agent for any destructive action (payments, account deletion, data modification) without a structured confirmation flow. Refuse to skip the prompt-injection audit if the agent has write access to anything.">Copy</button><code>---
+name: chatbot-architect
+description: Design a chatbot stack <span class="syn-keyword">for</span> a given use case.
+version: <span class="syn-number">1.0</span>.<span class="syn-number">0</span>
+phase: <span class="syn-number">5</span>
+lesson: <span class="syn-number">17</span>
+tags: [nlp, agents, chatbot]
+---
+
+Given a product context (user need, compliance constraints, available tools, data volume), output:
+
+<span class="syn-number">1</span>. Architecture. Rule-based, retrieval, neural, LLM agent, or hybrid (specify which paths go where).
+<span class="syn-number">2</span>. LLM choice <span class="syn-keyword">if</span> applicable. Name the model family (Claude, GPT-<span class="syn-number">4</span>, Llama-<span class="syn-number">3.1</span>, Mixtral). Match to tool-use quality and cost.
+<span class="syn-number">3</span>. Grounding strategy. RAG sources, retrieval method (see lesson <span class="syn-number">14</span>), tool contracts.
+<span class="syn-number">4</span>. Evaluation plan. Task success rate, tool-call correctness, off-task rate, hallucination rate on held-out dialogs.
+
+Refuse to recommend a pure-LLM agent <span class="syn-keyword">for</span> any destructive action (payments, account deletion, data modification) without a structured confirmation flow. Refuse to skip the prompt-injection audit <span class="syn-keyword">if</span> the agent has write access to anything.</code></pre><h2 id="exercises" class="">演習</h2><ol><li><strong>易しい.</strong> コーヒーショップの注文ボット向けに10パターンで上記のルールベースの応答を実装する。エッジケースをテストする：二重注文、変更、キャンセル、意図が不明。</li><li><strong>中程度。</strong> ハイブリッド FAQ + LLM フォールバックを構築する。SaaS 製品の 50 個の定型 FAQ エントリ、ドキュメントサイト上の検索を伴う LLM フォールバック。100 件の実際のサポート質問で拒否率と正確性を測定する。</li><li><strong>難易度: 高.</strong> 上記のエージェントループを3つのツール（search、read-user-data、send-email）で実装してください。プロンプトインジェクションの試行を含む50のテストシナリオで評価を実行します。off-task rate、failed task rate、インジェクションの成功有無を報告してください。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>意図</td><td class="col-says">ユーザーが求めるもの</td><td>カテゴリラベル（book_flight、reset_password）。ハンドラーにルーティングされる。</td></tr><tr><td>スロット</td><td class="col-says">情報の一部</td><td>ボットに必要なパラメータ（日付、目的地）。スロット充填は質問のシーケンスである。</td></tr><tr><td>RAG</td><td class="col-says">検索と生成</td><td>関連ドキュメントを検索し、次にLLMの回答を根拠づける。</td></tr><tr><td>ツール呼び出し</td><td class="col-says">関数の呼び出し</td><td>LLMが名前 + 引数を持つ構造化呼び出しを出力する。実行時がそれを実行し、結果を返す。</td></tr><tr><td>エージェントループ</td><td class="col-says">プラン、実行、検証</td><td>タスク完了までLLM呼び出しとツール呼び出しを交互に実行するコントローラ。</td></tr><tr><td>プロンプトインジェクション</td><td class="col-says">ユーザーがプロンプトを攻撃する</td><td>システムプロンプトを上書きしようとする悪意ある入力。</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://academic.oup.com/mind/article/LIX/236/433/986238" target="_blank" rel="noopener">Turing (1950). Computing Machinery and Intelligence</a> — 会話を分野のベンチマークにした論文。</li><li><a href="https://web.stanford.edu/class/cs124/p36-weizenabaum.pdf" target="_blank" rel="noopener">Weizenbaum（1966）。ELIZA — A Computer Program For the Study of Natural Language Communication</a> — 元のルールベースのチャットボット論文。</li><li><a href="https://doi.org/10.1016/0004-3702(71)90002-6" target="_blank" rel="noopener">Colby, Weber, Hilf (1971). Artificial Paranoia</a> — PARRY の affect-variable アーキテクチャ、最初のステートフルなチャットボット。</li><li><a href="https://arxiv.org/abs/2201.08239" target="_blank" rel="noopener">Thoppilan et al. (2022). LaMDA: Language Models for Dialog Applications</a> — Googleの比較的新しい神経対話型チャットボット論文で、LLMエージェントが主役になる直前のもの。</li><li><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">Yao et al. (2022). ReAct: Synergizing Reasoning and Acting in Language Models</a> — エージェントループのパターンに名前を付けた論文。</li><li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropicの効果的なエージェント構築ガイド</a> — 2026年でも依然として有効な2024年の本番ガイダンス。</li><li><a href="https://arxiv.org/abs/2302.12173" target="_blank" rel="noopener">Greshake et al. (2023). Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection</a> — プロンプトインジェクションの論文。</li><li><a href="https://genai.owasp.org/llmrisk/llm01-prompt-injection/" target="_blank" rel="noopener">OWASP Top 10 for LLM Applications 2025 — LLM01 Prompt Injection</a> — プロンプトインジェクションを最大のセキュリティ懸念としたランキング。</li><li><a href="https://aws.amazon.com/blogs/machine-learning/securing-amazon-bedrock-agents-a-guide-to-safeguarding-against-indirect-prompt-injections/" target="_blank" rel="noopener">AWS — 間接プロンプトインジェクションに対する Amazon Bedrock Agents の保護</a> — Plan-Verify-Execute やユーザー確認フローを含む、実践的なオーケストレーション層の防御。</li><li><a href="https://www.vectra.ai/topics/prompt-injection" target="_blank" rel="noopener">EchoLeak（CVE-2025-32711）</a> — 間接プロンプトインジェクションからの、ゼロクリックによるデータ持ち出しの典型的な CVE。書き込み権限を持つエージェントに実行時防御が必要な理由を示す参照事例。</li></ul><section class="lesson-diagrams"><h2 class="lesson-diagrams-head"><span>図</span><span class="lesson-diagrams-count">1 figure</span></h2><div class="lesson-diagrams-body"><figure><img src="../../../assets/img/static/phases/05-nlp-foundations-to-advanced/17-chatbots-rule-to-neural/assets/chatbot.svg" alt="chatbot diagram" loading="lazy"><figcaption>チャットボット（chatbot）</figcaption></figure></div></section>
+
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">ルールベースのチャットボットでスロット充填のステートマシンは何をしますか？</div><button type="button" class="quiz-opt">最も流暢な返答を選ぶ</button><button type="button" class="quiz-opt">ユーザーメッセージを埋め込みます</button><button type="button" class="quiz-opt">必要なパラメータ（日付、目的地、金額）のうちまだ欠けているものを追跡し、順番に尋ねます</button><button type="button" class="quiz-opt">皮肉を検出します</button><div class="quiz-exp">スロット充填は、タスクハンドラーに必要な構造化パラメータを反復的に収集します。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜ検索ベースのチャットはハルシネーションに強いのか？</div><button type="button" class="quiz-opt">BM25を使用する</button><button type="button" class="quiz-opt">埋め込み（embeddings）を使用する</button><button type="button" class="quiz-opt">すべてのクエリを拒否します</button><button type="button" class="quiz-opt">新しいテキストを生成するのではなく、キュレーションされたセットから定型応答を返す</button><div class="quiz-exp">検索は事前に書かれた回答を提示する。生成がないため、捏造されたコンテンツはない。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">check</span><div class="quiz-question">LLM エージェントループと単発の LLM 呼び出しを区別するのは何か？</div><button type="button" class="quiz-opt">モデルが最終回答を返すかステップ予算に達するまで、LLM呼び出しとツール呼び出しを交互に実行するコントローラー</button><button type="button" class="quiz-opt">ソフトマックスの使用</button><button type="button" class="quiz-opt">貪欲デコードの使用</button><button type="button" class="quiz-opt">より大きなコンテキストウィンドウ</button><div class="quiz-exp">エージェントは、ツール呼び出しと終了条件を備えた計画-実行-観察ループを追加する。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">check</span><div class="quiz-question">なぜハイブリッドルーティング（ルール + 検索 + LLMエージェント）が2026年の本番デフォルトなのか？</div><button type="button" class="quiz-opt">埋め込みを避ける</button><button type="button" class="quiz-opt">単一のアーキテクチャがすべてのリクエストにうまく対応するわけではありません。ルールは破壊的な操作を、検索（retrieval）はFAQを、エージェントは曖昧でオープンエンドなクエリを扱います</button><button type="button" class="quiz-opt">維持コストがより安価です</button><button type="button" class="quiz-opt">評価の必要性を削除します</button><div class="quiz-exp">ハイブリッドシステムは、危険な操作には決定論的なルールを使い、LLMエージェントはオープンエンドなクエリに温存します。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">check</span><div class="quiz-question">プロンプトインジェクションとは何か？</div><button type="button" class="quiz-opt">トークナイザ攻撃の一種</button><button type="button" class="quiz-opt">システムプロンプトを上書きしたり、エージェントの動作を乗っ取ろうとする、ユーザー提供（直接）またはドキュメント提供（間接）のテキスト</button><button type="button" class="quiz-opt">SQLインジェクションの変種のみ</button><button type="button" class="quiz-opt">埋め込みにトークンを注入すること</button><div class="quiz-exp">プロンプトインジェクションは、ユーザー入力やツール出力の信頼できないテキストを介して、エージェントの動作を書き換えます。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">OWASP Top 10（LLM Apps 2025）のうち、LLM01に分類されるリスクはどれか。</div><button type="button" class="quiz-opt">SQLインジェクション</button><button type="button" class="quiz-opt">壊れたアクセス制御</button><button type="button" class="quiz-opt">セキュアでないデシリアライズ</button><button type="button" class="quiz-opt">プロンプトインジェクション（直接と間接）</button><div class="quiz-exp">プロンプトインジェクションは OWASP LLM Apps Top 10（2025）の LLM01 です。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">計画と実行を分離することで間接的なプロンプトインジェクションを軽減する緩和パターンは何ですか？</div><button type="button" class="quiz-opt">Plan-Verify-Execute：エージェントはまず計画し、各アクションを計画に対して検証してから実行する。これにより、ツール出力が新しい未計画のアクションを注入することを防ぐ</button><button type="button" class="quiz-opt">より短いコンテキスト</button><button type="button" class="quiz-opt">温度を下げる</button><button type="button" class="quiz-opt">より大きなモデル</button><div class="quiz-exp">PVE は合意された計画に対して各ステップを確認するため、ツール出力から注入された命令は拒否される。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜ破壊的操作（支払いや削除）はLLMエージェントシステムでも構造化されたフローを通さなければならないのですか？</div><button type="button" class="quiz-opt">ツールは呼び出せません</button><button type="button" class="quiz-opt">ビームサーチは安全でない</button><button type="button" class="quiz-opt">確信に満ちた捏造、プロンプトインジェクション、スコープクリープにより、LLMを不可逆な副作用の唯一の判断者にはできない</button><button type="button" class="quiz-opt">LLMは遅いです</button><div class="quiz-exp">幻覚とインジェクションは、純粋なLLMエージェントによる不可逆なアクションを安全でなくする。決定論的な確認フローを要求する。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/05-nlp-foundations-to-advanced/16-text-generation-pre-transformer/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">Transformers以前のテキスト生成 — N-gram言語モデル</div></a><a class="pg-next" href="../../../phases/05-nlp-foundations-to-advanced/18-multilingual-nlp/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">マルチリンガルNLP</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

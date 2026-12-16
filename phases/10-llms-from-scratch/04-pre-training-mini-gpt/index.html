@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mini GPTのPre-Training（124Mパラメータ）｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/04-pre-training-mini-gpt/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="Mini GPTのPre-Training（124Mパラメータ）｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/04-pre-training-mini-gpt/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Mini GPTのPre-Training（124Mパラメータ）｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ10 ゼロから作るLLM", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/"}, {"@type": "ListItem", "position": 3, "name": "Mini GPTのPre-Training（124Mパラメータ）", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/04-pre-training-mini-gpt/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "Mini GPTのPre-Training（124Mパラメータ）", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/04-pre-training-mini-gpt/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item active" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><div class="nav-lessons"><a href="../../../phases/10-llms-from-scratch/01-tokenizers/index.html">01 トークナイザー: BPE、WordPiece、SentencePiece</a><a href="../../../phases/10-llms-from-scratch/02-building-a-tokenizer/index.html">02 トークナイザーをゼロから構築する</a><a href="../../../phases/10-llms-from-scratch/03-data-pipelines/index.html">03 事前学習のためのデータパイプライン</a><a class="active" href="../../../phases/10-llms-from-scratch/04-pre-training-mini-gpt/index.html">04 Mini GPTのPre-Training（124Mパラメータ）</a><a href="../../../phases/10-llms-from-scratch/05-scaling-distributed/index.html">05 スケール：分散学習、FSDP、DeepSpeed</a><a href="../../../phases/10-llms-from-scratch/06-instruction-tuning-sft/index.html">06 指示チューニング（SFT）</a><a href="../../../phases/10-llms-from-scratch/07-rlhf/index.html">07 RLHF: 報酬モデル + PPO</a><a href="../../../phases/10-llms-from-scratch/08-dpo/index.html">08 DPO：直接選好最適化（Direct Preference Optimization）</a><a href="../../../phases/10-llms-from-scratch/09-constitutional-ai-self-improvement/index.html">09 憲法的AIと自己改善</a><a href="../../../phases/10-llms-from-scratch/10-evaluation/index.html">10 評価：ベンチマーク、Eval、LM ハーネス</a><a href="../../../phases/10-llms-from-scratch/11-quantization/index.html">11 量子化: モデルを収める</a><a href="../../../phases/10-llms-from-scratch/12-inference-optimization/index.html">12 推論の最適化</a><a href="../../../phases/10-llms-from-scratch/13-building-complete-llm-pipeline/index.html">13 完全なLLMパイプラインの構築</a><a href="../../../phases/10-llms-from-scratch/14-open-models-architecture-walkthroughs/index.html">14 Open Models: Architecture Walkthroughs</a><a href="../../../phases/10-llms-from-scratch/15-speculative-decoding-eagle3/index.html">15 投機的デコーディングとEAGLE-3</a><a href="../../../phases/10-llms-from-scratch/16-differential-attention-v2/index.html">16 Differential Attention（V2）</a><a href="../../../phases/10-llms-from-scratch/17-native-sparse-attention/index.html">17 ネイティブSparse Attention（DeepSeek NSA）</a><a href="../../../phases/10-llms-from-scratch/18-multi-token-prediction/index.html">18 マルチトークン予測（MTP）</a><a href="../../../phases/10-llms-from-scratch/19-dualpipe-parallelism/index.html">19 DualPipe 並列化</a><a href="../../../phases/10-llms-from-scratch/20-deepseek-v3-walkthrough/index.html">20 DeepSeek-V3アーキテクチャのウォークスルー</a><a href="../../../phases/10-llms-from-scratch/21-jamba-hybrid-ssm-transformer/index.html">21 Jamba — ハイブリッドSSM-Transformer</a><a href="../../../phases/10-llms-from-scratch/22-async-hogwild-inference/index.html">22 非同期と Hogwild! 推論</a><a href="../../../phases/10-llms-from-scratch/25-speculative-decoding/index.html">25 投機的デコーディングとEAGLE</a><a href="../../../phases/10-llms-from-scratch/34-gradient-checkpointing/index.html">34 勾配チェックポイントとアクティベーション再計算</a><a href="../../../phases/10-llms-from-scratch/35-training-resource-budgeting/index.html">35 学習リソースの予算化：FLOPs、メモリ、ウォールクロック</a><a href="../../../phases/10-llms-from-scratch/36-web-corpus-cleaning-pipeline/index.html">36 Web Corpus Cleaning: Filtering, Deduplication, and Mixing</a></div><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/10-llms-from-scratch/index.html">10 ゼロから作るLLM</a><span>/</span><span>Mini GPTのPre-Training（124Mパラメータ）</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">Mini GPTのPre-Training（124Mパラメータ）</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約 120 分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python (numpy 使用)</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 10, Lessons 01-03 (Tokenizers, Building a Tokenizer, Data Pipelines)</span></div>
+</header>
+<article class="content">
+<div class="motto">GPT-2 Smallは1億2400万個のパラメータを持ちます。Transformerレイヤー12層、 attentionヘッド12個、埋め込み次元768です。単一のGPUで数時間でスクラッチから学習できます。ほとんどの人はそうしません。事前学習済みチェックポイントを使います。しかし自分で学習しなければ、製品を構築しているモデル内部で何が起きているかを実際には理解したことにはなりません。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>完全なGPT-2アーキテクチャ（1億2400万パラメータ）をゼロから実装する：トークン埋め込み、位置埋め込み、Transformerブロック、言語モデルヘッド</li><li>次トークン予測とクロスエントロピー損失を使ってテキストコーパス上でGPTモデルを訓練する</li><li>温度サンプリングと top-k/top-p フィルタリングを用いた自己回帰テキスト生成を実装する</li><li>学習損失曲線を監視し、モデルが一貫した言語パターンを学習することを検証する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">トランスフォーマーが何かを知っています。図も読んだことがあります。「attention is all you need」を暗唱でき、ホワイトボードに「Multi-Head Attention」と書いた箱を描くことができます。</p><p>それらはすべて、モデルがテキストを生成したときに何が起きるかを理解する意味ではない。</p><p>GPT-2 Smallには124,438,272個のパラメータがあります（重みタイイングあり）。そのすべてが学習ループを実行して設定されました。順伝播、損失計算、逆伝播、重み更新です。トランスフォーマーブロックが12個。各ブロックに12個の注意ヘッド。768次元の埋め込み空間。50,257トークンの語彙。モデルがトークンを生成するたび、1億2400万個のパラメータすべてが、単一の行列乗算チェーンに参加し、トークンIDの列から次のトークンの確率分布を生成します。</p><p>これを自分で作ったことがない場合、ブラックボックスで作業しています。API は使えます。ファインチューニングもできます。しかし、何か問題が起きたとき――モデルがハルシネーションする場合、繰り返す場合、指示に従うのを拒否する場合――<em>なぜ</em>についてのメンタルモデルがありません。</p><p>このレッスンは GPT-2 Small をゼロから構築します。PyTorch ではなく numpy で。すべての行列積が可視です。すべての勾配があなたのコードで計算されます。1億2400万の数字がどうやって次の単語を予測するために conspire するかを正確に目にすることになります。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-gpt-architecture">GPTアーキテクチャ</h3><p>GPTは自己回帰言語モデルです。「自己回帰」とは、各トークンが先行するすべてのトークンに条件付けられながら、1トークンずつ生成することを意味します。アーキテクチャはTransformerデコーダブロックの積み重ねです。</p><p>ここに、トークンIDから次のトークン確率までの完全な計算グラフがあります:</p><ol><li>トークンIDが入ります。形状：(batch_size, seq_len)。</li><li>トークン埋め込みの参照。各IDは768次元のベクトルに対応する。形状: (batch_size, seq_len, 768)。</li><li>位置埋め込みのルックアップ。各位置（0、1、2、...）は768次元のベクトルに対応する。形状は同じ。</li><li>トークン埋め込み＋位置埋め込みを追加する。</li><li>12個のTransformerブロックに渡す。</li><li>最終層の正規化。</li><li>語彙サイズへの線形射影。形状：(batch_size, seq_len, vocab_size)。</li><li>確率を得るためにソフトマックスします。</li></ol><p>それがモデル全体だ。畳み込みもない。再帰もない。埋め込み、アテンション、フィードフォワードネットワーク、層正規化が 12 層積み重ねられているだけだ。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph TD
+    A["Token IDs\n(batch, seq_len)"] --&gt; B["Token Embeddings\n(batch, seq_len, 768)"]
+    A --&gt; C["Position Embeddings\n(batch, seq_len, 768)"]
+    B --&gt; D["Add"]
+    C --&gt; D
+    D --&gt; E["Transformer Block 1"]
+    E --&gt; F["Transformer Block 2"]
+    F --&gt; G["..."]
+    G --&gt; H["Transformer Block 12"]
+    H --&gt; I["Layer Norm"]
+    I --&gt; J["Linear Head\n(768 -&gt; 50257)"]
+    J --&gt; K["Softmax\nNext-token probabilities"]
+
+    style A fill:#1a1a2e,stroke:#e94560,color:#fff
+    style B fill:#1a1a2e,stroke:#0f3460,color:#fff
+    style C fill:#1a1a2e,stroke:#0f3460,color:#fff
+    style D fill:#1a1a2e,stroke:#16213e,color:#fff
+    style E fill:#1a1a2e,stroke:#e94560,color:#fff
+    style F fill:#1a1a2e,stroke:#e94560,color:#fff
+    style H fill:#1a1a2e,stroke:#e94560,color:#fff
+    style I fill:#1a1a2e,stroke:#16213e,color:#fff
+    style J fill:#1a1a2e,stroke:#0f3460,color:#fff
+    style K fill:#1a1a2e,stroke:#51cf66,color:#fff</div></div></div></details><h3 id="the-transformer-block">Transformer ブロック</h3><p>12のブロックそれぞれは同じパターンに従います。プリノルムアーキテクチャ（GPT-2はプリノルムを使い、元のトランスフォーマーのようなポストノルムではありません）：</p><ol><li>LayerNorm</li><li>マルチヘッド自己アテンション</li><li>残差接続（入力を足し戻す）</li><li>LayerNorm</li><li>フィードフォワードネットワーク（MLP）</li><li>残差接続（入力を足し戻す）</li></ol><p>残差接続は重要です。それがないと、バックプロパゲーション中にブロック 1 に到達するまでに勾配が消失します。あると、勾配は「スキップ」経路を通じて損失から任意の層へ直接流せます。これが、12、32、あるいは 96 個のブロックを積み重ねられる理由です（GPT-4 は 120 個を使うという噂があります）。</p><h3 id="attention-the-core-mechanism">Attention: The Core Mechanism</h3><p>自己注意により、各トークンはすべての前のトークンを見て、それぞれにどれだけ注意を向けるかを決められます。ここに数学があります。</p><p>各トークン位置について、入力から3つのベクトルを計算します：</p><ul><li><strong>クエリ（Q）</strong>: 「何を探しているのですか？」</li><li><strong>Key (K)</strong>: 「何を保持しているか？」</li><li><strong>価値（V）</strong>：「私が持ち運んでいる情報は何か？」</li></ul><pre><button class="code-copy" data-code="Q = input @ W_q    (768 -&gt; 768)
+K = input @ W_k    (768 -&gt; 768)
+V = input @ W_v    (768 -&gt; 768)
+
+attention_scores = Q @ K^T / sqrt(d_k)
+attention_scores = mask(attention_scores)   # causal mask: -inf for future positions
+attention_weights = softmax(attention_scores)
+output = attention_weights @ V">Copy</button><code>Q = input @ W_q    (<span class="syn-number">768</span> -&gt; <span class="syn-number">768</span>)
+K = input @ W_k    (<span class="syn-number">768</span> -&gt; <span class="syn-number">768</span>)
+V = input @ W_v    (<span class="syn-number">768</span> -&gt; <span class="syn-number">768</span>)
+
+attention_scores = Q @ K^T / sqrt(d_k)
+attention_scores = mask(attention_scores)   <span class="syn-comment"># causal mask: -inf for future positions</span>
+attention_weights = softmax(attention_scores)
+output = attention_weights @ V</code></pre><p>因果マスクが GPT を自己回帰的にする仕組みです。位置5は位置0〜5にはアテンションできますが、6、7、8などにはできません。これにより、学習中に未来のトークンを見て「ずる」することを防ぎます。</p><p><strong>マルチヘッドアテンション</strong>は、768次元の空間を64次元ずつの12ヘッドに分割します。各ヘッドは異なるアテンションパターンを学習します。1つのヘッドは統語的関係（主語-動詞の一致）を追跡するかもしれません。別のヘッドは意味的類似（同義語）を追跡するかもしれません。別のヘッドは位置的な近さ（近い単語）を追跡するかもしれません。12のすべてのヘッドからの出力は連結され、768次元に射影し直されます。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph LR
+    subgraph MultiHead["Multi-Head Attention (12 heads)"]
+        direction TB
+        I["Input (768)"] --&gt; S1["Split into 12 heads"]
+        S1 --&gt; H1["Head 1\n(64 dims)"]
+        S1 --&gt; H2["Head 2\n(64 dims)"]
+        S1 --&gt; H3["..."]
+        S1 --&gt; H12["Head 12\n(64 dims)"]
+        H1 --&gt; C["Concat (768)"]
+        H2 --&gt; C
+        H3 --&gt; C
+        H12 --&gt; C
+        C --&gt; O["Output Projection\n(768 -&gt; 768)"]
+    end
+
+    subgraph SingleHead["Each Head Computes"]
+        direction TB
+        Q["Q = X @ W_q"] --&gt; A["scores = Q @ K^T / 8"]
+        K["K = X @ W_k"] --&gt; A
+        A --&gt; M["Apply causal mask"]
+        M --&gt; SM["Softmax"]
+        SM --&gt; MUL["weights @ V"]
+        V["V = X @ W_v"] --&gt; MUL
+    end
+
+    style I fill:#1a1a2e,stroke:#e94560,color:#fff
+    style O fill:#1a1a2e,stroke:#e94560,color:#fff
+    style Q fill:#1a1a2e,stroke:#0f3460,color:#fff
+    style K fill:#1a1a2e,stroke:#0f3460,color:#fff
+    style V fill:#1a1a2e,stroke:#0f3460,color:#fff</div></div></div></details><p><span class="math-inline" data-math="inline">\sqrt{d_k}</span> で割る -- <span class="math-inline" data-math="inline">\sqrt{64} = 8</span> -- はスケーリングです。これがないと、高次元ベクトルでは内積が大きくなりすぎ、softmax が勾配がほぼゼロになる領域へ押し出されます。これは元の「Attention Is All You Need」論文における重要な洞察の1つでした。</p><h3 id="kv-cache-why-inference-is-fast">KVキャッシュ：なぜ推論が速いのか</h3><p>訓練中、シーケンス全体を一度に処理する。推論中、1 トークンずつ生成する。最適化がないと、トークン <span class="math-inline" data-math="inline">N</span> を生成するには、<span class="math-inline" data-math="inline">N-1</span> 個の前のトークンすべての注意を再計算する必要がある。これは生成トークンあたり <span class="math-inline" data-math="inline">O(N^2)</span>、長さ <span class="math-inline" data-math="inline">N</span> のシーケンス全体では合計 <span class="math-inline" data-math="inline">O(N^3)</span> である。</p><p>KVキャッシュがこれを解決する。各トークンについてKとVを計算した後、それらを保存する。トークン<span class="math-inline" data-math="inline">N+1</span>を生成するとき、新しいトークンについてQだけを計算し、以前のすべてのトークンからキャッシュされたKとVを検索するだけでよい。これによりKとVの計算のトークンあたりコストが<span class="math-inline" data-math="inline">O(N)</span>から<span class="math-inline" data-math="inline">O(1)</span>に減る。注意スコアの計算は、以前のすべての位置に注意を向けるため依然として<span class="math-inline" data-math="inline">O(N)</span>だが、入力に対する冗長な行列積を避けられる。</p><p>12 層、12 ヘッドの GPT-2 では、KV キャッシュは 2 (K + V) x 12 層 x 12 ヘッド x 64 次元 = 1 トークンあたり 18,432 値を保存します。1024 トークンのシーケンスでは、FP32 で約 75MB です。128 層の Llama 3 405B では、単一シーケンスの KV キャッシュが 10GB を超えることがあります。これが長文脈推論がメモリ律速である理由です。</p><h3 id="prefill-vs-decode-two-phases-of-inference">プリフィル vs デコード：推論の2つのフェーズ</h3><p>LLM にプロンプトを送ると、推論は 2 つの異なるフェーズで行われます。</p><p><strong>Prefill</strong> はプロンプト全体を並列に処理する。すべてのトークンが既知なので、モデルは全位置の注意（attention）を同時に計算できる。このフェーズは計算律速 — GPU が行列積を最大スループットで実行している。A100 で 1000 トークンのプロンプトの場合、Prefill はおよそ 20〜50ms。</p><p><strong>デコード</strong> はトークンを 1 つずつ生成します。新しいトークンは以前のすべてのトークンに依存します。このフェーズはメモリ律速です。ボトルネックは、行列計算そのものではなく、モデル重みと KV キャッシュを GPU メモリから読み込むことです。GPU のコアはメモリ読み込みを待つ間にほぼアイドルです。GPT-2 では、行列積に必要な FLOPs がいくつであっても、メモリ帯域が制約なので、各デコードステップのおおよその時間は同じです。</p><p>この区別は本番システムにとって重要です。プリフィル処理速度は GPU 計算（FLOPS が多いほどプリフィルが速い）に比例します。デコード処理速度はメモリ帯域（メモリが速いほどデコードが速い）に比例します。NVIDIA の H100 が A100 に対してメモリ帯域の改善に焦点を当てたのは、まさにトークン生成を直接速めるからです。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">graph LR
+    subgraph Prefill["Phase 1: Prefill"]
+        direction TB
+        P1["Full prompt\n(all tokens known)"]
+        P2["Parallel computation\n(compute-bound)"]
+        P3["Builds KV Cache"]
+        P1 --&gt; P2 --&gt; P3
+    end
+
+    subgraph Decode["Phase 2: Decode"]
+        direction TB
+        D1["Generate token N"]
+        D2["Read KV Cache\n(memory-bound)"]
+        D3["Append to KV Cache"]
+        D4["Generate token N+1"]
+        D1 --&gt; D2 --&gt; D3 --&gt; D4
+        D4 -.-&gt;|repeat| D1
+    end
+
+    Prefill --&gt; Decode
+
+    style P1 fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style P2 fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style P3 fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style D1 fill:#1a1a2e,stroke:#e94560,color:#fff
+    style D2 fill:#1a1a2e,stroke:#e94560,color:#fff
+    style D3 fill:#1a1a2e,stroke:#e94560,color:#fff
+    style D4 fill:#1a1a2e,stroke:#e94560,color:#fff</div></div></div></details><h3 id="the-training-loop">トレーニングループ</h3><p>LLMの学習は次のトークン予測です。トークン [0, 1, 2, ..., N-1] が与えられたとき、トークン [1, 2, 3, ..., N] を予測します。損失関数は、モデルの予測確率分布と実際の次のトークンとの間の交差エントロピーです。</p><p>1つのトレーニングステップ:</p><ol><li><strong>フォワードパス</strong>: バッチを 12 個のブロックすべてに通します。各位置のロジット（softmax 前のスコア）を取得します。</li><li><strong>計算損失</strong>：ロジットとターゲット トークン（1 位置ずらした入力）の間のクロスエントロピー。</li><li><strong>逆伝播パス</strong>：逆伝播を用いて124Mのすべてのパラメータの勾配を計算する。</li><li><strong>オプティマイザステップ</strong>: 重みを更新します。GPT-2は学習率のウォームアップとコサイン減衰付きのAdamを使います。</li></ol><p>学習率スケジュールは、思っている以上に重要です。GPT-2は最初の2,000ステップで0からピーク学習率までウォームアップし、その後コサイン曲線に従って減衰します。高い学習率で始めるとモデルは発散します。高い学習率を一定に保つと、学習後半に振動が起きます。ウォームアップ後に減衰するパターンは、主要なLLMのすべてが使っています。</p><h3 id="gpt-2-small-the-numbers">GPT-2 Small：数値</h3><div class="table-wrap"><table><thead><tr><th>コンポーネント</th><th>形状</th><th>パラメータ</th></tr></thead><tbody><tr><td>トークン埋め込み</td><td>(50257, 768)</td><td>38,597,376</td></tr><tr><td>位置埋め込み</td><td>(1024, 768)</td><td>786,432</td></tr><tr><td>ブロックごとのアテンション（<span class="math-inline" data-math="inline">W_q, W_k, W_v, W_{\text{out}}</span>）</td><td>4 x (768, 768)</td><td>2,359,296</td></tr><tr><td>ブロックごとのFFN（up + down）</td><td>(768, 3072) + (3072, 768)</td><td>4,718,592</td></tr><tr><td>ブロックごとのLayerNorm（2x）</td><td>2 x 768 x 2</td><td>3,072</td></tr><tr><td>最終LayerNorm</td><td>768 x 2</td><td>1,536</td></tr><tr><td><strong>ブロックあたりの合計</strong></td><td></td><td><strong>7,080,960</strong></td></tr><tr><td><strong>合計（12ブロック）</strong></td><td></td><td><strong>85,054,464 + 39,383,808 = 124,438,272</strong></td></tr></tbody></table></div><p>出力射影（ロジットヘッド）はトークン埋め込み行列と重みを共有します。これを重み共有（weight tying）と呼び、パラメータ数を38M減らし、入力と出力に同じ表現空間を使うことをモデルに強制するため性能を向上させます。</p><h2 id="build-it" class=" section-build">構築する</h2><div class="lesson-figure" data-figure='iso-machine {"machine":"mini-gpt"}'><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">iso-machine {"machine":"mini-gpt"}</span><span class="figure-note">静的ビルドでは省略されたインタラクティブな図</span></figcaption></figure></div><h3 id="step-1-embedding-layer">ステップ 1: 埋め込み層（Embedding Layer）</h3><p>トークン埋め込みは50,257個の可能なトークンのそれぞれを768次元のベクトルに対応付ける。位置埋め込みは、各トークンが系列のどこに位置するかに関する情報を追加する。この2つは加算される。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import numpy as np
+
+class Embedding:
+    def __init__(self, vocab_size, embed_dim, max_seq_len):
+        self.token_embed = np.random.randn(vocab_size, embed_dim) * 0.02
+        self.pos_embed = np.random.randn(max_seq_len, embed_dim) * 0.02
+
+    def forward(self, token_ids):
+        seq_len = token_ids.shape[-1]
+        tok_emb = self.token_embed[token_ids]
+        pos_emb = self.pos_embed[:seq_len]
+        return tok_emb + pos_emb">Copy</button><code><span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+
+<span class="syn-keyword">class</span> Embedding:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, vocab_size, embed_dim, max_seq_len):
+        <span class="syn-keyword">self</span>.token_embed = np.random.randn(vocab_size, embed_dim) * <span class="syn-number">0.02</span>
+        <span class="syn-keyword">self</span>.pos_embed = np.random.randn(max_seq_len, embed_dim) * <span class="syn-number">0.02</span>
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, token_ids):
+        seq_len = token_ids.shape[-<span class="syn-number">1</span>]
+        tok_emb = <span class="syn-keyword">self</span>.token_embed[token_ids]
+        pos_emb = <span class="syn-keyword">self</span>.pos_embed[:seq_len]
+        <span class="syn-keyword">return</span> tok_emb + pos_emb</code></pre><p>初期化の標準偏差 0.02 は GPT-2 論文に由来します。大きすぎると、初期のフォワードパスで極端な値が生じて学習が不安定になります。小さすぎると、初期出力がすべての入力でほぼ同一になり、初期の勾配信号が役に立たなくなります。</p><h3 id="step-2-self-attention-with-causal-mask">ステップ2: 因果マスク付き自己Attention</h3><p>まずシングルヘッドの注意。因果マスクは softmax の前に未来の位置をマイナス無限大に設定し、各位置が自分自身とより前の位置にのみ注意できることを保証します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def attention(Q, K, V, mask=None):
+    d_k = Q.shape[-1]
+    scores = Q @ K.transpose(0, -1, -2 if Q.ndim == 4 else 1) / np.sqrt(d_k)
+    if mask is not None:
+        scores = scores + mask
+    weights = np.exp(scores - scores.max(axis=-1, keepdims=True))
+    weights = weights / weights.sum(axis=-1, keepdims=True)
+    return weights @ V">Copy</button><code><span class="syn-keyword">def</span> attention(Q, K, V, mask=<span class="syn-keyword">None</span>):
+    d_k = Q.shape[-<span class="syn-number">1</span>]
+    scores = Q @ K.transpose(<span class="syn-number">0</span>, -<span class="syn-number">1</span>, -<span class="syn-number">2</span> <span class="syn-keyword">if</span> Q.ndim == <span class="syn-number">4</span> <span class="syn-keyword">else</span> <span class="syn-number">1</span>) / np.sqrt(d_k)
+    <span class="syn-keyword">if</span> mask <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span>:
+        scores = scores + mask
+    weights = np.exp(scores - scores.max(axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>))
+    weights = weights / weights.sum(axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+    <span class="syn-keyword">return</span> weights @ V</code></pre><p>ソフトマックスの実装は、指数を取る前に最大値を差し引きます。これがないと、exp(large_number)が無限にオーバーフローします。これは出力を変えない数値安定化のトリックです。任意の定数<span class="math-inline" data-math="inline">c</span>について<span class="math-inline" data-math="inline">\mathop{\mathrm{softmax}}(x - c) = \mathop{\mathrm{softmax}}(x)</span>が成り立つからです。</p><h3 id="step-3-multi-head-attention">ステップ3：マルチヘッドアテンション</h3><p>768 次元の入力を 64 次元ずつ 12 個のヘッドに分割する。各ヘッドは独立にアテンションを計算する。結果を連結し、768 次元に射影し直す。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class MultiHeadAttention:
+    def __init__(self, embed_dim, num_heads):
+        self.num_heads = num_heads
+        self.head_dim = embed_dim // num_heads
+        self.W_q = np.random.randn(embed_dim, embed_dim) * 0.02
+        self.W_k = np.random.randn(embed_dim, embed_dim) * 0.02
+        self.W_v = np.random.randn(embed_dim, embed_dim) * 0.02
+        self.W_out = np.random.randn(embed_dim, embed_dim) * 0.02
+
+    def forward(self, x, mask=None):
+        batch, seq_len, d = x.shape
+        Q = (x @ self.W_q).reshape(batch, seq_len, self.num_heads, self.head_dim).transpose(0, 2, 1, 3)
+        K = (x @ self.W_k).reshape(batch, seq_len, self.num_heads, self.head_dim).transpose(0, 2, 1, 3)
+        V = (x @ self.W_v).reshape(batch, seq_len, self.num_heads, self.head_dim).transpose(0, 2, 1, 3)
+
+        scores = Q @ K.transpose(0, 1, 3, 2) / np.sqrt(self.head_dim)
+        if mask is not None:
+            scores = scores + mask
+        weights = np.exp(scores - scores.max(axis=-1, keepdims=True))
+        weights = weights / weights.sum(axis=-1, keepdims=True)
+        attn_out = weights @ V
+
+        attn_out = attn_out.transpose(0, 2, 1, 3).reshape(batch, seq_len, d)
+        return attn_out @ self.W_out">Copy</button><code><span class="syn-keyword">class</span> MultiHeadAttention:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, embed_dim, num_heads):
+        <span class="syn-keyword">self</span>.num_heads = num_heads
+        <span class="syn-keyword">self</span>.head_dim = embed_dim // num_heads
+        <span class="syn-keyword">self</span>.W_q = np.random.randn(embed_dim, embed_dim) * <span class="syn-number">0.02</span>
+        <span class="syn-keyword">self</span>.W_k = np.random.randn(embed_dim, embed_dim) * <span class="syn-number">0.02</span>
+        <span class="syn-keyword">self</span>.W_v = np.random.randn(embed_dim, embed_dim) * <span class="syn-number">0.02</span>
+        <span class="syn-keyword">self</span>.W_out = np.random.randn(embed_dim, embed_dim) * <span class="syn-number">0.02</span>
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x, mask=<span class="syn-keyword">None</span>):
+        batch, seq_len, d = x.shape
+        Q = (x @ <span class="syn-keyword">self</span>.W_q).reshape(batch, seq_len, <span class="syn-keyword">self</span>.num_heads, <span class="syn-keyword">self</span>.head_dim).transpose(<span class="syn-number">0</span>, <span class="syn-number">2</span>, <span class="syn-number">1</span>, <span class="syn-number">3</span>)
+        K = (x @ <span class="syn-keyword">self</span>.W_k).reshape(batch, seq_len, <span class="syn-keyword">self</span>.num_heads, <span class="syn-keyword">self</span>.head_dim).transpose(<span class="syn-number">0</span>, <span class="syn-number">2</span>, <span class="syn-number">1</span>, <span class="syn-number">3</span>)
+        V = (x @ <span class="syn-keyword">self</span>.W_v).reshape(batch, seq_len, <span class="syn-keyword">self</span>.num_heads, <span class="syn-keyword">self</span>.head_dim).transpose(<span class="syn-number">0</span>, <span class="syn-number">2</span>, <span class="syn-number">1</span>, <span class="syn-number">3</span>)
+
+        scores = Q @ K.transpose(<span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">3</span>, <span class="syn-number">2</span>) / np.sqrt(<span class="syn-keyword">self</span>.head_dim)
+        <span class="syn-keyword">if</span> mask <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span>:
+            scores = scores + mask
+        weights = np.exp(scores - scores.max(axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>))
+        weights = weights / weights.sum(axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+        attn_out = weights @ V
+
+        attn_out = attn_out.transpose(<span class="syn-number">0</span>, <span class="syn-number">2</span>, <span class="syn-number">1</span>, <span class="syn-number">3</span>).reshape(batch, seq_len, d)
+        <span class="syn-keyword">return</span> attn_out @ <span class="syn-keyword">self</span>.W_out</code></pre><p>reshape-transpose-reshape の舞踏が、マルチヘッドアテンションで最も混乱する部分です。次に何が起きるか: (batch, seq_len, 768) テンソルは (batch, seq_len, 12, 64) になり、次に (batch, 12, seq_len, 64) になります。ここで 12 つのヘッドそれぞれが、(seq_len, 64) 行列をアテンションに使えます。アテンション後、プロセスを逆にします: (batch, 12, seq_len, 64) は (batch, seq_len, 12, 64) になり、次に (batch, seq_len, 768) になります。</p><h3 id="step-4-transformer-block">ステップ4: トランスフォーマーブロック</h3><p>1つの完全なトランスフォーマーブロック: LayerNorm、残差付きマルチヘッドアテンション、LayerNorm、残差付きフィードフォワード。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class LayerNorm:
+    def __init__(self, dim, eps=1e-5):
+        self.gamma = np.ones(dim)
+        self.beta = np.zeros(dim)
+        self.eps = eps
+
+    def forward(self, x):
+        mean = x.mean(axis=-1, keepdims=True)
+        var = x.var(axis=-1, keepdims=True)
+        return self.gamma * (x - mean) / np.sqrt(var + self.eps) + self.beta
+
+
+class FeedForward:
+    def __init__(self, embed_dim, ff_dim):
+        self.W1 = np.random.randn(embed_dim, ff_dim) * 0.02
+        self.b1 = np.zeros(ff_dim)
+        self.W2 = np.random.randn(ff_dim, embed_dim) * 0.02
+        self.b2 = np.zeros(embed_dim)
+
+    def forward(self, x):
+        h = x @ self.W1 + self.b1
+        h = np.maximum(0, h)  # GELU approximation: ReLU for simplicity
+        return h @ self.W2 + self.b2
+
+
+class TransformerBlock:
+    def __init__(self, embed_dim, num_heads, ff_dim):
+        self.ln1 = LayerNorm(embed_dim)
+        self.attn = MultiHeadAttention(embed_dim, num_heads)
+        self.ln2 = LayerNorm(embed_dim)
+        self.ffn = FeedForward(embed_dim, ff_dim)
+
+    def forward(self, x, mask=None):
+        x = x + self.attn.forward(self.ln1.forward(x), mask)
+        x = x + self.ffn.forward(self.ln2.forward(x))
+        return x">Copy</button><code><span class="syn-keyword">class</span> LayerNorm:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, dim, eps=1e-<span class="syn-number">5</span>):
+        <span class="syn-keyword">self</span>.gamma = np.ones(dim)
+        <span class="syn-keyword">self</span>.beta = np.zeros(dim)
+        <span class="syn-keyword">self</span>.eps = eps
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        mean = x.mean(axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+        var = x.var(axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.gamma * (x - mean) / np.sqrt(var + <span class="syn-keyword">self</span>.eps) + <span class="syn-keyword">self</span>.beta
+
+
+<span class="syn-keyword">class</span> FeedForward:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, embed_dim, ff_dim):
+        <span class="syn-keyword">self</span>.W1 = np.random.randn(embed_dim, ff_dim) * <span class="syn-number">0.02</span>
+        <span class="syn-keyword">self</span>.b1 = np.zeros(ff_dim)
+        <span class="syn-keyword">self</span>.W2 = np.random.randn(ff_dim, embed_dim) * <span class="syn-number">0.02</span>
+        <span class="syn-keyword">self</span>.b2 = np.zeros(embed_dim)
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        h = x @ <span class="syn-keyword">self</span>.W1 + <span class="syn-keyword">self</span>.b1
+        h = np.maximum(<span class="syn-number">0</span>, h)  <span class="syn-comment"># GELU approximation: ReLU for simplicity</span>
+        <span class="syn-keyword">return</span> h @ <span class="syn-keyword">self</span>.W2 + <span class="syn-keyword">self</span>.b2
+
+
+<span class="syn-keyword">class</span> TransformerBlock:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, embed_dim, num_heads, ff_dim):
+        <span class="syn-keyword">self</span>.ln1 = LayerNorm(embed_dim)
+        <span class="syn-keyword">self</span>.attn = MultiHeadAttention(embed_dim, num_heads)
+        <span class="syn-keyword">self</span>.ln2 = LayerNorm(embed_dim)
+        <span class="syn-keyword">self</span>.ffn = FeedForward(embed_dim, ff_dim)
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x, mask=<span class="syn-keyword">None</span>):
+        x = x + <span class="syn-keyword">self</span>.attn.forward(<span class="syn-keyword">self</span>.ln1.forward(x), mask)
+        x = x + <span class="syn-keyword">self</span>.ffn.forward(<span class="syn-keyword">self</span>.ln2.forward(x))
+        <span class="syn-keyword">return</span> x</code></pre><p>フィードフォワードネットワークは 768 次元の入力を 3,072 次元(4倍)に拡張し、非線形性を適用してから 768 に射影し戻す。この拡張・収縮パターンは、各位置でモデルに「より広い」内部表現で作業する余地を与える。GPT-2 は GELU 活性化を使うが、ここでは単純さのために ReLU を使う——アーキテクチャの理解には差は小さい。</p><h3 id="step-5-full-gpt-model">ステップ5：完全なGPTモデル</h3><p>12 個の transformer ブロックを積み上げる。先頭に埋め込み層を、末尾に出力射影を追加する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class MiniGPT:
+    def __init__(self, vocab_size=50257, embed_dim=768, num_heads=12,
+                 num_layers=12, max_seq_len=1024, ff_dim=3072):
+        self.embedding = Embedding(vocab_size, embed_dim, max_seq_len)
+        self.blocks = [
+            TransformerBlock(embed_dim, num_heads, ff_dim)
+            for _ in range(num_layers)
+        ]
+        self.ln_f = LayerNorm(embed_dim)
+        self.vocab_size = vocab_size
+        self.embed_dim = embed_dim
+
+    def forward(self, token_ids):
+        seq_len = token_ids.shape[-1]
+        mask = np.triu(np.full((seq_len, seq_len), -1e9), k=1)
+
+        x = self.embedding.forward(token_ids)
+        for block in self.blocks:
+            x = block.forward(x, mask)
+        x = self.ln_f.forward(x)
+
+        logits = x @ self.embedding.token_embed.T
+        return logits
+
+    def count_parameters(self):
+        total = 0
+        total += self.embedding.token_embed.size
+        total += self.embedding.pos_embed.size
+        for block in self.blocks:
+            total += block.attn.W_q.size + block.attn.W_k.size
+            total += block.attn.W_v.size + block.attn.W_out.size
+            total += block.ffn.W1.size + block.ffn.b1.size
+            total += block.ffn.W2.size + block.ffn.b2.size
+            total += block.ln1.gamma.size + block.ln1.beta.size
+            total += block.ln2.gamma.size + block.ln2.beta.size
+        total += self.ln_f.gamma.size + self.ln_f.beta.size
+        return total">Copy</button><code><span class="syn-keyword">class</span> MiniGPT:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, vocab_size=<span class="syn-number">50257</span>, embed_dim=<span class="syn-number">768</span>, num_heads=<span class="syn-number">12</span>,
+                 num_layers=<span class="syn-number">12</span>, max_seq_len=<span class="syn-number">1024</span>, ff_dim=<span class="syn-number">3072</span>):
+        <span class="syn-keyword">self</span>.embedding = Embedding(vocab_size, embed_dim, max_seq_len)
+        <span class="syn-keyword">self</span>.blocks = [
+            TransformerBlock(embed_dim, num_heads, ff_dim)
+            <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(num_layers)
+        ]
+        <span class="syn-keyword">self</span>.ln_f = LayerNorm(embed_dim)
+        <span class="syn-keyword">self</span>.vocab_size = vocab_size
+        <span class="syn-keyword">self</span>.embed_dim = embed_dim
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, token_ids):
+        seq_len = token_ids.shape[-<span class="syn-number">1</span>]
+        mask = np.triu(np.full((seq_len, seq_len), -1e9), k=<span class="syn-number">1</span>)
+
+        x = <span class="syn-keyword">self</span>.embedding.forward(token_ids)
+        <span class="syn-keyword">for</span> block <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.blocks:
+            x = block.forward(x, mask)
+        x = <span class="syn-keyword">self</span>.ln_f.forward(x)
+
+        logits = x @ <span class="syn-keyword">self</span>.embedding.token_embed.T
+        <span class="syn-keyword">return</span> logits
+
+    <span class="syn-keyword">def</span> count_parameters(<span class="syn-keyword">self</span>):
+        total = <span class="syn-number">0</span>
+        total += <span class="syn-keyword">self</span>.embedding.token_embed.size
+        total += <span class="syn-keyword">self</span>.embedding.pos_embed.size
+        <span class="syn-keyword">for</span> block <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.blocks:
+            total += block.attn.W_q.size + block.attn.W_k.size
+            total += block.attn.W_v.size + block.attn.W_out.size
+            total += block.ffn.W1.size + block.ffn.b1.size
+            total += block.ffn.W2.size + block.ffn.b2.size
+            total += block.ln1.gamma.size + block.ln1.beta.size
+            total += block.ln2.gamma.size + block.ln2.beta.size
+        total += <span class="syn-keyword">self</span>.ln_f.gamma.size + <span class="syn-keyword">self</span>.ln_f.beta.size
+        <span class="syn-keyword">return</span> total</code></pre><p>重みのタイイングに注意：<code>logits = x @ self.embedding.token_embed.T</code>。出力射影はトークン埋め込み行列（転置）を再利用する。これは単なるパラメータ節約のトリックではない。それは、モデルがトークンを理解する（埋め込み）ことと予測する（出力）ことに同じベクトル空間を使うことを意味する。</p><h3 id="step-6-training-loop">ステップ6：トレーニングループ</h3><p>124Mパラメータの実際の学習では、GPUとPyTorchが必要になります。この学習ループは、pure numpy（純粋なNumPy）で動く小さなモデルで仕組みを示します。扱いやすくするために、小さなモデル（4層、4ヘッド、128次元）を使用します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def cross_entropy_loss(logits, targets):
+    batch, seq_len, vocab_size = logits.shape
+    logits_flat = logits.reshape(-1, vocab_size)
+    targets_flat = targets.reshape(-1)
+
+    max_logits = logits_flat.max(axis=-1, keepdims=True)
+    log_softmax = logits_flat - max_logits - np.log(
+        np.exp(logits_flat - max_logits).sum(axis=-1, keepdims=True)
+    )
+
+    loss = -log_softmax[np.arange(len(targets_flat)), targets_flat].mean()
+    return loss
+
+
+def train_mini_gpt(text, vocab_size=256, embed_dim=128, num_heads=4,
+                   num_layers=4, seq_len=64, num_steps=200, lr=3e-4):
+    tokens = np.array(list(text.encode("utf-8")[:2048]))
+    model = MiniGPT(
+        vocab_size=vocab_size, embed_dim=embed_dim, num_heads=num_heads,
+        num_layers=num_layers, max_seq_len=seq_len, ff_dim=embed_dim * 4
+    )
+
+    print(f"Model parameters: {model.count_parameters():,}")
+    print(f"Training tokens: {len(tokens):,}")
+    print(f"Config: {num_layers} layers, {num_heads} heads, {embed_dim} dims")
+    print()
+
+    for step in range(num_steps):
+        start_idx = np.random.randint(0, max(1, len(tokens) - seq_len - 1))
+        batch_tokens = tokens[start_idx:start_idx + seq_len + 1]
+
+        input_ids = batch_tokens[:-1].reshape(1, -1)
+        target_ids = batch_tokens[1:].reshape(1, -1)
+
+        logits = model.forward(input_ids)
+        loss = cross_entropy_loss(logits, target_ids)
+
+        if step % 20 == 0:
+            print(f"Step {step:4d} | Loss: {loss:.4f}")
+
+    return model'>Copy</button><code><span class="syn-keyword">def</span> cross_entropy_loss(logits, targets):
+    batch, seq_len, vocab_size = logits.shape
+    logits_flat = logits.reshape(-<span class="syn-number">1</span>, vocab_size)
+    targets_flat = targets.reshape(-<span class="syn-number">1</span>)
+
+    max_logits = logits_flat.max(axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+    log_softmax = logits_flat - max_logits - np.log(
+        np.exp(logits_flat - max_logits).sum(axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+    )
+
+    loss = -log_softmax[np.arange(len(targets_flat)), targets_flat].mean()
+    <span class="syn-keyword">return</span> loss
+
+
+<span class="syn-keyword">def</span> train_mini_gpt(text, vocab_size=<span class="syn-number">256</span>, embed_dim=<span class="syn-number">128</span>, num_heads=<span class="syn-number">4</span>,
+                   num_layers=<span class="syn-number">4</span>, seq_len=<span class="syn-number">64</span>, num_steps=<span class="syn-number">200</span>, lr=3e-<span class="syn-number">4</span>):
+    tokens = np.array(list(text.encode(<span class="syn-string">"utf-8"</span>)[:<span class="syn-number">2048</span>]))
+    model = MiniGPT(
+        vocab_size=vocab_size, embed_dim=embed_dim, num_heads=num_heads,
+        num_layers=num_layers, max_seq_len=seq_len, ff_dim=embed_dim * <span class="syn-number">4</span>
+    )
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"Model parameters: {model.count_parameters():,}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"Training tokens: {len(tokens):,}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"Config: {num_layers} layers, {num_heads} heads, {embed_dim} dims"</span>)
+    <span class="syn-keyword">print</span>()
+
+    <span class="syn-keyword">for</span> step <span class="syn-keyword">in</span> range(num_steps):
+        start_idx = np.random.randint(<span class="syn-number">0</span>, max(<span class="syn-number">1</span>, len(tokens) - seq_len - <span class="syn-number">1</span>))
+        batch_tokens = tokens[start_idx:start_idx + seq_len + <span class="syn-number">1</span>]
+
+        input_ids = batch_tokens[:-<span class="syn-number">1</span>].reshape(<span class="syn-number">1</span>, -<span class="syn-number">1</span>)
+        target_ids = batch_tokens[<span class="syn-number">1</span>:].reshape(<span class="syn-number">1</span>, -<span class="syn-number">1</span>)
+
+        logits = model.forward(input_ids)
+        loss = cross_entropy_loss(logits, target_ids)
+
+        <span class="syn-keyword">if</span> step % <span class="syn-number">20</span> == <span class="syn-number">0</span>:
+            <span class="syn-keyword">print</span>(f<span class="syn-string">"Step {step:4d} | Loss: {loss:.4f}"</span>)
+
+    <span class="syn-keyword">return</span> model</code></pre><p>損失は <code>ln(vocab_size)</code> の近くから始まります。256トークンのバイト単位語彙の場合、<code>ln(256) = 5.55</code> です。ランダムなモデルはすべてのトークンに等しい確率を割り当てます。学習が進むと、モデルはよくあるパターンを予測するようになるため、損失は下がります。例えば、<code>"t"</code> の後の <code>"th"</code>、ピリオドの後のスペースなどです。</p><p>プロダクションでは、勾配蓄積、学習率ウォームアップ、勾配クリッピング付きのAdamオプティマイザーを使用するでしょう。順伝播・損失・逆伝播・更新のループは同一です。オプティマイザーはより洗練されています。</p><h3 id="step-7-text-generation">ステップ7：テキスト生成</h3><p>生成は学習済みモデルを使って1トークンずつ予測する。各予測は出力分布からサンプリングされる（または argmax として貪欲に選ばれる）。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def generate(model, prompt_tokens, max_new_tokens=100, temperature=0.8):
+    tokens = list(prompt_tokens)
+    seq_len = model.embedding.pos_embed.shape[0]
+
+    for _ in range(max_new_tokens):
+        context = np.array(tokens[-seq_len:]).reshape(1, -1)
+        logits = model.forward(context)
+        next_logits = logits[0, -1, :]
+
+        next_logits = next_logits / temperature
+        probs = np.exp(next_logits - next_logits.max())
+        probs = probs / probs.sum()
+
+        next_token = np.random.choice(len(probs), p=probs)
+        tokens.append(next_token)
+
+    return tokens">Copy</button><code><span class="syn-keyword">def</span> generate(model, prompt_tokens, max_new_tokens=<span class="syn-number">100</span>, temperature=<span class="syn-number">0.8</span>):
+    tokens = list(prompt_tokens)
+    seq_len = model.embedding.pos_embed.shape[<span class="syn-number">0</span>]
+
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(max_new_tokens):
+        context = np.array(tokens[-seq_len:]).reshape(<span class="syn-number">1</span>, -<span class="syn-number">1</span>)
+        logits = model.forward(context)
+        next_logits = logits[<span class="syn-number">0</span>, -<span class="syn-number">1</span>, :]
+
+        next_logits = next_logits / temperature
+        probs = np.exp(next_logits - next_logits.max())
+        probs = probs / probs.sum()
+
+        next_token = np.random.choice(len(probs), p=probs)
+        tokens.append(next_token)
+
+    <span class="syn-keyword">return</span> tokens</code></pre><p>温度はランダム性を制御する。温度1.0は生の分布を使用する。温度0.5はそれを鋭くする(より決定論的 — モデルは上位の選択をより頻繁に選ぶ)。温度1.5はそれを平坦にする(よりランダム — 低確率トークンのチャンスが大きくなる)。温度0.0は貪欲デコーディング(常に最も確率の高いトークンを選ぶ)である。</p><p><code>tokens[-seq_len:]</code> のウィンドウが必要なのは、モデルに最大コンテキスト長（GPT-2 では 1024）があるためです。これを超えると、最も古いトークンを捨てる必要があります。これが「コンテキストウィンドウ」で、皆が話しているものです。</p><div class="lesson-figure" data-figure="sampling-decoder"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">sampling-decoder</span><span class="figure-note">静的ビルドでは対話型フィギュアは省略</span></figcaption></figure></div><h2 id="use-it" class=" section-use">It を使う</h2><h3 id="full-training-and-generation-demo">フル訓練と生成のデモ</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='corpus = """The transformer architecture has revolutionized natural language processing.
+Attention mechanisms allow the model to focus on relevant parts of the input.
+Self-attention computes relationships between all pairs of positions in a sequence.
+Multi-head attention splits the representation into multiple subspaces.
+Each attention head can learn different types of relationships.
+The feedforward network provides nonlinear transformations at each position.
+Residual connections enable gradient flow through deep networks.
+Layer normalization stabilizes training by normalizing activations.
+Position embeddings give the model information about token ordering.
+The causal mask ensures autoregressive generation during training.
+Pre-training on large text corpora teaches the model general language understanding.
+Fine-tuning adapts the pre-trained model to specific downstream tasks."""
+
+model = train_mini_gpt(corpus, num_steps=200)
+
+prompt = list("The transformer".encode("utf-8"))
+output_tokens = generate(model, prompt, max_new_tokens=100, temperature=0.8)
+generated_text = bytes(output_tokens).decode("utf-8", errors="replace")
+print(f"\nGenerated: {generated_text}")'>Copy</button><code>corpus = <span class="syn-string">""</span><span class="syn-string">"The transformer architecture has revolutionized natural language processing.
+Attention mechanisms allow the model to focus on relevant parts of the input.
+Self-attention computes relationships between all pairs of positions in a sequence.
+Multi-head attention splits the representation into multiple subspaces.
+Each attention head can learn different types of relationships.
+The feedforward network provides nonlinear transformations at each position.
+Residual connections enable gradient flow through deep networks.
+Layer normalization stabilizes training by normalizing activations.
+Position embeddings give the model information about token ordering.
+The causal mask ensures autoregressive generation during training.
+Pre-training on large text corpora teaches the model general language understanding.
+Fine-tuning adapts the pre-trained model to specific downstream tasks."</span><span class="syn-string">""</span>
+
+model = train_mini_gpt(corpus, num_steps=<span class="syn-number">200</span>)
+
+prompt = list(<span class="syn-string">"The transformer"</span>.encode(<span class="syn-string">"utf-8"</span>))
+output_tokens = generate(model, prompt, max_new_tokens=<span class="syn-number">100</span>, temperature=<span class="syn-number">0.8</span>)
+generated_text = bytes(output_tokens).decode(<span class="syn-string">"utf-8"</span>, errors=<span class="syn-string">"replace"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"\nGenerated: {generated_text}"</span>)</code></pre><p>小規模なコーパスと小規模なモデルでは、生成されるテキストはせいぜい半ば一貫した程度です。学習テキストからいくつかのバイトレベルのパターンは学習しますが、40GB の学習データと完全な 124M パラメータのアーキテクチャで GPT-2 が行うような一般化はできません。ポイントは出力品質ではありません。ポイントは、すべてのステップを追跡できることです：埋め込み lookup、注意計算、フィードフォワード変換、ロジット射出、softmax、サンプリング。すべての操作が見えます。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンは <code>outputs/prompt-gpt-architecture-analyzer.md</code> を生成します。GPT スタイルのモデルのアーキテクチャ選択を分析するプロンプトです。model card か技術レポートを入力すると、パラメータ配分、attention 設計、スケーリングの決定を分解します。</p><h2 id="exercises" class="">演習</h2><ol><li>モデルを変更し、12/12 の代わりに 24 層と 16 ヘッドを使います。パラメータ数を数えます。深さを 2 倍にすることと、幅（埋め込み次元）を 2 倍にすることはどう比較されますか？</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li>GELU活性化関数<span class="math-inline" data-math="inline">(\mathop{\mathrm{GELU}}(x) = x \cdot 0.5 \cdot (1 + \mathop{\mathrm{erf}}(x / \sqrt{2})))</span>を実装し、フィードフォワードネットワークのReLUと置き換える。各活性化で500ステップ学習し、最終損失を比較する。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li>生成関数に KV キャッシュを追加する。最初のフォワードパス後に各層の K と V テンソルを保存し、以降のトークンで再利用する。速度向上を測定する: 200 トークンをキャッシュあり/なしで生成し、壁時計時間を比較する。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li>top-kサンプリング（k個の最も確率の高いトークンのみを考慮する）とtop-pサンプリング（ニューロサンプリング：累積確率がpを超える最小のトークン集合を考慮する）を実装する。temperature 0.8でtop-k=50とtop-p=0.95の出力品質を比較する。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li>学習損失曲線のプロッターを構築する。モデルを1000ステップ学習し、損失対ステップをプロットする。3つのフェーズを特定する：急速な初期降下（一般的なバイトの学習）、より遅い中間フェーズ（バイトパターンの学習）、プラトー（小さなコーパスへの過学習）。この曲線の形状は、128次元のモデルを学習する場合でもGPT-4を学習する場合でも同じである。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>自己回帰</td><td class="col-says">「1語ずつ生成する」</td><td>各出力トークンは、すべての以前のトークンに条件付けられます — モデルは P(token_n | token_0, ..., token_{n-1}) を予測します</td></tr><tr><td>因果マスク</td><td class="col-says">「未来のことは見えない」</td><td>学習中に未来の位置への注意を防ぐ、負の無限大値からなる上三角行列</td></tr><tr><td>マルチヘッド注意</td><td class="col-says">「Multiple attention patterns（複数の注意パターン）」</td><td>Q、K、V を並列ヘッド（例：GPT-2 では 64 次元ずつ 12 ヘッド）に分割し、各ヘッドが異なる関係タイプを学習できるようにする</td></tr><tr><td>KVキャッシュ</td><td class="col-says">「高速化のためのキャッシュ」</td><td>過去のトークンからの計算済みのKeyとValueのテンソルを保存し、自己回帰生成中の冗長な計算を避ける</td></tr><tr><td>プリフィル</td><td class="col-says">「プロンプトの処理」</td><td>すべてのプロンプトトークンが並列に処理される最初の推論フェーズ——GPUのFLOPSで計算律速</td></tr><tr><td>デコード</td><td class="col-says">「トークン生成」</td><td>トークンが1つずつ生成される2つ目の推論フェーズ――GPUメモリ帯域に律速されます</td></tr><tr><td>Weight tying</td><td class="col-says">「埋め込みの共有」</td><td>入力トークン埋め込みと出力プロジェクションヘッドに同じ行列を使う -- GPT-2では38Mのパラメータを節約する</td></tr><tr><td>残差接続</td><td class="col-says">「スキップ接続」</td><td>サブレイヤーの出力に入力を直接加算する（x + sublayer(x)）-- 深いネットワークでの勾配の流れを可能にする</td></tr><tr><td>層正規化</td><td class="col-says">「アクティベーションの正規化」</td><td>特徴次元にわたり平均0、分散1に正規化し、学習可能なスケールとバイアスパラメータを持つ</td></tr><tr><td>クロスエントロピー損失</td><td class="col-says">「予測の誤り」</td><td><span class="math-inline" data-math="inline">-\log(\text{probability assigned to the correct next token})</span>、すべての位置で平均したもの — 標準的な LLM の訓練目的関数</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://cdn.openai.com/better-language-models/language_models_are_unsupervised_multitask_learners.pdf" target="_blank" rel="noopener">Radford ら、2019 --「Language Models are Unsupervised Multitask Learners」（GPT-2）</a> -- 124M から 1.5B パラメータのファミリーを導入した GPT-2 論文</li><li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al., 2017 -- "Attention Is All You Need"</a> -- スケール付きドット積アテンションとマルチヘッドアテンションを備えた元のTransformerの論文</li><li><a href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener">Llama 3 Technical Report</a> — Meta が 16K GPU で 405B パラメータの GPT アーキテクチャをスケールアップした方法</li><li><a href="https://arxiv.org/abs/2211.05102" target="_blank" rel="noopener">Pope et al., 2022 -- "Efficiently Scaling Transformer Inference"</a> -- プリフィルとデコード、およびKVキャッシュの分析を定式化した論文</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">GPT は事前学習中にどのような学習目的関数を使うか？</div><button type="button" class="quiz-opt">文の分類</button><button type="button" class="quiz-opt">次のトークン予測：以前のトークンが与えられたとき、次のトークンを予測する</button><button type="button" class="quiz-opt">画像とテキストの整合性</button><button type="button" class="quiz-opt">マスク付き言語モデリング（マスクされたトークンの予測）</button><div class="quiz-exp">GPTは因果的（自己回帰的）言語モデルであり、次トークン予測で訓練されます。トークン[t1, t2, ..., tn]が与えられると、tn+1を予測することを学習します。損失は予測された次トークンと実際の次トークンとの間のクロスエントロピーです。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">GPT-2 Small（124M）は、どのくらいの数のTransformerレイヤー、注意ヘッド、埋め込み次元を持ちますか？</div><button type="button" class="quiz-opt">24層、16ヘッド、1024次元</button><button type="button" class="quiz-opt">6層、6ヘッド、512次元</button><button type="button" class="quiz-opt">48層、25ヘッド、1600次元</button><button type="button" class="quiz-opt">12層、12ヘッド、768次元</button><div class="quiz-exp">GPT-2 Smallは12個のtransformerレイヤー、レイヤーあたり12個のattentionヘッド、768次元の埋め込みを持ちます。このアーキテクチャは1億2400万のパラメータを持ち、単一のGPUで数時間で訓練できます。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">GPTにおける因果的注意マスクの役割は何ですか？</div><button type="button" class="quiz-opt">各トークンが未来のトークンに注意することを防ぎ、予測にモデルが過去の文脈のみを使えるようにします</button><button type="button" class="quiz-opt">トレーニング中のメモリ使用量を削減します</button><button type="button" class="quiz-opt">それが低信頼の attention スコアをマスクします</button><button type="button" class="quiz-opt">パディングトークンへの注意を防ぎます</button><div class="quiz-exp">因果マスクは、softmax前に未来の位置を-infinityに設定する三角行列です。位置5のトークンは位置1-5には注意できますが6+には注意できません。これにより、モデルはトークンを左から右へ生成します。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">テキスト生成中に「temperature」は何を制御するか？</div><button type="button" class="quiz-opt">トークン選択のランダム性：温度が低いと出力はより決定的になり、高いとより多様になります</button><button type="button" class="quiz-opt">生成の速度</button><button type="button" class="quiz-opt">生成されたトークン数</button><button type="button" class="quiz-opt">モデルの信頼度しきい値</button><div class="quiz-exp">Temperature は softmax の前にロジットを割る。Temperature=0.1 は分布を非常に尖らせる（ほぼ決定的）。Temperature=1.0 は学習時の分布。Temperature&gt;1.0 はそれを平らにし、ランダム性を増やす。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜ事前学習にはファインチューニングよりかなりの計算資源が必要なのか？</div><button type="button" class="quiz-opt">事前学習は数兆トークンをゼロから処理して一般的な言語パターンを学習し、ファインチューニングはすでに能力のあるモデルを数千の例で調整する</button><button type="button" class="quiz-opt">事前学習は異なるアーキテクチャを使用する</button><button type="button" class="quiz-opt">事前学習はより大きなバッチサイズを使用する</button><button type="button" class="quiz-opt">ファインチューニング（Fine-tuning）は勾配（gradients）を使いません</button><div class="quiz-exp">事前学習は、数兆トークンにわたるランダムな重みからすべての言語知識を構築する。ファインチューニングは、これらの学習済みの重みから始まり、はるかに小さいデータセット（数千から数百万の例）でそれらを調整する。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/10-llms-from-scratch/03-data-pipelines/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">事前学習のためのデータパイプライン</div></a><a class="pg-next" href="../../../phases/10-llms-from-scratch/05-scaling-distributed/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">スケール：分散学習、FSDP、DeepSpeed</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

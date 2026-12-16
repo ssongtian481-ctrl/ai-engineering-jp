@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Voice Anti-Spoofing &amp;amp; Audio Watermarking｜フェーズ06 音声とオーディオ｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/06-speech-and-audio/16-anti-spoofing-audio-watermarking/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="Voice Anti-Spoofing &amp;amp; Audio Watermarking｜フェーズ06 音声とオーディオ｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/06-speech-and-audio/16-anti-spoofing-audio-watermarking/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Voice Anti-Spoofing &amp;amp; Audio Watermarking｜フェーズ06 音声とオーディオ｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ06 音声とオーディオ", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/06-speech-and-audio/"}, {"@type": "ListItem", "position": 3, "name": "Voice Anti-Spoofing &amp; Audio Watermarking", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/06-speech-and-audio/16-anti-spoofing-audio-watermarking/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "Voice Anti-Spoofing &amp; Audio Watermarking", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/06-speech-and-audio/16-anti-spoofing-audio-watermarking/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item active" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><div class="nav-lessons"><a href="../../../phases/06-speech-and-audio/01-audio-fundamentals/index.html">01 音声の基礎 — 波形、サンプリング、フーリエ変換</a><a href="../../../phases/06-speech-and-audio/02-spectrograms-mel-features/index.html">02 スペクトログラム、メル尺度、音声特徴</a><a href="../../../phases/06-speech-and-audio/03-audio-classification/index.html">03 音声分類 — MFCC上のk-NNからASTおよびBEATsまで</a><a href="../../../phases/06-speech-and-audio/04-speech-recognition-asr/index.html">04 音声認識（ASR）— CTC、RNN-T、アテンション</a><a href="../../../phases/06-speech-and-audio/05-whisper-architecture-finetuning/index.html">05 Whisper — アーキテクチャとファインチューニング</a><a href="../../../phases/06-speech-and-audio/06-speaker-recognition-verification/index.html">06 話者認識および検証</a><a href="../../../phases/06-speech-and-audio/07-text-to-speech/index.html">07 テキスト読み上げ（TTS）— Tacotron から F5 と Kokoro まで</a><a href="../../../phases/06-speech-and-audio/08-voice-cloning-conversion/index.html">08 Voice Cloning &amp; Voice Conversion（音声クローニングと音声変換）</a><a href="../../../phases/06-speech-and-audio/09-music-generation/index.html">09 音楽生成 — MusicGen、Stable Audio、Suno、そしてライセンスの地震</a><a href="../../../phases/06-speech-and-audio/10-audio-language-models/index.html">10 音声言語モデル — Qwen2.5-Omni、Audio Flamingo、GPT-4o Audio</a><a href="../../../phases/06-speech-and-audio/11-real-time-audio-processing/index.html">11 リアルタイム音声処理</a><a href="../../../phases/06-speech-and-audio/12-voice-assistant-pipeline/index.html">12 音声アシスタントパイプライン — フェーズ6のキャプストーン</a><a href="../../../phases/06-speech-and-audio/13-neural-audio-codecs/index.html">13 Neural Audio Codecs — EnCodec、SNAC、Mimi、DAC、およびSemantic-Acoustic Split</a><a href="../../../phases/06-speech-and-audio/14-voice-activity-detection-turn-taking/index.html">14 Voice Activity Detection &amp; Turn-Taking — Silero、Cobra、Flush Trick（音声活動検出とターン取り — Silero、Cobra、フラッシュトリック）</a><a href="../../../phases/06-speech-and-audio/15-streaming-speech-to-speech-moshi-hibiki/index.html">15 ストリーミングSpeech-to-Speech — Moshi、Hibiki、およびフルデュプレックス対話</a><a class="active" href="../../../phases/06-speech-and-audio/16-anti-spoofing-audio-watermarking/index.html">16 Voice Anti-Spoofing &amp; Audio Watermarking — ASVspoof 5、AudioSeal、WaveVerify（音声スプーフィング対策と音声ウォーターマーク — ASVspoof 5、AudioSeal、WaveVerify）</a><a href="../../../phases/06-speech-and-audio/17-audio-evaluation-metrics/index.html">17 音声評価 — WER、MOS、UTMOS、MMAU、FAD、およびオープンのリーダーボード</a></div><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/06-speech-and-audio/index.html">06 音声とオーディオ</a><span>/</span><span>Voice Anti-Spoofing &amp; Audio Watermarking — ASVspoof 5、AudioSeal、WaveVerify（音声スプーフィング対策と音声ウォーターマーク — ASVspoof 5、AudioSeal、WaveVerify）</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">Voice Anti-Spoofing &amp; Audio Watermarking — ASVspoof 5、AudioSeal、WaveVerify（音声スプーフィング対策と音声ウォーターマーク — ASVspoof 5、AudioSeal、WaveVerify）</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 6 · 06 (話者認識 / Speaker Recognition)、Phase 6 · 08 (音声クローニング / Voice Cloning)</span></div>
+</header>
+<article class="content">
+<div class="motto">音声クローニングは防御より速く普及しました。2026年の生産向け音声システムには2つが必要です。実音声と偽の音声を分類する検出器（AASIST、RawNet2）と、圧縮や編集に耐えるウォーターマーク（AudioSeal）。両方を搭載するか、音声クローニングを出荷しないでください。</div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">3つの関連する防御：</p><ol><li><strong>アンチスプーフィング／ディープフェイク検出。</strong> 音声クリップが与えられたとき、それは合成か本物か。ASVspoofベンチマーク（ASVspoof 2019 → 2021 → 5）がゴールドスタンダード。</li><li><strong>オーディオのウォーターマーキング。</strong> 後で検出器が抽出できる、生成されたオーディオに知覚できない信号を埋め込みます。AudioSeal（Meta）とWavMarkがオープンな選択肢です。</li><li><strong>認証済みの来歴。</strong> オーディオファイルとメタデータの暗号署名。C2PA／Content Authenticity Initiative。</li></ol><p>検出は協力しない敵対者に有効。ウォーターマーキングはコンプライアンスを扱う——AI 生成音声はそうだと識別可能であるべき。2026年には両方が必要。</p><h2 id="the-concept" class="">概念</h2><p><img src="../../../assets/img/static/phases/06-speech-and-audio/16-anti-spoofing-audio-watermarking/assets/spoofing-watermark.svg" alt="Anti-spoofing vs watermarking vs provenance — three defense layers" loading="lazy"></p><h3 id="asvspoof-5-the-2024-2025-benchmark">ASVspoof 5——2024〜2025年のベンチマーク</h3><p>前の版からの最大の変更：</p><ul><li><strong>Crowdsourced data</strong>（スタジオで整えたものではない）— 現実的な条件。</li><li><strong>約 2000 話者</strong>（以前は約 100）。</li><li><strong>32の攻撃アルゴリズム.</strong> TTS + ボイス変換 + 敵対的摂動。</li><li><strong>2つのトラック。</strong>対策（CM）単体検出；生体認証システム向けのスプーフィング頑健ASV（SASV）。</li></ul><p>状態 ASVspoof 5の最先端: 約7.23% EER。従来のASVspoof 2019 LAでは0.42% EER。実運用の展開では、野生下のコンテンツで5〜10% EERを想定する。</p><h3 id="aasist-and-rawnet2-detection-model-families">AASISTとRawNet2 — 検出モデルファミリー</h3><p><strong>AASIST</strong>（2021年、2026年まで更新）。スペクトル特徴に対する graph-attention。ASVspoof 5 のカウンターメジャータスクで現在の SOTA です。</p><p><strong>RawNet2.</strong> 生の波形に対する畳み込みフロントエンド＋TDNNバックボーン。より単純なベースラインですが、微調整でも依然として競争力があります。</p><p><strong>NeXt-TDNN + SSL features.</strong> 2025年版：ECAPA 風＋WavLM 特徴＋フォーカルロス。ASVspoof 2019 LA で 0.42% の EER を達成。</p><h3 id="audioseal-the-2024-watermark-default">AudioSeal — 2024年のウォーターマーク標準</h3><p>Metaの<strong>AudioSeal</strong>（2024年1月、v0.2は2024年12月）。主要な設計：</p><ul><li><strong>ローカライズ。</strong> 16 kHzのサンプル分解能（1/16000秒）でフレームごとにウォーターマークを検出する。</li><li><strong>ジェネレーター＋デテクターを同時学習。</strong> ジェネレーターは不可聴信号を埋め込むことを学び、デテクターはデータ拡張を通じてそれを見つけることを学ぶ。</li><li><strong>堅牢。</strong> MP3 / AAC 圧縮、EQ、速度変更 ±10%、ノイズ混合 +10 dB SNR に耐える。</li><li><strong>高速.</strong> 検出器は485×リアルタイムで動作し、WavMarkより1000×高速。</li><li><strong>Capacity.</strong> 16 ビットのペイロード（モデル ID、生成タイムスタンプ、ユーザー ID をエンコード可能）を各発話に埋め込める。</li></ul><h3 id="wavmark">WavMark</h3><p>AudioSeal以前のオープンベースライン。可逆ニューラルネットワーク、32ビット/秒。問題:</p><ul><li>同期総当たりは遅い。</li><li>ガウスノイズや MP3 圧縮で除去できます。</li><li>Not real-time friendly.</li></ul><h3 id="waveverify-july-2025">WaveVerify（2025年7月）</h3><p>AudioSealの弱点—特に時間的な操作（反転、速度）—に対処する。FiLMベースの生成器＋Mixture-of-Experts検出器を使用。標準的な攻撃ではAudioSealに匹敵し、時間的編集にも対応する。</p><h3 id="the-gap-adversaries-exploit">敵対者が悪用する隙間</h3><p>AudioMarkBenchより：「ピッチシフトの下では、すべてのウォーターマークがBit Recovery Accuracy 0.6未満を示し、ほぼ完全な除去を示す。」<strong>ピッチシフトは普遍的な攻撃である。</strong>2026年のウォーターマークで、攻撃的なピッチ変更に完全に耐性のあるものは存在しない。ウォーターマークイングと並行して検出（AASIST）が必要な理由がこれだ。</p><h3 id="c2pa-content-authenticity-initiative">C2PA / Content Authenticity Initiative</h3><p>ML手法ではない——マニフェスト形式である。オーディオファイルは、作成ツール、作者、日付についての暗号学的に署名されたメタデータを保持する。Audobox / Seamless はそれを利用する。出所確認には有用だが、悪意ある行為者が再エンコードしてメタデータを除去した場合は何の効果もない。</p><div class="lesson-figure" data-figure="v4-audio-watermark"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">v4-audio-watermark</span><span class="figure-note">静的ビルドではインタラクティブな図は省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-a-simple-spectral-feature-detector-toy">ステップ1：単純なスペクトル特徴検出器（おもちゃ）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def spectral_rolloff(spec, percentile=0.85):
+    cum = 0
+    total = sum(spec)
+    if total == 0:
+        return 0
+    threshold = total * percentile
+    for k, v in enumerate(spec):
+        cum += v
+        if cum &gt;= threshold:
+            return k
+    return len(spec) - 1
+
+def is_suspicious(audio):
+    spec = magnitude_spectrum(audio)
+    rolloff = spectral_rolloff(spec)
+    return rolloff / len(spec) &gt; 0.92">Copy</button><code><span class="syn-keyword">def</span> spectral_rolloff(spec, percentile=<span class="syn-number">0.85</span>):
+    cum = <span class="syn-number">0</span>
+    total = sum(spec)
+    <span class="syn-keyword">if</span> total == <span class="syn-number">0</span>:
+        <span class="syn-keyword">return</span> <span class="syn-number">0</span>
+    threshold = total * percentile
+    <span class="syn-keyword">for</span> k, v <span class="syn-keyword">in</span> enumerate(spec):
+        cum += v
+        <span class="syn-keyword">if</span> cum &gt;= threshold:
+            <span class="syn-keyword">return</span> k
+    <span class="syn-keyword">return</span> len(spec) - <span class="syn-number">1</span>
+
+<span class="syn-keyword">def</span> is_suspicious(audio):
+    spec = magnitude_spectrum(audio)
+    rolloff = spectral_rolloff(spec)
+    <span class="syn-keyword">return</span> rolloff / len(spec) &gt; <span class="syn-number">0.92</span></code></pre><p>合成音声は通常、平坦な高周波エネルギーを持ちます。実運用の検出器はこれではなく AASIST を使います。ただし、直観は成り立ちます。</p><h3 id="step-2-audioseal-embed-detect">ステップ2：AudioSealの埋め込み＋検出</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='from audioseal import AudioSeal
+import torch
+
+generator = AudioSeal.load_generator("audioseal_wm_16bits")
+detector = AudioSeal.load_detector("audioseal_detector_16bits")
+
+audio = load_wav("generated.wav", sr=16000)[None, None, :]
+payload = torch.tensor([[1, 0, 1, 1, 0, 1, 0, 0, 1, 1, 0, 1, 0, 1, 1, 0]])
+watermark = generator.get_watermark(audio, sample_rate=16000, message=payload)
+watermarked = audio + watermark
+
+result, decoded_payload = detector.detect_watermark(watermarked, sample_rate=16000)
+# result: float in [0, 1] — probability of watermark presence
+# decoded_payload: 16 bits; match against embedded payload'>Copy</button><code><span class="syn-keyword">from</span> audioseal <span class="syn-keyword">import</span> AudioSeal
+<span class="syn-keyword">import</span> torch
+
+generator = AudioSeal.load_generator(<span class="syn-string">"audioseal_wm_16bits"</span>)
+detector = AudioSeal.load_detector(<span class="syn-string">"audioseal_detector_16bits"</span>)
+
+audio = load_wav(<span class="syn-string">"generated.wav"</span>, sr=<span class="syn-number">16000</span>)[<span class="syn-keyword">None</span>, <span class="syn-keyword">None</span>, :]
+payload = torch.tensor([[<span class="syn-number">1</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">1</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">0</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">1</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">1</span>, <span class="syn-number">0</span>]])
+watermark = generator.get_watermark(audio, sample_rate=<span class="syn-number">16000</span>, message=payload)
+watermarked = audio + watermark
+
+result, decoded_payload = detector.detect_watermark(watermarked, sample_rate=<span class="syn-number">16000</span>)
+<span class="syn-comment"># result: float in [0, 1] — probability of watermark presence</span>
+<span class="syn-comment"># decoded_payload: 16 bits; match against embedded payload</span></code></pre><h3 id="step-3-evaluation-eer">ステップ 3: 評価 — EER（等エラー率）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def eer(real_scores, fake_scores):
+    thresholds = sorted(set(real_scores + fake_scores))
+    best = (1.0, 0.0)
+    for t in thresholds:
+        far = sum(1 for s in fake_scores if s &gt;= t) / len(fake_scores)
+        frr = sum(1 for s in real_scores if s &lt; t) / len(real_scores)
+        if abs(far - frr) &lt; best[0]:
+            best = (abs(far - frr), (far + frr) / 2)
+    return best[1]">Copy</button><code><span class="syn-keyword">def</span> eer(real_scores, fake_scores):
+    thresholds = sorted(set(real_scores + fake_scores))
+    best = (<span class="syn-number">1.0</span>, <span class="syn-number">0.0</span>)
+    <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> thresholds:
+        far = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> s <span class="syn-keyword">in</span> fake_scores <span class="syn-keyword">if</span> s &gt;= t) / len(fake_scores)
+        frr = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> s <span class="syn-keyword">in</span> real_scores <span class="syn-keyword">if</span> s &lt; t) / len(real_scores)
+        <span class="syn-keyword">if</span> abs(far - frr) &lt; best[<span class="syn-number">0</span>]:
+            best = (abs(far - frr), (far + frr) / <span class="syn-number">2</span>)
+    <span class="syn-keyword">return</span> best[<span class="syn-number">1</span>]</code></pre><h3 id="step-4-the-production-integration">ステップ4：本番統合</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def safe_tts(text, voice, clone_reference=None):
+    if clone_reference is not None:
+        verify_consent(user_id, clone_reference)
+    audio = tts_model.synthesize(text, voice)
+    audio_with_wm = audioseal_embed(audio, payload=build_payload(user_id, model_id))
+    manifest = c2pa_sign(audio_with_wm, user_id, timestamp=now())
+    return audio_with_wm, manifest">Copy</button><code><span class="syn-keyword">def</span> safe_tts(text, voice, clone_reference=<span class="syn-keyword">None</span>):
+    <span class="syn-keyword">if</span> clone_reference <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span>:
+        verify_consent(user_id, clone_reference)
+    audio = tts_model.synthesize(text, voice)
+    audio_with_wm = audioseal_embed(audio, payload=build_payload(user_id, model_id))
+    manifest = c2pa_sign(audio_with_wm, user_id, timestamp=now())
+    <span class="syn-keyword">return</span> audio_with_wm, manifest</code></pre><p>すべての生成物は次のものを含みます：(1) ウォーターマーク、(2) 署名付きマニフェスト、(3) 保持ポリシー準拠の監査ログ。</p><h2 id="use-it" class=" section-use">It を使う</h2><div class="table-wrap"><table><thead><tr><th>ケース</th><th>防御（ディフェンス）</th></tr></thead><tbody><tr><td>TTS／音声クローンの配備</td><td>すべての出力にAudioSealを埋め込む（交渉不可）</td></tr><tr><td>生体認証音声アンロック</td><td>AASIST＋ECAPAアンサンブル；ライブネス課題</td></tr><tr><td>コールセンターの不正検知</td><td>着信通話の20%サンプルでのAASIST</td></tr><tr><td>ポッドキャストの真正性</td><td>アップロード時のC2PA署名、AI生成ならAudioSeal</td></tr><tr><td>研究 / 検出器のトレーニング</td><td>ASVspoof 5のtrain/dev/evalセット</td></tr></tbody></table></div><h2 id="pitfalls" class="">落とし穴</h2><ul><li><strong>Watermark without detector ever running.</strong> 無意味。検出器を CI に組み込む。</li><li><strong>キャリブレーションなしの検出。</strong> AASIST は ASVspoof LA で学習すると過適合し、現実世界の精度が低下する。自分のドメインでキャリブレーションする。</li><li><strong>ピッチシフトのギャップ。</strong> 強いピッチシフトにより、ほとんどのウォーターマークが除去される。検出のフォールバックを用意する。</li><li><strong>メタデータのストリップ＆再ホスト。</strong> C2PA は再エンコードで簡単に回避できる。暗号学的＋知覚的（ウォーターマーク）の防御を常に併用する。</li><li><strong>検出としてのライブネス。</strong> ユーザーにランダムなフレーズを言ってもらう。リプレイ攻撃は防げるが、リアルタイムのクローンは防げない。</li></ul><h2 id="ship-it" class=" section-ship">送り出す</h2><p><code>outputs/skill-spoof-defender.md</code> として保存する。音声生成のデプロイに対して、検出モデル、ウォーターマーク、来歴マニフェスト、運用プレイブックを選ぶ。</p><h2 id="exercises" class="">演習</h2><ol><li><strong>簡単です。</strong> <code>code/main.py</code> を実行します。合成音声に対して、簡易検出器＋簡易ウォーターマークの埋め込み／検出を行います。</li><li><strong>中程度。</strong> <code>audioseal</code> をインストールし、TTS 出力に 16 ビットのペイロードを埋め込んで再デコードする。ノイズで音声を劣化させ、ビット復元精度を測定する。</li><li><strong>難易度: 高.</strong> RawNet2 または AASIST を ASVspoof 2019 LA でファインチューニングしてください。EERを測定します。F5-TTSで生成したクリップのホールドアウトセットでテストし、OOD検出がどう劣化するかを確認してください。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>ASVspoof</td><td class="col-says">ベンチマーク</td><td>2年に一度の課題；2024年＝ASVspoof 5。</td></tr><tr><td>CM（カウンター測定）</td><td class="col-says">検出器</td><td>分類器：実際の音声 vs 合成 / 変換された音声。</td></tr><tr><td>SASV</td><td class="col-says">話者検証＋CM</td><td>生体認証＋スペクトル検出の統合。</td></tr><tr><td>AudioSeal</td><td class="col-says">メタウォーターマーク</td><td>ローカライズ済み、16 ビットペイロード、WavMark の 485 倍高速。</td></tr><tr><td>ビット復元精度</td><td class="col-says">ウォーターマークの残存性</td><td>攻撃後に回復されたペイロードビットの割合。</td></tr><tr><td>C2PA</td><td class="col-says">来歴マニフェスト</td><td>作成／著作者に関する暗号メタデータ。</td></tr><tr><td>AASIST</td><td class="col-says">検出器ファミリー</td><td>グラフ・アテンションに基づくスプーフィング検出のSOTA（Graph-attention-based anti-spoofing SOTA）。</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://dl.acm.org/doi/10.1016/j.csl.2025.101825" target="_blank" rel="noopener">Todisco ら（2024）。ASVspoof 5</a> — 現在のベンチマーク。</li><li><a href="https://arxiv.org/abs/2401.17264" target="_blank" rel="noopener">Defossez et al. (2024). AudioSeal</a> — ウォーターマークのデフォルト。</li><li><a href="https://arxiv.org/abs/2507.21150" target="_blank" rel="noopener">Chen et al. (2025). WaveVerify</a> — 時間的攻撃に対するMoE検出器。</li><li><a href="https://arxiv.org/abs/2110.01200" target="_blank" rel="noopener">Jung et al. (2022). AASIST</a> — SOTAの検出バックボーン。</li><li><a href="https://proceedings.neurips.cc/paper_files/paper/2024/file/5d9b7775296a641a1913ab6b4425d5e8-Paper-Datasets_and_Benchmarks_Track.pdf" target="_blank" rel="noopener">AudioMarkBench (2024)</a> — ロバスト性評価。</li><li><a href="https://spec.c2pa.org/specifications/specifications/2.4/index.html" target="_blank" rel="noopener">C2PA仕様</a> — 来歴マニフェスト形式。</li></ul><section class="lesson-diagrams"><h2 class="lesson-diagrams-head"><span>図</span><span class="lesson-diagrams-count">1 figure</span></h2><div class="lesson-diagrams-body"><figure><img src="../../../assets/img/static/phases/06-speech-and-audio/16-anti-spoofing-audio-watermarking/assets/spoofing-watermark.svg" alt="spoofing-watermark diagram" loading="lazy"><figcaption>spoofing-watermark</figcaption></figure></div></section>
+
+</article>
+
+<!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/06-speech-and-audio/15-streaming-speech-to-speech-moshi-hibiki/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">ストリーミングSpeech-to-Speech — Moshi、Hibiki、およびフルデュプレックス対話</div></a><a class="pg-next" href="../../../phases/06-speech-and-audio/17-audio-evaluation-metrics/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">音声評価 — WER、MOS、UTMOS、MMAU、FAD、およびオープンのリーダーボード</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

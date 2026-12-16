@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIエンジニアリングのためのPython｜フェーズ00 セットアップとツール｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 開発環境 02 Gitとコラボレーション 03 GPUセットアップとクラウド 04 APIとキー 05 Jupyter Noteb…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/00-setup-and-tooling/13-python-for-ai-engineering/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="AIエンジニアリングのためのPython｜フェーズ00 セットアップとツール｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 開発環境 02 Gitとコラボレーション 03 GPUセットアップとクラウド 04 APIとキー 05 Jupyter Noteb…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/00-setup-and-tooling/13-python-for-ai-engineering/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIエンジニアリングのためのPython｜フェーズ00 セットアップとツール｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 開発環境 02 Gitとコラボレーション 03 GPUセットアップとクラウド 04 APIとキー 05 Jupyter Noteb…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ00 セットアップとツール", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/00-setup-and-tooling/"}, {"@type": "ListItem", "position": 3, "name": "AIエンジニアリングのためのPython", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/00-setup-and-tooling/13-python-for-ai-engineering/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "AIエンジニアリングのためのPython", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 開発環境 02 Gitとコラボレーション 03 GPUセットアップとクラウド 04 APIとキー 05 Jupyter Noteb…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/00-setup-and-tooling/13-python-for-ai-engineering/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item active" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><div class="nav-lessons"><a href="../../../phases/00-setup-and-tooling/01-dev-environment/index.html">01 開発環境</a><a href="../../../phases/00-setup-and-tooling/02-git-and-collaboration/index.html">02 Gitとコラボレーション</a><a href="../../../phases/00-setup-and-tooling/03-gpu-setup-and-cloud/index.html">03 GPUセットアップとクラウド</a><a href="../../../phases/00-setup-and-tooling/04-apis-and-keys/index.html">04 APIとキー</a><a href="../../../phases/00-setup-and-tooling/05-jupyter-notebooks/index.html">05 Jupyter Notebook</a><a href="../../../phases/00-setup-and-tooling/06-python-environments/index.html">06 Python環境</a><a href="../../../phases/00-setup-and-tooling/07-docker-for-ai/index.html">07 AI 向け Docker</a><a href="../../../phases/00-setup-and-tooling/08-editor-setup/index.html">08 エディターの設定</a><a href="../../../phases/00-setup-and-tooling/09-data-management/index.html">09 データ管理</a><a href="../../../phases/00-setup-and-tooling/10-terminal-and-shell/index.html">10 端末とシェル</a><a href="../../../phases/00-setup-and-tooling/11-linux-for-ai/index.html">11 AI 向け Linux</a><a href="../../../phases/00-setup-and-tooling/12-debugging-and-profiling/index.html">12 デバッグとプロファイリング</a><a class="active" href="../../../phases/00-setup-and-tooling/13-python-for-ai-engineering/index.html">13 AIエンジニアリングのためのPython</a><a href="../../../phases/00-setup-and-tooling/14-domestic-gpu-ecosystems/index.html">14 国内GPUエコシステム: Ascend、Cambricon、およびハードウェア選択</a></div><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/00-setup-and-tooling/index.html">00 セットアップとツール</a><span>/</span><span>AIエンジニアリングのためのPython</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">AIエンジニアリングのためのPython</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約 120 分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: 開発環境、Python環境</span></div>
+</header>
+<article class="content">
+<div class="motto">このコースのほとんどのコードは同じ小さな Python イディオムのセットを使う。数学とモデルのレッスンがそれに依存する前に、ここでそのセットを学ぶ。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>ほとんどのコースコードが使うイディオムを読み書く。アンパックやf-stringから、dataclassや内包表記まで。</li><li>誤った結果を返し、エラーにならないPythonのミスを3つ見つけましょう：共有リスト、デフォルト引数の可変オブジェクト、使い切ったジェネレータです。</li><li>CSVとJSONローダー、種付き分割、ミニバッチ生成器を標準ライブラリのみで構築する。</li><li>ドット積、平均、標準偏差を純 Python で書き、速度とメモリ使用量を測る。</li><li>なぜ数値に対する pure-Python ループは遅いのか、また NumPy の broadcasting がどうやってループをコンパイルされたコードに移すのか。</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">このフェーズ以降のレッスンでは、数式とモデルにプレーン Python を使用します。レッスン内の 541 個の Python ファイルのうち 276 個が <code>dataclasses</code> をインポートします。また、187 個のファイルが <code>random.seed</code> を呼び出すか <code>random.Random</code> ジェネレーターを作成します。これらのイディオムが新しい場合、数学を読みたいときに構文を読むことになります。</p><p>Pythonには、エラーメッセージなしで誤った結果を返す挙動もある。2つの名前が同じリストを指すことがあるため、片方の名前を通じて変更すると、もう片方も変わる。デフォルト引数は呼び出しごとに値を保持する。ジェネレータは1回のパスで空になるため、2回目の学習エポックではデータが得られず、損失は変化しない。</p><p>最後の問題は速度です。テスト用ラップトップでは、100 万個の浮動小数点に対する純 Python ループは約 30 ミリ秒かかりました。NumPy は同じドット積を 1 ミリ秒未満で計算しました。理由を知ることで、明確なループと配列操作のどちらを選ぶか判断できます。</p><h2 id="the-concept" class="">概念</h2><h3 id="what-the-course-code-uses">コースコードが使うもの</h3><p>私たちは<code>phases/*/*/code/</code>内の541個のPythonファイルを<code>ast</code>モジュールですべて解析した。表は、各構文を少なくとも1回使用するファイルの数を数えている。カウントは、このレッスンを書いた日のもので、レッスンが追加されるにつれて変わる。</p><div class="table-wrap"><table><thead><tr><th>構築</th><th>ファイル</th><th>共有</th></tr></thead><tbody><tr><td>関数定義</td><td>541</td><td>100%</td></tr><tr><td><code>if __name__ == "__main__":</code></td><td>529</td><td>98%</td></tr><tr><td>f-strings</td><td>517</td><td>96%</td></tr><tr><td>タプルのアンパック</td><td>448</td><td>83%</td></tr><tr><td>クラス</td><td>379</td><td>70%</td></tr><tr><td>リスト内包表記</td><td>375</td><td>69%</td></tr><tr><td>関数の型ヒント</td><td>342</td><td>63%</td></tr><tr><td>ジェネレータ式</td><td>326</td><td>60%</td></tr><tr><td>スライス</td><td>314</td><td>58%</td></tr><tr><td><code>lambda</code></td><td>175</td><td>32%</td></tr><tr><td><code>try</code> と <code>except</code></td><td>120</td><td>22%</td></tr><tr><td><code>with</code> 文</td><td>96</td><td>18%</td></tr><tr><td>辞書内包表記</td><td>93</td><td>17%</td></tr><tr><td><code>yield</code> を使うジェネレータ関数</td><td>14</td><td>3%</td></tr></tbody></table></div><p>importは、どの標準モジュールが重要かを示します。541ファイルのうち、340ファイルは <code>from __future__ import annotations</code> で始まり、276ファイルが <code>dataclasses</code> をインポートしています。 <code>math</code>、<code>random</code>、<code>json</code> モジュールはそれぞれ187、175、126ファイルに現れます。 <code>collections</code> モジュールは70ファイルに現れ、 <code>itertools</code> はわずか4ファイルにしか現れません。</p><p>このレッスンは <code>map()</code> や <code>filter()</code> を呼ばない。内包表記がその役割を果たす。<code>key=</code> 関数を伴う <code>sorted</code>、<code>min</code>、<code>max</code>、<code>.sort</code> の呼び出しが140以上のファイルに現れる。このレッスンはこれらのリストの先頭にあるイディオムに最も時間を割く。</p><h3 id="names-refer-to-objects">名前はオブジェクトを参照する</h3><p>Pythonでは、変数とはオブジェクトを指す名前だ。代入は名前をオブジェクトに結びつける。オブジェクトをコピーするわけではない。2つの名前が同じリストを指す場合、どちらの名前を通じて行った変更は両方に反映される。数値、文字列、タプルは変更できないので、このルールが問題になることはない。リスト、辞書、集合は変更できるので、独立したバージョンが必要なときはコピーを作る。</p><h3 id="a-list-holds-pointers-an-array-holds-numbers">リストはポインタを保持し、配列は数値を保持する</h3><p>Pythonのリストは数値を直接保存しません。ポインタを保存し、各ポインタは完全なPythonオブジェクトを指します。CPythonの64ビットビルドでは、各ポインタは8バイト、各<code>float</code>オブジェクトは24バイトです。NumPyの<code>float64</code>配列は、8バイトの生値を1つのメモリブロックに並べて保存します。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph LR
+    subgraph PY["Python list of 3 floats"]
+        L["list object&lt;br/&gt;3 pointers, 8 bytes each"] --&gt; F1["float object&lt;br/&gt;24 bytes"]
+        L --&gt; F2["float object&lt;br/&gt;24 bytes"]
+        L --&gt; F3["float object&lt;br/&gt;24 bytes"]
+    end
+    subgraph NP["NumPy float64 array of 3 values"]
+        A["one data block&lt;br/&gt;3 values, 8 bytes each"]
+    end</div></div></div></details><p>リストを走査するループは、各要素に対して多くの作業を行います。インタプリタは1度に1つのバイトコード命令を実行します。各要素について、ポインタをたどり、各オペランドの型をチェックします。次に浮動小数点の乗算コードを呼び、結果を保持する Python の float オブジェクトを作成します。</p><p>NumPyは生の値に対するコンパイルされたコードのループで、上記と同じ算術を実行します。データ型は配列全体で1回だけチェックされ、各要素ごとにPythonオブジェクトを作成しません。ベクトル化コードは、<code>(x - mean) / std</code>のような配列全体に対する1つの操作を記述し、ループはライブラリが実行します。このレッスンのベクトル関数はその規則に従います。それぞれは1つの配列操作を行うため、後で1つのNumPy呼び出しに置き換えられます。</p><h3 id="a-list-holds-every-item-a-generator-holds-one">リストはすべてのアイテムを保持し、ジェネレータは1つだけを保持する</h3><p>リスト内包表記は次の行が実行される前にすべてのアイテムを構築します。ジェネレータは、呼び出し側が次のものを要求するたびに1つのアイテムを構築します。リストのメモリはアイテム数に比例して増えます。ジェネレータのメモリはアイテム数が何であってもほぼ同じです。</p><p>ジェネレータは一度しか実行できません。最後の項目の後は、要求ごとに <code>StopIteration</code> を発生させるため、そのジェネレータに対する2つ目の <code>for</code> ループには項目がありません。学習コードはエポックごとにデータセットを1回読むため、エポックごとに新しいジェネレータを作成する必要があります。</p><p>レッスンコードではジェネレータ関数は稀である。深層学習レッスンで使うデータローダはバッチのイテラブルなので、その考え方はすべての学習ループに存在する。図は同じ8行に対して両方の手法を示している。</p><div class="lesson-figure" data-figure="s0-list-vs-generator"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">s0-list-vs-generator</span><span class="figure-note">静的ビルドでは対話型フィギュアは省略</span></figcaption></figure></div><h2 id="the-idioms-you-need" class="">必要なイディオム</h2><p>このセクションの各ブロックは独自に実行する。ファイルに保存し、<code>python3</code> で実行する。ブロックには Python 3.11 以降が必要で、これは開発環境レッスンでインストールしたバージョンである。</p><h3 id="1-values-collections-and-unpacking">1. 値、コレクション、アンパック</h3><p>Pythonには4つの組み込みコレクションがある。それぞれをいつ使うか学ぼう。</p><div class="table-wrap"><table><thead><tr><th>型</th><th>例</th><th>注文済み</th><th>変化する可能性があります</th><th>このコースでの典型的な用途</th></tr></thead><tbody><tr><td><code>list</code></td><td><code>[0.5, 1.2]</code></td><td>はい</td><td>はい</td><td>サンプル、損失、重み</td></tr><tr><td><code>tuple</code></td><td><code>(32, 784)</code></td><td>はい</td><td>いいえ</td><td>形状、固定レコード、dict キー</td></tr><tr><td><code>dict</code></td><td><code>{"lr": 0.01}</code></td><td>挿入順序</td><td>はい</td><td>設定、語彙、JSON行</td></tr><tr><td><code>set</code></td><td><code>{"cat", "dog"}</code></td><td>いいえ</td><td>はい</td><td>一意なトークン、重複チェック</td></tr></tbody></table></div><p>このブロックは、代入がリストをコピーしないことを示します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="weights = [0.5, -1.2, 3.0]
+alias = weights
+alias[0] = 99.0
+print(weights)
+
+independent = list(weights)
+independent[1] = 0.0
+print(weights, independent)
+
+grid = [[0] * 3] * 2
+grid[0][0] = 1
+print(grid)
+
+grid = [[0] * 3 for _ in range(2)]
+grid[0][0] = 1
+print(grid)">Copy</button><code>weights = [<span class="syn-number">0.5</span>, -<span class="syn-number">1.2</span>, <span class="syn-number">3.0</span>]
+alias = weights
+alias[<span class="syn-number">0</span>] = <span class="syn-number">99.0</span>
+<span class="syn-keyword">print</span>(weights)
+
+independent = list(weights)
+independent[<span class="syn-number">1</span>] = <span class="syn-number">0.0</span>
+<span class="syn-keyword">print</span>(weights, independent)
+
+grid = [[<span class="syn-number">0</span>] * <span class="syn-number">3</span>] * <span class="syn-number">2</span>
+grid[<span class="syn-number">0</span>][<span class="syn-number">0</span>] = <span class="syn-number">1</span>
+<span class="syn-keyword">print</span>(grid)
+
+grid = [[<span class="syn-number">0</span>] * <span class="syn-number">3</span> <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(<span class="syn-number">2</span>)]
+grid[<span class="syn-number">0</span>][<span class="syn-number">0</span>] = <span class="syn-number">1</span>
+<span class="syn-keyword">print</span>(grid)</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="[99.0, -1.2, 3.0]
+[99.0, -1.2, 3.0] [99.0, 0.0, 3.0]
+[[1, 0, 0], [1, 0, 0]]
+[[1, 0, 0], [0, 0, 0]]">Copy</button><code>[<span class="syn-number">99.0</span>, -<span class="syn-number">1.2</span>, <span class="syn-number">3.0</span>]
+[<span class="syn-number">99.0</span>, -<span class="syn-number">1.2</span>, <span class="syn-number">3.0</span>] [<span class="syn-number">99.0</span>, <span class="syn-number">0.0</span>, <span class="syn-number">3.0</span>]
+[[<span class="syn-number">1</span>, <span class="syn-number">0</span>, <span class="syn-number">0</span>], [<span class="syn-number">1</span>, <span class="syn-number">0</span>, <span class="syn-number">0</span>]]
+[[<span class="syn-number">1</span>, <span class="syn-number">0</span>, <span class="syn-number">0</span>], [<span class="syn-number">0</span>, <span class="syn-number">0</span>, <span class="syn-number">0</span>]]</code></pre><p>式 <code>[[0] * 3] * 2</code> は、1つの内部リストへの2つの参照を持つ外側のリストを作る。内包表記は各行ごとに新しい内部リストを作る。数学フェーズはリストから行列を構築するため、内包表記の形式を使う。</p><p>アンパックは、1行でシーケンスの要素を複数の名前に割り当てます。アスタリスク付きの名前は残りの要素を収集します。f-stringは、式の結果を文字列に挿入し、コロンの後に任意のフォーマットを指定できます。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="shape = (32, 784)
+batch_size, n_features = shape
+first, *middle, last = [1, 2, 3, 4, 5]
+x, y = 1.0, 3.0
+x, y = y, x
+
+config = {&quot;lr&quot;: 0.01, &quot;epochs&quot;: 5}
+config[&quot;seed&quot;] = 7
+tokens = [&quot;the&quot;, &quot;cat&quot;, &quot;sat&quot;, &quot;on&quot;, &quot;the&quot;, &quot;mat&quot;]
+vocab = set(tokens)
+
+print(batch_size, n_features, first, middle, last, x, y)
+print(config.get(&quot;momentum&quot;, 0.9), &quot;cat&quot; in vocab, len(vocab))
+print(f&quot;lr={config['lr']:.0e} loss={0.123456:.3f} n={60_000:,} {batch_size=}&quot;)">Copy</button><code>shape = (<span class="syn-number">32</span>, <span class="syn-number">784</span>)
+batch_size, n_features = shape
+first, *middle, last = [<span class="syn-number">1</span>, <span class="syn-number">2</span>, <span class="syn-number">3</span>, <span class="syn-number">4</span>, <span class="syn-number">5</span>]
+x, y = <span class="syn-number">1.0</span>, <span class="syn-number">3.0</span>
+x, y = y, x
+
+config = {<span class="syn-string">"lr"</span>: <span class="syn-number">0.01</span>, <span class="syn-string">"epochs"</span>: <span class="syn-number">5</span>}
+config[<span class="syn-string">"seed"</span>] = <span class="syn-number">7</span>
+tokens = [<span class="syn-string">"the"</span>, <span class="syn-string">"cat"</span>, <span class="syn-string">"sat"</span>, <span class="syn-string">"on"</span>, <span class="syn-string">"the"</span>, <span class="syn-string">"mat"</span>]
+vocab = set(tokens)
+
+<span class="syn-keyword">print</span>(batch_size, n_features, first, middle, last, x, y)
+<span class="syn-keyword">print</span>(config.get(<span class="syn-string">"momentum"</span>, <span class="syn-number">0.9</span>), <span class="syn-string">"cat"</span> <span class="syn-keyword">in</span> vocab, len(vocab))
+<span class="syn-keyword">print</span>(f<span class="syn-string">"lr={config['lr']:.0e} loss={0.123456:.3f} n={60_000:,} {batch_size=}"</span>)</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="32 784 1 [2, 3, 4] 5 3.0 1.0
+0.9 True 5
+lr=1e-02 loss=0.123 n=60,000 batch_size=32">Copy</button><code><span class="syn-number">32</span> <span class="syn-number">784</span> <span class="syn-number">1</span> [<span class="syn-number">2</span>, <span class="syn-number">3</span>, <span class="syn-number">4</span>] <span class="syn-number">5</span> <span class="syn-number">3.0</span> <span class="syn-number">1.0</span>
+<span class="syn-number">0.9</span> True <span class="syn-number">5</span>
+lr=1e-<span class="syn-number">02</span> loss=<span class="syn-number">0.123</span> n=<span class="syn-number">60</span>,<span class="syn-number">000</span> batch_size=<span class="syn-number">32</span></code></pre><p><code>dict.get</code> はキーが存在しない場合にデフォルト値を返します。セットに対する <code>in</code> テストはセットのサイズによらずほぼ同じ時間がかかります。<code>{batch_size=}</code> 形式は名前と値を表示するため、デバッグに役立ちます。</p><p>スライス <code>a[start:stop:step]</code> は <code>start</code> を含み <code>stop</code> を除外します。負のインデックスは末尾から数えます。リストのスライスは新しいリストなので、大きいリストのスライスはそのポインタをすべてコピーします。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='tokens = ["&lt;s&gt;", "the", "cat", "sat", "on", "the", "mat", "&lt;/s&gt;"]
+print(tokens[1:-1])
+print(tokens[:3], tokens[-3:])
+print(tokens[::2])
+print(tokens[::-1][:2])
+windows = [tokens[i:i + 3] for i in range(len(tokens) - 2)]
+print(len(windows), windows[0])'>Copy</button><code>tokens = [<span class="syn-string">"&lt;s&gt;"</span>, <span class="syn-string">"the"</span>, <span class="syn-string">"cat"</span>, <span class="syn-string">"sat"</span>, <span class="syn-string">"on"</span>, <span class="syn-string">"the"</span>, <span class="syn-string">"mat"</span>, <span class="syn-string">"&lt;/s&gt;"</span>]
+<span class="syn-keyword">print</span>(tokens[<span class="syn-number">1</span>:-<span class="syn-number">1</span>])
+<span class="syn-keyword">print</span>(tokens[:<span class="syn-number">3</span>], tokens[-<span class="syn-number">3</span>:])
+<span class="syn-keyword">print</span>(tokens[::<span class="syn-number">2</span>])
+<span class="syn-keyword">print</span>(tokens[::-<span class="syn-number">1</span>][:<span class="syn-number">2</span>])
+windows = [tokens[i:i + <span class="syn-number">3</span>] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(tokens) - <span class="syn-number">2</span>)]
+<span class="syn-keyword">print</span>(len(windows), windows[<span class="syn-number">0</span>])</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="['the', 'cat', 'sat', 'on', 'the', 'mat']
+['&lt;s&gt;', 'the', 'cat'] ['the', 'mat', '&lt;/s&gt;']
+['&lt;s&gt;', 'cat', 'on', 'mat']
+['&lt;/s&gt;', 'mat']
+6 ['&lt;s&gt;', 'the', 'cat']">Copy</button><code>['the', 'cat', 'sat', 'on', 'the', 'mat']
+['&lt;s&gt;', 'the', 'cat'] ['the', 'mat', '&lt;/s&gt;']
+['&lt;s&gt;', 'cat', 'on', 'mat']
+['&lt;/s&gt;', 'mat']
+<span class="syn-number">6</span> ['&lt;s&gt;', 'the', 'cat']</code></pre><h3 id="2-comprehensions">2. 内包表記（Comprehensions）</h3><p>内包表記は、1つの式でイテラブルからリスト、辞書、集合を構築する。それは、それが記述する数学のように読める。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='scores = [0.91, 0.42, 0.77, 0.15, 0.66]
+labels = [1 if s &gt;= 0.5 else 0 for s in scores]
+high = [s for s in scores if s &gt; 0.6]
+squares = {i: i * i for i in range(4)}
+lengths = {len(word) for word in ["a", "bb", "cc", "ddd"]}
+sum_sq = sum(s * s for s in scores)
+
+matrix = [[1, 2, 3], [4, 5, 6]]
+transposed = [list(column) for column in zip(*matrix)]
+flat = [v for row in matrix for v in row]
+
+print(labels, high, squares, lengths, round(sum_sq, 4))
+print(transposed, flat)'>Copy</button><code>scores = [<span class="syn-number">0.91</span>, <span class="syn-number">0.42</span>, <span class="syn-number">0.77</span>, <span class="syn-number">0.15</span>, <span class="syn-number">0.66</span>]
+labels = [<span class="syn-number">1</span> <span class="syn-keyword">if</span> s &gt;= <span class="syn-number">0.5</span> <span class="syn-keyword">else</span> <span class="syn-number">0</span> <span class="syn-keyword">for</span> s <span class="syn-keyword">in</span> scores]
+high = [s <span class="syn-keyword">for</span> s <span class="syn-keyword">in</span> scores <span class="syn-keyword">if</span> s &gt; <span class="syn-number">0.6</span>]
+squares = {i: i * i <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-number">4</span>)}
+lengths = {len(word) <span class="syn-keyword">for</span> word <span class="syn-keyword">in</span> [<span class="syn-string">"a"</span>, <span class="syn-string">"bb"</span>, <span class="syn-string">"cc"</span>, <span class="syn-string">"ddd"</span>]}
+sum_sq = sum(s * s <span class="syn-keyword">for</span> s <span class="syn-keyword">in</span> scores)
+
+matrix = [[<span class="syn-number">1</span>, <span class="syn-number">2</span>, <span class="syn-number">3</span>], [<span class="syn-number">4</span>, <span class="syn-number">5</span>, <span class="syn-number">6</span>]]
+transposed = [list(column) <span class="syn-keyword">for</span> column <span class="syn-keyword">in</span> zip(*matrix)]
+flat = [v <span class="syn-keyword">for</span> row <span class="syn-keyword">in</span> matrix <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> row]
+
+<span class="syn-keyword">print</span>(labels, high, squares, lengths, round(sum_sq, <span class="syn-number">4</span>))
+<span class="syn-keyword">print</span>(transposed, flat)</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="[1, 0, 1, 0, 1] [0.91, 0.77, 0.66] {0: 0, 1: 1, 2: 4, 3: 9} {1, 2, 3} 2.0555
+[[1, 4], [2, 5], [3, 6]] [1, 2, 3, 4, 5, 6]">Copy</button><code>[<span class="syn-number">1</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>] [<span class="syn-number">0.91</span>, <span class="syn-number">0.77</span>, <span class="syn-number">0.66</span>] {<span class="syn-number">0</span>: <span class="syn-number">0</span>, <span class="syn-number">1</span>: <span class="syn-number">1</span>, <span class="syn-number">2</span>: <span class="syn-number">4</span>, <span class="syn-number">3</span>: <span class="syn-number">9</span>} {<span class="syn-number">1</span>, <span class="syn-number">2</span>, <span class="syn-number">3</span>} <span class="syn-number">2.0555</span>
+[[<span class="syn-number">1</span>, <span class="syn-number">4</span>], [<span class="syn-number">2</span>, <span class="syn-number">5</span>], [<span class="syn-number">3</span>, <span class="syn-number">6</span>]] [<span class="syn-number">1</span>, <span class="syn-number">2</span>, <span class="syn-number">3</span>, <span class="syn-number">4</span>, <span class="syn-number">5</span>, <span class="syn-number">6</span>]</code></pre><p>末尾の<code>if</code>は一部の項目だけを残す。<code>for</code>の前の式は条件式<code>a if condition else b</code>になりうる。2つの<code>for</code>句は、2つの入れ子のループと同じ順序で実行される。</p><p>丸括弧はジェネレーター式を作る。<code>sum(s * s for s in scores)</code>では、<code>sum</code>は1つの二乗を順に読み、Pythonはリストを構築しない。<code>zip(*matrix)</code>では、アスタリスクが各行を個別の引数として渡し、<code>zip</code>が各位置の項目をペアにする。</p><h3 id="3-functions-arguments-and-closures">3. 関数、引数、クロージャ</h3><p>デフォルト値は引数をオプションにします。キーワード引数は呼び出し時にパラメータ名を指定します。パラメータリスト内で <code>*</code> 単体があると、次のパラメータはキーワードのみになります。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def clip(value, low=0.0, high=1.0):
+    return max(low, min(high, value))
+
+
+def train(data, *, lr=0.01, epochs=3):
+    return f"{len(data)} samples, lr={lr}, epochs={epochs}"
+
+
+def make_scaler(factor):
+    def scale(values):
+        return [v * factor for v in values]
+    return scale
+
+
+print(clip(1.7), clip(-3.0, low=-1.0), clip(0.4, high=0.3))
+print(train([1, 2, 3], lr=0.1))
+to_percent = make_scaler(100)
+print(to_percent([0.25, 0.5]))'>Copy</button><code><span class="syn-keyword">def</span> clip(value, low=<span class="syn-number">0.0</span>, high=<span class="syn-number">1.0</span>):
+    <span class="syn-keyword">return</span> max(low, min(high, value))
+
+
+<span class="syn-keyword">def</span> train(data, *, lr=<span class="syn-number">0.01</span>, epochs=<span class="syn-number">3</span>):
+    <span class="syn-keyword">return</span> f<span class="syn-string">"{len(data)} samples, lr={lr}, epochs={epochs}"</span>
+
+
+<span class="syn-keyword">def</span> make_scaler(factor):
+    <span class="syn-keyword">def</span> scale(values):
+        <span class="syn-keyword">return</span> [v * factor <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> values]
+    <span class="syn-keyword">return</span> scale
+
+
+<span class="syn-keyword">print</span>(clip(<span class="syn-number">1.7</span>), clip(-<span class="syn-number">3.0</span>, low=-<span class="syn-number">1.0</span>), clip(<span class="syn-number">0.4</span>, high=<span class="syn-number">0.3</span>))
+<span class="syn-keyword">print</span>(train([<span class="syn-number">1</span>, <span class="syn-number">2</span>, <span class="syn-number">3</span>], lr=<span class="syn-number">0.1</span>))
+to_percent = make_scaler(<span class="syn-number">100</span>)
+<span class="syn-keyword">print</span>(to_percent([<span class="syn-number">0.25</span>, <span class="syn-number">0.5</span>]))</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="1.0 -1.0 0.3
+3 samples, lr=0.1, epochs=3
+[25.0, 50.0]">Copy</button><code><span class="syn-number">1.0</span> -<span class="syn-number">1.0</span> <span class="syn-number">0.3</span>
+<span class="syn-number">3</span> samples, lr=<span class="syn-number">0.1</span>, epochs=<span class="syn-number">3</span>
+[<span class="syn-number">25.0</span>, <span class="syn-number">50.0</span>]</code></pre><p>キーワードのみの引数を使う場合、<code>train(data, 0.1, 3)</code> のような呼び出しは <code>TypeError</code> を発生させます。呼び出し側は <code>lr=0.1</code> と書く必要があるため、2つの数値が偶然入れ替わることはありません。</p><p>内側の関数 <code>scale</code> は、それを生成した関数の <code>factor</code> を使います。Python は <code>scale</code> が存在する限り <code>factor</code> を保持します。生成者の変数を保持する関数はクロージャです。Build It の標準化器は、学習統計を保持するためにクロージャを使います。</p><p><code>lambda</code> は名前のない1式の関数。コースコードでは主に <code>key=</code> 関数として使われ、それはパート8で示す。</p><p>Pythonはデフォルト値を、<code>def</code> ステートメントを実行するときに1回だけ評価する。デフォルトを使用するすべての呼び出しは、同じオブジェクトを得る。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def add_bad(item, bucket=[]):
+    bucket.append(item)
+    return bucket
+
+
+def add_good(item, bucket=None):
+    if bucket is None:
+        bucket = []
+    bucket.append(item)
+    return bucket
+
+
+add_bad("a")
+print(add_bad("b"))
+add_good("a")
+print(add_good("b"))'>Copy</button><code><span class="syn-keyword">def</span> add_bad(item, bucket=[]):
+    bucket.append(item)
+    <span class="syn-keyword">return</span> bucket
+
+
+<span class="syn-keyword">def</span> add_good(item, bucket=<span class="syn-keyword">None</span>):
+    <span class="syn-keyword">if</span> bucket <span class="syn-keyword">is</span> <span class="syn-keyword">None</span>:
+        bucket = []
+    bucket.append(item)
+    <span class="syn-keyword">return</span> bucket
+
+
+add_bad(<span class="syn-string">"a"</span>)
+<span class="syn-keyword">print</span>(add_bad(<span class="syn-string">"b"</span>))
+add_good(<span class="syn-string">"a"</span>)
+<span class="syn-keyword">print</span>(add_good(<span class="syn-string">"b"</span>))</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="['a', 'b']
+['b']">Copy</button><code>['a', 'b']
+['b']</code></pre><p>リスト、dict、または set のデフォルトには <code>None</code> を使う。新しいオブジェクトは関数内で作成する。</p><h3 id="4-classes-and-dataclasses">4. クラスとデータクラス</h3><p><code>@dataclass</code> デコレータは、注釈付きフィールドから <code>__init__</code>、<code>__repr__</code>、<code>__eq__</code> を書き込みます。<code>frozen=True</code> の場合、オブジェクトは作成後に変更できず、dict のキーとして使用したり、set に追加したりできます</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from dataclasses import dataclass, field
+
+
+@dataclass(frozen=True)
+class Example:
+    features: tuple[float, ...]
+    label: int
+
+
+@dataclass
+class TrainConfig:
+    lr: float = 0.01
+    epochs: int = 5
+    hidden: list[int] = field(default_factory=lambda: [64, 32])
+
+    def describe(self):
+        return f"lr={self.lr} epochs={self.epochs} hidden={self.hidden}"
+
+
+ex = Example((1.5, 2.0), 1)
+print(ex)
+print(ex == Example((1.5, 2.0), 1), len({ex, Example((1.5, 2.0), 1)}))
+print(TrainConfig(epochs=10).describe())
+try:
+    ex.label = 0
+except AttributeError as err:
+    print(type(err).__name__)'>Copy</button><code><span class="syn-keyword">from</span> dataclasses <span class="syn-keyword">import</span> dataclass, field
+
+
+@dataclass(frozen=<span class="syn-keyword">True</span>)
+<span class="syn-keyword">class</span> Example:
+    features: tuple[float, ...]
+    label: int
+
+
+@dataclass
+<span class="syn-keyword">class</span> TrainConfig:
+    lr: float = <span class="syn-number">0.01</span>
+    epochs: int = <span class="syn-number">5</span>
+    hidden: list[int] = field(default_factory=<span class="syn-keyword">lambda</span>: [<span class="syn-number">64</span>, <span class="syn-number">32</span>])
+
+    <span class="syn-keyword">def</span> describe(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">return</span> f<span class="syn-string">"lr={self.lr} epochs={self.epochs} hidden={self.hidden}"</span>
+
+
+ex = Example((<span class="syn-number">1.5</span>, <span class="syn-number">2.0</span>), <span class="syn-number">1</span>)
+<span class="syn-keyword">print</span>(ex)
+<span class="syn-keyword">print</span>(ex == Example((<span class="syn-number">1.5</span>, <span class="syn-number">2.0</span>), <span class="syn-number">1</span>), len({ex, Example((<span class="syn-number">1.5</span>, <span class="syn-number">2.0</span>), <span class="syn-number">1</span>)}))
+<span class="syn-keyword">print</span>(TrainConfig(epochs=<span class="syn-number">10</span>).describe())
+<span class="syn-keyword">try</span>:
+    ex.label = <span class="syn-number">0</span>
+<span class="syn-keyword">except</span> AttributeError <span class="syn-keyword">as</span> err:
+    <span class="syn-keyword">print</span>(type(err).__name__)</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="Example(features=(1.5, 2.0), label=1)
+True 1
+lr=0.01 epochs=10 hidden=[64, 32]
+FrozenInstanceError">Copy</button><code>Example(features=(<span class="syn-number">1.5</span>, <span class="syn-number">2.0</span>), label=<span class="syn-number">1</span>)
+True <span class="syn-number">1</span>
+lr=<span class="syn-number">0.01</span> epochs=<span class="syn-number">10</span> hidden=[<span class="syn-number">64</span>, <span class="syn-number">32</span>]
+FrozenInstanceError</code></pre><p><code>field(default_factory=...)</code> は各インスタンスに新しいリストを与える。これはパート3の共有デフォルト問題をdataclassの内部で解決する。</p><p>特殊メソッドはクラスをPythonの構文に接続します。<code>len(ds)</code>は<code>__len__</code>を呼び、<code>ds[2]</code>は<code>__getitem__</code>を呼びます。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class SquaresDataset:
+    def __init__(self, n):
+        self.n = n
+
+    def __len__(self):
+        return self.n
+
+    def __getitem__(self, index):
+        if not 0 &lt;= index &lt; self.n:
+            raise IndexError(index)
+        return index, index * index
+
+
+ds = SquaresDataset(4)
+print(len(ds), ds[2])
+print(list(ds))">Copy</button><code><span class="syn-keyword">class</span> SquaresDataset:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, n):
+        <span class="syn-keyword">self</span>.n = n
+
+    <span class="syn-keyword">def</span> __len__(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.n
+
+    <span class="syn-keyword">def</span> __getitem__(<span class="syn-keyword">self</span>, index):
+        <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> <span class="syn-number">0</span> &lt;= index &lt; <span class="syn-keyword">self</span>.n:
+            <span class="syn-keyword">raise</span> IndexError(index)
+        <span class="syn-keyword">return</span> index, index * index
+
+
+ds = SquaresDataset(<span class="syn-number">4</span>)
+<span class="syn-keyword">print</span>(len(ds), ds[<span class="syn-number">2</span>])
+<span class="syn-keyword">print</span>(list(ds))</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="4 (2, 4)
+[(0, 0), (1, 1), (2, 4), (3, 9)]">Copy</button><code><span class="syn-number">4</span> (<span class="syn-number">2</span>, <span class="syn-number">4</span>)
+[(<span class="syn-number">0</span>, <span class="syn-number">0</span>), (<span class="syn-number">1</span>, <span class="syn-number">1</span>), (<span class="syn-number">2</span>, <span class="syn-number">4</span>), (<span class="syn-number">3</span>, <span class="syn-number">9</span>)]</code></pre><p><code>list(ds)</code> 内の <code>for</code> ループは <code>__iter__</code> メソッドなしで動作します。Python は <code>__getitem__</code> を 0、1、2、… と呼び、<code>IndexError</code> を受けるまで続けます。PyTorch の map-style データセットも同じ2つのメソッド、<code>__len__</code> と <code>__getitem__</code> を使用します</p><h3 id="5-iterators-and-generators">5. イテレータとジェネレータ</h3><p>イテラブルとは、<code>for</code> ループが受け付けるあらゆるオブジェクトである。<code>iter()</code> はそこからイテレータを取得し、<code>next()</code> はイテレータに 1 項目を求める。イテレータに項目がなくなると、<code>StopIteration</code> が送出される。<code>for</code> ループは <code>next()</code> を代わりに呼び、<code>StopIteration</code> で停止する</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='numbers = [10, 20, 30]
+it = iter(numbers)
+print(next(it), next(it), next(it))
+try:
+    next(it)
+except StopIteration:
+    print("no more items")
+
+
+def countdown(n):
+    while n &gt; 0:
+        yield n
+        n -= 1
+
+
+gen = countdown(3)
+print(type(gen).__name__)
+print(list(gen))
+print(list(gen))'>Copy</button><code>numbers = [<span class="syn-number">10</span>, <span class="syn-number">20</span>, <span class="syn-number">30</span>]
+it = iter(numbers)
+<span class="syn-keyword">print</span>(next(it), next(it), next(it))
+<span class="syn-keyword">try</span>:
+    next(it)
+<span class="syn-keyword">except</span> StopIteration:
+    <span class="syn-keyword">print</span>(<span class="syn-string">"no more items"</span>)
+
+
+<span class="syn-keyword">def</span> countdown(n):
+    <span class="syn-keyword">while</span> n &gt; <span class="syn-number">0</span>:
+        <span class="syn-keyword">yield</span> n
+        n -= <span class="syn-number">1</span>
+
+
+gen = countdown(<span class="syn-number">3</span>)
+<span class="syn-keyword">print</span>(type(gen).__name__)
+<span class="syn-keyword">print</span>(list(gen))
+<span class="syn-keyword">print</span>(list(gen))</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="10 20 30
+no more items
+generator
+[3, 2, 1]
+[]">Copy</button><code><span class="syn-number">10</span> <span class="syn-number">20</span> <span class="syn-number">30</span>
+no more items
+generator
+[<span class="syn-number">3</span>, <span class="syn-number">2</span>, <span class="syn-number">1</span>]
+[]</code></pre><p>本体に <code>yield</code> を持つ関数はジェネレータ関数だ。その呼び出しはコードを1行も実行せず、ジェネレータオブジェクトを返す。各 <code>next()</code> は本体を次の <code>yield</code> まで実行してそこで停止する。最初の <code>list(gen)</code> がジェネレータを使い切ったため、2回目の <code>list(gen)</code> は空だ。</p><p>ジェネレータはファイルを1行ずつ読めます。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import os
+import tempfile
+
+
+def read_rows(path):
+    with open(path, encoding="utf-8") as fh:
+        header = fh.readline().rstrip("\n").split(",")
+        for line in fh:
+            yield dict(zip(header, line.rstrip("\n").split(",")))
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    path = os.path.join(tmp, "rows.csv")
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write("x,label\n")
+        fh.writelines(f"{i * 0.5},{i % 2}\n" for i in range(5))
+    rows = read_rows(path)
+    print(next(rows))
+    print(sum(1 for _ in rows))'>Copy</button><code><span class="syn-keyword">import</span> os
+<span class="syn-keyword">import</span> tempfile
+
+
+<span class="syn-keyword">def</span> read_rows(path):
+    <span class="syn-keyword">with</span> open(path, encoding=<span class="syn-string">"utf-8"</span>) <span class="syn-keyword">as</span> fh:
+        header = fh.readline().rstrip(<span class="syn-string">"\n"</span>).split(<span class="syn-string">","</span>)
+        <span class="syn-keyword">for</span> line <span class="syn-keyword">in</span> fh:
+            <span class="syn-keyword">yield</span> dict(zip(header, line.rstrip(<span class="syn-string">"\n"</span>).split(<span class="syn-string">","</span>)))
+
+
+<span class="syn-keyword">with</span> tempfile.TemporaryDirectory() <span class="syn-keyword">as</span> tmp:
+    path = os.path.join(tmp, <span class="syn-string">"rows.csv"</span>)
+    <span class="syn-keyword">with</span> open(path, <span class="syn-string">"w"</span>, encoding=<span class="syn-string">"utf-8"</span>) <span class="syn-keyword">as</span> fh:
+        fh.write(<span class="syn-string">"x,label\n"</span>)
+        fh.writelines(f<span class="syn-string">"{i * 0.5},{i % 2}\n"</span> <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-number">5</span>))
+    rows = read_rows(path)
+    <span class="syn-keyword">print</span>(next(rows))
+    <span class="syn-keyword">print</span>(sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> rows))</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="{'x': '0.0', 'label': '0'}
+4">Copy</button><code>{'x': '<span class="syn-number">0.0</span>', 'label': '<span class="syn-number">0</span>'}
+<span class="syn-number">4</span></code></pre><p><code>read_rows</code> はファイルの1行ずつをメモリに保持します。図中の <code>read_rows</code> です。例を短くするためカンマで分割します。実際の CSV ファイルでは引用符で囲まれたフィールド内にカンマが含まれることがあるため、Build It では <code>csv</code> モジュールを使用します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import sys
+
+as_list = [i * i for i in range(1_000_000)]
+as_generator = (i * i for i in range(1_000_000))
+print(sys.getsizeof(as_list), sys.getsizeof(as_generator))
+print(sum(as_list) == sum(as_generator))">Copy</button><code><span class="syn-keyword">import</span> sys
+
+as_list = [i * i <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(1_000_000)]
+as_generator = (i * i <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(1_000_000))
+<span class="syn-keyword">print</span>(sys.getsizeof(as_list), sys.getsizeof(as_generator))
+<span class="syn-keyword">print</span>(sum(as_list) == sum(as_generator))</code></pre><p>64 ビット CPython では、リストは約 8 MB、ジェネレーターは約 200 バイトを報告する。<code>sys.getsizeof</code> はリストのポインタのみをカウントし、整数オブジェクトはより多くのメモリを使用する。Build It は <code>tracemalloc</code> で実際のピークを測る。これはデバッグとプロファイリングのレッスンで使用した。</p><h3 id="6-context-managers-and-exceptions">6. コンテキストマネージャと例外</h3><p><code>with</code> ステートメントはセットアップコードを実行し、次に本体、最後にクリーンアップコードを実行する。本体が例外を発生してもクリーンアップは実行される。<code>open()</code> のファイルオブジェクトはファイルを閉じるコンテキストマネージャー。</p><p>デバッグとプロファイリングのレッスンでは、<code>__enter__</code> と <code>__exit__</code> を持つ <code>Timer</code> クラスを書きました。<code>contextlib.contextmanager</code> デコレータは、ジェネレーターから同じ種類のオブジェクトを作成します。<code>yield</code> 前のコードがセットアップで、<code>finally</code> ブロックがクリーンアップです。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import time
+from contextlib import contextmanager
+
+
+@contextmanager
+def timer(label):
+    start = time.perf_counter()
+    try:
+        yield
+    finally:
+        print(f"{label}: {(time.perf_counter() - start) * 1000:.1f} ms")
+
+
+def parse_label(text):
+    try:
+        return int(text)
+    except ValueError:
+        raise ValueError(f"label must be an integer, got {text!r}") from None
+
+
+with timer("sum of squares"):
+    total = sum(i * i for i in range(200_000))
+
+print(parse_label("3"))
+try:
+    parse_label("cat")
+except ValueError as err:
+    print("rejected:", err)'>Copy</button><code><span class="syn-keyword">import</span> time
+<span class="syn-keyword">from</span> contextlib <span class="syn-keyword">import</span> contextmanager
+
+
+@contextmanager
+<span class="syn-keyword">def</span> timer(label):
+    start = time.perf_counter()
+    <span class="syn-keyword">try</span>:
+        <span class="syn-keyword">yield</span>
+    <span class="syn-keyword">finally</span>:
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"{label}: {(time.perf_counter() - start) * 1000:.1f} ms"</span>)
+
+
+<span class="syn-keyword">def</span> parse_label(text):
+    <span class="syn-keyword">try</span>:
+        <span class="syn-keyword">return</span> int(text)
+    <span class="syn-keyword">except</span> ValueError:
+        <span class="syn-keyword">raise</span> ValueError(f<span class="syn-string">"label must be an integer, got {text!r}"</span>) <span class="syn-keyword">from</span> <span class="syn-keyword">None</span>
+
+
+<span class="syn-keyword">with</span> timer(<span class="syn-string">"sum of squares"</span>):
+    total = sum(i * i <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(200_000))
+
+<span class="syn-keyword">print</span>(parse_label(<span class="syn-string">"3"</span>))
+<span class="syn-keyword">try</span>:
+    parse_label(<span class="syn-string">"cat"</span>)
+<span class="syn-keyword">except</span> ValueError <span class="syn-keyword">as</span> err:
+    <span class="syn-keyword">print</span>(<span class="syn-string">"rejected:"</span>, err)</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="sum of squares: 9.4 ms
+3
+rejected: label must be an integer, got 'cat'">Copy</button><code>sum of squares: <span class="syn-number">9.4</span> ms
+<span class="syn-number">3</span>
+rejected: label must be an integer, got 'cat'</code></pre><p>あなたの機械での時間は異なります。<code>except</code>句で期待する正確な例外を、<code>ValueError</code>や<code>KeyError</code>のようなもので名付けてください。例外型のない<code>except:</code>句は<code>KeyboardInterrupt</code>も扱うため、ループに含まれるCtrl+Cがループを止められない場合があります。入力が誤っているときは、明確なメッセージで例外を発生させてください。メッセージが元のトレースバックを置き換える場合は<code>from None</code>を追加してください。</p><h3 id="7-type-hints-modules-and-the-main-guard">7. 型ヒント、モジュール、およびメインガード</h3><p>型ヒントは、関数が何を受け取り何を返すかを読み手に伝える。Python はコード実行時にそれらをチェックしない。mypy などの型チェッカーが、コード実行前にそれらを読む。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from __future__ import annotations
+
+from collections.abc import Iterable, Sequence
+
+
+def mean(values: Sequence[float]) -&gt; float:
+    if not values:
+        raise ValueError("mean() needs at least one value")
+    return sum(values) / len(values)
+
+
+def count_tokens(docs: Iterable[str]) -&gt; int:
+    return sum(len(doc.split()) for doc in docs)
+
+
+def main() -&gt; None:
+    print(mean([1.0, 2.0, 4.0]))
+    print(count_tokens(["the cat sat", "on the mat"]))
+    print(mean.__annotations__)
+
+
+if __name__ == "__main__":
+    main()'>Copy</button><code><span class="syn-keyword">from</span> __future__ <span class="syn-keyword">import</span> annotations
+
+<span class="syn-keyword">from</span> collections.abc <span class="syn-keyword">import</span> Iterable, Sequence
+
+
+<span class="syn-keyword">def</span> mean(values: Sequence[float]) -&gt; float:
+    <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> values:
+        <span class="syn-keyword">raise</span> ValueError(<span class="syn-string">"mean() needs at least one value"</span>)
+    <span class="syn-keyword">return</span> sum(values) / len(values)
+
+
+<span class="syn-keyword">def</span> count_tokens(docs: Iterable[str]) -&gt; int:
+    <span class="syn-keyword">return</span> sum(len(doc.split()) <span class="syn-keyword">for</span> doc <span class="syn-keyword">in</span> docs)
+
+
+<span class="syn-keyword">def</span> main() -&gt; <span class="syn-keyword">None</span>:
+    <span class="syn-keyword">print</span>(mean([<span class="syn-number">1.0</span>, <span class="syn-number">2.0</span>, <span class="syn-number">4.0</span>]))
+    <span class="syn-keyword">print</span>(count_tokens([<span class="syn-string">"the cat sat"</span>, <span class="syn-string">"on the mat"</span>]))
+    <span class="syn-keyword">print</span>(mean.__annotations__)
+
+
+<span class="syn-keyword">if</span> __name__ == <span class="syn-string">"__main__"</span>:
+    main()</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="2.3333333333333335
+6
+{'values': 'Sequence[float]', 'return': 'float'}">Copy</button><code><span class="syn-number">2.3333333333333335</span>
+<span class="syn-number">6</span>
+{'values': 'Sequence[float]', '<span class="syn-keyword">return</span>': 'float'}</code></pre><p><code>from __future__ import annotations</code>を付けると、Pythonは最後の行が示すように、各ヒントを文字列として保存します。<code>Sequence</code>は、リストやタプルなど、<code>len()</code>とインデックスを持つ任意のオブジェクトを意味します。<code>Iterable</code>は、<code>for</code>ループが受け付ける任意のオブジェクトを意味します。多くのコースファイルは<code>typing</code>から同じ名前をインポートしており、これも動作します。</p><p>すべての <code>.py</code> ファイルはモジュールである。<code>python3 file.py</code> でファイルを実行すると、Python は <code>__name__</code> を <code>"__main__"</code> に設定する。別のファイルがそれをインポートすると、<code>__name__</code> はモジュール名になる。ガードは最初の場合のみ <code>main()</code> を呼ぶ。ガードがあるため、<code>code/tests/</code> のテストはデモの開始なしに <code>main.py</code> をインポートできる。</p><h3 id="8-files-json-csv-and-sorting">8. ファイル、JSON、CSV、およびソート</h3><p><code>pathlib.Path</code> は <code>/</code> でパスを連結し、1回の呼び出しでファイル全体を読み書きできる。デフォルトのエンコーディングは OS に依存するため、必ず <code>encoding="utf-8"</code> を指定する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import csv
+import json
+import tempfile
+from pathlib import Path
+
+rows = [
+    {"text": "great movie", "label": 1, "score": 0.93},
+    {"text": "boring plot", "label": 0, "score": 0.12},
+    {"text": "fine acting", "label": 1, "score": 0.58},
+]
+
+with tempfile.TemporaryDirectory() as tmp:
+    json_path = Path(tmp) / "reviews.json"
+    json_path.write_text(json.dumps(rows, indent=2), encoding="utf-8")
+    from_json = json.loads(json_path.read_text(encoding="utf-8"))
+
+    csv_path = Path(tmp) / "reviews.csv"
+    with csv_path.open("w", newline="", encoding="utf-8") as fh:
+        writer = csv.DictWriter(fh, fieldnames=["text", "label", "score"])
+        writer.writeheader()
+        writer.writerows(rows)
+    with csv_path.open(newline="", encoding="utf-8") as fh:
+        from_csv = list(csv.DictReader(fh))
+
+print(from_json == rows)
+print(from_csv[0])
+
+by_score = sorted(rows, key=lambda r: r["score"], reverse=True)
+print([r["text"] for r in by_score])
+print(max(rows, key=lambda r: r["score"])["text"])
+print([r["text"] for r in sorted(rows, key=lambda r: (-r["label"], r["text"]))])'>Copy</button><code><span class="syn-keyword">import</span> csv
+<span class="syn-keyword">import</span> json
+<span class="syn-keyword">import</span> tempfile
+<span class="syn-keyword">from</span> pathlib <span class="syn-keyword">import</span> Path
+
+rows = [
+    {<span class="syn-string">"text"</span>: <span class="syn-string">"great movie"</span>, <span class="syn-string">"label"</span>: <span class="syn-number">1</span>, <span class="syn-string">"score"</span>: <span class="syn-number">0.93</span>},
+    {<span class="syn-string">"text"</span>: <span class="syn-string">"boring plot"</span>, <span class="syn-string">"label"</span>: <span class="syn-number">0</span>, <span class="syn-string">"score"</span>: <span class="syn-number">0.12</span>},
+    {<span class="syn-string">"text"</span>: <span class="syn-string">"fine acting"</span>, <span class="syn-string">"label"</span>: <span class="syn-number">1</span>, <span class="syn-string">"score"</span>: <span class="syn-number">0.58</span>},
+]
+
+<span class="syn-keyword">with</span> tempfile.TemporaryDirectory() <span class="syn-keyword">as</span> tmp:
+    json_path = Path(tmp) / <span class="syn-string">"reviews.json"</span>
+    json_path.write_text(json.dumps(rows, indent=<span class="syn-number">2</span>), encoding=<span class="syn-string">"utf-8"</span>)
+    from_json = json.loads(json_path.read_text(encoding=<span class="syn-string">"utf-8"</span>))
+
+    csv_path = Path(tmp) / <span class="syn-string">"reviews.csv"</span>
+    <span class="syn-keyword">with</span> csv_path.open(<span class="syn-string">"w"</span>, newline=<span class="syn-string">""</span>, encoding=<span class="syn-string">"utf-8"</span>) <span class="syn-keyword">as</span> fh:
+        writer = csv.DictWriter(fh, fieldnames=[<span class="syn-string">"text"</span>, <span class="syn-string">"label"</span>, <span class="syn-string">"score"</span>])
+        writer.writeheader()
+        writer.writerows(rows)
+    <span class="syn-keyword">with</span> csv_path.open(newline=<span class="syn-string">""</span>, encoding=<span class="syn-string">"utf-8"</span>) <span class="syn-keyword">as</span> fh:
+        from_csv = list(csv.DictReader(fh))
+
+<span class="syn-keyword">print</span>(from_json == rows)
+<span class="syn-keyword">print</span>(from_csv[<span class="syn-number">0</span>])
+
+by_score = sorted(rows, key=<span class="syn-keyword">lambda</span> r: r[<span class="syn-string">"score"</span>], reverse=<span class="syn-keyword">True</span>)
+<span class="syn-keyword">print</span>([r[<span class="syn-string">"text"</span>] <span class="syn-keyword">for</span> r <span class="syn-keyword">in</span> by_score])
+<span class="syn-keyword">print</span>(max(rows, key=<span class="syn-keyword">lambda</span> r: r[<span class="syn-string">"score"</span>])[<span class="syn-string">"text"</span>])
+<span class="syn-keyword">print</span>([r[<span class="syn-string">"text"</span>] <span class="syn-keyword">for</span> r <span class="syn-keyword">in</span> sorted(rows, key=<span class="syn-keyword">lambda</span> r: (-r[<span class="syn-string">"label"</span>], r[<span class="syn-string">"text"</span>]))])</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="True
+{'text': 'great movie', 'label': '1', 'score': '0.93'}
+['great movie', 'fine acting', 'boring plot']
+great movie
+['fine acting', 'great movie', 'boring plot']">Copy</button><code>True
+{'text': 'great movie', 'label': '<span class="syn-number">1</span>', 'score': '<span class="syn-number">0.93</span>'}
+['great movie', 'fine acting', 'boring plot']
+great movie
+['fine acting', 'great movie', 'boring plot']</code></pre><p>JSON は数値を数値のままにします。CSV はすべてのフィールドを文字列で返すため、各フィールドを変換する必要があります。<code>csv</code> のドキュメントの指示どおり、<code>newline=""</code> で CSV ファイルを開いてください。</p><p><code>key=</code> 関数は、各アイテムについてPythonが比較する値を返す。<code>sorted</code>、<code>min</code>、<code>max</code> はすべて1つを受け取る。タプルキーは最初の値でソートし、同点の場合のみ2番目の値を使う。マイナス記号はより大きなラベルを先に置く。Pythonのソートは安定なので、キーが等しいアイテムは元の順序を保つ。</p><h3 id="9-counting-grouping-and-iterator-tools">9. カウント、グループ化、イテレーターツール</h3><p>これらの2つのモジュールは、通常のリストや辞書が提供しないデータ構造とイテレーターツールを保持します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from collections import Counter, defaultdict, deque
+from itertools import chain, islice, product
+
+labels = ["cat", "dog", "cat", "bird", "cat", "dog"]
+counts = Counter(labels)
+print(counts.most_common(2))
+
+positions = defaultdict(list)
+for i, label in enumerate(labels):
+    positions[label].append(i)
+print(dict(positions))
+
+recent = deque(maxlen=3)
+for loss in [2.0, 1.5, 1.2, 1.1, 0.9]:
+    recent.append(loss)
+print(list(recent), round(sum(recent) / len(recent), 3))
+
+print(list(product([0.1, 0.01], [16, 32])))
+print(list(chain([1, 2], [3], [4, 5])))
+print(list(islice(range(100), 5, 10)))'>Copy</button><code><span class="syn-keyword">from</span> collections <span class="syn-keyword">import</span> Counter, defaultdict, deque
+<span class="syn-keyword">from</span> itertools <span class="syn-keyword">import</span> chain, islice, product
+
+labels = [<span class="syn-string">"cat"</span>, <span class="syn-string">"dog"</span>, <span class="syn-string">"cat"</span>, <span class="syn-string">"bird"</span>, <span class="syn-string">"cat"</span>, <span class="syn-string">"dog"</span>]
+counts = Counter(labels)
+<span class="syn-keyword">print</span>(counts.most_common(<span class="syn-number">2</span>))
+
+positions = defaultdict(list)
+<span class="syn-keyword">for</span> i, label <span class="syn-keyword">in</span> enumerate(labels):
+    positions[label].append(i)
+<span class="syn-keyword">print</span>(dict(positions))
+
+recent = deque(maxlen=<span class="syn-number">3</span>)
+<span class="syn-keyword">for</span> loss <span class="syn-keyword">in</span> [<span class="syn-number">2.0</span>, <span class="syn-number">1.5</span>, <span class="syn-number">1.2</span>, <span class="syn-number">1.1</span>, <span class="syn-number">0.9</span>]:
+    recent.append(loss)
+<span class="syn-keyword">print</span>(list(recent), round(sum(recent) / len(recent), <span class="syn-number">3</span>))
+
+<span class="syn-keyword">print</span>(list(product([<span class="syn-number">0.1</span>, <span class="syn-number">0.01</span>], [<span class="syn-number">16</span>, <span class="syn-number">32</span>])))
+<span class="syn-keyword">print</span>(list(chain([<span class="syn-number">1</span>, <span class="syn-number">2</span>], [<span class="syn-number">3</span>], [<span class="syn-number">4</span>, <span class="syn-number">5</span>])))
+<span class="syn-keyword">print</span>(list(islice(range(<span class="syn-number">100</span>), <span class="syn-number">5</span>, <span class="syn-number">10</span>)))</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="[('cat', 3), ('dog', 2)]
+{'cat': [0, 2, 4], 'dog': [1, 5], 'bird': [3]}
+[1.2, 1.1, 0.9] 1.067
+[(0.1, 16), (0.1, 32), (0.01, 16), (0.01, 32)]
+[1, 2, 3, 4, 5]
+[5, 6, 7, 8, 9]">Copy</button><code>[('cat', <span class="syn-number">3</span>), ('dog', <span class="syn-number">2</span>)]
+{'cat': [<span class="syn-number">0</span>, <span class="syn-number">2</span>, <span class="syn-number">4</span>], 'dog': [<span class="syn-number">1</span>, <span class="syn-number">5</span>], 'bird': [<span class="syn-number">3</span>]}
+[<span class="syn-number">1.2</span>, <span class="syn-number">1.1</span>, <span class="syn-number">0.9</span>] <span class="syn-number">1.067</span>
+[(<span class="syn-number">0.1</span>, <span class="syn-number">16</span>), (<span class="syn-number">0.1</span>, <span class="syn-number">32</span>), (<span class="syn-number">0.01</span>, <span class="syn-number">16</span>), (<span class="syn-number">0.01</span>, <span class="syn-number">32</span>)]
+[<span class="syn-number">1</span>, <span class="syn-number">2</span>, <span class="syn-number">3</span>, <span class="syn-number">4</span>, <span class="syn-number">5</span>]
+[<span class="syn-number">5</span>, <span class="syn-number">6</span>, <span class="syn-number">7</span>, <span class="syn-number">8</span>, <span class="syn-number">9</span>]</code></pre><p><code>Counter</code> はハッシュ可能な項目、たとえばラベルやトークンを数える。<code>defaultdict(list)</code> は新しいキーを初めて使ったときに空のリストを作成するため、グルーピングループにキーチェックが不要になる。<code>deque(maxlen=3)</code> は 4 番目を追加したときに最も古い項目を削除し、最近の損失に対する移動ウィンドウを与える。<code>enumerate</code> は各項目をインデックスとともに与える。</p><p><code>product</code> はその入力のすべての組み合わせを生成し、それはハイパーパラメータグリッドである。<code>chain</code> はイテラブルを端から端までつなぐ。<code>islice</code> はジェネレータを含む任意のイテレータからスライスを取る。Build It のミニバッチジェネレータは <code>islice</code> を使う。</p><h3 id="10-why-loops-over-numbers-are-slow">10. 数値に対するループが遅い理由</h3><p><code>dis</code> モジュールは、インタープリターが関数に対して実行するバイトコード命令を表示します</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import dis
+
+
+def dot(a, b):
+    total = 0.0
+    for x, y in zip(a, b):
+        total += x * y
+    return total
+
+
+dis.dis(dot)">Copy</button><code><span class="syn-keyword">import</span> dis
+
+
+<span class="syn-keyword">def</span> dot(a, b):
+    total = <span class="syn-number">0.0</span>
+    <span class="syn-keyword">for</span> x, y <span class="syn-keyword">in</span> zip(a, b):
+        total += x * y
+    <span class="syn-keyword">return</span> total
+
+
+dis.dis(dot)</code></pre><p><code>FOR_ITER</code> からそこへのジャンプに戻るまでの指示は、各要素について1回実行されます。乗算と加算ごとに約10個の指示です。正確な指示名は Python のバージョンによって変わります。</p><p>ループは、そのステップの少なくない部分がバイトコードとして実行されなくなると速くなります。<code>sum</code>、<code>map</code>、<code>zip</code> などの組み込み関数は C で書かれています。Build It はこの効果を純粋な Python で測定し、Use It はループ全体を NumPy に移します。</p><h2 id="build-it" class=" section-build">構築する</h2><p>次に、後のレッスンで必要なパーツを組み立てます。完全版は<code>code/main.py</code>で、<code>code/tests/test_main.py</code>がそれをテストします。以下の各ブロックは個別に実行されます。</p><h3 id="step-1-a-record-type-and-a-dataset-loader">ステップ 1: レコード型とデータセットローダー（A record type and a dataset loader）</h3><p>ローダーは CSV ファイルまたは JSON ファイルを 1 つの形状に読み込みます：float 特徴量のタプルと整数ラベル。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import csv
+import json
+import tempfile
+from dataclasses import dataclass
+from pathlib import Path
+
+
+@dataclass(frozen=True)
+class Record:
+    features: tuple[float, ...]
+    label: int
+
+
+def row_to_record(row, names, label_field=&quot;label&quot;):
+    if label_field not in row:
+        raise ValueError(f&quot;row has no {label_field!r} field: {row}&quot;)
+    if set(row) != {*names, label_field}:
+        raise ValueError(f&quot;row fields {list(row)} do not match {[*names, label_field]}&quot;)
+    return Record(tuple(float(row[name]) for name in names), int(row[label_field]))
+
+
+def load_records(path, label_field=&quot;label&quot;):
+    path = Path(path)
+    if path.suffix == &quot;.json&quot;:
+        rows = json.loads(path.read_text(encoding=&quot;utf-8&quot;))
+    elif path.suffix == &quot;.csv&quot;:
+        with path.open(newline=&quot;&quot;, encoding=&quot;utf-8&quot;) as fh:
+            rows = list(csv.DictReader(fh))
+    else:
+        raise ValueError(f&quot;unsupported file type: {path.suffix!r}&quot;)
+    if not rows:
+        return []
+    names = [key for key in rows[0] if key != label_field]
+    return [row_to_record(row, names, label_field) for row in rows]
+
+
+with tempfile.TemporaryDirectory() as tmp:
+    csv_path = Path(tmp) / &quot;data.csv&quot;
+    csv_path.write_text(&quot;x1,x2,label\n1.5,60,1\n1.8,82.5,0\n&quot;, encoding=&quot;utf-8&quot;)
+    json_path = Path(tmp) / &quot;data.json&quot;
+    json_path.write_text('[{&quot;x1&quot;: 1.5, &quot;x2&quot;: 60, &quot;label&quot;: 1}]', encoding=&quot;utf-8&quot;)
+    print(load_records(csv_path))
+    print(load_records(json_path))">Copy</button><code><span class="syn-keyword">import</span> csv
+<span class="syn-keyword">import</span> json
+<span class="syn-keyword">import</span> tempfile
+<span class="syn-keyword">from</span> dataclasses <span class="syn-keyword">import</span> dataclass
+<span class="syn-keyword">from</span> pathlib <span class="syn-keyword">import</span> Path
+
+
+@dataclass(frozen=<span class="syn-keyword">True</span>)
+<span class="syn-keyword">class</span> Record:
+    features: tuple[float, ...]
+    label: int
+
+
+<span class="syn-keyword">def</span> row_to_record(row, names, label_field=<span class="syn-string">"label"</span>):
+    <span class="syn-keyword">if</span> label_field <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> row:
+        <span class="syn-keyword">raise</span> ValueError(f<span class="syn-string">"row has no {label_field!r} field: {row}"</span>)
+    <span class="syn-keyword">if</span> set(row) != {*names, label_field}:
+        <span class="syn-keyword">raise</span> ValueError(f<span class="syn-string">"row fields {list(row)} do not match {[*names, label_field]}"</span>)
+    <span class="syn-keyword">return</span> Record(tuple(float(row[name]) <span class="syn-keyword">for</span> name <span class="syn-keyword">in</span> names), int(row[label_field]))
+
+
+<span class="syn-keyword">def</span> load_records(path, label_field=<span class="syn-string">"label"</span>):
+    path = Path(path)
+    <span class="syn-keyword">if</span> path.suffix == <span class="syn-string">".json"</span>:
+        rows = json.loads(path.read_text(encoding=<span class="syn-string">"utf-8"</span>))
+    <span class="syn-keyword">elif</span> path.suffix == <span class="syn-string">".csv"</span>:
+        <span class="syn-keyword">with</span> path.open(newline=<span class="syn-string">""</span>, encoding=<span class="syn-string">"utf-8"</span>) <span class="syn-keyword">as</span> fh:
+            rows = list(csv.DictReader(fh))
+    <span class="syn-keyword">else</span>:
+        <span class="syn-keyword">raise</span> ValueError(f<span class="syn-string">"unsupported file type: {path.suffix!r}"</span>)
+    <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> rows:
+        <span class="syn-keyword">return</span> []
+    names = [key <span class="syn-keyword">for</span> key <span class="syn-keyword">in</span> rows[<span class="syn-number">0</span>] <span class="syn-keyword">if</span> key != label_field]
+    <span class="syn-keyword">return</span> [row_to_record(row, names, label_field) <span class="syn-keyword">for</span> row <span class="syn-keyword">in</span> rows]
+
+
+<span class="syn-keyword">with</span> tempfile.TemporaryDirectory() <span class="syn-keyword">as</span> tmp:
+    csv_path = Path(tmp) / <span class="syn-string">"data.csv"</span>
+    csv_path.write_text(<span class="syn-string">"x1,x2,label\n1.5,60,1\n1.8,82.5,0\n"</span>, encoding=<span class="syn-string">"utf-8"</span>)
+    json_path = Path(tmp) / <span class="syn-string">"data.json"</span>
+    json_path.write_text('[{<span class="syn-string">"x1"</span>: <span class="syn-number">1.5</span>, <span class="syn-string">"x2"</span>: <span class="syn-number">60</span>, <span class="syn-string">"label"</span>: <span class="syn-number">1</span>}]', encoding=<span class="syn-string">"utf-8"</span>)
+    <span class="syn-keyword">print</span>(load_records(csv_path))
+    <span class="syn-keyword">print</span>(load_records(json_path))</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="[Record(features=(1.5, 60.0), label=1), Record(features=(1.8, 82.5), label=0)]
+[Record(features=(1.5, 60.0), label=1)]">Copy</button><code>[Record(features=(<span class="syn-number">1.5</span>, <span class="syn-number">60.0</span>), label=<span class="syn-number">1</span>), Record(features=(<span class="syn-number">1.8</span>, <span class="syn-number">82.5</span>), label=<span class="syn-number">0</span>)]
+[Record(features=(<span class="syn-number">1.5</span>, <span class="syn-number">60.0</span>), label=<span class="syn-number">1</span>)]</code></pre><p>最初の行は特徴名とその順序を設定します。<code>DictReader</code>と<code>json.loads</code>はキーをファイルの順に保持し、dictはキーが追加された順を保持します。JSON標準はオブジェクト内のキーの順序を定義しないため、<code>row_to_record</code>は各行を名で、最初の行の順に読みます。ラベルの欠落、特徴の欠落または余分なもの、未知のファイルタイプは、メッセージ付きの<code>ValueError</code>を発生させるため、壊れたファイルは実行の開始時点で停止します。<code>main.py</code>には同じ2つの形式を書き出す<code>save_records</code>もあります。</p><h3 id="step-2-a-seeded-train-and-test-split">ステップ2：シード付きの訓練・テスト分割</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='import random
+
+
+def train_test_split(items, test_fraction=0.2, seed=0):
+    if not 0.0 &lt; test_fraction &lt; 1.0:
+        raise ValueError(f"test_fraction must be between 0 and 1, got {test_fraction}")
+    if len(items) &lt; 2:
+        raise ValueError(f"need at least 2 items to split, got {len(items)}")
+    order = list(range(len(items)))
+    random.Random(seed).shuffle(order)
+    n_test = min(max(1, round(len(items) * test_fraction)), len(items) - 1)
+    test = [items[i] for i in order[:n_test]]
+    train = [items[i] for i in order[n_test:]]
+    return train, test
+
+
+items = list(range(10))
+print(train_test_split(items, seed=1))
+print(train_test_split(items, seed=1) == train_test_split(items, seed=1))
+print(train_test_split(items, seed=2)[1])
+print(items)'>Copy</button><code><span class="syn-keyword">import</span> random
+
+
+<span class="syn-keyword">def</span> train_test_split(items, test_fraction=<span class="syn-number">0.2</span>, seed=<span class="syn-number">0</span>):
+    <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> <span class="syn-number">0.0</span> &lt; test_fraction &lt; <span class="syn-number">1.0</span>:
+        <span class="syn-keyword">raise</span> ValueError(f<span class="syn-string">"test_fraction must be between 0 and 1, got {test_fraction}"</span>)
+    <span class="syn-keyword">if</span> len(items) &lt; <span class="syn-number">2</span>:
+        <span class="syn-keyword">raise</span> ValueError(f<span class="syn-string">"need at least 2 items to split, got {len(items)}"</span>)
+    order = list(range(len(items)))
+    random.Random(seed).shuffle(order)
+    n_test = min(max(<span class="syn-number">1</span>, round(len(items) * test_fraction)), len(items) - <span class="syn-number">1</span>)
+    test = [items[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> order[:n_test]]
+    train = [items[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> order[n_test:]]
+    <span class="syn-keyword">return</span> train, test
+
+
+items = list(range(<span class="syn-number">10</span>))
+<span class="syn-keyword">print</span>(train_test_split(items, seed=<span class="syn-number">1</span>))
+<span class="syn-keyword">print</span>(train_test_split(items, seed=<span class="syn-number">1</span>) == train_test_split(items, seed=<span class="syn-number">1</span>))
+<span class="syn-keyword">print</span>(train_test_split(items, seed=<span class="syn-number">2</span>)[<span class="syn-number">1</span>])
+<span class="syn-keyword">print</span>(items)</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="([9, 7, 5, 3, 0, 4, 1, 2], [6, 8])
+True
+[5, 9]
+[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]">Copy</button><code>([<span class="syn-number">9</span>, <span class="syn-number">7</span>, <span class="syn-number">5</span>, <span class="syn-number">3</span>, <span class="syn-number">0</span>, <span class="syn-number">4</span>, <span class="syn-number">1</span>, <span class="syn-number">2</span>], [<span class="syn-number">6</span>, <span class="syn-number">8</span>])
+True
+[<span class="syn-number">5</span>, <span class="syn-number">9</span>]
+[<span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">2</span>, <span class="syn-number">3</span>, <span class="syn-number">4</span>, <span class="syn-number">5</span>, <span class="syn-number">6</span>, <span class="syn-number">7</span>, <span class="syn-number">8</span>, <span class="syn-number">9</span>]</code></pre><p><code>random.Random(seed)</code> は専用の乱数生成器を作成します。<code>random.seed(seed)</code> はすべてのモジュールで共有される1つのグローバル生成器をリセットするため、他のライブラリの呼び出しで自分のシーケンスが変わる可能性があります。このコースでは、100のレッスンファイルが <code>random.seed</code> を呼び、96が <code>random.Random</code> を作成します。新しいコードでは専用ジェネレータを使用してください。</p><p>この関数はインデックスのリストをシャッフルするので、入力リストは変更されない。同じシードは常に同じ分割を与える。各側は少なくとも1つの項目を保持するので、2項目未満のリストは <code>ValueError</code> を発生させる。標準化など、そこから学習するステップの前にデータを分割する。デバッグとプロファイリングのレッスンで、train データと test データの重なりがテストスコアを高くしすぎることがわかった。</p><h3 id="step-3-a-mini-batch-generator">ステップ3：ミニバッチ生成器</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='from itertools import islice
+
+
+def batches(items, batch_size, drop_last=False):
+    if batch_size &lt; 1:
+        raise ValueError(f"batch_size must be at least 1, got {batch_size}")
+    return _batch_iter(iter(items), batch_size, drop_last)
+
+
+def _batch_iter(iterator, batch_size, drop_last):
+    while True:
+        batch = list(islice(iterator, batch_size))
+        if not batch or (drop_last and len(batch) &lt; batch_size):
+            return
+        yield batch
+
+
+print(list(batches(range(10), 4)))
+print(list(batches(range(10), 4, drop_last=True)))
+squares = (i * i for i in range(7))
+print([len(b) for b in batches(squares, 3)])
+
+for epoch in range(2):
+    sizes = [len(b) for b in batches(range(10), 4)]
+    print(f"epoch {epoch}: {sizes}")'>Copy</button><code><span class="syn-keyword">from</span> itertools <span class="syn-keyword">import</span> islice
+
+
+<span class="syn-keyword">def</span> batches(items, batch_size, drop_last=<span class="syn-keyword">False</span>):
+    <span class="syn-keyword">if</span> batch_size &lt; <span class="syn-number">1</span>:
+        <span class="syn-keyword">raise</span> ValueError(f<span class="syn-string">"batch_size must be at least 1, got {batch_size}"</span>)
+    <span class="syn-keyword">return</span> _batch_iter(iter(items), batch_size, drop_last)
+
+
+<span class="syn-keyword">def</span> _batch_iter(iterator, batch_size, drop_last):
+    <span class="syn-keyword">while</span> <span class="syn-keyword">True</span>:
+        batch = list(islice(iterator, batch_size))
+        <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> batch <span class="syn-keyword">or</span> (drop_last <span class="syn-keyword">and</span> len(batch) &lt; batch_size):
+            <span class="syn-keyword">return</span>
+        <span class="syn-keyword">yield</span> batch
+
+
+<span class="syn-keyword">print</span>(list(batches(range(<span class="syn-number">10</span>), <span class="syn-number">4</span>)))
+<span class="syn-keyword">print</span>(list(batches(range(<span class="syn-number">10</span>), <span class="syn-number">4</span>, drop_last=<span class="syn-keyword">True</span>)))
+squares = (i * i <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-number">7</span>))
+<span class="syn-keyword">print</span>([len(b) <span class="syn-keyword">for</span> b <span class="syn-keyword">in</span> batches(squares, <span class="syn-number">3</span>)])
+
+<span class="syn-keyword">for</span> epoch <span class="syn-keyword">in</span> range(<span class="syn-number">2</span>):
+    sizes = [len(b) <span class="syn-keyword">for</span> b <span class="syn-keyword">in</span> batches(range(<span class="syn-number">10</span>), <span class="syn-number">4</span>)]
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"epoch {epoch}: {sizes}"</span>)</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="[[0, 1, 2, 3], [4, 5, 6, 7], [8, 9]]
+[[0, 1, 2, 3], [4, 5, 6, 7]]
+[3, 3, 1]
+epoch 0: [4, 4, 2]
+epoch 1: [4, 4, 2]">Copy</button><code>[[<span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">2</span>, <span class="syn-number">3</span>], [<span class="syn-number">4</span>, <span class="syn-number">5</span>, <span class="syn-number">6</span>, <span class="syn-number">7</span>], [<span class="syn-number">8</span>, <span class="syn-number">9</span>]]
+[[<span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">2</span>, <span class="syn-number">3</span>], [<span class="syn-number">4</span>, <span class="syn-number">5</span>, <span class="syn-number">6</span>, <span class="syn-number">7</span>]]
+[<span class="syn-number">3</span>, <span class="syn-number">3</span>, <span class="syn-number">1</span>]
+epoch <span class="syn-number">0</span>: [<span class="syn-number">4</span>, <span class="syn-number">4</span>, <span class="syn-number">2</span>]
+epoch <span class="syn-number">1</span>: [<span class="syn-number">4</span>, <span class="syn-number">4</span>, <span class="syn-number">2</span>]</code></pre><p><code>islice</code> はイテレータから最大 <code>batch_size</code> 個の項目を取得します。<code>batches</code> は <code>iter()</code> だけで済むため、リスト、ファイル、その他のジェネレータを受け付けます。長さがバッチサイズの倍数でない場合、最後のバッチは小さくなります。<code>drop_last=True</code> はそのバッチを削除し、固定のバッチ形状を必要とするモデル向けになります。</p><p>仕事が2つの関数に分かれているのは、ジェネレータ関数が最初の <code>next()</code> までコードを実行しないからです。チェックをジェネレータ内に入れると、<code>batches(data, 0)</code> はエラーなしで返ってしまいます。エラーは後で、学習ループの内側から発生します。外側の関数は通常の関数なので、引数をその場でチェックします。エポックループは各エポックで <code>batches()</code> を再度呼びます。ジェネレータはアイテムを1回しか与えないからです。</p><h3 id="step-4-vector-math-and-a-standardizer">ステップ4: ベクトル数学と標準化ツール</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='import math
+
+
+def dot(a, b):
+    return sum(x * y for x, y in zip(a, b, strict=True))
+
+
+def mean(values):
+    if not values:
+        raise ValueError("mean() needs at least one value")
+    return sum(values) / len(values)
+
+
+def std(values):
+    mu = mean(values)
+    return math.sqrt(sum((v - mu) ** 2 for v in values) / len(values))
+
+
+def make_standardizer(rows):
+    columns = list(zip(*rows))
+    means = [mean(c) for c in columns]
+    scales = [s if s &gt; 0 else 1.0 for s in (std(c) for c in columns)]
+
+    def standardize(row):
+        return [(v - m) / s for v, m, s in zip(row, means, scales, strict=True)]
+
+    return standardize
+
+
+print(dot([1.0, 2.0, 3.0], [4.0, 5.0, 6.0]))
+values = [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]
+print(mean(values), std(values))
+
+train_rows = [(1.0, 100.0), (2.0, 300.0), (3.0, 500.0)]
+standardize = make_standardizer(train_rows)
+print([[round(v, 3) for v in standardize(r)] for r in train_rows])
+print([round(v, 3) for v in standardize((4.0, 700.0))])'>Copy</button><code><span class="syn-keyword">import</span> math
+
+
+<span class="syn-keyword">def</span> dot(a, b):
+    <span class="syn-keyword">return</span> sum(x * y <span class="syn-keyword">for</span> x, y <span class="syn-keyword">in</span> zip(a, b, strict=<span class="syn-keyword">True</span>))
+
+
+<span class="syn-keyword">def</span> mean(values):
+    <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> values:
+        <span class="syn-keyword">raise</span> ValueError(<span class="syn-string">"mean() needs at least one value"</span>)
+    <span class="syn-keyword">return</span> sum(values) / len(values)
+
+
+<span class="syn-keyword">def</span> std(values):
+    mu = mean(values)
+    <span class="syn-keyword">return</span> math.sqrt(sum((v - mu) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> values) / len(values))
+
+
+<span class="syn-keyword">def</span> make_standardizer(rows):
+    columns = list(zip(*rows))
+    means = [mean(c) <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> columns]
+    scales = [s <span class="syn-keyword">if</span> s &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">1.0</span> <span class="syn-keyword">for</span> s <span class="syn-keyword">in</span> (std(c) <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> columns)]
+
+    <span class="syn-keyword">def</span> standardize(row):
+        <span class="syn-keyword">return</span> [(v - m) / s <span class="syn-keyword">for</span> v, m, s <span class="syn-keyword">in</span> zip(row, means, scales, strict=<span class="syn-keyword">True</span>)]
+
+    <span class="syn-keyword">return</span> standardize
+
+
+<span class="syn-keyword">print</span>(dot([<span class="syn-number">1.0</span>, <span class="syn-number">2.0</span>, <span class="syn-number">3.0</span>], [<span class="syn-number">4.0</span>, <span class="syn-number">5.0</span>, <span class="syn-number">6.0</span>]))
+values = [<span class="syn-number">2.0</span>, <span class="syn-number">4.0</span>, <span class="syn-number">4.0</span>, <span class="syn-number">4.0</span>, <span class="syn-number">5.0</span>, <span class="syn-number">5.0</span>, <span class="syn-number">7.0</span>, <span class="syn-number">9.0</span>]
+<span class="syn-keyword">print</span>(mean(values), std(values))
+
+train_rows = [(<span class="syn-number">1.0</span>, <span class="syn-number">100.0</span>), (<span class="syn-number">2.0</span>, <span class="syn-number">300.0</span>), (<span class="syn-number">3.0</span>, <span class="syn-number">500.0</span>)]
+standardize = make_standardizer(train_rows)
+<span class="syn-keyword">print</span>([[round(v, <span class="syn-number">3</span>) <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> standardize(r)] <span class="syn-keyword">for</span> r <span class="syn-keyword">in</span> train_rows])
+<span class="syn-keyword">print</span>([round(v, <span class="syn-number">3</span>) <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> standardize((<span class="syn-number">4.0</span>, <span class="syn-number">700.0</span>))])</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="32.0
+5.0 2.0
+[[-1.225, -1.225], [0.0, 0.0], [1.225, 1.225]]
+[2.449, 2.449]">Copy</button><code><span class="syn-number">32.0</span>
+<span class="syn-number">5.0</span> <span class="syn-number">2.0</span>
+[[-<span class="syn-number">1.225</span>, -<span class="syn-number">1.225</span>], [<span class="syn-number">0.0</span>, <span class="syn-number">0.0</span>], [<span class="syn-number">1.225</span>, <span class="syn-number">1.225</span>]]
+[<span class="syn-number">2.449</span>, <span class="syn-number">2.449</span>]</code></pre><p><code>strict=True</code>の場合、2つのベクトルの長さが異なると<code>zip</code>は<code>ValueError</code>を発生させます。これがない場合、<code>zip</code>は短い入力の終わりで停止し、エラーなしで誤った答えを返します。<code>strict</code>引数にはPython 3.10以降が必要です。</p><p><code>std</code> は <code>n</code> で割るため、母標準偏差を与えます。<code>statistics.pstdev</code> も同様です。標本からより大きな母集団のばらつきを推定する場合は <code>n - 1</code> で割ります。</p><p><code>make_standardizer</code> はクロージャです。訓練行から平均と標準偏差を1回だけ計算し、<code>standardize</code> はそれらを保持します。同じ関数をテスト行にも適用するので、テストデータが統計に影響することはありません。定数列は標準偏差が0になるため、標準化器はそれにスケール1を使います。</p><h3 id="step-5-a-complete-run">ステップ5：完全な実行</h3><p><code>code/main.py</code> は各要素をつなぎます。2つのクラスタから400件のレコードを作り、CSVとJSONとして保存し、その両方のファイルを読み込みます。次にレコードを分割し、学習用分割で標準化器を適合させ、48件ずつのバッチからクラス重心を計算します。</p><p>最近傍セントロイド分類器は、各クラスの特徴量ベクトルの平均を保存します。入力に最も近い平均のクラスを予測します。<code>fit_centroids</code>はバッチごとに行を合計するため、学習セット全体をメモリに保持する必要がありません。<code>predict</code>は<code>key=</code>関数付きの<code>min()</code>を使って最も近いセントロイドを見つけます。</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="python3 phases/00-setup-and-tooling/13-python-for-ai-engineering/code/main.py">Copy</button><code>python3 phases/<span class="syn-number">00</span>-setup-and-tooling/<span class="syn-number">13</span>-python-<span class="syn-keyword">for</span>-ai-engineering/code/main.py</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="Python for AI engineering: a standard-library toolkit
+data     400 records, CSV and JSON load back unchanged: True
+split    320 train, 80 test, records in both: 0
+batches  size 48: [48, 48, 48, 48, 48, 48, 32]
+scale    train feature means after standardizing: [0.0, 0.0]
+model    nearest-centroid test accuracy: raw 0.86, standardized 0.89
+speed    dot product of 200,000 floats, best of 5:
+           index loop         6.60 ms
+           zip generator      5.93 ms
+           map + mul          2.89 ms
+memory   peak bytes to sum 100,000 squares:
+           list              4,000,616
+           generator               472">Copy</button><code>Python <span class="syn-keyword">for</span> AI engineering: a standard-library toolkit
+data     <span class="syn-number">400</span> records, CSV and JSON load back unchanged: True
+split    <span class="syn-number">320</span> train, <span class="syn-number">80</span> test, records in both: <span class="syn-number">0</span>
+batches  size <span class="syn-number">48</span>: [<span class="syn-number">48</span>, <span class="syn-number">48</span>, <span class="syn-number">48</span>, <span class="syn-number">48</span>, <span class="syn-number">48</span>, <span class="syn-number">48</span>, <span class="syn-number">32</span>]
+scale    train feature means after standardizing: [<span class="syn-number">0.0</span>, <span class="syn-number">0.0</span>]
+model    nearest-centroid test accuracy: raw <span class="syn-number">0.86</span>, standardized <span class="syn-number">0.89</span>
+speed    dot product of <span class="syn-number">200</span>,<span class="syn-number">000</span> floats, best of <span class="syn-number">5</span>:
+           index loop         <span class="syn-number">6.60</span> ms
+           zip generator      <span class="syn-number">5.93</span> ms
+           map + mul          <span class="syn-number">2.89</span> ms
+memory   peak bytes to sum <span class="syn-number">100</span>,<span class="syn-number">000</span> squares:
+           list              <span class="syn-number">4</span>,<span class="syn-number">000</span>,<span class="syn-number">616</span>
+           generator               <span class="syn-number">472</span></code></pre><p>2つの機能はスケールが大きく異なる。2つ目の機能は1つ目の10倍のばらつきがあり、生の距離を支配し、生の精度は低くなる。速度とメモリの数値はこれらの数値と異なるだろう。</p><h3 id="step-6-measure-speed-and-memory">ステップ6：速度とメモリを測る</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='import operator
+import random
+import time
+import tracemalloc
+
+
+def dot_index_loop(a, b):
+    total = 0.0
+    for i in range(len(a)):
+        total += a[i] * b[i]
+    return total
+
+
+def dot_zip(a, b):
+    return sum(x * y for x, y in zip(a, b, strict=True))
+
+
+def dot_map(a, b):
+    return sum(map(operator.mul, a, b))
+
+
+def best_time(fn, *args, repeat=5):
+    times = []
+    for _ in range(repeat):
+        start = time.perf_counter()
+        fn(*args)
+        times.append(time.perf_counter() - start)
+    return min(times)
+
+
+def peak_bytes(fn):
+    tracemalloc.start()
+    try:
+        fn()
+        return tracemalloc.get_traced_memory()[1]
+    finally:
+        tracemalloc.stop()
+
+
+rng = random.Random(0)
+a = [rng.random() for _ in range(1_000_000)]
+b = [rng.random() for _ in range(1_000_000)]
+for fn in (dot_index_loop, dot_zip, dot_map):
+    print(f"{fn.__name__:15} {best_time(fn, a, b) * 1000:7.2f} ms")
+
+print(peak_bytes(lambda: sum([i * i for i in range(100_000)])))
+print(peak_bytes(lambda: sum(i * i for i in range(100_000))))'>Copy</button><code><span class="syn-keyword">import</span> operator
+<span class="syn-keyword">import</span> random
+<span class="syn-keyword">import</span> time
+<span class="syn-keyword">import</span> tracemalloc
+
+
+<span class="syn-keyword">def</span> dot_index_loop(a, b):
+    total = <span class="syn-number">0.0</span>
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(a)):
+        total += a[i] * b[i]
+    <span class="syn-keyword">return</span> total
+
+
+<span class="syn-keyword">def</span> dot_zip(a, b):
+    <span class="syn-keyword">return</span> sum(x * y <span class="syn-keyword">for</span> x, y <span class="syn-keyword">in</span> zip(a, b, strict=<span class="syn-keyword">True</span>))
+
+
+<span class="syn-keyword">def</span> dot_map(a, b):
+    <span class="syn-keyword">return</span> sum(map(operator.mul, a, b))
+
+
+<span class="syn-keyword">def</span> best_time(fn, *args, repeat=<span class="syn-number">5</span>):
+    times = []
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(repeat):
+        start = time.perf_counter()
+        fn(*args)
+        times.append(time.perf_counter() - start)
+    <span class="syn-keyword">return</span> min(times)
+
+
+<span class="syn-keyword">def</span> peak_bytes(fn):
+    tracemalloc.start()
+    <span class="syn-keyword">try</span>:
+        fn()
+        <span class="syn-keyword">return</span> tracemalloc.get_traced_memory()[<span class="syn-number">1</span>]
+    <span class="syn-keyword">finally</span>:
+        tracemalloc.stop()
+
+
+rng = random.Random(<span class="syn-number">0</span>)
+a = [rng.random() <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(1_000_000)]
+b = [rng.random() <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(1_000_000)]
+<span class="syn-keyword">for</span> fn <span class="syn-keyword">in</span> (dot_index_loop, dot_zip, dot_map):
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"{fn.__name__:15} {best_time(fn, a, b) * 1000:7.2f} ms"</span>)
+
+<span class="syn-keyword">print</span>(peak_bytes(<span class="syn-keyword">lambda</span>: sum([i * i <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(100_000)])))
+<span class="syn-keyword">print</span>(peak_bytes(<span class="syn-keyword">lambda</span>: sum(i * i <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(100_000))))</code></pre><p><code>best_time</code> は複数の実行のうち最速を報告します。マシン上の他のプログラムは時間を増やすだけなので、最小値が実際のコストに最も近くなります。<code>timeit</code> モジュールのドキュメントも同じ助言を与えています。</p><p>Python 3.11 のテスト用ラップトップでは、インデックスループは約 33 ms でした。zip 版は約 30 ms、<code>map</code> 版は約 14 ms でした。3 つとも同じ計算をしています。<code>map</code> 版が速いのは、<code>map</code> と <code>operator.mul</code> が C で書かれているため、各要素に対して実行されるバイトコード命令が少ないからです。メモリの数値も同じ数字を繰り返します。リストで約 4 MB、ジェネレーターで 1 KB 未満です。</p><h2 id="use-it" class=" section-use">It を使う</h2><h3 id="the-standard-library-versions">標準ライブラリのバージョン</h3><p>標準ライブラリには、あなたが構築したもののほとんどがテスト済みの形で存在します。</p><div class="table-wrap"><table><thead><tr><th>構築しました</th><th>標準的なライブラリ</th><th>Note</th></tr></thead><tbody><tr><td><code>mean</code>、<code>std</code></td><td><code>statistics.fmean</code>、<code>statistics.pstdev</code></td><td>テストはこれらと比較します</td></tr><tr><td><code>dot</code></td><td><code>math.sumprod</code></td><td>Python 3.12以降</td></tr><tr><td><code>batches</code></td><td><code>itertools.batched</code></td><td>Python 3.12以降、タプルを返す</td></tr><tr><td><code>best_time</code></td><td><code>timeit.repeat</code></td><td>さらに、実行中はガベージコレクションをオフにする</td></tr><tr><td><code>peak_bytes</code></td><td><code>tracemalloc</code></td><td>スナップショットと行ごとの統計を備えた同じモジュール</td></tr></tbody></table></div><pre><span class="code-lang">python</span><button class="code-copy" data-code="import statistics
+import sys
+
+values = [2.0, 4.0, 4.0, 4.0, 5.0, 5.0, 7.0, 9.0]
+print(statistics.fmean(values), statistics.pstdev(values))
+
+if sys.version_info &gt;= (3, 12):
+    import math
+    from itertools import batched
+
+    print(math.sumprod([1.0, 2.0, 3.0], [4.0, 5.0, 6.0]))
+    print(list(batched(range(10), 4)))">Copy</button><code><span class="syn-keyword">import</span> statistics
+<span class="syn-keyword">import</span> sys
+
+values = [<span class="syn-number">2.0</span>, <span class="syn-number">4.0</span>, <span class="syn-number">4.0</span>, <span class="syn-number">4.0</span>, <span class="syn-number">5.0</span>, <span class="syn-number">5.0</span>, <span class="syn-number">7.0</span>, <span class="syn-number">9.0</span>]
+<span class="syn-keyword">print</span>(statistics.fmean(values), statistics.pstdev(values))
+
+<span class="syn-keyword">if</span> sys.version_info &gt;= (<span class="syn-number">3</span>, <span class="syn-number">12</span>):
+    <span class="syn-keyword">import</span> math
+    <span class="syn-keyword">from</span> itertools <span class="syn-keyword">import</span> batched
+
+    <span class="syn-keyword">print</span>(math.sumprod([<span class="syn-number">1.0</span>, <span class="syn-number">2.0</span>, <span class="syn-number">3.0</span>], [<span class="syn-number">4.0</span>, <span class="syn-number">5.0</span>, <span class="syn-number">6.0</span>]))
+    <span class="syn-keyword">print</span>(list(batched(range(<span class="syn-number">10</span>), <span class="syn-number">4</span>)))</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="5.0 2.0
+32.0
+[(0, 1, 2, 3), (4, 5, 6, 7), (8, 9)]">Copy</button><code><span class="syn-number">5.0</span> <span class="syn-number">2.0</span>
+<span class="syn-number">32.0</span>
+[(<span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">2</span>, <span class="syn-number">3</span>), (<span class="syn-number">4</span>, <span class="syn-number">5</span>, <span class="syn-number">6</span>, <span class="syn-number">7</span>), (<span class="syn-number">8</span>, <span class="syn-number">9</span>)]</code></pre><p>コースはPython 3.11をサポートするため、<code>main.py</code>は独自の<code>dot</code>と<code>batches</code>を使用します。Python 3.11では、ブロックは最初の行のみを出力します。</p><h3 id="the-same-math-with-compiled-arrays">コンパイル済み配列を使う同じ数学</h3><p>Python環境のレッスンの仮想環境にNumPyをインストールする。例えば<code>uv pip install numpy</code>を使用する。レッスンのコードとテストには不要である。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import time
+
+import numpy as np
+
+n = 1_000_000
+rng = np.random.default_rng(0)
+a = rng.random(n)
+b = rng.random(n)
+a_list, b_list = a.tolist(), b.tolist()
+
+start = time.perf_counter()
+slow = sum(x * y for x, y in zip(a_list, b_list))
+python_ms = (time.perf_counter() - start) * 1000
+
+start = time.perf_counter()
+fast = float(a @ b)
+numpy_ms = (time.perf_counter() - start) * 1000
+
+print(f"pure Python {python_ms:8.2f} ms")
+print(f"NumPy       {numpy_ms:8.2f} ms")
+print(f"difference  {abs(slow - fast):.1e}")
+print(a.dtype, a.itemsize, a.nbytes)'>Copy</button><code><span class="syn-keyword">import</span> time
+
+<span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+
+n = 1_000_000
+rng = np.random.default_rng(<span class="syn-number">0</span>)
+a = rng.random(n)
+b = rng.random(n)
+a_list, b_list = a.tolist(), b.tolist()
+
+start = time.perf_counter()
+slow = sum(x * y <span class="syn-keyword">for</span> x, y <span class="syn-keyword">in</span> zip(a_list, b_list))
+python_ms = (time.perf_counter() - start) * <span class="syn-number">1000</span>
+
+start = time.perf_counter()
+fast = float(a @ b)
+numpy_ms = (time.perf_counter() - start) * <span class="syn-number">1000</span>
+
+<span class="syn-keyword">print</span>(f<span class="syn-string">"pure Python {python_ms:8.2f} ms"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"NumPy       {numpy_ms:8.2f} ms"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"difference  {abs(slow - fast):.1e}"</span>)
+<span class="syn-keyword">print</span>(a.dtype, a.itemsize, a.nbytes)</code></pre><p>テスト用ラップトップでは、NumPy は 1 ms 未満、純 Python 版は約 30 ms でした。2 つの結果は最後の桁が異なります。2 つの版が積を異なる順に足すからです。浮動小数点の加算は、順序が異なるとわずかに異なる結果を与えます。</p><p>NumPyがより速い理由は3つあります：</p><ul><li>配列は生の <code>float64</code> 値を1つずつ8バイトで、1つのメモリブロックに格納します。浮動小数点のリストは、値ごとに8バイトのポインタと24バイトの浮動小数点オブジェクトが必要です。</li><li>ループはコンパイルされたコードで実行されます。NumPy は配列全体でデータ型を 1 回だけチェックし、各要素に対して Python オブジェクトを作りません。</li><li>メモリ上に並んでいる値は、NumPy が SIMD 命令を使えるようにする。SIMD 命令は 1 つの命令で複数の値を処理する。</li></ul><p>非常に小さな配列（very small arrays）の場合、NumPy（NumPy）呼び出し1回分の固定コストが短いPythonループより大きくなることがあります。Exercise 4（演習4）では、あなたのマシンでNumPyがより速くなるサイズを見つけます。</p><h3 id="broadcasting">ブロードキャスト</h3><p>ブロードキャストにより、NumPyはループなしで異なる形状の配列を組み合わせられる。このブロックはStep 4の<code>make_standardizer</code>と同じ作業を行う。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import numpy as np
+
+X = np.array([[1.0, 100.0], [2.0, 300.0], [3.0, 500.0]])
+mu = X.mean(axis=0)
+sigma = X.std(axis=0)
+Z = (X - mu) / sigma
+print(X.shape, mu.shape, Z.shape)
+print(Z.round(3))
+
+norms = np.sqrt((X ** 2).sum(axis=1, keepdims=True))
+print(norms.shape, (X / norms).shape)">Copy</button><code><span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+
+X = np.array([[<span class="syn-number">1.0</span>, <span class="syn-number">100.0</span>], [<span class="syn-number">2.0</span>, <span class="syn-number">300.0</span>], [<span class="syn-number">3.0</span>, <span class="syn-number">500.0</span>]])
+mu = X.mean(axis=<span class="syn-number">0</span>)
+sigma = X.std(axis=<span class="syn-number">0</span>)
+Z = (X - mu) / sigma
+<span class="syn-keyword">print</span>(X.shape, mu.shape, Z.shape)
+<span class="syn-keyword">print</span>(Z.round(<span class="syn-number">3</span>))
+
+norms = np.sqrt((X ** <span class="syn-number">2</span>).sum(axis=<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>))
+<span class="syn-keyword">print</span>(norms.shape, (X / norms).shape)</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="(3, 2) (2,) (3, 2)
+[[-1.225 -1.225]
+ [ 0.     0.   ]
+ [ 1.225  1.225]]
+(3, 1) (3, 2)">Copy</button><code>(<span class="syn-number">3</span>, <span class="syn-number">2</span>) (<span class="syn-number">2</span>,) (<span class="syn-number">3</span>, <span class="syn-number">2</span>)
+[[-<span class="syn-number">1.225</span> -<span class="syn-number">1.225</span>]
+ [ <span class="syn-number">0</span>.     <span class="syn-number">0</span>.   ]
+ [ <span class="syn-number">1.225</span>  <span class="syn-number">1.225</span>]]
+(<span class="syn-number">3</span>, <span class="syn-number">1</span>) (<span class="syn-number">3</span>, <span class="syn-number">2</span>)</code></pre><p>NumPyは2つの形状を最後の次元から最初の次元へ向かって比較します。2つの次元は、等しい場合、または一方が1の場合に互換です。欠けた先頭次元は1として数えます。サイズ1の次元はより大きな次元に沿って再利用され、NumPyはデータのコピーを作成しません。</p><div class="table-wrap"><table><thead><tr><th><code>X</code> の形状</th><th>もう一方の配列の形状</th><th>結果</th></tr></thead><tbody><tr><td><code>(3, 2)</code></td><td><code>(2,)</code>、列の平均</td><td><code>(3, 2)</code></td></tr><tr><td><code>(3, 2)</code></td><td><code>(3, 1)</code>、<code>keepdims=True</code> での行のノルム</td><td><code>(3, 2)</code></td></tr><tr><td><code>(3, 2)</code></td><td><code>(3,)</code>、<code>keepdims</code> なしの行のノルム</td><td><code>ValueError</code></td></tr></tbody></table></div><p>最後の行はよくあるエラーです。NumPy は末尾の 2 と 3 を比較し、どちらも 1 ではありません。行方向に縮小してからその結果を元の配列と組み合わせる場合は、<code>keepdims=True</code> を保持してください。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンは <code>outputs/prompt-python-review.md</code> を生成します。AI およびデータプロジェクトの Python コードのレビュー用プロンプトです。ファイルまたは diff を与えてください。このレッスンのイディオムとサイレントなエラーをチェックします：</p><ul><li>共有参照と可変デフォルト引数</li><li>2 エポックが使い切った後に読み直すジェネレータ</li><li>シードなしの乱数、またはグローバルシードのみの乱数</li><li>状態 テスト分割から得られる統計</li><li>大きな数値配列に対する純粋 Python のループ</li></ul><p>各所見を、位置、問題、修正とともに報告します。</p><h2 id="exercises" class="">演習</h2><ol><li><code>main.py</code> から <code>run_demo(seed=8)</code> を実行します。変化する出力行と変化しない行を見つけてください。分割サイズが同じままである理由を説明してください。</li><li><code>median(values)</code> を純 Python で書く。奇数長のリストと偶数長のリストで <code>statistics.median</code> と比較してテストする。</li><li><code>stream_records(path)</code> を書く。CSV ファイルから1つずつ <code>Record</code> を生成するジェネレーター。200,000 行のファイルを作る。<code>tracemalloc</code> で <code>stream_records</code> と <code>load_records</code> のピークメモリを比較する。</li><li><code>matvec(matrix, vector)</code> を純 Python と NumPy の両方で書く。サイズ 4、64、1024 で <code>best_time</code> を使って両方を測定する。NumPy がマシン上でより速くなるサイズを見つける。</li><li>The Concept からコンストラクトスキャンを書く。<code>phases/*/*/code/*.py</code> の各ファイルに <code>ast.parse</code> と <code>ast.walk</code> を使う。<code>ast.ListComp</code>、<code>ast.Yield</code>、<code>ast.With</code> を含むファイルの数を数え、その数を表の数と比較する。</li></ol><h3 id="hints">ヒント</h3><p><strong>演習1.</strong> <code>code/main.py</code> から <code>run_demo</code> をインポートし、<code>seed=7</code> と <code>seed=8</code> で呼び出し、<code>format_report</code> で両方の結果を出力する。ランダムデータに由来する値は変わるが、分割サイズは <code>n</code> と <code>test_fraction</code> のみに依存するため、同じままである。</p><p><strong>演習2.</strong> リストのコピーをまずソートし、奇数長なら中央の要素を、偶数長なら中央の2つの要素の平均を取ります。結果を <code>statistics.median</code> と <code>[3, 1, 2]</code> や <code>[4, 1, 3, 2]</code> などのリストで比較します。どちらも同じ数値を与える必要があります。</p><p><strong>Exercise 3.</strong> <code>code/main.py</code> の <code>load_records</code> を読み、パース処理はそのまま残し、リストに追加する代わりに各 <code>Record</code> を <code>yield</code> する。<code>make_dataset(200_000)</code> を <code>save_records</code> で使ってファイルを作り、<code>peak_bytes(lambda: load_records(path))</code> と <code>peak_bytes(lambda: sum(1 for _ in your_generator(path)))</code> を比較する。ジェネレータは呼び出し可能なオブジェクトの内部で消費する必要がある。そうしないと <code>peak_bytes</code> はその生成だけを測ってしまう。はるかに小さいピークを報告するはずだ。</p><p><strong>Exercise 4.</strong> 純 Python 版のモデルには <code>dot</code> を使い、各行で1回呼びます。NumPy には <code>np.array(matrix) @ np.array(vector)</code> を使います。2つとも <code>best_time</code> で計測し、サイズごとに1行の表を出力します。時間を比較する前に、2つの結果が等しい必要があります。</p><p><strong>Exercise 5.</strong> 各ファイルを <code>Path.read_text</code> で読み、<code>ast.parse</code> で解析し、<code>any(isinstance(node, ast.ListComp) for node in ast.walk(tree))</code> を使って 1 つの構文を判定します。The Concept の表がファイルを数えるため、各ファイルは 1 回だけ数えます。</p><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>何を意味するか</th></tr></thead><tbody><tr><td>反復可能</td><td class="col-says">「ループできる何か」</td><td><code>iter()</code> が受け付けるオブジェクト。リスト、ファイル、ジェネレータなど</td></tr><tr><td>イテレータ</td><td class="col-says">"カーソル"</td><td><code>__next__</code> メソッドが呼び出しごとに 1 項目を返し、最後に <code>StopIteration</code> を送出するオブジェクト</td></tr><tr><td>ジェネレータ</td><td class="col-says">"遅延リスト"</td><td><code>yield</code> 関数またはジェネレータ式からのイテレータ。項目を要求時に生成し、1 回だけ実行する</td></tr><tr><td>理解</td><td class="col-says">"1 行のループ"</td><td>イテラブルからリスト、辞書、セットを構築する式。任意のフィルタ付き</td></tr><tr><td>閉包</td><td class="col-says">"関数の中の関数"</td><td>自分を生成した関数の変数を保持する関数</td></tr><tr><td>データクラス</td><td class="col-says">"構造体"</td><td><code>__init__</code>、<code>__repr__</code>、<code>__eq__</code>メソッドをPythonが注釈付きフィールドから書き込むクラス</td></tr><tr><td>コンテキストマネージャ</td><td class="col-says">"A with ブロック"</td><td><code>with</code> ブロックの開始時にセットアップコードを、例外の後にもかかわらず終了時にクリーンアップコードを実行するオブジェクト</td></tr><tr><td>シード</td><td class="col-says">「乱数」</td><td>擬似乱数生成器の開始値。同じシードは同じ系列を与えます。</td></tr><tr><td>ベクトル化されたコード</td><td class="col-says">「高速なコード」</td><td>配列全体に1つの操作を適用するため、コンパイル済みコードがループを実行するコード</td></tr><tr><td>ブロードキャスト</td><td class="col-says">「自動形状マッチング」</td><td>サイズ1の次元を再び使って、異なる形状の配列をコピーなしで結合するNumPyのルール</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://docs.python.org/3/tutorial/datastructures.html" target="_blank" rel="noopener">Python チュートリアル: データ構造</a>: リスト、タプル、セット、辞書、内包表記。</li><li><a href="https://docs.python.org/3/tutorial/classes.html" target="_blank" rel="noopener">Python チュートリアル: クラス</a>: スコープ、クラス、イテレーター、ジェネレーター。</li><li><a href="https://docs.python.org/3/library/dataclasses.html" target="_blank" rel="noopener">dataclasses</a>: デコレータのすべてのオプション、<code>frozen</code> と <code>field</code> を含む。</li><li><a href="https://docs.python.org/3/library/collections.html" target="_blank" rel="noopener">collections</a>: <code>Counter</code>、<code>defaultdict</code>、<code>deque</code>、およびその他のコンテナ型。</li><li><a href="https://docs.python.org/3/library/itertools.html" target="_blank" rel="noopener">itertools</a>: <code>islice</code>、<code>chain</code>、<code>product</code>、<code>batched</code>、およびこれらを組み合わせたレシピ。</li><li><a href="https://docs.python.org/3/howto/sorting.html" target="_blank" rel="noopener">ソーティングのテクニック</a>: キー関数、安定ソート、複数キーでのソート。</li><li><a href="https://docs.python.org/3/library/timeit.html" target="_blank" rel="noopener">timeit</a>: 小さなコード片の測定方法と、最小値を報告する理由。</li><li><a href="https://docs.python.org/3/library/random.html" target="_blank" rel="noopener">random</a>: グローバルジェネレーター、<code>random.Random</code> インスタンス、再現性。</li><li><a href="https://peps.python.org/pep-0255/" target="_blank" rel="noopener">PEP 255: Simple Generators</a>: <code>yield</code> を追加した提案であり、その設計の理由も含む。</li><li><a href="https://numpy.org/doc/stable/user/basics.broadcasting.html" target="_blank" rel="noopener">NumPy: ブロードキャスト</a>: 図付きの形状ルール全体。</li><li><a href="https://doi.org/10.1038/s41586-020-2649-2" target="_blank" rel="noopener">Harris et al., Array programming with NumPy, Nature 585, 2020</a>: NumPy 配列の設計と、それが高速である理由。</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">同じ訓練スクリプトを2回実行すると、毎回異なるテストスコアになります。どの変更で実行ごとに訓練とテストの分割を同じにできますか？</div><button type="button" class="quiz-opt">分割にはより大きなテスト割合を使います</button><button type="button" class="quiz-opt">random.Random(42) でインデックスをシャッフルする</button><button type="button" class="quiz-opt">random.shuffleを1回ではなく2回呼び出す</button><button type="button" class="quiz-opt">データセットのリストをまずタプルに変換する</button><div class="quiz-exp">固定シードを持つジェネレーターは、すべての実行で同じシーケンスを与える。シャッフルされた順序と分割は同じままにされる。他の変更はシャッフルをランダムにするか、順序に影響しない。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">check</span><div class="quiz-question">ジェネレーター関数への呼び出しは何を返しますか？</div><button type="button" class="quiz-opt">それぞれのnext()呼び出しで本体を実行するジェネレーターオブジェクト</button><button type="button" class="quiz-opt">関数がyieldするすべての値を保持するリスト</button><button type="button" class="quiz-opt">関数が最初にyieldする値であり、その後停止します</button><button type="button" class="quiz-opt">なし、関数本体に戻り文がないからです</button><div class="quiz-exp">呼び出しは本体を一切実行しません。ジェネレータオブジェクトを返します。next()の呼び出しごとに、本体が次のyieldまで実行され、そこで一時停止します。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">check</span><div class="quiz-question">call batches(range(10), 4)はデフォルトのdrop_last=Falseを使います。どのバッチサイズになりますか。</div><button type="button" class="quiz-opt">2, 4, 4</button><button type="button" class="quiz-opt">4, 4, 2</button><button type="button" class="quiz-opt">4, 4, 4</button><button type="button" class="quiz-opt">4, 4</button><div class="quiz-exp">islice は一度に最大 4 項目を取ります。10 項目なら 2 つのフルバッチと最後の 2 項目のバッチになります。drop_last=True の場合、ジェネレータは最後のバッチを削除します。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">check</span><div class="quiz-question">なぜ100万個の浮動小数点に対する純Pythonのドット積はNumPyのドット積よりずっと遅いのか？</div><button type="button" class="quiz-opt">PythonのfloatはNumPyのfloat64の値よりも精度が低いです</button><button type="button" class="quiz-opt">forループは、1回の反復ごとにリストの完全なコピーを作成します</button><button type="button" class="quiz-opt">インタプリタは型チェックを行い、要素ごとにオブジェクトを作成します</button><button type="button" class="quiz-opt">zip()関数は、項目をペアにする前に両方の入力リストをソートします</button><div class="quiz-exp">両方のバージョンは64ビット浮動小数点数で同じ計算を行う。Pythonループは各要素あたりおよそ10のバイトコード命令を実行し、結果ごとにfloatオブジェクトを作る。NumPyは生の8バイト値に対してコンパイル済みループを1回だけ実行する。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">関数 def add(item, bucket=[]) は item を bucket に追加し、bucket を返します。add(1) を呼び、次に add(2) を呼びます。2回目の呼び出しは何を返しますか？</div><button type="button" class="quiz-opt">[1]</button><button type="button" class="quiz-opt">[2, 1]</button><button type="button" class="quiz-opt">[2]</button><button type="button" class="quiz-opt">[1, 2]</button><div class="quiz-exp">Pythonはデフォルトのリストをdef文を実行したときに一度だけ評価します。両方の呼び出しはその1つのリストに追加します。デフォルトにはNoneを使い、リストは関数内で作成してください。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">モデルを訓練する前に特徴を標準化します。平均と標準偏差はどこから取るべきですか？</div><button type="button" class="quiz-opt">トレーニング分割のみ</button><button type="button" class="quiz-opt">テスト分割のみ</button><button type="button" class="quiz-opt">ミニバッチごとにそれぞれ</button><button type="button" class="quiz-opt">トレーニングとテストの分割をまとめたもの</button><div class="quiz-exp">テスト分割の統計はテスト情報を学習に含めてしまうため、テストスコアは実際より高くなる。学習分割でそれらを計算し、同じ値をテスト分割に適用する。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/00-setup-and-tooling/12-debugging-and-profiling/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">デバッグとプロファイリング</div></a><a class="pg-next" href="../../../phases/00-setup-and-tooling/14-domestic-gpu-ecosystems/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">国内GPUエコシステム: Ascend、Cambricon、およびハードウェア選択</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

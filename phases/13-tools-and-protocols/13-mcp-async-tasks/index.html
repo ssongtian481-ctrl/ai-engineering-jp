@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MCP Tasks 拡張: ステートレスなコア上の耐久性のある処理｜フェーズ13 ツールとプロトコル｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/13-tools-and-protocols/13-mcp-async-tasks/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="MCP Tasks 拡張: ステートレスなコア上の耐久性のある処理｜フェーズ13 ツールとプロトコル｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/13-tools-and-protocols/13-mcp-async-tasks/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MCP Tasks 拡張: ステートレスなコア上の耐久性のある処理｜フェーズ13 ツールとプロトコル｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ13 ツールとプロトコル", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/13-tools-and-protocols/"}, {"@type": "ListItem", "position": 3, "name": "MCP Tasks 拡張: ステートレスなコア上の耐久性のある処理", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/13-tools-and-protocols/13-mcp-async-tasks/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "MCP Tasks 拡張: ステートレスなコア上の耐久性のある処理", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/13-tools-and-protocols/13-mcp-async-tasks/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item active" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><div class="nav-lessons"><a href="../../../phases/13-tools-and-protocols/01-the-tool-interface/index.html">01 ツールインターフェース — エージェントが構造化 I/O を必要とする理由</a><a href="../../../phases/13-tools-and-protocols/02-function-calling-deep-dive/index.html">02 関数呼び出しの深掘り — OpenAI、Anthropic、Gemini</a><a href="../../../phases/13-tools-and-protocols/03-parallel-and-streaming-tool-calls/index.html">03 ツールを用いた並列ツール呼び出しとストリーミング</a><a href="../../../phases/13-tools-and-protocols/04-structured-output/index.html">04 構造化出力 — JSON Schema、Pydantic、Zod、制約付きデコーディング</a><a href="../../../phases/13-tools-and-protocols/05-tool-schema-design/index.html">05 ツールスキーマ設計 — 命名、説明、パラメータ制約</a><a href="../../../phases/13-tools-and-protocols/06-mcp-fundamentals/index.html">06 MCP 基礎: ステートレスなリクエストと JSON-RPC</a><a href="../../../phases/13-tools-and-protocols/07-building-an-mcp-server/index.html">07 MCPサーバーの構築:ステートレスなPythonとTypeScript</a><a href="../../../phases/13-tools-and-protocols/08-building-an-mcp-client/index.html">08 MCPクライアントの構築:ディスカバリ、ルーティング、デュアル時代のフォールバック</a><a href="../../../phases/13-tools-and-protocols/09-mcp-transports/index.html">09 MCP トランスポート: stdio とステートレスなストリーマブル HTTP</a><a href="../../../phases/13-tools-and-protocols/10-mcp-resources-and-prompts/index.html">10 MCP リソースとプロンプト: ステートレスサーバーのためのアドレス指定可能なコンテキスト</a><a href="../../../phases/13-tools-and-protocols/11-mcp-sampling/index.html">11 MCP モデル入力: サンプリング移行とステートレスな MRTR</a><a href="../../../phases/13-tools-and-protocols/12-mcp-roots-and-elicitation/index.html">12 明示的なスコープとステートレスなエlicitation</a><a class="active" href="../../../phases/13-tools-and-protocols/13-mcp-async-tasks/index.html">13 MCP Tasks 拡張: ステートレスなコア上の耐久性のある処理</a><a href="../../../phases/13-tools-and-protocols/14-mcp-apps/index.html">14 ステートレスプロトコル上の MCP Apps</a><a href="../../../phases/13-tools-and-protocols/15-mcp-security-tool-poisoning/index.html">15 MCP セキュリティ: 汚染されたメタデータ、ルーティング、MRTR 状態</a><a href="../../../phases/13-tools-and-protocols/16-mcp-security-oauth-2-1/index.html">16 MCP 認可: CIMD、発行者バインディング、PKCE、ステップアップ</a><a href="../../../phases/13-tools-and-protocols/17-mcp-gateways-and-registries/index.html">17 状態 ステートレスなMCPゲートウェイとレジストリの受付</a><a href="../../../phases/13-tools-and-protocols/18-mcp-auth-production/index.html">18 本番環境での MCP 認証: 発行者バインド登録とトークン</a><a href="../../../phases/13-tools-and-protocols/19-a2a-protocol/index.html">19 A2A — エージェント間プロトコル</a><a href="../../../phases/13-tools-and-protocols/20-opentelemetry-genai/index.html">20 OpenTelemetry GenAI — ツール呼び出しのエンドツーエンドのトレース</a><a href="../../../phases/13-tools-and-protocols/21-llm-routing-layer/index.html">21 LLMルーティングレイヤー — LiteLLM、OpenRouter、Portkey</a><a href="../../../phases/13-tools-and-protocols/22-skills-and-agent-sdks/index.html">22 エージェントスキル: ポータブルな契約とランタイム境界</a><a href="../../../phases/13-tools-and-protocols/23-capstone-tool-ecosystem/index.html">23 Capstone: ステートレスなツールエコシステム</a><a href="../../../phases/13-tools-and-protocols/24-skill-discovery-and-progressive-disclosure/index.html">24 スキルの発見と段階的開示</a><a href="../../../phases/13-tools-and-protocols/25-skill-invocation-and-routing/index.html">25 スキルの呼び出しとルーティング</a><a href="../../../phases/13-tools-and-protocols/26-skill-permissions-sandboxes-and-trust/index.html">26 スキルの権限、サンドボックス、信頼</a><a href="../../../phases/13-tools-and-protocols/27-skill-evals-packaging-and-portability/index.html">27 スキルの評価、パッケージ化、ポータビリティ</a><a href="../../../phases/13-tools-and-protocols/28-mcp-tool-contracts-and-content/index.html">28 MCP ツール契約とコンテンツ</a><a href="../../../phases/13-tools-and-protocols/29-mcp-reliability-cancellation-and-flow-control/index.html">29 MCP 信頼性、キャンセル、フロー制御</a><a href="../../../phases/13-tools-and-protocols/30-mcp-registry-supply-chain-and-drift/index.html">30 MCP レジストリ サプライチェーン: 受入、ドリフト、ロールバック</a><a href="../../../phases/13-tools-and-protocols/31-mcp-conformance-versioning-and-operations/index.html">31 MCP 適合性エンジニアリング: バージョニング、証拠、運用</a><a href="../../../phases/13-tools-and-protocols/32-program-anatomy-elf-from-scratch/index.html">32 プログラムの解剖：ELFリーダーをゼロから作る</a><a href="../../../phases/13-tools-and-protocols/33-disassembly-and-control-flow/index.html">33 逆アセンブルと制御フロー: バイト列から、検証できるグラフへ</a><a href="../../../phases/13-tools-and-protocols/34-lifting-to-pseudocode/index.html">34 擬似コードへの持ち上げ：IR、SSA、そしてゼロからの構造化</a><a href="../../../phases/13-tools-and-protocols/35-evidence-confidence-and-unknowns/index.html">35 バイナリ解析における証拠、信頼性、不明点</a><a href="../../../phases/13-tools-and-protocols/36-rebuild-and-prove-equal/index.html">36 再構築と等価の証明: 差分テスト、バイト比較、証拠ループ</a><a href="../../../phases/13-tools-and-protocols/37-the-reverse-engineering-landscape/index.html">37 逆工学のランドスケープ: 歴史、ツールファミリー、ディコンパイラの作り方</a><a href="../../../phases/13-tools-and-protocols/38-calling-conventions-and-stack-frames/index.html">38 呼び出し規約とスタックフレーム：System V、Windows x64、AArch64</a><a href="../../../phases/13-tools-and-protocols/39-compiler-idioms-and-optimization/index.html">39 コンパイライディオム：最適化があなたのコードに何をするか、それをどう読み戻すか</a><a href="../../../phases/13-tools-and-protocols/40-linking-loading-and-stripped-binaries/index.html">40 リンク、ロード、ストリップされたバイナリ：PLT、GOT、インポート、フィックスアップ、関数識別</a><a href="../../../phases/13-tools-and-protocols/41-recovering-data-and-types/index.html">41 データと型の復元：構造体、配列、C++オブジェクト、DWARF</a><a href="../../../phases/13-tools-and-protocols/42-dynamic-analysis-of-your-own-program/index.html">42 自分のプログラムの動的解析：デバッガ、トレース、静的主張の確認</a><a href="../../../phases/13-tools-and-protocols/43-bytecode-and-managed-formats/index.html">43 ネイティブコードを超えて：Python、JVM、.NET、WebAssemblyバイトコード</a><a href="../../../phases/13-tools-and-protocols/44-binary-diffing-and-symbolic-execution/index.html">44 バイナリ差分とシンボリック実行：関数の照合と入力の求解</a><a href="../../../phases/13-tools-and-protocols/45-ai-assisted-reverse-engineering/index.html">45 AI支援リバースエンジニアリング：LLMデコンパイラー、分析エージェント、グラウンドトゥルース</a></div><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/13-tools-and-protocols/index.html">13 ツールとプロトコル</a><span>/</span><span>MCP Tasks 拡張: ステートレスなコア上の耐久性のある処理</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">MCP Tasks 拡張: ステートレスなコア上の耐久性のある処理</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 13 · 09 (transports)、Phase 13 · 11 (stateless MRTR)、Phase 13 · 12 (elicitation)</span></div>
+</header>
+<article class="content">
+<div class="motto">状態 ステートレスなMCPは、すべての操作が1つのリクエストで完了しなければならないという意味ではありません。公式のTasks拡張は、長時間実行される作業に明示的な耐久ハンドルを与えます。サーバーは <code>tools/call</code> からそのハンドルを返すことができ、どのインスタンスでも <code>tasks/get</code> に応答でき、クライアント入力は <code>tasks/update</code> を通じて、プロトコルセッションを復活させることなく届きます。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>ステートレスなプロトコルトランスポートと、耐久性のあるアプリケーションタスク状態を区別する。</li><li>リクエストごとのケイパビリティと<code>server/discover</code>で<code>io.modelcontextprotocol/tasks</code>拡張を交渉する。</li><li>耐久性のある作成後にのみ、サーバー主導の <code>CreateTaskResult</code> を <code>resultType: "task"</code> 付きで返す。</li><li><code>tasks/get</code> でポーリングし、<code>tasks/update</code> でタスク入力を満たし、<code>tasks/cancel</code> で協調的キャンセルを要求する。</li><li>古い<code>tasks/status</code>、<code>tasks/result</code>、<code>tasks/list</code>の前提を削除します。</li><li>POST応答のSSEストリーム上の<code>subscriptions/listen</code>で、任意のタスク通知を購読する。</li><li>モデルはタスクの有効期限、再起動回復、入力キーの重複排除、実行エラーを正しく処理する。</li></ul></div><h2 id="why-tasks-are-an-extension" class="">なぜタスクは拡張なのか</h2><p class="drop-cap">タスクは2025-11-25に実験的なコア機能として初めて登場した。2026年7月の再設計により、クライアントとサーバーがコアプロトコルを全員に拡大することなく追加のライフサイクルを選択できるよう、公式の<code>io.modelcontextprotocol/tasks</code>拡張に移される。</p><p>拡張仕様は、Tasks の現在の公式な受け皿であるにもかかわらず、ドラフトの面として残る。SDKがサポートする拡張バージョンを固定し、適合性シナリオを実行し、ワイヤアダプターをワーカーとストレージドメインから分離する。</p><p>操作が次の特性の 1 つ以上を持つ場合は、タスクを使う:</p><ul><li>通常のリクエストタイムアウトより長く生き残る可能性があります。</li><li>ワーカーキューや外部ジョブシステムがすでに実行を所有している。</li><li>クライアントは、自身の再起動後に復旧できる必要があります。</li><li>操作は実行中にユーザーまたはモデルの入力のために一時停止します。</li><li>キャンセルと耐久性のある結果の取得は製品要件です。</li></ul><p>安価で決定論的なルックアップにタスクを作成してはいけない。ハンドル、永続化、ポーリング、有効期限、キャンセルは本当の複雑さ。</p><h2 id="stateless-core-stateful-application" class="">状態 ステートレスなコア、ステートフルなアプリケーション</h2><p>MCP 2026-07-28 は <code>initialize</code>、<code>notifications/initialized</code>、プロトコルセッション、<code>Mcp-Session-Id</code> を削除する。これはステートフルな製品を禁止しない。</p><p>タスクIDは明示的なアプリケーション状態である：</p><ul><li>サーバーはそれを返す前に永続化します。</li><li>クライアントはそれを保存し、再起動後に再度ポーリングできます。</li><li>IDは、同じ耐久ストアに裏付けられた任意のレプリカにルーティングできます。</li><li>認可は各タスクメソッドで確認される。</li><li>有効期限と削除はタスクフィールドで定義され、トランスポートの寿命ではありません。</li></ul><p>これは接続に付随する隠れ状態とは運用上異なります。</p><p>4 つのライフサイクルを別々に保つ:</p><div class="table-wrap"><table><thead><tr><th>状態</th><th>ライフタイム</th><th>属する場所</th></tr></thead><tbody><tr><td>プロトコルメタデータ</td><td>1つのリクエスト</td><td><code>params._meta</code> を呼び出しごとに再検証する</td></tr><tr><td>トランスポートの作業</td><td>1つのstdioリクエストまたはHTTPレスポンス</td><td>制限付きデッドライン付きのイフライトコーディネーター</td></tr><tr><td>MRTRの継続</td><td>1つのリトライシーケンス</td><td>整合性保護された<code>requestState</code>、および必要に応じてリプレイ制御</td></tr><tr><td>耐久性のあるタスク</td><td>リクエスト、レプリカ、再起動、再接続をまたいで</td><td>認可された<code>taskId</code>をキーとする共有アプリケーションストア</td></tr></tbody></table></div><p>タスクレコードをプロセスメモリに移動しても、MCPがステートフルになるわけではありません。アプリケーションが信頼できなくなるだけです。プロトコルはステートレスのままですが、後で別のレプリカにルーティングされた<code>tasks/get</code>はレコードを復元できません。ハンドルを返す前に永続化し、すべてのタスクメソッドがテナントとプリンシパルのチェックの下で同じ共有レコードを解決するようにしてください。</p><h2 id="capability-negotiation" class="">機能の交渉</h2><p>クライアントは、対象となるすべてのリクエストで対応を広告します:</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "_meta": {
+    "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+    "io.modelcontextprotocol/clientCapabilities": {
+      "extensions": {
+        "io.modelcontextprotocol/tasks": {}
+      }
+    },
+    "io.modelcontextprotocol/clientInfo": {
+      "name": "lesson-client",
+      "version": "1.0.0"
+    }
+  }
+}'>Copy</button><code>{
+  <span class="syn-string">"_meta"</span>: {
+    <span class="syn-string">"io.modelcontextprotocol/protocolVersion"</span>: <span class="syn-string">"2026-07-28"</span>,
+    <span class="syn-string">"io.modelcontextprotocol/clientCapabilities"</span>: {
+      <span class="syn-string">"extensions"</span>: {
+        <span class="syn-string">"io.modelcontextprotocol/tasks"</span>: {}
+      }
+    },
+    <span class="syn-string">"io.modelcontextprotocol/clientInfo"</span>: {
+      <span class="syn-string">"name"</span>: <span class="syn-string">"lesson-client"</span>,
+      <span class="syn-string">"version"</span>: <span class="syn-string">"1.0.0"</span>
+    }
+  }
+}</code></pre><p>サーバーは <code>server/discover</code> から、正確な <code>supportedVersions</code>、ケイパビリティ、<code>ttlMs</code>、<code>cacheScope</code> を、ケイパビリティ内の同じ拡張とともに返します。ツールを広告するため、必須の <code>tools/list</code> も実装します。その結果は、決定的な <code>generate_report</code> ディスクリプタ、有効なオブジェクト <code>inputSchema</code>、<code>resultType: "complete"</code>、サーバー識別メタデータ、公開キャッシュヒントを返します。</p><p>拡張を宣言しなかったクライアントからのタスクメソッドは<code>-32021</code>（Missing Required Client Capability）を返し、<code>data.requiredCapabilities</code>を<code>{"extensions":{"io.modelcontextprotocol/tasks":{}}}</code>に設定する。サポートされていないプロトコル文字列は、厳密な<code>supported</code>と<code>requested</code>のデータとともに<code>-32022</code>を返す。バージョンが欠落しているか文字列でない場合は<code>-32602</code>を返す。</p><p>JSON-RPCの<code>id</code>がないエンベロープは通知です。受信側は処理してよいですが、JSON-RPCの結果やエラーを出力しません。Streamable HTTPアダプターは、受け付けられた通知にボディなしで<code>202 Accepted</code>を返します。</p><p>現在、<code>tools/call</code> のみがタスク拡張実行をサポートします。将来のリクエストタイプがストレージの書き換えを必要としないように、内部抽象を設計してください。</p><h2 id="server-directed-task-creation" class="">サーバー主導のタスク作成</h2><p>従来のクライアントフラグ<code>params._meta.task.required</code>は廃止されました。クライアントが拡張機能のサポートを宣言し、その後サーバーが個々の<code>tools/call</code>をタスクにするかどうかを決定します。</p><p>リクエスト:</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "generate_report",
+    "arguments": {"size": "large"},
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {
+        "extensions": {
+          "io.modelcontextprotocol/tasks": {}
+        }
+      }
+    }
+  }
+}'>Copy</button><code>{
+  <span class="syn-string">"jsonrpc"</span>: <span class="syn-string">"2.0"</span>,
+  <span class="syn-string">"id"</span>: <span class="syn-number">1</span>,
+  <span class="syn-string">"method"</span>: <span class="syn-string">"tools/call"</span>,
+  <span class="syn-string">"params"</span>: {
+    <span class="syn-string">"name"</span>: <span class="syn-string">"generate_report"</span>,
+    <span class="syn-string">"arguments"</span>: {<span class="syn-string">"size"</span>: <span class="syn-string">"large"</span>},
+    <span class="syn-string">"_meta"</span>: {
+      <span class="syn-string">"io.modelcontextprotocol/protocolVersion"</span>: <span class="syn-string">"2026-07-28"</span>,
+      <span class="syn-string">"io.modelcontextprotocol/clientCapabilities"</span>: {
+        <span class="syn-string">"extensions"</span>: {
+          <span class="syn-string">"io.modelcontextprotocol/tasks"</span>: {}
+        }
+      }
+    }
+  }
+}</code></pre><p>レスポンス:</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "resultType": "task",
+    "taskId": "tsk_786512e29e0d",
+    "status": "working",
+    "statusMessage": "Preparing report outline.",
+    "createdAt": "2026-08-21T10:30:00Z",
+    "lastUpdatedAt": "2026-08-21T10:30:00Z",
+    "ttlMs": 900000,
+    "pollIntervalMs": 1000
+  }
+}'>Copy</button><code>{
+  <span class="syn-string">"jsonrpc"</span>: <span class="syn-string">"2.0"</span>,
+  <span class="syn-string">"id"</span>: <span class="syn-number">1</span>,
+  <span class="syn-string">"result"</span>: {
+    <span class="syn-string">"resultType"</span>: <span class="syn-string">"task"</span>,
+    <span class="syn-string">"taskId"</span>: <span class="syn-string">"tsk_786512e29e0d"</span>,
+    <span class="syn-string">"status"</span>: <span class="syn-string">"working"</span>,
+    <span class="syn-string">"statusMessage"</span>: <span class="syn-string">"Preparing report outline."</span>,
+    <span class="syn-string">"createdAt"</span>: <span class="syn-string">"2026-08-21T10:30:00Z"</span>,
+    <span class="syn-string">"lastUpdatedAt"</span>: <span class="syn-string">"2026-08-21T10:30:00Z"</span>,
+    <span class="syn-string">"ttlMs"</span>: <span class="syn-number">900000</span>,
+    <span class="syn-string">"pollIntervalMs"</span>: <span class="syn-number">1000</span>
+  }
+}</code></pre><p>サーバーは、IDの <code>tasks/get</code> が解決できるようになるまで、このハンドルを返してはなりません。結果整合性のストアでは、応答する前に読み取りの可視性を待ちます。そうでなければ、クライアントはそれらしく見えるIDをすぐに受け取り、「not found」になる可能性があります。</p><p>タスク応答は、クライアントがタスクモードを要求していないという意味で、申し出なし（unsolicited）である。ただし未交渉（unnegotiated）ではない。現在のリクエストでは依然として拡張を広告する必要がある。</p><h2 id="the-task-shape" class="">タスクの形状</h2><p>すべてのタスクは次を運びます：</p><ul><li><code>taskId</code>: サーバーが生成する安定した識別子;</li><li><code>status</code>: <code>working</code>、<code>input_required</code>、<code>completed</code>、<code>cancelled</code>、または <code>failed</code>;</li><li><code>createdAt</code> と <code>lastUpdatedAt</code>: ISO 8601 のタイムスタンプ；</li><li><code>ttlMs</code>: 作成からの有効期間、または広告上の上限がない場合は <code>null</code>;</li><li>任意の <code>pollIntervalMs</code>: サーバーの現在の最小推奨ポーリング間隔（optional <code>pollIntervalMs</code>: the server's current minimum suggested polling cadence）</li><li>任意の <code>statusMessage</code>: ユーザー向けまたはモデル向けのコンテキスト（optional <code>statusMessage</code>: user-facing or model-facing context）</li></ul><p>状態 ステータス固有のフィールドは、関連する場合にのみ現れます:</p><ul><li><code>input_required</code> は <code>inputRequests</code> を含みます。</li><li><code>completed</code> は元のリクエストの <code>result</code> 形状を含みます。</li><li><code>failed</code> にはJSON-RPCの <code>error</code> オブジェクトが含まれる。</li></ul><p>クライアントは <code>pollIntervalMs</code> を尊重するべきです。サーバーはより積極的なポーリングをレート制限することもあり、タスクの寿命中に間隔を変更することもあります。</p><h2 id="poll-with-tasks-get" class=""><code>tasks/get</code> でポーリングする</h2><p>クライアントは最新のスナップショットを求めます:</p><pre><span class="code-lang">http</span><button class="code-copy" data-code="POST /mcp HTTP/1.1
+Content-Type: application/json
+MCP-Protocol-Version: 2026-07-28
+Mcp-Method: tasks/get
+Mcp-Name: tsk_786512e29e0d">Copy</button><code>POST /mcp HTTP/<span class="syn-number">1.1</span>
+Content-Type: application/json
+MCP-Protocol-Version: <span class="syn-number">2026</span>-<span class="syn-number">07</span>-<span class="syn-number">28</span>
+Mcp-Method: tasks/get
+Mcp-Name: tsk_786512e29e0d</code></pre><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tasks/get",
+  "params": {
+    "taskId": "tsk_786512e29e0d",
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {
+        "extensions": {
+          "io.modelcontextprotocol/tasks": {}
+        }
+      }
+    }
+  }
+}'>Copy</button><code>{
+  <span class="syn-string">"jsonrpc"</span>: <span class="syn-string">"2.0"</span>,
+  <span class="syn-string">"id"</span>: <span class="syn-number">2</span>,
+  <span class="syn-string">"method"</span>: <span class="syn-string">"tasks/get"</span>,
+  <span class="syn-string">"params"</span>: {
+    <span class="syn-string">"taskId"</span>: <span class="syn-string">"tsk_786512e29e0d"</span>,
+    <span class="syn-string">"_meta"</span>: {
+      <span class="syn-string">"io.modelcontextprotocol/protocolVersion"</span>: <span class="syn-string">"2026-07-28"</span>,
+      <span class="syn-string">"io.modelcontextprotocol/clientCapabilities"</span>: {
+        <span class="syn-string">"extensions"</span>: {
+          <span class="syn-string">"io.modelcontextprotocol/tasks"</span>: {}
+        }
+      }
+    }
+  }
+}</code></pre><p><code>tasks/get</code> 自身は完了しているため、その結果は常に <code>resultType: "complete"</code> になります。ネストしたタスクは依然として <code>status: "working"</code> や <code>status: "input_required"</code> を持つことができます。</p><p>この区別は一般的なパーサーのバグを防ぎます：</p><pre><span class="code-lang">text</span><button class="code-copy" data-code="result.resultType = complete    means the tasks/get RPC finished
+result.status = working        means the represented job is still running">Copy</button><code>result.resultType = complete    means the tasks/get RPC finished
+result.status = working        means the represented job is still running</code></pre><p><code>tasks/result</code> の呼び出しはありません。タスクが完了すると、次の <code>tasks/get</code> 応答が元の <code>CallToolResult</code> を <code>result</code> の下にインラインで含めます。</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "resultType": "complete",
+  "taskId": "tsk_786512e29e0d",
+  "status": "completed",
+  "createdAt": "2026-08-21T10:30:00Z",
+  "lastUpdatedAt": "2026-08-21T10:34:12Z",
+  "ttlMs": 900000,
+  "result": {
+    "resultType": "complete",
+    "content": [
+      {"type": "text", "text": "Generated large report with approved outline."}
+    ],
+    "structuredContent": {"size": "large", "approved": true},
+    "isError": false,
+    "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+        "name": "tasks-demo",
+        "version": "1.0.0"
+      }
+    }
+  },
+  "_meta": {
+    "io.modelcontextprotocol/serverInfo": {
+      "name": "tasks-demo",
+      "version": "1.0.0"
+    }
+  }
+}'>Copy</button><code>{
+  <span class="syn-string">"resultType"</span>: <span class="syn-string">"complete"</span>,
+  <span class="syn-string">"taskId"</span>: <span class="syn-string">"tsk_786512e29e0d"</span>,
+  <span class="syn-string">"status"</span>: <span class="syn-string">"completed"</span>,
+  <span class="syn-string">"createdAt"</span>: <span class="syn-string">"2026-08-21T10:30:00Z"</span>,
+  <span class="syn-string">"lastUpdatedAt"</span>: <span class="syn-string">"2026-08-21T10:34:12Z"</span>,
+  <span class="syn-string">"ttlMs"</span>: <span class="syn-number">900000</span>,
+  <span class="syn-string">"result"</span>: {
+    <span class="syn-string">"resultType"</span>: <span class="syn-string">"complete"</span>,
+    <span class="syn-string">"content"</span>: [
+      {<span class="syn-string">"type"</span>: <span class="syn-string">"text"</span>, <span class="syn-string">"text"</span>: <span class="syn-string">"Generated large report with approved outline."</span>}
+    ],
+    <span class="syn-string">"structuredContent"</span>: {<span class="syn-string">"size"</span>: <span class="syn-string">"large"</span>, <span class="syn-string">"approved"</span>: <span class="syn-keyword">true</span>},
+    <span class="syn-string">"isError"</span>: <span class="syn-keyword">false</span>,
+    <span class="syn-string">"_meta"</span>: {
+      <span class="syn-string">"io.modelcontextprotocol/serverInfo"</span>: {
+        <span class="syn-string">"name"</span>: <span class="syn-string">"tasks-demo"</span>,
+        <span class="syn-string">"version"</span>: <span class="syn-string">"1.0.0"</span>
+      }
+    }
+  },
+  <span class="syn-string">"_meta"</span>: {
+    <span class="syn-string">"io.modelcontextprotocol/serverInfo"</span>: {
+      <span class="syn-string">"name"</span>: <span class="syn-string">"tasks-demo"</span>,
+      <span class="syn-string">"version"</span>: <span class="syn-string">"1.0.0"</span>
+    }
+  }
+}</code></pre><p>外部の<code>resultType</code>は<code>tasks/get</code> RPCが完了したことを示します。ネストした<code>result.resultType</code>は元のツール呼び出しが完了したことを示します。このネストした識別子は必須です。ネストした<code>CallToolResult</code>には、独自の<code>io.modelcontextprotocol/serverInfo</code>も持たせるべきです。このレッスンでは、型なしのペイロードを保存する代わりにこれを含めます。</p><p><code>tasks/list</code> はありません。セッションレスサーバーは、どのタスクが接続スコープのリストに属するかを安全に推論できません。履歴が必要なアプリケーションは、明示的なフィルターと所有権ルールを持つ認可されたドメインツールを公開すべきです。</p><h2 id="input-during-task-execution" class="">タスク実行中の入力</h2><p>タスクの入力とコアMRTRは似て見えるが、異なる継続を使用する。</p><h3 id="input-needed-before-task-creation">タスク作成前に必要な入力</h3><p>元の <code>tools/call</code> からコアの <code>resultType: "input_required"</code> を返します。クライアントはそれを満たし、その元の呼び出しを再試行します。これらの同期MRTRラウンドが完了するまで、タスクは作成しないでください。</p><h3 id="input-needed-after-task-creation">タスク作成後に必要な入力</h3><p>タスクを <code>input_required</code> に設定する。<code>tasks/get</code> は未処理の <code>inputRequests</code> を公開し、クライアントは <code>tasks/update</code> 経由でレスポンスを送る。クライアントは元の <code>tools/call</code> を再試行しない。</p><p>スナップショット:</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "resultType": "complete",
+  "taskId": "tsk_786512e29e0d",
+  "status": "input_required",
+  "createdAt": "2026-08-21T10:30:00Z",
+  "lastUpdatedAt": "2026-08-21T10:31:00Z",
+  "ttlMs": 900000,
+  "inputRequests": {
+    "approve_outline": {
+      "method": "elicitation/create",
+      "params": {
+        "mode": "form",
+        "message": "Approve the generated report outline?",
+        "requestedSchema": {
+          "type": "object",
+          "properties": {"approved": {"type": "boolean"}},
+          "required": ["approved"]
+        }
+      }
+    }
+  }
+}'>Copy</button><code>{
+  <span class="syn-string">"resultType"</span>: <span class="syn-string">"complete"</span>,
+  <span class="syn-string">"taskId"</span>: <span class="syn-string">"tsk_786512e29e0d"</span>,
+  <span class="syn-string">"status"</span>: <span class="syn-string">"input_required"</span>,
+  <span class="syn-string">"createdAt"</span>: <span class="syn-string">"2026-08-21T10:30:00Z"</span>,
+  <span class="syn-string">"lastUpdatedAt"</span>: <span class="syn-string">"2026-08-21T10:31:00Z"</span>,
+  <span class="syn-string">"ttlMs"</span>: <span class="syn-number">900000</span>,
+  <span class="syn-string">"inputRequests"</span>: {
+    <span class="syn-string">"approve_outline"</span>: {
+      <span class="syn-string">"method"</span>: <span class="syn-string">"elicitation/create"</span>,
+      <span class="syn-string">"params"</span>: {
+        <span class="syn-string">"mode"</span>: <span class="syn-string">"form"</span>,
+        <span class="syn-string">"message"</span>: <span class="syn-string">"Approve the generated report outline?"</span>,
+        <span class="syn-string">"requestedSchema"</span>: {
+          <span class="syn-string">"type"</span>: <span class="syn-string">"object"</span>,
+          <span class="syn-string">"properties"</span>: {<span class="syn-string">"approved"</span>: {<span class="syn-string">"type"</span>: <span class="syn-string">"boolean"</span>}},
+          <span class="syn-string">"required"</span>: [<span class="syn-string">"approved"</span>]
+        }
+      }
+    }
+  }
+}</code></pre><p>更新:</p><pre><span class="code-lang">http</span><button class="code-copy" data-code="POST /mcp HTTP/1.1
+Content-Type: application/json
+MCP-Protocol-Version: 2026-07-28
+Mcp-Method: tasks/update
+Mcp-Name: tsk_786512e29e0d">Copy</button><code>POST /mcp HTTP/<span class="syn-number">1.1</span>
+Content-Type: application/json
+MCP-Protocol-Version: <span class="syn-number">2026</span>-<span class="syn-number">07</span>-<span class="syn-number">28</span>
+Mcp-Method: tasks/update
+Mcp-Name: tsk_786512e29e0d</code></pre><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "jsonrpc": "2.0",
+  "id": 4,
+  "method": "tasks/update",
+  "params": {
+    "taskId": "tsk_786512e29e0d",
+    "inputResponses": {
+      "approve_outline": {
+        "action": "accept",
+        "content": {"approved": true}
+      }
+    },
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {
+        "extensions": {
+          "io.modelcontextprotocol/tasks": {}
+        }
+      }
+    }
+  }
+}'>Copy</button><code>{
+  <span class="syn-string">"jsonrpc"</span>: <span class="syn-string">"2.0"</span>,
+  <span class="syn-string">"id"</span>: <span class="syn-number">4</span>,
+  <span class="syn-string">"method"</span>: <span class="syn-string">"tasks/update"</span>,
+  <span class="syn-string">"params"</span>: {
+    <span class="syn-string">"taskId"</span>: <span class="syn-string">"tsk_786512e29e0d"</span>,
+    <span class="syn-string">"inputResponses"</span>: {
+      <span class="syn-string">"approve_outline"</span>: {
+        <span class="syn-string">"action"</span>: <span class="syn-string">"accept"</span>,
+        <span class="syn-string">"content"</span>: {<span class="syn-string">"approved"</span>: <span class="syn-keyword">true</span>}
+      }
+    },
+    <span class="syn-string">"_meta"</span>: {
+      <span class="syn-string">"io.modelcontextprotocol/protocolVersion"</span>: <span class="syn-string">"2026-07-28"</span>,
+      <span class="syn-string">"io.modelcontextprotocol/clientCapabilities"</span>: {
+        <span class="syn-string">"extensions"</span>: {
+          <span class="syn-string">"io.modelcontextprotocol/tasks"</span>: {}
+        }
+      }
+    }
+  }
+}</code></pre><p>成功レスポンスは、空の承認と <code>resultType: "complete"</code> です。状態変化は結果整合性である場合があるため、クライアントはポーリングやリスニングを続けます。</p><p>各 <code>inputRequests</code> キーは、タスクの存続期間全体で一意でなければならない。繰り返しの <code>tasks/get</code> スナップショットでは同じ未処理キーが表示される場合があるが、クライアントは UI で重複排除し、サーバーは未知・置換済み・既に fulfilled のキーへの応答を無視する。部分的な更新により、必要なすべてのキーが回答されるまでタスクが <code>input_required</code> のまま残ることがある。</p><h2 id="cancellation-is-cooperative" class="">キャンセルは協調的です</h2><p><code>tasks/cancel</code> は意図を信号し、空の complete acknowledgement を返します。その acknowledgement はワーカーが停止したことを保証しません。作業が先に完了する、キャンセルを無視する、または後で遷移する可能性があります。</p><pre><span class="code-lang">http</span><button class="code-copy" data-code="POST /mcp HTTP/1.1
+Content-Type: application/json
+MCP-Protocol-Version: 2026-07-28
+Mcp-Method: tasks/cancel
+Mcp-Name: tsk_786512e29e0d">Copy</button><code>POST /mcp HTTP/<span class="syn-number">1.1</span>
+Content-Type: application/json
+MCP-Protocol-Version: <span class="syn-number">2026</span>-<span class="syn-number">07</span>-<span class="syn-number">28</span>
+Mcp-Method: tasks/cancel
+Mcp-Name: tsk_786512e29e0d</code></pre><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "jsonrpc": "2.0",
+  "id": 5,
+  "method": "tasks/cancel",
+  "params": {
+    "taskId": "tsk_786512e29e0d",
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {
+        "extensions": {
+          "io.modelcontextprotocol/tasks": {}
+        }
+      }
+    }
+  }
+}'>Copy</button><code>{
+  <span class="syn-string">"jsonrpc"</span>: <span class="syn-string">"2.0"</span>,
+  <span class="syn-string">"id"</span>: <span class="syn-number">5</span>,
+  <span class="syn-string">"method"</span>: <span class="syn-string">"tasks/cancel"</span>,
+  <span class="syn-string">"params"</span>: {
+    <span class="syn-string">"taskId"</span>: <span class="syn-string">"tsk_786512e29e0d"</span>,
+    <span class="syn-string">"_meta"</span>: {
+      <span class="syn-string">"io.modelcontextprotocol/protocolVersion"</span>: <span class="syn-string">"2026-07-28"</span>,
+      <span class="syn-string">"io.modelcontextprotocol/clientCapabilities"</span>: {
+        <span class="syn-string">"extensions"</span>: {
+          <span class="syn-string">"io.modelcontextprotocol/tasks"</span>: {}
+        }
+      }
+    }
+  }
+}</code></pre><p>3つのタスク手法すべてで、<code>Mcp-Name</code> は <code>params.taskId</code> を反映します。JSON-RPCのメソッド名を繰り返すことはありません。<code>code/main.py</code> が <code>make_http_request</code> でこのルールを中央集約化します。</p><p>このレッスンのワーカーはキャンセルを即座に反映するため、繰り返し呼び出しは冪等になります。本番のクライアントは、キャンセルを協調的なものとして扱い、確認応答から最終的なタスク状態を推測してはなりません。</p><p>タスクのキャンセルに <code>notifications/cancelled</code> を使ってはいけない。その通知はリクエストのキャンセルに属し、永続的なタスクには属さない。</p><p>区別が重要になるのはルーティングの境界です。リクエストのキャンセルは、処理中の1つの JSON-RPC 操作、またはそのリクエストスコープの HTTP レスポンスを対象にします。もし <code>tools/call</code> がすでに <code>resultType: "task"</code> を返していれば、そのリクエストは完了しており、トランスポートを閉じても永続ジョブを名指ししたり停止したりすることはできません。<code>tasks/cancel</code> は新しい認可された RPC です。これは <code>params.taskId</code> を運び、<code>Mcp-Name</code> にその ID をミラーし、タスクの所有するバックエンドを解決し、協調的なキャンセル意図を記録し、ワーカーが停止したとは主張せずに確認応答を返します。</p><p>したがって、ゲートウェイはリクエストコーディネーターとタスクロートを異なるテーブルに保たなければならない。リクエストテーブルはレスポンスが完了すると消えてよい。タスクロートは終端状態と保持期限まで生き残らなければならない。<a href="https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/13-tools-and-protocols/29-mcp-reliability-cancellation-and-flow-control/docs/en.md" target="_blank" rel="noopener">Lesson 29: MCP Reliability, Cancellation, and Flow Control</a> は、両方のパスについてレース、タイムアウト、冪等性、バックプレッシャ、リトライのルールを構築する。</p><h2 id="optional-notifications" class="">任意の通知</h2><p>ポーリングがベースラインである。プッシュ更新を望むクライアントは、<code>subscriptions/listen</code> をタスクIDとともに送信する。Streamable HTTPでは、これはレスポンスがリクエストスコープのSSEストリームになるPOSTである。独立したGETイベントストリームも、維持すべきプロトコルセッションも存在しない。</p><p>サーバーは、受理されたIDを <code>notifications/subscriptions/acknowledged</code> で確認応答し、その後 <code>notifications/tasks</code> を通じて完全なスナップショットを送信できます。確認応答とすべてのタスク通知は <code>subscriptions/listen</code> リクエストIDと等しい <code>io.modelcontextprotocol/subscriptionId</code> を <code>_meta</code> に含みます。各タスク通知は、それらの時点で <code>tasks/get</code> が返すものと otherwise 同等です。</p><p>クライアントはまだ Tasks 拡張を宣言しなければならない。イベントのリプレイや <code>Last-Event-ID</code> に依存するのではなく、永続的なタスク ID から再接続してレジュームすべきである。</p><h2 id="failure-semantics" class="">失敗の意味論</h2><p>2 つのエラーレイヤーを正しく使用する。</p><h3 id="protocol-error">プロトコルエラー</h3><p>無効なメソッドパラメータまたは不明なタスクIDはJSON-RPCエラーを返し、通常は<code>-32602</code>です。拡張機能のサポートがない場合は、必要なケイパビリティオブジェクトとともに<code>-32021</code>を返します。</p><h3 id="task-execution-outcome">タスク実行結果</h3><ul><li><code>isError: true</code> を持つ通常のツール結果は、ツール呼び出しが定義された結果を生成したので、依然として <code>completed</code> です。</li><li>遅延実行中のJSON-RPCエラーにより、タスクは<code>failed</code>になり、そのJSON-RPCエラーが<code>error</code>の下に保存されます。</li><li>ユーザーの拒否により <code>cancelled</code>、完了した拒否結果、またはその他のドメイン固有の安全な結果が生じる可能性がある。その選択を文書化する。</li></ul><h2 id="durability-expiry-and-ownership" class="">耐久性、有効期限、所有権</h2><p>少なくともタスクID、ステータス、タイムスタンプ、ttl、ポーリング間隔、元の操作の所有権、結果またはエラー、未処理の入力リクエスト、および発行されたすべての入力キーを永続化します。</p><p>ストレージキーには、正規のテナントとプリンシパルを含めるか解決する必要があります。タスク ID を知っていることだけではアクセス権は得られません。<code>tasks/get</code>、<code>tasks/update</code>、<code>tasks/cancel</code>、および各サブスクリプションのすべてで所有権を確認してください。</p><p><code>ttlMs</code> は作成から測定され、変更されることがあります。クライアントは、タスクが観測可能な更新を生成しなくなったときのバックストップとして扱えます。サーバーは失敗し、その後、期限切れのタスクを削除することがあります。完了後、そのミリ秒数分の間、完了した結果を保持するという約束として説明しないでください。</p><p>アトミック書き込みまたはトランザクションを使う。レッスンでは一時 ファイルを書き、アトミックにリネームする。マルチ レプリカ サービスでは、共有の耐久性ストアとワーカーのリース、または同等の同時実行制御を使うべき。</p><div class="lesson-figure" data-figure="tp-task-lifecycle"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">tp-task-lifecycle</span><span class="figure-note">静的ビルドではインタラクティブな図は省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><p><code>code/main.py</code> は決定論的なタスクサービスを実装します:</p><ul><li><code>server/discover</code> は <code>supportedVersions</code>、キャッシュヒント、Tasks 拡張を返す。</li><li><code>tools/list</code> は有効な入力スキーマを持つ <code>generate_report</code> 記述子を決定的でキャッシュ可能な形で返す。</li><li><code>tools/call</code> は <code>resultType: "task"</code> を返す前にタスクを作成して永続化する。</li><li>新しいサービスインスタンスが同じタスクを再読み込みし、再起動後の回復を示します。</li><li><code>tasks/get</code> は完全なタスクスナップショットを返します。</li><li>ワーカーは <code>working</code> から <code>input_required</code> に移ります。</li><li><code>tasks/update</code> はフォームの応答を受け入れ、空の complete acknowledgement を返します。</li><li>ワーカーは独自の <code>resultType</code> とサーバー識別子を持つネストした <code>CallToolResult</code> を保存し、その後 <code>completed</code> に遷移します。</li><li><code>tasks/cancel</code> はこの実装で冪等です。</li><li>HTTPビルダーは<code>tasks/get</code>、<code>tasks/update</code>、<code>tasks/cancel</code>に対して<code>Mcp-Name</code>を<code>params.taskId</code>に設定します。</li><li>通知ヘルパーは<code>notifications/subscriptions/acknowledged</code>と<code>notifications/tasks</code>を使用し、どちらもリクエストIDでリスニング要求にタグ付けされる。</li><li>Idのない通知はJSON-RPCレスポンスを返さない。</li></ul><p>ワーカーはバックグラウンドスレッドでスリープするのではなく、明示的に進みます。これによりすべての状態遷移が決定論的になり、プロトコルの例をキューの仕組みから分離できます。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>リポジトリのルートから：</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="cd phases/13-tools-and-protocols/13-mcp-async-tasks/code
+python3 main.py
+python3 -m unittest discover tests -v">Copy</button><code>cd phases/<span class="syn-number">13</span>-tools-and-protocols/<span class="syn-number">13</span>-mcp-async-tasks/code
+python3 main.py
+python3 -m unittest discover tests -v</code></pre><p>期待される結果の系列：</p><pre><span class="code-lang">text</span><button class="code-copy" data-code="id=0 resultType=complete status=ack
+id=1 resultType=task status=working
+id=2 resultType=complete status=working
+id=3 resultType=complete status=input_required
+id=4 resultType=complete status=ack
+id=5 resultType=complete status=completed">Copy</button><code>id=<span class="syn-number">0</span> resultType=complete status=ack
+id=<span class="syn-number">1</span> resultType=task status=working
+id=<span class="syn-number">2</span> resultType=complete status=working
+id=<span class="syn-number">3</span> resultType=complete status=input_required
+id=<span class="syn-number">4</span> resultType=complete status=ack
+id=<span class="syn-number">5</span> resultType=complete status=completed</code></pre><p>さらに、<code>tasks/status</code>、<code>tasks/result</code>、<code>tasks/list</code>が現代のサービスでmethod-not-foundを返すことを検証する。</p><p><code>tools/list</code> が決定的であり、現在のすべての HTTP タスクメソッドが <code>Mcp-Name</code> を通じてそのタスク ID を反映していることを検証する。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p><code>outputs/skill-task-store-designer.md</code> は現在、拡張対応の設計を生成します。ケイパビリティのネゴシエーション、返却前の耐久性のある作成、現在のメソッド、入力更新フロー、所有権、有効期限、キャンセル、サブスクリプション、および削除された実験的メソッドからの移行。</p><h2 id="exercises" class="">演習</h2><ol><li>2 つ目の未解決入力キーを追加する。部分的な <code>tasks/update</code> を送信し、両方のキーが回答されるまでタスクが <code>input_required</code> のままであることを証明する。</li><li>ストアにテナント所有権を追加し、誤った認証済みプリンシパルが提示した有効なタスクIDを拒否する。</li><li>失効付きのワーカーレースを追加する。2つのサービス・インスタンスが同じタスクを並行して完了できないことを実証する。</li><li><code>subscriptions/listen</code> のための POST 応答 SSE アダプターを実装する。GET、<code>Last-Event-ID</code>、セッションヘッダーを追加しない。</li><li>有効期限のクリーンアップを追加する。テナントをまたぐ存在を漏らさずに、期限切れのタスクと不正なタスクIDを区別する。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap"><table><thead><tr><th>用語</th><th>現在の拡張における意味</th></tr></thead><tbody><tr><td>タスク拡張</td><td>永続的な非同期処理のための <code>io.modelcontextprotocol/tasks</code> 機能の任意選択</td></tr><tr><td><code>CreateTaskResult</code></td><td>適格なリクエストに対するサーバー主導の <code>resultType: "task"</code> レスポンス</td></tr><tr><td><code>tasks/get</code></td><td>終端結果または保留中の入力を含む、タスクの現在のスナップショット全体をポーリングする</td></tr><tr><td><code>tasks/update</code></td><td>タスクの未解決の<code>inputRequests</code>に回答を送信する</td></tr><tr><td><code>tasks/cancel</code></td><td>協調的キャンセル意図を認識する</td></tr><tr><td><code>input_required</code></td><td>クライアント側の入力が未完了であることを示すタスクステータス</td></tr><tr><td><code>pollIntervalMs</code></td><td>次のポーリングまでのサーバー推奨最小遅延</td></tr><tr><td><code>ttlMs</code></td><td>タスク作成から測定される有効期間</td></tr><tr><td>戻る前に耐久性を確保する（durable-before-return）</td><td>タスクIDがハンドル送信前に解決されなければならないというルール</td></tr><tr><td><code>notifications/tasks</code></td><td>サブスクライブ済みの SSE 応答で配信される任意の完全なタスク・スナップショット</td></tr></tbody></table></div><h2 id="legacy-compatibility" class="">レガシー互換性</h2><p>2025-11-25の実験的表面は、クライアント要求によるタスク拡張、<code>tasks/status</code>、<code>tasks/result</code>、任意の<code>tasks/list</code>を使用した。これらの名前はピン留めされたレガシーアダプター内でのみ維持する。現在のクライアントは拡張機能を使用し、サーバー指示付きハンドルを受け入れ、<code>tasks/get</code>をポーリングし、<code>tasks/update</code>で入力を供給し、タスクスナップショットから最終結果を読む。</p><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://tasks.extensions.modelcontextprotocol.io/specification/draft/tasks" target="_blank" rel="noopener">公式MCP Tasks extension</a></li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr" target="_blank" rel="noopener">MCP 2026-07-28 マルチラウンドトリップリクエスト（Multi Round-Trip Requests）</a></li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http" target="_blank" rel="noopener">MCP 2026-07-28 ストリームアブルHTTP（Streamable HTTP）</a></li></ul><section class="lesson-diagrams"><h2 class="lesson-diagrams-head"><span>図</span><span class="lesson-diagrams-count">1 figure</span></h2><div class="lesson-diagrams-body"><figure><img src="../../../assets/img/static/phases/13-tools-and-protocols/13-mcp-async-tasks/assets/task-lifecycle.svg" alt="task-lifecycle diagram" loading="lazy"><figcaption>task-lifecycle</figcaption></figure></div></section>
+
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">ステートレスなMCPサーバーは、どうやって10分間続く作業をサポートできるか？</div><button type="button" class="quiz-opt">Mcp-Session-Id接続を10分間開いたままにしてください</button><button type="button" class="quiz-opt">進捗はinitialize状態にのみ保存する</button><button type="button" class="quiz-opt">すべてのクライアントにスティッキー負荷分散を使用させる</button><button type="button" class="quiz-opt">アプリケーションストレージに裏付けられた明示的な永続的タスクハンドルを返す</button><div class="quiz-exp">ステートレスはプロトコルのリクエストモデルを記述する。永続的なアプリケーション状態は、明示的なタスクIDと共有ストレージで表現される。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">check</span><div class="quiz-question">サーバーがtools/callからresultType taskを返してよいのはいつか？</div><button type="button" class="quiz-opt">現在のリクエストが拡張を広告し、タスクが耐久的に読み取り可能になった後</button><button type="button" class="quiz-opt">前のセッションでTasksが宣伝された場合</button><button type="button" class="quiz-opt">永続化の前に、クライアントが楽観的にポーリングできるように</button><button type="button" class="quiz-opt">params._meta.task.requiredがtrueのときのみ</button><div class="quiz-exp">タスク作成はサーバー主導だが、現リクエストのケイパビリティ対応と、返却前の永続化による作成は必須である。対応が不足している場合は -32021 を data.requiredCapabilities 付きで返す。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">check</span><div class="quiz-question">tasks/get 応答の resultType が complete、status が working。それは何を意味するか。</div><button type="button" class="quiz-opt">レスポンスが拡張に違反しています</button><button type="button" class="quiz-opt">基盤となるジョブは完了しました</button><button type="button" class="quiz-opt">タスクはキャンセルされました</button><button type="button" class="quiz-opt">ポーリング RPC は完了しましたが、ジョブはまだ実行中です</button><div class="quiz-exp">resultType は tasks/get RPC を記述します。タスクのステータスは耐久ジョブを独立して記述します。ステータスが completed のとき、入れ子の CallToolResult には独自の resultType complete と serverInfo メタデータがあります。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">check</span><div class="quiz-question">クライアントは、タスクが既に存在する後にinput_requiredにどう答えるか？</div><button type="button" class="quiz-opt">answerフィールドを含むtasks/resultを呼び出す</button><button type="button" class="quiz-opt">新しいinitializeセッションを開く</button><button type="button" class="quiz-opt">同じIDで元のtools/callをリトライする</button><button type="button" class="quiz-opt">未完了のタスクキーに対してinputResponsesを伴うtasks/updateを送る</button><div class="quiz-exp">作成後のタスク入力はtasks/getによって表面化され、元の呼び出しを再試行するのではなくtasks/updateによって完了される。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">成功したtasks/cancel応答は何を保証しますか？</div><button type="button" class="quiz-opt">サーバーがキャンセル意図を確認しました</button><button type="button" class="quiz-opt">結果は削除されました</button><button type="button" class="quiz-opt">最終的なタスク状態はキャンセルされます</button><button type="button" class="quiz-opt">ワーカーはすでに停止しています</button><div class="quiz-exp">キャンセルは協調的であり、最終的に整合します。作業は完了する場合もあれば、確認後にキャンセルを無視する場合もあります。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">現在の公式 Tasks 拡張に一致するメソッドセットはどれですか？</div><button type="button" class="quiz-opt">tools/task、notifications/task_result、roots/list</button><button type="button" class="quiz-opt">tasks/get、tasks/update、tasks/cancel</button><button type="button" class="quiz-opt">tasks/create、tasks/subscribe、tasks/delete</button><button type="button" class="quiz-opt">tasks/status、tasks/result、tasks/list</button><div class="quiz-exp">拡張は tasks/get、tasks/update、tasks/cancel を使用します。各 HTTP リクエストは Mcp-Name を params.taskId に設定します。古い status、result、list メソッドは移行専用です。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/13-tools-and-protocols/12-mcp-roots-and-elicitation/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">明示的なスコープとステートレスなエlicitation</div></a><a class="pg-next" href="../../../phases/13-tools-and-protocols/14-mcp-apps/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">ステートレスプロトコル上の MCP Apps</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

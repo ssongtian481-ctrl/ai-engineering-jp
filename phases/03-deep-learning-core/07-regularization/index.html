@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>正則化｜フェーズ03 ディープラーニングのコア｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/07-regularization/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="正則化｜フェーズ03 ディープラーニングのコア｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/07-regularization/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="正則化｜フェーズ03 ディープラーニングのコア｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ03 ディープラーニングのコア", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/"}, {"@type": "ListItem", "position": 3, "name": "正則化", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/07-regularization/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "正則化", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/07-regularization/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item active" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><div class="nav-lessons"><a href="../../../phases/03-deep-learning-core/01-the-perceptron/index.html">01 パーセプトロン</a><a href="../../../phases/03-deep-learning-core/02-multi-layer-networks/index.html">02 マルチレイヤーネットワークとフォワードパス</a><a href="../../../phases/03-deep-learning-core/03-backpropagation/index.html">03 Backpropagation From Scratch</a><a href="../../../phases/03-deep-learning-core/04-activation-functions/index.html">04 活性化関数</a><a href="../../../phases/03-deep-learning-core/05-loss-functions/index.html">05 損失関数（Loss Functions）</a><a href="../../../phases/03-deep-learning-core/06-optimizers/index.html">06 オプティマイザ</a><a class="active" href="../../../phases/03-deep-learning-core/07-regularization/index.html">07 正則化</a><a href="../../../phases/03-deep-learning-core/08-weight-initialization/index.html">08 Weight Initialization and Training Stability</a><a href="../../../phases/03-deep-learning-core/09-learning-rate-schedules/index.html">09 学習率スケジュールとウォームアップ</a><a href="../../../phases/03-deep-learning-core/10-mini-framework/index.html">10 ミニフレームワークを自作する</a><a href="../../../phases/03-deep-learning-core/11-intro-to-pytorch/index.html">11 PyTorch入門</a><a href="../../../phases/03-deep-learning-core/12-intro-to-jax/index.html">12 JAX入門</a><a href="../../../phases/03-deep-learning-core/13-debugging-neural-networks/index.html">13 ニューラルネットワークのデバッグ</a><a href="../../../phases/03-deep-learning-core/14-experiment-tracking-sweeps/index.html">14 実験トラッキングとハイパーパラメータスイープ</a></div><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/03-deep-learning-core/index.html">03 ディープラーニングのコア</a><span>/</span><span>正則化</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">正則化</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: レッスン03.06（最適化アルゴリズム）</span></div>
+</header>
+<article class="content">
+<div class="motto">あなたのモデルは訓練データで 99%、テストデータで 60% です。学習ではなく記憶してしまいました。正則化は、汎化を強制するために複雑さに課す税金です。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>ドロップアウト（反転スケーリング）、L2重み減衰、バッチ正規化、レイヤ正規化、RMSNormをゼロから実装する</li><li>訓練時とテスト時の精度差を測定し、正則化実験で過学習を診断する。</li><li>トランスフォーマーがBatchNormではなくLayerNormを使う理由、そして現代のLLMがRMSNormを好む理由を説明する</li><li>過学習の深刻度に応じて、正則化手法の正しい組み合わせを適用する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">パラメータが十分に多いニューラルネットワークは、どんなデータセットでも記憶できます。これは仮説ではありません -- Zhang et al. (2017) は、ランダムなラベルを付けた ImageNet で標準的なネットワークを訓練することでこれを実証しました。ネットワークは完全にランダムなラベル割り当てに対して、ほぼゼロの訓練損失に達しました。学習すべきパターンのない、百万件のランダムな入力-出力対を記憶しました。訓練損失は完璧でした。テスト精度はゼロでした。</p><p>これが過学習の問題であり、モデルが大きくなるほど悪化します。GPT-3 は 1750 億個のパラメータを持ちます。訓練セットは約 5000 億トークンです。これだけのパラメータがあれば、モデルは訓練データのかなりの部分を逐語的に記憶するだけの容量を持っています。正則化がなければ、汎用的なパターンを学ぶ代わりに、訓練例をそのまま再生してしまうだけです。</p><p>学習時の性能とテスト時の性能の間のギャップが過学習ギャップです。このレッスンにあるすべての手法は、そのギャップに異なる角度からアプローチします。ドロップアウトは、ネットワークが単一のニューロンに依存しないように強制します。ウェイトデケイは、単一のウェイトが大きくなりすぎるのを防ぎます。バッチノーマリゼーションは損失地形を滑らかにして、オプティマイザがより平らで汎化可能な最小値を見つけられるようにします。レイヤーノーマリゼーションは同じことをしますが、バッチノーマリゼーションが失敗する場所（小さなバッチ、長さの可変なシーケンス）で機能します。RMSNormは平均計算を省略することで10%高速にそれを行います。各手法はシンプルです。併せて、それらは、記憶するモデルと汎化するモデルの違いです。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-overfitting-spectrum">過学習スペクトル</h3><p>すべてのモデルは、過小適合（パターンを捉えるには単純すぎる）から過剰適合（複雑すぎてノイズまで捉えてしまう）というスペクトル上のどこかに位置します。最適な点はその間にあり、正則化は過剰適合側からモデルをその方向へ押しやります。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph LR
+    Under["Underfitting&lt;br/&gt;Train: 60%&lt;br/&gt;Test: 58%&lt;br/&gt;Model too simple"] --&gt; Good["Good Fit&lt;br/&gt;Train: 95%&lt;br/&gt;Test: 92%&lt;br/&gt;Generalizes well"]
+    Good --&gt; Over["Overfitting&lt;br/&gt;Train: 99.9%&lt;br/&gt;Test: 65%&lt;br/&gt;Memorized noise"]
+
+    Dropout["Dropout"] --&gt;|"Pushes left"| Over
+    WD["Weight Decay"] --&gt;|"Pushes left"| Over
+    BN["BatchNorm"] --&gt;|"Pushes left"| Over
+    Aug["Data Augmentation"] --&gt;|"Pushes left"| Over</div></div></div></details><h3 id="dropout">ドロップアウト</h3><p>最も簡単で最も解釈の洗練された正則化手法。学習中、各ニューロンの出力を確率<span class="math-inline" data-math="inline">p</span>でランダムにゼロに設定します。</p><div class="math-display" data-math="display">\text{output} = \text{activation}(z) \cdot \text{mask} \quad \text{where }\text{mask}[i] \sim \text{Bernoulli}(1 - p)</div><p><span class="math-inline" data-math="inline">p = 0.5</span> の場合、順伝播のたびにニューロンの半分がゼロになります。ネットワークは、どのニューロンが利用可能になるかを予測できないため、冗長な表現を学習する必要があります。これにより共適応が防がれます。共適応とは、ニューロンが特定の他のニューロンの存在に依存するように学習することです。</p><p>アンサンブル解釈：ニューロンが<span class="math-inline" data-math="inline">N</span>個ありドロップアウトを備えたネットワークは、<span class="math-inline">2^N</span>個の可能なサブネットワーク（どのニューロンがオンかオフかのすべての組み合わせ）を生成します。ドロップアウトによる学習は、<span class="math-inline">2^N</span>個のサブネットワークをそれぞれ異なるミニバッチでほぼ同時に学習することに近似します。推論時はすべてのニューロン（ドロップアウトなし）を使い、学習中の期待値に合うよう出力を<span class="math-inline">(1 - p)</span>でスケールします。これは<span class="math-inline">2^N</span>個のサブネットワークの予測を平均することに相当します。単一モデルから得られる巨大なアンサンブルです。</p><p>実践では、スケーリングはテスト時ではなくトレーニング時に適用されます（逆dropout）：</p><div class="math-display" data-math="display">\begin{aligned}
+\text{During training:} \quad &amp; \text{output} = \text{activation}(z) \cdot \text{mask} / (1 - p) \\
+\text{During testing:} \quad &amp; \text{output} = \text{activation}(z) \quad \text{(no change needed)}
+\end{aligned}</div><p>これはよりクリーンです。テストコードはドロップアウトについて一切知る必要がありません。</p><p>デフォルトのレート：transformersではp = 0.1、MLPではp = 0.5、CNNではp = 0.2〜0.3。ドロップアウトが高いほど正則化が強まり、過剰適合（未学習）のリスクが高まる。</p><h3 id="weight-decay-l2-regularization">Weight Decay (L2 Regularization)</h3><p>すべての重みの二乗ノルムを損失に追加する：</p><div class="math-display" data-math="display">\text{total\_loss} = \text{task\_loss} + \frac{\lambda}{2} \sum_i w_i^2</div><p>正則化項の勾配は<span class="math-inline" data-math="inline">\lambda w</span>です。これは、各ステップで、各ウェイトがその大きさに比例する分だけゼロに向かって縮小されることを意味します。大きなウェイトはより強く罰せられます。モデルは、単一のウェイトが支配しない解に向かって押されます。</p><p>なぜこれが汎化に役立つのか：過学習したモデルは、学習データのノイズを増幅する大きな重みを持つ傾向がある。ウェイトデケイは重みを小さく保ち、モデルの実効容量を制限し、記憶した癖ではなくロバストで汎化可能な特徴に頼るように強制する。</p><p><span class="math-inline" data-math="inline">\lambda</span> ハイパーパラメータが強さを制御します。典型的な値：</p><ul><li>トランスフォーマーに対するAdamWでは0.01</li><li>CNN向けSGDの1e-4</li><li>大きく過学習したモデルでは0.1</li></ul><p>レッスン06で議論したとおり、SGDでは weight decay と L2 正則化は等価だが、Adamでは等価でない。Adamで学習するときは常に AdamW（分離された weight decay）を使う。</p><h3 id="batch-normalization">Batch Normalization</h3><p>各層の出力を次の層に渡す前にミニバッチ全体で正規化する。</p><p>ある層の活性値のミニバッチについて：</p><div class="math-display" data-math="display">\begin{aligned}
+\mu &amp;= \frac{1}{B} \sum_i x_i &amp;&amp; \text{(batch mean)} \\
+\sigma^2 &amp;= \frac{1}{B} \sum_i (x_i - \mu)^2 &amp;&amp; \text{(batch variance)} \\
+\hat{x} &amp;= \frac{x_i - \mu}{\sqrt{\sigma^2 + \epsilon}} &amp;&amp; \text{(normalize)} \\
+y &amp;= \gamma \hat{x} + \beta &amp;&amp; \text{(scale and shift)}
+\end{aligned}</div><p>Gamma と beta は学習可能なパラメータで、ネットワークが最適であれば正規化を打ち消せる。これらがなければ、すべての層の出力をゼロ平均・単位分散に強制することになり、ネットワークが望むものではない可能性がある。</p><p><strong>訓練と推論の分割:</strong> 訓練中、<span class="math-inline" data-math="inline">\mu</span>と<span class="math-inline" data-math="inline">\sigma</span>は現在のミニバッチから来る。推論中は、訓練中に蓄積された移動平均（モーメンタム=0.1の指数移動平均、つまり90%が古い+10%が新しい）を使う。</p><p>なぜBatchNormが機能するかは今も議論がある。元の論文は「内部共変量シフト」（以前のレイヤーが更新されるにつれてレイヤー入力の分布が変化すること）を減らすと主張した。Santurkar et al.（2018）はこの説明が誤りだと示した。実際の理由は、BatchNormが損失地形をなめらかにすることだ。勾配はより予測的になり、Lipschitz定数はより小さくなり、オプティマイザはより大きなステップを安全に取れる。これがBatchNormによりより高い学習率を使い、より速く収束できる理由だ。</p><p>BatchNormには根本的な制限がある：バッチ統計に依存することである。バッチサイズ1の場合、平均と分散は意味をなさない。小さなバッチ（32未満）の場合、統計はノイズが多く、性能を損なう。これは物体検出（メモリがバッチサイズを制限する）や言語モデリング（シーケンス長が変化する）などのタスクで重要である。</p><h3 id="layer-normalization">層正規化</h3><p>バッチではなく特徴量にわたり正規化する。単一サンプルの場合：</p><div class="math-display" data-math="display">\begin{aligned}
+\mu &amp;= \frac{1}{D} \sum_j x_j &amp;&amp; \text{(feature mean)} \\
+\sigma^2 &amp;= \frac{1}{D} \sum_j (x_j - \mu)^2 &amp;&amp; \text{(feature variance)} \\
+\hat{x} &amp;= \frac{x_j - \mu}{\sqrt{\sigma^2 + \epsilon}} \\
+y &amp;= \gamma \hat{x} + \beta
+\end{aligned}</div><p><span class="math-inline" data-math="inline">D</span> は特徴次元です。各サンプルは独立に正規化されます — バッチサイズに依存しません。Transformer が BatchNorm ではなく LayerNorm を使うのはこのためです。系列の長さは可変で、バッチサイズはしばしば小さく（生成中は 1 のことも多い）、訓練と推論で計算は同一です。</p><p>トランスフォーマーにおけるLayerNormは、各セルフアテンションブロックと各フィードフォワードブロックの後に適用され（Post-LN）、それらの前に適用される（Pre-LN、訓練により安定）。</p><h3 id="rmsnorm">RMSNorm</h3><p>平均の差し引きなしのLayerNorm。Zhang &amp; Sennrich（2019）による提案。</p><div class="math-display" data-math="display">\begin{aligned}
+\text{rms} &amp;= \sqrt{\frac{1}{D} \sum_j x_j^2} \\
+y &amp;= \gamma \cdot \frac{x}{\text{rms}}
+\end{aligned}</div><p>以上です。平均計算も beta パラメータもありません。観察事項は、LayerNorm の再センタリング（平均の減算）がモデルの性能にほとんど寄与しないのに、計算コストがかかるということです。これを外すと、オーバーヘッドが約10%減る一方で、同じ精度が得られます。</p><p>LLaMA、LLaMA 2、LLaMA 3、Mistral、およびほとんどの現代のLLMはLayerNormの代わりにRMSNormを使う。数十億のパラメータと兆のトークンの規模では、その10%の節約は重要である。</p><h3 id="normalization-comparison">正規化の比較</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph TD
+    subgraph "Batch Normalization"
+        BN_D["Normalize across BATCH&lt;br/&gt;for each feature"]
+        BN_S["Batch: [x1, x2, x3, x4]&lt;br/&gt;Feature 1: normalize [x1f1, x2f1, x3f1, x4f1]"]
+        BN_P["Needs batch &gt; 32&lt;br/&gt;Different train vs eval&lt;br/&gt;Used in CNNs"]
+    end
+    subgraph "Layer Normalization"
+        LN_D["Normalize across FEATURES&lt;br/&gt;for each sample"]
+        LN_S["Sample x1: normalize [f1, f2, f3, f4]"]
+        LN_P["Batch-independent&lt;br/&gt;Same train vs eval&lt;br/&gt;Used in Transformers"]
+    end
+    subgraph "RMS Normalization"
+        RN_D["Like LayerNorm&lt;br/&gt;but skip mean subtraction"]
+        RN_S["Just divide by RMS&lt;br/&gt;No centering"]
+        RN_P["10% faster than LayerNorm&lt;br/&gt;Same accuracy&lt;br/&gt;Used in LLaMA, Mistral"]
+    end</div></div></div></details><h3 id="data-augmentation-as-regularization">データ拡張による正則化</h3><p>Not a model modification but a data modification. Transform training inputs while preserving labels:</p><ul><li>画像：ランダムクロップ、反転、回転、カラージッター、切り抜き</li><li>テキスト: 同義語置換、バックトランスレーション、ランダム削除</li><li>音声：タイムストレッチ、ピッチシフト、ノイズ付加</li></ul><p>効果は正則化と同じです。訓練セットの実効サイズを増やし、モデルが特定の例を覚えるのを難しくします。各画像を元の形式で1回だけしか見ないモデルはそれを記憶できます。各画像の50の拡張バージョンを見るモデルは、不変な構造を学ぶことを強制されます。</p><h3 id="early-stopping">Early Stopping</h3><p>最も簡単な正則化：検証損失が上がり始めたら学習を止めます。その時点でモデルはまだ過学習していません。実際には、検証損失を毎エポック追跡し、最良モデルを保存し、"patience"ウィンドウ（通常5〜20エポック）学習を続けます。patienceウィンドウ内に検証損失が改善しなければ、停止して保存された最良モデルを読み込みます。</p><h3 id="when-to-apply-what">何を適用するか</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">flowchart TD
+    Gap{"Train-test&lt;br/&gt;accuracy gap?"} --&gt;|"&gt; 10%"| Heavy["Heavy regularization"]
+    Gap --&gt;|"5-10%"| Medium["Moderate regularization"]
+    Gap --&gt;|"&lt; 5%"| Light["Light regularization"]
+
+    Heavy --&gt; D5["Dropout p=0.3-0.5"]
+    Heavy --&gt; WD2["Weight decay 0.01-0.1"]
+    Heavy --&gt; Aug["Aggressive data augmentation"]
+    Heavy --&gt; ES["Early stopping"]
+
+    Medium --&gt; D3["Dropout p=0.1-0.2"]
+    Medium --&gt; WD1["Weight decay 0.001-0.01"]
+    Medium --&gt; Norm["BatchNorm or LayerNorm"]
+
+    Light --&gt; D1["Dropout p=0.05-0.1"]
+    Light --&gt; WD0["Weight decay 1e-4"]</div></div></div></details><div class="lesson-figure" data-figure="l2-regularization"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">l2-regularization</span><span class="figure-note">静的ビルドでは省略されたインタラクティブな図</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-dropout-train-and-eval-mode">ステップ 1: ドロップアウト（学習モードと評価モード）（Dropout (Train and Eval Mode)）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import random
+import math
+
+
+class Dropout:
+    def __init__(self, p=0.5):
+        self.p = p
+        self.training = True
+        self.mask = None
+
+    def forward(self, x):
+        if not self.training:
+            return list(x)
+        self.mask = []
+        output = []
+        for val in x:
+            if random.random() &lt; self.p:
+                self.mask.append(0)
+                output.append(0.0)
+            else:
+                self.mask.append(1)
+                output.append(val / (1 - self.p))
+        return output
+
+    def backward(self, grad_output):
+        grads = []
+        for g, m in zip(grad_output, self.mask):
+            if m == 0:
+                grads.append(0.0)
+            else:
+                grads.append(g / (1 - self.p))
+        return grads">Copy</button><code><span class="syn-keyword">import</span> random
+<span class="syn-keyword">import</span> math
+
+
+<span class="syn-keyword">class</span> Dropout:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, p=<span class="syn-number">0.5</span>):
+        <span class="syn-keyword">self</span>.p = p
+        <span class="syn-keyword">self</span>.training = <span class="syn-keyword">True</span>
+        <span class="syn-keyword">self</span>.mask = <span class="syn-keyword">None</span>
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> <span class="syn-keyword">self</span>.training:
+            <span class="syn-keyword">return</span> list(x)
+        <span class="syn-keyword">self</span>.mask = []
+        output = []
+        <span class="syn-keyword">for</span> val <span class="syn-keyword">in</span> x:
+            <span class="syn-keyword">if</span> random.random() &lt; <span class="syn-keyword">self</span>.p:
+                <span class="syn-keyword">self</span>.mask.append(<span class="syn-number">0</span>)
+                output.append(<span class="syn-number">0.0</span>)
+            <span class="syn-keyword">else</span>:
+                <span class="syn-keyword">self</span>.mask.append(<span class="syn-number">1</span>)
+                output.append(val / (<span class="syn-number">1</span> - <span class="syn-keyword">self</span>.p))
+        <span class="syn-keyword">return</span> output
+
+    <span class="syn-keyword">def</span> backward(<span class="syn-keyword">self</span>, grad_output):
+        grads = []
+        <span class="syn-keyword">for</span> g, m <span class="syn-keyword">in</span> zip(grad_output, <span class="syn-keyword">self</span>.mask):
+            <span class="syn-keyword">if</span> m == <span class="syn-number">0</span>:
+                grads.append(<span class="syn-number">0.0</span>)
+            <span class="syn-keyword">else</span>:
+                grads.append(g / (<span class="syn-number">1</span> - <span class="syn-keyword">self</span>.p))
+        <span class="syn-keyword">return</span> grads</code></pre><h3 id="step-2-l2-weight-decay">ステップ2：L2の重み減衰（weight decay）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def l2_regularization(weights, lambda_reg):
+    penalty = 0.0
+    for w in weights:
+        penalty += w * w
+    return lambda_reg * 0.5 * penalty
+
+def l2_gradient(weights, lambda_reg):
+    return [lambda_reg * w for w in weights]">Copy</button><code><span class="syn-keyword">def</span> l2_regularization(weights, lambda_reg):
+    penalty = <span class="syn-number">0.0</span>
+    <span class="syn-keyword">for</span> w <span class="syn-keyword">in</span> weights:
+        penalty += w * w
+    <span class="syn-keyword">return</span> lambda_reg * <span class="syn-number">0.5</span> * penalty
+
+<span class="syn-keyword">def</span> l2_gradient(weights, lambda_reg):
+    <span class="syn-keyword">return</span> [lambda_reg * w <span class="syn-keyword">for</span> w <span class="syn-keyword">in</span> weights]</code></pre><h3 id="step-3-batch-normalization">ステップ3：バッチ正規化</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="class BatchNorm:
+    def __init__(self, num_features, momentum=0.1, eps=1e-5):
+        self.gamma = [1.0] * num_features
+        self.beta = [0.0] * num_features
+        self.eps = eps
+        self.momentum = momentum
+        self.running_mean = [0.0] * num_features
+        self.running_var = [1.0] * num_features
+        self.training = True
+        self.num_features = num_features
+
+    def forward(self, batch):
+        batch_size = len(batch)
+        if self.training:
+            mean = [0.0] * self.num_features
+            for sample in batch:
+                for j in range(self.num_features):
+                    mean[j] += sample[j]
+            mean = [m / batch_size for m in mean]
+
+            var = [0.0] * self.num_features
+            for sample in batch:
+                for j in range(self.num_features):
+                    var[j] += (sample[j] - mean[j]) ** 2
+            var = [v / batch_size for v in var]
+
+            for j in range(self.num_features):
+                self.running_mean[j] = (1 - self.momentum) * self.running_mean[j] + self.momentum * mean[j]
+                self.running_var[j] = (1 - self.momentum) * self.running_var[j] + self.momentum * var[j]
+        else:
+            mean = list(self.running_mean)
+            var = list(self.running_var)
+
+        self.x_hat = []
+        output = []
+        for sample in batch:
+            normalized = []
+            out_sample = []
+            for j in range(self.num_features):
+                x_h = (sample[j] - mean[j]) / math.sqrt(var[j] + self.eps)
+                normalized.append(x_h)
+                out_sample.append(self.gamma[j] * x_h + self.beta[j])
+            self.x_hat.append(normalized)
+            output.append(out_sample)
+        return output">Copy</button><code><span class="syn-keyword">class</span> BatchNorm:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, num_features, momentum=<span class="syn-number">0.1</span>, eps=1e-<span class="syn-number">5</span>):
+        <span class="syn-keyword">self</span>.gamma = [<span class="syn-number">1.0</span>] * num_features
+        <span class="syn-keyword">self</span>.beta = [<span class="syn-number">0.0</span>] * num_features
+        <span class="syn-keyword">self</span>.eps = eps
+        <span class="syn-keyword">self</span>.momentum = momentum
+        <span class="syn-keyword">self</span>.running_mean = [<span class="syn-number">0.0</span>] * num_features
+        <span class="syn-keyword">self</span>.running_var = [<span class="syn-number">1.0</span>] * num_features
+        <span class="syn-keyword">self</span>.training = <span class="syn-keyword">True</span>
+        <span class="syn-keyword">self</span>.num_features = num_features
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, batch):
+        batch_size = len(batch)
+        <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.training:
+            mean = [<span class="syn-number">0.0</span>] * <span class="syn-keyword">self</span>.num_features
+            <span class="syn-keyword">for</span> sample <span class="syn-keyword">in</span> batch:
+                <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.num_features):
+                    mean[j] += sample[j]
+            mean = [m / batch_size <span class="syn-keyword">for</span> m <span class="syn-keyword">in</span> mean]
+
+            var = [<span class="syn-number">0.0</span>] * <span class="syn-keyword">self</span>.num_features
+            <span class="syn-keyword">for</span> sample <span class="syn-keyword">in</span> batch:
+                <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.num_features):
+                    var[j] += (sample[j] - mean[j]) ** <span class="syn-number">2</span>
+            var = [v / batch_size <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> var]
+
+            <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.num_features):
+                <span class="syn-keyword">self</span>.running_mean[j] = (<span class="syn-number">1</span> - <span class="syn-keyword">self</span>.momentum) * <span class="syn-keyword">self</span>.running_mean[j] + <span class="syn-keyword">self</span>.momentum * mean[j]
+                <span class="syn-keyword">self</span>.running_var[j] = (<span class="syn-number">1</span> - <span class="syn-keyword">self</span>.momentum) * <span class="syn-keyword">self</span>.running_var[j] + <span class="syn-keyword">self</span>.momentum * var[j]
+        <span class="syn-keyword">else</span>:
+            mean = list(<span class="syn-keyword">self</span>.running_mean)
+            var = list(<span class="syn-keyword">self</span>.running_var)
+
+        <span class="syn-keyword">self</span>.x_hat = []
+        output = []
+        <span class="syn-keyword">for</span> sample <span class="syn-keyword">in</span> batch:
+            normalized = []
+            out_sample = []
+            <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.num_features):
+                x_h = (sample[j] - mean[j]) / math.sqrt(var[j] + <span class="syn-keyword">self</span>.eps)
+                normalized.append(x_h)
+                out_sample.append(<span class="syn-keyword">self</span>.gamma[j] * x_h + <span class="syn-keyword">self</span>.beta[j])
+            <span class="syn-keyword">self</span>.x_hat.append(normalized)
+            output.append(out_sample)
+        <span class="syn-keyword">return</span> output</code></pre><h3 id="step-4-layer-normalization">ステップ4: レイヤーノーマライゼーション</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="class LayerNorm:
+    def __init__(self, num_features, eps=1e-5):
+        self.gamma = [1.0] * num_features
+        self.beta = [0.0] * num_features
+        self.eps = eps
+        self.num_features = num_features
+
+    def forward(self, x):
+        mean = sum(x) / len(x)
+        var = sum((xi - mean) ** 2 for xi in x) / len(x)
+
+        self.x_hat = []
+        output = []
+        for j in range(self.num_features):
+            x_h = (x[j] - mean) / math.sqrt(var + self.eps)
+            self.x_hat.append(x_h)
+            output.append(self.gamma[j] * x_h + self.beta[j])
+        return output">Copy</button><code><span class="syn-keyword">class</span> LayerNorm:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, num_features, eps=1e-<span class="syn-number">5</span>):
+        <span class="syn-keyword">self</span>.gamma = [<span class="syn-number">1.0</span>] * num_features
+        <span class="syn-keyword">self</span>.beta = [<span class="syn-number">0.0</span>] * num_features
+        <span class="syn-keyword">self</span>.eps = eps
+        <span class="syn-keyword">self</span>.num_features = num_features
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        mean = sum(x) / len(x)
+        var = sum((xi - mean) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> xi <span class="syn-keyword">in</span> x) / len(x)
+
+        <span class="syn-keyword">self</span>.x_hat = []
+        output = []
+        <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.num_features):
+            x_h = (x[j] - mean) / math.sqrt(var + <span class="syn-keyword">self</span>.eps)
+            <span class="syn-keyword">self</span>.x_hat.append(x_h)
+            output.append(<span class="syn-keyword">self</span>.gamma[j] * x_h + <span class="syn-keyword">self</span>.beta[j])
+        <span class="syn-keyword">return</span> output</code></pre><h3 id="step-5-rmsnorm">ステップ5：RMSNorm</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="class RMSNorm:
+    def __init__(self, num_features, eps=1e-6):
+        self.gamma = [1.0] * num_features
+        self.eps = eps
+        self.num_features = num_features
+
+    def forward(self, x):
+        rms = math.sqrt(sum(xi * xi for xi in x) / len(x) + self.eps)
+        output = []
+        for j in range(self.num_features):
+            output.append(self.gamma[j] * x[j] / rms)
+        return output">Copy</button><code><span class="syn-keyword">class</span> RMSNorm:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, num_features, eps=1e-<span class="syn-number">6</span>):
+        <span class="syn-keyword">self</span>.gamma = [<span class="syn-number">1.0</span>] * num_features
+        <span class="syn-keyword">self</span>.eps = eps
+        <span class="syn-keyword">self</span>.num_features = num_features
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        rms = math.sqrt(sum(xi * xi <span class="syn-keyword">for</span> xi <span class="syn-keyword">in</span> x) / len(x) + <span class="syn-keyword">self</span>.eps)
+        output = []
+        <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.num_features):
+            output.append(<span class="syn-keyword">self</span>.gamma[j] * x[j] / rms)
+        <span class="syn-keyword">return</span> output</code></pre><h3 id="step-6-training-with-and-without-regularization">ステップ6：正則化あり／なしのトレーニング</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def sigmoid(x):
+    x = max(-500, min(500, x))
+    return 1.0 / (1.0 + math.exp(-x))
+
+
+def make_circle_data(n=200, seed=42):
+    random.seed(seed)
+    data = []
+    for _ in range(n):
+        x = random.uniform(-2, 2)
+        y = random.uniform(-2, 2)
+        label = 1.0 if x * x + y * y &lt; 1.5 else 0.0
+        data.append(([x, y], label))
+    return data
+
+
+class RegularizedNetwork:
+    def __init__(self, hidden_size=16, lr=0.05, dropout_p=0.0, weight_decay=0.0):
+        random.seed(0)
+        self.hidden_size = hidden_size
+        self.lr = lr
+        self.dropout_p = dropout_p
+        self.weight_decay = weight_decay
+        self.dropout = Dropout(p=dropout_p) if dropout_p &gt; 0 else None
+
+        self.w1 = [[random.gauss(0, 0.5) for _ in range(2)] for _ in range(hidden_size)]
+        self.b1 = [0.0] * hidden_size
+        self.w2 = [random.gauss(0, 0.5) for _ in range(hidden_size)]
+        self.b2 = 0.0
+
+    def forward(self, x, training=True):
+        self.x = x
+        self.z1 = []
+        self.h = []
+        for i in range(self.hidden_size):
+            z = self.w1[i][0] * x[0] + self.w1[i][1] * x[1] + self.b1[i]
+            self.z1.append(z)
+            self.h.append(max(0.0, z))
+
+        if self.dropout and training:
+            self.dropout.training = True
+            self.h = self.dropout.forward(self.h)
+        elif self.dropout:
+            self.dropout.training = False
+            self.h = self.dropout.forward(self.h)
+
+        self.z2 = sum(self.w2[i] * self.h[i] for i in range(self.hidden_size)) + self.b2
+        self.out = sigmoid(self.z2)
+        return self.out
+
+    def backward(self, target):
+        eps = 1e-15
+        p = max(eps, min(1 - eps, self.out))
+        d_loss = -(target / p) + (1 - target) / (1 - p)
+        d_sigmoid = self.out * (1 - self.out)
+        d_out = d_loss * d_sigmoid
+
+        for i in range(self.hidden_size):
+            d_relu = 1.0 if self.z1[i] &gt; 0 else 0.0
+            d_h = d_out * self.w2[i] * d_relu
+            self.w2[i] -= self.lr * (d_out * self.h[i] + self.weight_decay * self.w2[i])
+            for j in range(2):
+                self.w1[i][j] -= self.lr * (d_h * self.x[j] + self.weight_decay * self.w1[i][j])
+            self.b1[i] -= self.lr * d_h
+        self.b2 -= self.lr * d_out
+
+    def evaluate(self, data):
+        correct = 0
+        total_loss = 0.0
+        for x, y in data:
+            pred = self.forward(x, training=False)
+            eps = 1e-15
+            p = max(eps, min(1 - eps, pred))
+            total_loss += -(y * math.log(p) + (1 - y) * math.log(1 - p))
+            if (pred &gt;= 0.5) == (y &gt;= 0.5):
+                correct += 1
+        return total_loss / len(data), correct / len(data) * 100
+
+    def train_model(self, train_data, test_data, epochs=300):
+        history = []
+        for epoch in range(epochs):
+            total_loss = 0.0
+            correct = 0
+            for x, y in train_data:
+                pred = self.forward(x, training=True)
+                self.backward(y)
+                eps = 1e-15
+                p = max(eps, min(1 - eps, pred))
+                total_loss += -(y * math.log(p) + (1 - y) * math.log(1 - p))
+                if (pred &gt;= 0.5) == (y &gt;= 0.5):
+                    correct += 1
+            train_loss = total_loss / len(train_data)
+            train_acc = correct / len(train_data) * 100
+            test_loss, test_acc = self.evaluate(test_data)
+            history.append((train_loss, train_acc, test_loss, test_acc))
+            if epoch % 75 == 0 or epoch == epochs - 1:
+                gap = train_acc - test_acc
+                print(f"    Epoch {epoch:3d}: train_acc={train_acc:.1f}%, test_acc={test_acc:.1f}%, gap={gap:.1f}%")
+        return history'>Copy</button><code><span class="syn-keyword">def</span> sigmoid(x):
+    x = max(-<span class="syn-number">500</span>, min(<span class="syn-number">500</span>, x))
+    <span class="syn-keyword">return</span> <span class="syn-number">1.0</span> / (<span class="syn-number">1.0</span> + math.exp(-x))
+
+
+<span class="syn-keyword">def</span> make_circle_data(n=<span class="syn-number">200</span>, seed=<span class="syn-number">42</span>):
+    random.seed(seed)
+    data = []
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n):
+        x = random.uniform(-<span class="syn-number">2</span>, <span class="syn-number">2</span>)
+        y = random.uniform(-<span class="syn-number">2</span>, <span class="syn-number">2</span>)
+        label = <span class="syn-number">1.0</span> <span class="syn-keyword">if</span> x * x + y * y &lt; <span class="syn-number">1.5</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+        data.append(([x, y], label))
+    <span class="syn-keyword">return</span> data
+
+
+<span class="syn-keyword">class</span> RegularizedNetwork:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, hidden_size=<span class="syn-number">16</span>, lr=<span class="syn-number">0.05</span>, dropout_p=<span class="syn-number">0.0</span>, weight_decay=<span class="syn-number">0.0</span>):
+        random.seed(<span class="syn-number">0</span>)
+        <span class="syn-keyword">self</span>.hidden_size = hidden_size
+        <span class="syn-keyword">self</span>.lr = lr
+        <span class="syn-keyword">self</span>.dropout_p = dropout_p
+        <span class="syn-keyword">self</span>.weight_decay = weight_decay
+        <span class="syn-keyword">self</span>.dropout = Dropout(p=dropout_p) <span class="syn-keyword">if</span> dropout_p &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-keyword">None</span>
+
+        <span class="syn-keyword">self</span>.w1 = [[random.gauss(<span class="syn-number">0</span>, <span class="syn-number">0.5</span>) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(<span class="syn-number">2</span>)] <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(hidden_size)]
+        <span class="syn-keyword">self</span>.b1 = [<span class="syn-number">0.0</span>] * hidden_size
+        <span class="syn-keyword">self</span>.w2 = [random.gauss(<span class="syn-number">0</span>, <span class="syn-number">0.5</span>) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(hidden_size)]
+        <span class="syn-keyword">self</span>.b2 = <span class="syn-number">0.0</span>
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x, training=<span class="syn-keyword">True</span>):
+        <span class="syn-keyword">self</span>.x = x
+        <span class="syn-keyword">self</span>.z1 = []
+        <span class="syn-keyword">self</span>.h = []
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.hidden_size):
+            z = <span class="syn-keyword">self</span>.w1[i][<span class="syn-number">0</span>] * x[<span class="syn-number">0</span>] + <span class="syn-keyword">self</span>.w1[i][<span class="syn-number">1</span>] * x[<span class="syn-number">1</span>] + <span class="syn-keyword">self</span>.b1[i]
+            <span class="syn-keyword">self</span>.z1.append(z)
+            <span class="syn-keyword">self</span>.h.append(max(<span class="syn-number">0.0</span>, z))
+
+        <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.dropout <span class="syn-keyword">and</span> training:
+            <span class="syn-keyword">self</span>.dropout.training = <span class="syn-keyword">True</span>
+            <span class="syn-keyword">self</span>.h = <span class="syn-keyword">self</span>.dropout.forward(<span class="syn-keyword">self</span>.h)
+        <span class="syn-keyword">elif</span> <span class="syn-keyword">self</span>.dropout:
+            <span class="syn-keyword">self</span>.dropout.training = <span class="syn-keyword">False</span>
+            <span class="syn-keyword">self</span>.h = <span class="syn-keyword">self</span>.dropout.forward(<span class="syn-keyword">self</span>.h)
+
+        <span class="syn-keyword">self</span>.z2 = sum(<span class="syn-keyword">self</span>.w2[i] * <span class="syn-keyword">self</span>.h[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.hidden_size)) + <span class="syn-keyword">self</span>.b2
+        <span class="syn-keyword">self</span>.out = sigmoid(<span class="syn-keyword">self</span>.z2)
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.out
+
+    <span class="syn-keyword">def</span> backward(<span class="syn-keyword">self</span>, target):
+        eps = 1e-<span class="syn-number">15</span>
+        p = max(eps, min(<span class="syn-number">1</span> - eps, <span class="syn-keyword">self</span>.out))
+        d_loss = -(target / p) + (<span class="syn-number">1</span> - target) / (<span class="syn-number">1</span> - p)
+        d_sigmoid = <span class="syn-keyword">self</span>.out * (<span class="syn-number">1</span> - <span class="syn-keyword">self</span>.out)
+        d_out = d_loss * d_sigmoid
+
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.hidden_size):
+            d_relu = <span class="syn-number">1.0</span> <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.z1[i] &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+            d_h = d_out * <span class="syn-keyword">self</span>.w2[i] * d_relu
+            <span class="syn-keyword">self</span>.w2[i] -= <span class="syn-keyword">self</span>.lr * (d_out * <span class="syn-keyword">self</span>.h[i] + <span class="syn-keyword">self</span>.weight_decay * <span class="syn-keyword">self</span>.w2[i])
+            <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-number">2</span>):
+                <span class="syn-keyword">self</span>.w1[i][j] -= <span class="syn-keyword">self</span>.lr * (d_h * <span class="syn-keyword">self</span>.x[j] + <span class="syn-keyword">self</span>.weight_decay * <span class="syn-keyword">self</span>.w1[i][j])
+            <span class="syn-keyword">self</span>.b1[i] -= <span class="syn-keyword">self</span>.lr * d_h
+        <span class="syn-keyword">self</span>.b2 -= <span class="syn-keyword">self</span>.lr * d_out
+
+    <span class="syn-keyword">def</span> evaluate(<span class="syn-keyword">self</span>, data):
+        correct = <span class="syn-number">0</span>
+        total_loss = <span class="syn-number">0.0</span>
+        <span class="syn-keyword">for</span> x, y <span class="syn-keyword">in</span> data:
+            pred = <span class="syn-keyword">self</span>.forward(x, training=<span class="syn-keyword">False</span>)
+            eps = 1e-<span class="syn-number">15</span>
+            p = max(eps, min(<span class="syn-number">1</span> - eps, pred))
+            total_loss += -(y * math.log(p) + (<span class="syn-number">1</span> - y) * math.log(<span class="syn-number">1</span> - p))
+            <span class="syn-keyword">if</span> (pred &gt;= <span class="syn-number">0.5</span>) == (y &gt;= <span class="syn-number">0.5</span>):
+                correct += <span class="syn-number">1</span>
+        <span class="syn-keyword">return</span> total_loss / len(data), correct / len(data) * <span class="syn-number">100</span>
+
+    <span class="syn-keyword">def</span> train_model(<span class="syn-keyword">self</span>, train_data, test_data, epochs=<span class="syn-number">300</span>):
+        history = []
+        <span class="syn-keyword">for</span> epoch <span class="syn-keyword">in</span> range(epochs):
+            total_loss = <span class="syn-number">0.0</span>
+            correct = <span class="syn-number">0</span>
+            <span class="syn-keyword">for</span> x, y <span class="syn-keyword">in</span> train_data:
+                pred = <span class="syn-keyword">self</span>.forward(x, training=<span class="syn-keyword">True</span>)
+                <span class="syn-keyword">self</span>.backward(y)
+                eps = 1e-<span class="syn-number">15</span>
+                p = max(eps, min(<span class="syn-number">1</span> - eps, pred))
+                total_loss += -(y * math.log(p) + (<span class="syn-number">1</span> - y) * math.log(<span class="syn-number">1</span> - p))
+                <span class="syn-keyword">if</span> (pred &gt;= <span class="syn-number">0.5</span>) == (y &gt;= <span class="syn-number">0.5</span>):
+                    correct += <span class="syn-number">1</span>
+            train_loss = total_loss / len(train_data)
+            train_acc = correct / len(train_data) * <span class="syn-number">100</span>
+            test_loss, test_acc = <span class="syn-keyword">self</span>.evaluate(test_data)
+            history.append((train_loss, train_acc, test_loss, test_acc))
+            <span class="syn-keyword">if</span> epoch % <span class="syn-number">75</span> == <span class="syn-number">0</span> <span class="syn-keyword">or</span> epoch == epochs - <span class="syn-number">1</span>:
+                gap = train_acc - test_acc
+                <span class="syn-keyword">print</span>(f<span class="syn-string">"    Epoch {epoch:3d}: train_acc={train_acc:.1f}%, test_acc={test_acc:.1f}%, gap={gap:.1f}%"</span>)
+        <span class="syn-keyword">return</span> history</code></pre><h2 id="use-it" class=" section-use">It を使う</h2><p>PyTorch はすべての正規化と正則化をモジュールとして提供します:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch
+import torch.nn as nn
+
+model = nn.Sequential(
+    nn.Linear(784, 256),
+    nn.BatchNorm1d(256),
+    nn.ReLU(),
+    nn.Dropout(0.3),
+    nn.Linear(256, 128),
+    nn.BatchNorm1d(128),
+    nn.ReLU(),
+    nn.Dropout(0.3),
+    nn.Linear(128, 10),
+)
+
+model.train()
+out_train = model(torch.randn(32, 784))
+
+model.eval()
+out_test = model(torch.randn(1, 784))">Copy</button><code><span class="syn-keyword">import</span> torch
+<span class="syn-keyword">import</span> torch.nn <span class="syn-keyword">as</span> nn
+
+model = nn.Sequential(
+    nn.Linear(<span class="syn-number">784</span>, <span class="syn-number">256</span>),
+    nn.BatchNorm1d(<span class="syn-number">256</span>),
+    nn.ReLU(),
+    nn.Dropout(<span class="syn-number">0.3</span>),
+    nn.Linear(<span class="syn-number">256</span>, <span class="syn-number">128</span>),
+    nn.BatchNorm1d(<span class="syn-number">128</span>),
+    nn.ReLU(),
+    nn.Dropout(<span class="syn-number">0.3</span>),
+    nn.Linear(<span class="syn-number">128</span>, <span class="syn-number">10</span>),
+)
+
+model.train()
+out_train = model(torch.randn(<span class="syn-number">32</span>, <span class="syn-number">784</span>))
+
+model.eval()
+out_test = model(torch.randn(<span class="syn-number">1</span>, <span class="syn-number">784</span>))</code></pre><p><code>model.train()</code> / <code>model.eval()</code> の切り替えは重要です。ドロップアウトをオン/オフし、BatchNorm にバッチ統計か実行中統計のどちらを使うかを伝えます。推論前に <code>model.eval()</code> を忘れるのは、深層学習で最もよくあるバグの1つです。テスト精度がランダムに変動するのは、ドロップアウトがまだ有効で BatchNorm がミニバッチ統計を使っているためです</p><p>transformers（Transformers）の場合、パターンは異なります：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class TransformerBlock(nn.Module):
+    def __init__(self, d_model=512, nhead=8, dropout=0.1):
+        super().__init__()
+        self.attention = nn.MultiheadAttention(d_model, nhead, dropout=dropout)
+        self.norm1 = nn.LayerNorm(d_model)
+        self.ff = nn.Sequential(
+            nn.Linear(d_model, d_model * 4),
+            nn.GELU(),
+            nn.Linear(d_model * 4, d_model),
+            nn.Dropout(dropout),
+        )
+        self.norm2 = nn.LayerNorm(d_model)
+        self.dropout = nn.Dropout(dropout)
+
+    def forward(self, x):
+        attended, _ = self.attention(x, x, x)
+        x = self.norm1(x + self.dropout(attended))
+        x = self.norm2(x + self.ff(x))
+        return x">Copy</button><code><span class="syn-keyword">class</span> TransformerBlock(nn.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, d_model=<span class="syn-number">512</span>, nhead=<span class="syn-number">8</span>, dropout=<span class="syn-number">0.1</span>):
+        super().__init__()
+        <span class="syn-keyword">self</span>.attention = nn.MultiheadAttention(d_model, nhead, dropout=dropout)
+        <span class="syn-keyword">self</span>.norm1 = nn.LayerNorm(d_model)
+        <span class="syn-keyword">self</span>.ff = nn.Sequential(
+            nn.Linear(d_model, d_model * <span class="syn-number">4</span>),
+            nn.GELU(),
+            nn.Linear(d_model * <span class="syn-number">4</span>, d_model),
+            nn.Dropout(dropout),
+        )
+        <span class="syn-keyword">self</span>.norm2 = nn.LayerNorm(d_model)
+        <span class="syn-keyword">self</span>.dropout = nn.Dropout(dropout)
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        attended, _ = <span class="syn-keyword">self</span>.attention(x, x, x)
+        x = <span class="syn-keyword">self</span>.norm1(x + <span class="syn-keyword">self</span>.dropout(attended))
+        x = <span class="syn-keyword">self</span>.norm2(x + <span class="syn-keyword">self</span>.ff(x))
+        <span class="syn-keyword">return</span> x</code></pre><p>BatchNormではなくLayerNorm。p=0.5ではなくp=0.1のDropout。これがトランスフォーマーのデフォルトである。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/prompt-regularization-advisor.md</code> -- 過学習を診断し、適切な正則化戦略を推奨するプロンプト</li></ul><h2 id="exercises" class="">演習</h2><ol><li>2Dデータ用の空間的ドロップアウトを実装する：個々のニューロンではなく特徴チャネル全体を落とす。連続する特徴のグループをチャネルとして扱い、グループ全体を落とすことでこれをシミュレートする。circleデータセットでhidden_size=32として、訓練とテストのギャップを標準のドロップアウトと比較する。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li>レッスン05のラベルスムージングを、このレッスンのドロップアウトと組み合わせて実装する。4つの構成（なし、ドロップアウトのみ、ラベルスムージングのみ、両方）で訓練する。それぞれの最終的な訓練テスト精度ギャップを測定する。どの組み合わせが最も小さなギャップを与えるか？</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li>円データセットのネットワークで、隠れ層と活性化の間に BatchNorm 層を追加する。学習率 0.01、0.05、0.1 で、BatchNorm あり/なしで学習する。BatchNorm なら、バニラネットワークが発散するより高い学習率でも安定して学習できるはずである。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li>早期終了を実装する：各エポックでテスト損失を記録し、最良の重みを保存し、20エポックテスト損失が改善しなければ停止する。正則化ネットワークを1000エポック実行する。最良のテスト精度を示したエポックと、節約した計算エポック数を報告する。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li>4層ネットワークでLayerNorm vs RMSNormを比較する（2層だけではない）。両方を同じ重みで初期化する。200エポック学習し、最終精度、学習速度（1エポックあたりの時間）、最初の層の勾配大きさを比較する。RMSNormが同じ精度でより速いことを検証する。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>過剰適合</td><td class="col-says">「Model memorized the data（モデルがデータを暗記した）」</td><td>モデルの学習性能がテスト性能を大幅に上回る場合、それは信号ではなくノイズを学習したことを示す</td></tr><tr><td>正則化</td><td class="col-says">「過学習の防止」</td><td>汎化を改善するためにモデルの複雑さを制約する任意の技術：ドロップアウト、ウェイトデケイ、正規化、データ拡張</td></tr><tr><td>ドロップアウト</td><td class="col-says">「ランダムなニューロン削除」</td><td>訓練中に確率<span class="math-inline" data-math="inline">p</span>でランダムなニューロンをゼロ化し、冗長な表現を強制する。アンサンブル訓練に等しい</td></tr><tr><td>Weight decay</td><td class="col-says">「L2 ペナルティ」</td><td>各ステップで<span class="math-inline" data-math="inline">\lambda w</span>を減算してすべての重みをゼロに近づける。重みの大きさを通じて複雑さにペナルティを課す。</td></tr><tr><td>バッチ正規化</td><td class="col-says">「バッチごとに正規化する」</td><td>訓練中はバッチ統計を、推論中は移動平均を用いて、バッチ次元にわたり層の出力を正規化する</td></tr><tr><td>層正規化</td><td class="col-says">「サンプルごとに正規化する」</td><td>各サンプル内の特徴量方向に正規化する。バッチ非依存で、バッチサイズが変動するTransformerで使用される</td></tr><tr><td>RMSNorm</td><td class="col-says">「平均を除いたLayerNorm」</td><td>二乗平均平方根正規化；LayerNormから平均の減算を省き、精度を保ったまま10%の高速化を得る</td></tr><tr><td>Early stopping</td><td class="col-says">「過学習の前に止める」</td><td>検証損失の改善が止まったときに訓練を停止する。最も単純な正則化であり、他の手法と併用されることが多い</td></tr><tr><td>データ拡張</td><td class="col-says">「More data from less（より少ないデータからより多くのデータを得る）」</td><td>学習入力を変換する（反転、クロップ、ノイズ）ことで、実効的なデータセットサイズを増やし、不変性の学習を促す</td></tr><tr><td>一般化のギャップ</td><td class="col-says">「学習・テスト分割」</td><td>トレーニング性能とテスト性能の違い; 正則化はこのギャップを最小化することを目指します</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li>Srivastava et al., "Dropout: A Simple Way to Prevent Neural Networks from Overfitting" (2014) -- アンサンブル解釈と広範な実験を含むオリジナルの dropout 論文</li><li>Ioffe &amp; Szegedy、"Batch Normalization: Accelerating Deep Network Training by Reducing Internal Covariate Shift"（2015）-- BatchNormとそのトレーニング手順を導入し、最も引用されている深層学習論文の1つ</li><li>Zhang &amp; Sennrich, "Root Mean Square Layer Normalization" (2019) -- RMSNormがLayerNormと同等の精度を計算量削減で達成することを示した；LLaMAとMistralに採用された</li><li>Zhang et al., "Understanding Deep Learning Requires Rethinking Generalization" (2017) -- ニューラルネットワークがランダムラベルを記憶できることを示す画期的な論文で、汎化に関する従来の見方に挑戦した</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">ニューラルネットワークにおける過学習とは何か？</div><button type="button" class="quiz-opt">モデルはデータを学習するには小さすぎます</button><button type="button" class="quiz-opt">モデルは学習が遅すぎます</button><button type="button" class="quiz-opt">モデルは一般化可能なパターンを学習する代わりにトレーニングデータを記憶し、トレーニング精度とテスト精度の間に大きなギャップを示します</button><button type="button" class="quiz-opt">損失関数が誤っています</button><div class="quiz-exp">過学習は、モデルが高い訓練精度を達成する一方でテスト精度が低いときに起こる。モデルは基礎的なパターンを学習するのではなく、訓練データのノイズを記憶してしまった。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">ドロップアウトはニューラルネットワークをどう正則化するか？</div><button type="button" class="quiz-opt">性能が最も低いニューロンを恒久的に削除します</button><button type="button" class="quiz-opt">学習率を削減します</button><button type="button" class="quiz-opt">トレーニング中にニューロンをランダムにゼロにし、ネットワークに冗長な表現を学習させます</button><button type="button" class="quiz-opt">トレーニングデータから外れ値を削除します</button><div class="quiz-exp">各フォワードパスで、ドロップアウトはニューロン出力を確率 p でランダムにゼロにする。これにより共適応（ニューロンが特定の他のニューロンに依存すること）を防ぎ、2^N 個のサブネットワークのアンサンブルを学習することに相当する。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜTransformerはBatchNormではなくLayerNormを使うのですか？</div><button type="button" class="quiz-opt">BatchNormは勾配爆発を引き起こす</button><button type="button" class="quiz-opt">LayerNorm（レイヤーノーマライゼーション）はより最近発明されました</button><button type="button" class="quiz-opt">LayerNorm（レイヤーノーマライゼーション）は計算が速い</button><button type="button" class="quiz-opt">LayerNorm（レイヤーノーマライゼーション）はサンプルごとに特徴量全体で正規化し（バッチに依存しない）、可変の系列長や小さなバッチサイズに対応できます</button><div class="quiz-exp">BatchNormはバッチ統計に依存し、小さなバッチでは統計がノイズを含み、バッチサイズ1（生成中に一般的）では意味がない。LayerNormはバッチサイズに関係なく、各サンプル内の特徴にわたって正規化する。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">RMSNorm と LayerNorm の主な違いとは何か。</div><button type="button" class="quiz-opt">RMSNormはバッチ統計を使用します</button><button type="button" class="quiz-opt">RMSNormはCNNでのみ動作します</button><button type="button" class="quiz-opt">RMSNormは平均減算をスキップし、二乗平均平方根でのみ除算するため、精度を同じに保って約10%の高速化が得られます</button><button type="button" class="quiz-opt">RMSNormは学習可能なパラメーターを追加します</button><div class="quiz-exp">RMSNormはLayerNormから平均減算ステップを削除します。これは精度への寄与がほとんどない一方で計算を追加します。LLaMA、Mistral、およびほとんどの現代のLLMは、この効率向上のためにRMSNormを使用します。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜPyTorchで推論を実行する前にmodel.eval()を呼ぶことが重要なのか？</div><button type="button" class="quiz-opt">計算を高速化する</button><button type="button" class="quiz-opt">勾配計算を有効にします</button><button type="button" class="quiz-opt">ドロップアウトを無効にし、BatchNormをバッチ統計ではなく実行統計で使うように切り替えることで、決定的な出力を実現します</button><button type="button" class="quiz-opt">GPUメモリを解放します</button><div class="quiz-exp">model.eval() がなければ、推論中にドロップアウトがニューロンをランダムにゼロにし（ランダムな出力の変動を引き起こす）、BatchNormは訓練中に蓄積された安定した実行時平均ではなく、現在のバッチの統計を使用します。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/03-deep-learning-core/06-optimizers/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">オプティマイザ</div></a><a class="pg-next" href="../../../phases/03-deep-learning-core/08-weight-initialization/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">Weight Initialization and Training Stability</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

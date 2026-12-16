@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>キャッシュ、レート制限、コスト最適化｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/11-caching-cost/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="キャッシュ、レート制限、コスト最適化｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/11-caching-cost/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="キャッシュ、レート制限、コスト最適化｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ11 LLMエンジニアリング", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/"}, {"@type": "ListItem", "position": 3, "name": "キャッシュ、レート制限、コスト最適化", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/11-caching-cost/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "キャッシュ、レート制限、コスト最適化", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/11-caching-cost/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item active" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><div class="nav-lessons"><a href="../../../phases/11-llm-engineering/01-prompt-engineering/index.html">01 プロンプトエンジニアリング：テクニックとパターン</a><a href="../../../phases/11-llm-engineering/02-few-shot-cot/index.html">02 フューショット、思考の連鎖、思考のツリー</a><a href="../../../phases/11-llm-engineering/03-structured-outputs/index.html">03 構造化出力：JSON、スキーマ検証、制約付きデコーディング</a><a href="../../../phases/11-llm-engineering/04-embeddings/index.html">04 埋め込みとベクトル表現</a><a href="../../../phases/11-llm-engineering/05-context-engineering/index.html">05 コンテキストエンジニアリング: ウィンドウ、予算、メモリ、検索</a><a href="../../../phases/11-llm-engineering/06-rag/index.html">06 RAG (Retrieval-Augmented Generation)</a><a href="../../../phases/11-llm-engineering/07-advanced-rag/index.html">07 高度なRAG（チャンキング、リランキング、ハイブリッド検索）</a><a href="../../../phases/11-llm-engineering/08-fine-tuning-lora/index.html">08 LoRA &amp; QLoRAによるファインチューニング</a><a href="../../../phases/11-llm-engineering/09-function-calling/index.html">09 関数呼び出しとツール使用</a><a href="../../../phases/11-llm-engineering/10-evaluation/index.html">10 LLM アプリケーションの評価とテスト</a><a class="active" href="../../../phases/11-llm-engineering/11-caching-cost/index.html">11 キャッシュ、レート制限、コスト最適化</a><a href="../../../phases/11-llm-engineering/12-guardrails/index.html">12 ガードレール、安全性・コンテンツ・フィルタリング（Guardrails, Safety &amp; Content Filtering）</a><a href="../../../phases/11-llm-engineering/13-production-app/index.html">13 プロダクション向けLLMアプリケーションの構築</a><a href="../../../phases/11-llm-engineering/14-model-context-protocol/index.html">14 モデルコンテキストプロトコル（MCP）</a><a href="../../../phases/11-llm-engineering/15-prompt-caching/index.html">15 プロンプトキャッシングとコンテキストキャッシング</a><a href="../../../phases/11-llm-engineering/16-langgraph-state-machines/index.html">16 エージェントステートマシン — グラフ、ノード、チェックポイント</a><a href="../../../phases/11-llm-engineering/17-agent-framework-tradeoffs/index.html">17 エージェントフレームワークのトレードオフ — グラフ、ロール、アクターのオーケストレーション</a></div><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/11-llm-engineering/index.html">11 LLMエンジニアリング</a><span>/</span><span>キャッシュ、レート制限、コスト最適化</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">キャッシュ、レート制限、コスト最適化</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約45分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: フェーズ11 レッスン09（関数呼び出し）</span></div>
+</header>
+<article class="content">
+<div class="motto">ほとんどの AI スタートアップは悪いモデルで死なない。悪いユニットエコノミクスで死ぬ。GPT-4o の1回の呼び出しはごく僅かなコストだ。1万人のユーザーが1日10回呼び出すと、入力トークンだけで $250 かかる — 1ドルも請求する前に。生き残る企業は、すべての API 呼び出しを関数呼び出しではなく金融取引として扱う。</div><p class="drop-cap"><strong>関連：</strong> Phase 11 · 15（Prompt Caching）— このレッスンはアプリケーション層のキャッシュ（セマンティックキャッシュ、完全ハッシュキャッシュ、モデルのルーティング）を扱う。Lesson 15はプロバイダー層のプロンプトキャッシュ（Anthropicのcache_control、OpenAIの自動、GeminiのCachedContent）を扱う。両者を組み合わせて50〜95%のコスト削減。</p><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>セマンティックキャッシュを実装し、繰り返しまたは類似のクエリを新しいAPI呼び出しではなくキャッシュから配信する</li><li>プロバイダー間のリクエストあたりのコストを計算し、トークン認識のレート制限と予算アラートを実装する</li><li>プロンプト圧縮、モデルルーティング（高価なモデルと安価なモデル）、レスポンスキャッシュを備えたコスト最適化レイヤーを作成します。</li><li>異なるクエリタイプに対して、完全一致、意味的類似、プレフィックスキャッシュを用いる階層型キャッシュ戦略を設計する</li></ul></div><h2 id="the-problem" class="">問題</h2><p>RAG チャットボットを構築します。美しく機能します。ユーザーは気に入っています。</p><p>次に請求書が届きます。</p><p>GPT-5は入力100万トークンあたり5ドル、出力100万トークンあたり15ドルです。Claude Opus 4.7は入力15ドル／出力75ドルです。Gemini 3 Proは入力1.25ドル／出力5ドルです。GPT-5-miniは0.25／2です。以下の価格は例示であり、常にプロバイダーの最新の料金ページを確認してください。</p><p>ここに、スタートアップを倒す数学があります:</p><ul><li>10,000の毎日アクティブユーザー</li><li>ユーザー1人あたり1日10クエリ</li><li>1クエリあたり1,000入力トークン（システムプロンプト + コンテキスト + ユーザーメッセージ）</li><li>1レスポンスあたり500出力トークン</li></ul><p><strong>Daily input cost:</strong> 10,000 x 10 x 1,000 / 1,000,000 x $2.50 = <strong>$250/day</strong></p><p><strong>Daily output cost:</strong> 10,000 x 10 x 500 / 1,000,000 x $10.00 = <strong>$500/day</strong></p><p><strong>月間合計:</strong> <strong>$22,500/month</strong></p><p>それは LLM だけだ。埋め込み、ベクトルデータベースのホスティング、インフラを足せば、チャットボットで月額 30,000 ドルだ。</p><p>厳しい部分：それらのクエリの 40〜60% はほぼ重複だ。ユーザーは同じ質問を少し違う言葉で尋ねる。すべてのリクエストで同一であるシステムプロンプトは、毎回請求される。RAG によって取得したコンテキストドキュメントは、同じ話題について尋ねるユーザー間で繰り返される。</p><p>重複計算にフルプライスを払っています。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-cost-anatomy-of-an-llm-call">LLM呼び出しのコストの内訳</h3><p>すべてのAPI呼び出しには5つのコスト構成要素があります。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph LR
+    A[User Query] --&gt; B[System Prompt&lt;br/&gt;500-2000 tokens]
+    A --&gt; C[Retrieved Context&lt;br/&gt;500-4000 tokens]
+    A --&gt; D[User Message&lt;br/&gt;50-500 tokens]
+    B --&gt; E[Input Cost&lt;br/&gt;$2.50/1M tokens]
+    C --&gt; E
+    D --&gt; E
+    E --&gt; F[Model Processing]
+    F --&gt; G[Output Cost&lt;br/&gt;$10.00/1M tokens]</div></div></div></details><p>システムプロンプトは静かな殺人者です。すべてのリクエストとともに送られる 1,500 トークンのシステムプロンプトは、そのプレフィックスだけで100万リクエストあたり 3.75 ドルかかります。1日 100K リクエストなら、これは1日 375 ドル——月 11,250 ドル——決して変わらないテキストのためのコストです。</p><h3 id="provider-caching-built-in-discounts">プロバイダキャッシュ: 組み込み割引</h3><p>3大プロバイダーはいずれも2026年にプロバイダー側のプロンプトキャッシュを提供するが、メカニズムは異なる。深掘りはPhase 11 · 15を参照。</p><div class="table-wrap"><table><thead><tr><th>プロバイダ</th><th>メカニズム</th><th>割引</th><th>最小</th><th>キャッシュの有効期間</th></tr></thead><tbody><tr><td>Anthropic</td><td>explicit cache_controlマーカー</td><td>キャッシュヒットで 90%（書き込み時は 25% の追加料金）</td><td>1,024 トークン（Sonnet/Opus）、2,048（Haiku）</td><td>5分がデフォルト。1時間に拡張（書き込みプレミアム2倍）</td></tr><tr><td>OpenAI</td><td>自動プレフィックスマッチング</td><td>キャッシュヒットで50%オフ</td><td>1,024 トークン</td><td>最大1時間のベストエフォート</td></tr><tr><td>Google Gemini</td><td>明示的なCachedContent API</td><td>約75%の削減（ストレージを除く）</td><td>4,096（Flash）／32,768（Pro）</td><td>ユーザー設定可能な TTL</td></tr></tbody></table></div><p><strong>Anthropicのアプローチ</strong>は明示的。プロンプトのセクションを <code>cache_control: {"type": "ephemeral"}</code> でマークする。最初のリクエストは25%の書き込みプレミアムを支払う。同じプレフィックスを持つ後続のリクエストは90%の割引を受ける。通常 $0.005 の2,000トークンのシステムプロンプトは、キャッシュヒット時に $0.000625 になる。10万リクエストでは、1日あたり $437.50 を節約できる。</p><p><strong>OpenAIのアプローチ</strong>は自動です。以前のリクエストに一致するプロンプトのプレフィックスには50%の割引が適用されます。マーカーは不要です。トレードオフは、割引が小さく、制御も少ないが、実装の労力がゼロであること。</p><h3 id="semantic-caching-your-custom-layer">セマンティックキャッシング: あなたのカスタムレイヤー</h3><p>プロバイダキャッシュは同一のプレフィックスにのみ機能する。意味的キャッシュは、より難しいケース、つまり同じ意味を持つ異なるクエリを扱う。</p><p>「返品ポリシーは何ですか？」と「商品の返品方法は？」は異なる文字列ですが、意図は同じです。セマンティックキャッシュは両方のクエリを埋め込み、cosine類似度を計算し、類似度が閾値（通常0.92〜0.95）を超えた場合、キャッシュ済みの応答を返します。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">flowchart TD
+    A[User Query] --&gt; B[Embed Query]
+    B --&gt; C{Similar query&lt;br/&gt;in cache?}
+    C --&gt;|sim &gt; 0.95| D[Return Cached Response]
+    C --&gt;|sim &lt; 0.95| E[Call LLM API]
+    E --&gt; F[Cache Response&lt;br/&gt;with Embedding]
+    F --&gt; G[Return Response]
+    D --&gt; G</div></div></div></details><p>埋め込みコストは無視できる 수준입니다。OpenAI の text-embedding-3-small は100万トークンあたり $0.02 です。キャッシュの確認は、完全な LLM 呼び出しと比較してほとんどコストがかかりません。</p><h3 id="exact-caching-hash-and-match">完全一致キャッシュ：ハッシュとマッチ</h3><p>決定的な呼び出し（temperature=0、同じモデル、同じプロンプト）では、完全なキャッシュのほうが単純で高速です。プロンプト全体をハッシュし、キャッシュを確認し、見つかれば返します。</p><p>これは次の場合に完璧に機能します:</p><ul><li>システムプロンプト + 固定コンテキスト + 同一のユーザークエリ</li><li>同一のツール定義での関数呼び出し</li><li>Batch processing where the same document gets processed multiple times</li></ul><h3 id="rate-limiting-protecting-your-budget">レート制限：予算の保護</h3><p>レート制限は公平性だけの話ではない。生存の話だ。</p><p><strong>トークンバケットアルゴリズム:</strong> ユーザーごとに N 個のトークンのバケットがあり、毎秒 R の割合で補充されます。リクエストはバケットからトークンを消費します。バケットが空なら、リクエストは拒否されます。これにより、バースト（バケットを一気に使う）を許しつつ、平均レートを強制できます。</p><p><strong>ユーザーごとのクォータ:</strong> ユーザー ティアごとに日次／月次のトークン上限を設定します。</p><div class="table-wrap"><table><thead><tr><th>階層</th><th>日次トークン上限</th><th>最大リクエスト/分</th><th>モデルアクセス</th></tr></thead><tbody><tr><td>フリー</td><td>50,000</td><td>10</td><td>GPT-4o-miniのみ</td></tr><tr><td>Pro</td><td>500,000</td><td>60</td><td>GPT-4o、Claude Sonnet</td></tr><tr><td>エンタープライズ</td><td>5,000,000</td><td>300</td><td>すべてのモデル</td></tr></tbody></table></div><h3 id="model-routing-right-model-for-the-right-job">モデルルーティング：適切な仕事に適切なモデル</h3><p>Not every query needs GPT-4o.</p><p>「店舗は何時に閉まりますか？」は、$10/M出力のモデルを必要としません。GPT-4o-miniの$0.60/M出力で問題なく処理できます。Claude Haikuの$1.25/M出力でも処理できます。単純な分類器が、安価なクエリを安価なモデルへ、複雑なクエリを高価なモデルへ振り分けます。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">flowchart TD
+    A[User Query] --&gt; B[Complexity Classifier]
+    B --&gt;|Simple: lookup, FAQ| C[GPT-4o-mini&lt;br/&gt;$0.15/$0.60 per 1M]
+    B --&gt;|Medium: analysis, summary| D[Claude Sonnet&lt;br/&gt;$3.00/$15.00 per 1M]
+    B --&gt;|Complex: reasoning, code| E[GPT-4o / Claude Opus&lt;br/&gt;$2.50/$10.00+]</div></div></div></details><p>よく調整されたルーターは、モデルのコストだけで40〜70%を節約する。</p><h3 id="cost-tracking-know-where-the-money-goes">コストの追跡: 資金がどこに使われるかを知る</h3><p>測っていないものは最適化できません。すべてのAPI呼び出しを以下とともに記録してください：</p><ul><li>タイムスタンプ</li><li>モデル名</li><li>入力トークン</li><li>出力トークン（Output tokens）</li><li>レイテンシ（ms）</li><li>Computed cost ($)</li><li>ユーザー ID</li><li>キャッシュ ヒット/ミス</li><li>リクエストのカテゴリ</li></ul><p>このデータは、どの特徴が高価か、どのユーザーが大量の消費者か、どこでキャッシュの効果が最も大きいかを明らかにします。</p><h3 id="batching-bulk-discounts">Batching: Bulk Discounts</h3><p>OpenAI の Batch API は、50% の割引でリクエストを非同期処理します。最大 50,000 リクエストのバッチを送信でき、結果は 24 時間以内に返ります。</p><p>バッチングを次の場合に使う:</p><ul><li>夜間の文書処理</li><li>バルク分類</li><li>評価実行</li><li>データ拡張パイプライン</li></ul><p>Not for: real-time user-facing queries (latency matters).</p><h3 id="budget-alerts-and-circuit-breakers">予算アラートとサーキットブレーカー</h3><p>サーキットブレーカーは上限に達したときに支出を止める。それがなければ、バグや悪用によって毎月の予算を数時間で使い切るかもしれない。</p><p>3 つの閾値を設定する：</p><ol><li><strong>Warning</strong>（予算の 70%）：アラートを送信する</li><li><strong>スロットリング（Throttle）</strong>（予算の 85%）: より安価なモデルに切り替えるだけ</li><li><strong>Stop</strong> (予算の 95%): 新しいリクエストを拒否し、キャッシュ済みの応答のみ返す</li></ol><h3 id="the-optimization-stack">最適化スタック</h3><p>これらの手法を順に適用します。各レイヤーは前のレイヤーに複合的に作用します。</p><div class="table-wrap"><table><thead><tr><th>層</th><th>手法</th><th>典型的な節約</th><th>実装の工数</th></tr></thead><tbody><tr><td>1</td><td>プロバイダのプロンプトキャッシュ</td><td>30-50%</td><td>低（キャッシュマーカーを追加）</td></tr><tr><td>2</td><td>完全一致キャッシュ</td><td>10-20%</td><td>低（ハッシュ + 辞書）</td></tr><tr><td>3</td><td>セマンティックキャッシング</td><td>15-30%</td><td>中程度（埋め込み＋類似度）</td></tr><tr><td>4</td><td>モデルルーティング</td><td>40-70%</td><td>中程度（分類器）</td></tr><tr><td>5</td><td>レート制限</td><td>予算保護</td><td>低（トークンバケット）</td></tr><tr><td>6</td><td>プロンプト圧縮</td><td>10-30%</td><td>中程度（プロンプトの書き換え）</td></tr><tr><td>7</td><td>Batching</td><td>対象の50%オフ</td><td>低（バッチ API）</td></tr></tbody></table></div><p>レイヤー1〜5を適用するRAGアプリは、一般にコストを$22,500/月から$4,000〜6,000/月に削減します。これは、ランウェイを燃やしているか、ビジネスを構築しているかの違いです。</p><h3 id="real-savings-before-and-after">本物の節約：前後</h3><p>10,000 DAUを提供するRAGチャットボットの実際の内訳です。</p><div class="table-wrap"><table><thead><tr><th>指標</th><th>Before Optimization</th><th>最適化後</th><th>節約</th></tr></thead><tbody><tr><td>月間の LLM コスト</td><td>$22,500</td><td>$5,200</td><td>77%</td></tr><tr><td>クエリあたりの平均コスト</td><td>$0.0075</td><td>$0.0017</td><td>77%</td></tr><tr><td>キャッシュ ヒット率</td><td>0%</td><td>52%</td><td>--</td></tr><tr><td>miniにルーティングされるクエリ</td><td>0%</td><td>65%</td><td>--</td></tr><tr><td>P95 レイテンシ</td><td>2,800ms</td><td>900ms（キャッシュヒット時: 50ms）</td><td>68%</td></tr><tr><td>月間の埋め込みコスト</td><td>$0</td><td>$180</td><td>(新しいコスト)</td></tr><tr><td>合計月間コスト</td><td>$22,500</td><td>$5,380</td><td>76%</td></tr></tbody></table></div><p>意味的キャンシング（$180/月）の埋め込みコストは、キャッシュヒット最初の1時間で元が取れます。</p><div class="lesson-figure" data-figure="semantic-cache"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">semantic-cache</span><span class="figure-note">静的ビルドでは対話型フィギュアは省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-cost-calculator">ステップ 1: コスト計算機（Cost Calculator）</h3><p>主要モデルの現在の価格を把握するトークンコスト計算機を構築する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import hashlib
+import time
+import json
+import math
+from dataclasses import dataclass, field
+
+
+MODEL_PRICING = {
+    "gpt-4o": {"input": 2.50, "output": 10.00, "cached_input": 1.25},
+    "gpt-4o-mini": {"input": 0.15, "output": 0.60, "cached_input": 0.075},
+    "gpt-4.1": {"input": 2.00, "output": 8.00, "cached_input": 0.50},
+    "gpt-4.1-mini": {"input": 0.40, "output": 1.60, "cached_input": 0.10},
+    "gpt-4.1-nano": {"input": 0.10, "output": 0.40, "cached_input": 0.025},
+    "o3": {"input": 2.00, "output": 8.00, "cached_input": 0.50},
+    "o3-mini": {"input": 1.10, "output": 4.40, "cached_input": 0.55},
+    "o4-mini": {"input": 1.10, "output": 4.40, "cached_input": 0.275},
+    "claude-opus-4": {"input": 15.00, "output": 75.00, "cached_input": 1.50},
+    "claude-sonnet-4": {"input": 3.00, "output": 15.00, "cached_input": 0.30},
+    "claude-haiku-3.5": {"input": 0.80, "output": 4.00, "cached_input": 0.08},
+    "gemini-2.5-pro": {"input": 1.25, "output": 10.00, "cached_input": 0.3125},
+    "gemini-2.5-flash": {"input": 0.15, "output": 0.60, "cached_input": 0.0375},
+}
+
+
+def calculate_cost(model, input_tokens, output_tokens, cached_input_tokens=0):
+    if model not in MODEL_PRICING:
+        return {"error": f"Unknown model: {model}"}
+    pricing = MODEL_PRICING[model]
+    non_cached = input_tokens - cached_input_tokens
+    input_cost = (non_cached / 1_000_000) * pricing["input"]
+    cached_cost = (cached_input_tokens / 1_000_000) * pricing["cached_input"]
+    output_cost = (output_tokens / 1_000_000) * pricing["output"]
+    total = input_cost + cached_cost + output_cost
+    return {
+        "model": model,
+        "input_tokens": input_tokens,
+        "output_tokens": output_tokens,
+        "cached_input_tokens": cached_input_tokens,
+        "input_cost": round(input_cost, 6),
+        "cached_input_cost": round(cached_cost, 6),
+        "output_cost": round(output_cost, 6),
+        "total_cost": round(total, 6),
+    }'>Copy</button><code><span class="syn-keyword">import</span> hashlib
+<span class="syn-keyword">import</span> time
+<span class="syn-keyword">import</span> json
+<span class="syn-keyword">import</span> math
+<span class="syn-keyword">from</span> dataclasses <span class="syn-keyword">import</span> dataclass, field
+
+
+MODEL_PRICING = {
+    <span class="syn-string">"gpt-4o"</span>: {<span class="syn-string">"input"</span>: <span class="syn-number">2.50</span>, <span class="syn-string">"output"</span>: <span class="syn-number">10.00</span>, <span class="syn-string">"cached_input"</span>: <span class="syn-number">1.25</span>},
+    <span class="syn-string">"gpt-4o-mini"</span>: {<span class="syn-string">"input"</span>: <span class="syn-number">0.15</span>, <span class="syn-string">"output"</span>: <span class="syn-number">0.60</span>, <span class="syn-string">"cached_input"</span>: <span class="syn-number">0.075</span>},
+    <span class="syn-string">"gpt-4.1"</span>: {<span class="syn-string">"input"</span>: <span class="syn-number">2.00</span>, <span class="syn-string">"output"</span>: <span class="syn-number">8.00</span>, <span class="syn-string">"cached_input"</span>: <span class="syn-number">0.50</span>},
+    <span class="syn-string">"gpt-4.1-mini"</span>: {<span class="syn-string">"input"</span>: <span class="syn-number">0.40</span>, <span class="syn-string">"output"</span>: <span class="syn-number">1.60</span>, <span class="syn-string">"cached_input"</span>: <span class="syn-number">0.10</span>},
+    <span class="syn-string">"gpt-4.1-nano"</span>: {<span class="syn-string">"input"</span>: <span class="syn-number">0.10</span>, <span class="syn-string">"output"</span>: <span class="syn-number">0.40</span>, <span class="syn-string">"cached_input"</span>: <span class="syn-number">0.025</span>},
+    <span class="syn-string">"o3"</span>: {<span class="syn-string">"input"</span>: <span class="syn-number">2.00</span>, <span class="syn-string">"output"</span>: <span class="syn-number">8.00</span>, <span class="syn-string">"cached_input"</span>: <span class="syn-number">0.50</span>},
+    <span class="syn-string">"o3-mini"</span>: {<span class="syn-string">"input"</span>: <span class="syn-number">1.10</span>, <span class="syn-string">"output"</span>: <span class="syn-number">4.40</span>, <span class="syn-string">"cached_input"</span>: <span class="syn-number">0.55</span>},
+    <span class="syn-string">"o4-mini"</span>: {<span class="syn-string">"input"</span>: <span class="syn-number">1.10</span>, <span class="syn-string">"output"</span>: <span class="syn-number">4.40</span>, <span class="syn-string">"cached_input"</span>: <span class="syn-number">0.275</span>},
+    <span class="syn-string">"claude-opus-4"</span>: {<span class="syn-string">"input"</span>: <span class="syn-number">15.00</span>, <span class="syn-string">"output"</span>: <span class="syn-number">75.00</span>, <span class="syn-string">"cached_input"</span>: <span class="syn-number">1.50</span>},
+    <span class="syn-string">"claude-sonnet-4"</span>: {<span class="syn-string">"input"</span>: <span class="syn-number">3.00</span>, <span class="syn-string">"output"</span>: <span class="syn-number">15.00</span>, <span class="syn-string">"cached_input"</span>: <span class="syn-number">0.30</span>},
+    <span class="syn-string">"claude-haiku-3.5"</span>: {<span class="syn-string">"input"</span>: <span class="syn-number">0.80</span>, <span class="syn-string">"output"</span>: <span class="syn-number">4.00</span>, <span class="syn-string">"cached_input"</span>: <span class="syn-number">0.08</span>},
+    <span class="syn-string">"gemini-2.5-pro"</span>: {<span class="syn-string">"input"</span>: <span class="syn-number">1.25</span>, <span class="syn-string">"output"</span>: <span class="syn-number">10.00</span>, <span class="syn-string">"cached_input"</span>: <span class="syn-number">0.3125</span>},
+    <span class="syn-string">"gemini-2.5-flash"</span>: {<span class="syn-string">"input"</span>: <span class="syn-number">0.15</span>, <span class="syn-string">"output"</span>: <span class="syn-number">0.60</span>, <span class="syn-string">"cached_input"</span>: <span class="syn-number">0.0375</span>},
+}
+
+
+<span class="syn-keyword">def</span> calculate_cost(model, input_tokens, output_tokens, cached_input_tokens=<span class="syn-number">0</span>):
+    <span class="syn-keyword">if</span> model <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> MODEL_PRICING:
+        <span class="syn-keyword">return</span> {<span class="syn-string">"error"</span>: f<span class="syn-string">"Unknown model: {model}"</span>}
+    pricing = MODEL_PRICING[model]
+    non_cached = input_tokens - cached_input_tokens
+    input_cost = (non_cached / 1_000_000) * pricing[<span class="syn-string">"input"</span>]
+    cached_cost = (cached_input_tokens / 1_000_000) * pricing[<span class="syn-string">"cached_input"</span>]
+    output_cost = (output_tokens / 1_000_000) * pricing[<span class="syn-string">"output"</span>]
+    total = input_cost + cached_cost + output_cost
+    <span class="syn-keyword">return</span> {
+        <span class="syn-string">"model"</span>: model,
+        <span class="syn-string">"input_tokens"</span>: input_tokens,
+        <span class="syn-string">"output_tokens"</span>: output_tokens,
+        <span class="syn-string">"cached_input_tokens"</span>: cached_input_tokens,
+        <span class="syn-string">"input_cost"</span>: round(input_cost, <span class="syn-number">6</span>),
+        <span class="syn-string">"cached_input_cost"</span>: round(cached_cost, <span class="syn-number">6</span>),
+        <span class="syn-string">"output_cost"</span>: round(output_cost, <span class="syn-number">6</span>),
+        <span class="syn-string">"total_cost"</span>: round(total, <span class="syn-number">6</span>),
+    }</code></pre><h3 id="step-2-exact-cache">ステップ2：完全なキャッシュ（Exact Cache）</h3><p>プロンプト全体をハッシュし、同一のリクエストにはキャッシュされたレスポンスを返す。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='class ExactCache:
+    def __init__(self, max_size=1000, ttl_seconds=3600):
+        self.cache = {}
+        self.max_size = max_size
+        self.ttl = ttl_seconds
+        self.hits = 0
+        self.misses = 0
+
+    def _hash(self, model, messages, temperature):
+        key_data = json.dumps({"model": model, "messages": messages, "temperature": temperature}, sort_keys=True)
+        return hashlib.sha256(key_data.encode()).hexdigest()
+
+    def get(self, model, messages, temperature=0.0):
+        if temperature &gt; 0:
+            self.misses += 1
+            return None
+        key = self._hash(model, messages, temperature)
+        if key in self.cache:
+            entry = self.cache[key]
+            if time.time() - entry["timestamp"] &lt; self.ttl:
+                self.hits += 1
+                entry["access_count"] += 1
+                return entry["response"]
+            del self.cache[key]
+        self.misses += 1
+        return None
+
+    def put(self, model, messages, temperature, response):
+        if temperature &gt; 0:
+            return
+        if len(self.cache) &gt;= self.max_size:
+            oldest_key = min(self.cache, key=lambda k: self.cache[k]["timestamp"])
+            del self.cache[oldest_key]
+        key = self._hash(model, messages, temperature)
+        self.cache[key] = {
+            "response": response,
+            "timestamp": time.time(),
+            "access_count": 1,
+        }
+
+    def stats(self):
+        total = self.hits + self.misses
+        return {
+            "hits": self.hits,
+            "misses": self.misses,
+            "hit_rate": round(self.hits / total, 4) if total &gt; 0 else 0,
+            "cache_size": len(self.cache),
+        }'>Copy</button><code><span class="syn-keyword">class</span> ExactCache:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, max_size=<span class="syn-number">1000</span>, ttl_seconds=<span class="syn-number">3600</span>):
+        <span class="syn-keyword">self</span>.cache = {}
+        <span class="syn-keyword">self</span>.max_size = max_size
+        <span class="syn-keyword">self</span>.ttl = ttl_seconds
+        <span class="syn-keyword">self</span>.hits = <span class="syn-number">0</span>
+        <span class="syn-keyword">self</span>.misses = <span class="syn-number">0</span>
+
+    <span class="syn-keyword">def</span> _hash(<span class="syn-keyword">self</span>, model, messages, temperature):
+        key_data = json.dumps({<span class="syn-string">"model"</span>: model, <span class="syn-string">"messages"</span>: messages, <span class="syn-string">"temperature"</span>: temperature}, sort_keys=<span class="syn-keyword">True</span>)
+        <span class="syn-keyword">return</span> hashlib.sha256(key_data.encode()).hexdigest()
+
+    <span class="syn-keyword">def</span> get(<span class="syn-keyword">self</span>, model, messages, temperature=<span class="syn-number">0.0</span>):
+        <span class="syn-keyword">if</span> temperature &gt; <span class="syn-number">0</span>:
+            <span class="syn-keyword">self</span>.misses += <span class="syn-number">1</span>
+            <span class="syn-keyword">return</span> <span class="syn-keyword">None</span>
+        key = <span class="syn-keyword">self</span>._hash(model, messages, temperature)
+        <span class="syn-keyword">if</span> key <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.cache:
+            entry = <span class="syn-keyword">self</span>.cache[key]
+            <span class="syn-keyword">if</span> time.time() - entry[<span class="syn-string">"timestamp"</span>] &lt; <span class="syn-keyword">self</span>.ttl:
+                <span class="syn-keyword">self</span>.hits += <span class="syn-number">1</span>
+                entry[<span class="syn-string">"access_count"</span>] += <span class="syn-number">1</span>
+                <span class="syn-keyword">return</span> entry[<span class="syn-string">"response"</span>]
+            del <span class="syn-keyword">self</span>.cache[key]
+        <span class="syn-keyword">self</span>.misses += <span class="syn-number">1</span>
+        <span class="syn-keyword">return</span> <span class="syn-keyword">None</span>
+
+    <span class="syn-keyword">def</span> put(<span class="syn-keyword">self</span>, model, messages, temperature, response):
+        <span class="syn-keyword">if</span> temperature &gt; <span class="syn-number">0</span>:
+            <span class="syn-keyword">return</span>
+        <span class="syn-keyword">if</span> len(<span class="syn-keyword">self</span>.cache) &gt;= <span class="syn-keyword">self</span>.max_size:
+            oldest_key = min(<span class="syn-keyword">self</span>.cache, key=<span class="syn-keyword">lambda</span> k: <span class="syn-keyword">self</span>.cache[k][<span class="syn-string">"timestamp"</span>])
+            del <span class="syn-keyword">self</span>.cache[oldest_key]
+        key = <span class="syn-keyword">self</span>._hash(model, messages, temperature)
+        <span class="syn-keyword">self</span>.cache[key] = {
+            <span class="syn-string">"response"</span>: response,
+            <span class="syn-string">"timestamp"</span>: time.time(),
+            <span class="syn-string">"access_count"</span>: <span class="syn-number">1</span>,
+        }
+
+    <span class="syn-keyword">def</span> stats(<span class="syn-keyword">self</span>):
+        total = <span class="syn-keyword">self</span>.hits + <span class="syn-keyword">self</span>.misses
+        <span class="syn-keyword">return</span> {
+            <span class="syn-string">"hits"</span>: <span class="syn-keyword">self</span>.hits,
+            <span class="syn-string">"misses"</span>: <span class="syn-keyword">self</span>.misses,
+            <span class="syn-string">"hit_rate"</span>: round(<span class="syn-keyword">self</span>.hits / total, <span class="syn-number">4</span>) <span class="syn-keyword">if</span> total &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0</span>,
+            <span class="syn-string">"cache_size"</span>: len(<span class="syn-keyword">self</span>.cache),
+        }</code></pre><h3 id="step-3-semantic-cache">ステップ3：セマンティックキャッシュ</h3><p>クエリを埋め込み、類似度がしきい値を超える場合はキャッシュされた応答を返します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def simple_embed(text):
+    words = text.lower().split()
+    vocab = {}
+    for w in words:
+        vocab[w] = vocab.get(w, 0) + 1
+    norm = math.sqrt(sum(v * v for v in vocab.values()))
+    if norm == 0:
+        return {}
+    return {k: v / norm for k, v in vocab.items()}
+
+
+def cosine_similarity(a, b):
+    if not a or not b:
+        return 0.0
+    all_keys = set(a) | set(b)
+    dot = sum(a.get(k, 0) * b.get(k, 0) for k in all_keys)
+    return dot
+
+
+class SemanticCache:
+    def __init__(self, similarity_threshold=0.85, max_size=500, ttl_seconds=3600):
+        self.entries = []
+        self.threshold = similarity_threshold
+        self.max_size = max_size
+        self.ttl = ttl_seconds
+        self.hits = 0
+        self.misses = 0
+
+    def get(self, query):
+        query_embedding = simple_embed(query)
+        now = time.time()
+        best_match = None
+        best_sim = 0.0
+        for entry in self.entries:
+            if now - entry["timestamp"] &gt; self.ttl:
+                continue
+            sim = cosine_similarity(query_embedding, entry["embedding"])
+            if sim &gt; best_sim:
+                best_sim = sim
+                best_match = entry
+        if best_match and best_sim &gt;= self.threshold:
+            self.hits += 1
+            best_match["access_count"] += 1
+            return {"response": best_match["response"], "similarity": round(best_sim, 4), "original_query": best_match["query"]}
+        self.misses += 1
+        return None
+
+    def put(self, query, response):
+        if len(self.entries) &gt;= self.max_size:
+            self.entries.sort(key=lambda e: e["timestamp"])
+            self.entries.pop(0)
+        self.entries.append({
+            "query": query,
+            "embedding": simple_embed(query),
+            "response": response,
+            "timestamp": time.time(),
+            "access_count": 1,
+        })
+
+    def stats(self):
+        total = self.hits + self.misses
+        return {
+            "hits": self.hits,
+            "misses": self.misses,
+            "hit_rate": round(self.hits / total, 4) if total &gt; 0 else 0,
+            "cache_size": len(self.entries),
+        }'>Copy</button><code><span class="syn-keyword">def</span> simple_embed(text):
+    words = text.lower().split()
+    vocab = {}
+    <span class="syn-keyword">for</span> w <span class="syn-keyword">in</span> words:
+        vocab[w] = vocab.get(w, <span class="syn-number">0</span>) + <span class="syn-number">1</span>
+    norm = math.sqrt(sum(v * v <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> vocab.values()))
+    <span class="syn-keyword">if</span> norm == <span class="syn-number">0</span>:
+        <span class="syn-keyword">return</span> {}
+    <span class="syn-keyword">return</span> {k: v / norm <span class="syn-keyword">for</span> k, v <span class="syn-keyword">in</span> vocab.items()}
+
+
+<span class="syn-keyword">def</span> cosine_similarity(a, b):
+    <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> a <span class="syn-keyword">or</span> <span class="syn-keyword">not</span> b:
+        <span class="syn-keyword">return</span> <span class="syn-number">0.0</span>
+    all_keys = set(a) | set(b)
+    dot = sum(a.get(k, <span class="syn-number">0</span>) * b.get(k, <span class="syn-number">0</span>) <span class="syn-keyword">for</span> k <span class="syn-keyword">in</span> all_keys)
+    <span class="syn-keyword">return</span> dot
+
+
+<span class="syn-keyword">class</span> SemanticCache:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, similarity_threshold=<span class="syn-number">0.85</span>, max_size=<span class="syn-number">500</span>, ttl_seconds=<span class="syn-number">3600</span>):
+        <span class="syn-keyword">self</span>.entries = []
+        <span class="syn-keyword">self</span>.threshold = similarity_threshold
+        <span class="syn-keyword">self</span>.max_size = max_size
+        <span class="syn-keyword">self</span>.ttl = ttl_seconds
+        <span class="syn-keyword">self</span>.hits = <span class="syn-number">0</span>
+        <span class="syn-keyword">self</span>.misses = <span class="syn-number">0</span>
+
+    <span class="syn-keyword">def</span> get(<span class="syn-keyword">self</span>, query):
+        query_embedding = simple_embed(query)
+        now = time.time()
+        best_match = <span class="syn-keyword">None</span>
+        best_sim = <span class="syn-number">0.0</span>
+        <span class="syn-keyword">for</span> entry <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.entries:
+            <span class="syn-keyword">if</span> now - entry[<span class="syn-string">"timestamp"</span>] &gt; <span class="syn-keyword">self</span>.ttl:
+                <span class="syn-keyword">continue</span>
+            sim = cosine_similarity(query_embedding, entry[<span class="syn-string">"embedding"</span>])
+            <span class="syn-keyword">if</span> sim &gt; best_sim:
+                best_sim = sim
+                best_match = entry
+        <span class="syn-keyword">if</span> best_match <span class="syn-keyword">and</span> best_sim &gt;= <span class="syn-keyword">self</span>.threshold:
+            <span class="syn-keyword">self</span>.hits += <span class="syn-number">1</span>
+            best_match[<span class="syn-string">"access_count"</span>] += <span class="syn-number">1</span>
+            <span class="syn-keyword">return</span> {<span class="syn-string">"response"</span>: best_match[<span class="syn-string">"response"</span>], <span class="syn-string">"similarity"</span>: round(best_sim, <span class="syn-number">4</span>), <span class="syn-string">"original_query"</span>: best_match[<span class="syn-string">"query"</span>]}
+        <span class="syn-keyword">self</span>.misses += <span class="syn-number">1</span>
+        <span class="syn-keyword">return</span> <span class="syn-keyword">None</span>
+
+    <span class="syn-keyword">def</span> put(<span class="syn-keyword">self</span>, query, response):
+        <span class="syn-keyword">if</span> len(<span class="syn-keyword">self</span>.entries) &gt;= <span class="syn-keyword">self</span>.max_size:
+            <span class="syn-keyword">self</span>.entries.sort(key=<span class="syn-keyword">lambda</span> e: e[<span class="syn-string">"timestamp"</span>])
+            <span class="syn-keyword">self</span>.entries.pop(<span class="syn-number">0</span>)
+        <span class="syn-keyword">self</span>.entries.append({
+            <span class="syn-string">"query"</span>: query,
+            <span class="syn-string">"embedding"</span>: simple_embed(query),
+            <span class="syn-string">"response"</span>: response,
+            <span class="syn-string">"timestamp"</span>: time.time(),
+            <span class="syn-string">"access_count"</span>: <span class="syn-number">1</span>,
+        })
+
+    <span class="syn-keyword">def</span> stats(<span class="syn-keyword">self</span>):
+        total = <span class="syn-keyword">self</span>.hits + <span class="syn-keyword">self</span>.misses
+        <span class="syn-keyword">return</span> {
+            <span class="syn-string">"hits"</span>: <span class="syn-keyword">self</span>.hits,
+            <span class="syn-string">"misses"</span>: <span class="syn-keyword">self</span>.misses,
+            <span class="syn-string">"hit_rate"</span>: round(<span class="syn-keyword">self</span>.hits / total, <span class="syn-number">4</span>) <span class="syn-keyword">if</span> total &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0</span>,
+            <span class="syn-string">"cache_size"</span>: len(<span class="syn-keyword">self</span>.entries),
+        }</code></pre><h3 id="step-4-rate-limiter">ステップ4: レートリミッター</h3><p>ユーザーごとのクォータ付きトークンバケットのレートリミッター。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='class TokenBucketRateLimiter:
+    def __init__(self):
+        self.buckets = {}
+        self.tiers = {
+            "free": {"capacity": 50_000, "refill_rate": 500, "max_requests_per_min": 10},
+            "pro": {"capacity": 500_000, "refill_rate": 5_000, "max_requests_per_min": 60},
+            "enterprise": {"capacity": 5_000_000, "refill_rate": 50_000, "max_requests_per_min": 300},
+        }
+
+    def _get_bucket(self, user_id, tier="free"):
+        if user_id not in self.buckets:
+            tier_config = self.tiers.get(tier, self.tiers["free"])
+            self.buckets[user_id] = {
+                "tokens": tier_config["capacity"],
+                "capacity": tier_config["capacity"],
+                "refill_rate": tier_config["refill_rate"],
+                "last_refill": time.time(),
+                "request_timestamps": [],
+                "max_rpm": tier_config["max_requests_per_min"],
+                "tier": tier,
+                "total_tokens_used": 0,
+            }
+        return self.buckets[user_id]
+
+    def _refill(self, bucket):
+        now = time.time()
+        elapsed = now - bucket["last_refill"]
+        refill = int(elapsed * bucket["refill_rate"])
+        if refill &gt; 0:
+            bucket["tokens"] = min(bucket["capacity"], bucket["tokens"] + refill)
+            bucket["last_refill"] = now
+
+    def check(self, user_id, tokens_needed, tier="free"):
+        bucket = self._get_bucket(user_id, tier)
+        self._refill(bucket)
+        now = time.time()
+        bucket["request_timestamps"] = [t for t in bucket["request_timestamps"] if now - t &lt; 60]
+        if len(bucket["request_timestamps"]) &gt;= bucket["max_rpm"]:
+            return {"allowed": False, "reason": "rate_limit", "retry_after_seconds": 60 - (now - bucket["request_timestamps"][0])}
+        if bucket["tokens"] &lt; tokens_needed:
+            deficit = tokens_needed - bucket["tokens"]
+            wait = deficit / bucket["refill_rate"]
+            return {"allowed": False, "reason": "token_limit", "tokens_available": bucket["tokens"], "retry_after_seconds": round(wait, 1)}
+        return {"allowed": True, "tokens_available": bucket["tokens"]}
+
+    def consume(self, user_id, tokens_used, tier="free"):
+        bucket = self._get_bucket(user_id, tier)
+        bucket["tokens"] -= tokens_used
+        bucket["request_timestamps"].append(time.time())
+        bucket["total_tokens_used"] += tokens_used
+
+    def get_usage(self, user_id):
+        if user_id not in self.buckets:
+            return {"error": "User not found"}
+        b = self.buckets[user_id]
+        return {
+            "user_id": user_id,
+            "tier": b["tier"],
+            "tokens_remaining": b["tokens"],
+            "capacity": b["capacity"],
+            "total_tokens_used": b["total_tokens_used"],
+            "utilization": round(b["total_tokens_used"] / b["capacity"], 4) if b["capacity"] else 0,
+        }'>Copy</button><code><span class="syn-keyword">class</span> TokenBucketRateLimiter:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">self</span>.buckets = {}
+        <span class="syn-keyword">self</span>.tiers = {
+            <span class="syn-string">"free"</span>: {<span class="syn-string">"capacity"</span>: 50_000, <span class="syn-string">"refill_rate"</span>: <span class="syn-number">500</span>, <span class="syn-string">"max_requests_per_min"</span>: <span class="syn-number">10</span>},
+            <span class="syn-string">"pro"</span>: {<span class="syn-string">"capacity"</span>: 500_000, <span class="syn-string">"refill_rate"</span>: 5_000, <span class="syn-string">"max_requests_per_min"</span>: <span class="syn-number">60</span>},
+            <span class="syn-string">"enterprise"</span>: {<span class="syn-string">"capacity"</span>: 5_000_000, <span class="syn-string">"refill_rate"</span>: 50_000, <span class="syn-string">"max_requests_per_min"</span>: <span class="syn-number">300</span>},
+        }
+
+    <span class="syn-keyword">def</span> _get_bucket(<span class="syn-keyword">self</span>, user_id, tier=<span class="syn-string">"free"</span>):
+        <span class="syn-keyword">if</span> user_id <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.buckets:
+            tier_config = <span class="syn-keyword">self</span>.tiers.get(tier, <span class="syn-keyword">self</span>.tiers[<span class="syn-string">"free"</span>])
+            <span class="syn-keyword">self</span>.buckets[user_id] = {
+                <span class="syn-string">"tokens"</span>: tier_config[<span class="syn-string">"capacity"</span>],
+                <span class="syn-string">"capacity"</span>: tier_config[<span class="syn-string">"capacity"</span>],
+                <span class="syn-string">"refill_rate"</span>: tier_config[<span class="syn-string">"refill_rate"</span>],
+                <span class="syn-string">"last_refill"</span>: time.time(),
+                <span class="syn-string">"request_timestamps"</span>: [],
+                <span class="syn-string">"max_rpm"</span>: tier_config[<span class="syn-string">"max_requests_per_min"</span>],
+                <span class="syn-string">"tier"</span>: tier,
+                <span class="syn-string">"total_tokens_used"</span>: <span class="syn-number">0</span>,
+            }
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.buckets[user_id]
+
+    <span class="syn-keyword">def</span> _refill(<span class="syn-keyword">self</span>, bucket):
+        now = time.time()
+        elapsed = now - bucket[<span class="syn-string">"last_refill"</span>]
+        refill = int(elapsed * bucket[<span class="syn-string">"refill_rate"</span>])
+        <span class="syn-keyword">if</span> refill &gt; <span class="syn-number">0</span>:
+            bucket[<span class="syn-string">"tokens"</span>] = min(bucket[<span class="syn-string">"capacity"</span>], bucket[<span class="syn-string">"tokens"</span>] + refill)
+            bucket[<span class="syn-string">"last_refill"</span>] = now
+
+    <span class="syn-keyword">def</span> check(<span class="syn-keyword">self</span>, user_id, tokens_needed, tier=<span class="syn-string">"free"</span>):
+        bucket = <span class="syn-keyword">self</span>._get_bucket(user_id, tier)
+        <span class="syn-keyword">self</span>._refill(bucket)
+        now = time.time()
+        bucket[<span class="syn-string">"request_timestamps"</span>] = [t <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> bucket[<span class="syn-string">"request_timestamps"</span>] <span class="syn-keyword">if</span> now - t &lt; <span class="syn-number">60</span>]
+        <span class="syn-keyword">if</span> len(bucket[<span class="syn-string">"request_timestamps"</span>]) &gt;= bucket[<span class="syn-string">"max_rpm"</span>]:
+            <span class="syn-keyword">return</span> {<span class="syn-string">"allowed"</span>: <span class="syn-keyword">False</span>, <span class="syn-string">"reason"</span>: <span class="syn-string">"rate_limit"</span>, <span class="syn-string">"retry_after_seconds"</span>: <span class="syn-number">60</span> - (now - bucket[<span class="syn-string">"request_timestamps"</span>][<span class="syn-number">0</span>])}
+        <span class="syn-keyword">if</span> bucket[<span class="syn-string">"tokens"</span>] &lt; tokens_needed:
+            deficit = tokens_needed - bucket[<span class="syn-string">"tokens"</span>]
+            wait = deficit / bucket[<span class="syn-string">"refill_rate"</span>]
+            <span class="syn-keyword">return</span> {<span class="syn-string">"allowed"</span>: <span class="syn-keyword">False</span>, <span class="syn-string">"reason"</span>: <span class="syn-string">"token_limit"</span>, <span class="syn-string">"tokens_available"</span>: bucket[<span class="syn-string">"tokens"</span>], <span class="syn-string">"retry_after_seconds"</span>: round(wait, <span class="syn-number">1</span>)}
+        <span class="syn-keyword">return</span> {<span class="syn-string">"allowed"</span>: <span class="syn-keyword">True</span>, <span class="syn-string">"tokens_available"</span>: bucket[<span class="syn-string">"tokens"</span>]}
+
+    <span class="syn-keyword">def</span> consume(<span class="syn-keyword">self</span>, user_id, tokens_used, tier=<span class="syn-string">"free"</span>):
+        bucket = <span class="syn-keyword">self</span>._get_bucket(user_id, tier)
+        bucket[<span class="syn-string">"tokens"</span>] -= tokens_used
+        bucket[<span class="syn-string">"request_timestamps"</span>].append(time.time())
+        bucket[<span class="syn-string">"total_tokens_used"</span>] += tokens_used
+
+    <span class="syn-keyword">def</span> get_usage(<span class="syn-keyword">self</span>, user_id):
+        <span class="syn-keyword">if</span> user_id <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.buckets:
+            <span class="syn-keyword">return</span> {<span class="syn-string">"error"</span>: <span class="syn-string">"User not found"</span>}
+        b = <span class="syn-keyword">self</span>.buckets[user_id]
+        <span class="syn-keyword">return</span> {
+            <span class="syn-string">"user_id"</span>: user_id,
+            <span class="syn-string">"tier"</span>: b[<span class="syn-string">"tier"</span>],
+            <span class="syn-string">"tokens_remaining"</span>: b[<span class="syn-string">"tokens"</span>],
+            <span class="syn-string">"capacity"</span>: b[<span class="syn-string">"capacity"</span>],
+            <span class="syn-string">"total_tokens_used"</span>: b[<span class="syn-string">"total_tokens_used"</span>],
+            <span class="syn-string">"utilization"</span>: round(b[<span class="syn-string">"total_tokens_used"</span>] / b[<span class="syn-string">"capacity"</span>], <span class="syn-number">4</span>) <span class="syn-keyword">if</span> b[<span class="syn-string">"capacity"</span>] <span class="syn-keyword">else</span> <span class="syn-number">0</span>,
+        }</code></pre><h3 id="step-5-cost-tracker">ステップ5：コストトラッカー</h3><p>すべての呼び出しをログし、累計を計算する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='class CostTracker:
+    def __init__(self, monthly_budget=1000.0):
+        self.logs = []
+        self.monthly_budget = monthly_budget
+        self.alerts = []
+
+    def log_call(self, model, input_tokens, output_tokens, cached_input_tokens=0, latency_ms=0, user_id="anonymous", cache_status="miss"):
+        cost = calculate_cost(model, input_tokens, output_tokens, cached_input_tokens)
+        entry = {
+            "timestamp": time.time(),
+            "model": model,
+            "input_tokens": input_tokens,
+            "output_tokens": output_tokens,
+            "cached_input_tokens": cached_input_tokens,
+            "latency_ms": latency_ms,
+            "cost": cost["total_cost"],
+            "user_id": user_id,
+            "cache_status": cache_status,
+        }
+        self.logs.append(entry)
+        self._check_budget()
+        return entry
+
+    def _check_budget(self):
+        total = self.total_cost()
+        pct = total / self.monthly_budget if self.monthly_budget &gt; 0 else 0
+        if pct &gt;= 0.95 and not any(a["level"] == "stop" for a in self.alerts):
+            self.alerts.append({"level": "stop", "message": f"Budget 95% consumed: ${total:.2f}/${self.monthly_budget:.2f}", "timestamp": time.time()})
+        elif pct &gt;= 0.85 and not any(a["level"] == "throttle" for a in self.alerts):
+            self.alerts.append({"level": "throttle", "message": f"Budget 85% consumed: ${total:.2f}/${self.monthly_budget:.2f}", "timestamp": time.time()})
+        elif pct &gt;= 0.70 and not any(a["level"] == "warning" for a in self.alerts):
+            self.alerts.append({"level": "warning", "message": f"Budget 70% consumed: ${total:.2f}/${self.monthly_budget:.2f}", "timestamp": time.time()})
+
+    def total_cost(self):
+        return round(sum(e["cost"] for e in self.logs), 6)
+
+    def cost_by_model(self):
+        by_model = {}
+        for e in self.logs:
+            m = e["model"]
+            if m not in by_model:
+                by_model[m] = {"calls": 0, "cost": 0, "input_tokens": 0, "output_tokens": 0}
+            by_model[m]["calls"] += 1
+            by_model[m]["cost"] = round(by_model[m]["cost"] + e["cost"], 6)
+            by_model[m]["input_tokens"] += e["input_tokens"]
+            by_model[m]["output_tokens"] += e["output_tokens"]
+        return by_model
+
+    def cache_savings(self):
+        cache_hits = [e for e in self.logs if e["cache_status"] == "hit"]
+        if not cache_hits:
+            return {"saved": 0, "cache_hits": 0}
+        saved = 0
+        for e in cache_hits:
+            full_cost = calculate_cost(e["model"], e["input_tokens"], e["output_tokens"])
+            saved += full_cost["total_cost"]
+        return {"saved": round(saved, 4), "cache_hits": len(cache_hits)}
+
+    def summary(self):
+        if not self.logs:
+            return {"total_calls": 0, "total_cost": 0}
+        total_latency = sum(e["latency_ms"] for e in self.logs)
+        cache_hits = sum(1 for e in self.logs if e["cache_status"] == "hit")
+        return {
+            "total_calls": len(self.logs),
+            "total_cost": self.total_cost(),
+            "avg_cost_per_call": round(self.total_cost() / len(self.logs), 6),
+            "avg_latency_ms": round(total_latency / len(self.logs), 1),
+            "cache_hit_rate": round(cache_hits / len(self.logs), 4),
+            "cost_by_model": self.cost_by_model(),
+            "cache_savings": self.cache_savings(),
+            "budget_remaining": round(self.monthly_budget - self.total_cost(), 2),
+            "budget_utilization": round(self.total_cost() / self.monthly_budget, 4) if self.monthly_budget &gt; 0 else 0,
+            "alerts": self.alerts,
+        }'>Copy</button><code><span class="syn-keyword">class</span> CostTracker:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, monthly_budget=<span class="syn-number">1000.0</span>):
+        <span class="syn-keyword">self</span>.logs = []
+        <span class="syn-keyword">self</span>.monthly_budget = monthly_budget
+        <span class="syn-keyword">self</span>.alerts = []
+
+    <span class="syn-keyword">def</span> log_call(<span class="syn-keyword">self</span>, model, input_tokens, output_tokens, cached_input_tokens=<span class="syn-number">0</span>, latency_ms=<span class="syn-number">0</span>, user_id=<span class="syn-string">"anonymous"</span>, cache_status=<span class="syn-string">"miss"</span>):
+        cost = calculate_cost(model, input_tokens, output_tokens, cached_input_tokens)
+        entry = {
+            <span class="syn-string">"timestamp"</span>: time.time(),
+            <span class="syn-string">"model"</span>: model,
+            <span class="syn-string">"input_tokens"</span>: input_tokens,
+            <span class="syn-string">"output_tokens"</span>: output_tokens,
+            <span class="syn-string">"cached_input_tokens"</span>: cached_input_tokens,
+            <span class="syn-string">"latency_ms"</span>: latency_ms,
+            <span class="syn-string">"cost"</span>: cost[<span class="syn-string">"total_cost"</span>],
+            <span class="syn-string">"user_id"</span>: user_id,
+            <span class="syn-string">"cache_status"</span>: cache_status,
+        }
+        <span class="syn-keyword">self</span>.logs.append(entry)
+        <span class="syn-keyword">self</span>._check_budget()
+        <span class="syn-keyword">return</span> entry
+
+    <span class="syn-keyword">def</span> _check_budget(<span class="syn-keyword">self</span>):
+        total = <span class="syn-keyword">self</span>.total_cost()
+        pct = total / <span class="syn-keyword">self</span>.monthly_budget <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.monthly_budget &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0</span>
+        <span class="syn-keyword">if</span> pct &gt;= <span class="syn-number">0.95</span> <span class="syn-keyword">and</span> <span class="syn-keyword">not</span> any(a[<span class="syn-string">"level"</span>] == <span class="syn-string">"stop"</span> <span class="syn-keyword">for</span> a <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.alerts):
+            <span class="syn-keyword">self</span>.alerts.append({<span class="syn-string">"level"</span>: <span class="syn-string">"stop"</span>, <span class="syn-string">"message"</span>: f<span class="syn-string">"Budget 95% consumed: ${total:.2f}/${self.monthly_budget:.2f}"</span>, <span class="syn-string">"timestamp"</span>: time.time()})
+        <span class="syn-keyword">elif</span> pct &gt;= <span class="syn-number">0.85</span> <span class="syn-keyword">and</span> <span class="syn-keyword">not</span> any(a[<span class="syn-string">"level"</span>] == <span class="syn-string">"throttle"</span> <span class="syn-keyword">for</span> a <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.alerts):
+            <span class="syn-keyword">self</span>.alerts.append({<span class="syn-string">"level"</span>: <span class="syn-string">"throttle"</span>, <span class="syn-string">"message"</span>: f<span class="syn-string">"Budget 85% consumed: ${total:.2f}/${self.monthly_budget:.2f}"</span>, <span class="syn-string">"timestamp"</span>: time.time()})
+        <span class="syn-keyword">elif</span> pct &gt;= <span class="syn-number">0.70</span> <span class="syn-keyword">and</span> <span class="syn-keyword">not</span> any(a[<span class="syn-string">"level"</span>] == <span class="syn-string">"warning"</span> <span class="syn-keyword">for</span> a <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.alerts):
+            <span class="syn-keyword">self</span>.alerts.append({<span class="syn-string">"level"</span>: <span class="syn-string">"warning"</span>, <span class="syn-string">"message"</span>: f<span class="syn-string">"Budget 70% consumed: ${total:.2f}/${self.monthly_budget:.2f}"</span>, <span class="syn-string">"timestamp"</span>: time.time()})
+
+    <span class="syn-keyword">def</span> total_cost(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">return</span> round(sum(e[<span class="syn-string">"cost"</span>] <span class="syn-keyword">for</span> e <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.logs), <span class="syn-number">6</span>)
+
+    <span class="syn-keyword">def</span> cost_by_model(<span class="syn-keyword">self</span>):
+        by_model = {}
+        <span class="syn-keyword">for</span> e <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.logs:
+            m = e[<span class="syn-string">"model"</span>]
+            <span class="syn-keyword">if</span> m <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> by_model:
+                by_model[m] = {<span class="syn-string">"calls"</span>: <span class="syn-number">0</span>, <span class="syn-string">"cost"</span>: <span class="syn-number">0</span>, <span class="syn-string">"input_tokens"</span>: <span class="syn-number">0</span>, <span class="syn-string">"output_tokens"</span>: <span class="syn-number">0</span>}
+            by_model[m][<span class="syn-string">"calls"</span>] += <span class="syn-number">1</span>
+            by_model[m][<span class="syn-string">"cost"</span>] = round(by_model[m][<span class="syn-string">"cost"</span>] + e[<span class="syn-string">"cost"</span>], <span class="syn-number">6</span>)
+            by_model[m][<span class="syn-string">"input_tokens"</span>] += e[<span class="syn-string">"input_tokens"</span>]
+            by_model[m][<span class="syn-string">"output_tokens"</span>] += e[<span class="syn-string">"output_tokens"</span>]
+        <span class="syn-keyword">return</span> by_model
+
+    <span class="syn-keyword">def</span> cache_savings(<span class="syn-keyword">self</span>):
+        cache_hits = [e <span class="syn-keyword">for</span> e <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.logs <span class="syn-keyword">if</span> e[<span class="syn-string">"cache_status"</span>] == <span class="syn-string">"hit"</span>]
+        <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> cache_hits:
+            <span class="syn-keyword">return</span> {<span class="syn-string">"saved"</span>: <span class="syn-number">0</span>, <span class="syn-string">"cache_hits"</span>: <span class="syn-number">0</span>}
+        saved = <span class="syn-number">0</span>
+        <span class="syn-keyword">for</span> e <span class="syn-keyword">in</span> cache_hits:
+            full_cost = calculate_cost(e[<span class="syn-string">"model"</span>], e[<span class="syn-string">"input_tokens"</span>], e[<span class="syn-string">"output_tokens"</span>])
+            saved += full_cost[<span class="syn-string">"total_cost"</span>]
+        <span class="syn-keyword">return</span> {<span class="syn-string">"saved"</span>: round(saved, <span class="syn-number">4</span>), <span class="syn-string">"cache_hits"</span>: len(cache_hits)}
+
+    <span class="syn-keyword">def</span> summary(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> <span class="syn-keyword">self</span>.logs:
+            <span class="syn-keyword">return</span> {<span class="syn-string">"total_calls"</span>: <span class="syn-number">0</span>, <span class="syn-string">"total_cost"</span>: <span class="syn-number">0</span>}
+        total_latency = sum(e[<span class="syn-string">"latency_ms"</span>] <span class="syn-keyword">for</span> e <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.logs)
+        cache_hits = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> e <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.logs <span class="syn-keyword">if</span> e[<span class="syn-string">"cache_status"</span>] == <span class="syn-string">"hit"</span>)
+        <span class="syn-keyword">return</span> {
+            <span class="syn-string">"total_calls"</span>: len(<span class="syn-keyword">self</span>.logs),
+            <span class="syn-string">"total_cost"</span>: <span class="syn-keyword">self</span>.total_cost(),
+            <span class="syn-string">"avg_cost_per_call"</span>: round(<span class="syn-keyword">self</span>.total_cost() / len(<span class="syn-keyword">self</span>.logs), <span class="syn-number">6</span>),
+            <span class="syn-string">"avg_latency_ms"</span>: round(total_latency / len(<span class="syn-keyword">self</span>.logs), <span class="syn-number">1</span>),
+            <span class="syn-string">"cache_hit_rate"</span>: round(cache_hits / len(<span class="syn-keyword">self</span>.logs), <span class="syn-number">4</span>),
+            <span class="syn-string">"cost_by_model"</span>: <span class="syn-keyword">self</span>.cost_by_model(),
+            <span class="syn-string">"cache_savings"</span>: <span class="syn-keyword">self</span>.cache_savings(),
+            <span class="syn-string">"budget_remaining"</span>: round(<span class="syn-keyword">self</span>.monthly_budget - <span class="syn-keyword">self</span>.total_cost(), <span class="syn-number">2</span>),
+            <span class="syn-string">"budget_utilization"</span>: round(<span class="syn-keyword">self</span>.total_cost() / <span class="syn-keyword">self</span>.monthly_budget, <span class="syn-number">4</span>) <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.monthly_budget &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0</span>,
+            <span class="syn-string">"alerts"</span>: <span class="syn-keyword">self</span>.alerts,
+        }</code></pre><h3 id="step-6-model-router">ステップ6：モデルルーター</h3><p>それを処理できる最も安価なモデルにクエリをルーティングする。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='SIMPLE_KEYWORDS = ["what time", "hours", "address", "phone", "price", "return policy", "hello", "hi", "thanks", "yes", "no"]
+COMPLEX_KEYWORDS = ["analyze", "compare", "explain why", "write code", "debug", "architect", "design", "trade-off", "evaluate"]
+
+
+def classify_complexity(query):
+    q = query.lower()
+    if len(q.split()) &lt;= 5 or any(kw in q for kw in SIMPLE_KEYWORDS):
+        return "simple"
+    if any(kw in q for kw in COMPLEX_KEYWORDS):
+        return "complex"
+    return "medium"
+
+
+def route_model(query, tier="pro"):
+    complexity = classify_complexity(query)
+    routing_table = {
+        "simple": {"free": "gpt-4.1-nano", "pro": "gpt-4o-mini", "enterprise": "gpt-4o-mini"},
+        "medium": {"free": "gpt-4o-mini", "pro": "claude-sonnet-4", "enterprise": "claude-sonnet-4"},
+        "complex": {"free": "gpt-4o-mini", "pro": "gpt-4o", "enterprise": "claude-opus-4"},
+    }
+    model = routing_table[complexity].get(tier, "gpt-4o-mini")
+    return {"query": query, "complexity": complexity, "model": model, "tier": tier}'>Copy</button><code>SIMPLE_KEYWORDS = [<span class="syn-string">"what time"</span>, <span class="syn-string">"hours"</span>, <span class="syn-string">"address"</span>, <span class="syn-string">"phone"</span>, <span class="syn-string">"price"</span>, <span class="syn-string">"return policy"</span>, <span class="syn-string">"hello"</span>, <span class="syn-string">"hi"</span>, <span class="syn-string">"thanks"</span>, <span class="syn-string">"yes"</span>, <span class="syn-string">"no"</span>]
+COMPLEX_KEYWORDS = [<span class="syn-string">"analyze"</span>, <span class="syn-string">"compare"</span>, <span class="syn-string">"explain why"</span>, <span class="syn-string">"write code"</span>, <span class="syn-string">"debug"</span>, <span class="syn-string">"architect"</span>, <span class="syn-string">"design"</span>, <span class="syn-string">"trade-off"</span>, <span class="syn-string">"evaluate"</span>]
+
+
+<span class="syn-keyword">def</span> classify_complexity(query):
+    q = query.lower()
+    <span class="syn-keyword">if</span> len(q.split()) &lt;= <span class="syn-number">5</span> <span class="syn-keyword">or</span> any(kw <span class="syn-keyword">in</span> q <span class="syn-keyword">for</span> kw <span class="syn-keyword">in</span> SIMPLE_KEYWORDS):
+        <span class="syn-keyword">return</span> <span class="syn-string">"simple"</span>
+    <span class="syn-keyword">if</span> any(kw <span class="syn-keyword">in</span> q <span class="syn-keyword">for</span> kw <span class="syn-keyword">in</span> COMPLEX_KEYWORDS):
+        <span class="syn-keyword">return</span> <span class="syn-string">"complex"</span>
+    <span class="syn-keyword">return</span> <span class="syn-string">"medium"</span>
+
+
+<span class="syn-keyword">def</span> route_model(query, tier=<span class="syn-string">"pro"</span>):
+    complexity = classify_complexity(query)
+    routing_table = {
+        <span class="syn-string">"simple"</span>: {<span class="syn-string">"free"</span>: <span class="syn-string">"gpt-4.1-nano"</span>, <span class="syn-string">"pro"</span>: <span class="syn-string">"gpt-4o-mini"</span>, <span class="syn-string">"enterprise"</span>: <span class="syn-string">"gpt-4o-mini"</span>},
+        <span class="syn-string">"medium"</span>: {<span class="syn-string">"free"</span>: <span class="syn-string">"gpt-4o-mini"</span>, <span class="syn-string">"pro"</span>: <span class="syn-string">"claude-sonnet-4"</span>, <span class="syn-string">"enterprise"</span>: <span class="syn-string">"claude-sonnet-4"</span>},
+        <span class="syn-string">"complex"</span>: {<span class="syn-string">"free"</span>: <span class="syn-string">"gpt-4o-mini"</span>, <span class="syn-string">"pro"</span>: <span class="syn-string">"gpt-4o"</span>, <span class="syn-string">"enterprise"</span>: <span class="syn-string">"claude-opus-4"</span>},
+    }
+    model = routing_table[complexity].get(tier, <span class="syn-string">"gpt-4o-mini"</span>)
+    <span class="syn-keyword">return</span> {<span class="syn-string">"query"</span>: query, <span class="syn-string">"complexity"</span>: complexity, <span class="syn-string">"model"</span>: model, <span class="syn-string">"tier"</span>: tier}</code></pre><h3 id="step-7-run-the-demo">ステップ7：デモを実行</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def simulate_llm_call(model, query):
+    input_tokens = len(query.split()) * 4 + 500
+    output_tokens = 150 + (len(query.split()) * 2)
+    latency = 200 + (output_tokens * 2)
+    return {
+        &quot;model&quot;: model,
+        &quot;response&quot;: f&quot;[Simulated {model} response to: {query[:50]}...]&quot;,
+        &quot;input_tokens&quot;: input_tokens,
+        &quot;output_tokens&quot;: output_tokens,
+        &quot;latency_ms&quot;: latency,
+    }
+
+
+def run_demo():
+    print(&quot;=&quot; * 60)
+    print(&quot;  Caching, Rate Limiting &amp; Cost Optimization Demo&quot;)
+    print(&quot;=&quot; * 60)
+
+    print(&quot;\n--- Model Pricing ---&quot;)
+    for model, pricing in list(MODEL_PRICING.items())[:6]:
+        cost_1k = calculate_cost(model, 1000, 500)
+        print(f&quot;  {model}: ${cost_1k['total_cost']:.6f} per 1K in + 500 out&quot;)
+
+    print(&quot;\n--- Cost Comparison: 100K Requests ---&quot;)
+    for model in [&quot;gpt-4o&quot;, &quot;gpt-4o-mini&quot;, &quot;claude-sonnet-4&quot;, &quot;claude-haiku-3.5&quot;]:
+        cost = calculate_cost(model, 1000 * 100_000, 500 * 100_000)
+        print(f&quot;  {model}: ${cost['total_cost']:.2f}&quot;)
+
+    print(&quot;\n--- Anthropic Cache Savings ---&quot;)
+    no_cache = calculate_cost(&quot;claude-sonnet-4&quot;, 2000, 500, 0)
+    with_cache = calculate_cost(&quot;claude-sonnet-4&quot;, 2000, 500, 1500)
+    saving = no_cache[&quot;total_cost&quot;] - with_cache[&quot;total_cost&quot;]
+    print(f&quot;  Without cache: ${no_cache['total_cost']:.6f}&quot;)
+    print(f&quot;  With 1500 cached tokens: ${with_cache['total_cost']:.6f}&quot;)
+    print(f&quot;  Savings per call: ${saving:.6f} ({saving/no_cache['total_cost']*100:.1f}%)&quot;)
+
+    exact_cache = ExactCache(max_size=100, ttl_seconds=300)
+    semantic_cache = SemanticCache(similarity_threshold=0.75, max_size=100)
+    rate_limiter = TokenBucketRateLimiter()
+    tracker = CostTracker(monthly_budget=100.0)
+
+    print(&quot;\n--- Exact Cache ---&quot;)
+    messages_1 = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: &quot;What is the return policy?&quot;}]
+    result = exact_cache.get(&quot;gpt-4o-mini&quot;, messages_1, 0.0)
+    print(f&quot;  First lookup: {'HIT' if result else 'MISS'}&quot;)
+    exact_cache.put(&quot;gpt-4o-mini&quot;, messages_1, 0.0, &quot;You can return items within 30 days.&quot;)
+    result = exact_cache.get(&quot;gpt-4o-mini&quot;, messages_1, 0.0)
+    print(f&quot;  Second lookup: {'HIT' if result else 'MISS'} -&gt; {result}&quot;)
+    result = exact_cache.get(&quot;gpt-4o-mini&quot;, messages_1, 0.7)
+    print(f&quot;  With temp=0.7: {'HIT' if result else 'MISS (non-deterministic, skip cache)'}&quot;)
+    print(f&quot;  Stats: {exact_cache.stats()}&quot;)
+
+    print(&quot;\n--- Semantic Cache ---&quot;)
+    test_queries = [
+        (&quot;What is the return policy?&quot;, &quot;Items can be returned within 30 days with receipt.&quot;),
+        (&quot;How do I return an item?&quot;, None),
+        (&quot;What are your store hours?&quot;, &quot;We are open 9am-9pm Monday through Saturday.&quot;),
+        (&quot;When does the store open?&quot;, None),
+        (&quot;Tell me about quantum computing&quot;, &quot;Quantum computers use qubits...&quot;),
+        (&quot;Explain quantum mechanics&quot;, None),
+    ]
+    for query, response in test_queries:
+        cached = semantic_cache.get(query)
+        if cached:
+            print(f&quot;  '{query[:40]}' -&gt; CACHE HIT (sim={cached['similarity']}, original='{cached['original_query'][:40]}')&quot;)
+        elif response:
+            semantic_cache.put(query, response)
+            print(f&quot;  '{query[:40]}' -&gt; MISS (stored)&quot;)
+        else:
+            print(f&quot;  '{query[:40]}' -&gt; MISS (no match)&quot;)
+    print(f&quot;  Stats: {semantic_cache.stats()}&quot;)
+
+    print(&quot;\n--- Rate Limiting ---&quot;)
+    for i in range(12):
+        check = rate_limiter.check(&quot;user_1&quot;, 1000, &quot;free&quot;)
+        if check[&quot;allowed&quot;]:
+            rate_limiter.consume(&quot;user_1&quot;, 1000, &quot;free&quot;)
+        status = &quot;OK&quot; if check[&quot;allowed&quot;] else f&quot;BLOCKED ({check['reason']})&quot;
+        if i &lt; 5 or not check[&quot;allowed&quot;]:
+            print(f&quot;  Request {i+1}: {status}&quot;)
+    print(f&quot;  Usage: {rate_limiter.get_usage('user_1')}&quot;)
+
+    print(&quot;\n--- Model Routing ---&quot;)
+    routing_queries = [
+        &quot;What time do you close?&quot;,
+        &quot;Summarize this quarterly earnings report&quot;,
+        &quot;Analyze the trade-offs between microservices and monoliths&quot;,
+        &quot;Hello&quot;,
+        &quot;Write code for a binary search tree with deletion&quot;,
+    ]
+    for q in routing_queries:
+        route = route_model(q, &quot;pro&quot;)
+        print(f&quot;  '{q[:50]}' -&gt; {route['model']} ({route['complexity']})&quot;)
+
+    print(&quot;\n--- Full Pipeline: Before vs After Optimization ---&quot;)
+    queries = [
+        &quot;What is the return policy?&quot;,
+        &quot;How do I return something?&quot;,
+        &quot;What are your hours?&quot;,
+        &quot;When do you open?&quot;,
+        &quot;Explain the difference between TCP and UDP&quot;,
+        &quot;Compare TCP vs UDP protocols&quot;,
+        &quot;Hello&quot;,
+        &quot;What is your phone number?&quot;,
+        &quot;Write a Python function to sort a list&quot;,
+        &quot;Analyze the pros and cons of serverless architecture&quot;,
+    ]
+
+    print(&quot;\n  [Before: no caching, single model (gpt-4o)]&quot;)
+    tracker_before = CostTracker(monthly_budget=1000.0)
+    for q in queries:
+        result = simulate_llm_call(&quot;gpt-4o&quot;, q)
+        tracker_before.log_call(&quot;gpt-4o&quot;, result[&quot;input_tokens&quot;], result[&quot;output_tokens&quot;], latency_ms=result[&quot;latency_ms&quot;], cache_status=&quot;miss&quot;)
+    before = tracker_before.summary()
+    print(f&quot;  Total cost: ${before['total_cost']:.6f}&quot;)
+    print(f&quot;  Avg cost/call: ${before['avg_cost_per_call']:.6f}&quot;)
+    print(f&quot;  Avg latency: {before['avg_latency_ms']}ms&quot;)
+
+    print(&quot;\n  [After: caching + routing + rate limiting]&quot;)
+    exact_c = ExactCache()
+    semantic_c = SemanticCache(similarity_threshold=0.75)
+    tracker_after = CostTracker(monthly_budget=1000.0)
+
+    for q in queries:
+        messages = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: q}]
+        cached = exact_c.get(&quot;gpt-4o&quot;, messages, 0.0)
+        if cached:
+            tracker_after.log_call(&quot;gpt-4o-mini&quot;, 0, 0, latency_ms=5, cache_status=&quot;hit&quot;)
+            continue
+        sem_cached = semantic_c.get(q)
+        if sem_cached:
+            tracker_after.log_call(&quot;gpt-4o-mini&quot;, 0, 0, latency_ms=15, cache_status=&quot;hit&quot;)
+            continue
+        route = route_model(q)
+        result = simulate_llm_call(route[&quot;model&quot;], q)
+        tracker_after.log_call(route[&quot;model&quot;], result[&quot;input_tokens&quot;], result[&quot;output_tokens&quot;], latency_ms=result[&quot;latency_ms&quot;], cache_status=&quot;miss&quot;)
+        exact_c.put(route[&quot;model&quot;], messages, 0.0, result[&quot;response&quot;])
+        semantic_c.put(q, result[&quot;response&quot;])
+
+    after = tracker_after.summary()
+    print(f&quot;  Total cost: ${after['total_cost']:.6f}&quot;)
+    print(f&quot;  Avg cost/call: ${after['avg_cost_per_call']:.6f}&quot;)
+    print(f&quot;  Avg latency: {after['avg_latency_ms']}ms&quot;)
+    print(f&quot;  Cache hit rate: {after['cache_hit_rate']:.0%}&quot;)
+
+    if before[&quot;total_cost&quot;] &gt; 0:
+        savings_pct = (1 - after[&quot;total_cost&quot;] / before[&quot;total_cost&quot;]) * 100
+        print(f&quot;\n  SAVINGS: {savings_pct:.1f}% cost reduction&quot;)
+        print(f&quot;  Latency improvement: {(1 - after['avg_latency_ms'] / before['avg_latency_ms']) * 100:.1f}% faster&quot;)
+
+    print(&quot;\n--- Budget Alerts Demo ---&quot;)
+    alert_tracker = CostTracker(monthly_budget=0.01)
+    for i in range(5):
+        alert_tracker.log_call(&quot;gpt-4o&quot;, 5000, 2000, latency_ms=500)
+    print(f&quot;  Total spent: ${alert_tracker.total_cost():.6f} / ${alert_tracker.monthly_budget}&quot;)
+    for alert in alert_tracker.alerts:
+        print(f&quot;  ALERT [{alert['level'].upper()}]: {alert['message']}&quot;)
+
+    print(&quot;\n--- Cost Breakdown by Model ---&quot;)
+    multi_tracker = CostTracker(monthly_budget=500.0)
+    for _ in range(50):
+        multi_tracker.log_call(&quot;gpt-4o-mini&quot;, 800, 200, latency_ms=150)
+    for _ in range(30):
+        multi_tracker.log_call(&quot;claude-sonnet-4&quot;, 1500, 500, latency_ms=400)
+    for _ in range(10):
+        multi_tracker.log_call(&quot;gpt-4o&quot;, 2000, 800, latency_ms=600)
+    for _ in range(10):
+        multi_tracker.log_call(&quot;claude-opus-4&quot;, 3000, 1000, latency_ms=1200)
+    breakdown = multi_tracker.cost_by_model()
+    for model, data in sorted(breakdown.items(), key=lambda x: x[1][&quot;cost&quot;], reverse=True):
+        print(f&quot;  {model}: {data['calls']} calls, ${data['cost']:.6f}, {data['input_tokens']:,} in / {data['output_tokens']:,} out&quot;)
+    print(f&quot;  Total: ${multi_tracker.total_cost():.6f}&quot;)
+
+    print(&quot;\n&quot; + &quot;=&quot; * 60)
+    print(&quot;  Demo complete.&quot;)
+    print(&quot;=&quot; * 60)
+
+
+if __name__ == &quot;__main__&quot;:
+    run_demo()">Copy</button><code><span class="syn-keyword">def</span> simulate_llm_call(model, query):
+    input_tokens = len(query.split()) * <span class="syn-number">4</span> + <span class="syn-number">500</span>
+    output_tokens = <span class="syn-number">150</span> + (len(query.split()) * <span class="syn-number">2</span>)
+    latency = <span class="syn-number">200</span> + (output_tokens * <span class="syn-number">2</span>)
+    <span class="syn-keyword">return</span> {
+        <span class="syn-string">"model"</span>: model,
+        <span class="syn-string">"response"</span>: f<span class="syn-string">"[Simulated {model} response to: {query[:50]}...]"</span>,
+        <span class="syn-string">"input_tokens"</span>: input_tokens,
+        <span class="syn-string">"output_tokens"</span>: output_tokens,
+        <span class="syn-string">"latency_ms"</span>: latency,
+    }
+
+
+<span class="syn-keyword">def</span> run_demo():
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">60</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"  Caching, Rate Limiting &amp; Cost Optimization Demo"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">60</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n--- Model Pricing ---"</span>)
+    <span class="syn-keyword">for</span> model, pricing <span class="syn-keyword">in</span> list(MODEL_PRICING.items())[:<span class="syn-number">6</span>]:
+        cost_1k = calculate_cost(model, <span class="syn-number">1000</span>, <span class="syn-number">500</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  {model}: ${cost_1k['total_cost']:.6f} per 1K in + 500 out"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n--- Cost Comparison: 100K Requests ---"</span>)
+    <span class="syn-keyword">for</span> model <span class="syn-keyword">in</span> [<span class="syn-string">"gpt-4o"</span>, <span class="syn-string">"gpt-4o-mini"</span>, <span class="syn-string">"claude-sonnet-4"</span>, <span class="syn-string">"claude-haiku-3.5"</span>]:
+        cost = calculate_cost(model, <span class="syn-number">1000</span> * 100_000, <span class="syn-number">500</span> * 100_000)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  {model}: ${cost['total_cost']:.2f}"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n--- Anthropic Cache Savings ---"</span>)
+    no_cache = calculate_cost(<span class="syn-string">"claude-sonnet-4"</span>, <span class="syn-number">2000</span>, <span class="syn-number">500</span>, <span class="syn-number">0</span>)
+    with_cache = calculate_cost(<span class="syn-string">"claude-sonnet-4"</span>, <span class="syn-number">2000</span>, <span class="syn-number">500</span>, <span class="syn-number">1500</span>)
+    saving = no_cache[<span class="syn-string">"total_cost"</span>] - with_cache[<span class="syn-string">"total_cost"</span>]
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Without cache: ${no_cache['total_cost']:.6f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  With 1500 cached tokens: ${with_cache['total_cost']:.6f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Savings per call: ${saving:.6f} ({saving/no_cache['total_cost']*100:.1f}%)"</span>)
+
+    exact_cache = ExactCache(max_size=<span class="syn-number">100</span>, ttl_seconds=<span class="syn-number">300</span>)
+    semantic_cache = SemanticCache(similarity_threshold=<span class="syn-number">0.75</span>, max_size=<span class="syn-number">100</span>)
+    rate_limiter = TokenBucketRateLimiter()
+    tracker = CostTracker(monthly_budget=<span class="syn-number">100.0</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n--- Exact Cache ---"</span>)
+    messages_1 = [{<span class="syn-string">"role"</span>: <span class="syn-string">"user"</span>, <span class="syn-string">"content"</span>: <span class="syn-string">"What is the return policy?"</span>}]
+    result = exact_cache.get(<span class="syn-string">"gpt-4o-mini"</span>, messages_1, <span class="syn-number">0.0</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  First lookup: {'HIT' if result else 'MISS'}"</span>)
+    exact_cache.put(<span class="syn-string">"gpt-4o-mini"</span>, messages_1, <span class="syn-number">0.0</span>, <span class="syn-string">"You can return items within 30 days."</span>)
+    result = exact_cache.get(<span class="syn-string">"gpt-4o-mini"</span>, messages_1, <span class="syn-number">0.0</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Second lookup: {'HIT' if result else 'MISS'} -&gt; {result}"</span>)
+    result = exact_cache.get(<span class="syn-string">"gpt-4o-mini"</span>, messages_1, <span class="syn-number">0.7</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  With temp=0.7: {'HIT' if result else 'MISS (non-deterministic, skip cache)'}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Stats: {exact_cache.stats()}"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n--- Semantic Cache ---"</span>)
+    test_queries = [
+        (<span class="syn-string">"What is the return policy?"</span>, <span class="syn-string">"Items can be returned within 30 days with receipt."</span>),
+        (<span class="syn-string">"How do I return an item?"</span>, <span class="syn-keyword">None</span>),
+        (<span class="syn-string">"What are your store hours?"</span>, <span class="syn-string">"We are open 9am-9pm Monday through Saturday."</span>),
+        (<span class="syn-string">"When does the store open?"</span>, <span class="syn-keyword">None</span>),
+        (<span class="syn-string">"Tell me about quantum computing"</span>, <span class="syn-string">"Quantum computers use qubits..."</span>),
+        (<span class="syn-string">"Explain quantum mechanics"</span>, <span class="syn-keyword">None</span>),
+    ]
+    <span class="syn-keyword">for</span> query, response <span class="syn-keyword">in</span> test_queries:
+        cached = semantic_cache.get(query)
+        <span class="syn-keyword">if</span> cached:
+            <span class="syn-keyword">print</span>(f<span class="syn-string">"  '{query[:40]}' -&gt; CACHE HIT (sim={cached['similarity']}, original='{cached['original_query'][:40]}')"</span>)
+        <span class="syn-keyword">elif</span> response:
+            semantic_cache.put(query, response)
+            <span class="syn-keyword">print</span>(f<span class="syn-string">"  '{query[:40]}' -&gt; MISS (stored)"</span>)
+        <span class="syn-keyword">else</span>:
+            <span class="syn-keyword">print</span>(f<span class="syn-string">"  '{query[:40]}' -&gt; MISS (no match)"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Stats: {semantic_cache.stats()}"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n--- Rate Limiting ---"</span>)
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-number">12</span>):
+        check = rate_limiter.check(<span class="syn-string">"user_1"</span>, <span class="syn-number">1000</span>, <span class="syn-string">"free"</span>)
+        <span class="syn-keyword">if</span> check[<span class="syn-string">"allowed"</span>]:
+            rate_limiter.consume(<span class="syn-string">"user_1"</span>, <span class="syn-number">1000</span>, <span class="syn-string">"free"</span>)
+        status = <span class="syn-string">"OK"</span> <span class="syn-keyword">if</span> check[<span class="syn-string">"allowed"</span>] <span class="syn-keyword">else</span> f<span class="syn-string">"BLOCKED ({check['reason']})"</span>
+        <span class="syn-keyword">if</span> i &lt; <span class="syn-number">5</span> <span class="syn-keyword">or</span> <span class="syn-keyword">not</span> check[<span class="syn-string">"allowed"</span>]:
+            <span class="syn-keyword">print</span>(f<span class="syn-string">"  Request {i+1}: {status}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Usage: {rate_limiter.get_usage('user_1')}"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n--- Model Routing ---"</span>)
+    routing_queries = [
+        <span class="syn-string">"What time do you close?"</span>,
+        <span class="syn-string">"Summarize this quarterly earnings report"</span>,
+        <span class="syn-string">"Analyze the trade-offs between microservices and monoliths"</span>,
+        <span class="syn-string">"Hello"</span>,
+        <span class="syn-string">"Write code for a binary search tree with deletion"</span>,
+    ]
+    <span class="syn-keyword">for</span> q <span class="syn-keyword">in</span> routing_queries:
+        route = route_model(q, <span class="syn-string">"pro"</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  '{q[:50]}' -&gt; {route['model']} ({route['complexity']})"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n--- Full Pipeline: Before vs After Optimization ---"</span>)
+    queries = [
+        <span class="syn-string">"What is the return policy?"</span>,
+        <span class="syn-string">"How do I return something?"</span>,
+        <span class="syn-string">"What are your hours?"</span>,
+        <span class="syn-string">"When do you open?"</span>,
+        <span class="syn-string">"Explain the difference between TCP and UDP"</span>,
+        <span class="syn-string">"Compare TCP vs UDP protocols"</span>,
+        <span class="syn-string">"Hello"</span>,
+        <span class="syn-string">"What is your phone number?"</span>,
+        <span class="syn-string">"Write a Python function to sort a list"</span>,
+        <span class="syn-string">"Analyze the pros and cons of serverless architecture"</span>,
+    ]
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n  [Before: no caching, single model (gpt-4o)]"</span>)
+    tracker_before = CostTracker(monthly_budget=<span class="syn-number">1000.0</span>)
+    <span class="syn-keyword">for</span> q <span class="syn-keyword">in</span> queries:
+        result = simulate_llm_call(<span class="syn-string">"gpt-4o"</span>, q)
+        tracker_before.log_call(<span class="syn-string">"gpt-4o"</span>, result[<span class="syn-string">"input_tokens"</span>], result[<span class="syn-string">"output_tokens"</span>], latency_ms=result[<span class="syn-string">"latency_ms"</span>], cache_status=<span class="syn-string">"miss"</span>)
+    before = tracker_before.summary()
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Total cost: ${before['total_cost']:.6f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Avg cost/call: ${before['avg_cost_per_call']:.6f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Avg latency: {before['avg_latency_ms']}ms"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n  [After: caching + routing + rate limiting]"</span>)
+    exact_c = ExactCache()
+    semantic_c = SemanticCache(similarity_threshold=<span class="syn-number">0.75</span>)
+    tracker_after = CostTracker(monthly_budget=<span class="syn-number">1000.0</span>)
+
+    <span class="syn-keyword">for</span> q <span class="syn-keyword">in</span> queries:
+        messages = [{<span class="syn-string">"role"</span>: <span class="syn-string">"user"</span>, <span class="syn-string">"content"</span>: q}]
+        cached = exact_c.get(<span class="syn-string">"gpt-4o"</span>, messages, <span class="syn-number">0.0</span>)
+        <span class="syn-keyword">if</span> cached:
+            tracker_after.log_call(<span class="syn-string">"gpt-4o-mini"</span>, <span class="syn-number">0</span>, <span class="syn-number">0</span>, latency_ms=<span class="syn-number">5</span>, cache_status=<span class="syn-string">"hit"</span>)
+            <span class="syn-keyword">continue</span>
+        sem_cached = semantic_c.get(q)
+        <span class="syn-keyword">if</span> sem_cached:
+            tracker_after.log_call(<span class="syn-string">"gpt-4o-mini"</span>, <span class="syn-number">0</span>, <span class="syn-number">0</span>, latency_ms=<span class="syn-number">15</span>, cache_status=<span class="syn-string">"hit"</span>)
+            <span class="syn-keyword">continue</span>
+        route = route_model(q)
+        result = simulate_llm_call(route[<span class="syn-string">"model"</span>], q)
+        tracker_after.log_call(route[<span class="syn-string">"model"</span>], result[<span class="syn-string">"input_tokens"</span>], result[<span class="syn-string">"output_tokens"</span>], latency_ms=result[<span class="syn-string">"latency_ms"</span>], cache_status=<span class="syn-string">"miss"</span>)
+        exact_c.put(route[<span class="syn-string">"model"</span>], messages, <span class="syn-number">0.0</span>, result[<span class="syn-string">"response"</span>])
+        semantic_c.put(q, result[<span class="syn-string">"response"</span>])
+
+    after = tracker_after.summary()
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Total cost: ${after['total_cost']:.6f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Avg cost/call: ${after['avg_cost_per_call']:.6f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Avg latency: {after['avg_latency_ms']}ms"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Cache hit rate: {after['cache_hit_rate']:.0%}"</span>)
+
+    <span class="syn-keyword">if</span> before[<span class="syn-string">"total_cost"</span>] &gt; <span class="syn-number">0</span>:
+        savings_pct = (<span class="syn-number">1</span> - after[<span class="syn-string">"total_cost"</span>] / before[<span class="syn-string">"total_cost"</span>]) * <span class="syn-number">100</span>
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"\n  SAVINGS: {savings_pct:.1f}% cost reduction"</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  Latency improvement: {(1 - after['avg_latency_ms'] / before['avg_latency_ms']) * 100:.1f}% faster"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n--- Budget Alerts Demo ---"</span>)
+    alert_tracker = CostTracker(monthly_budget=<span class="syn-number">0.01</span>)
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-number">5</span>):
+        alert_tracker.log_call(<span class="syn-string">"gpt-4o"</span>, <span class="syn-number">5000</span>, <span class="syn-number">2000</span>, latency_ms=<span class="syn-number">500</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Total spent: ${alert_tracker.total_cost():.6f} / ${alert_tracker.monthly_budget}"</span>)
+    <span class="syn-keyword">for</span> alert <span class="syn-keyword">in</span> alert_tracker.alerts:
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  ALERT [{alert['level'].upper()}]: {alert['message']}"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n--- Cost Breakdown by Model ---"</span>)
+    multi_tracker = CostTracker(monthly_budget=<span class="syn-number">500.0</span>)
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(<span class="syn-number">50</span>):
+        multi_tracker.log_call(<span class="syn-string">"gpt-4o-mini"</span>, <span class="syn-number">800</span>, <span class="syn-number">200</span>, latency_ms=<span class="syn-number">150</span>)
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(<span class="syn-number">30</span>):
+        multi_tracker.log_call(<span class="syn-string">"claude-sonnet-4"</span>, <span class="syn-number">1500</span>, <span class="syn-number">500</span>, latency_ms=<span class="syn-number">400</span>)
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(<span class="syn-number">10</span>):
+        multi_tracker.log_call(<span class="syn-string">"gpt-4o"</span>, <span class="syn-number">2000</span>, <span class="syn-number">800</span>, latency_ms=<span class="syn-number">600</span>)
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(<span class="syn-number">10</span>):
+        multi_tracker.log_call(<span class="syn-string">"claude-opus-4"</span>, <span class="syn-number">3000</span>, <span class="syn-number">1000</span>, latency_ms=<span class="syn-number">1200</span>)
+    breakdown = multi_tracker.cost_by_model()
+    <span class="syn-keyword">for</span> model, data <span class="syn-keyword">in</span> sorted(breakdown.items(), key=<span class="syn-keyword">lambda</span> x: x[<span class="syn-number">1</span>][<span class="syn-string">"cost"</span>], reverse=<span class="syn-keyword">True</span>):
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  {model}: {data['calls']} calls, ${data['cost']:.6f}, {data['input_tokens']:,} in / {data['output_tokens']:,} out"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Total: ${multi_tracker.total_cost():.6f}"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n"</span> + <span class="syn-string">"="</span> * <span class="syn-number">60</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"  Demo complete."</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">60</span>)
+
+
+<span class="syn-keyword">if</span> __name__ == <span class="syn-string">"__main__"</span>:
+    run_demo()</code></pre><h2 id="use-it" class=" section-use">It を使う</h2><h3 id="anthropic-prompt-caching">Anthropicのプロンプトキャッシング</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='# import anthropic
+#
+# client = anthropic.Anthropic()
+#
+# response = client.messages.create(
+#     model="claude-sonnet-5",
+#     max_tokens=1024,
+#     system=[
+#         {
+#             "type": "text",
+#             "text": "You are a helpful customer support agent for Acme Corp...",
+#             "cache_control": {"type": "ephemeral"},
+#         }
+#     ],
+#     messages=[{"role": "user", "content": "What is the return policy?"}],
+# )
+#
+# print(f"Input tokens: {response.usage.input_tokens}")
+# print(f"Cache creation tokens: {response.usage.cache_creation_input_tokens}")
+# print(f"Cache read tokens: {response.usage.cache_read_input_tokens}")'>Copy</button><code><span class="syn-comment"># import anthropic</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># client = anthropic.Anthropic()</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># response = client.messages.create(</span>
+<span class="syn-comment">#     model="claude-sonnet-5",</span>
+<span class="syn-comment">#     max_tokens=1024,</span>
+<span class="syn-comment">#     system=[</span>
+<span class="syn-comment">#         {</span>
+<span class="syn-comment">#             "type": "text",</span>
+<span class="syn-comment">#             "text": "You are a helpful customer support agent for Acme Corp...",</span>
+<span class="syn-comment">#             "cache_control": {"type": "ephemeral"},</span>
+<span class="syn-comment">#         }</span>
+<span class="syn-comment">#     ],</span>
+<span class="syn-comment">#     messages=[{"role": "user", "content": "What is the return policy?"}],</span>
+<span class="syn-comment"># )</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># print(f"Input tokens: {response.usage.input_tokens}")</span>
+<span class="syn-comment"># print(f"Cache creation tokens: {response.usage.cache_creation_input_tokens}")</span>
+<span class="syn-comment"># print(f"Cache read tokens: {response.usage.cache_read_input_tokens}")</span></code></pre><p>最初の呼び出しはキャッシュに書き込みます（25%のプレミアム）。同じシステムプロンプトのプレフィックスを使う以降の呼び出しはキャッシュから読みます（90%の割引）。キャッシュの有効期限は5分で、ヒットするたびにタイマーがリセットされます。</p><h3 id="openai-automatic-caching">OpenAI Automatic Caching</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='# from openai import OpenAI
+#
+# client = OpenAI()
+#
+# response = client.chat.completions.create(
+#     model="gpt-4o",
+#     messages=[
+#         {"role": "system", "content": "You are a helpful customer support agent..."},
+#         {"role": "user", "content": "What is the return policy?"},
+#     ],
+# )
+#
+# print(f"Prompt tokens: {response.usage.prompt_tokens}")
+# print(f"Cached tokens: {response.usage.prompt_tokens_details.cached_tokens}")
+# print(f"Completion tokens: {response.usage.completion_tokens}")'>Copy</button><code><span class="syn-comment"># from openai import OpenAI</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># client = OpenAI()</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># response = client.chat.completions.create(</span>
+<span class="syn-comment">#     model="gpt-4o",</span>
+<span class="syn-comment">#     messages=[</span>
+<span class="syn-comment">#         {"role": "system", "content": "You are a helpful customer support agent..."},</span>
+<span class="syn-comment">#         {"role": "user", "content": "What is the return policy?"},</span>
+<span class="syn-comment">#     ],</span>
+<span class="syn-comment"># )</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># print(f"Prompt tokens: {response.usage.prompt_tokens}")</span>
+<span class="syn-comment"># print(f"Cached tokens: {response.usage.prompt_tokens_details.cached_tokens}")</span>
+<span class="syn-comment"># print(f"Completion tokens: {response.usage.completion_tokens}")</span></code></pre><p>OpenAI は自動的にキャッシュします。1,024 トークン以上の任意のプロンプトプレフィックスが最近のリクエストと一致すると、50% の割引が適用されます。コード変更は不要です。動作していることを確認するには、<code>prompt_tokens_details.cached_tokens</code> をレスポンスで確認してください。</p><h3 id="openai-batch-api">OpenAI Batch API</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='# import json
+# from openai import OpenAI
+#
+# client = OpenAI()
+#
+# requests = []
+# for i, query in enumerate(queries):
+#     requests.append({
+#         "custom_id": f"request-{i}",
+#         "method": "POST",
+#         "url": "/v1/chat/completions",
+#         "body": {
+#             "model": "gpt-4o-mini",
+#             "messages": [{"role": "user", "content": query}],
+#         },
+#     })
+#
+# with open("batch_input.jsonl", "w") as f:
+#     for r in requests:
+#         f.write(json.dumps(r) + "\n")
+#
+# batch_file = client.files.create(file=open("batch_input.jsonl", "rb"), purpose="batch")
+# batch = client.batches.create(input_file_id=batch_file.id, endpoint="/v1/chat/completions", completion_window="24h")
+# print(f"Batch ID: {batch.id}, Status: {batch.status}")'>Copy</button><code><span class="syn-comment"># import json</span>
+<span class="syn-comment"># from openai import OpenAI</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># client = OpenAI()</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># requests = []</span>
+<span class="syn-comment"># for i, query in enumerate(queries):</span>
+<span class="syn-comment">#     requests.append({</span>
+<span class="syn-comment">#         "custom_id": f"request-{i}",</span>
+<span class="syn-comment">#         "method": "POST",</span>
+<span class="syn-comment">#         "url": "/v1/chat/completions",</span>
+<span class="syn-comment">#         "body": {</span>
+<span class="syn-comment">#             "model": "gpt-4o-mini",</span>
+<span class="syn-comment">#             "messages": [{"role": "user", "content": query}],</span>
+<span class="syn-comment">#         },</span>
+<span class="syn-comment">#     })</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># with open("batch_input.jsonl", "w") as f:</span>
+<span class="syn-comment">#     for r in requests:</span>
+<span class="syn-comment">#         f.write(json.dumps(r) + "\n")</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># batch_file = client.files.create(file=open("batch_input.jsonl", "rb"), purpose="batch")</span>
+<span class="syn-comment"># batch = client.batches.create(input_file_id=batch_file.id, endpoint="/v1/chat/completions", completion_window="24h")</span>
+<span class="syn-comment"># print(f"Batch ID: {batch.id}, Status: {batch.status}")</span></code></pre><p>Batch APIはすべてのトークンに一律50%の割引を適用します。結果は24時間以内に届きます。リアルタイム性を必要としないワークロードに最適です。評価、データラベリング、一括要約などです。</p><h3 id="production-semantic-cache-with-redis">Redisを用いた生産セマンティックキャッシュ</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='# import redis
+# import numpy as np
+# from openai import OpenAI
+#
+# r = redis.Redis()
+# client = OpenAI()
+#
+# def get_embedding(text):
+#     response = client.embeddings.create(model="text-embedding-3-small", input=text)
+#     return response.data[0].embedding
+#
+# def semantic_cache_lookup(query, threshold=0.95):
+#     query_emb = np.array(get_embedding(query))
+#     keys = r.keys("cache:emb:*")
+#     best_sim, best_key = 0, None
+#     for key in keys:
+#         stored_emb = np.frombuffer(r.get(key), dtype=np.float32)
+#         sim = np.dot(query_emb, stored_emb) / (np.linalg.norm(query_emb) * np.linalg.norm(stored_emb))
+#         if sim &gt; best_sim:
+#             best_sim, best_key = sim, key
+#     if best_sim &gt;= threshold and best_key:
+#         response_key = best_key.decode().replace("cache:emb:", "cache:resp:")
+#         return r.get(response_key).decode()
+#     return None'>Copy</button><code><span class="syn-comment"># import redis</span>
+<span class="syn-comment"># import numpy as np</span>
+<span class="syn-comment"># from openai import OpenAI</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># r = redis.Redis()</span>
+<span class="syn-comment"># client = OpenAI()</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># def get_embedding(text):</span>
+<span class="syn-comment">#     response = client.embeddings.create(model="text-embedding-3-small", input=text)</span>
+<span class="syn-comment">#     return response.data[0].embedding</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># def semantic_cache_lookup(query, threshold=0.95):</span>
+<span class="syn-comment">#     query_emb = np.array(get_embedding(query))</span>
+<span class="syn-comment">#     keys = r.keys("cache:emb:*")</span>
+<span class="syn-comment">#     best_sim, best_key = 0, None</span>
+<span class="syn-comment">#     for key in keys:</span>
+<span class="syn-comment">#         stored_emb = np.frombuffer(r.get(key), dtype=np.float32)</span>
+<span class="syn-comment">#         sim = np.dot(query_emb, stored_emb) / (np.linalg.norm(query_emb) * np.linalg.norm(stored_emb))</span>
+<span class="syn-comment">#         if sim &gt; best_sim:</span>
+<span class="syn-comment">#             best_sim, best_key = sim, key</span>
+<span class="syn-comment">#     if best_sim &gt;= threshold and best_key:</span>
+<span class="syn-comment">#         response_key = best_key.decode().replace("cache:emb:", "cache:resp:")</span>
+<span class="syn-comment">#         return r.get(response_key).decode()</span>
+<span class="syn-comment">#     return None</span></code></pre><p>プロダクションでは、線形スキャンをベクトルインデックス（Redis Vector Search、Pinecone、またはpgvector）に置き換えます。線形スキャンは &lt;1,000 エントリで動作します。それを超えると、<span class="math-inline" data-math="inline">O(\log n)</span> の検索にANN（近似最近傍）を使用します。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンは <code>outputs/prompt-cost-optimizer.md</code> を生成します。LLM アプリケーションを分析し、見込みのある節約額付きの具体的なコスト最適化を推奨する再利用可能なプロンプトです。</p><p>また、<code>outputs/skill-cost-patterns.md</code>を出力します。これは、ユースケースに適したキャッシュ戦略、レート制限の構成、モデルルーティングルールを選ぶための意思決定フレームワークです。</p><h2 id="exercises" class="">演習</h2><ol><li><strong>Implement LRU eviction for the semantic cache.</strong> 古い順の eviction を least-recently-used に置き換える。各エントリの最終アクセス時刻を追跡し、キャッシュが満杯のときに最も古いアクセス時刻のエントリを追い出す。2つの戦略のヒット率を 100 回のクエリで比較する。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>コスト投影ツールを構築する。</strong> API 呼び出しのログ（CostTracker のログ）を与え、直近7日間の移動平均に基づいて月次コストを投影します。平日/週末のパターンを考慮します。投影された月次コストが予算を20%超で超えたらアラートを発火します。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>階層型セマンティックキャッシュを実装する。</strong> 類似度のしきい値を 2 つ使う。高信頼ヒットには 0.98（即座に返す）、中信頼ヒットには 0.90（免責付きで返す：「Based on a similar previous question...」）。各ヒットがどの階層から来たかを追跡し、ユーザー満足度の差を測定する。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li><strong>モデルルーティング分類器を構築する。</strong> キーワードベースの分類器を埋め込みベースのものに置き換えます。50個のラベル付きクエリ（simple/medium/complex）を埋め込み、新しいクエリを最も近いラベル付き例の検索で分類します。20個のクエリからなるテストセットに対して分類精度を測定します。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li><strong>Implement a circuit breaker with degradation levels.</strong> 70% の予算で警告をログする。85% で、ルーティングをすべて最安モデル（gpt-4o-mini）に自動切り替える。95% で、キャッシュされた応答のみを提供し、新しいクエリを拒否する。1,000 回のリクエストを $1.00 の予算に対してシミュレートし、各しきい値が正しくトリガーされることを検証してテストする。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>プロンプトキャッシング</td><td class="col-says">「システムプロンプトをキャッシュする」</td><td>繰り返されるプロンプトプレフィックスに割引を適用するプロバイダレベルのキャッシュ(Anthropic 90%、OpenAI 50%)。OpenAIはコード変更不要、Anthropicは明示的なマーカーが必要</td></tr><tr><td>セマンティックキャッシング</td><td class="col-says">「スマートキャッシュ」</td><td>クエリを埋め込み、過去のクエリとの類似度を計算し、類似度がしきい値を超える場合はキャッシュされた応答を返します -- 完全一致では見逃すパラフレーズを捕捉します</td></tr><tr><td>完全一致キャッシュ</td><td class="col-says">「ハッシュキャッシュ」</td><td>プロンプト全体（モデル＋メッセージ＋温度）をハッシュし、同一の入力にはキャッシュされたレスポンスを返す -- 温度0の決定的な呼び出しにのみ機能する</td></tr><tr><td>トークンバケット</td><td class="col-says">「レートリミッター」</td><td>ユーザーごとにNトークンのバケットがあり、Rトークン/秒で補充されるアルゴリズム。Nまでのバーストを許可しながら、平均レートRを強制します。</td></tr><tr><td>モデルルーティング</td><td class="col-says">「安っぽいルーティング」</td><td>単純なクエリを安価なモデル（GPT-4o-mini、Haiku）に、複雑なクエリを高価なモデル（GPT-4o、Opus）に送るために分類器を使用する。モデルコストを 40〜70% 節約できる</td></tr><tr><td>コスト追跡</td><td class="col-says">「Metering（計量）」</td><td>モデル、トークン数、レイテンシ、コスト、ユーザーIDを含むすべてのAPI呼び出しをログに記録し、費用がどこに使われているか、どの機能が高コストかを正確に把握できるようにする</td></tr><tr><td>サーキットブレーカー</td><td class="col-says">「キルスイッチ」</td><td>支出が予算上限に近づいたときに、サービスの自動的な劣化（より安価なモデル、キャッシュのみ）またはリクエストの完全な停止</td></tr><tr><td>Batch API</td><td class="col-says">「バルク割引」</td><td>OpenAI の非同期処理で 50% の割引 — 最大 50,000 リクエストを送信し、24 時間以内に結果を取得</td></tr><tr><td>プロンプト圧縮</td><td class="col-says">「トークンの削減」</td><td>意味を保ちながらトークン数を減らすためにシステムプロンプトとコンテキストを書き換える -- より短いプロンプトはコストが低く、しばしばより良い性能を発揮する</td></tr><tr><td>キャッシュ ヒット率</td><td class="col-says">「キャッシュ効率」</td><td>LLMを呼び出す代わりにキャッシュから配信されるリクエストの割合 — 本番チャットボットでは40〜60%が典型で、コストも比例して節約されます</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching" target="_blank" rel="noopener">Anthropic Prompt Caching Guide</a> -- Anthropic の明示的な <code>cache_control</code> マーカー、価格設定、キャッシュの寿命に関する公式ドキュメント</li><li><a href="https://platform.openai.com/docs/guides/prompt-caching" target="_blank" rel="noopener">OpenAI Prompt Caching</a> -- OpenAI の自動キャッシュ、usage フィールド経由でのキャッシュヒット確認方法、最小プレフィックス長</li><li><a href="https://platform.openai.com/docs/guides/batch" target="_blank" rel="noopener">OpenAI Batch API</a> -- 非同期処理の 50% 割引、JSONL 形式、24 時間の完了ウィンドウ、50K リクエストの上限</li><li><a href="https://github.com/zilliztech/GPTCache" target="_blank" rel="noopener">GPTCache</a> -- 複数の埋め込みバックエンド、ベクターストア、Eviction ポリシーをサポートするオープンソースのセマンティックキャッシュライブラリ</li><li><a href="https://docs.withmartian.com" target="_blank" rel="noopener">Martian Model Router</a> -- 各クエリを処理できる最も安価なモデルを自動的に選択する、本番向けモデルルーティング</li><li><a href="https://www.notdiamond.ai" target="_blank" rel="noopener">Not Diamond</a> -- ML ベースのモデルルーターで、トラフィックパターンから学習し、プロバイダー間のコスト／品質のトレードオフを最適化します</li><li><a href="https://www.helicone.ai" target="_blank" rel="noopener">Helicone</a> -- コスト追跡、キャッシュ、レート制限、予算アラートを備えたLLMオブザーバビリティプラットフォームで、プロキシ層として機能する</li><li><a href="https://research.google/pubs/the-tail-at-scale/" target="_blank" rel="noopener">Dean &amp; Barroso, "The Tail at Scale" (CACM 2013)</a> -- レイテンシ、スループット、TTFT/TPOT のパーセンタイル、そしてヘッジされたリクエスト; 「P95 を依然として満たす最も安価なモデルを選ぶ」のコストモデル。</li><li><a href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener">Kwon et al., "Efficient Memory Management for Large Language Model Serving with PagedAttention" (SOSP 2023)</a> -- vLLM 論文; ページド KV キャッシュ + 連続バッチ処理が素朴なサーバーをスループットで 24 倍上回る理由; 「キャッシュとコスト」のインフラ層。</li><li><a href="https://arxiv.org/abs/2307.08691" target="_blank" rel="noopener">Dao et al., "FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning" (ICLR 2024)</a> -- カーネルレベルのコスト削減であり、プロンプトキャッシュとは直交する。投機的デコーディングや GQA と併せて読むとコスト曲線全体の像が得られる。</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜAIスタートアップは、モデルの品質ではなくコスト問題で失敗することが多いのですか？</div><button type="button" class="quiz-opt">モデルは常に十分に良い</button><button type="button" class="quiz-opt">呼び出しごとのコストは急速に累積する。10K users making 10 calls/day costs $250/day in tokens before charging a single dollar</button><button type="button" class="quiz-opt">APIプロバイダーは無制限の無料枠を提供します</button><button type="button" class="quiz-opt">コスト最適化は簡単である</button><div class="quiz-exp">LLM APIコストは使用量に比例して線形に増えます。1回あたり$0.003の機能は安く見えますが、1日100K回呼び出すと（$300/日、$9K/月）そうです。コスト最適化がなければ、多くのAI製品は規模拡大時に赤字になります。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">LLMアプリケーションにおけるセマンティックキャッシュとは何か？</div><button type="button" class="quiz-opt">ありうるすべての応答を事前に生成する</button><button type="button" class="quiz-opt">埋め込みのみをキャッシュ</button><button type="button" class="quiz-opt">過去のクエリの応答を保存し、新しいクエリが意味的に類似する場合（単に完全一致するだけでなく）キャッシュされた応答を配信する</button><button type="button" class="quiz-opt">モデル重みをキャッシュ</button><div class="quiz-exp">完全一致のキャッシュは、同一のクエリにしか役立たない。意味的キャッシュはクエリを埋め込み、cosine類似度が閾値を超えるとキャッシュ済みの応答を返す。「What&#x27;s the weather in NYC?」は「NYC weather today?」に一致する。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">コスト最適化戦略としてのモデルルーティングとは何か？</div><button type="button" class="quiz-opt">複数モデルのレスポンスをキャッシュ</button><button type="button" class="quiz-opt">クエリ分類に基づき、単純なクエリは安価で高速なモデルに、複雑なクエリは高価で強力なモデルに送る</button><button type="button" class="quiz-opt">サーバー間のロードバランス</button><button type="button" class="quiz-opt">異なるAPIプロバイダー間のルーティング</button><div class="quiz-exp">すべてのクエリにGPT-4が必要なわけではありません。分類器は単純な質問（FAQ、あいさつ）を安価なモデル（GPT-3.5、Haiku）に、複雑な質問（推論、分析）に高価なモデルへ振り分けます。これによりコストを50〜80%削減できます</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">プロンプト圧縮とは何か、どうやってコストを削減するのか？</div><button type="button" class="quiz-opt">より短い変数名を使用</button><button type="button" class="quiz-opt">重複トークンの削除、長いコンテキストの要約、ボイラープレートの除去により、必須情報を保ちながら入力トークン数を減らす</button><button type="button" class="quiz-opt">単語を削除してプロンプトを短くする</button><button type="button" class="quiz-opt">gzipによるプロンプトの圧縮</button><div class="quiz-exp">RAGアプリケーションでは入力トークンがコストを支配します（大きな検索コンテキスト）。プロンプト圧縮は、フィラー語を削除し、冗長なパッセージを要約し、低関連のチャンクをトリミングして、重要な情報を失わずにトークン数を減らします。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">プレフィックスキャッシュとは何か、どのプロバイダー機能がそれを可能にするのか？</div><button type="button" class="quiz-opt">共有プロンプト接頭辞（システムプロンプト＋ツール定義）でKV-cacheの計算を再利用し、繰り返しパターンのレイテンシとコストを削減する</button><button type="button" class="quiz-opt">APIレスポンスのブラウザキャッシュ</button><button type="button" class="quiz-opt">DNSルックアップのキャッシュ</button><button type="button" class="quiz-opt">各レスポンスの最初の単語をキャッシュ</button><div class="quiz-exp">システムプロンプトとツール定義が5000トークンで、リクエスト間で同一である場合、プレフィックスキャッシングはKVキャッシュを1回計算して再利用します。AnthropicのプロンプトキャッシュとOpenAIのキャッシュトークンのどちらもこれをサポートします。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/11-llm-engineering/10-evaluation/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">LLM アプリケーションの評価とテスト</div></a><a class="pg-next" href="../../../phases/11-llm-engineering/12-guardrails/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">ガードレール、安全性・コンテンツ・フィルタリング（Guardrails, Safety &amp; Content Filtering）</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

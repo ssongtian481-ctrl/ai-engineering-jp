@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vision Transformers（ViT）｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/14-vision-transformers/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="Vision Transformers（ViT）｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/14-vision-transformers/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Vision Transformers（ViT）｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ04 コンピュータビジョン", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/"}, {"@type": "ListItem", "position": 3, "name": "Vision Transformers（ViT）", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/14-vision-transformers/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "Vision Transformers（ViT）", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/14-vision-transformers/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item active" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><div class="nav-lessons"><a href="../../../phases/04-computer-vision/01-image-fundamentals/index.html">01 画像の基礎 — ピクセル、チャンネル、色空間</a><a href="../../../phases/04-computer-vision/02-convolutions-from-scratch/index.html">02 畳み込みを自分で実装する</a><a href="../../../phases/04-computer-vision/03-cnns-lenet-to-resnet/index.html">03 CNN — LeNetからResNetまで</a><a href="../../../phases/04-computer-vision/04-image-classification/index.html">04 画像分類</a><a href="../../../phases/04-computer-vision/05-transfer-learning/index.html">05 転移学習とファインチューニング</a><a href="../../../phases/04-computer-vision/06-object-detection-yolo/index.html">06 Object Detection — YOLO from Scratch</a><a href="../../../phases/04-computer-vision/07-semantic-segmentation-unet/index.html">07 セマンティックセグメンテーション — U-Net</a><a href="../../../phases/04-computer-vision/08-instance-segmentation-mask-rcnn/index.html">08 インスタンスセグメンテーション — Mask R-CNN</a><a href="../../../phases/04-computer-vision/09-image-generation-gans/index.html">09 画像生成 — GAN（敵対的生成ネットワーク）</a><a href="../../../phases/04-computer-vision/10-image-generation-diffusion/index.html">10 画像生成 — 拡散モデル</a><a href="../../../phases/04-computer-vision/11-stable-diffusion/index.html">11 Stable Diffusion — アーキテクチャとファインチューニング</a><a href="../../../phases/04-computer-vision/12-video-understanding/index.html">12 ビデオ理解 — 時間的モデリング</a><a href="../../../phases/04-computer-vision/13-3d-vision-nerf/index.html">13 3D Vision — Point Clouds &amp; NeRFs</a><a class="active" href="../../../phases/04-computer-vision/14-vision-transformers/index.html">14 Vision Transformers（ViT）</a><a href="../../../phases/04-computer-vision/15-real-time-edge/index.html">15 リアルタイムビジョン — エッジデプロイ</a><a href="../../../phases/04-computer-vision/16-vision-pipeline-capstone/index.html">16 完全なビジョン基盤を構築する — キャプストーン</a><a href="../../../phases/04-computer-vision/17-self-supervised-vision/index.html">17 自己教師あり vision — SimCLR、DINO、MAE</a><a href="../../../phases/04-computer-vision/18-open-vocab-clip/index.html">18 オープンボキャブラリ（Open-vocabulary）視覚 — CLIP</a><a href="../../../phases/04-computer-vision/19-ocr-document-understanding/index.html">19 OCR &amp; Document Understanding</a><a href="../../../phases/04-computer-vision/20-image-retrieval-metric/index.html">20 画像検索とメトリック学習</a><a href="../../../phases/04-computer-vision/21-keypoint-pose/index.html">21 キーポイント検出とポーズ推定（Keypoint Detection &amp; Pose Estimation）</a><a href="../../../phases/04-computer-vision/22-3d-gaussian-splatting/index.html">22 3D Gaussian Splatting from Scratch</a><a href="../../../phases/04-computer-vision/23-diffusion-transformers-rectified-flow/index.html">23 Diffusion Transformerと整流フロー</a><a href="../../../phases/04-computer-vision/24-sam3-open-vocab-segmentation/index.html">24 SAM 3とオープンボキャブラリ分割</a><a href="../../../phases/04-computer-vision/25-vision-language-models/index.html">25 Vision-Language Models — The ViT-MLP-LLM Pattern（Vision-Language Models — ViT-MLP-LLMのパターン）</a><a href="../../../phases/04-computer-vision/26-monocular-depth/index.html">26 単眼深度・幾何推定</a><a href="../../../phases/04-computer-vision/27-multi-object-tracking/index.html">27 マルチオブジェクトトラッキングとビデオメモリ</a><a href="../../../phases/04-computer-vision/28-world-models-video-diffusion/index.html">28 World Models &amp; Video Diffusion（世界モデルとビデオ拡散）</a></div><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/04-computer-vision/index.html">04 コンピュータビジョン</a><span>/</span><span>Vision Transformers（ViT）</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">Vision Transformers（ViT）</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約45分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 7 レッスン02 (自己注意 / Self-Attention)、Phase 4 レッスン04 (画像分類 / Image Classification)</span></div>
+</header>
+<article class="content">
+<div class="motto">画像をパッチにカットし、各パッチを単語として扱い、標準的なトランスフォーマーを実行する。後ろには戻らない。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>パッチ埋め込み、学習可能な位置埋め込み、クラストークン、トランスフォーマーエンコーダーブロックをゼロから実装し、最小のViTを構築する</li><li>なぜ ViT は大規模な事前学習データが必要と考えられていたが、DeiT と MAE がその逆を証明したのか</li><li>ViT、Swin、ConvNeXtを、そのアーキテクチャ上の事前知識（なし、ローカルウィンドウアテンション、Convバックボーン）で比較する</li><li><codetimm> と標準的な線形プローブ／ファインチューニングのレシピを使って、小さなデータセットで事前学習済み ViT をファインチューニングする</codetimm></li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">10 年間、畳み込みはコンピュータビジョンと同義でした。CNN は強い帰納バイアス（局所性、翻訳等変性）を持ち、誰もそれを置き換えられるとは考えませんでした。その後、Dosovitskiy ら（2020）は、畳み込み機構を一切使わずに、フラット化された画像パッチに適用した単純な transformer が、大規模では最良の CNN と同等かそれを上回りうることを示しました。</p><p>問題は「スケール時」でした。ImageNet-1k 上の ViT は ResNet に負けました。しかし ImageNet-21k や JFT-300M で事前学習した ViT を ImageNet-1k でファインチューニングすると、それを上回りました。結論は、Transformer は有用な事前知識を欠いていたが、十分なデータがあればそれを学習できるというものでした。その後の研究（DeiT、MAE、DINO）は、適切な学習レシピ（強いデータ拡張、自己教師あり事前学習、蒸留）があれば、ViT は小さいデータでも問題なく学習できることを示しました。</p><p>2026年までに、純粋なCNNはエッジデバイスではなお競争力がある（ConvNeXtが最も強い）が、Transformerはそれ以外のすべてで支配的だ：セグメンテーション（Mask2Former、SegFormer）、検出（DETR、RT-DETR）、マルチモーダル（CLIP、SigLIP）、動画（VideoMAE、VJEPA）。知るべきはViTのブロック構造だ。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-pipeline">パイプライン</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
+    IMG["Image&lt;br/&gt;(3, 224, 224)"] --&gt; PATCH["Patch embedding&lt;br/&gt;conv 16x16 s=16&lt;br/&gt;-&gt; (768, 14, 14)"]
+    PATCH --&gt; FLAT["Flatten to&lt;br/&gt;(196, 768) tokens"]
+    FLAT --&gt; CAT["Prepend&lt;br/&gt;[CLS] token"]
+    CAT --&gt; POS["Add learned&lt;br/&gt;positional embed"]
+    POS --&gt; ENC["N transformer&lt;br/&gt;encoder blocks"]
+    ENC --&gt; CLS["Take [CLS]&lt;br/&gt;token output"]
+    CLS --&gt; HEAD["MLP classifier"]
+
+    style PATCH fill:#dbeafe,stroke:#2563eb
+    style ENC fill:#fef3c7,stroke:#d97706
+    style HEAD fill:#dcfce7,stroke:#16a34a</div></div></div></details><p>7 つのステップ。パッチ → トークン → アテンション → 分類器。各バリアント（DeiT、Swin、ConvNeXt、MAE 事前学習）は 7 つのうち 1 つか 2 つを変え、残りはそのままにする。</p><h3 id="patch-embedding">パッチ埋め込み</h3><p>最初の畳み込みがシークレットです。カーネルサイズ16、ストライド16なので、224x224の画像は16x16のパッチからなる14x14のグリッドになり、各パッチは768次元の埋め込みに射影されます。この単一の畳み込みがパッチ化と線形射影の両方を行います。</p><pre><button class="code-copy" data-code="Input:  (3, 224, 224)
+Conv (3 -&gt; 768, k=16, s=16, no padding):
+Output: (768, 14, 14)
+Flatten spatial: (196, 768)">Copy</button><code>Input:  (<span class="syn-number">3</span>, <span class="syn-number">224</span>, <span class="syn-number">224</span>)
+Conv (<span class="syn-number">3</span> -&gt; <span class="syn-number">768</span>, k=<span class="syn-number">16</span>, s=<span class="syn-number">16</span>, no padding):
+Output: (<span class="syn-number">768</span>, <span class="syn-number">14</span>, <span class="syn-number">14</span>)
+Flatten spatial: (<span class="syn-number">196</span>, <span class="syn-number">768</span>)</code></pre><p>196パッチ = 196トークン。各トークンの特徴次元は768（ViT-B）、1024（ViT-L）、または1280（ViT-H）。</p><h3 id="class-token">クラストークン</h3><p>シーケンスの先頭に追加される、単一の学習済みベクトル：</p><pre><button class="code-copy" data-code="tokens = [CLS; patch_1; patch_2; ...; patch_196]   shape (197, 768)">Copy</button><code>tokens = [CLS; patch_1; patch_2; ...; patch_196]   shape (<span class="syn-number">197</span>, <span class="syn-number">768</span>)</code></pre><p>N 個の Transformer ブロック後、<code>[CLS]</code> の出力がグローバルな画像表現になります。分類ヘッドは、この 1 つのベクトルだけを読み取ります。</p><h3 id="positional-embedding">位置埋め込み</h3><p>Transformerには空間位置の内蔵の概念がありません。すべてのトークンに学習されるベクトルを追加します。</p><pre><button class="code-copy" data-code="tokens = tokens + learned_pos_embedding   (also shape (197, 768))">Copy</button><code>tokens = tokens + learned_pos_embedding   (also shape (<span class="syn-number">197</span>, <span class="syn-number">768</span>))</code></pre><p>埋め込みはモデルのパラメータであり、勾配ベースの学習によって2D画像構造に適応します。正弦波の2D代替案は存在しますが、実際にはほとんど使われません。</p><h3 id="transformer-encoder-block">Transformerエンコーダブロック</h3><p>標準的。マルチヘッド自己注意、MLP、残差接続、pre-LayerNorm。</p><pre><button class="code-copy" data-code="x = x + MSA(LN(x))
+x = x + MLP(LN(x))
+
+MLP is two-layer with GELU: Linear(d -&gt; 4d) -&gt; GELU -&gt; Linear(4d -&gt; d)">Copy</button><code>x = x + MSA(LN(x))
+x = x + MLP(LN(x))
+
+MLP is two-layer with GELU: Linear(d -&gt; 4d) -&gt; GELU -&gt; Linear(4d -&gt; d)</code></pre><p>ViT-B/16 はこれらのブロックを 12 積み、各ブロックは 12 つのアテンションヘッドを持ち、合計 86M パラメーター。</p><h3 id="why-pre-ln">なぜPre-LNなのか</h3><p>初期のトランスフォーマーはpost-LN（<code>x = LN(x + sublayer(x))</code>）を使い、ウォームアップなしでは6〜8層を超えて訓練するのが難しかった。Pre-LN（<code>x = x + sublayer(LN(x))</code>）は、ウォームアップなしでより深いネットワークを安定して訓練する。すべてのViTとすべての現代のLLMはpre-LNを使う。</p><h3 id="patch-size-trade-off">パッチサイズのトレードオフ</h3><ul><li>16x16のパッチ -&gt; 196トークン、標準。</li><li>32x32のパッチ -&gt; 49トークン、より高速だが解像度は低い。</li><li>8x8 パッチ → 784 トークン。より細かいが、<span class="math-inline" data-math="inline">O(n^2)</span> のアテンションコストは悪化してスケールする。</li></ul><p>パッチを大きくする＝トークンが減る＝より速いが、空間的な詳細は少なくなる。SwinV2は階層的ウィンドウで4x4パッチを使用する。</p><h3 id="deit-s-recipe-for-training-vit-on-imagenet-1k">ImageNet-1kでViTを訓練するDeiTのレシピ</h3><p>元のViTはJFT-300MなしではCNNに勝てませんでした。DeiT（Touvron et al., 2020）は4つの変更でViT-BをImageNet-1kのみで81.8%のtop-1までトレーニングしました:</p><ol><li>強いデータ拡張: RandAugment、Mixup、CutMix、Random Erasing。</li><li>確率的深さ（学習中にランダムにブロック全体を落とす）。</li><li>繰り返し拡張（同じ画像をバッチごとに3回サンプリング）。</li><li>CNN 教師からの蒸留(任意。精度をさらに向上)。</li></ol><p>すべての最新のViTのトレーニングレシピはDeiTに由来します。</p><h3 id="swin-vs-convnext">Swin と ConvNeXt</h3><ul><li><strong>Swin</strong> (Liu et al., 2021) — ウィンドウベースの注意。各ブロックはローカルウィンドウ内で注意を向け、交互のブロックはウィンドウをシフトしてウィンドウ間で情報を混ぜる。注意演算子を保ちながら、CNN のような局所性の事前知識を呼び戻す。</li><li><strong>ConvNeXt</strong>（Liu et al., 2022）— Swin のアーキテクチャ選択（depthwise 畳み込み、LayerNorm、GELU、反転ボトルネック）に一致する再設計された CNN。ギャップは「アテンション vs 畳み込み」ではなく「現代的な学習レシピ + アーキテクチャ」であることを示した。</li></ul><p>2026年、ConvNeXt-V2とSwin-V2はどちらも本番対応です。適切な選択は推論スタック（ConvNeXtはエッジによりよくコンパイルされる）と事前訓練コーパスに依存します。</p><h3 id="mae-pretraining">MAE 事前訓練</h3><p>マスク付きオートエンコーダ（He et al., 2022）: パッチの75%をランダムにマスクし、可視の25%だけを処理するようにエンコーダを訓練し、マスクされたパッチからマスクされたパッチのピクセルを再構成するよう小さなデコーダを訓練する。事前学習後、デコーダを破棄し、エンコーダを微調整する。</p><p>MAE は ViT を ImageNet-1k だけで訓練可能にし、SOTA に到達し、現在のデフォルトの自己教師ありレシピである。</p><div class="lesson-figure" data-figure="batchnorm-inference"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">バッチ正規化による推論 (batchnorm-inference)</span><span class="figure-note">静的ビルドでは対話型図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-patch-embedding">ステップ 1: パッチ埋め込み（Patch embedding）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch
+import torch.nn as nn
+
+class PatchEmbedding(nn.Module):
+    def __init__(self, in_channels=3, patch_size=16, dim=192, image_size=64):
+        super().__init__()
+        assert image_size % patch_size == 0
+        self.proj = nn.Conv2d(in_channels, dim, kernel_size=patch_size, stride=patch_size)
+        num_patches = (image_size // patch_size) ** 2
+        self.num_patches = num_patches
+
+    def forward(self, x):
+        x = self.proj(x)
+        return x.flatten(2).transpose(1, 2)">Copy</button><code><span class="syn-keyword">import</span> torch
+<span class="syn-keyword">import</span> torch.nn <span class="syn-keyword">as</span> nn
+
+<span class="syn-keyword">class</span> PatchEmbedding(nn.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, in_channels=<span class="syn-number">3</span>, patch_size=<span class="syn-number">16</span>, dim=<span class="syn-number">192</span>, image_size=<span class="syn-number">64</span>):
+        super().__init__()
+        <span class="syn-keyword">assert</span> image_size % patch_size == <span class="syn-number">0</span>
+        <span class="syn-keyword">self</span>.proj = nn.Conv2d(in_channels, dim, kernel_size=patch_size, stride=patch_size)
+        num_patches = (image_size // patch_size) ** <span class="syn-number">2</span>
+        <span class="syn-keyword">self</span>.num_patches = num_patches
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        x = <span class="syn-keyword">self</span>.proj(x)
+        <span class="syn-keyword">return</span> x.flatten(<span class="syn-number">2</span>).transpose(<span class="syn-number">1</span>, <span class="syn-number">2</span>)</code></pre><p>1つのconv、1つのflatten、1つのtranspose。それが画像からトークンへの全体のステップです。</p><h3 id="step-2-transformer-block">ステップ2: Transformerブロック</h3><p>Pre-LN、マルチヘッド自己注意、GELU付きMLP、残差接続。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class Block(nn.Module):
+    def __init__(self, dim, num_heads, mlp_ratio=4, dropout=0.0):
+        super().__init__()
+        self.ln1 = nn.LayerNorm(dim)
+        self.attn = nn.MultiheadAttention(dim, num_heads, dropout=dropout, batch_first=True)
+        self.ln2 = nn.LayerNorm(dim)
+        self.mlp = nn.Sequential(
+            nn.Linear(dim, dim * mlp_ratio),
+            nn.GELU(),
+            nn.Dropout(dropout),
+            nn.Linear(dim * mlp_ratio, dim),
+            nn.Dropout(dropout),
+        )
+
+    def forward(self, x):
+        a, _ = self.attn(self.ln1(x), self.ln1(x), self.ln1(x), need_weights=False)
+        x = x + a
+        x = x + self.mlp(self.ln2(x))
+        return x">Copy</button><code><span class="syn-keyword">class</span> Block(nn.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, dim, num_heads, mlp_ratio=<span class="syn-number">4</span>, dropout=<span class="syn-number">0.0</span>):
+        super().__init__()
+        <span class="syn-keyword">self</span>.ln1 = nn.LayerNorm(dim)
+        <span class="syn-keyword">self</span>.attn = nn.MultiheadAttention(dim, num_heads, dropout=dropout, batch_first=<span class="syn-keyword">True</span>)
+        <span class="syn-keyword">self</span>.ln2 = nn.LayerNorm(dim)
+        <span class="syn-keyword">self</span>.mlp = nn.Sequential(
+            nn.Linear(dim, dim * mlp_ratio),
+            nn.GELU(),
+            nn.Dropout(dropout),
+            nn.Linear(dim * mlp_ratio, dim),
+            nn.Dropout(dropout),
+        )
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        a, _ = <span class="syn-keyword">self</span>.attn(<span class="syn-keyword">self</span>.ln1(x), <span class="syn-keyword">self</span>.ln1(x), <span class="syn-keyword">self</span>.ln1(x), need_weights=<span class="syn-keyword">False</span>)
+        x = x + a
+        x = x + <span class="syn-keyword">self</span>.mlp(<span class="syn-keyword">self</span>.ln2(x))
+        <span class="syn-keyword">return</span> x</code></pre><p><code>nn.MultiheadAttention</code> は、ヘッドへの分割、スケーリングされたドット積、出力射影を処理します。<code>batch_first=True</code> なので、形状は <code>(N, seq, dim)</code> です。</p><h3 id="step-3-the-vit">ステップ3：ViT</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='class ViT(nn.Module):
+    def __init__(self, image_size=64, patch_size=16, in_channels=3,
+                 num_classes=10, dim=192, depth=6, num_heads=3, mlp_ratio=4):
+        super().__init__()
+        self.patch = PatchEmbedding(in_channels, patch_size, dim, image_size)
+        num_patches = self.patch.num_patches
+        self.cls_token = nn.Parameter(torch.zeros(1, 1, dim))
+        self.pos_embed = nn.Parameter(torch.zeros(1, num_patches + 1, dim))
+        self.blocks = nn.ModuleList([
+            Block(dim, num_heads, mlp_ratio) for _ in range(depth)
+        ])
+        self.ln = nn.LayerNorm(dim)
+        self.head = nn.Linear(dim, num_classes)
+        nn.init.trunc_normal_(self.pos_embed, std=0.02)
+        nn.init.trunc_normal_(self.cls_token, std=0.02)
+
+    def forward(self, x):
+        x = self.patch(x)
+        cls = self.cls_token.expand(x.size(0), -1, -1)
+        x = torch.cat([cls, x], dim=1)
+        x = x + self.pos_embed
+        for blk in self.blocks:
+            x = blk(x)
+        x = self.ln(x[:, 0])
+        return self.head(x)
+
+vit = ViT(image_size=64, patch_size=16, num_classes=10, dim=192, depth=6, num_heads=3)
+x = torch.randn(2, 3, 64, 64)
+print(f"output: {vit(x).shape}")
+print(f"params: {sum(p.numel() for p in vit.parameters()):,}")'>Copy</button><code><span class="syn-keyword">class</span> ViT(nn.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, image_size=<span class="syn-number">64</span>, patch_size=<span class="syn-number">16</span>, in_channels=<span class="syn-number">3</span>,
+                 num_classes=<span class="syn-number">10</span>, dim=<span class="syn-number">192</span>, depth=<span class="syn-number">6</span>, num_heads=<span class="syn-number">3</span>, mlp_ratio=<span class="syn-number">4</span>):
+        super().__init__()
+        <span class="syn-keyword">self</span>.patch = PatchEmbedding(in_channels, patch_size, dim, image_size)
+        num_patches = <span class="syn-keyword">self</span>.patch.num_patches
+        <span class="syn-keyword">self</span>.cls_token = nn.Parameter(torch.zeros(<span class="syn-number">1</span>, <span class="syn-number">1</span>, dim))
+        <span class="syn-keyword">self</span>.pos_embed = nn.Parameter(torch.zeros(<span class="syn-number">1</span>, num_patches + <span class="syn-number">1</span>, dim))
+        <span class="syn-keyword">self</span>.blocks = nn.ModuleList([
+            Block(dim, num_heads, mlp_ratio) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(depth)
+        ])
+        <span class="syn-keyword">self</span>.ln = nn.LayerNorm(dim)
+        <span class="syn-keyword">self</span>.head = nn.Linear(dim, num_classes)
+        nn.init.trunc_normal_(<span class="syn-keyword">self</span>.pos_embed, std=<span class="syn-number">0.02</span>)
+        nn.init.trunc_normal_(<span class="syn-keyword">self</span>.cls_token, std=<span class="syn-number">0.02</span>)
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        x = <span class="syn-keyword">self</span>.patch(x)
+        cls = <span class="syn-keyword">self</span>.cls_token.expand(x.size(<span class="syn-number">0</span>), -<span class="syn-number">1</span>, -<span class="syn-number">1</span>)
+        x = torch.cat([cls, x], dim=<span class="syn-number">1</span>)
+        x = x + <span class="syn-keyword">self</span>.pos_embed
+        <span class="syn-keyword">for</span> blk <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.blocks:
+            x = blk(x)
+        x = <span class="syn-keyword">self</span>.ln(x[:, <span class="syn-number">0</span>])
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.head(x)
+
+vit = ViT(image_size=<span class="syn-number">64</span>, patch_size=<span class="syn-number">16</span>, num_classes=<span class="syn-number">10</span>, dim=<span class="syn-number">192</span>, depth=<span class="syn-number">6</span>, num_heads=<span class="syn-number">3</span>)
+x = torch.randn(<span class="syn-number">2</span>, <span class="syn-number">3</span>, <span class="syn-number">64</span>, <span class="syn-number">64</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"output: {vit(x).shape}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"params: {sum(p.numel() for p in vit.parameters()):,}"</span>)</code></pre><p>約2.8Mパラメーター——CPUで扱える小さなViT。本物のViT-Bは86M；同じクラス定義で <code>dim=768, depth=12, num_heads=12</code>。</p><h3 id="step-4-sanity-check-single-image-inference">ステップ4: サニティチェック — 単一画像の推論</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='logits = vit(torch.randn(1, 3, 64, 64))
+print(f"logits: {logits}")
+print(f"probs:  {logits.softmax(-1)}")'>Copy</button><code>logits = vit(torch.randn(<span class="syn-number">1</span>, <span class="syn-number">3</span>, <span class="syn-number">64</span>, <span class="syn-number">64</span>))
+<span class="syn-keyword">print</span>(f<span class="syn-string">"logits: {logits}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"probs:  {logits.softmax(-1)}"</span>)</code></pre><p>エラーなく実行できるはずです。確率の合計は1になります。</p><h2 id="use-it" class=" section-use">It を使う</h2><p><code>timm</code> はすべての ViT バリアントに ImageNet 事前学習済み重みを同梱している。1 行で:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import timm
+
+model = timm.create_model("vit_base_patch16_224", pretrained=True, num_classes=10)'>Copy</button><code><span class="syn-keyword">import</span> timm
+
+model = timm.create_model(<span class="syn-string">"vit_base_patch16_224"</span>, pretrained=<span class="syn-keyword">True</span>, num_classes=<span class="syn-number">10</span>)</code></pre><p><code>timm</code> は 2026 年に視覚変換器の本番用デフォルト。ViT、DeiT、Swin、Swin-V2、ConvNeXt、ConvNeXt-V2、MaxViT、MViT、EfficientFormer などと同一 API で数十種類のモデルをサポートする。</p><p>マルチモーダル作業（画像 + テキスト）では、<code>transformers</code> に CLIP、SigLIP、BLIP-2、LLaVA が搭載されています。それらの画像エンコーダはすべて ViT のバリアントです。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/prompt-vit-vs-cnn-picker.md</code> — データセットサイズ、計算資源、推論スタックに基づいて ViT、ConvNeXt、Swin のどちらかを選ぶプロンプト。</li><li><code>outputs/skill-vit-patch-and-pos-embed-inspector.md</code> — ViT のパッチ埋め込みと位置埋め込みの形状がモデルの期待されるシーケンス長と一致するかを検証し、最も一般的な移行バグを検出するスキル。</li></ul><h2 id="exercises" class="">演習</h2><ol><li><strong>(Easy)</strong> 上記の小さな ViT の順伝播における中間テンソルすべての形状を表示する。以下を確認する: 入力 <code>(N, 3, 64, 64)</code> -&gt; パッチ <code>(N, 16, 192)</code> -&gt; CLS 付きで <code>(N, 17, 192)</code> -&gt; 分類器入力 <code>(N, 192)</code> -&gt; 出力 <code>(N, num_classes)</code>。</li><li><strong>(中)</strong> 事前学習済みの <code>timm</code> ViT-S/16 を、レッスン 4 の合成 CIFAR データセットでファインチューニングする。同じデータで ResNet-18 をファインチューニングした場合と比較する。学習時間と最終精度を報告する。</li><li><strong>(難)</strong> 超小型 ViT に対して MAE の事前学習を実装する：パッチの 75% をマスクし、エンコーダー＋小さなデコーダーを学習してマスクされたパッチを再構成する。事前学習の前後で、合成データ上のリニアプローブ精度を評価する。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>パッチ埋め込み</td><td class="col-says">「最初の畳み込み」</td><td>カーネルサイズ = ストライド = パッチサイズの conv で、画像をトークン埋め込みのグリッドに変換します</td></tr><tr><td>クラストークン</td><td class="col-says">「[CLS]」</td><td>トークン列の先頭に付加される学習されたベクトル。その最終出力がグローバルな画像表現です</td></tr><tr><td>位置埋め込み</td><td class="col-says">「学習済みの位置（Learned pos）」</td><td>各トークンに加えられ、トランスフォーマーに各パッチがどこから来たのかを知らせる学習されたベクトル</td></tr><tr><td>Pre-LN</td><td class="col-says">「サブレイヤー前のLayerNorm」</td><td>安定したトランスフォーマーバリアント：<code>x + sublayer(LN(x))</code>（<code>LN(x + sublayer(x))</code> ではなく）</td></tr><tr><td>マルチヘッド注意</td><td class="col-says">「並列アテンション」</td><td>標準的なTransformerの注意機構をnum_heads個の独立な部分空間に分割し、その後で連結する</td></tr><tr><td>ViT-B/16</td><td class="col-says">「ベース、パッチ16」</td><td>正式なサイズ: dim=768、depth=12、heads=12、patch_size=16、image=224、約86M パラメータ</td></tr><tr><td>DeiT</td><td class="col-says">「データ効率の高いViT」</td><td>強力なデータ拡張を用いた ImageNet-1k のみで訓練された ViT。大規模な事前学習データセットが厳密に必要ではないことを証明した</td></tr><tr><td>MAE</td><td class="col-says">「マスク付きオートエンコーダ（Masked autoencoder）」</td><td>自己教師あり事前学習: パッチの 75% をマスクして再構成する。主要な ViT 事前学習レシピ</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/2010.11929" target="_blank" rel="noopener">An Image is Worth 16x16 Words (Dosovitskiy et al., 2020)</a> — ViTの論文</li><li><a href="https://arxiv.org/abs/2012.12877" target="_blank" rel="noopener">DeiT: Data-efficient Image Transformers (Touvron et al., 2020)</a> — ImageNet-1kのみでViTを学習する方法</li><li><a href="https://arxiv.org/abs/2111.06377" target="_blank" rel="noopener">Masked Autoencoders are Scalable Vision Learners (He et al., 2022)</a> — MAEの事前学習</li><li><a href="https://huggingface.co/docs/timm" target="_blank" rel="noopener">timm documentation</a> — 本番で使うすべての vision transformer のリファレンス</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">ViTは画像をどうやってトークンの列にするか？</div><button type="button" class="quiz-opt">カーネルサイズ = ストライド = パッチサイズの畳み込みを適用して画像を重ならないパッチに分割し、各パッチを 1 回の操作でトークン埋め込みに線形射影する</button><button type="button" class="quiz-opt">画像全体を1つのベクトルに平坦化する</button><button type="button" class="quiz-opt">まずCNNを実行し、その特徴マップをトークンとして使用する</button><button type="button" class="quiz-opt">ピクセル強度をソートします</button><div class="quiz-exp">ViTの最初の層は kernel_size = stride = 16 のconvであり、224x224の画像を16x16パッチの14x14グリッドに変え、各パッチは dim=768 に射影されます。この単一のconvがパッチ化と射影の両方を行います。結果は196個のトークンで、標準のTransformerエンコーダが処理できます。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">ViT における [CLS] トークンとは何か、なぜ必要か。</div><button type="button" class="quiz-opt">欠損データのプレースホルダー</button><button type="button" class="quiz-opt">特別なピクセル値</button><button type="button" class="quiz-opt">ドロップアウトマスク</button><button type="button" class="quiz-opt">トークンシーケンスの前に付加された学習済みベクトル。N層のTransformer後、その出力は画像全体を集約して分類器ヘッドに供給する</button><div class="quiz-exp">ViTはBERTの規約に従う：パッチ列の先頭に学習済みのベクトル（CLSトークン）を追加する。自己注意により、すべてのトークンが他のすべてのトークンを参照できるため、CLSトークンはすべてのパッチからのグローバル情報を集約する。分類器はCLS出力のみを読む。代替設計では、すべてのパッチトークン上の平均プーリングを用いる（ConvNeXtや多くのViT後継モデルで使用）。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜ元のViT論文はResNetを上回るのにJFT-300Mでの事前学習を必要とし、DeiTでは必要でないのですか？</div><button type="button" class="quiz-opt">DeiT は異なる注意機構を使用します</button><button type="button" class="quiz-opt">ViTの論文は間違っていた</button><button type="button" class="quiz-opt">ViTはCNNよりも帰納バイアスが弱い。十分なデータがないと過学習する。DeiTは、強力なデータ拡張（RandAugment、Mixup、CutMix）、確率的深度、および任意のCNN蒸留を用いることで、ImageNet-1kのみでViTが問題なく学習できることを示した</button><button type="button" class="quiz-opt">ViTはJFT-300Mなしでは破綻している</button><div class="quiz-exp">ViTの帰納バイアスの欠如（局所性や翻訳同変性が組み込まれていない）により、ネットワークはこれらをデータから学習する必要がある。ImageNetの100万枚では困難であり、3億枚のJFT画像では容易である。DeiTはデータの代わりに学習レシピの改善を導入した：強力なデータ拡張、確率的深度、CNN教師からの蒸留。これらはすべて、事前知識の欠如を補う。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">Pre-LayerNorm（`x = x + sublayer(LN(x))`）とpost-LayerNorm（`x = LN(x + sublayer(x))`）— どちらが現代のTransformerで使われ、なぜか？</div><button type="button" class="quiz-opt">Post-LN；より単純である</button><button type="button" class="quiz-opt">どちらでもない — 現代の transformer は LayerNorm をスキップする</button><button type="button" class="quiz-opt">Pre-LN；学習率のウォームアップなしでより深いネットワークを安定に訓練し、およそ6層を超えるとpost-LNが苦しむ勾配の不安定さを避ける</button><button type="button" class="quiz-opt">これらは同一である</button><div class="quiz-exp">Post-LNは元のTransformer（2017年）であり、6〜8層を超えると慎重なウォームアップと小さな学習率が必要だった。Pre-LN（Xiong et al., 2020；ViT、GPT-2以降、現代のLLMのすべてが使用）は数値的により安定である：残差ストリームがLNを通過せずに蓄積し、各サブレイヤーが正規化された入力で動作する。12層より深いすべてのTransformerはPre-LNを使用する。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">Swin Transformerはウィンドウ付き注意を導入する。それはどのような問題を解決するか？</div><button type="button" class="quiz-opt">BatchNormはサポートされていない</button><button type="button" class="quiz-opt">テクスチャへの過学習</button><button type="button" class="quiz-opt">勾配の消失</button><button type="button" class="quiz-opt">フルアテンションはO((H*W)^2)のコストを持つ。Swinはアテンションを7×7パッチのローカルウィンドウに制限し、コストをO(H*W * window^2)に減らす。交互のブロックはウィンドウを半分だけシフトし、情報が最終的に画像全体に混合される。</button><div class="quiz-exp">224x224の画像に4x4パッチを使うと56*56 = 3136トークンになり、フルアテンションは1レイヤーあたり3136^2 = 約1000万ペア。Swinは7x7ウィンドウ内のみに注意し、ウィンドウあたり49^2 = 2401ペア（ウィンドウ数を除く）を与える。交互のブロックでのシフトウィンドウは、数層にわたってウィンドウ間で情報を混ぜる。これにより、アテンションを手放すことなく、TransformerにCNNのような局所性事前分布が戻る。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/04-computer-vision/13-3d-vision-nerf/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">3D Vision — Point Clouds &amp; NeRFs</div></a><a class="pg-next" href="../../../phases/04-computer-vision/15-real-time-edge/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">リアルタイムビジョン — エッジデプロイ</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

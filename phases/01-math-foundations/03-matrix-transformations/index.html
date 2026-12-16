@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>行列の変換｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/03-matrix-transformations/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="行列の変換｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/03-matrix-transformations/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="行列の変換｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ01 数学の基礎", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/"}, {"@type": "ListItem", "position": 3, "name": "行列の変換", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/03-matrix-transformations/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "行列の変換", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/03-matrix-transformations/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item active" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><div class="nav-lessons"><a href="../../../phases/01-math-foundations/01-linear-algebra-intuition/index.html">01 線形代数の直観</a><a href="../../../phases/01-math-foundations/02-vectors-matrices-operations/index.html">02 ベクトル、行列、演算</a><a class="active" href="../../../phases/01-math-foundations/03-matrix-transformations/index.html">03 行列の変換</a><a href="../../../phases/01-math-foundations/04-calculus-for-ml/index.html">04 機械学習のための微積分</a><a href="../../../phases/01-math-foundations/05-chain-rule-and-autodiff/index.html">05 連鎖律と自動微分</a><a href="../../../phases/01-math-foundations/06-probability-and-distributions/index.html">06 確率と分布</a><a href="../../../phases/01-math-foundations/07-bayes-theorem/index.html">07 Bayes&#x27; Theorem</a><a href="../../../phases/01-math-foundations/08-optimization/index.html">08 最適化</a><a href="../../../phases/01-math-foundations/09-information-theory/index.html">09 情報理論</a><a href="../../../phases/01-math-foundations/10-dimensionality-reduction/index.html">10 次元削減</a><a href="../../../phases/01-math-foundations/11-singular-value-decomposition/index.html">11 特異値分解</a><a href="../../../phases/01-math-foundations/12-tensor-operations/index.html">12 テンソル演算</a><a href="../../../phases/01-math-foundations/13-numerical-stability/index.html">13 Numerical Stability</a><a href="../../../phases/01-math-foundations/14-norms-and-distances/index.html">14 ノルムと距離</a><a href="../../../phases/01-math-foundations/15-statistics-for-ml/index.html">15 状態 機械学習のための統計学</a><a href="../../../phases/01-math-foundations/16-sampling-methods/index.html">16 サンプリング手法</a><a href="../../../phases/01-math-foundations/17-linear-systems/index.html">17 線形システム</a><a href="../../../phases/01-math-foundations/18-convex-optimization/index.html">18 凸最適化</a><a href="../../../phases/01-math-foundations/19-complex-numbers/index.html">19 AIのための複素数</a><a href="../../../phases/01-math-foundations/20-fourier-transform/index.html">20 フーリエ変換</a><a href="../../../phases/01-math-foundations/21-graph-theory/index.html">21 機械学習のためのグラフ理論（Graph Theory for Machine Learning）</a><a href="../../../phases/01-math-foundations/22-stochastic-processes/index.html">22 確率過程</a></div><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/01-math-foundations/index.html">01 数学の基礎</a><span>/</span><span>行列の変換</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">行列の変換</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python、Julia</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 1、レッスン 01-02（線形代数の直観、ベクトルと行列の演算）</span></div>
+</header>
+<article class="content">
+<div class="motto">行列は空間を書き換える機械です。すべての点に何をするか学べば、変換全体を理解できます。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>回転、拡大縮小、せん断、反射の行列を構築し、それらを2Dおよび3Dの点に適用する</li><li>複数の変換を行列積で合成し、順序が重要であることを検証する</li><li>特性方程式から2×2行列の固有値と固有ベクトルを計算する</li><li>なぜ eigenvalues が PCA の方向、RNN の安定性、spectral clustering の挙動を決めるのか</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">PCA について読み、「共分散行列の固有ベクトルを見つける」と書いてあります。モデルの安定性について読み、「すべての固有値の大きさが 1 未満か確認する」と書いてあります。データ拡張について読み、「ランダムな回転を適用する」と書いてあります。行列が空間を幾何学的にどう変えるか理解するまでは、どれも意味が分かりません。</p><p>行列は単なる数字のグリッドではない。行列表現は空間的な機械である。回転行列は点を回転させる。スケーリング行列は点を引き伸ばす。せん断行列は点を傾ける。ニューラルネットワークがデータに適用するあらゆる変換は、これらの一つ、またはそれらの合成である。このレッスンでは、これらの操作を具体的に理解できるようにする。</p><h2 id="the-concept" class="">概念</h2><h3 id="transformations-as-matrices">行列としての変換</h3><p>2Dのすべての線形変換は2x2行列で書けます。行列は基底ベクトル[1, 0]と[0, 1]がどこに行くかを正確に示します。それ以外のすべてはそこから従います。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph LR
+    subgraph Before["Standard Basis"]
+        e1["e1 = [1, 0] (along x)"]
+        e2["e2 = [0, 1] (along y)"]
+    end
+    subgraph Transform["Matrix M"]
+        M["M = columns are new basis vectors"]
+    end
+    subgraph After["After Transformation M"]
+        e1p["e1' = new x-basis"]
+        e2p["e2' = new y-basis"]
+    end
+    e1 --&gt; M --&gt; e1p
+    e2 --&gt; M --&gt; e2p</div></div></div></details><h3 id="rotation">回転</h3><p>角度 <span class="math-inline" data-math="inline">\theta</span> による 2D 回転は距離と角度を保ちます。すべての点を円弧に沿って動かします。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph LR
+    subgraph Before["Before Rotation"]
+        A["A(2, 1)"]
+        B["B(0, 2)"]
+    end
+    subgraph Rot["Rotate 45 degrees"]
+        R["R(θ) = [[cos θ, -sin θ], [sin θ, cos θ]]"]
+    end
+    subgraph After["After Rotation"]
+        Ap["A'(0.71, 2.12)"]
+        Bp["B'(-1.41, 1.41)"]
+    end
+    A --&gt; R --&gt; Ap
+    B --&gt; R --&gt; Bp</div></div></div></details><p>3Dでは、軸の周りに回転します。各軸には独自の回転行列があります：</p><div class="math-display" data-math="display">\begin{aligned}
+R_z(\theta) &amp;= \begin{bmatrix} \cos\theta &amp; -\sin\theta &amp; 0 \\ \sin\theta &amp; \cos\theta &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix} \quad \text{Rotate around z-axis (x-y plane spins, z stays)} \\[6pt]
+R_x(\theta) &amp;= \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; \cos\theta &amp; -\sin\theta \\ 0 &amp; \sin\theta &amp; \cos\theta \end{bmatrix} \quad \text{Rotate around x-axis (y-z plane spins, x stays)} \\[6pt]
+R_y(\theta) &amp;= \begin{bmatrix} \cos\theta &amp; 0 &amp; \sin\theta \\ 0 &amp; 1 &amp; 0 \\ -\sin\theta &amp; 0 &amp; \cos\theta \end{bmatrix} \quad \text{Rotate around y-axis (x-z plane spins, y stays)}
+\end{aligned}</div><h3 id="scaling">スケーリング</h3><p>スケーリングは各軸に沿って独立に伸縮または圧縮する。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">graph LR
+    subgraph Before["Before Scaling"]
+        A["A(2, 1)"]
+        B["B(0, 2)"]
+    end
+    subgraph Scale["Scale sx=2, sy=0.5"]
+        S["S = [[2, 0], [0, 0.5]]"]
+    end
+    subgraph After["After Scaling"]
+        Ap["A'(4, 0.5)"]
+        Bp["B'(0, 1)"]
+    end
+    A --&gt; S --&gt; Ap
+    B --&gt; S --&gt; Bp</div></div></div></details><h3 id="shearing">せん断</h3><p>せん断は一方の軸を傾け、他方を固定します。長方形を平行四辺形に変えます。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="4"><div class="mermaid mermaid-source" id="mermaid-4">graph LR
+    subgraph Before["Before Shear"]
+        A["A(1, 0)"]
+        B["B(0, 1)"]
+    end
+    subgraph Shear["Shear in x, k=1"]
+        Sh["Shx = [[1, k], [0, 1]]"]
+    end
+    subgraph After["After Shear"]
+        Ap["A(1, 0) unchanged"]
+        Bp["B'(1, 1) shifted"]
+    end
+    A --&gt; Sh --&gt; Ap
+    B --&gt; Sh --&gt; Bp</div></div></div></details><p>せん断行列：</p><ul><li><code>Shx = [[1, k], [0, 1]]</code> は <span class="math-inline" data-math="inline">x</span> を <span class="math-inline" data-math="inline">k \cdot y</span> だけシフトします</li><li><code>Shy = [[1, 0], [k, 1]]</code> は <span class="math-inline" data-math="inline">y</span> を <span class="math-inline" data-math="inline">k \cdot x</span> だけシフトします</li></ul><h3 id="reflection">反射</h3><p>反射は点を軸や直線に関して鏡映する。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="5"><div class="mermaid mermaid-source" id="mermaid-5">graph LR
+    subgraph Before["Before Reflection"]
+        A["A(2, 1)"]
+    end
+    subgraph Reflect["Reflect across y-axis"]
+        R["[[-1, 0], [0, 1]]"]
+    end
+    subgraph After["After Reflection"]
+        Ap["A'(-2, 1)"]
+    end
+    A --&gt; R --&gt; Ap</div></div></div></details><p>反射行列:</p><ul><li>y軸に関して反射: <code>[[-1, 0], [0, 1]]</code></li><li>x軸に関して反射: <code>[[1, 0], [0, -1]]</code></li></ul><h3 id="composition-chaining-transformations">合成：変換の連鎖</h3><p>変換 A の後に B を適用することは、その行列を乗算することと同じです：<code>result = B @ A @ point</code>。順序は重要です。回転してから拡大縮小する場合と、拡大縮小してから回転する場合で結果が異なります。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="6"><div class="mermaid mermaid-source" id="mermaid-6">graph LR
+    subgraph Path1["Rotate 90 then Scale (2, 0.5)"]
+        P1["(1, 0)"] --&gt;|"Rotate 90"| P2["(0, 1)"] --&gt;|"Scale"| P3["(0, 0.5)"]
+    end</div></div></div></details><p>合成済み： <code>S @ R = [[0, -2], [0.5, 0]]</code></p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="7"><div class="mermaid mermaid-source" id="mermaid-7">graph LR
+    subgraph Path2["Scale (2, 0.5) then Rotate 90"]
+        Q1["(1, 0)"] --&gt;|"Scale"| Q2["(2, 0)"] --&gt;|"Rotate 90"| Q3["(0, 2)"]
+    end</div></div></div></details><p>合成済み： <code>R @ S = [[0, -0.5], [2, 0]]</code></p><p>結果が異なる。行列積は可換ではない。</p><h3 id="eigenvalues-and-eigenvectors">固有値と固有ベクトル</h3><p>ほとんどのベクトルは、行列が作用すると方向が変わります。固有ベクトルは特別です。行列はそれらを拡大するだけで、回転させません。拡大率が固有値です。</p><pre><button class="code-copy" data-code="A @ v = lambda * v
+
+v is the eigenvector (direction that survives)
+lambda is the eigenvalue (how much it stretches)
+
+Example: A = | 2  1 |
+             | 1  2 |
+
+Eigenvector [1, 1] with eigenvalue 3:
+  A @ [1,1] = [3, 3] = 3 * [1, 1]     (same direction, scaled by 3)
+
+Eigenvector [1, -1] with eigenvalue 1:
+  A @ [1,-1] = [1, -1] = 1 * [1, -1]  (same direction, unchanged)">Copy</button><code>A @ v = lambda * v
+
+v is the eigenvector (direction that survives)
+lambda is the eigenvalue (how much it stretches)
+
+Example: A = | <span class="syn-number">2</span>  <span class="syn-number">1</span> |
+             | <span class="syn-number">1</span>  <span class="syn-number">2</span> |
+
+Eigenvector [<span class="syn-number">1</span>, <span class="syn-number">1</span>] with eigenvalue <span class="syn-number">3</span>:
+  A @ [<span class="syn-number">1</span>,<span class="syn-number">1</span>] = [<span class="syn-number">3</span>, <span class="syn-number">3</span>] = <span class="syn-number">3</span> * [<span class="syn-number">1</span>, <span class="syn-number">1</span>]     (same direction, scaled by <span class="syn-number">3</span>)
+
+Eigenvector [<span class="syn-number">1</span>, -<span class="syn-number">1</span>] with eigenvalue <span class="syn-number">1</span>:
+  A @ [<span class="syn-number">1</span>,-<span class="syn-number">1</span>] = [<span class="syn-number">1</span>, -<span class="syn-number">1</span>] = <span class="syn-number">1</span> * [<span class="syn-number">1</span>, -<span class="syn-number">1</span>]  (same direction, unchanged)</code></pre><p>この行列は[1, 1]方向に3倍に空間を伸ばし、[1, -1]はそのままにします。その他のすべての方向はこれらの2つの混合です。</p><h3 id="eigendecomposition">固有分解</h3><p>もし行列に <span class="math-inline" data-math="inline">n</span> 個の線形独立な固有ベクトルがあれば、それを分解できます：</p><pre><button class="code-copy" data-code="A = V @ D @ V^(-1)
+
+V = matrix whose columns are eigenvectors
+D = diagonal matrix of eigenvalues
+V^(-1) = inverse of V
+
+This says: rotate into eigenvector coordinates, scale along each axis, rotate back.">Copy</button><code>A = V @ D @ V^(-<span class="syn-number">1</span>)
+
+V = matrix whose columns are eigenvectors
+D = diagonal matrix of eigenvalues
+V^(-<span class="syn-number">1</span>) = inverse of V
+
+This says: rotate into eigenvector coordinates, scale along each axis, rotate back.</code></pre><h3 id="why-eigenvalues-matter">なぜ固有値が重要なのか</h3><p><strong>PCA.</strong> 共分散行列の固有ベクトルが主成分である。固有値は各成分がどれだけの分散を捉えるかを示す。固有値でソートし、上位 <span class="math-inline" data-math="inline">k</span> を残せば、次元削減ができたことになる。</p><p><strong>安定性.</strong> 再帰ネットワークや力学系では、大きさ &gt; 1 の固有値が出力を爆発させます。大きさ &lt; 1 は消滅させます。これが、1文で述べられた消失／爆発勾配問題です。</p><p><strong>スペクトル手法。</strong> グラフニューラルネットワークは隣接行列の固有値を使います。スペクトラルクラスタリングはラプラシアンの固有値を使います。固有ベクトルはグラフの構造を明らかにします。</p><h3 id="determinant-as-volume-scaling-factor">行列式としての体積スケーリング係数</h3><p>変換行列の行列式は、それが面積（2D）または体積（3D）をどれだけスケールするかを示します。</p><pre><button class="code-copy" data-code="det = 1:   area preserved (rotation)
+det = 2:   area doubled
+det = 0:   space crushed to lower dimension (singular)
+det = -1:  area preserved but orientation flipped (reflection)
+
+| det(Rotation) | = 1        (always)
+| det(Scale sx, sy) | = sx * sy
+| det(Shear) | = 1           (area preserved)
+| det(Reflection) | = -1     (orientation flipped)">Copy</button><code>det = <span class="syn-number">1</span>:   area preserved (rotation)
+det = <span class="syn-number">2</span>:   area doubled
+det = <span class="syn-number">0</span>:   space crushed to lower dimension (singular)
+det = -<span class="syn-number">1</span>:  area preserved but orientation flipped (reflection)
+
+| det(Rotation) | = <span class="syn-number">1</span>        (always)
+| det(Scale sx, sy) | = sx * sy
+| det(Shear) | = <span class="syn-number">1</span>           (area preserved)
+| det(Reflection) | = -<span class="syn-number">1</span>     (orientation flipped)</code></pre><div class="lesson-figure" data-figure="matrix-transform"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">matrix-transform</span><span class="figure-note">静的ビルドでは省略されたインタラクティブな図</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-transformation-matrices-from-scratch-python">ステップ 1: 変換行列をゼロから実装（Python）（Transformation matrices from scratch (Python)）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='import math
+
+def rotation_2d(theta):
+    c, s = math.cos(theta), math.sin(theta)
+    return [[c, -s], [s, c]]
+
+def scaling_2d(sx, sy):
+    return [[sx, 0], [0, sy]]
+
+def shearing_2d(kx, ky):
+    return [[1, kx], [ky, 1]]
+
+def reflection_x():
+    return [[1, 0], [0, -1]]
+
+def reflection_y():
+    return [[-1, 0], [0, 1]]
+
+def mat_vec_mul(matrix, vector):
+    return [
+        sum(matrix[i][j] * vector[j] for j in range(len(vector)))
+        for i in range(len(matrix))
+    ]
+
+def mat_mul(a, b):
+    rows_a, cols_b = len(a), len(b[0])
+    cols_a = len(a[0])
+    return [
+        [sum(a[i][k] * b[k][j] for k in range(cols_a)) for j in range(cols_b)]
+        for i in range(rows_a)
+    ]
+
+point = [1.0, 0.0]
+angle = math.pi / 4
+
+rotated = mat_vec_mul(rotation_2d(angle), point)
+print(f"Rotate (1,0) by 45 deg: ({rotated[0]:.4f}, {rotated[1]:.4f})")
+
+scaled = mat_vec_mul(scaling_2d(2, 3), [1.0, 1.0])
+print(f"Scale (1,1) by (2,3): ({scaled[0]:.1f}, {scaled[1]:.1f})")
+
+sheared = mat_vec_mul(shearing_2d(1, 0), [1.0, 1.0])
+print(f"Shear (1,1) kx=1: ({sheared[0]:.1f}, {sheared[1]:.1f})")
+
+reflected = mat_vec_mul(reflection_y(), [2.0, 1.0])
+print(f"Reflect (2,1) across y: ({reflected[0]:.1f}, {reflected[1]:.1f})")'>Copy</button><code><span class="syn-keyword">import</span> math
+
+<span class="syn-keyword">def</span> rotation_2d(theta):
+    c, s = math.cos(theta), math.sin(theta)
+    <span class="syn-keyword">return</span> [[c, -s], [s, c]]
+
+<span class="syn-keyword">def</span> scaling_2d(sx, sy):
+    <span class="syn-keyword">return</span> [[sx, <span class="syn-number">0</span>], [<span class="syn-number">0</span>, sy]]
+
+<span class="syn-keyword">def</span> shearing_2d(kx, ky):
+    <span class="syn-keyword">return</span> [[<span class="syn-number">1</span>, kx], [ky, <span class="syn-number">1</span>]]
+
+<span class="syn-keyword">def</span> reflection_x():
+    <span class="syn-keyword">return</span> [[<span class="syn-number">1</span>, <span class="syn-number">0</span>], [<span class="syn-number">0</span>, -<span class="syn-number">1</span>]]
+
+<span class="syn-keyword">def</span> reflection_y():
+    <span class="syn-keyword">return</span> [[-<span class="syn-number">1</span>, <span class="syn-number">0</span>], [<span class="syn-number">0</span>, <span class="syn-number">1</span>]]
+
+<span class="syn-keyword">def</span> mat_vec_mul(matrix, vector):
+    <span class="syn-keyword">return</span> [
+        sum(matrix[i][j] * vector[j] <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(len(vector)))
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(matrix))
+    ]
+
+<span class="syn-keyword">def</span> mat_mul(a, b):
+    rows_a, cols_b = len(a), len(b[<span class="syn-number">0</span>])
+    cols_a = len(a[<span class="syn-number">0</span>])
+    <span class="syn-keyword">return</span> [
+        [sum(a[i][k] * b[k][j] <span class="syn-keyword">for</span> k <span class="syn-keyword">in</span> range(cols_a)) <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(cols_b)]
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(rows_a)
+    ]
+
+point = [<span class="syn-number">1.0</span>, <span class="syn-number">0.0</span>]
+angle = math.pi / <span class="syn-number">4</span>
+
+rotated = mat_vec_mul(rotation_2d(angle), point)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Rotate (1,0) by 45 deg: ({rotated[0]:.4f}, {rotated[1]:.4f})"</span>)
+
+scaled = mat_vec_mul(scaling_2d(<span class="syn-number">2</span>, <span class="syn-number">3</span>), [<span class="syn-number">1.0</span>, <span class="syn-number">1.0</span>])
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Scale (1,1) by (2,3): ({scaled[0]:.1f}, {scaled[1]:.1f})"</span>)
+
+sheared = mat_vec_mul(shearing_2d(<span class="syn-number">1</span>, <span class="syn-number">0</span>), [<span class="syn-number">1.0</span>, <span class="syn-number">1.0</span>])
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Shear (1,1) kx=1: ({sheared[0]:.1f}, {sheared[1]:.1f})"</span>)
+
+reflected = mat_vec_mul(reflection_y(), [<span class="syn-number">2.0</span>, <span class="syn-number">1.0</span>])
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Reflect (2,1) across y: ({reflected[0]:.1f}, {reflected[1]:.1f})"</span>)</code></pre><h3 id="step-2-composition-of-transformations">ステップ2：変換の合成</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='R = rotation_2d(math.pi / 2)
+S = scaling_2d(2, 0.5)
+
+rotate_then_scale = mat_mul(S, R)
+scale_then_rotate = mat_mul(R, S)
+
+point = [1.0, 0.0]
+result1 = mat_vec_mul(rotate_then_scale, point)
+result2 = mat_vec_mul(scale_then_rotate, point)
+
+print(f"Rotate 90 then scale: ({result1[0]:.2f}, {result1[1]:.2f})")
+print(f"Scale then rotate 90: ({result2[0]:.2f}, {result2[1]:.2f})")
+print(f"Same? {result1 == result2}")'>Copy</button><code>R = rotation_2d(math.pi / <span class="syn-number">2</span>)
+S = scaling_2d(<span class="syn-number">2</span>, <span class="syn-number">0.5</span>)
+
+rotate_then_scale = mat_mul(S, R)
+scale_then_rotate = mat_mul(R, S)
+
+point = [<span class="syn-number">1.0</span>, <span class="syn-number">0.0</span>]
+result1 = mat_vec_mul(rotate_then_scale, point)
+result2 = mat_vec_mul(scale_then_rotate, point)
+
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Rotate 90 then scale: ({result1[0]:.2f}, {result1[1]:.2f})"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Scale then rotate 90: ({result2[0]:.2f}, {result2[1]:.2f})"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Same? {result1 == result2}"</span>)</code></pre><h3 id="step-3-eigenvalues-from-scratch-2x2">ステップ3：固有値を自作する（2×2）</h3><p>2x2 行列 <code>[[a, b], [c, d]]</code> の場合、固有値は特性方程式を解きます：<span class="math-inline" data-math="inline">\lambda^2 - (a+d)\lambda + (ad - bc) = 0</span>。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def eigenvalues_2x2(matrix):
+    a, b = matrix[0]
+    c, d = matrix[1]
+    trace = a + d
+    det = a * d - b * c
+    discriminant = trace ** 2 - 4 * det
+    if discriminant &lt; 0:
+        real = trace / 2
+        imag = (-discriminant) ** 0.5 / 2
+        return (complex(real, imag), complex(real, -imag))
+    sqrt_disc = discriminant ** 0.5
+    return ((trace + sqrt_disc) / 2, (trace - sqrt_disc) / 2)
+
+def eigenvector_2x2(matrix, eigenvalue):
+    a, b = matrix[0]
+    c, d = matrix[1]
+    if abs(b) &gt; 1e-10:
+        v = [b, eigenvalue - a]
+    elif abs(c) &gt; 1e-10:
+        v = [eigenvalue - d, c]
+    else:
+        if abs(a - eigenvalue) &lt; 1e-10:
+            v = [1, 0]
+        else:
+            v = [0, 1]
+    mag = (v[0] ** 2 + v[1] ** 2) ** 0.5
+    return [v[0] / mag, v[1] / mag]
+
+A = [[2, 1], [1, 2]]
+vals = eigenvalues_2x2(A)
+print(f"Matrix: {A}")
+print(f"Eigenvalues: {vals[0]:.4f}, {vals[1]:.4f}")
+
+for val in vals:
+    vec = eigenvector_2x2(A, val)
+    result = mat_vec_mul(A, vec)
+    scaled = [val * vec[0], val * vec[1]]
+    print(f"  lambda={val:.1f}, v={[round(x,4) for x in vec]}")
+    print(f"    A@v = {[round(x,4) for x in result]}")
+    print(f"    l*v = {[round(x,4) for x in scaled]}")'>Copy</button><code><span class="syn-keyword">def</span> eigenvalues_2x2(matrix):
+    a, b = matrix[<span class="syn-number">0</span>]
+    c, d = matrix[<span class="syn-number">1</span>]
+    trace = a + d
+    det = a * d - b * c
+    discriminant = trace ** <span class="syn-number">2</span> - <span class="syn-number">4</span> * det
+    <span class="syn-keyword">if</span> discriminant &lt; <span class="syn-number">0</span>:
+        real = trace / <span class="syn-number">2</span>
+        imag = (-discriminant) ** <span class="syn-number">0.5</span> / <span class="syn-number">2</span>
+        <span class="syn-keyword">return</span> (complex(real, imag), complex(real, -imag))
+    sqrt_disc = discriminant ** <span class="syn-number">0.5</span>
+    <span class="syn-keyword">return</span> ((trace + sqrt_disc) / <span class="syn-number">2</span>, (trace - sqrt_disc) / <span class="syn-number">2</span>)
+
+<span class="syn-keyword">def</span> eigenvector_2x2(matrix, eigenvalue):
+    a, b = matrix[<span class="syn-number">0</span>]
+    c, d = matrix[<span class="syn-number">1</span>]
+    <span class="syn-keyword">if</span> abs(b) &gt; 1e-<span class="syn-number">10</span>:
+        v = [b, eigenvalue - a]
+    <span class="syn-keyword">elif</span> abs(c) &gt; 1e-<span class="syn-number">10</span>:
+        v = [eigenvalue - d, c]
+    <span class="syn-keyword">else</span>:
+        <span class="syn-keyword">if</span> abs(a - eigenvalue) &lt; 1e-<span class="syn-number">10</span>:
+            v = [<span class="syn-number">1</span>, <span class="syn-number">0</span>]
+        <span class="syn-keyword">else</span>:
+            v = [<span class="syn-number">0</span>, <span class="syn-number">1</span>]
+    mag = (v[<span class="syn-number">0</span>] ** <span class="syn-number">2</span> + v[<span class="syn-number">1</span>] ** <span class="syn-number">2</span>) ** <span class="syn-number">0.5</span>
+    <span class="syn-keyword">return</span> [v[<span class="syn-number">0</span>] / mag, v[<span class="syn-number">1</span>] / mag]
+
+A = [[<span class="syn-number">2</span>, <span class="syn-number">1</span>], [<span class="syn-number">1</span>, <span class="syn-number">2</span>]]
+vals = eigenvalues_2x2(A)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Matrix: {A}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Eigenvalues: {vals[0]:.4f}, {vals[1]:.4f}"</span>)
+
+<span class="syn-keyword">for</span> val <span class="syn-keyword">in</span> vals:
+    vec = eigenvector_2x2(A, val)
+    result = mat_vec_mul(A, vec)
+    scaled = [val * vec[<span class="syn-number">0</span>], val * vec[<span class="syn-number">1</span>]]
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  lambda={val:.1f}, v={[round(x,4) for x in vec]}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"    A@v = {[round(x,4) for x in result]}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"    l*v = {[round(x,4) for x in scaled]}"</span>)</code></pre><h3 id="step-4-determinant-as-volume-scaling-factor">ステップ 4: 体積スケーリング係数としての行列式</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def det_2x2(matrix):
+    return matrix[0][0] * matrix[1][1] - matrix[0][1] * matrix[1][0]
+
+print(f"det(rotation 45) = {det_2x2(rotation_2d(math.pi/4)):.4f}")
+print(f"det(scale 2,3)   = {det_2x2(scaling_2d(2, 3)):.1f}")
+print(f"det(shear kx=1)  = {det_2x2(shearing_2d(1, 0)):.1f}")
+print(f"det(reflect y)   = {det_2x2(reflection_y()):.1f}")
+
+singular = [[1, 2], [2, 4]]
+print(f"det(singular)     = {det_2x2(singular):.1f}")
+print("Singular: columns are proportional, space collapses to a line.")'>Copy</button><code><span class="syn-keyword">def</span> det_2x2(matrix):
+    <span class="syn-keyword">return</span> matrix[<span class="syn-number">0</span>][<span class="syn-number">0</span>] * matrix[<span class="syn-number">1</span>][<span class="syn-number">1</span>] - matrix[<span class="syn-number">0</span>][<span class="syn-number">1</span>] * matrix[<span class="syn-number">1</span>][<span class="syn-number">0</span>]
+
+<span class="syn-keyword">print</span>(f<span class="syn-string">"det(rotation 45) = {det_2x2(rotation_2d(math.pi/4)):.4f}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"det(scale 2,3)   = {det_2x2(scaling_2d(2, 3)):.1f}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"det(shear kx=1)  = {det_2x2(shearing_2d(1, 0)):.1f}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"det(reflect y)   = {det_2x2(reflection_y()):.1f}"</span>)
+
+singular = [[<span class="syn-number">1</span>, <span class="syn-number">2</span>], [<span class="syn-number">2</span>, <span class="syn-number">4</span>]]
+<span class="syn-keyword">print</span>(f<span class="syn-string">"det(singular)     = {det_2x2(singular):.1f}"</span>)
+<span class="syn-keyword">print</span>(<span class="syn-string">"Singular: columns are proportional, space collapses to a line."</span>)</code></pre><h2 id="use-it" class=" section-use">It を使う</h2><p>NumPyはこれをすべて最適化されたルーチンで処理します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import numpy as np
+
+theta = np.pi / 4
+R = np.array([[np.cos(theta), -np.sin(theta)],
+              [np.sin(theta),  np.cos(theta)]])
+
+point = np.array([1.0, 0.0])
+print(f"Rotate (1,0) by 45 deg: {R @ point}")
+
+S = np.diag([2.0, 3.0])
+composed = S @ R
+print(f"Scale(2,3) after Rotate(45): {composed @ point}")
+
+A = np.array([[2, 1], [1, 2]], dtype=float)
+eigenvalues, eigenvectors = np.linalg.eig(A)
+print(f"\nEigenvalues: {eigenvalues}")
+print(f"Eigenvectors (columns):\n{eigenvectors}")
+
+for i in range(len(eigenvalues)):
+    v = eigenvectors[:, i]
+    lam = eigenvalues[i]
+    print(f"  A @ v{i} = {A @ v}, lambda * v{i} = {lam * v}")
+
+print(f"\ndet(R) = {np.linalg.det(R):.4f}")
+print(f"det(S) = {np.linalg.det(S):.1f}")
+
+B = np.array([[3, 1], [0, 2]], dtype=float)
+vals, vecs = np.linalg.eig(B)
+D = np.diag(vals)
+V = vecs
+reconstructed = V @ D @ np.linalg.inv(V)
+print(f"\nEigendecomposition A = V @ D @ V^-1:")
+print(f"Original:\n{B}")
+print(f"Reconstructed:\n{reconstructed}")'>Copy</button><code><span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+
+theta = np.pi / <span class="syn-number">4</span>
+R = np.array([[np.cos(theta), -np.sin(theta)],
+              [np.sin(theta),  np.cos(theta)]])
+
+point = np.array([<span class="syn-number">1.0</span>, <span class="syn-number">0.0</span>])
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Rotate (1,0) by 45 deg: {R @ point}"</span>)
+
+S = np.diag([<span class="syn-number">2.0</span>, <span class="syn-number">3.0</span>])
+composed = S @ R
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Scale(2,3) after Rotate(45): {composed @ point}"</span>)
+
+A = np.array([[<span class="syn-number">2</span>, <span class="syn-number">1</span>], [<span class="syn-number">1</span>, <span class="syn-number">2</span>]], dtype=float)
+eigenvalues, eigenvectors = np.linalg.eig(A)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"\nEigenvalues: {eigenvalues}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Eigenvectors (columns):\n{eigenvectors}"</span>)
+
+<span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(eigenvalues)):
+    v = eigenvectors[:, i]
+    lam = eigenvalues[i]
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  A @ v{i} = {A @ v}, lambda * v{i} = {lam * v}"</span>)
+
+<span class="syn-keyword">print</span>(f<span class="syn-string">"\ndet(R) = {np.linalg.det(R):.4f}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"det(S) = {np.linalg.det(S):.1f}"</span>)
+
+B = np.array([[<span class="syn-number">3</span>, <span class="syn-number">1</span>], [<span class="syn-number">0</span>, <span class="syn-number">2</span>]], dtype=float)
+vals, vecs = np.linalg.eig(B)
+D = np.diag(vals)
+V = vecs
+reconstructed = V @ D @ np.linalg.inv(V)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"\nEigendecomposition A = V @ D @ V^-1:"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Original:\n{B}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Reconstructed:\n{reconstructed}"</span>)</code></pre><h3 id="3d-rotations-with-numpy">NumPyによる3D回転</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def rotation_3d_z(theta):
+    c, s = np.cos(theta), np.sin(theta)
+    return np.array([[c, -s, 0], [s, c, 0], [0, 0, 1]])
+
+def rotation_3d_x(theta):
+    c, s = np.cos(theta), np.sin(theta)
+    return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
+
+point_3d = np.array([1.0, 0.0, 0.0])
+rotated_z = rotation_3d_z(np.pi / 2) @ point_3d
+rotated_x = rotation_3d_x(np.pi / 2) @ point_3d
+
+print(f"\n3D point: {point_3d}")
+print(f"Rotate 90 around z: {np.round(rotated_z, 4)}")
+print(f"Rotate 90 around x: {np.round(rotated_x, 4)}")'>Copy</button><code><span class="syn-keyword">def</span> rotation_3d_z(theta):
+    c, s = np.cos(theta), np.sin(theta)
+    <span class="syn-keyword">return</span> np.array([[c, -s, <span class="syn-number">0</span>], [s, c, <span class="syn-number">0</span>], [<span class="syn-number">0</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>]])
+
+<span class="syn-keyword">def</span> rotation_3d_x(theta):
+    c, s = np.cos(theta), np.sin(theta)
+    <span class="syn-keyword">return</span> np.array([[<span class="syn-number">1</span>, <span class="syn-number">0</span>, <span class="syn-number">0</span>], [<span class="syn-number">0</span>, c, -s], [<span class="syn-number">0</span>, s, c]])
+
+point_3d = np.array([<span class="syn-number">1.0</span>, <span class="syn-number">0.0</span>, <span class="syn-number">0.0</span>])
+rotated_z = rotation_3d_z(np.pi / <span class="syn-number">2</span>) @ point_3d
+rotated_x = rotation_3d_x(np.pi / <span class="syn-number">2</span>) @ point_3d
+
+<span class="syn-keyword">print</span>(f<span class="syn-string">"\n3D point: {point_3d}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Rotate 90 around z: {np.round(rotated_z, 4)}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Rotate 90 around x: {np.round(rotated_x, 4)}"</span>)</code></pre><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは、PCA（フェーズ2）とニューラルネットワークの重み分析のための幾何学的基礎を構築します。ここで構築する固有値／固有ベクトルコードは、生産 ML システムにおける次元削減、スペクトルクラスタリング、安定性解析を支えるのと同じアルゴリズムです。</p><h2 id="exercises" class="">演習</h2><ol><li>単位正方形（角は [0,0]、[1,0]、[1,1]、[0,1]）に回転、拡大縮小、せん断を適用します。それぞれの変換後の角を出力します。回転が角間の距離を保つことを確認してください。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li>特性方程式を使って、行列 [[4, 2], [1, 3]] の固有値を手計算で求めてください。次に、ゼロから実装した関数とNumPyで検証してください。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li>3つの変換の合成（30度回転、[1.5, 0.8]によるスケーリング、kx=0.3のせん断）を作成し、円上に配置した8点に適用する。変換前後の座標を出力する。合成行列の行列式を計算し、個々の行列式の積に等しいことを検証する。</li></ol><h3 id="hints">ヒント</h3><p><strong>演習1.</strong> <code>rotation_2d</code>、<code>scaling_2d</code>、<code>shearing_2d</code> を <code>mat_vec_mul</code> を使って各頂点に適用する。回転については、4辺の長さと2本の対角線の長さを、変更前と変更後に計算する。それぞれ変わってはならない。</p><p><strong>Exercise 2.</strong> 特性方程式 <span class="math-inline" data-math="inline">\lambda^2 - (\text{trace})\lambda + \det = 0</span> を書いて解く。2つの値の和がトレース(7)になり、積が行列式(10)になることを確認し、<code>eigenvalues_2x2</code> と <code>np.linalg.eigvals</code> と比較する。</p><p><strong>Exercise 3.</strong> 3つの行列を組み立て、シアーには <code>shearing_2d(0.3, 0)</code> を使い、適用順に <code>mat_mul</code> で掛け、その結果を <span class="math-inline" data-math="inline">(\cos\theta, \sin\theta)</span> の8点に適用する。回転の行列式は1、シアーの行列式も1なので、合成の <code>det_2x2</code> は <span class="math-inline" data-math="inline">1.5 \times 0.8 = 1.2</span> に等しくなるはずだ。</p><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>回転行列</td><td class="col-says">「ものを回転させる」</td><td>距離と角度を保ちながら、点を円弧に沿って動かす直交行列。行列式は常に 1</td></tr><tr><td>スケーリング行列</td><td class="col-says">「ものを大きくする（Makes things bigger）」</td><td>各軸に沿って独立に伸縮または圧縮する対角行列。行列式はスケール係数の積だ。</td></tr><tr><td>せん断行列</td><td class="col-says">「物体を傾ける」</td><td>ある座標を別の座標に比例してシフトし、長方形を平行四辺形に変える行列。行列式は 1 です。</td></tr><tr><td>反射</td><td class="col-says">「Mirrors things（ものを鏡のように反映する）」</td><td>軸や平面に対して空間を反転する行列。行列式は -1 です。</td></tr><tr><td>合成</td><td class="col-says">「2つのことを行う」</td><td>変換行列を掛けて操作を連鎖させます。順序が重要です：B @ AはAを先に適用し、次にBを適用することを意味します。</td></tr><tr><td>固有ベクトル</td><td class="col-says">「特別な方向」</td><td>その行列が回転させず、ただスケールするだけの方向。変換の指紋。</td></tr><tr><td>固有値</td><td class="col-says">「どれだけ伸縮するか」</td><td>行列が固有ベクトルをスケールするスカラー係数。負（反転）や複素数（回転）になり得ます。</td></tr><tr><td>固有分解</td><td class="col-says">「行列を分解する」</td><td>行列を <span class="math-inline" data-math="inline">V D V^{-1}</span> として書き、基本的なスケーリング方向と大きさに分離する。</td></tr><tr><td>行列式</td><td class="col-says">"行列からの単一の数値"</td><td>変換が面積(2D)または体積(3D)をスケールする係数。0 は変換が不可逆であることを意味する。</td></tr><tr><td>特性方程式</td><td class="col-says">「固有値はどこから来るか」</td><td><span class="math-inline" data-math="inline">\det(A - \lambda I) = 0</span>。固有値の根となる多項式。</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://www.3blue1brown.com/lessons/linear-transformations" target="_blank" rel="noopener">3Blue1Brown: Linear Transformations</a> -- 行列が空間をどのように変換するかの視覚的直観</li><li><a href="https://www.3blue1brown.com/lessons/eigenvalues" target="_blank" rel="noopener">3Blue1Brown: Eigenvectors and Eigenvalues</a> -- 固有ベクトルが幾何学的に何を意味するかの最良の視覚的説明</li><li><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" target="_blank" rel="noopener">MIT 18.06 第21回講義: 固有値と固有ベクトル</a> -- Gilbert Strang の古典的な扱い</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">行列の固有ベクトルとは何か？</div><button type="button" class="quiz-opt">乗算されるときに行列が回転させることはなく、単にスケールするだけのベクトル</button><button type="button" class="quiz-opt">ベクトルとして表された行列の対角要素</button><button type="button" class="quiz-opt">行列の最大行</button><button type="button" class="quiz-opt">行列のすべての列に直交するベクトル</button><div class="quiz-exp">固有ベクトル v は Av = λ*v を満たし、行列 A が v の方向を変えずにスカラー因子 λ（固有値）だけを伸縮することを意味する。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">2D変換行列の行列式は幾何学的に何を表すか？</div><button type="button" class="quiz-opt">行列が持つ固有ベクトルの数</button><button type="button" class="quiz-opt">行列が適用する回転の角度</button><button type="button" class="quiz-opt">行列が面積をスケールする倍率</button><button type="button" class="quiz-opt">行列のトレース</button><div class="quiz-exp">行列式は変換が面積をどれだけスケールするかを表します。det=1 は面積を保存し（回転）、det=2 は面積を2倍にし、det=0 はより低次元に潰し、det=-1 は面積を保存しつつ向きを反転します。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜ行列変換の順序は重要なのか？（つまり、なぜR @ SはS @ Rと異なるのか？）</div><button type="button" class="quiz-opt">片方の順序が他方より大きい行列を生成します</button><button type="button" class="quiz-opt">行列式は順序ごとに異なります</button><button type="button" class="quiz-opt">行列の乗算は交換法則が成り立たない：回転してからスケーリングすると、スケーリングしてから回転する場合と異なる結果になる</button><button type="button" class="quiz-opt">行列の加算は交換法則が成り立たない</button><div class="quiz-exp">行列の乗算は交換法則が成り立たない。(1,0) を 90 度回転してから (2,0.5) でスケーリングすると (0,0.5) になるが、先にスケーリングしてから回転すると (0,2) になる。幾何演算の合成順序が異なる。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">リカレントニューラルネットワークでは、重み行列の固有値の大きさが1を超えると何が起こりますか？</div><button type="button" class="quiz-opt">固有値は学習とともに1に収束します</button><button type="button" class="quiz-opt">ネットワークはより安定になります</button><button type="button" class="quiz-opt">出力はタイムステップごとに指数的に増大する（爆発的勾配問題）</button><button type="button" class="quiz-opt">ネットワークはより速く学習します</button><div class="quiz-exp">行列による繰り返しの乗算は固有値の方向を増幅する。固有値が1より大きいと指数的増加（勾配爆発）が起こり、1より小さいと指数的減衰（勾配消失）が起こる。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">行列 A = [[2, 1], [1, 2]] の固有値は 3 と 1 です。固有分解 A = V @ D @ V^(-1) は何を明らかにしますか？</div><button type="button" class="quiz-opt">Aはランク1であり、すべてのベクトルを1本の線に写す</button><button type="button" class="quiz-opt">Aは2つの回転に等しい</button><button type="button" class="quiz-opt">すべてのベクトルを2倍の係数で圧縮する</button><button type="button" class="quiz-opt">[1,1] 方向に 3 倍、[1,-1] 方向は変化しないよう空間を伸長する</button><div class="quiz-exp">固有値3と固有ベクトル [1,1] は、A が対角方向に3倍に伸長することを意味します。固有値1と固有ベクトル [1,-1] は、A が反対角方向を変化させないことを意味します。D は {3,1} を、V は固有ベクトルを保持します。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/01-math-foundations/02-vectors-matrices-operations/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">ベクトル、行列、演算</div></a><a class="pg-next" href="../../../phases/01-math-foundations/04-calculus-for-ml/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">機械学習のための微積分</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

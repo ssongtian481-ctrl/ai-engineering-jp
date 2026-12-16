@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>不均衡データの処理｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/17-imbalanced-data/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="不均衡データの処理｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/17-imbalanced-data/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="不均衡データの処理｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ02 機械学習の基礎", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/"}, {"@type": "ListItem", "position": 3, "name": "不均衡データの処理", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/17-imbalanced-data/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "不均衡データの処理", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/17-imbalanced-data/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item active" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><div class="nav-lessons"><a href="../../../phases/02-ml-fundamentals/01-what-is-machine-learning/index.html">01 What Is Machine Learning</a><a href="../../../phases/02-ml-fundamentals/02-linear-regression/index.html">02 線形回帰</a><a href="../../../phases/02-ml-fundamentals/03-logistic-regression/index.html">03 ロジスティック回帰（Logistic Regression）</a><a href="../../../phases/02-ml-fundamentals/04-decision-trees/index.html">04 決定木とランダムフォレスト</a><a href="../../../phases/02-ml-fundamentals/05-support-vector-machines/index.html">05 サポートベクターマシン</a><a href="../../../phases/02-ml-fundamentals/06-knn-and-distances/index.html">06 K近傍法と距離</a><a href="../../../phases/02-ml-fundamentals/07-unsupervised-learning/index.html">07 教師なし学習</a><a href="../../../phases/02-ml-fundamentals/08-feature-engineering/index.html">08 特徴エンジニアリングと選択</a><a href="../../../phases/02-ml-fundamentals/09-model-evaluation/index.html">09 モデル評価</a><a href="../../../phases/02-ml-fundamentals/10-bias-variance/index.html">10 バイアス・分散トレードオフ</a><a href="../../../phases/02-ml-fundamentals/11-ensemble-methods/index.html">11 アンサンブル手法</a><a href="../../../phases/02-ml-fundamentals/12-hyperparameter-tuning/index.html">12 ハイパーパラメータのチューニング</a><a href="../../../phases/02-ml-fundamentals/13-ml-pipelines/index.html">13 ML Pipelines</a><a href="../../../phases/02-ml-fundamentals/14-naive-bayes/index.html">14 ナイーブベイズ</a><a href="../../../phases/02-ml-fundamentals/15-time-series/index.html">15 時系列の基礎</a><a href="../../../phases/02-ml-fundamentals/16-anomaly-detection/index.html">16 異常検出</a><a class="active" href="../../../phases/02-ml-fundamentals/17-imbalanced-data/index.html">17 不均衡データの処理</a><a href="../../../phases/02-ml-fundamentals/18-feature-selection/index.html">18 特徴選択</a><a href="../../../phases/02-ml-fundamentals/19-ml-system-design/index.html">19 ML System Design — From Problem to Deployed Model</a><a href="../../../phases/02-ml-fundamentals/20-model-monitoring-and-drift/index.html">20 生産環境でのモデルの監視 — データドリフトとコンセプトドリフト</a><a href="../../../phases/02-ml-fundamentals/21-feature-stores-and-training-serving-skew/index.html">21 機能ストアと学習・サービングのずれ</a></div><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/02-ml-fundamentals/index.html">02 機械学習の基礎</a><span>/</span><span>不均衡データの処理</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">不均衡データの処理</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 2, レッスン 01-09 (特に評価指標)</span></div>
+</header>
+<article class="content">
+<div class="motto">データの99%が「正常」である場合、精度は嘘になる。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>SMOTE をゼロから実装し、合成的なオーバーサンプリングがランダムな複製とどう異なるかを説明する</li><li>精度ではなく F1、AUPRC、マシューズ相関係数を用いて、不均衡な分類器を評価する</li><li>クラス重み付け、閾値チューニング、リサンプリング戦略を比較し、与えられた不均衡比に適したアプローチを選択する</li><li>SMOTE、クラス重み、しきい値最適化を組み合わせた完全な不均衡データパイプラインを作成します。</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">詐欺検出モデルを構築します。99.9% の精度になります。喜びます。その後、すべての取引に対して「詐欺ではない」と予測していることに気づきます。</p><p>これはバグではありません。取引の 0.1% だけが不正なときに取るべき合理的な行動です。モデルは常に多数クラスを推測するのが全体のエラーを最小化することを学習します。技術的には正しく、完全に無用です。</p><p>これは現実の分類が重要になるあらゆる場所で起こる。疾病診断：陽性率 1%。ネットワーク侵入：攻撃 0.01%。製造欠陥：不良 0.5%。スパムフィルタリング：スパム 20%。解約予測：解約者 5%。少数クラスがより重大なほど、それはより稀になる傾向がある。</p><p>精度が機能しないのは、すべての正しい予測を等しく扱うからだ。正当なトランザクションを正しくラベル付けすることと、詐欺を正しく捕捉することのどちらも、精度の1点として数えられる。しかし詐欺を捕捉することが、モデルが存在する理由そのものである。モデルがまれだが重要なクラスに注意を払うよう強制する指標、手法、学習戦略が必要である。</p><h2 id="the-concept" class="">概念</h2><h3 id="why-accuracy-fails">なぜAccuracy Fails</h3><p>1000サンプルのデータセットを考える: 負例990、陽例10。常に負例と予測するモデル:</p><div class="table-wrap"><table><thead><tr><th></th><th>予測された正</th><th>予測された負</th></tr></thead><tbody><tr><td>実際にはポジティブ</td><td>0（TP）</td><td>10（FN）</td></tr><tr><td>実際にはネガティブ</td><td>0（FP）</td><td>990（TN）</td></tr></tbody></table></div><div class="math-display" data-math="display">\text{Accuracy} = (0 + 990) / 1000 = 99.0\%</div><p>モデルは不正を0件、病気を0件、欠陥を0件検出します。しかし精度は99%と言います。これが、不均衡な問題において精度が危険な理由です。</p><h3 id="better-metrics">より良いメトリクス</h3><p><strong>Precision（適合率）</strong> = <span class="math-inline" data-math="inline">\text{TP} / (\text{TP} + \text{FP})</span>。陽性と判定されたもののうち、実際にどれだけが正しいか。高い適合率は誤検知が少ないことを意味する。</p><p><strong>Recall</strong> = <span class="math-inline" data-math="inline">\text{TP} / (\text{TP} + \text{FN})</span>。実際に陽性のすべてのうち、どれだけを検出できたか？ 高い再現率は、見逃された陽性が少ないことを意味します。</p><p><strong>F1 Score</strong> = <span class="math-inline" data-math="inline">2 \cdot \text{precision} \cdot \text{recall} / (\text{precision} + \text{recall})</span>. 調和平均です。precision と recall の極端な不均衡を、算術平均よりも強くペナルティします。</p><p><strong>F-beta Score</strong> = <span class="math-inline" data-math="inline">(1 + \beta^2) \cdot \text{precision} \cdot \text{recall} / (\beta^2 \cdot \text{precision} + \text{recall})</span>. <span class="math-inline" data-math="inline">\beta &gt; 1</span> のときは recall がより重要になります。<span class="math-inline" data-math="inline">\beta &lt; 1</span> のときは precision がより重要になります。F2 は不正検知でよく使われます（不正の見逃しは誤警報よりも悪い）。</p><p><strong>AUPRC</strong>（Precision-Recall 曲線の下の面積）。AUC-ROC に似ていますが、偏ったデータにより情報量が多い。ランダム分類器の AUPRC は正例クラスの割合に等しくなります（ROC の 0.5 ではありません）。これにより改善が見やすくなります。</p><p><strong>マシューズ相関係数（Matthews Correlation Coefficient）</strong> = <span class="math-inline" data-math="inline">(\text{TP} \cdot \text{TN} - \text{FP} \cdot \text{FN}) / \sqrt{(\text{TP}+\text{FP})(\text{TP}+\text{FN})(\text{TN}+\text{FP})(\text{TN}+\text{FN})}</span>。-1 から +1 の範囲に収まる。モデルが両方のクラスでうまく機能する場合にのみ高いスコアを与える。クラスサイズが非常に異なってもバランスが取れている。</p><p>上の「常に負を予測する」モデルの場合：<span class="math-inline" data-math="inline">\text{precision} = 0/0</span>（未定義、通常は0に設定）、<span class="math-inline" data-math="inline">\text{recall} = 0/10 = 0</span>、<span class="math-inline" data-math="inline">\text{F1} = 0</span>、<span class="math-inline" data-math="inline">\text{MCC} = 0</span>。これらの指標は、そのモデルが価値がないことを正しく示します。</p><h3 id="the-imbalanced-data-pipeline">不均衡データパイプライン</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart TD
+    A[Imbalanced Dataset] --&gt; B{Imbalance Ratio?}
+    B --&gt;|Mild: 80/20| C[Class Weights]
+    B --&gt;|Moderate: 95/5| D[SMOTE + Threshold Tuning]
+    B --&gt;|Severe: 99/1| E[SMOTE + Class Weights + Threshold]
+    C --&gt; F[Train Model]
+    D --&gt; F
+    E --&gt; F
+    F --&gt; G[Evaluate with F1 / AUPRC / MCC]
+    G --&gt; H{Good Enough?}
+    H --&gt;|No| I[Try Different Strategy]
+    H --&gt;|Yes| J[Deploy with Monitoring]
+    I --&gt; B</div></div></div></details><h3 id="smote-synthetic-minority-oversampling-technique">SMOTE：Synthetic Minority Oversampling Technique（合成少数派オーバーサンプリング技術）</h3><p>Random oversampling は既存の少数派サンプルを複製します。これは機能しますが、モデルが同一の点を繰り返し見るため過学習のリスクがあります。</p><p>SMOTEは、もっともらしいがコピーではない新しい合成少数派サンプルを生成する。アルゴリズム：</p><ol><li>各マイノリティサンプル <span class="math-inline" data-math="inline">x</span> について、他のマイノリティサンプルの間で <span class="math-inline" data-math="inline">k</span> 個の最近傍を探します</li><li>ランダムに1つの近傍を選ぶ</li><li><span class="math-inline" data-math="inline">x</span>とその最近傍の間の線分上に新しいサンプルを作成する</li></ol><p>式：<code>new_sample = x + random(0, 1) * (neighbor - x)</code></p><p>これは実際の少数派データポイントの間で補間し、既存データをそのままコピーするのではなく、同じ特徴空間領域にサンプルを生成する。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">flowchart LR
+    subgraph Original["Original Minority Points"]
+        P1["x1 (1.0, 2.0)"]
+        P2["x2 (1.5, 2.5)"]
+        P3["x3 (2.0, 1.5)"]
+    end
+    subgraph SMOTE["SMOTE Generation"]
+        direction TB
+        S1["Pick x1, neighbor x2"]
+        S2["random t = 0.4"]
+        S3["new = x1 + 0.4*(x2-x1)"]
+        S4["new = (1.2, 2.2)"]
+        S1 --&gt; S2 --&gt; S3 --&gt; S4
+    end
+    Original --&gt; SMOTE
+    subgraph Result["Augmented Set"]
+        R1["x1 (1.0, 2.0)"]
+        R2["x2 (1.5, 2.5)"]
+        R3["x3 (2.0, 1.5)"]
+        R4["synthetic (1.2, 2.2)"]
+    end
+    SMOTE --&gt; Result</div></div></div></details><h3 id="sampling-strategies-compared">サンプリング戦略の比較</h3><p><strong>Random Oversampling</strong>: 少数クラスのサンプルを複製して多数クラスと件数を合わせます。</p><ul><li>利点: 単純で、情報損失なし</li><li>欠点: 完全な重複により過学習が起こり、学習時間が増加する</li></ul><p><strong>Random Undersampling</strong>: 多数クラスのサンプルを削除して少数クラスと件数を合わせます。</p><ul><li>利点: 学習が速く、単純</li><li>欠点:  potentially 有用な多数派データを捨てるため、分散が高まる</li></ul><p><strong>SMOTE</strong>: create synthetic minority samples via interpolation.</p><ul><li>利点: 新しいデータポイントを生成し、ランダムなオーバーサンプリングと比較して過学習を減らす</li><li>欠点: 決定境界付近でノイズの多いサンプルを生成する可能性があり、多数派クラスの分布を考慮しない</li></ul><div class="table-wrap"><table><thead><tr><th>戦略</th><th>データの変更</th><th>リスク</th><th>使うとき</th></tr></thead><tbody><tr><td>オーバーサンプリング</td><td>マイノリティの重複</td><td>過剰適合</td><td>小規模データセット、中程度のクラス不均衡</td></tr><tr><td>アンダースサンプリング</td><td>多数決で除去</td><td>情報損失</td><td>Large datasets, want fast training</td></tr><tr><td>SMOTE</td><td>合成の少数派を追加</td><td>境界ノイズ</td><td>中程度の不均衡で、k-NN 用の少数派サンプルが十分にあります</td></tr></tbody></table></div><h3 id="class-weights">クラス重み</h3><p>データを変更する代わりに、モデルのエラーの扱い方を変えます。少数クラスの誤分類により高い重みを割り当てます。</p><p>負のサンプルが 950、正のサンプルが 50 のバイナリ問題の場合：</p><ul><li>Weight for negative class = <span class="math-inline" data-math="inline">n_{\text{samples}} / (2 \cdot n_{\text{negative}}) = 1000 / (2 \cdot 950) = 0.526</span></li><li>Weight for positive class = <span class="math-inline" data-math="inline">n_{\text{samples}} / (2 \cdot n_{\text{positive}}) = 1000 / (2 \cdot 50) = 10.0</span></li></ul><p>陽性クラスには19倍の重みが与えられる。陽性サンプル1件の誤分類は、陰性サンプル19件の誤分類と同じコストになる。モデルは少数派クラスに注意を払うことを強制される。</p><p>ロジスティック回帰では、これが損失関数を変更します：</p><div class="math-display" data-math="display">\text{weighted\_loss} = -\sum \bigl( w_i \cdot [y_i \log(p_i) + (1-y_i) \log(1-p_i)] \bigr)</div><p>ここで <span class="math-inline" data-math="inline">w_i</span> はサンプル <span class="math-inline" data-math="inline">i</span> のクラスに依存する。</p><p>クラス重みは、期待値としてはオーバーサンプリングと数学的に等価ですが、新しいデータポイントを作りません。これにより高速になり、重複サンプルの過学習リスクを避けられます。</p><h3 id="threshold-tuning">しきい値の調整</h3><p>ほとんどの分類器は確率を出力する。デフォルトのしきい値は 0.5：<span class="math-inline" data-math="inline">P(\text{positive}) \ge 0.5</span> なら陽性を予測する。しかし 0.5 は任意だ。クラスが不均衡なとき、最適なしきい値は通常かなり低い。</p><p>プロセス:</p><ol><li>モデルを訓練する</li><li>検証セットで予測確率を取得する</li><li>しきい値を 0.0 から 1.0 まで掃引する</li><li>各しきい値でF1（または選択したメトリック）を計算する</li><li>指標を最大化する閾値を選ぶ</li></ol><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">flowchart LR
+    A[Model] --&gt; B[Predict Probabilities]
+    B --&gt; C[Sweep Thresholds 0.0 to 1.0]
+    C --&gt; D[Compute F1 at Each]
+    D --&gt; E[Pick Best Threshold]
+    E --&gt; F[Use in Production]</div></div></div></details><p>モデルが不正取引に対して <span class="math-inline" data-math="inline">P(\text{fraud}) = 0.15</span> を出力するかもしれない。閾値0.5では、これは不正でないと分類される。閾値0.10では、正しく検出される。確率の較正はランキングほど重要ではない。不正が非不正より高い確率を得る限り、それらを分離する閾値が存在する。</p><h3 id="cost-sensitive-learning">コスト敏感学習（Cost-Sensitive Learning）</h3><p>クラス重みの一般化。一様なコストの代わりに、特定の誤分類コストを割り当てる：</p><div class="table-wrap"><table><thead><tr><th></th><th>正を予測</th><th>負を予測</th></tr></thead><tbody><tr><td>実際にはポジティブ</td><td>0（正しい）</td><td><span class="math-inline" data-math="inline">C_{\text{FN}} = 100</span></td></tr><tr><td>実際にはネガティブ</td><td><span class="math-inline" data-math="inline">C_{\text{FP}} = 1</span></td><td>0（正しい）</td></tr></tbody></table></div><p>詐欺取引の取りこぼし（FN）は誤警報（FP）の100倍のコストになる。モデルは総エラー数ではなく総コストを最適化する。</p><p>実際のコストを推定できるとき、最も原理的なアプローチです。がんの見逃しは、余分な生検につながる誤警報とは非常に異なるコストを持ちます。これらのコストを明示することは、正しいトレードオフを強制します。</p><h3 id="decision-flowchart">決定フローチャート</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="4"><div class="mermaid mermaid-source" id="mermaid-4">flowchart TD
+    A[Start: Imbalanced Dataset] --&gt; B{How imbalanced?}
+    B --&gt;|"&lt; 70/30"| C["Mild: try class weights first"]
+    B --&gt;|"70/30 to 95/5"| D["Moderate: SMOTE + class weights"]
+    B --&gt;|"&gt; 95/5"| E["Severe: combine multiple strategies"]
+    C --&gt; F{Enough data?}
+    D --&gt; F
+    E --&gt; F
+    F --&gt;|"&lt; 1000 samples"| G["Oversample or SMOTE, avoid undersampling"]
+    F --&gt;|"1000-10000"| H["SMOTE + threshold tuning"]
+    F --&gt;|"&gt; 10000"| I["Undersampling OK, or class weights"]
+    G --&gt; J[Train + Evaluate with F1/AUPRC]
+    H --&gt; J
+    I --&gt; J
+    J --&gt; K{Recall high enough?}
+    K --&gt;|No| L[Lower threshold]
+    K --&gt;|Yes| M{Precision acceptable?}
+    M --&gt;|No| N[Raise threshold or add features]
+    M --&gt;|Yes| O[Ship it]</div></div></div></details><div class="lesson-figure" data-figure="class-imbalance"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">クラス不均衡 (class-imbalance)</span><span class="figure-note">静的ビルドでは対話型図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-generate-an-imbalanced-dataset">ステップ 1: 不均衡データセットの生成（Generate an imbalanced dataset）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import numpy as np
+
+
+def make_imbalanced_data(n_majority=950, n_minority=50, seed=42):
+    rng = np.random.RandomState(seed)
+
+    X_maj = rng.randn(n_majority, 2) * 1.0 + np.array([0.0, 0.0])
+    X_min = rng.randn(n_minority, 2) * 0.8 + np.array([2.5, 2.5])
+
+    X = np.vstack([X_maj, X_min])
+    y = np.concatenate([np.zeros(n_majority), np.ones(n_minority)])
+
+    shuffle_idx = rng.permutation(len(y))
+    return X[shuffle_idx], y[shuffle_idx]">Copy</button><code><span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+
+
+<span class="syn-keyword">def</span> make_imbalanced_data(n_majority=<span class="syn-number">950</span>, n_minority=<span class="syn-number">50</span>, seed=<span class="syn-number">42</span>):
+    rng = np.random.RandomState(seed)
+
+    X_maj = rng.randn(n_majority, <span class="syn-number">2</span>) * <span class="syn-number">1.0</span> + np.array([<span class="syn-number">0.0</span>, <span class="syn-number">0.0</span>])
+    X_min = rng.randn(n_minority, <span class="syn-number">2</span>) * <span class="syn-number">0.8</span> + np.array([<span class="syn-number">2.5</span>, <span class="syn-number">2.5</span>])
+
+    X = np.vstack([X_maj, X_min])
+    y = np.concatenate([np.zeros(n_majority), np.ones(n_minority)])
+
+    shuffle_idx = rng.permutation(len(y))
+    <span class="syn-keyword">return</span> X[shuffle_idx], y[shuffle_idx]</code></pre><h3 id="step-2-smote-from-scratch">ステップ2: SMOTEのゼロからの実装</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def euclidean_distance(a, b):
+    return np.sqrt(np.sum((a - b) ** 2))
+
+
+def find_k_neighbors(X, idx, k):
+    distances = []
+    for i in range(len(X)):
+        if i == idx:
+            continue
+        d = euclidean_distance(X[idx], X[i])
+        distances.append((i, d))
+    distances.sort(key=lambda x: x[1])
+    return [d[0] for d in distances[:k]]
+
+
+def smote(X_minority, k=5, n_synthetic=100, seed=42):
+    rng = np.random.RandomState(seed)
+    n_samples = len(X_minority)
+    k = min(k, n_samples - 1)
+    synthetic = []
+
+    for _ in range(n_synthetic):
+        idx = rng.randint(0, n_samples)
+        neighbors = find_k_neighbors(X_minority, idx, k)
+        neighbor_idx = neighbors[rng.randint(0, len(neighbors))]
+        t = rng.random()
+        new_point = X_minority[idx] + t * (X_minority[neighbor_idx] - X_minority[idx])
+        synthetic.append(new_point)
+
+    return np.array(synthetic)">Copy</button><code><span class="syn-keyword">def</span> euclidean_distance(a, b):
+    <span class="syn-keyword">return</span> np.sqrt(np.sum((a - b) ** <span class="syn-number">2</span>))
+
+
+<span class="syn-keyword">def</span> find_k_neighbors(X, idx, k):
+    distances = []
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(X)):
+        <span class="syn-keyword">if</span> i == idx:
+            <span class="syn-keyword">continue</span>
+        d = euclidean_distance(X[idx], X[i])
+        distances.append((i, d))
+    distances.sort(key=<span class="syn-keyword">lambda</span> x: x[<span class="syn-number">1</span>])
+    <span class="syn-keyword">return</span> [d[<span class="syn-number">0</span>] <span class="syn-keyword">for</span> d <span class="syn-keyword">in</span> distances[:k]]
+
+
+<span class="syn-keyword">def</span> smote(X_minority, k=<span class="syn-number">5</span>, n_synthetic=<span class="syn-number">100</span>, seed=<span class="syn-number">42</span>):
+    rng = np.random.RandomState(seed)
+    n_samples = len(X_minority)
+    k = min(k, n_samples - <span class="syn-number">1</span>)
+    synthetic = []
+
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n_synthetic):
+        idx = rng.randint(<span class="syn-number">0</span>, n_samples)
+        neighbors = find_k_neighbors(X_minority, idx, k)
+        neighbor_idx = neighbors[rng.randint(<span class="syn-number">0</span>, len(neighbors))]
+        t = rng.random()
+        new_point = X_minority[idx] + t * (X_minority[neighbor_idx] - X_minority[idx])
+        synthetic.append(new_point)
+
+    <span class="syn-keyword">return</span> np.array(synthetic)</code></pre><h3 id="step-3-random-oversampling-and-undersampling">ステップ3：ランダムオーバーサンプリングとアンダーサンプリング</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def random_oversample(X, y, seed=42):
+    rng = np.random.RandomState(seed)
+    classes, counts = np.unique(y, return_counts=True)
+    max_count = counts.max()
+
+    X_resampled = list(X)
+    y_resampled = list(y)
+
+    for cls, count in zip(classes, counts):
+        if count &lt; max_count:
+            cls_indices = np.where(y == cls)[0]
+            n_needed = max_count - count
+            chosen = rng.choice(cls_indices, size=n_needed, replace=True)
+            X_resampled.extend(X[chosen])
+            y_resampled.extend(y[chosen])
+
+    X_out = np.array(X_resampled)
+    y_out = np.array(y_resampled)
+    shuffle = rng.permutation(len(y_out))
+    return X_out[shuffle], y_out[shuffle]
+
+
+def random_undersample(X, y, seed=42):
+    rng = np.random.RandomState(seed)
+    classes, counts = np.unique(y, return_counts=True)
+    min_count = counts.min()
+
+    X_resampled = []
+    y_resampled = []
+
+    for cls in classes:
+        cls_indices = np.where(y == cls)[0]
+        chosen = rng.choice(cls_indices, size=min_count, replace=False)
+        X_resampled.extend(X[chosen])
+        y_resampled.extend(y[chosen])
+
+    X_out = np.array(X_resampled)
+    y_out = np.array(y_resampled)
+    shuffle = rng.permutation(len(y_out))
+    return X_out[shuffle], y_out[shuffle]">Copy</button><code><span class="syn-keyword">def</span> random_oversample(X, y, seed=<span class="syn-number">42</span>):
+    rng = np.random.RandomState(seed)
+    classes, counts = np.unique(y, return_counts=<span class="syn-keyword">True</span>)
+    max_count = counts.max()
+
+    X_resampled = list(X)
+    y_resampled = list(y)
+
+    <span class="syn-keyword">for</span> cls, count <span class="syn-keyword">in</span> zip(classes, counts):
+        <span class="syn-keyword">if</span> count &lt; max_count:
+            cls_indices = np.where(y == cls)[<span class="syn-number">0</span>]
+            n_needed = max_count - count
+            chosen = rng.choice(cls_indices, size=n_needed, replace=<span class="syn-keyword">True</span>)
+            X_resampled.extend(X[chosen])
+            y_resampled.extend(y[chosen])
+
+    X_out = np.array(X_resampled)
+    y_out = np.array(y_resampled)
+    shuffle = rng.permutation(len(y_out))
+    <span class="syn-keyword">return</span> X_out[shuffle], y_out[shuffle]
+
+
+<span class="syn-keyword">def</span> random_undersample(X, y, seed=<span class="syn-number">42</span>):
+    rng = np.random.RandomState(seed)
+    classes, counts = np.unique(y, return_counts=<span class="syn-keyword">True</span>)
+    min_count = counts.min()
+
+    X_resampled = []
+    y_resampled = []
+
+    <span class="syn-keyword">for</span> cls <span class="syn-keyword">in</span> classes:
+        cls_indices = np.where(y == cls)[<span class="syn-number">0</span>]
+        chosen = rng.choice(cls_indices, size=min_count, replace=<span class="syn-keyword">False</span>)
+        X_resampled.extend(X[chosen])
+        y_resampled.extend(y[chosen])
+
+    X_out = np.array(X_resampled)
+    y_out = np.array(y_resampled)
+    shuffle = rng.permutation(len(y_out))
+    <span class="syn-keyword">return</span> X_out[shuffle], y_out[shuffle]</code></pre><h3 id="step-4-logistic-regression-with-class-weights">ステップ4: クラス重み付きロジスティック回帰</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def sigmoid(z):
+    return 1.0 / (1.0 + np.exp(-np.clip(z, -500, 500)))
+
+
+def logistic_regression_weighted(X, y, weights, lr=0.01, epochs=200):
+    n_samples, n_features = X.shape
+    w = np.zeros(n_features)
+    b = 0.0
+
+    for _ in range(epochs):
+        z = X @ w + b
+        pred = sigmoid(z)
+        error = pred - y
+        weighted_error = error * weights
+
+        gradient_w = (X.T @ weighted_error) / n_samples
+        gradient_b = np.mean(weighted_error)
+
+        w -= lr * gradient_w
+        b -= lr * gradient_b
+
+    return w, b
+
+
+def compute_class_weights(y):
+    classes, counts = np.unique(y, return_counts=True)
+    n_samples = len(y)
+    n_classes = len(classes)
+    weight_map = {}
+    for cls, count in zip(classes, counts):
+        weight_map[cls] = n_samples / (n_classes * count)
+    return np.array([weight_map[yi] for yi in y])">Copy</button><code><span class="syn-keyword">def</span> sigmoid(z):
+    <span class="syn-keyword">return</span> <span class="syn-number">1.0</span> / (<span class="syn-number">1.0</span> + np.exp(-np.clip(z, -<span class="syn-number">500</span>, <span class="syn-number">500</span>)))
+
+
+<span class="syn-keyword">def</span> logistic_regression_weighted(X, y, weights, lr=<span class="syn-number">0.01</span>, epochs=<span class="syn-number">200</span>):
+    n_samples, n_features = X.shape
+    w = np.zeros(n_features)
+    b = <span class="syn-number">0.0</span>
+
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(epochs):
+        z = X @ w + b
+        pred = sigmoid(z)
+        error = pred - y
+        weighted_error = error * weights
+
+        gradient_w = (X.T @ weighted_error) / n_samples
+        gradient_b = np.mean(weighted_error)
+
+        w -= lr * gradient_w
+        b -= lr * gradient_b
+
+    <span class="syn-keyword">return</span> w, b
+
+
+<span class="syn-keyword">def</span> compute_class_weights(y):
+    classes, counts = np.unique(y, return_counts=<span class="syn-keyword">True</span>)
+    n_samples = len(y)
+    n_classes = len(classes)
+    weight_map = {}
+    <span class="syn-keyword">for</span> cls, count <span class="syn-keyword">in</span> zip(classes, counts):
+        weight_map[cls] = n_samples / (n_classes * count)
+    <span class="syn-keyword">return</span> np.array([weight_map[yi] <span class="syn-keyword">for</span> yi <span class="syn-keyword">in</span> y])</code></pre><h3 id="step-5-threshold-tuning">ステップ5：閾値の調整</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def find_optimal_threshold(y_true, y_probs, metric="f1"):
+    best_threshold = 0.5
+    best_score = -1.0
+
+    for threshold in np.arange(0.05, 0.96, 0.01):
+        y_pred = (y_probs &gt;= threshold).astype(int)
+        tp = np.sum((y_pred == 1) &amp; (y_true == 1))
+        fp = np.sum((y_pred == 1) &amp; (y_true == 0))
+        fn = np.sum((y_pred == 0) &amp; (y_true == 1))
+
+        if metric == "f1":
+            precision = tp / (tp + fp) if (tp + fp) &gt; 0 else 0.0
+            recall = tp / (tp + fn) if (tp + fn) &gt; 0 else 0.0
+            score = 2 * precision * recall / (precision + recall) if (precision + recall) &gt; 0 else 0.0
+        elif metric == "recall":
+            score = tp / (tp + fn) if (tp + fn) &gt; 0 else 0.0
+        elif metric == "precision":
+            score = tp / (tp + fp) if (tp + fp) &gt; 0 else 0.0
+
+        if score &gt; best_score:
+            best_score = score
+            best_threshold = threshold
+
+    return best_threshold, best_score'>Copy</button><code><span class="syn-keyword">def</span> find_optimal_threshold(y_true, y_probs, metric=<span class="syn-string">"f1"</span>):
+    best_threshold = <span class="syn-number">0.5</span>
+    best_score = -<span class="syn-number">1.0</span>
+
+    <span class="syn-keyword">for</span> threshold <span class="syn-keyword">in</span> np.arange(<span class="syn-number">0.05</span>, <span class="syn-number">0.96</span>, <span class="syn-number">0.01</span>):
+        y_pred = (y_probs &gt;= threshold).astype(int)
+        tp = np.sum((y_pred == <span class="syn-number">1</span>) &amp; (y_true == <span class="syn-number">1</span>))
+        fp = np.sum((y_pred == <span class="syn-number">1</span>) &amp; (y_true == <span class="syn-number">0</span>))
+        fn = np.sum((y_pred == <span class="syn-number">0</span>) &amp; (y_true == <span class="syn-number">1</span>))
+
+        <span class="syn-keyword">if</span> metric == <span class="syn-string">"f1"</span>:
+            precision = tp / (tp + fp) <span class="syn-keyword">if</span> (tp + fp) &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+            recall = tp / (tp + fn) <span class="syn-keyword">if</span> (tp + fn) &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+            score = <span class="syn-number">2</span> * precision * recall / (precision + recall) <span class="syn-keyword">if</span> (precision + recall) &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+        <span class="syn-keyword">elif</span> metric == <span class="syn-string">"recall"</span>:
+            score = tp / (tp + fn) <span class="syn-keyword">if</span> (tp + fn) &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+        <span class="syn-keyword">elif</span> metric == <span class="syn-string">"precision"</span>:
+            score = tp / (tp + fp) <span class="syn-keyword">if</span> (tp + fp) &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+
+        <span class="syn-keyword">if</span> score &gt; best_score:
+            best_score = score
+            best_threshold = threshold
+
+    <span class="syn-keyword">return</span> best_threshold, best_score</code></pre><h3 id="step-6-evaluation-functions">ステップ6：評価関数</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def confusion_matrix_values(y_true, y_pred):
+    tp = np.sum((y_pred == 1) &amp; (y_true == 1))
+    tn = np.sum((y_pred == 0) &amp; (y_true == 0))
+    fp = np.sum((y_pred == 1) &amp; (y_true == 0))
+    fn = np.sum((y_pred == 0) &amp; (y_true == 1))
+    return tp, tn, fp, fn
+
+
+def compute_metrics(y_true, y_pred):
+    tp, tn, fp, fn = confusion_matrix_values(y_true, y_pred)
+    accuracy = (tp + tn) / (tp + tn + fp + fn)
+    precision = tp / (tp + fp) if (tp + fp) &gt; 0 else 0.0
+    recall = tp / (tp + fn) if (tp + fn) &gt; 0 else 0.0
+    f1 = 2 * precision * recall / (precision + recall) if (precision + recall) &gt; 0 else 0.0
+
+    denom = np.sqrt(float((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn)))
+    mcc = (tp * tn - fp * fn) / denom if denom &gt; 0 else 0.0
+
+    return {
+        "accuracy": accuracy,
+        "precision": precision,
+        "recall": recall,
+        "f1": f1,
+        "mcc": mcc,
+    }'>Copy</button><code><span class="syn-keyword">def</span> confusion_matrix_values(y_true, y_pred):
+    tp = np.sum((y_pred == <span class="syn-number">1</span>) &amp; (y_true == <span class="syn-number">1</span>))
+    tn = np.sum((y_pred == <span class="syn-number">0</span>) &amp; (y_true == <span class="syn-number">0</span>))
+    fp = np.sum((y_pred == <span class="syn-number">1</span>) &amp; (y_true == <span class="syn-number">0</span>))
+    fn = np.sum((y_pred == <span class="syn-number">0</span>) &amp; (y_true == <span class="syn-number">1</span>))
+    <span class="syn-keyword">return</span> tp, tn, fp, fn
+
+
+<span class="syn-keyword">def</span> compute_metrics(y_true, y_pred):
+    tp, tn, fp, fn = confusion_matrix_values(y_true, y_pred)
+    accuracy = (tp + tn) / (tp + tn + fp + fn)
+    precision = tp / (tp + fp) <span class="syn-keyword">if</span> (tp + fp) &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+    recall = tp / (tp + fn) <span class="syn-keyword">if</span> (tp + fn) &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+    f1 = <span class="syn-number">2</span> * precision * recall / (precision + recall) <span class="syn-keyword">if</span> (precision + recall) &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+
+    denom = np.sqrt(float((tp + fp) * (tp + fn) * (tn + fp) * (tn + fn)))
+    mcc = (tp * tn - fp * fn) / denom <span class="syn-keyword">if</span> denom &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+
+    <span class="syn-keyword">return</span> {
+        <span class="syn-string">"accuracy"</span>: accuracy,
+        <span class="syn-string">"precision"</span>: precision,
+        <span class="syn-string">"recall"</span>: recall,
+        <span class="syn-string">"f1"</span>: f1,
+        <span class="syn-string">"mcc"</span>: mcc,
+    }</code></pre><h3 id="step-7-compare-all-approaches">ステップ7：すべての手法を比較</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='X, y = make_imbalanced_data(950, 50, seed=42)
+split = int(0.8 * len(y))
+X_train, X_test = X[:split], X[split:]
+y_train, y_test = y[:split], y[split:]
+
+# Baseline: no treatment
+w_base, b_base = logistic_regression_weighted(
+    X_train, y_train, np.ones(len(y_train)), lr=0.1, epochs=300
+)
+probs_base = sigmoid(X_test @ w_base + b_base)
+preds_base = (probs_base &gt;= 0.5).astype(int)
+
+# Oversampled
+X_over, y_over = random_oversample(X_train, y_train)
+w_over, b_over = logistic_regression_weighted(
+    X_over, y_over, np.ones(len(y_over)), lr=0.1, epochs=300
+)
+preds_over = (sigmoid(X_test @ w_over + b_over) &gt;= 0.5).astype(int)
+
+# SMOTE
+minority_mask = y_train == 1
+X_minority = X_train[minority_mask]
+synthetic = smote(X_minority, k=5, n_synthetic=len(y_train) - 2 * int(minority_mask.sum()))
+X_smote = np.vstack([X_train, synthetic])
+y_smote = np.concatenate([y_train, np.ones(len(synthetic))])
+w_sm, b_sm = logistic_regression_weighted(
+    X_smote, y_smote, np.ones(len(y_smote)), lr=0.1, epochs=300
+)
+preds_smote = (sigmoid(X_test @ w_sm + b_sm) &gt;= 0.5).astype(int)
+
+# Class weights
+sample_weights = compute_class_weights(y_train)
+w_cw, b_cw = logistic_regression_weighted(
+    X_train, y_train, sample_weights, lr=0.1, epochs=300
+)
+probs_cw = sigmoid(X_test @ w_cw + b_cw)
+preds_cw = (probs_cw &gt;= 0.5).astype(int)
+
+# Threshold tuning (tune on held-out validation set, not test set)
+probs_val = sigmoid(X_val @ w_cw + b_cw)
+best_thresh, best_f1 = find_optimal_threshold(y_val, probs_val, metric="f1")
+preds_thresh = (probs_cw &gt;= best_thresh).astype(int)'>Copy</button><code>X, y = make_imbalanced_data(<span class="syn-number">950</span>, <span class="syn-number">50</span>, seed=<span class="syn-number">42</span>)
+split = int(<span class="syn-number">0.8</span> * len(y))
+X_train, X_test = X[:split], X[split:]
+y_train, y_test = y[:split], y[split:]
+
+<span class="syn-comment"># Baseline: no treatment</span>
+w_base, b_base = logistic_regression_weighted(
+    X_train, y_train, np.ones(len(y_train)), lr=<span class="syn-number">0.1</span>, epochs=<span class="syn-number">300</span>
+)
+probs_base = sigmoid(X_test @ w_base + b_base)
+preds_base = (probs_base &gt;= <span class="syn-number">0.5</span>).astype(int)
+
+<span class="syn-comment"># Oversampled</span>
+X_over, y_over = random_oversample(X_train, y_train)
+w_over, b_over = logistic_regression_weighted(
+    X_over, y_over, np.ones(len(y_over)), lr=<span class="syn-number">0.1</span>, epochs=<span class="syn-number">300</span>
+)
+preds_over = (sigmoid(X_test @ w_over + b_over) &gt;= <span class="syn-number">0.5</span>).astype(int)
+
+<span class="syn-comment"># SMOTE</span>
+minority_mask = y_train == <span class="syn-number">1</span>
+X_minority = X_train[minority_mask]
+synthetic = smote(X_minority, k=<span class="syn-number">5</span>, n_synthetic=len(y_train) - <span class="syn-number">2</span> * int(minority_mask.sum()))
+X_smote = np.vstack([X_train, synthetic])
+y_smote = np.concatenate([y_train, np.ones(len(synthetic))])
+w_sm, b_sm = logistic_regression_weighted(
+    X_smote, y_smote, np.ones(len(y_smote)), lr=<span class="syn-number">0.1</span>, epochs=<span class="syn-number">300</span>
+)
+preds_smote = (sigmoid(X_test @ w_sm + b_sm) &gt;= <span class="syn-number">0.5</span>).astype(int)
+
+<span class="syn-comment"># Class weights</span>
+sample_weights = compute_class_weights(y_train)
+w_cw, b_cw = logistic_regression_weighted(
+    X_train, y_train, sample_weights, lr=<span class="syn-number">0.1</span>, epochs=<span class="syn-number">300</span>
+)
+probs_cw = sigmoid(X_test @ w_cw + b_cw)
+preds_cw = (probs_cw &gt;= <span class="syn-number">0.5</span>).astype(int)
+
+<span class="syn-comment"># Threshold tuning (tune on held-out validation set, not test set)</span>
+probs_val = sigmoid(X_val @ w_cw + b_cw)
+best_thresh, best_f1 = find_optimal_threshold(y_val, probs_val, metric=<span class="syn-string">"f1"</span>)
+preds_thresh = (probs_cw &gt;= best_thresh).astype(int)</code></pre><p>コードファイルは、これらをすべて単一スクリプトで実行し、結果を出力します。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>scikit-learn と imbalanced-learn を使う場合、これらの手法は1行で書けます:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import classification_report, f1_score
+from sklearn.model_selection import train_test_split
+from imblearn.over_sampling import SMOTE
+from imblearn.under_sampling import RandomUnderSampler
+from imblearn.pipeline import Pipeline
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, stratify=y)
+
+model_weighted = LogisticRegression(class_weight="balanced")
+model_weighted.fit(X_train, y_train)
+print(classification_report(y_test, model_weighted.predict(X_test)))
+
+smote = SMOTE(random_state=42)
+X_resampled, y_resampled = smote.fit_resample(X_train, y_train)
+model_smote = LogisticRegression()
+model_smote.fit(X_resampled, y_resampled)
+print(classification_report(y_test, model_smote.predict(X_test)))
+
+pipeline = Pipeline([
+    ("smote", SMOTE()),
+    ("model", LogisticRegression(class_weight="balanced")),
+])
+pipeline.fit(X_train, y_train)
+print(classification_report(y_test, pipeline.predict(X_test)))'>Copy</button><code><span class="syn-keyword">from</span> sklearn.linear_model <span class="syn-keyword">import</span> LogisticRegression
+<span class="syn-keyword">from</span> sklearn.metrics <span class="syn-keyword">import</span> classification_report, f1_score
+<span class="syn-keyword">from</span> sklearn.model_selection <span class="syn-keyword">import</span> train_test_split
+<span class="syn-keyword">from</span> imblearn.over_sampling <span class="syn-keyword">import</span> SMOTE
+<span class="syn-keyword">from</span> imblearn.under_sampling <span class="syn-keyword">import</span> RandomUnderSampler
+<span class="syn-keyword">from</span> imblearn.pipeline <span class="syn-keyword">import</span> Pipeline
+
+X_train, X_test, y_train, y_test = train_test_split(X, y, stratify=y)
+
+model_weighted = LogisticRegression(class_weight=<span class="syn-string">"balanced"</span>)
+model_weighted.fit(X_train, y_train)
+<span class="syn-keyword">print</span>(classification_report(y_test, model_weighted.predict(X_test)))
+
+smote = SMOTE(random_state=<span class="syn-number">42</span>)
+X_resampled, y_resampled = smote.fit_resample(X_train, y_train)
+model_smote = LogisticRegression()
+model_smote.fit(X_resampled, y_resampled)
+<span class="syn-keyword">print</span>(classification_report(y_test, model_smote.predict(X_test)))
+
+pipeline = Pipeline([
+    (<span class="syn-string">"smote"</span>, SMOTE()),
+    (<span class="syn-string">"model"</span>, LogisticRegression(class_weight=<span class="syn-string">"balanced"</span>)),
+])
+pipeline.fit(X_train, y_train)
+<span class="syn-keyword">print</span>(classification_report(y_test, pipeline.predict(X_test)))</code></pre><p>ゼロから書いた実装は、各手法が何をするかを正確に示す。SMOTE は少数クラスに対する k-NN 補間にすぎない。クラス重みは損失を乗算する。しきい値チューニングはカットオフに対する for ループである。魔法などない。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/skill-imbalanced-data.md</code> -- 不均衡な分類問題を扱うための決定チェックリスト</li></ul><h2 id="exercises" class="">演習</h2><ol><li><strong>Borderline-SMOTE</strong>: SMOTE実装を修正し、決定境界に近い（k近傍に多数派クラスのサンプルが含まれる）少数派点にのみ合成サンプルを生成する。クラスが重なるデータセットで標準SMOTEと結果を比較する。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>コスト行列の最適化</strong>：コスト行列をパラメータとするコスト感度学習を実装します。コスト行列を受け取り、期待コストを最小化する最適な予測を返す関数を作成します。異なるコスト比（1:10、1:100、1:1000）でテストし、精度再現率のトレードオフがどう変化するかプロットします。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>閾値キャリブレーション</strong>: Platt scaling を実装します（モデルの生出力にロジスティック回帰を当てはめ、キャリブレーションされた確率を生成）。キャリブレーション前後で precision-recall 曲線を比較します。キャリブレーションはランキングを変えない（AUC は同じまま）こと、しかし確率をより意味のあるものにすることを示します。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li><strong>Ensemble with balanced bagging</strong>: 複数のモデルを訓練し、それぞれをバランスの取れたブートストラップサンプル（すべての少数派＋多数派のランダムな部分集合）で学習します。予測を平均します。このアプローチを、SMOTEを使用した単一モデルと比較します。実行ごとに性能と分散の両方を測定します。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li><strong>Imbalance ratio experiment</strong>: バランスの取れたデータセットを取り、不均衡比（50/50、70/30、90/10、95/5、99/1）を段階的に上げる。各比率で、SMOTE あり／なしで学習する。F1 を不均衡比に対して両手法でプロットする。SMOTE が意味のある差を生み始めるのはどの比率か？</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>クラス不均衡</td><td class="col-says">「1つのクラスのサンプルが非常に多い」</td><td>データセット内のクラスの分布は大きく偏っており、モデルが多数派クラスを好む原因になります</td></tr><tr><td>SMOTE</td><td class="col-says">「合成的オーバーサンプリング」</td><td>既存の少数派サンプルとそのk最近傍の少数派サンプル間の補間によって、新しい少数派サンプルを作成する</td></tr><tr><td>クラス重み</td><td class="col-says">「希少クラスでのエラーをより高コストにする（Making errors on rare classes more expensive）」</td><td>損失関数にクラスごとの重みを掛け、モデルが少数クラスの誤分類をより強く罰するようにする</td></tr><tr><td>しきい値の調整</td><td class="col-says">「Moving the decision boundary（決定境界の移動）」</td><td>分類の確率カットオフを既定の 0.5 から、目的の指標を最適化する値に変更する</td></tr><tr><td>精度と再現率のトレードオフ</td><td class="col-says">「両方を同時に持つことはできません」</td><td>閾値を下げると正例をより多く捉える（recall が高い）が、偽陽性もより多くフラグする（precision が低い）、その逆も同様</td></tr><tr><td>AUPRC</td><td class="col-says">「PR曲線の下面積」</td><td>精度-再現率曲線を1つの数値に要約する。クラスが大きく不均衡なときは AUC-ROC より情報量が多い</td></tr><tr><td>Matthews相関係数</td><td class="col-says">「バランスの取れた指標」</td><td>予測ラベルと実際のラベルの相関で、モデルが両クラスでよく成績を上げた場合にのみ高いスコアになるものです</td></tr><tr><td>コスト敏感学習（cost-sensitive learning）</td><td class="col-says">「誤りによって生じるコストは異なる」</td><td>実際の誤分類コストを学習目的関数に組み込み、エラー数ではなく総コストを最適化するようにモデルを学習させる</td></tr><tr><td>Random oversampling</td><td class="col-says">「少数派を複製する」</td><td>クラス数をバランスさせるために少数派クラスのサンプルを繰り返す；単純ですが、重複したポイントへの過学習のリスクがある</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/1106.1813" target="_blank" rel="noopener">SMOTE: Synthetic Minority Over-sampling Technique (Chawla et al., 2002)</a> -- 元の SMOTE 論文であり、不均衡学習に関して最も引用される研究であり続けている</li><li><a href="https://ieeexplore.ieee.org/document/5128907" target="_blank" rel="noopener">Learning from Imbalanced Data (He &amp; Garcia, 2009)</a> -- サンプリング、コスト感度、アルゴリズム側のアプローチを網羅したサーベイ</li><li><a href="https://imbalanced-learn.org/stable/" target="_blank" rel="noopener">imbalanced-learn documentation</a> — SMOTEのバリエーション、アンダーサンプリング戦略、パイプライン統合を備えたPythonライブラリ</li><li><a href="https://journals.plos.org/plosone/article?id=10.1371/journal.pone.0118432" target="_blank" rel="noopener">The Precision-Recall Plot Is More Informative than the ROC Plot (Saito &amp; Rehmsmeier, 2015)</a> -- 不均衡な問題でROC曲線よりPR曲線を優先すべきか、その理由とタイミング</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">詐欺検出データセットには、正当なトランザクションが99.9パーセント、詐欺が0.1パーセントある。モデルはすべてのトランザクションについて「legitimate」と予測する。その精度は何か。</div><button type="button" class="quiz-opt">99.9%</button><button type="button" class="quiz-opt">0.1%</button><button type="button" class="quiz-opt">50%</button><button type="button" class="quiz-opt">100%</button><div class="quiz-exp">精度 = 999/1000 = 99.9%。モデルは不正を1件も検出していませんが、精度としては非常に良く見えます。これが、不均衡データで精度が危険な理由まさにです。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">常に負を予測するモデルを無用だと正しく識別できる指標はどれですか？</div><button type="button" class="quiz-opt">精度（99.9%）</button><button type="button" class="quiz-opt">真のネガティブ率（100%）</button><button type="button" class="quiz-opt">再現率（0%）または F1 スコア（0%）</button><button type="button" class="quiz-opt">具体性（100%）</button><div class="quiz-exp">Recall = TP/(TP+FN) = 0/total_positives = 0%。F1 = 2*0*0/(0+0) = 0。どちらも、モデルが正クラスで何も検出していないことを正しく示す。Accuracy はこの失敗を隠す。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">SMOTEはどうやって合成された少数派サンプルを生成するか？</div><button type="button" class="quiz-opt">多数派クラスのサンプルのラベルを反転させることで</button><button type="button" class="quiz-opt">少数派サンプルとそのK近傍の少数派サンプルの1つとの間で補間することで</button><button type="button" class="quiz-opt">特徴空間のどこでもランダムに点を生成することで</button><button type="button" class="quiz-opt">既存の少数派サンプルをそのまま複製することで</button><div class="quiz-exp">SMOTEは少数派の点を選び、そのK個の最近傍の少数派のうち1つを選び、その間の線分上に新しい点を作成する：new = x + rand(0,1) * (neighbor - x)。これによりもっともらしい、重複しないサンプルが生成される。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">不均衡なデータセットで分類しきい値を0.5から0.3に下げると、精度（precision）と再現率（recall）はどうなりますか？</div><button type="button" class="quiz-opt">どちらもprecisionとrecallが増加する</button><button type="button" class="quiz-opt">精度は上がるが、再現率は下がる</button><button type="button" class="quiz-opt">再現率が上がり（より多くの陽性を捕捉）、精度が下がる（より多くの偽陽性）</button><button type="button" class="quiz-opt">どちらでも変わらない — 閾値は速度にのみ影響する</button><div class="quiz-exp">しきい値を下げると、正と予測されるサンプルが増える。これは真陽性により多くを捉える（再現率が上がる）が、偽陽性も増える（精度が下がる）。しきい値の調整は精度と再現率をトレードオフする。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜAUPRC（Precision-Recall曲線の下面積）は、高度に不均衡なデータセットではAUC-ROCより情報量が多いのか？</div><button type="button" class="quiz-opt">AUC-ROCは不均衡データでは計算できません</button><button type="button" class="quiz-opt">AUPRCは閾値を必要としません</button><button type="button" class="quiz-opt">AUPRCは常にAUC-ROCより高い</button><button type="button" class="quiz-opt">ランダム分類器のAUPRCは正例の割合（例：0.001）と等しいため、改善が可視化される一方、AUC-ROCは不均衡に関係なく0.5から始まる</button><div class="quiz-exp">不均衡データでは、真の陰性例の数が多く真陰性率を押し上げるため、AUC-ROCは実際よりも良く見えることがある。AUPRCのベースラインは陽性率に等しく、少数クラスの検出における実際の改善がはるかに明確になる。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/02-ml-fundamentals/16-anomaly-detection/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">異常検出</div></a><a class="pg-next" href="../../../phases/02-ml-fundamentals/18-feature-selection/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">特徴選択</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

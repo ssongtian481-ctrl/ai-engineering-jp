@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>量子化: モデルを収める｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/11-quantization/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="量子化: モデルを収める｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/11-quantization/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="量子化: モデルを収める｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ10 ゼロから作るLLM", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/"}, {"@type": "ListItem", "position": 3, "name": "量子化: モデルを収める", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/11-quantization/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "量子化: モデルを収める", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/11-quantization/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item active" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><div class="nav-lessons"><a href="../../../phases/10-llms-from-scratch/01-tokenizers/index.html">01 トークナイザー: BPE、WordPiece、SentencePiece</a><a href="../../../phases/10-llms-from-scratch/02-building-a-tokenizer/index.html">02 トークナイザーをゼロから構築する</a><a href="../../../phases/10-llms-from-scratch/03-data-pipelines/index.html">03 事前学習のためのデータパイプライン</a><a href="../../../phases/10-llms-from-scratch/04-pre-training-mini-gpt/index.html">04 Mini GPTのPre-Training（124Mパラメータ）</a><a href="../../../phases/10-llms-from-scratch/05-scaling-distributed/index.html">05 スケール：分散学習、FSDP、DeepSpeed</a><a href="../../../phases/10-llms-from-scratch/06-instruction-tuning-sft/index.html">06 指示チューニング（SFT）</a><a href="../../../phases/10-llms-from-scratch/07-rlhf/index.html">07 RLHF: 報酬モデル + PPO</a><a href="../../../phases/10-llms-from-scratch/08-dpo/index.html">08 DPO：直接選好最適化（Direct Preference Optimization）</a><a href="../../../phases/10-llms-from-scratch/09-constitutional-ai-self-improvement/index.html">09 憲法的AIと自己改善</a><a href="../../../phases/10-llms-from-scratch/10-evaluation/index.html">10 評価：ベンチマーク、Eval、LM ハーネス</a><a class="active" href="../../../phases/10-llms-from-scratch/11-quantization/index.html">11 量子化: モデルを収める</a><a href="../../../phases/10-llms-from-scratch/12-inference-optimization/index.html">12 推論の最適化</a><a href="../../../phases/10-llms-from-scratch/13-building-complete-llm-pipeline/index.html">13 完全なLLMパイプラインの構築</a><a href="../../../phases/10-llms-from-scratch/14-open-models-architecture-walkthroughs/index.html">14 Open Models: Architecture Walkthroughs</a><a href="../../../phases/10-llms-from-scratch/15-speculative-decoding-eagle3/index.html">15 投機的デコーディングとEAGLE-3</a><a href="../../../phases/10-llms-from-scratch/16-differential-attention-v2/index.html">16 Differential Attention（V2）</a><a href="../../../phases/10-llms-from-scratch/17-native-sparse-attention/index.html">17 ネイティブSparse Attention（DeepSeek NSA）</a><a href="../../../phases/10-llms-from-scratch/18-multi-token-prediction/index.html">18 マルチトークン予測（MTP）</a><a href="../../../phases/10-llms-from-scratch/19-dualpipe-parallelism/index.html">19 DualPipe 並列化</a><a href="../../../phases/10-llms-from-scratch/20-deepseek-v3-walkthrough/index.html">20 DeepSeek-V3アーキテクチャのウォークスルー</a><a href="../../../phases/10-llms-from-scratch/21-jamba-hybrid-ssm-transformer/index.html">21 Jamba — ハイブリッドSSM-Transformer</a><a href="../../../phases/10-llms-from-scratch/22-async-hogwild-inference/index.html">22 非同期と Hogwild! 推論</a><a href="../../../phases/10-llms-from-scratch/25-speculative-decoding/index.html">25 投機的デコーディングとEAGLE</a><a href="../../../phases/10-llms-from-scratch/34-gradient-checkpointing/index.html">34 勾配チェックポイントとアクティベーション再計算</a><a href="../../../phases/10-llms-from-scratch/35-training-resource-budgeting/index.html">35 学習リソースの予算化：FLOPs、メモリ、ウォールクロック</a><a href="../../../phases/10-llms-from-scratch/36-web-corpus-cleaning-pipeline/index.html">36 Web Corpus Cleaning: Filtering, Deduplication, and Mixing</a></div><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/10-llms-from-scratch/index.html">10 ゼロから作るLLM</a><span>/</span><span>量子化: モデルを収める</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">量子化: モデルを収める</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約 120 分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python (numpy 使用)</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 10, Lessons 01-10 (LLMs from Scratch)</span></div>
+</header>
+<article class="content">
+<div class="motto">FP16の70Bモデルには140GB必要。重みだけでA100が2台。FP8に量子化すれば80GB GPUが1台。INT4ならMacBook。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>FP16からINT8およびINT4への対称・非対称量子化を、実テンソルごとかチャネルごとのスケーリングを含めて実装する</li><li>量子化によるメモリ節約を計算し、特定の GPU の VRAM にどの精度が適合するかを判断する</li><li>post-training quantization（PTQ）と quantization-aware training（QAT）の違いを説明する</li><li>GPTQ または AWQ を実モデルに適用して量子化し、ベンチマークで精度とメモリのトレードオフを測定する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">Llama 3 70B は 700 億のパラメータを持ちます。各パラメータは 16 ビット浮動小数点数です。それは 1400 億バイト、つまり 140GB です。A100 1 台の VRAM は 80GB です。1 台の GPU では重みをロードすることすらできず、推論はおろかです。1 つのモデルを提供するだけでも、1 時間あたり 2 ドルの A100 が 2 台必要です。</p><p>しかしパラメータあたり16ビットは無駄である。ニューラルネットワークのほとんどの重みはゼロ付近に集まる。FP16のフルダイナミックレンジ(0.000000059から65,504まで)はほとんど使われていない。Llama 3 70Bの重みの実際の分布を測ると、95%が-0.1から+0.1の間に入る。4に収まる値を表現するために16ビットを消費しているのだ。</p><p>量子化は高精度の数値を低精度の数値に置き換える。FP16からFP8へはメモリが半分になる。FP16からINT4へは4分の1になる。その140GBモデルは35GBになる。単一のコンシューマGPUに収まる。2ビット量子化（攻撃的で損失ありだが、一部のタスクには使用可能）まで進めると、同じモデルは16GBのラップトップで動作する。</p><p>コストは精度です。1ビットでも削除すると情報が失われます。問題は、どれだけの精度を失うか、そしてどこで失うかです。適切に量子化されたINT4モデルは、ほとんどのベンチマークで元モデルの95〜99%の品質を保持します。INT4への単純な量子化はモデルを完全に破壊することがあります。違いは技術です。</p><p>Llama 3のGPTQによるINT4コミュニティ量子化は、WikiTextでパープレキシティがおよそ1〜2ポイント悪化する。MistralはMixtral 8x22BのFP8チェックポイントをMMLUで測定可能な品質低下なしに公開した。GGUFフォーマットはllama.cppを支え、M系チップのMacBookで70Bモデルを実行する。量子化はハックではない。それは7Bより大きいすべてのモデルに対する標準的なデプロイ経路である。</p><h2 id="the-concept" class="">概念</h2><h3 id="number-formats-what-each-bit-does">Number Formats: What Each Bit Does</h3><p>すべての浮動小数点数には3つの部分があります：符号、指数、仮数（significandとも呼ばれます）。符号は1ビットです。指数は範囲（数がどれだけ大きいか小さくなるか）を決定します。仮数は精度（どれだけの小数点以下の桁が得られるか）を決定します。</p><pre><button class="code-copy" data-code="FP32:  [1 sign] [8 exponent] [23 mantissa]  = 32 bits
+FP16:  [1 sign] [5 exponent] [10 mantissa]  = 16 bits
+BF16:  [1 sign] [8 exponent] [7  mantissa]  = 16 bits
+FP8:   [1 sign] [4 exponent] [3  mantissa]  = 8  bits (E4M3)
+FP8:   [1 sign] [5 exponent] [2  mantissa]  = 8  bits (E5M2)
+INT8:  [1 sign] [7 value]                   = 8  bits (uniform steps)
+INT4:  [1 sign] [3 value]                   = 4  bits (16 levels total)">Copy</button><code>FP32:  [<span class="syn-number">1</span> sign] [<span class="syn-number">8</span> exponent] [<span class="syn-number">23</span> mantissa]  = <span class="syn-number">32</span> bits
+FP16:  [<span class="syn-number">1</span> sign] [<span class="syn-number">5</span> exponent] [<span class="syn-number">10</span> mantissa]  = <span class="syn-number">16</span> bits
+BF16:  [<span class="syn-number">1</span> sign] [<span class="syn-number">8</span> exponent] [<span class="syn-number">7</span>  mantissa]  = <span class="syn-number">16</span> bits
+FP8:   [<span class="syn-number">1</span> sign] [<span class="syn-number">4</span> exponent] [<span class="syn-number">3</span>  mantissa]  = <span class="syn-number">8</span>  bits (E4M3)
+FP8:   [<span class="syn-number">1</span> sign] [<span class="syn-number">5</span> exponent] [<span class="syn-number">2</span>  mantissa]  = <span class="syn-number">8</span>  bits (E5M2)
+INT8:  [<span class="syn-number">1</span> sign] [<span class="syn-number">7</span> value]                   = <span class="syn-number">8</span>  bits (uniform steps)
+INT4:  [<span class="syn-number">1</span> sign] [<span class="syn-number">3</span> value]                   = <span class="syn-number">4</span>  bits (<span class="syn-number">16</span> levels total)</code></pre><p><strong>FP32</strong> はフル精度。仮数部23ビットで約7の10進桁数の精度が得られる。範囲はおよそ <span class="math-inline" data-math="inline">1.2 \times 10^{-38}</span> から <span class="math-inline" data-math="inline">3.4 \times 10^{38}</span>。訓練は以前はFP32でのみ行われていた。累積（行列乗算中の実行時合計）では今もそうしている。</p><p><strong>FP16</strong> はビット数を半分にする。仮数部10ビットで約3.3の10進桁数が得られる。指数は5ビットに縮小し、範囲が大幅に減少する（最大値は約65,504）。これは（ゼロ付近に集中する）重みには問題ないが、訓練中に急増する可能性のある活性化や勾配には危険である。FP16訓練ではアンダーフローを防ぐためにロススケーリングが必要。</p><p><strong>BF16</strong>（Brain Float 16）はFP32の8ビット指数を維持しつつ、仮数部を7ビットに縮める。範囲はFP32と同じで、精度はFP16より低い。Googleがディープラーニング向けに特に設計した。直感：ニューラルネットワークでは精度よりも範囲の方が重要である。FP16ではアンダーフローしてゼロになる <span class="math-inline" data-math="inline">10^{-20}</span> の勾配も、BF16では生き残る。BF16で0.0734に丸められる 0.07342 の重みは十分近い。現代の学習はすべてBF16、またはBF16/FP32の混合を使う。</p><p><strong>FP8</strong> は2種類ある。E4M3（指数4ビット、仮数3ビット）は推論中の重みと活性化に使用される。E5M2（指数5ビット、仮数2ビット）は精度よりも範囲が重要な訓練中の勾配に使用される。H100 GPUでのFP8推論は、品質の低下が無視できる程度でFP16に対して30-50%の高速化を達成する。</p><p><strong>INT8</strong> は整数形式。指数部も仮数部もない。-128 から 127 まで 256 の等間隔な値だけ。浮動小数点の重みをこの範囲に写すにはスケールファクターが必要。利点は、整数演算が浮動小数点より高速で省電力であること。A100 上の INT8 行列乗算は 624 TOPS で、FP16 の 312 TFLOPS に対して。</p><p><strong>INT4</strong> はさらに踏み込む。取りうる値は16通りだけ。スケールファクターが主要な役割を果たす。品質は、スケールをどう選ぶか、どの重みを量子化するかに完全に依存する。最先端の INT4 手法（GPTQ、AWQ）は元モデルの品質の 95% 以上を維持する。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph LR
+    subgraph Formats["Number Format Landscape"]
+        direction TB
+        FP32["FP32\n32 bits\n4 bytes/param\nTraining gold standard"]
+        BF16["BF16\n16 bits\n2 bytes/param\nTraining default"]
+        FP16["FP16\n16 bits\n2 bytes/param\nInference baseline"]
+        FP8["FP8\n8 bits\n1 byte/param\n30-50% faster"]
+        INT8["INT8\n8 bits\n1 byte/param\n2x throughput"]
+        INT4["INT4\n4 bits\n0.5 bytes/param\n4x compression"]
+    end
+
+    FP32 --&gt;|"training"| BF16
+    BF16 --&gt;|"inference"| FP16
+    FP16 --&gt;|"H100 native"| FP8
+    FP16 --&gt;|"server deploy"| INT8
+    FP16 --&gt;|"edge/laptop"| INT4
+
+    style FP32 fill:#1a1a2e,stroke:#0f3460,color:#fff
+    style BF16 fill:#1a1a2e,stroke:#0f3460,color:#fff
+    style FP16 fill:#1a1a2e,stroke:#ffa500,color:#fff
+    style FP8 fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style INT8 fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style INT4 fill:#1a1a2e,stroke:#e94560,color:#fff</div></div></div></details><h3 id="how-quantization-works">量子化の動作原理</h3><p>コア操作は単純です。浮動小数点値のテンソルを取り、スケール係数を見つけ、乗算し、最も近い整数に丸め、整数とスケール係数を保存します。</p><p><strong>量子化:</strong></p><pre><button class="code-copy" data-code="scale = max(abs(tensor)) / max_int_value
+quantized = round(tensor / scale)">Copy</button><code>scale = max(abs(tensor)) / max_int_value
+quantized = round(tensor / scale)</code></pre><p><strong>デクオンタイズ:</strong></p><pre><button class="code-copy" data-code="reconstructed = quantized * scale">Copy</button><code>reconstructed = quantized * scale</code></pre><p>対称範囲（-127 から 127）の INT8 の場合：</p><pre><button class="code-copy" data-code="scale = max(abs(tensor)) / 127
+quantized = clamp(round(tensor / scale), -128, 127)">Copy</button><code>scale = max(abs(tensor)) / <span class="syn-number">127</span>
+quantized = clamp(round(tensor / scale), -<span class="syn-number">128</span>, <span class="syn-number">127</span>)</code></pre><p>エラーは丸め誤差です。各値は最大で<code>scale / 2</code>ずれる可能性があります。層全体の総エラーは、重みの数と、モデルがその重みの摂動にどれだけ敏感かによって変わります。</p><p><strong>テンソル単位かチャネル単位の量子化か。</strong> テンソル単位は、重み行列全体で 1 つのスケール係数を使用します。単純ですが損失が大きい: 1 つの列に大きな値があり、別の列に小さな値がある場合、小さな値は精度の大部分を失います。チャネル単位は、出力チャネルごと（重み行列の行または列ごと）に 1 つのスケール係数を使用します。オーバーヘッドはより大きい（1 ではなく N 個のスケール係数を保存する）が、品質が大幅に良くなります。すべての本番量子化手法はチャネル単位かそれ以上の粒度を使用します。</p><p><strong>非対称量子化</strong>はゼロ点オフセットを追加します：<code>quantized = round(tensor / scale) + zero_point</code>。これにより、ゼロを中心としない分布を扱えます。たとえばReLU活性化は常に非負です。対称量子化は、決して現れない負の値に整数範囲の半分を浪費します。非対称量子化は実際の範囲 [min, max] を整数範囲全体にマッピングします。</p><h3 id="sensitivity-hierarchy">感度の階層</h3><p>Not everything in a model tolerates quantization equally. There is a clear hierarchy.</p><p><strong>Weights（最も堅牢）.</strong> モデルの重みは学習中にゆっくり変化し、ほぼゼロを中心としたおよそガウス分布に従う。量子化しやすい。チャネルごとのスケール付き INT8 重みはほぼロスレスな結果を生む。INT4 にはより高度な手法が必要だが機能する。</p><p><strong>活性化（中程度の感度）。</strong>活性化は、推論中にネットワークを通過する中間値です。重みよりダイナミックレンジが広く、外れ値を含みます。1つの attention ヘッドが平均の100倍大きい活性化値を生むことがあります。これらの外れ値はモデル品質に重要です。素朴に量子化すると情報が失われます。解決策：外れ値チャネルをより高い精度で保持する（LLM.int8()）、トークン単位またはチャネル単位の活性化スケールを使う。</p><p><strong>KV cache (high sensitivity).</strong> キー・バリューキャッシュは、すべてのトークン以前のアテンション状態を保存する。長いコンテキスト長では、KVキャッシュがメモリを支配する。32Kコンテキストでの70Bモデルでは、KVキャッシュだけでFP16では40GBになる。KVキャッシュをFP8またはINT8に量子化するとメモリを大幅に節約できるが、誤差は今後のすべてのアテンション計算で複合する。品質への影響はシーケンス長とともに増大する。</p><p><strong>アテンションのロジット（最も敏感）。</strong> アテンションのソフトマックスは、その入力の小さな変化に非常に敏感です。ソフトマックス前のロジットで0.01の量子化誤差があっても、アテンション分布を意味のある程度にシフトさせる可能性があります。ほとんどの量子化スキームは、それ以外が量子化されていても、アテンション計算をより高い精度（FP16またはBF16）で維持します。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph TD
+    subgraph Sensitivity["Quantization Sensitivity (Low to High)"]
+        direction LR
+        W["Weights\nGaussian, near zero\nINT4 works well"]
+        A["Activations\nWider range, outliers\nINT8 with care"]
+        KV["KV Cache\nErrors compound\nFP8 or INT8"]
+        ATT["Attention Logits\nSoftmax amplifies error\nKeep in FP16"]
+    end
+
+    W --&gt;|"safe"| A
+    A --&gt;|"careful"| KV
+    KV --&gt;|"dangerous"| ATT
+
+    style W fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style A fill:#1a1a2e,stroke:#ffa500,color:#fff
+    style KV fill:#1a1a2e,stroke:#e94560,color:#fff
+    style ATT fill:#1a1a2e,stroke:#ff0000,color:#fff</div></div></div></details><h3 id="ptq-vs-qat">PTQ と QAT</h3><p><strong>ポストトレーニング量子化（PTQ）</strong> は、すでに学習済みモデルを量子化する。再学習は不要。FP16の重みを取得し、スケールファクタを計算し、丸め、デプロイする。高速（分から時間）で安価。INT8とFP8ではよく機能する。INT4では、素朴なPTQは丸め誤差が蓄積するため、しばしば大きく失敗する。高度なPTQ手法（GPTQ、AWQ）は、キャリブレーションデータを使って量子化誤差を最小化する。</p><p><strong>量子化認識訓練（QAT）</strong> は、訓練中のフォワードパスに偽の量子化操作を挿入します。モデルは、丸め誤差が小さい場所に重みを配置する方法を学習します。勾配は、straight-through estimator（STE）を使用して偽の量子化を通過します。丸め演算の勾配が1であると仮定します。QATはPTQよりも優れたINT4およびINT2モデルを生成しますが、完全な訓練ランが必要です。GoogleはGeminiの効率的なサービスにQATを使用しました。Metaは一部のLlamaのデプロイターゲットにQATを使用しました。</p><div class="table-wrap"><table><thead><tr><th>側面</th><th>PTQ</th><th>QAT</th></tr></thead><tbody><tr><td>コスト</td><td>分から時間</td><td>フル訓練ラン</td></tr><tr><td>INT8での品質</td><td>優れた（損失 &lt; 0.1%）</td><td>優れた</td></tr><tr><td>INT4での品質</td><td>GPTQ/AWQで良い（1〜3%の損失）</td><td>より良い（損失1%未満）</td></tr><tr><td>INT2での品質</td><td>劣る</td><td>一部のタスクには使用可能</td></tr><tr><td>キャリブレーション データ</td><td>128〜1024の例</td><td>フル訓練データセット</td></tr><tr><td>使うとき</td><td>デプロイ、イテレーション</td><td>低ビット幅での最大品質</td></tr></tbody></table></div><h3 id="gptq-awq-gguf">GPTQ、AWQ、GGUF</h3><p><strong>GPTQ（GPT Quantization）</strong> は one-shot の PTQ 手法です。小さなキャリブレーションデータセット（通常は 128 例）を使って Hessian（出力が各重みにどれだけ敏感かについての 2 次情報）を測定しながら、重みを 1 層ずつ量子化します。Hessian が重要だと示す重みはより慎重に量子化されます。GPTQ は LLM の INT4 量子化を実用的にした最初の手法でした。TheBloke が Hugging Face で数百のモデルの量子化版を公開して GPTQ を普及させました。</p><p><strong>AWQ（Activation-Aware Weight Quantization）</strong>は、小さな割合の重み（約1%）が、大きな活性値と乗算されるため不釣り合いに重要であると観察します。AWQ はキャリブレーションデータを用いてこれらの顕著な重みを特定し、量子化の前にそれらを拡大します（対応する活性値は縮小します）。これにより、重要な重みを INT4 量子化が正確に効く範囲に保ちます。AWQ は通常、GPTQ の品質に匹敵するかわずかに上回り、適用が1.5〜2倍速いです。</p><p><strong>GGUF（GPT-Generated Unified Format）</strong> は llama.cpp とそのエコシステムが使うファイル形式です。混在量子化をサポートします -- 層ごとに異なるビット幅になります。最初と最後の層（埋め込みと出力ヘッド）は通常、より高い精度で保持されます。中間の層は INT4 または INT3 になります。GGUF ファイルは自己完結型です：重み、トークナイザー、メタデータが 1 つのファイルにすべて入っています。この形式は CPU 推論と Apple Silicon 向けに設計されており、モデル全体をメモリに読み込み、CPU または Metal GPU で行列積を実行するのが標準的な経路です。Q4_K_M は品質とサイズのバランスを取る最も人気のある GGUF 量子化バリアントです。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">graph TD
+    subgraph Methods["Quantization Methods"]
+        direction TB
+        GPTQ_["GPTQ\nHessian-guided\nPer-layer optimization\nPopular on HuggingFace"]
+        AWQ_["AWQ\nActivation-aware\nSalient weight scaling\n1.5-2x faster than GPTQ"]
+        GGUF_["GGUF\nMixed precision\nCPU + Metal optimized\nllama.cpp ecosystem"]
+    end
+
+    subgraph Use["Best For"]
+        GPU["GPU inference\n(CUDA, ROCm)"]
+        EDGE["Edge / Laptop\n(CPU, Metal)"]
+    end
+
+    GPTQ_ --&gt; GPU
+    AWQ_ --&gt; GPU
+    GGUF_ --&gt; EDGE
+
+    style GPTQ_ fill:#1a1a2e,stroke:#ffa500,color:#fff
+    style AWQ_ fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style GGUF_ fill:#1a1a2e,stroke:#0f3460,color:#fff</div></div></div></details><h3 id="quality-measurement">品質測定</h3><p>量子化後のモデルがまだ良好かどうかをどう知るか？</p><p><strong>パープレキシティ。</strong> 最も一般的な指標です。低いほど良いです。ホールドアウト データセット（WikiText-2 が標準）で、元のモデルと量子化モデルの両方のパープレキシティを計算します。差分は、量子化がどれだけ情報を破壊したかを示します。経験則: 差分 &lt; 0.5 は優れている、0.5〜1.0 は良い、1.0〜2.0 はほとんどのタスクで許容可能、&gt; 2.0 は何か問題が起きていることを意味します。</p><p><strong>タスク固有のベンチマーク。</strong> 量子化モデルを MMLU、HumanEval、GSM8K、またはカスタム評価スイートで実行します。オリジナルと比較します。量子化は異なる能力に不均一に影響します。数学とコードのタスクは、一般知識よりも精度の低下に敏感です。</p><p><strong>出力の比較。</strong> 両モデルに同じプロンプトで応答を生成して比較する。LLM-as-judge（レッスン10）はここでよく機能する。勝率を計算する：量子化モデルが元モデルに匹敵または上回るプロンプトの割合はどれか。</p><p><strong>Latency and throughput.</strong> 量子化はモデルをより速く安くするために存在する。毎秒トークン数、最初のトークンまでの時間、メモリ使用量を測る。元より遅い量子化モデルは無意味より悪い。</p><div class="table-wrap"><table><thead><tr><th>モデル</th><th>フォーマット（Format）</th><th>サイズ</th><th>ペルプリシティ（Perplexity、WikiText-2）</th><th>MMLU</th><th>トークン/秒（A100）</th></tr></thead><tbody><tr><td>Llama 3 70B</td><td>FP16</td><td>140GB</td><td>3.12</td><td>79.5%</td><td>38</td></tr><tr><td>Llama 3 70B</td><td>FP8（FP8）</td><td>70GB</td><td>3.14</td><td>79.3%</td><td>55</td></tr><tr><td>Llama 3 70B</td><td>GPTQ INT4</td><td>35GB</td><td>4.32</td><td>77.8%</td><td>72</td></tr><tr><td>Llama 3 70B</td><td>AWQ INT4</td><td>35GB</td><td>4.18</td><td>78.1%</td><td>75</td></tr><tr><td>Llama 3 70B</td><td>GGUF Q4_K_M</td><td>40GB</td><td>4.25</td><td>77.9%</td><td>28（CPU）</td></tr></tbody></table></div><p>パターン：FP8はほぼ無料です。INT4はMMLUで1〜2ポイントの低下になりますが、スループットが2倍になりメモリが4分の1になります。このトレードオフはほぼすべてのデプロイで価値があります。</p><h3 id="real-numbers">本物の数値</h3><p>H100でのFP16からFP8へ：30〜50%の推論高速化、0.1%未満の品質損失。これが迷わない量子化。すべてのH100デプロイはこれを使うべきだ。</p><p>FP16からINT8（LLM.int8()）：メモリ2倍削減、0.5%未満の品質損失。混合精度アプローチは、外れ値特徴をFP16に保持し、それ以外をすべてINT8に量子化する。</p><p>FP16からINT4（GPTQ/AWQ）：メモリ4倍削減、モデルと手法により1〜3%の品質低下。単一の48GB GPUで70Bモデルを可能にする。</p><p>FP16からINT4（GGUF Q4_K_M）：メモリ3.5倍削減、品質1〜2%低下。CPU推論に最適化されている。70BモデルをQ4_K_Mにすると約40GBで、64GBのM3 Maxで毎秒10〜15トークンで動く。</p><p>FP16からINT2へ：メモリ8倍削減、品質5〜15%低下。劣化を許容できる特定の狭いタスクにのみ有効。研究の最前線であり、一般用途で本番準備はできていない。</p><div class="lesson-figure" data-figure="quantization"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">quantization</span><span class="figure-note">静的ビルドでは対話型フィギュアは省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-number-format-representations">ステップ 1: 数値表現（Number Format Representations）</h3><p>各フォーマットのビット単位の表現を構築し、符号・指数・仮数が正確に何をするかを確認する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import numpy as np
+
+
+def float_to_fp32_bits(value):
+    bits = np.float32(value).view(np.uint32)
+    sign = (bits &gt;&gt; 31) &amp; 1
+    exponent = (bits &gt;&gt; 23) &amp; 0xFF
+    mantissa = bits &amp; 0x7FFFFF
+    return {&quot;sign&quot;: int(sign), &quot;exponent&quot;: int(exponent), &quot;mantissa&quot;: int(mantissa),
+            &quot;exponent_bits&quot;: format(int(exponent), '08b'),
+            &quot;mantissa_bits&quot;: format(int(mantissa), '023b'),
+            &quot;value&quot;: float(value),
+            &quot;actual_exponent&quot;: int(exponent) - 127}
+
+
+def float_to_fp16_bits(value):
+    fp16 = np.float16(value)
+    bits = fp16.view(np.uint16)
+    sign = (bits &gt;&gt; 15) &amp; 1
+    exponent = (bits &gt;&gt; 10) &amp; 0x1F
+    mantissa = bits &amp; 0x3FF
+    return {&quot;sign&quot;: int(sign), &quot;exponent&quot;: int(exponent), &quot;mantissa&quot;: int(mantissa),
+            &quot;exponent_bits&quot;: format(int(exponent), '05b'),
+            &quot;mantissa_bits&quot;: format(int(mantissa), '010b'),
+            &quot;value&quot;: float(fp16),
+            &quot;actual_exponent&quot;: int(exponent) - 15}
+
+
+def float_to_bf16_bits(value):
+    fp32_bits = np.float32(value).view(np.uint32)
+    bf16_bits = (fp32_bits &gt;&gt; 16).astype(np.uint16)
+    sign = (bf16_bits &gt;&gt; 15) &amp; 1
+    exponent = (bf16_bits &gt;&gt; 7) &amp; 0xFF
+    mantissa = bf16_bits &amp; 0x7F
+    reconstructed = np.uint32(bf16_bits.astype(np.uint32) &lt;&lt; 16).view(np.float32)
+    return {&quot;sign&quot;: int(sign), &quot;exponent&quot;: int(exponent), &quot;mantissa&quot;: int(mantissa),
+            &quot;exponent_bits&quot;: format(int(exponent), '08b'),
+            &quot;mantissa_bits&quot;: format(int(mantissa), '07b'),
+            &quot;value&quot;: float(reconstructed),
+            &quot;actual_exponent&quot;: int(exponent) - 127}
+
+
+def simulate_fp8_e4m3(value):
+    sign = 1 if value &lt; 0 else 0
+    abs_val = abs(value)
+    max_val = 448.0
+    abs_val = min(abs_val, max_val)
+    if abs_val == 0:
+        return {&quot;sign&quot;: sign, &quot;exponent&quot;: 0, &quot;mantissa&quot;: 0, &quot;value&quot;: 0.0,
+                &quot;exponent_bits&quot;: &quot;0000&quot;, &quot;mantissa_bits&quot;: &quot;000&quot;}
+    exp = int(np.floor(np.log2(abs_val)))
+    exp = max(-6, min(8, exp))
+    mantissa_val = abs_val / (2.0 ** exp) - 1.0
+    mantissa_quant = round(mantissa_val * 8) / 8
+    mantissa_quant = max(0, min(0.875, mantissa_quant))
+    reconstructed = (1.0 + mantissa_quant) * (2.0 ** exp)
+    if sign:
+        reconstructed = -reconstructed
+    mantissa_int = int(round(mantissa_quant * 8))
+    return {&quot;sign&quot;: sign, &quot;exponent&quot;: exp + 7, &quot;mantissa&quot;: mantissa_int,
+            &quot;exponent_bits&quot;: format(exp + 7, '04b'),
+            &quot;mantissa_bits&quot;: format(mantissa_int, '03b'),
+            &quot;value&quot;: float(reconstructed),
+            &quot;actual_exponent&quot;: exp}
+
+
+def display_format_comparison(value):
+    fp32 = float_to_fp32_bits(value)
+    fp16 = float_to_fp16_bits(value)
+    bf16 = float_to_bf16_bits(value)
+    fp8 = simulate_fp8_e4m3(value)
+
+    print(f&quot;\n  Value: {value}&quot;)
+    print(f&quot;  {'Format':&lt;8} {'Stored Value':&gt;14} {'Error':&gt;12} {'Sign':&gt;5} {'Exp Bits':&gt;10} {'Man Bits':&gt;25}&quot;)
+    print(f&quot;  {'-'*76}&quot;)
+    print(f&quot;  {'FP32':&lt;8} {fp32['value']:&gt;14.6f} {abs(fp32['value'] - value):&gt;12.8f} {fp32['sign']:&gt;5} {fp32['exponent_bits']:&gt;10} {fp32['mantissa_bits']:&gt;25}&quot;)
+    print(f&quot;  {'FP16':&lt;8} {fp16['value']:&gt;14.6f} {abs(fp16['value'] - value):&gt;12.8f} {fp16['sign']:&gt;5} {fp16['exponent_bits']:&gt;10} {fp16['mantissa_bits']:&gt;25}&quot;)
+    print(f&quot;  {'BF16':&lt;8} {bf16['value']:&gt;14.6f} {abs(bf16['value'] - value):&gt;12.8f} {bf16['sign']:&gt;5} {bf16['exponent_bits']:&gt;10} {bf16['mantissa_bits']:&gt;25}&quot;)
+    print(f&quot;  {'FP8e4m3':&lt;8} {fp8['value']:&gt;14.6f} {abs(fp8['value'] - value):&gt;12.8f} {fp8['sign']:&gt;5} {fp8['exponent_bits']:&gt;10} {fp8['mantissa_bits']:&gt;25}&quot;)">Copy</button><code><span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+
+
+<span class="syn-keyword">def</span> float_to_fp32_bits(value):
+    bits = np.float32(value).view(np.uint32)
+    sign = (bits &gt;&gt; <span class="syn-number">31</span>) &amp; <span class="syn-number">1</span>
+    exponent = (bits &gt;&gt; <span class="syn-number">23</span>) &amp; 0xFF
+    mantissa = bits &amp; 0x7FFFFF
+    <span class="syn-keyword">return</span> {<span class="syn-string">"sign"</span>: int(sign), <span class="syn-string">"exponent"</span>: int(exponent), <span class="syn-string">"mantissa"</span>: int(mantissa),
+            <span class="syn-string">"exponent_bits"</span>: format(int(exponent), '08b'),
+            <span class="syn-string">"mantissa_bits"</span>: format(int(mantissa), '023b'),
+            <span class="syn-string">"value"</span>: float(value),
+            <span class="syn-string">"actual_exponent"</span>: int(exponent) - <span class="syn-number">127</span>}
+
+
+<span class="syn-keyword">def</span> float_to_fp16_bits(value):
+    fp16 = np.float16(value)
+    bits = fp16.view(np.uint16)
+    sign = (bits &gt;&gt; <span class="syn-number">15</span>) &amp; <span class="syn-number">1</span>
+    exponent = (bits &gt;&gt; <span class="syn-number">10</span>) &amp; 0x1F
+    mantissa = bits &amp; 0x3FF
+    <span class="syn-keyword">return</span> {<span class="syn-string">"sign"</span>: int(sign), <span class="syn-string">"exponent"</span>: int(exponent), <span class="syn-string">"mantissa"</span>: int(mantissa),
+            <span class="syn-string">"exponent_bits"</span>: format(int(exponent), '05b'),
+            <span class="syn-string">"mantissa_bits"</span>: format(int(mantissa), '010b'),
+            <span class="syn-string">"value"</span>: float(fp16),
+            <span class="syn-string">"actual_exponent"</span>: int(exponent) - <span class="syn-number">15</span>}
+
+
+<span class="syn-keyword">def</span> float_to_bf16_bits(value):
+    fp32_bits = np.float32(value).view(np.uint32)
+    bf16_bits = (fp32_bits &gt;&gt; <span class="syn-number">16</span>).astype(np.uint16)
+    sign = (bf16_bits &gt;&gt; <span class="syn-number">15</span>) &amp; <span class="syn-number">1</span>
+    exponent = (bf16_bits &gt;&gt; <span class="syn-number">7</span>) &amp; 0xFF
+    mantissa = bf16_bits &amp; 0x7F
+    reconstructed = np.uint32(bf16_bits.astype(np.uint32) &lt;&lt; <span class="syn-number">16</span>).view(np.float32)
+    <span class="syn-keyword">return</span> {<span class="syn-string">"sign"</span>: int(sign), <span class="syn-string">"exponent"</span>: int(exponent), <span class="syn-string">"mantissa"</span>: int(mantissa),
+            <span class="syn-string">"exponent_bits"</span>: format(int(exponent), '08b'),
+            <span class="syn-string">"mantissa_bits"</span>: format(int(mantissa), '07b'),
+            <span class="syn-string">"value"</span>: float(reconstructed),
+            <span class="syn-string">"actual_exponent"</span>: int(exponent) - <span class="syn-number">127</span>}
+
+
+<span class="syn-keyword">def</span> simulate_fp8_e4m3(value):
+    sign = <span class="syn-number">1</span> <span class="syn-keyword">if</span> value &lt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0</span>
+    abs_val = abs(value)
+    max_val = <span class="syn-number">448.0</span>
+    abs_val = min(abs_val, max_val)
+    <span class="syn-keyword">if</span> abs_val == <span class="syn-number">0</span>:
+        <span class="syn-keyword">return</span> {<span class="syn-string">"sign"</span>: sign, <span class="syn-string">"exponent"</span>: <span class="syn-number">0</span>, <span class="syn-string">"mantissa"</span>: <span class="syn-number">0</span>, <span class="syn-string">"value"</span>: <span class="syn-number">0.0</span>,
+                <span class="syn-string">"exponent_bits"</span>: <span class="syn-string">"0000"</span>, <span class="syn-string">"mantissa_bits"</span>: <span class="syn-string">"000"</span>}
+    exp = int(np.floor(np.log2(abs_val)))
+    exp = max(-<span class="syn-number">6</span>, min(<span class="syn-number">8</span>, exp))
+    mantissa_val = abs_val / (<span class="syn-number">2.0</span> ** exp) - <span class="syn-number">1.0</span>
+    mantissa_quant = round(mantissa_val * <span class="syn-number">8</span>) / <span class="syn-number">8</span>
+    mantissa_quant = max(<span class="syn-number">0</span>, min(<span class="syn-number">0.875</span>, mantissa_quant))
+    reconstructed = (<span class="syn-number">1.0</span> + mantissa_quant) * (<span class="syn-number">2.0</span> ** exp)
+    <span class="syn-keyword">if</span> sign:
+        reconstructed = -reconstructed
+    mantissa_int = int(round(mantissa_quant * <span class="syn-number">8</span>))
+    <span class="syn-keyword">return</span> {<span class="syn-string">"sign"</span>: sign, <span class="syn-string">"exponent"</span>: exp + <span class="syn-number">7</span>, <span class="syn-string">"mantissa"</span>: mantissa_int,
+            <span class="syn-string">"exponent_bits"</span>: format(exp + <span class="syn-number">7</span>, '04b'),
+            <span class="syn-string">"mantissa_bits"</span>: format(mantissa_int, '03b'),
+            <span class="syn-string">"value"</span>: float(reconstructed),
+            <span class="syn-string">"actual_exponent"</span>: exp}
+
+
+<span class="syn-keyword">def</span> display_format_comparison(value):
+    fp32 = float_to_fp32_bits(value)
+    fp16 = float_to_fp16_bits(value)
+    bf16 = float_to_bf16_bits(value)
+    fp8 = simulate_fp8_e4m3(value)
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n  Value: {value}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'Format':&lt;8} {'Stored Value':&gt;14} {'Error':&gt;12} {'Sign':&gt;5} {'Exp Bits':&gt;10} {'Man Bits':&gt;25}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'-'*76}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'FP32':&lt;8} {fp32['value']:&gt;14.6f} {abs(fp32['value'] - value):&gt;12.8f} {fp32['sign']:&gt;5} {fp32['exponent_bits']:&gt;10} {fp32['mantissa_bits']:&gt;25}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'FP16':&lt;8} {fp16['value']:&gt;14.6f} {abs(fp16['value'] - value):&gt;12.8f} {fp16['sign']:&gt;5} {fp16['exponent_bits']:&gt;10} {fp16['mantissa_bits']:&gt;25}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'BF16':&lt;8} {bf16['value']:&gt;14.6f} {abs(bf16['value'] - value):&gt;12.8f} {bf16['sign']:&gt;5} {bf16['exponent_bits']:&gt;10} {bf16['mantissa_bits']:&gt;25}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'FP8e4m3':&lt;8} {fp8['value']:&gt;14.6f} {abs(fp8['value'] - value):&gt;12.8f} {fp8['sign']:&gt;5} {fp8['exponent_bits']:&gt;10} {fp8['mantissa_bits']:&gt;25}"</span>)</code></pre><h3 id="step-2-symmetric-quantization-per-tensor-and-per-channel">ステップ2: 対称量子化（テンソル単位とチャネル単位）</h3><p>基本的な量子化演算。テンソル単位は行列全体に1つのスケールを使う。チャネル単位は行または列ごとに1つのスケールを使う。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def quantize_symmetric(tensor, num_bits=8):
+    qmin = -(2 ** (num_bits - 1))
+    qmax = 2 ** (num_bits - 1) - 1
+    abs_max = np.max(np.abs(tensor))
+    if abs_max == 0:
+        return np.zeros_like(tensor, dtype=np.int32), 1.0
+    scale = abs_max / qmax
+    quantized = np.clip(np.round(tensor / scale), qmin, qmax).astype(np.int32)
+    return quantized, float(scale)
+
+
+def dequantize_symmetric(quantized, scale):
+    return quantized.astype(np.float64) * scale
+
+
+def quantize_per_channel(tensor, num_bits=8, axis=0):
+    qmin = -(2 ** (num_bits - 1))
+    qmax = 2 ** (num_bits - 1) - 1
+
+    if axis == 0:
+        abs_max = np.max(np.abs(tensor), axis=1, keepdims=True)
+    else:
+        abs_max = np.max(np.abs(tensor), axis=0, keepdims=True)
+
+    abs_max = np.where(abs_max == 0, 1.0, abs_max)
+    scales = abs_max / qmax
+    quantized = np.clip(np.round(tensor / scales), qmin, qmax).astype(np.int32)
+    return quantized, scales.squeeze()
+
+
+def dequantize_per_channel(quantized, scales, axis=0):
+    if axis == 0:
+        return quantized.astype(np.float64) * scales.reshape(-1, 1)
+    else:
+        return quantized.astype(np.float64) * scales.reshape(1, -1)
+
+
+def quantize_asymmetric(tensor, num_bits=8):
+    qmin = 0
+    qmax = 2 ** num_bits - 1
+    t_min = np.min(tensor)
+    t_max = np.max(tensor)
+    if t_max == t_min:
+        return np.zeros_like(tensor, dtype=np.int32), 1.0, 0
+    scale = (t_max - t_min) / (qmax - qmin)
+    zero_point = int(np.round(qmin - t_min / scale))
+    zero_point = max(qmin, min(qmax, zero_point))
+    quantized = np.clip(np.round(tensor / scale + zero_point), qmin, qmax).astype(np.int32)
+    return quantized, float(scale), int(zero_point)
+
+
+def dequantize_asymmetric(quantized, scale, zero_point):
+    return (quantized.astype(np.float64) - zero_point) * scale">Copy</button><code><span class="syn-keyword">def</span> quantize_symmetric(tensor, num_bits=<span class="syn-number">8</span>):
+    qmin = -(<span class="syn-number">2</span> ** (num_bits - <span class="syn-number">1</span>))
+    qmax = <span class="syn-number">2</span> ** (num_bits - <span class="syn-number">1</span>) - <span class="syn-number">1</span>
+    abs_max = np.max(np.abs(tensor))
+    <span class="syn-keyword">if</span> abs_max == <span class="syn-number">0</span>:
+        <span class="syn-keyword">return</span> np.zeros_like(tensor, dtype=np.int32), <span class="syn-number">1.0</span>
+    scale = abs_max / qmax
+    quantized = np.clip(np.round(tensor / scale), qmin, qmax).astype(np.int32)
+    <span class="syn-keyword">return</span> quantized, float(scale)
+
+
+<span class="syn-keyword">def</span> dequantize_symmetric(quantized, scale):
+    <span class="syn-keyword">return</span> quantized.astype(np.float64) * scale
+
+
+<span class="syn-keyword">def</span> quantize_per_channel(tensor, num_bits=<span class="syn-number">8</span>, axis=<span class="syn-number">0</span>):
+    qmin = -(<span class="syn-number">2</span> ** (num_bits - <span class="syn-number">1</span>))
+    qmax = <span class="syn-number">2</span> ** (num_bits - <span class="syn-number">1</span>) - <span class="syn-number">1</span>
+
+    <span class="syn-keyword">if</span> axis == <span class="syn-number">0</span>:
+        abs_max = np.max(np.abs(tensor), axis=<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+    <span class="syn-keyword">else</span>:
+        abs_max = np.max(np.abs(tensor), axis=<span class="syn-number">0</span>, keepdims=<span class="syn-keyword">True</span>)
+
+    abs_max = np.where(abs_max == <span class="syn-number">0</span>, <span class="syn-number">1.0</span>, abs_max)
+    scales = abs_max / qmax
+    quantized = np.clip(np.round(tensor / scales), qmin, qmax).astype(np.int32)
+    <span class="syn-keyword">return</span> quantized, scales.squeeze()
+
+
+<span class="syn-keyword">def</span> dequantize_per_channel(quantized, scales, axis=<span class="syn-number">0</span>):
+    <span class="syn-keyword">if</span> axis == <span class="syn-number">0</span>:
+        <span class="syn-keyword">return</span> quantized.astype(np.float64) * scales.reshape(-<span class="syn-number">1</span>, <span class="syn-number">1</span>)
+    <span class="syn-keyword">else</span>:
+        <span class="syn-keyword">return</span> quantized.astype(np.float64) * scales.reshape(<span class="syn-number">1</span>, -<span class="syn-number">1</span>)
+
+
+<span class="syn-keyword">def</span> quantize_asymmetric(tensor, num_bits=<span class="syn-number">8</span>):
+    qmin = <span class="syn-number">0</span>
+    qmax = <span class="syn-number">2</span> ** num_bits - <span class="syn-number">1</span>
+    t_min = np.min(tensor)
+    t_max = np.max(tensor)
+    <span class="syn-keyword">if</span> t_max == t_min:
+        <span class="syn-keyword">return</span> np.zeros_like(tensor, dtype=np.int32), <span class="syn-number">1.0</span>, <span class="syn-number">0</span>
+    scale = (t_max - t_min) / (qmax - qmin)
+    zero_point = int(np.round(qmin - t_min / scale))
+    zero_point = max(qmin, min(qmax, zero_point))
+    quantized = np.clip(np.round(tensor / scale + zero_point), qmin, qmax).astype(np.int32)
+    <span class="syn-keyword">return</span> quantized, float(scale), int(zero_point)
+
+
+<span class="syn-keyword">def</span> dequantize_asymmetric(quantized, scale, zero_point):
+    <span class="syn-keyword">return</span> (quantized.astype(np.float64) - zero_point) * scale</code></pre><h3 id="step-3-quality-measurement">ステップ3：品質測定</h3><p>量子化がどれだけの情報を破壊するかを測定する。二乗平均平方根誤差、信号対雑音比、元のテンソルと再構成されたテンソルの間のコサイン類似度。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def quantization_error(original, reconstructed):
+    diff = original - reconstructed
+    mse = float(np.mean(diff ** 2))
+    rmse = float(np.sqrt(mse))
+    max_error = float(np.max(np.abs(diff)))
+    signal_power = float(np.mean(original ** 2))
+    snr_db = 10 * np.log10(signal_power / max(mse, 1e-20))
+
+    orig_flat = original.flatten()
+    recon_flat = reconstructed.flatten()
+    norm_orig = np.linalg.norm(orig_flat)
+    norm_recon = np.linalg.norm(recon_flat)
+    if norm_orig == 0 or norm_recon == 0:
+        cosine_sim = 0.0
+    else:
+        cosine_sim = float(np.dot(orig_flat, recon_flat) / (norm_orig * norm_recon))
+
+    return {&quot;mse&quot;: mse, &quot;rmse&quot;: rmse, &quot;max_error&quot;: max_error,
+            &quot;snr_db&quot;: float(snr_db), &quot;cosine_similarity&quot;: cosine_sim}
+
+
+def compare_quantization_methods(tensor, num_bits=8):
+    q_pt, s_pt = quantize_symmetric(tensor, num_bits)
+    recon_pt = dequantize_symmetric(q_pt, s_pt)
+    err_pt = quantization_error(tensor, recon_pt)
+
+    q_pc, s_pc = quantize_per_channel(tensor, num_bits, axis=0)
+    recon_pc = dequantize_per_channel(q_pc, s_pc, axis=0)
+    err_pc = quantization_error(tensor, recon_pc)
+
+    q_asym, s_asym, zp = quantize_asymmetric(tensor, num_bits)
+    recon_asym = dequantize_asymmetric(q_asym, s_asym, zp)
+    err_asym = quantization_error(tensor, recon_asym)
+
+    print(f&quot;\n  Quantization Comparison ({num_bits}-bit, tensor shape {tensor.shape}):&quot;)
+    print(f&quot;  {'Method':&lt;20} {'MSE':&gt;12} {'SNR (dB)':&gt;10} {'Cosine Sim':&gt;12} {'Max Error':&gt;12}&quot;)
+    print(f&quot;  {'-'*68}&quot;)
+    print(f&quot;  {'Per-tensor sym':&lt;20} {err_pt['mse']:&gt;12.8f} {err_pt['snr_db']:&gt;10.2f} {err_pt['cosine_similarity']:&gt;12.8f} {err_pt['max_error']:&gt;12.8f}&quot;)
+    print(f&quot;  {'Per-channel sym':&lt;20} {err_pc['mse']:&gt;12.8f} {err_pc['snr_db']:&gt;10.2f} {err_pc['cosine_similarity']:&gt;12.8f} {err_pc['max_error']:&gt;12.8f}&quot;)
+    print(f&quot;  {'Asymmetric':&lt;20} {err_asym['mse']:&gt;12.8f} {err_asym['snr_db']:&gt;10.2f} {err_asym['cosine_similarity']:&gt;12.8f} {err_asym['max_error']:&gt;12.8f}&quot;)
+
+    return {&quot;per_tensor&quot;: err_pt, &quot;per_channel&quot;: err_pc, &quot;asymmetric&quot;: err_asym}">Copy</button><code><span class="syn-keyword">def</span> quantization_error(original, reconstructed):
+    diff = original - reconstructed
+    mse = float(np.mean(diff ** <span class="syn-number">2</span>))
+    rmse = float(np.sqrt(mse))
+    max_error = float(np.max(np.abs(diff)))
+    signal_power = float(np.mean(original ** <span class="syn-number">2</span>))
+    snr_db = <span class="syn-number">10</span> * np.log10(signal_power / max(mse, 1e-<span class="syn-number">20</span>))
+
+    orig_flat = original.flatten()
+    recon_flat = reconstructed.flatten()
+    norm_orig = np.linalg.norm(orig_flat)
+    norm_recon = np.linalg.norm(recon_flat)
+    <span class="syn-keyword">if</span> norm_orig == <span class="syn-number">0</span> <span class="syn-keyword">or</span> norm_recon == <span class="syn-number">0</span>:
+        cosine_sim = <span class="syn-number">0.0</span>
+    <span class="syn-keyword">else</span>:
+        cosine_sim = float(np.dot(orig_flat, recon_flat) / (norm_orig * norm_recon))
+
+    <span class="syn-keyword">return</span> {<span class="syn-string">"mse"</span>: mse, <span class="syn-string">"rmse"</span>: rmse, <span class="syn-string">"max_error"</span>: max_error,
+            <span class="syn-string">"snr_db"</span>: float(snr_db), <span class="syn-string">"cosine_similarity"</span>: cosine_sim}
+
+
+<span class="syn-keyword">def</span> compare_quantization_methods(tensor, num_bits=<span class="syn-number">8</span>):
+    q_pt, s_pt = quantize_symmetric(tensor, num_bits)
+    recon_pt = dequantize_symmetric(q_pt, s_pt)
+    err_pt = quantization_error(tensor, recon_pt)
+
+    q_pc, s_pc = quantize_per_channel(tensor, num_bits, axis=<span class="syn-number">0</span>)
+    recon_pc = dequantize_per_channel(q_pc, s_pc, axis=<span class="syn-number">0</span>)
+    err_pc = quantization_error(tensor, recon_pc)
+
+    q_asym, s_asym, zp = quantize_asymmetric(tensor, num_bits)
+    recon_asym = dequantize_asymmetric(q_asym, s_asym, zp)
+    err_asym = quantization_error(tensor, recon_asym)
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n  Quantization Comparison ({num_bits}-bit, tensor shape {tensor.shape}):"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'Method':&lt;20} {'MSE':&gt;12} {'SNR (dB)':&gt;10} {'Cosine Sim':&gt;12} {'Max Error':&gt;12}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'-'*68}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'Per-tensor sym':&lt;20} {err_pt['mse']:&gt;12.8f} {err_pt['snr_db']:&gt;10.2f} {err_pt['cosine_similarity']:&gt;12.8f} {err_pt['max_error']:&gt;12.8f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'Per-channel sym':&lt;20} {err_pc['mse']:&gt;12.8f} {err_pc['snr_db']:&gt;10.2f} {err_pc['cosine_similarity']:&gt;12.8f} {err_pc['max_error']:&gt;12.8f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'Asymmetric':&lt;20} {err_asym['mse']:&gt;12.8f} {err_asym['snr_db']:&gt;10.2f} {err_asym['cosine_similarity']:&gt;12.8f} {err_asym['max_error']:&gt;12.8f}"</span>)
+
+    <span class="syn-keyword">return</span> {<span class="syn-string">"per_tensor"</span>: err_pt, <span class="syn-string">"per_channel"</span>: err_pc, <span class="syn-string">"asymmetric"</span>: err_asym}</code></pre><h3 id="step-4-bit-width-sweep">ステップ 4: ビット幅のスイープ</h3><p>同じテンソルを異なるビット幅（2、3、4、8、16）で量子化し、各レベルで品質を測定する。これにより、品質の崖が正確にどこにあるかがわかる。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def bit_width_sweep(tensor):
+    print(f&quot;\n  Bit-Width Sweep (tensor shape {tensor.shape}):&quot;)
+    print(f&quot;  {'Bits':&gt;6} {'Levels':&gt;8} {'MSE':&gt;14} {'SNR (dB)':&gt;10} {'Cosine Sim':&gt;12} {'Compression':&gt;12}&quot;)
+    print(f&quot;  {'-'*64}&quot;)
+
+    results = []
+    for bits in [2, 3, 4, 8, 16]:
+        q, s = quantize_per_channel(tensor, bits, axis=0)
+        recon = dequantize_per_channel(q, s, axis=0)
+        err = quantization_error(tensor, recon)
+        levels = 2 ** bits
+        compression = 32.0 / bits
+
+        print(f&quot;  {bits:&gt;6} {levels:&gt;8} {err['mse']:&gt;14.8f} {err['snr_db']:&gt;10.2f} {err['cosine_similarity']:&gt;12.8f} {compression:&gt;11.1f}x&quot;)
+        results.append({&quot;bits&quot;: bits, &quot;levels&quot;: levels, &quot;error&quot;: err, &quot;compression&quot;: compression})
+
+    return results">Copy</button><code><span class="syn-keyword">def</span> bit_width_sweep(tensor):
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n  Bit-Width Sweep (tensor shape {tensor.shape}):"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'Bits':&gt;6} {'Levels':&gt;8} {'MSE':&gt;14} {'SNR (dB)':&gt;10} {'Cosine Sim':&gt;12} {'Compression':&gt;12}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'-'*64}"</span>)
+
+    results = []
+    <span class="syn-keyword">for</span> bits <span class="syn-keyword">in</span> [<span class="syn-number">2</span>, <span class="syn-number">3</span>, <span class="syn-number">4</span>, <span class="syn-number">8</span>, <span class="syn-number">16</span>]:
+        q, s = quantize_per_channel(tensor, bits, axis=<span class="syn-number">0</span>)
+        recon = dequantize_per_channel(q, s, axis=<span class="syn-number">0</span>)
+        err = quantization_error(tensor, recon)
+        levels = <span class="syn-number">2</span> ** bits
+        compression = <span class="syn-number">32.0</span> / bits
+
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  {bits:&gt;6} {levels:&gt;8} {err['mse']:&gt;14.8f} {err['snr_db']:&gt;10.2f} {err['cosine_similarity']:&gt;12.8f} {compression:&gt;11.1f}x"</span>)
+        results.append({<span class="syn-string">"bits"</span>: bits, <span class="syn-string">"levels"</span>: levels, <span class="syn-string">"error"</span>: err, <span class="syn-string">"compression"</span>: compression})
+
+    <span class="syn-keyword">return</span> results</code></pre><h3 id="step-5-sensitivity-experiment">ステップ5：感度実験</h3><p>トランスフォーマーの異なる部分を量子化し、どのコンポーネントが最も敏感かを測定します。これは感度の階層、すなわち重み &lt; 活性化 &lt; KV キャッシュ &lt; 注意を示します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def simulate_transformer_layer(input_data, weights, kv_scale=1.0):
+    hidden = input_data @ weights[&quot;qkv&quot;]
+    seq_len = hidden.shape[1]
+    d_model = weights[&quot;qkv&quot;].shape[1] // 3
+    q, k, v = hidden[:, :, :d_model], hidden[:, :, d_model:2*d_model], hidden[:, :, 2*d_model:]
+
+    attn_scores = (q @ k.transpose(0, 2, 1)) / np.sqrt(d_model) * kv_scale
+    attn_max = np.max(attn_scores, axis=-1, keepdims=True)
+    attn_exp = np.exp(attn_scores - attn_max)
+    attn_weights = attn_exp / np.sum(attn_exp, axis=-1, keepdims=True)
+
+    attn_output = attn_weights @ v
+    output = attn_output @ weights[&quot;out&quot;]
+    return output, {&quot;q&quot;: q, &quot;k&quot;: k, &quot;v&quot;: v, &quot;attn_scores&quot;: attn_scores,
+                    &quot;attn_weights&quot;: attn_weights, &quot;attn_output&quot;: attn_output}
+
+
+def sensitivity_experiment(batch_size=2, seq_len=16, d_model=64, num_bits=8):
+    np.random.seed(42)
+    input_data = np.random.randn(batch_size, seq_len, d_model) * 0.1
+
+    weights = {
+        &quot;qkv&quot;: np.random.randn(d_model, 3 * d_model) * (2.0 / d_model) ** 0.5,
+        &quot;out&quot;: np.random.randn(d_model, d_model) * (2.0 / d_model) ** 0.5,
+    }
+
+    baseline_output, baseline_internals = simulate_transformer_layer(input_data, weights)
+
+    experiments = {}
+
+    q_qkv, s_qkv = quantize_per_channel(weights[&quot;qkv&quot;], num_bits, axis=0)
+    q_out, s_out = quantize_per_channel(weights[&quot;out&quot;], num_bits, axis=0)
+    quantized_weights = {
+        &quot;qkv&quot;: dequantize_per_channel(q_qkv, s_qkv, axis=0),
+        &quot;out&quot;: dequantize_per_channel(q_out, s_out, axis=0),
+    }
+    weight_quant_output, _ = simulate_transformer_layer(input_data, quantized_weights)
+    experiments[&quot;Weights only&quot;] = quantization_error(baseline_output, weight_quant_output)
+
+    _, fresh_internals = simulate_transformer_layer(input_data, weights)
+    q_act, s_act = quantize_per_channel(
+        fresh_internals[&quot;attn_output&quot;].reshape(-1, d_model), num_bits, axis=0
+    )
+    quant_attn_out = dequantize_per_channel(q_act, s_act, axis=0).reshape(batch_size, seq_len, d_model)
+    act_quant_output = quant_attn_out @ weights[&quot;out&quot;]
+    experiments[&quot;Activations only&quot;] = quantization_error(baseline_output, act_quant_output)
+
+    q_k, s_k = quantize_per_channel(fresh_internals[&quot;k&quot;].reshape(-1, d_model), num_bits, axis=0)
+    q_v, s_v = quantize_per_channel(fresh_internals[&quot;v&quot;].reshape(-1, d_model), num_bits, axis=0)
+    quant_k = dequantize_per_channel(q_k, s_k, axis=0).reshape(batch_size, seq_len, d_model)
+    quant_v = dequantize_per_channel(q_v, s_v, axis=0).reshape(batch_size, seq_len, d_model)
+    attn_scores_kv = (fresh_internals[&quot;q&quot;] @ quant_k.transpose(0, 2, 1)) / np.sqrt(d_model)
+    attn_max_kv = np.max(attn_scores_kv, axis=-1, keepdims=True)
+    attn_exp_kv = np.exp(attn_scores_kv - attn_max_kv)
+    attn_weights_kv = attn_exp_kv / np.sum(attn_exp_kv, axis=-1, keepdims=True)
+    kv_quant_output = (attn_weights_kv @ quant_v) @ weights[&quot;out&quot;]
+    experiments[&quot;KV cache only&quot;] = quantization_error(baseline_output, kv_quant_output)
+
+    noise_scale = np.std(fresh_internals[&quot;attn_scores&quot;]) * 0.05
+    noisy_scores = fresh_internals[&quot;attn_scores&quot;] + np.random.randn(*fresh_internals[&quot;attn_scores&quot;].shape) * noise_scale
+    noisy_max = np.max(noisy_scores, axis=-1, keepdims=True)
+    noisy_exp = np.exp(noisy_scores - noisy_max)
+    noisy_weights = noisy_exp / np.sum(noisy_exp, axis=-1, keepdims=True)
+    attn_quant_output = (noisy_weights @ fresh_internals[&quot;v&quot;]) @ weights[&quot;out&quot;]
+    experiments[&quot;Attention logits (5% noise)&quot;] = quantization_error(baseline_output, attn_quant_output)
+
+    print(f&quot;\n  Sensitivity Experiment ({num_bits}-bit quantization):&quot;)
+    print(f&quot;  {'Component':&lt;30} {'MSE':&gt;14} {'SNR (dB)':&gt;10} {'Cosine Sim':&gt;12}&quot;)
+    print(f&quot;  {'-'*68}&quot;)
+    for name, err in sorted(experiments.items(), key=lambda x: x[1][&quot;mse&quot;]):
+        print(f&quot;  {name:&lt;30} {err['mse']:&gt;14.8f} {err['snr_db']:&gt;10.2f} {err['cosine_similarity']:&gt;12.8f}&quot;)
+
+    return experiments">Copy</button><code><span class="syn-keyword">def</span> simulate_transformer_layer(input_data, weights, kv_scale=<span class="syn-number">1.0</span>):
+    hidden = input_data @ weights[<span class="syn-string">"qkv"</span>]
+    seq_len = hidden.shape[<span class="syn-number">1</span>]
+    d_model = weights[<span class="syn-string">"qkv"</span>].shape[<span class="syn-number">1</span>] // <span class="syn-number">3</span>
+    q, k, v = hidden[:, :, :d_model], hidden[:, :, d_model:<span class="syn-number">2</span>*d_model], hidden[:, :, <span class="syn-number">2</span>*d_model:]
+
+    attn_scores = (q @ k.transpose(<span class="syn-number">0</span>, <span class="syn-number">2</span>, <span class="syn-number">1</span>)) / np.sqrt(d_model) * kv_scale
+    attn_max = np.max(attn_scores, axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+    attn_exp = np.exp(attn_scores - attn_max)
+    attn_weights = attn_exp / np.sum(attn_exp, axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+
+    attn_output = attn_weights @ v
+    output = attn_output @ weights[<span class="syn-string">"out"</span>]
+    <span class="syn-keyword">return</span> output, {<span class="syn-string">"q"</span>: q, <span class="syn-string">"k"</span>: k, <span class="syn-string">"v"</span>: v, <span class="syn-string">"attn_scores"</span>: attn_scores,
+                    <span class="syn-string">"attn_weights"</span>: attn_weights, <span class="syn-string">"attn_output"</span>: attn_output}
+
+
+<span class="syn-keyword">def</span> sensitivity_experiment(batch_size=<span class="syn-number">2</span>, seq_len=<span class="syn-number">16</span>, d_model=<span class="syn-number">64</span>, num_bits=<span class="syn-number">8</span>):
+    np.random.seed(<span class="syn-number">42</span>)
+    input_data = np.random.randn(batch_size, seq_len, d_model) * <span class="syn-number">0.1</span>
+
+    weights = {
+        <span class="syn-string">"qkv"</span>: np.random.randn(d_model, <span class="syn-number">3</span> * d_model) * (<span class="syn-number">2.0</span> / d_model) ** <span class="syn-number">0.5</span>,
+        <span class="syn-string">"out"</span>: np.random.randn(d_model, d_model) * (<span class="syn-number">2.0</span> / d_model) ** <span class="syn-number">0.5</span>,
+    }
+
+    baseline_output, baseline_internals = simulate_transformer_layer(input_data, weights)
+
+    experiments = {}
+
+    q_qkv, s_qkv = quantize_per_channel(weights[<span class="syn-string">"qkv"</span>], num_bits, axis=<span class="syn-number">0</span>)
+    q_out, s_out = quantize_per_channel(weights[<span class="syn-string">"out"</span>], num_bits, axis=<span class="syn-number">0</span>)
+    quantized_weights = {
+        <span class="syn-string">"qkv"</span>: dequantize_per_channel(q_qkv, s_qkv, axis=<span class="syn-number">0</span>),
+        <span class="syn-string">"out"</span>: dequantize_per_channel(q_out, s_out, axis=<span class="syn-number">0</span>),
+    }
+    weight_quant_output, _ = simulate_transformer_layer(input_data, quantized_weights)
+    experiments[<span class="syn-string">"Weights only"</span>] = quantization_error(baseline_output, weight_quant_output)
+
+    _, fresh_internals = simulate_transformer_layer(input_data, weights)
+    q_act, s_act = quantize_per_channel(
+        fresh_internals[<span class="syn-string">"attn_output"</span>].reshape(-<span class="syn-number">1</span>, d_model), num_bits, axis=<span class="syn-number">0</span>
+    )
+    quant_attn_out = dequantize_per_channel(q_act, s_act, axis=<span class="syn-number">0</span>).reshape(batch_size, seq_len, d_model)
+    act_quant_output = quant_attn_out @ weights[<span class="syn-string">"out"</span>]
+    experiments[<span class="syn-string">"Activations only"</span>] = quantization_error(baseline_output, act_quant_output)
+
+    q_k, s_k = quantize_per_channel(fresh_internals[<span class="syn-string">"k"</span>].reshape(-<span class="syn-number">1</span>, d_model), num_bits, axis=<span class="syn-number">0</span>)
+    q_v, s_v = quantize_per_channel(fresh_internals[<span class="syn-string">"v"</span>].reshape(-<span class="syn-number">1</span>, d_model), num_bits, axis=<span class="syn-number">0</span>)
+    quant_k = dequantize_per_channel(q_k, s_k, axis=<span class="syn-number">0</span>).reshape(batch_size, seq_len, d_model)
+    quant_v = dequantize_per_channel(q_v, s_v, axis=<span class="syn-number">0</span>).reshape(batch_size, seq_len, d_model)
+    attn_scores_kv = (fresh_internals[<span class="syn-string">"q"</span>] @ quant_k.transpose(<span class="syn-number">0</span>, <span class="syn-number">2</span>, <span class="syn-number">1</span>)) / np.sqrt(d_model)
+    attn_max_kv = np.max(attn_scores_kv, axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+    attn_exp_kv = np.exp(attn_scores_kv - attn_max_kv)
+    attn_weights_kv = attn_exp_kv / np.sum(attn_exp_kv, axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+    kv_quant_output = (attn_weights_kv @ quant_v) @ weights[<span class="syn-string">"out"</span>]
+    experiments[<span class="syn-string">"KV cache only"</span>] = quantization_error(baseline_output, kv_quant_output)
+
+    noise_scale = np.std(fresh_internals[<span class="syn-string">"attn_scores"</span>]) * <span class="syn-number">0.05</span>
+    noisy_scores = fresh_internals[<span class="syn-string">"attn_scores"</span>] + np.random.randn(*fresh_internals[<span class="syn-string">"attn_scores"</span>].shape) * noise_scale
+    noisy_max = np.max(noisy_scores, axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+    noisy_exp = np.exp(noisy_scores - noisy_max)
+    noisy_weights = noisy_exp / np.sum(noisy_exp, axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+    attn_quant_output = (noisy_weights @ fresh_internals[<span class="syn-string">"v"</span>]) @ weights[<span class="syn-string">"out"</span>]
+    experiments[<span class="syn-string">"Attention logits (5% noise)"</span>] = quantization_error(baseline_output, attn_quant_output)
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n  Sensitivity Experiment ({num_bits}-bit quantization):"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'Component':&lt;30} {'MSE':&gt;14} {'SNR (dB)':&gt;10} {'Cosine Sim':&gt;12}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'-'*68}"</span>)
+    <span class="syn-keyword">for</span> name, err <span class="syn-keyword">in</span> sorted(experiments.items(), key=<span class="syn-keyword">lambda</span> x: x[<span class="syn-number">1</span>][<span class="syn-string">"mse"</span>]):
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  {name:&lt;30} {err['mse']:&gt;14.8f} {err['snr_db']:&gt;10.2f} {err['cosine_similarity']:&gt;12.8f}"</span>)
+
+    <span class="syn-keyword">return</span> experiments</code></pre><h3 id="step-6-simulated-gptq">ステップ6：GPTQ のシミュレーション</h3><p>GPTQはHessianを用いて丸め誤差をどのように分配するかを決めながら、1列ずつ量子化します。これは核心的なアイデアを捉えた簡略版です。キャリブレーションデータを用いて重みの重要度を測定し、重要度の低い重みをより積極的に量子化します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def simulated_gptq(weight_matrix, calibration_inputs, num_bits=4):
+    n_in, n_out = weight_matrix.shape
+    qmin = -(2 ** (num_bits - 1))
+    qmax = 2 ** (num_bits - 1) - 1
+
+    H = np.zeros((n_in, n_in))
+    for x in calibration_inputs:
+        x = x.reshape(-1, 1) if x.ndim == 1 else x
+        for row in range(x.shape[0]):
+            xi = x[row].reshape(-1, 1)
+            H += xi @ xi.T
+    H /= len(calibration_inputs)
+    H += np.eye(n_in) * 1e-4
+
+    weight_importance = np.diag(H)
+
+    quantized = np.zeros_like(weight_matrix, dtype=np.int32)
+    scales = np.zeros(n_out)
+    errors = np.zeros(n_out)
+
+    W = weight_matrix.copy()
+
+    for col in range(n_out):
+        w_col = W[:, col]
+        abs_max = np.max(np.abs(w_col))
+        if abs_max == 0:
+            scales[col] = 1.0
+            continue
+        scale = abs_max / qmax
+        scales[col] = scale
+
+        q_col = np.clip(np.round(w_col / scale), qmin, qmax).astype(np.int32)
+        quantized[:, col] = q_col
+
+        quant_error = w_col - q_col * scale
+        errors[col] = np.sqrt(np.mean(quant_error ** 2))
+
+        if col &lt; n_out - 1:
+            importance_weights = weight_importance / (np.max(weight_importance) + 1e-10)
+            for next_col in range(col + 1, min(col + 4, n_out)):
+                compensation = quant_error * importance_weights * 0.1
+                W[:, next_col] += compensation
+
+    return quantized, scales, {"column_errors": errors,
+                               "mean_error": float(np.mean(errors)),
+                               "max_error": float(np.max(errors))}
+
+
+def dequantize_gptq(quantized, scales):
+    result = np.zeros_like(quantized, dtype=np.float64)
+    for col in range(quantized.shape[1]):
+        result[:, col] = quantized[:, col] * scales[col]
+    return result'>Copy</button><code><span class="syn-keyword">def</span> simulated_gptq(weight_matrix, calibration_inputs, num_bits=<span class="syn-number">4</span>):
+    n_in, n_out = weight_matrix.shape
+    qmin = -(<span class="syn-number">2</span> ** (num_bits - <span class="syn-number">1</span>))
+    qmax = <span class="syn-number">2</span> ** (num_bits - <span class="syn-number">1</span>) - <span class="syn-number">1</span>
+
+    H = np.zeros((n_in, n_in))
+    <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> calibration_inputs:
+        x = x.reshape(-<span class="syn-number">1</span>, <span class="syn-number">1</span>) <span class="syn-keyword">if</span> x.ndim == <span class="syn-number">1</span> <span class="syn-keyword">else</span> x
+        <span class="syn-keyword">for</span> row <span class="syn-keyword">in</span> range(x.shape[<span class="syn-number">0</span>]):
+            xi = x[row].reshape(-<span class="syn-number">1</span>, <span class="syn-number">1</span>)
+            H += xi @ xi.T
+    H /= len(calibration_inputs)
+    H += np.eye(n_in) * 1e-<span class="syn-number">4</span>
+
+    weight_importance = np.diag(H)
+
+    quantized = np.zeros_like(weight_matrix, dtype=np.int32)
+    scales = np.zeros(n_out)
+    errors = np.zeros(n_out)
+
+    W = weight_matrix.copy()
+
+    <span class="syn-keyword">for</span> col <span class="syn-keyword">in</span> range(n_out):
+        w_col = W[:, col]
+        abs_max = np.max(np.abs(w_col))
+        <span class="syn-keyword">if</span> abs_max == <span class="syn-number">0</span>:
+            scales[col] = <span class="syn-number">1.0</span>
+            <span class="syn-keyword">continue</span>
+        scale = abs_max / qmax
+        scales[col] = scale
+
+        q_col = np.clip(np.round(w_col / scale), qmin, qmax).astype(np.int32)
+        quantized[:, col] = q_col
+
+        quant_error = w_col - q_col * scale
+        errors[col] = np.sqrt(np.mean(quant_error ** <span class="syn-number">2</span>))
+
+        <span class="syn-keyword">if</span> col &lt; n_out - <span class="syn-number">1</span>:
+            importance_weights = weight_importance / (np.max(weight_importance) + 1e-<span class="syn-number">10</span>)
+            <span class="syn-keyword">for</span> next_col <span class="syn-keyword">in</span> range(col + <span class="syn-number">1</span>, min(col + <span class="syn-number">4</span>, n_out)):
+                compensation = quant_error * importance_weights * <span class="syn-number">0.1</span>
+                W[:, next_col] += compensation
+
+    <span class="syn-keyword">return</span> quantized, scales, {<span class="syn-string">"column_errors"</span>: errors,
+                               <span class="syn-string">"mean_error"</span>: float(np.mean(errors)),
+                               <span class="syn-string">"max_error"</span>: float(np.max(errors))}
+
+
+<span class="syn-keyword">def</span> dequantize_gptq(quantized, scales):
+    result = np.zeros_like(quantized, dtype=np.float64)
+    <span class="syn-keyword">for</span> col <span class="syn-keyword">in</span> range(quantized.shape[<span class="syn-number">1</span>]):
+        result[:, col] = quantized[:, col] * scales[col]
+    <span class="syn-keyword">return</span> result</code></pre><h3 id="step-7-awq-simulation">ステップ7：AWQ シミュレーション</h3><p>AWQは顕著な重み（大きな活性化と乗算される重み）を特定し、量子化前にスケーリングして保護します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def simulated_awq(weight_matrix, calibration_inputs, num_bits=4, salient_fraction=0.01):
+    n_in, n_out = weight_matrix.shape
+    qmin = -(2 ** (num_bits - 1))
+    qmax = 2 ** (num_bits - 1) - 1
+
+    activation_magnitudes = np.zeros(n_in)
+    for x in calibration_inputs:
+        if x.ndim == 1:
+            activation_magnitudes += np.abs(x)
+        else:
+            activation_magnitudes += np.mean(np.abs(x), axis=0)
+    activation_magnitudes /= len(calibration_inputs)
+
+    n_salient = max(1, int(n_in * salient_fraction))
+    salient_indices = np.argsort(activation_magnitudes)[-n_salient:]
+
+    scale_factors = np.ones(n_in)
+    for idx in salient_indices:
+        col_max = np.max(np.abs(weight_matrix[idx, :]))
+        if col_max &gt; 0:
+            scale_factors[idx] = min(4.0, 1.0 / (col_max + 1e-8) * np.mean(np.abs(weight_matrix)))
+
+    scaled_weights = weight_matrix * scale_factors.reshape(-1, 1)
+
+    quantized, scales = quantize_per_channel(scaled_weights, num_bits, axis=0)
+    dequantized = dequantize_per_channel(quantized, scales, axis=0)
+
+    result = dequantized / scale_factors.reshape(-1, 1)
+
+    err = quantization_error(weight_matrix, result)
+
+    return result, {"salient_indices": salient_indices,
+                    "scale_factors": scale_factors[salient_indices],
+                    "error": err,
+                    "n_salient": n_salient}'>Copy</button><code><span class="syn-keyword">def</span> simulated_awq(weight_matrix, calibration_inputs, num_bits=<span class="syn-number">4</span>, salient_fraction=<span class="syn-number">0.01</span>):
+    n_in, n_out = weight_matrix.shape
+    qmin = -(<span class="syn-number">2</span> ** (num_bits - <span class="syn-number">1</span>))
+    qmax = <span class="syn-number">2</span> ** (num_bits - <span class="syn-number">1</span>) - <span class="syn-number">1</span>
+
+    activation_magnitudes = np.zeros(n_in)
+    <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> calibration_inputs:
+        <span class="syn-keyword">if</span> x.ndim == <span class="syn-number">1</span>:
+            activation_magnitudes += np.abs(x)
+        <span class="syn-keyword">else</span>:
+            activation_magnitudes += np.mean(np.abs(x), axis=<span class="syn-number">0</span>)
+    activation_magnitudes /= len(calibration_inputs)
+
+    n_salient = max(<span class="syn-number">1</span>, int(n_in * salient_fraction))
+    salient_indices = np.argsort(activation_magnitudes)[-n_salient:]
+
+    scale_factors = np.ones(n_in)
+    <span class="syn-keyword">for</span> idx <span class="syn-keyword">in</span> salient_indices:
+        col_max = np.max(np.abs(weight_matrix[idx, :]))
+        <span class="syn-keyword">if</span> col_max &gt; <span class="syn-number">0</span>:
+            scale_factors[idx] = min(<span class="syn-number">4.0</span>, <span class="syn-number">1.0</span> / (col_max + 1e-<span class="syn-number">8</span>) * np.mean(np.abs(weight_matrix)))
+
+    scaled_weights = weight_matrix * scale_factors.reshape(-<span class="syn-number">1</span>, <span class="syn-number">1</span>)
+
+    quantized, scales = quantize_per_channel(scaled_weights, num_bits, axis=<span class="syn-number">0</span>)
+    dequantized = dequantize_per_channel(quantized, scales, axis=<span class="syn-number">0</span>)
+
+    result = dequantized / scale_factors.reshape(-<span class="syn-number">1</span>, <span class="syn-number">1</span>)
+
+    err = quantization_error(weight_matrix, result)
+
+    <span class="syn-keyword">return</span> result, {<span class="syn-string">"salient_indices"</span>: salient_indices,
+                    <span class="syn-string">"scale_factors"</span>: scale_factors[salient_indices],
+                    <span class="syn-string">"error"</span>: err,
+                    <span class="syn-string">"n_salient"</span>: n_salient}</code></pre><h3 id="step-8-full-pipeline">ステップ8：フルパイプライン</h3><p>すべてを組み合わせて配線します。同じ重み行列上で、単純な量子化、チャネル単位、GPTQ、AWQを比較します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def full_quantization_comparison(d_in=256, d_out=512, num_bits=4, n_calibration=32):
+    np.random.seed(42)
+
+    weight = np.random.randn(d_in, d_out) * 0.02
+    outlier_rows = np.random.choice(d_in, size=5, replace=False)
+    weight[outlier_rows] *= 10
+
+    calibration = [np.random.randn(8, d_in) * 0.1 for _ in range(n_calibration)]
+
+    q_naive, s_naive = quantize_symmetric(weight, num_bits)
+    recon_naive = dequantize_symmetric(q_naive, s_naive)
+    err_naive = quantization_error(weight, recon_naive)
+
+    q_pc, s_pc = quantize_per_channel(weight, num_bits, axis=0)
+    recon_pc = dequantize_per_channel(q_pc, s_pc, axis=0)
+    err_pc = quantization_error(weight, recon_pc)
+
+    q_gptq, s_gptq, gptq_info = simulated_gptq(weight, calibration, num_bits)
+    recon_gptq = dequantize_gptq(q_gptq, s_gptq)
+    err_gptq = quantization_error(weight, recon_gptq)
+
+    recon_awq, awq_info = simulated_awq(weight, calibration, num_bits)
+    err_awq = awq_info[&quot;error&quot;]
+
+    print(f&quot;\n  Full Quantization Comparison ({num_bits}-bit, {d_in}x{d_out} matrix)&quot;)
+    print(f&quot;  Matrix has {len(outlier_rows)} outlier rows (10x scale)&quot;)
+    print()
+    print(f&quot;  {'Method':&lt;20} {'MSE':&gt;14} {'SNR (dB)':&gt;10} {'Cosine Sim':&gt;12}&quot;)
+    print(f&quot;  {'-'*58}&quot;)
+    print(f&quot;  {'Naive per-tensor':&lt;20} {err_naive['mse']:&gt;14.8f} {err_naive['snr_db']:&gt;10.2f} {err_naive['cosine_similarity']:&gt;12.8f}&quot;)
+    print(f&quot;  {'Per-channel':&lt;20} {err_pc['mse']:&gt;14.8f} {err_pc['snr_db']:&gt;10.2f} {err_pc['cosine_similarity']:&gt;12.8f}&quot;)
+    print(f&quot;  {'Simulated GPTQ':&lt;20} {err_gptq['mse']:&gt;14.8f} {err_gptq['snr_db']:&gt;10.2f} {err_gptq['cosine_similarity']:&gt;12.8f}&quot;)
+    print(f&quot;  {'Simulated AWQ':&lt;20} {err_awq['mse']:&gt;14.8f} {err_awq['snr_db']:&gt;10.2f} {err_awq['cosine_similarity']:&gt;12.8f}&quot;)
+
+    test_input = np.random.randn(4, d_in) * 0.1
+    baseline = test_input @ weight
+    output_naive = test_input @ recon_naive
+    output_pc = test_input @ recon_pc
+    output_gptq = test_input @ recon_gptq
+    output_awq = test_input @ recon_awq
+
+    print(f&quot;\n  End-to-End Output Error (matmul with test input):&quot;)
+    print(f&quot;  {'Method':&lt;20} {'Output MSE':&gt;14} {'Output Cosine':&gt;14}&quot;)
+    print(f&quot;  {'-'*50}&quot;)
+    for name, output in [(&quot;Naive&quot;, output_naive), (&quot;Per-channel&quot;, output_pc),
+                          (&quot;GPTQ&quot;, output_gptq), (&quot;AWQ&quot;, output_awq)]:
+        out_err = quantization_error(baseline, output)
+        print(f&quot;  {name:&lt;20} {out_err['mse']:&gt;14.8f} {out_err['cosine_similarity']:&gt;14.8f}&quot;)
+
+    return {&quot;naive&quot;: err_naive, &quot;per_channel&quot;: err_pc, &quot;gptq&quot;: err_gptq, &quot;awq&quot;: err_awq}
+
+
+def memory_calculator(num_params_billions, bits_per_param):
+    bytes_per_param = bits_per_param / 8
+    total_bytes = num_params_billions * 1e9 * bytes_per_param
+    total_gb = total_bytes / (1024 ** 3)
+    return total_gb
+
+
+def print_memory_table():
+    print(&quot;\n  Memory Requirements by Model and Precision:&quot;)
+    print(f&quot;  {'Model':&lt;15} {'FP32':&gt;8} {'FP16':&gt;8} {'FP8':&gt;8} {'INT8':&gt;8} {'INT4':&gt;8} {'INT2':&gt;8}&quot;)
+    print(f&quot;  {'-'*64}&quot;)
+    for name, params in [(&quot;7B&quot;, 7), (&quot;13B&quot;, 13), (&quot;34B&quot;, 34), (&quot;70B&quot;, 70), (&quot;405B&quot;, 405)]:
+        fp32 = memory_calculator(params, 32)
+        fp16 = memory_calculator(params, 16)
+        fp8 = memory_calculator(params, 8)
+        int8 = memory_calculator(params, 8)
+        int4 = memory_calculator(params, 4)
+        int2 = memory_calculator(params, 2)
+        print(f&quot;  {name:&lt;15} {fp32:&gt;7.1f}G {fp16:&gt;7.1f}G {fp8:&gt;7.1f}G {int8:&gt;7.1f}G {int4:&gt;7.1f}G {int2:&gt;7.1f}G&quot;)
+
+
+if __name__ == &quot;__main__&quot;:
+    np.random.seed(42)
+
+    print(&quot;=&quot; * 70)
+    print(&quot;QUANTIZATION: MAKING MODELS FIT&quot;)
+    print(&quot;=&quot; * 70)
+
+    print(&quot;\nSTEP 1: Number Format Comparison&quot;)
+    print(&quot;-&quot; * 50)
+    for val in [0.1, 3.14159, -0.00073, 42.5, 0.0000012]:
+        display_format_comparison(val)
+
+    print(&quot;\n\nSTEP 2: Memory Requirements&quot;)
+    print(&quot;-&quot; * 50)
+    print_memory_table()
+
+    print(&quot;\n\nSTEP 3: Quantization Methods Comparison&quot;)
+    print(&quot;-&quot; * 50)
+    weight_matrix = np.random.randn(128, 256) * 0.02
+    weight_matrix[0] *= 15
+    weight_matrix[42] *= 8
+    compare_quantization_methods(weight_matrix, num_bits=8)
+    compare_quantization_methods(weight_matrix, num_bits=4)
+
+    print(&quot;\n\nSTEP 4: Bit-Width Sweep&quot;)
+    print(&quot;-&quot; * 50)
+    sweep_tensor = np.random.randn(64, 128) * 0.05
+    bit_width_sweep(sweep_tensor)
+
+    print(&quot;\n\nSTEP 5: Sensitivity Experiment&quot;)
+    print(&quot;-&quot; * 50)
+    print(&quot;\n  INT8:&quot;)
+    sensitivity_experiment(num_bits=8)
+    print(&quot;\n  INT4:&quot;)
+    sensitivity_experiment(num_bits=4)
+
+    print(&quot;\n\nSTEP 6: GPTQ vs AWQ vs Naive (INT4)&quot;)
+    print(&quot;-&quot; * 50)
+    full_quantization_comparison(d_in=256, d_out=512, num_bits=4)
+
+    print(&quot;\n\nSTEP 7: Distribution Analysis&quot;)
+    print(&quot;-&quot; * 50)
+    np.random.seed(0)
+    simulated_weights = np.random.randn(1000) * 0.02
+    abs_vals = np.abs(simulated_weights)
+    pct_in_range = np.mean(abs_vals &lt; 0.1) * 100
+    print(f&quot;\n  Simulated weight distribution (1000 params, std=0.02):&quot;)
+    print(f&quot;  Weights in [-0.1, 0.1]: {pct_in_range:.1f}%&quot;)
+    print(f&quot;  Weights in [-0.05, 0.05]: {np.mean(abs_vals &lt; 0.05) * 100:.1f}%&quot;)
+    print(f&quot;  Weights in [-0.01, 0.01]: {np.mean(abs_vals &lt; 0.01) * 100:.1f}%&quot;)
+    print(f&quot;  Max absolute value: {np.max(abs_vals):.6f}&quot;)
+    print(f&quot;  Mean absolute value: {np.mean(abs_vals):.6f}&quot;)
+
+    histogram = np.histogram(simulated_weights, bins=20)
+    print(f&quot;\n  Weight histogram:&quot;)
+    max_count = max(histogram[0])
+    for i in range(len(histogram[0])):
+        bar_len = int(histogram[0][i] / max_count * 40)
+        lo = histogram[1][i]
+        hi = histogram[1][i + 1]
+        print(f&quot;  [{lo:&gt;7.4f}, {hi:&gt;7.4f}] {'#' * bar_len} ({histogram[0][i]})&quot;)
+
+    print(&quot;\n\n&quot; + &quot;=&quot; * 70)
+    print(&quot;DONE&quot;)
+    print(&quot;=&quot; * 70)">Copy</button><code><span class="syn-keyword">def</span> full_quantization_comparison(d_in=<span class="syn-number">256</span>, d_out=<span class="syn-number">512</span>, num_bits=<span class="syn-number">4</span>, n_calibration=<span class="syn-number">32</span>):
+    np.random.seed(<span class="syn-number">42</span>)
+
+    weight = np.random.randn(d_in, d_out) * <span class="syn-number">0.02</span>
+    outlier_rows = np.random.choice(d_in, size=<span class="syn-number">5</span>, replace=<span class="syn-keyword">False</span>)
+    weight[outlier_rows] *= <span class="syn-number">10</span>
+
+    calibration = [np.random.randn(<span class="syn-number">8</span>, d_in) * <span class="syn-number">0.1</span> <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n_calibration)]
+
+    q_naive, s_naive = quantize_symmetric(weight, num_bits)
+    recon_naive = dequantize_symmetric(q_naive, s_naive)
+    err_naive = quantization_error(weight, recon_naive)
+
+    q_pc, s_pc = quantize_per_channel(weight, num_bits, axis=<span class="syn-number">0</span>)
+    recon_pc = dequantize_per_channel(q_pc, s_pc, axis=<span class="syn-number">0</span>)
+    err_pc = quantization_error(weight, recon_pc)
+
+    q_gptq, s_gptq, gptq_info = simulated_gptq(weight, calibration, num_bits)
+    recon_gptq = dequantize_gptq(q_gptq, s_gptq)
+    err_gptq = quantization_error(weight, recon_gptq)
+
+    recon_awq, awq_info = simulated_awq(weight, calibration, num_bits)
+    err_awq = awq_info[<span class="syn-string">"error"</span>]
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n  Full Quantization Comparison ({num_bits}-bit, {d_in}x{d_out} matrix)"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Matrix has {len(outlier_rows)} outlier rows (10x scale)"</span>)
+    <span class="syn-keyword">print</span>()
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'Method':&lt;20} {'MSE':&gt;14} {'SNR (dB)':&gt;10} {'Cosine Sim':&gt;12}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'-'*58}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'Naive per-tensor':&lt;20} {err_naive['mse']:&gt;14.8f} {err_naive['snr_db']:&gt;10.2f} {err_naive['cosine_similarity']:&gt;12.8f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'Per-channel':&lt;20} {err_pc['mse']:&gt;14.8f} {err_pc['snr_db']:&gt;10.2f} {err_pc['cosine_similarity']:&gt;12.8f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'Simulated GPTQ':&lt;20} {err_gptq['mse']:&gt;14.8f} {err_gptq['snr_db']:&gt;10.2f} {err_gptq['cosine_similarity']:&gt;12.8f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'Simulated AWQ':&lt;20} {err_awq['mse']:&gt;14.8f} {err_awq['snr_db']:&gt;10.2f} {err_awq['cosine_similarity']:&gt;12.8f}"</span>)
+
+    test_input = np.random.randn(<span class="syn-number">4</span>, d_in) * <span class="syn-number">0.1</span>
+    baseline = test_input @ weight
+    output_naive = test_input @ recon_naive
+    output_pc = test_input @ recon_pc
+    output_gptq = test_input @ recon_gptq
+    output_awq = test_input @ recon_awq
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n  End-to-End Output Error (matmul with test input):"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'Method':&lt;20} {'Output MSE':&gt;14} {'Output Cosine':&gt;14}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'-'*50}"</span>)
+    <span class="syn-keyword">for</span> name, output <span class="syn-keyword">in</span> [(<span class="syn-string">"Naive"</span>, output_naive), (<span class="syn-string">"Per-channel"</span>, output_pc),
+                          (<span class="syn-string">"GPTQ"</span>, output_gptq), (<span class="syn-string">"AWQ"</span>, output_awq)]:
+        out_err = quantization_error(baseline, output)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  {name:&lt;20} {out_err['mse']:&gt;14.8f} {out_err['cosine_similarity']:&gt;14.8f}"</span>)
+
+    <span class="syn-keyword">return</span> {<span class="syn-string">"naive"</span>: err_naive, <span class="syn-string">"per_channel"</span>: err_pc, <span class="syn-string">"gptq"</span>: err_gptq, <span class="syn-string">"awq"</span>: err_awq}
+
+
+<span class="syn-keyword">def</span> memory_calculator(num_params_billions, bits_per_param):
+    bytes_per_param = bits_per_param / <span class="syn-number">8</span>
+    total_bytes = num_params_billions * 1e9 * bytes_per_param
+    total_gb = total_bytes / (<span class="syn-number">1024</span> ** <span class="syn-number">3</span>)
+    <span class="syn-keyword">return</span> total_gb
+
+
+<span class="syn-keyword">def</span> print_memory_table():
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n  Memory Requirements by Model and Precision:"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'Model':&lt;15} {'FP32':&gt;8} {'FP16':&gt;8} {'FP8':&gt;8} {'INT8':&gt;8} {'INT4':&gt;8} {'INT2':&gt;8}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'-'*64}"</span>)
+    <span class="syn-keyword">for</span> name, params <span class="syn-keyword">in</span> [(<span class="syn-string">"7B"</span>, <span class="syn-number">7</span>), (<span class="syn-string">"13B"</span>, <span class="syn-number">13</span>), (<span class="syn-string">"34B"</span>, <span class="syn-number">34</span>), (<span class="syn-string">"70B"</span>, <span class="syn-number">70</span>), (<span class="syn-string">"405B"</span>, <span class="syn-number">405</span>)]:
+        fp32 = memory_calculator(params, <span class="syn-number">32</span>)
+        fp16 = memory_calculator(params, <span class="syn-number">16</span>)
+        fp8 = memory_calculator(params, <span class="syn-number">8</span>)
+        int8 = memory_calculator(params, <span class="syn-number">8</span>)
+        int4 = memory_calculator(params, <span class="syn-number">4</span>)
+        int2 = memory_calculator(params, <span class="syn-number">2</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  {name:&lt;15} {fp32:&gt;7.1f}G {fp16:&gt;7.1f}G {fp8:&gt;7.1f}G {int8:&gt;7.1f}G {int4:&gt;7.1f}G {int2:&gt;7.1f}G"</span>)
+
+
+<span class="syn-keyword">if</span> __name__ == <span class="syn-string">"__main__"</span>:
+    np.random.seed(<span class="syn-number">42</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">70</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"QUANTIZATION: MAKING MODELS FIT"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">70</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\nSTEP 1: Number Format Comparison"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">50</span>)
+    <span class="syn-keyword">for</span> val <span class="syn-keyword">in</span> [<span class="syn-number">0.1</span>, <span class="syn-number">3.14159</span>, -<span class="syn-number">0.00073</span>, <span class="syn-number">42.5</span>, <span class="syn-number">0.0000012</span>]:
+        display_format_comparison(val)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n\nSTEP 2: Memory Requirements"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">50</span>)
+    print_memory_table()
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n\nSTEP 3: Quantization Methods Comparison"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">50</span>)
+    weight_matrix = np.random.randn(<span class="syn-number">128</span>, <span class="syn-number">256</span>) * <span class="syn-number">0.02</span>
+    weight_matrix[<span class="syn-number">0</span>] *= <span class="syn-number">15</span>
+    weight_matrix[<span class="syn-number">42</span>] *= <span class="syn-number">8</span>
+    compare_quantization_methods(weight_matrix, num_bits=<span class="syn-number">8</span>)
+    compare_quantization_methods(weight_matrix, num_bits=<span class="syn-number">4</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n\nSTEP 4: Bit-Width Sweep"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">50</span>)
+    sweep_tensor = np.random.randn(<span class="syn-number">64</span>, <span class="syn-number">128</span>) * <span class="syn-number">0.05</span>
+    bit_width_sweep(sweep_tensor)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n\nSTEP 5: Sensitivity Experiment"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">50</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n  INT8:"</span>)
+    sensitivity_experiment(num_bits=<span class="syn-number">8</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n  INT4:"</span>)
+    sensitivity_experiment(num_bits=<span class="syn-number">4</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n\nSTEP 6: GPTQ vs AWQ vs Naive (INT4)"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">50</span>)
+    full_quantization_comparison(d_in=<span class="syn-number">256</span>, d_out=<span class="syn-number">512</span>, num_bits=<span class="syn-number">4</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n\nSTEP 7: Distribution Analysis"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">50</span>)
+    np.random.seed(<span class="syn-number">0</span>)
+    simulated_weights = np.random.randn(<span class="syn-number">1000</span>) * <span class="syn-number">0.02</span>
+    abs_vals = np.abs(simulated_weights)
+    pct_in_range = np.mean(abs_vals &lt; <span class="syn-number">0.1</span>) * <span class="syn-number">100</span>
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n  Simulated weight distribution (1000 params, std=0.02):"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Weights in [-0.1, 0.1]: {pct_in_range:.1f}%"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Weights in [-0.05, 0.05]: {np.mean(abs_vals &lt; 0.05) * 100:.1f}%"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Weights in [-0.01, 0.01]: {np.mean(abs_vals &lt; 0.01) * 100:.1f}%"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Max absolute value: {np.max(abs_vals):.6f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Mean absolute value: {np.mean(abs_vals):.6f}"</span>)
+
+    histogram = np.histogram(simulated_weights, bins=<span class="syn-number">20</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n  Weight histogram:"</span>)
+    max_count = max(histogram[<span class="syn-number">0</span>])
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(histogram[<span class="syn-number">0</span>])):
+        bar_len = int(histogram[<span class="syn-number">0</span>][i] / max_count * <span class="syn-number">40</span>)
+        lo = histogram[<span class="syn-number">1</span>][i]
+        hi = histogram[<span class="syn-number">1</span>][i + <span class="syn-number">1</span>]
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  [{lo:&gt;7.4f}, {hi:&gt;7.4f}] {' TOK0 
+
+    print("</span>\n\n<span class="syn-string">" + "</span>=<span class="syn-string">" * 70)
+    print("</span>DONE<span class="syn-string">")
+    print("</span>=" * <span class="syn-number">70</span>)</code></pre><h2 id="use-it" class=" section-use">It を使う</h2><h3 id="quantizing-with-gptqmodel">GPTQModelで量子化する</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='# pip install gptqmodel
+# from gptqmodel import GPTQConfig, GPTQModel
+#
+# model_id = "meta-llama/Llama-3.1-8B"
+# quant_config = GPTQConfig(bits=4, group_size=128)
+#
+# model = GPTQModel.load(model_id, quant_config)
+# model.quantize(calibration_texts[:128], batch_size=1)
+# model.save("llama-8b-gptq-int4")'>Copy</button><code><span class="syn-comment"># pip install gptqmodel</span>
+<span class="syn-comment"># from gptqmodel import GPTQConfig, GPTQModel</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># model_id = "meta-llama/Llama-3.1-8B"</span>
+<span class="syn-comment"># quant_config = GPTQConfig(bits=4, group_size=128)</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># model = GPTQModel.load(model_id, quant_config)</span>
+<span class="syn-comment"># model.quantize(calibration_texts[:128], batch_size=1)</span>
+<span class="syn-comment"># model.save("llama-8b-gptq-int4")</span></code></pre><h3 id="quantizing-to-awq-with-llm-compressor">LLM CompressorでAWQに量子化する</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='# pip install llmcompressor
+# from transformers import AutoModelForCausalLM, AutoTokenizer
+# from llmcompressor import oneshot
+# from llmcompressor.modifiers.quantization import QuantizationModifier
+# from llmcompressor.modifiers.transform.awq import AWQModifier
+#
+# model_id = "meta-llama/Llama-3.1-8B"
+# model = AutoModelForCausalLM.from_pretrained(model_id)
+# tokenizer = AutoTokenizer.from_pretrained(model_id)
+#
+# recipe = [
+#     AWQModifier(duo_scaling="both"),
+#     QuantizationModifier(ignore=["lm_head"], scheme="W4A16_ASYM", targets=["Linear"]),
+# ]
+# oneshot(
+#     model=model,
+#     dataset="perfectblend",
+#     splits="train[:512]",
+#     recipe=recipe,
+#     max_seq_length=512,
+#     num_calibration_samples=256,
+# )
+# model.save_pretrained("llama-8b-awq-int4", save_compressed=True)
+# tokenizer.save_pretrained("llama-8b-awq-int4")'>Copy</button><code><span class="syn-comment"># pip install llmcompressor</span>
+<span class="syn-comment"># from transformers import AutoModelForCausalLM, AutoTokenizer</span>
+<span class="syn-comment"># from llmcompressor import oneshot</span>
+<span class="syn-comment"># from llmcompressor.modifiers.quantization import QuantizationModifier</span>
+<span class="syn-comment"># from llmcompressor.modifiers.transform.awq import AWQModifier</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># model_id = "meta-llama/Llama-3.1-8B"</span>
+<span class="syn-comment"># model = AutoModelForCausalLM.from_pretrained(model_id)</span>
+<span class="syn-comment"># tokenizer = AutoTokenizer.from_pretrained(model_id)</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># recipe = [</span>
+<span class="syn-comment">#     AWQModifier(duo_scaling="both"),</span>
+<span class="syn-comment">#     QuantizationModifier(ignore=["lm_head"], scheme="W4A16_ASYM", targets=["Linear"]),</span>
+<span class="syn-comment"># ]</span>
+<span class="syn-comment"># oneshot(</span>
+<span class="syn-comment">#     model=model,</span>
+<span class="syn-comment">#     dataset="perfectblend",</span>
+<span class="syn-comment">#     splits="train[:512]",</span>
+<span class="syn-comment">#     recipe=recipe,</span>
+<span class="syn-comment">#     max_seq_length=512,</span>
+<span class="syn-comment">#     num_calibration_samples=256,</span>
+<span class="syn-comment"># )</span>
+<span class="syn-comment"># model.save_pretrained("llama-8b-awq-int4", save_compressed=True)</span>
+<span class="syn-comment"># tokenizer.save_pretrained("llama-8b-awq-int4")</span></code></pre><p>AutoGPTQとAutoAWQは、これらの2つの手法のための元のツールだが、アーカイブ済み。GPTQModelとLLM Compressorがメンテナンスされる後継である。</p><h3 id="converting-to-gguf">GGUFへの変換</h3><pre><span class="code-lang">bash</span><button class="code-copy" data-code="# git clone https://github.com/ggml-org/llama.cpp
+# cmake -S llama.cpp -B llama.cpp/build &amp;&amp; cmake --build llama.cpp/build --config Release
+# pip install -r llama.cpp/requirements.txt
+# hf download meta-llama/Llama-3.1-8B --local-dir Llama-3.1-8B
+# python llama.cpp/convert_hf_to_gguf.py Llama-3.1-8B --outtype f16 --outfile llama-8b-f16.gguf
+# llama.cpp/build/bin/llama-quantize llama-8b-f16.gguf llama-8b-q4km.gguf Q4_K_M
+# llama.cpp/build/bin/llama-server -m llama-8b-q4km.gguf -c 4096 -ngl 99">Copy</button><code><span class="syn-comment"># git clone https://github.com/ggml-org/llama.cpp</span>
+<span class="syn-comment"># cmake -S llama.cpp -B llama.cpp/build &amp;&amp; cmake --build llama.cpp/build --config Release</span>
+<span class="syn-comment"># pip install -r llama.cpp/requirements.txt</span>
+<span class="syn-comment"># hf download meta-llama/Llama-3.1-8B --local-dir Llama-3.1-8B</span>
+<span class="syn-comment"># python llama.cpp/convert_hf_to_gguf.py Llama-3.1-8B --outtype f16 --outfile llama-8b-f16.gguf</span>
+<span class="syn-comment"># llama.cpp/build/bin/llama-quantize llama-8b-f16.gguf llama-8b-q4km.gguf Q4_K_M</span>
+<span class="syn-comment"># llama.cpp/build/bin/llama-server -m llama-8b-q4km.gguf -c 4096 -ngl 99</span></code></pre><p>コンバーターには K-quant 出力がありません（<code>--outtype</code> は <code>f32</code>、<code>f16</code>、<code>bf16</code>、<code>q8_0</code>、<code>tq1_0</code>、<code>tq2_0</code>、または <code>auto</code> を受け付けます）、したがって <code>llama-quantize</code> が Q4_K_M ファイルを生成します。</p><h3 id="serving-quantized-models">量子化モデルのサービング</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="# pip install vllm
+# vllm serve llama-8b-awq-int4 --max-model-len 8192">Copy</button><code><span class="syn-comment"># pip install vllm</span>
+<span class="syn-comment"># vllm serve llama-8b-awq-int4 --max-model-len 8192</span></code></pre><p>vLLM は AWQ と GPTQ モデルをネイティブにサポートし、量子化方法をチェックポイントの config から読むため、<code>--quantization</code> フラグは不要である。行列乗算中に量子化解除を処理し、KV キャッシュにはページドアテンションを使用する。H100 上の FP8 については、16ビットチェックポイントの重みをロード時に量子化するために <code>--quantization fp8_per_tensor</code> を追加する。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは <code>outputs/skill-quantization.md</code> を生成します。これは適切な量子化戦略を選ぶための意思決定フレームワークです。モデルサイズ、目標ハードウェア、品質要件を入力として、どのフォーマット、メソッド、検証手順を使うかを教えます。メモリ予算の計算、コンポーネントごとの精度推奨、vLLM、llama.cpp、TensorRT-LLM 向けのデプロイレシピを含みます。</p><h2 id="exercises" class="">演習</h2><ol><li>グループ量子化を実装する。チャネルあたりのスケールを1つにする代わりに、チャネル内の128個のウェイトのグループごとにスケールを1つ使う。これがGPTQとAWQが実際に使う方法である。同じウェイト行列でグループサイズ32、64、128、256を比較する。小さいグループは品質を向上させるが、スケールファクタのストレージオーバーヘッドが増える。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li>混合精度量子化器を作成します。多層ネットワークの最初の層と最後の層をINT8で、中間層をINT4で量子化します。一様なINT4および一様なINT8と比較してエンドツーエンドの出力品質を比較します。すべてINT8と比較したメモリ節約を測定します。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li>量子化認識学習のためのstraight-through estimator（STE）を実装する。回帰タスクで学習する単純な2層ネットワークのフォワードパスに、偽量子化/逆量子化演算を挿入する。通常学習してからPTQでINT4にするモデルと、最初からQATで学習したモデルの最終損失を比較する。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li>LLM.int8()に触発された外れ値対応量子化器を構築する。活性化の大きさが平均の6倍を超えるチャネルを検出する。それらのチャネルはFP16に保持し、それ以外をINT8に量子化する。さまざまな外れ値しきい値（3倍、6倍、10倍）で、Step 5のトランスフォーマー層に対するエンドツーエンドの品質を測定する。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li>量子化品質ダッシュボードを実装する。重み行列が与えられたら、次を計算して表示する：重み分布のヒストグラム、量子化誤差の分布、チャネルごとのスケール係数、最も量子化が悪いチャネル（再構成誤差が最大）、および 100 個のランダム入力にわたる元と量子化後の出力のコサイン類似度。どのチャネルをより高い精度で保持すべきかを特定する。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>FP16</td><td class="col-says">「半精度」</td><td>5つの指数ビットと10の仮数ビットを持つ16ビット浮動小数点、最大値65,504、標準の推論フォーマット</td></tr><tr><td>BF16</td><td class="col-says">「Brain float」</td><td>8つの指数ビット（FP32と同じ範囲）と7の仮数ビットを持つ16ビット浮動小数点、Googleが学習用に設計</td></tr><tr><td>FP8（FP8）</td><td class="col-says">「8ビット浮動小数点数（eight-bit float）」</td><td>2つのバリアント：E4M3（推論用で、より高い精度）と E5M2（訓練用で、より広いレンジ）、H100 ネイティブ</td></tr><tr><td>INT8</td><td class="col-says">「8ビット整数（eight-bit integer）」</td><td>-128から127までの256の等間隔値。浮動小数点からマッピングするにはスケールファクタが必要</td></tr><tr><td>INT4</td><td class="col-says">「4ビット整数」</td><td>合計16レベル；品質を維持するにはGPTQやAWQなどの高度な手法が必要</td></tr><tr><td>チャンネルごとの量子化</td><td class="col-says">「行ごとに1つのスケール」</td><td>テンソル全体で 1 つではなく、出力チャネルごとに個別のスケール係数を使用する。エラーが大幅に減る</td></tr><tr><td>GPTQ</td><td class="col-says">「ヘッセ行列の方法」</td><td>出力誤差を最小化するために2次情報を用いた事後学習量子化。レイヤーごとに1つずつ。</td></tr><tr><td>AWQ</td><td class="col-says">「アクティベーション考慮型」</td><td>量子化の前に、大きな活性値で乗算された（顕著な）重みをスケールして保護する</td></tr><tr><td>GGUF</td><td class="col-says">「llama.cpp 形式」</td><td>混合精度レイヤーを持つ自己完結モデルファイルで、CPU と Apple Silicon の推論に最適化</td></tr><tr><td>PTQ</td><td class="col-says">「学習後に量子化する」</td><td>学習済みモデルの重みを、再学習なしでより低い精度に変換する。高速だが、極端な圧縮では限定的</td></tr><tr><td>QAT</td><td class="col-says">「学習中に量子化する」</td><td>丸めを許容するようにモデルに学習させるためにフォワードパスに疑似量子化を挿入する。INT4/INT2でより良い</td></tr><tr><td>キャリブレーション データ</td><td class="col-says">「その128個の例」</td><td>モデルに通してスケール係数の設定用の活性化統計を計算する小型のデータセット</td></tr><tr><td>スケール係数</td><td class="col-says">「乗数」</td><td>浮動小数点範囲と整数範囲の変換: <code>float_val = int_val * scale</code></td></tr><tr><td>ペルプリシティの差分（delta）</td><td class="col-says">「どれくらい悪いか」</td><td>元モデルと量子化モデルの間のパープレキシティの差、&lt; 0.5は優秀、&gt; 2.0は問題</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/2210.17323" target="_blank" rel="noopener">Frantar et al., 2022 -- "GPTQ: Accurate Post-Training Quantization for Generative Pre-trained Transformers"</a> -- ヘッセ行列に基づく重み丸めを用いて、LLMに対するINT4量子化を実用的にした論文</li><li><a href="https://arxiv.org/abs/2306.01116" target="_blank" rel="noopener">Lin et al., 2023 -- "AWQ: Activation-aware Weight Quantization for LLM Compression and Acceleration"</a> -- 量子化前にスケーリングして顕著な重みを保護し、GPTQと同等以上を達成</li><li><a href="https://arxiv.org/abs/2208.07339" target="_blank" rel="noopener">Dettmers et al., 2022 -- "LLM.int8(): 8-bit Matrix Multiplication for Transformers at Scale"</a> — 外れ値特徴をFP16に保持する混合精度INT8であり、品質低下なしでINT8推論を可能にする</li><li><a href="https://arxiv.org/abs/2211.10438" target="_blank" rel="noopener">Xiao et al., 2023 -- "SmoothQuant: Accurate and Efficient Post-Training Quantization for Large Language Models"</a> -- 量子化の難しさをアクティベーションから重みへ移行するW8A8デプロイ</li><li><a href="https://arxiv.org/abs/2209.05433" target="_blank" rel="noopener">Micikevicius et al., 2022 -- "FP8 Formats for Deep Learning"</a> — 現在H100でネイティブに対応するE4M3およびE5M2形式を定義したNVIDIA/ARM/Intelの論文</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">70BパラメータのモデルをFP16で扱う場合、重みだけでどれくらいのVRAMが必要ですか？</div><button type="button" class="quiz-opt">70 GB</button><button type="button" class="quiz-opt">140 GB</button><button type="button" class="quiz-opt">35 GB</button><button type="button" class="quiz-opt">280 GB</button><div class="quiz-exp">700億パラメータ * FP16パラメータ1つあたり2バイト = 1400億バイト = 140 GB。これは単一のA100（80GB）を超えるため、重みをロードするだけでも少なくとも2つのGPUが必要。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">LLMの文脈における量子化とは何か？</div><button type="button" class="quiz-opt">重みの数値精度を下げる（例：FP16 から INT4 へ）ことで、メモリ使用量を減らし推論速度を上げる</button><button type="button" class="quiz-opt">学習データの圧縮</button><button type="button" class="quiz-opt">使用されていないモデル層を削除する</button><button type="button" class="quiz-opt">語彙サイズを減らす</button><div class="quiz-exp">量子化は高精度の浮動小数点ウェイトを低精度の整数にマッピングします。INT4量子化は各ウェイトを16ビットではなく4ビットで保存し、精度への影響を最小限に抑えつつメモリを4分の1に減らします。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">PTQ（post-training quantization、訓練後量子化）と QAT（quantization-aware training、量子化を考慮した訓練）の主な違いとは何か。</div><button type="button" class="quiz-opt">QATは勾配を使用しません</button><button type="button" class="quiz-opt">PTQ にはより多くのデータが必要</button><button type="button" class="quiz-opt">PTQ は訓練後に再訓練なしで量子化する。QAT は訓練中に量子化をシミュレートし、モデルが低減された精度に耐えることを学習する。</button><button type="button" class="quiz-opt">PTQ のほうが精度が高い</button><div class="quiz-exp">PTQ は高速だが（キャリブレーションと量子化だけ）、精度を失うことがある。QAT は訓練中に疑似量子化を含め、モデルが精度の損失に耐えるように重みを調整できるようにする。通常 QAT のほうが精度が良い。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">「チャネルごと」量子化とは何か、なぜ「テンソルごと」より優れているか？</div><button type="button" class="quiz-opt">それぞれの出力チャンネルを個別に量子化し、それぞれに異なるスケール/ゼロポイントを使用して、量子化誤差を削減します</button><button type="button" class="quiz-opt">1つのカラーチャンネルを一度に処理します</button><button type="button" class="quiz-opt">これはデータ並列性（data parallelism）の一種です</button><button type="button" class="quiz-opt">チャネルごとに別のGPU（separate GPUs per channel）を使用する</button><div class="quiz-exp">テンソルごとでは、重み行列全体に1つのスケール係数を使う。チャネルごとでは、出力チャネル（行）ごとに別々のスケールを使う。チャネルごとに値の範囲が異なるため、チャネルごとの方がより正確に捉えられる。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜLlama 3 70Bの重みの95%は-0.1から+0.1の間にあるのですか？</div><button type="button" class="quiz-opt">重みはまだ収束していません</button><button type="button" class="quiz-opt">学習中の重み減衰と正規化は重みを小さな値に押しやるため、FP16 の全範囲は無駄になる</button><button type="button" class="quiz-opt">これはLlamaアーキテクチャに固有のものです</button><button type="button" class="quiz-opt">モデルは十分に学習されていません</button><div class="quiz-exp">重み減衰の正則化は重みをゼロの方向へ縮める。Layer normalization は活性化を中心寄りに保つ。組み合わせることで、ゼロ付近に集中した重み分布が生じ、低精度量子化が有効になる。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/10-llms-from-scratch/10-evaluation/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">評価：ベンチマーク、Eval、LM ハーネス</div></a><a class="pg-next" href="../../../phases/10-llms-from-scratch/12-inference-optimization/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">推論の最適化</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

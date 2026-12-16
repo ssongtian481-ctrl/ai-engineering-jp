@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DPO：直接選好最適化（Direct Preference Optimization）｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/08-dpo/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="DPO：直接選好最適化（Direct Preference Optimization）｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/08-dpo/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="DPO：直接選好最適化（Direct Preference Optimization）｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ10 ゼロから作るLLM", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/"}, {"@type": "ListItem", "position": 3, "name": "DPO：直接選好最適化（Direct Preference Optimization）", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/08-dpo/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "DPO：直接選好最適化（Direct Preference Optimization）", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/08-dpo/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item active" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><div class="nav-lessons"><a href="../../../phases/10-llms-from-scratch/01-tokenizers/index.html">01 トークナイザー: BPE、WordPiece、SentencePiece</a><a href="../../../phases/10-llms-from-scratch/02-building-a-tokenizer/index.html">02 トークナイザーをゼロから構築する</a><a href="../../../phases/10-llms-from-scratch/03-data-pipelines/index.html">03 事前学習のためのデータパイプライン</a><a href="../../../phases/10-llms-from-scratch/04-pre-training-mini-gpt/index.html">04 Mini GPTのPre-Training（124Mパラメータ）</a><a href="../../../phases/10-llms-from-scratch/05-scaling-distributed/index.html">05 スケール：分散学習、FSDP、DeepSpeed</a><a href="../../../phases/10-llms-from-scratch/06-instruction-tuning-sft/index.html">06 指示チューニング（SFT）</a><a href="../../../phases/10-llms-from-scratch/07-rlhf/index.html">07 RLHF: 報酬モデル + PPO</a><a class="active" href="../../../phases/10-llms-from-scratch/08-dpo/index.html">08 DPO：直接選好最適化（Direct Preference Optimization）</a><a href="../../../phases/10-llms-from-scratch/09-constitutional-ai-self-improvement/index.html">09 憲法的AIと自己改善</a><a href="../../../phases/10-llms-from-scratch/10-evaluation/index.html">10 評価：ベンチマーク、Eval、LM ハーネス</a><a href="../../../phases/10-llms-from-scratch/11-quantization/index.html">11 量子化: モデルを収める</a><a href="../../../phases/10-llms-from-scratch/12-inference-optimization/index.html">12 推論の最適化</a><a href="../../../phases/10-llms-from-scratch/13-building-complete-llm-pipeline/index.html">13 完全なLLMパイプラインの構築</a><a href="../../../phases/10-llms-from-scratch/14-open-models-architecture-walkthroughs/index.html">14 Open Models: Architecture Walkthroughs</a><a href="../../../phases/10-llms-from-scratch/15-speculative-decoding-eagle3/index.html">15 投機的デコーディングとEAGLE-3</a><a href="../../../phases/10-llms-from-scratch/16-differential-attention-v2/index.html">16 Differential Attention（V2）</a><a href="../../../phases/10-llms-from-scratch/17-native-sparse-attention/index.html">17 ネイティブSparse Attention（DeepSeek NSA）</a><a href="../../../phases/10-llms-from-scratch/18-multi-token-prediction/index.html">18 マルチトークン予測（MTP）</a><a href="../../../phases/10-llms-from-scratch/19-dualpipe-parallelism/index.html">19 DualPipe 並列化</a><a href="../../../phases/10-llms-from-scratch/20-deepseek-v3-walkthrough/index.html">20 DeepSeek-V3アーキテクチャのウォークスルー</a><a href="../../../phases/10-llms-from-scratch/21-jamba-hybrid-ssm-transformer/index.html">21 Jamba — ハイブリッドSSM-Transformer</a><a href="../../../phases/10-llms-from-scratch/22-async-hogwild-inference/index.html">22 非同期と Hogwild! 推論</a><a href="../../../phases/10-llms-from-scratch/25-speculative-decoding/index.html">25 投機的デコーディングとEAGLE</a><a href="../../../phases/10-llms-from-scratch/34-gradient-checkpointing/index.html">34 勾配チェックポイントとアクティベーション再計算</a><a href="../../../phases/10-llms-from-scratch/35-training-resource-budgeting/index.html">35 学習リソースの予算化：FLOPs、メモリ、ウォールクロック</a><a href="../../../phases/10-llms-from-scratch/36-web-corpus-cleaning-pipeline/index.html">36 Web Corpus Cleaning: Filtering, Deduplication, and Mixing</a></div><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/10-llms-from-scratch/index.html">10 ゼロから作るLLM</a><span>/</span><span>DPO：直接選好最適化（Direct Preference Optimization）</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">DPO：直接選好最適化（Direct Preference Optimization）</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python (numpy 使用)</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 10, Lesson 07 (RLHF)</span></div>
+</header>
+<article class="content">
+<div class="motto">RLHF は機能します。また、3 つのモデル（SFT、報酬モデル、ポリシー）の訓練、PPO の不安定さの管理、KL ペナルティの調整も必要です。DPO はこう問いかけます: そのすべてを省略できたらどうなるか。DPO は選好ペア上で言語モデルを直接最適化します。報酬モデルなし。PPO なし。1 つの学習ループ。同じ結果。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>別個の報酬モデルなしで、ペア選好データに対して言語モデルを直接最適化する DPO トレーニングを実装する</li><li>DPO 損失関数を導出し、それがポリシーの対数確率を通じて報酬モデルをどのように暗黙的に表すかを説明する</li><li>DPO vs RLHFを、学習安定性、計算コスト、必要なモデル数の観点で比較する</li><li>学習済みポリシーが参照モデルからどれだけ離れるかを制御するためにbetaパラメータを調整する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">Lesson 07 で RLHF パイプラインを構築しました。3つのステージ。3つのモデル。SFT モデル、報酬モデル、PPO で最適化されたポリシーモデル。報酬モデルだけでも数千の人間の選好ペアと別の学習ループが必要でした。PPO には KL 係数、学習率、クリップ比、エポック数の慎重な調整が必要でした。</p><p>実践では、PPOのトレーニングは極めて不安定です。ハイパーパラメータの小さな変更がトレーニングの発散を引き起こします。報酬モデルは人間の選好の不完全な代理であり、ポリシーはその弱点を突く方法を見つけます。KLペナルティは助けになりますが、それ自体の調整が必要です。低すぎると報酬ハッキングが起こり、高すぎるとモデルはほとんど学習しません。</p><p>この複雑さのため、InstructGPT 公開後何年も、ほとんどのオープンソースモデルは RLHF に苦労しました。3 段階のパイプラインは脆いです。各段階には固有の失敗モードがあり、エラーは累積します。</p><p>2023年5月、Rafael Rafailov、Archit Sharma、Stanfordの同僚たちは「Direct Preference Optimization: Your Language Model is Secretly a Reward Model（直接選好最適化：あなたの言語モデルは実は隠れた報酬モデルだ）」を発表した。重要な洞察は、専用の報酬モデルが不要だということだ。最適な報酬関数は、言語モデル自身のトークン確率によって数学的に決まる。報酬モデルを完全に省略し、選好ペアに対して言語モデルを直接最適化できる。</p><p>DPO は RLHF を単一の教師あり学習ステップに縮小する。モデル 1 つ。損失関数 1 つ。訓練ループ 1 つ。強化学習なし。DPO を規模に応じて使った最初のモデルの 1 つである Zephyr-7B は、いくつかのベンチマークで完全な RLHF で訓練されたモデルに匹敵するか上回った。Meta は Llama 3 のアラインメントパイプラインの一部として DPO を使用した。Anthropic はアラインメント研究で DPO 系の手法に言及している。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-key-insight">鍵となる洞察</h3><p>RLHF はこの目的関数を最適化します:</p><div class="math-display" data-math="display">\text{maximize:} \quad \mathbb{E}[R(x, y)] - \beta \cdot \mathrm{KL}(\pi \,\|\, \pi_{\text{ref}})</div><p>ここで <span class="math-inline" data-math="inline">R</span> は報酬モデル、<span class="math-inline" data-math="inline">\pi</span> はポリシー、<span class="math-inline" data-math="inline">\pi_{\text{ref}}</span> は参照モデル、<span class="math-inline" data-math="inline">\beta</span> は KL 係数である。</p><p>DPOの論文は、この目的が閉形式の最適解を持つことを示しました。任意の報酬関数 <span class="math-inline" data-math="inline">R</span> に対して、最適ポリシーは次のとおりです：</p><div class="math-display" data-math="display">\pi^*(y \mid x) = \pi_{\text{ref}}(y \mid x) \cdot \exp(R(x, y) / \beta) / Z(x)</div><p>ここで <span class="math-inline" data-math="inline">Z(x)</span> は正規化定数である。再配列すると:</p><div class="math-display" data-math="display">R(x, y) = \beta \log \frac{\pi^*(y \mid x)}{\pi_{\text{ref}}(y \mid x)} + \beta \log Z(x)</div><p>これはブレークスルーです。報酬は政策モデルの確率と参照モデルの確率だけで完全に表現されます。別の報酬モデルを訓練する必要はありません。報酬は確率比に<em>暗黙的に</em>存在します。</p><p>これをBradley-Terry選好モデルに代入：</p><div class="math-display" data-math="display">\begin{aligned}
+P(y_w &gt; y_l \mid x) &amp;= \mathop{\mathrm{sigmoid}}(R(x, y_w) - R(x, y_l)) \\
+&amp;= \mathop{\mathrm{sigmoid}}\left(\beta \left(\log \frac{\pi(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)} - \log \frac{\pi(y_l \mid x)}{\pi_{\text{ref}}(y_l \mid x)}\right)\right)
+\end{aligned}</div><p><span class="math-inline" data-math="inline">Z(x)</span> の項は、両方の応答が同じプロンプト <span class="math-inline" data-math="inline">x</span> に条件付けられるため打ち消されます。残るのは、ポリシーモデルと参照モデルによる、選ばれた応答と選ばれない応答の対数確率のみの関数です。</p><h3 id="the-dpo-loss">DPOの損失</h3><div class="math-display" data-math="display">L_{\text{DPO}} = -\log \mathop{\mathrm{sigmoid}}\left(\beta \left(\log \frac{\pi(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)} - \log \frac{\pi(y_l \mid x)}{\pi_{\text{ref}}(y_l \mid x)}\right)\right)</div><p>各部品を展開します：</p><ul><li><strong><span class="math-inline" data-math="inline">y_w</span></strong> = 選ばれた（勝った）応答</li><li><strong><span class="math-inline" data-math="inline">y_l</span></strong> = 拒否された（負けの）応答</li><li><strong><span class="math-inline" data-math="inline">x</span></strong> = プロンプト</li><li><strong><span class="math-inline" data-math="inline">\pi</span></strong> = 現在のモデル（学習中）</li><li><strong><span class="math-inline" data-math="inline">\pi_{\text{ref}}</span></strong> = 参照モデル（凍結されたSFTチェックポイント）</li><li><strong><span class="math-inline" data-math="inline">\beta</span></strong> = 参照からの逸脱を制御する温度パラメータ（通常0.1から0.5）</li></ul><p>比 <code>log pi(y|x) / pi_ref(y|x)</code> は対数確率比である。この比が正の場合、現在のモデルは参照モデルよりも応答 <span class="math-inline" data-math="inline">y</span> に高い確率を割り当てる。負の場合、現在のモデルはより低い確率を割り当てる。</p><p>DPOの損失は、モデルに選好された応答の対数確率比を増やし、拒否された応答のそれを減らすように促します。betaパラメータは、モデルが参照からどれだけ積極的に逸脱できるかを制御します。betaが小さいほど大きな逸脱が許され、betaが大きいほどモデルは参照に近く保たれます。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph TD
+    subgraph DPO["DPO Training"]
+        direction TB
+        D["Preference Dataset\n(prompt, winner, loser)"] --&gt; P1["Compute log P(winner)\nunder current model"]
+        D --&gt; P2["Compute log P(loser)\nunder current model"]
+        D --&gt; R1["Compute log P(winner)\nunder reference model"]
+        D --&gt; R2["Compute log P(loser)\nunder reference model"]
+
+        P1 --&gt; RATIO_W["Log ratio (winner)\nlog pi/pi_ref"]
+        R1 --&gt; RATIO_W
+        P2 --&gt; RATIO_L["Log ratio (loser)\nlog pi/pi_ref"]
+        R2 --&gt; RATIO_L
+
+        RATIO_W --&gt; DIFF["beta * (ratio_w - ratio_l)"]
+        RATIO_L --&gt; DIFF
+
+        DIFF --&gt; LOSS["-log sigmoid(diff)"]
+        LOSS --&gt; UPDATE["Gradient update\non current model"]
+    end
+
+    subgraph Models["Models"]
+        PI["Current Model (pi)\nupdated each step"]
+        REF["Reference Model (pi_ref)\nfrozen SFT checkpoint"]
+    end
+
+    Models --&gt; DPO
+
+    style PI fill:#1a1a2e,stroke:#0f3460,color:#fff
+    style REF fill:#1a1a2e,stroke:#0f3460,color:#fff
+    style LOSS fill:#1a1a2e,stroke:#e94560,color:#fff
+    style DIFF fill:#1a1a2e,stroke:#e94560,color:#fff</div></div></div></details><h3 id="why-dpo-is-simpler">なぜDPOはより単純なのか</h3><div class="table-wrap"><table><thead><tr><th>側面</th><th>RLHF（PPO）</th><th>DPO</th></tr></thead><tbody><tr><td>学習するモデル</td><td>3（SFT + 報酬 + ポリシー）</td><td>1（ポリシーのみ）</td></tr><tr><td>学習ループ</td><td>3（SFT、RMトレーニング、PPO）</td><td>2（SFT、DPO）</td></tr><tr><td>ハイパーパラメータ</td><td>lr、KL係数、クリップ比、RM lr、エポックx3</td><td>lr、beta、エポック</td></tr><tr><td>報酬モデル</td><td>必須（別途トレーニング）</td><td>モデル確率における暗黙的</td></tr><tr><td>RL アルゴリズム</td><td>PPO（複雑で不安定）</td><td>教師あり学習（安定）</td></tr><tr><td>GPUメモリ</td><td>PPO中にメモリ上に3-4のモデル</td><td>2モデル（現在 + 参照）</td></tr><tr><td>学習の安定性</td><td>ハイパーパラメータに敏感</td><td>頑健で、SFTに似ている</td></tr></tbody></table></div><p>DPO は訓練中、2 つのモデルをメモリに保持する必要がある。現在モデルと凍結された参照である。RLHF は 3 つか 4 つ必要である。ポリシー、参照、報酬モデル、任意の価値関数ベースライン。70B モデルでは、コピー 1 つあたり FP16 で 140GB を要する。報酬モデルを省くことで得られるメモリ削減は大きい。</p><h3 id="when-dpo-beats-rlhf">DPOがRLHFを上回るとき</h3><p><strong>小さなデータセット。</strong> 5,000〜20,000のペア選好データでは、DPOはしばしばRLHFと同等かそれを上回ります。RLHFの報酬モデルは一般化するために十分なデータが必要で、データが限られると過学習し、信頼できない報酬信号を生成します。DPOは報酬モデルを一切必要としないことでこの問題を回避します。</p><p><strong>計算資源の制約。</strong> DPOは完全なRLHF（3回の学習ループではなく1回）のおよそ3分の1の計算で済む。大規模なGPUクラスタを持たないチームにとってはこれが現実的な選択肢。</p><p><strong>迅速な反復.</strong> どのデータセットが最良のモデルを生むかを見るために、10種類の異なる選好データセットを試したいですか？DPOでは各実験を数時間で実行できます。RLHFではデータセットごとに報酬モデルを再学習する必要があります。</p><h3 id="when-rlhf-beats-dpo">RLHFがDPOを上回るとき</h3><p><strong>Large-scale training.</strong> GPT-4 や Claude のスケールでは、RLHF の別の報酬モデルがより繊細な選好信号を捉えられる。報酬モデルは複雑な品質基準に適応する学習済みの損失関数として機能する。</p><p><strong>複雑な報酬信号。</strong> 「より良い」が複数の次元（有用性、無害性、正直さ）を含むとき、報酬モデルはこの多目的トレードオフを学習できる。DPO は各選好ペアをバイナリ信号として扱う（一方がより良く、他方がより悪い）、なぜそうなるかをモデル化しない。</p><p><strong>Iterative alignment.</strong> RLHFパイプラインは、現在のポリシーで新しいレスポンスを生成し、人間がそれを評価し、報酬モデルをオンラインループで再学習できる。DPOは固定されたペア選好データセットで動作する。Constitutional AI（Anthropicのアプローチ）は、RLHFのこの反復的な性質を広く利用する。</p><h3 id="beyond-dpo-kto-orpo-simpo">DPOを超えて：KTO、ORPO、SimPO</h3><p>DPO は、単純化されたアラインメント手法のファミリーを促した。</p><p><strong>KTO (Kahneman-Tversky Optimization, 2024):</strong> ペアすら必要ない。KTOはペアのないフィードバックで動作する。各レスポンスを「良い」「悪い」とラベル付けするだけで、代替と比較しなくてよい。これによりデータ収集が大幅に簡素になる。アノテーターに2つのレスポンスを見せて「どちらが良いか」と尋ねる代わりに、1つのレスポンスを見せて「これは良いか」と尋ねる。損失関数はプロスペクト理論の損失回避を適用する。悪いレスポンスは、良いレスポンスの報酬より多くペナルティを受ける。</p><p><strong>ORPO（Odds Ratio Preference Optimization、2024年）：</strong> SFT とアラインメントを 1 つの訓練ステップで組み合わせます。まず SFT してから DPO を行う代わりに、ORPO は SFT 損失に選好シグナルを含めるように変更します。損失には 2 つの項があります。選好された応答に対する標準の次トークン予測損失と、選好された応答と拒否された応答の確率の差を広げるオッズ比の項です。2 つの訓練ループではなく 1 つで済みます。</p><p><strong>SimPO（Simple Preference Optimization、2024 年）：</strong> 参照モデルを完全に不要にします。凍結された参照に対する対数確率比を計算する代わりに、SimPO は応答の平均対数確率（長さで正規化）を暗黙の報酬として使用します。これによりメモリが節約され（参照モデル不要）、トレーニングが簡素化されます。長さ正規化により、モデルがより短い応答を好むことを防ぎます。</p><div class="table-wrap"><table><thead><tr><th>方法</th><th>年</th><th>メモリ内のモデル</th><th>Pairsが必要？</th><th>Referenceが必要？</th><th>学習ループ</th></tr></thead><tbody><tr><td>RLHF</td><td>2022</td><td>3-4</td><td>はい（RM の場合）</td><td>はい</td><td>3</td></tr><tr><td>DPO</td><td>2023</td><td>2</td><td>はい</td><td>はい</td><td>2</td></tr><tr><td>KTO</td><td>2024</td><td>2</td><td>いいえ（ペアでない）</td><td>はい</td><td>2</td></tr><tr><td>ORPO</td><td>2024</td><td>1</td><td>はい</td><td>いいえ</td><td>1</td></tr><tr><td>SimPO</td><td>2024</td><td>1</td><td>はい</td><td>いいえ</td><td>1</td></tr></tbody></table></div><p>傾向は明確です。各手法はさらに 1 つの複雑さを排除します。RLHF は報酬モデルと PPO を必要としました。DPO はその両方を排除しました。KTO はペアデータを排除しました。ORPO は別々の SFT 段階を排除しました。SimPO は参照モデルを排除しました。アラインメント税（ベースモデルからアラインメントされたモデルへ移行する際の計算量と複雑さのコスト）は下がり続けています。</p><h3 id="real-dpo-deployments">本物の DPO デプロイ</h3><p><strong>Zephyr-7B (HuggingFace, October 2023):</strong> Mistral 7B をベースに、UltraChat（200K 例）で SFT、その後 UltraFeedback（60K の選好ペア）で DPO。MT-Bench で 6.47 を記録し、当時としては最高の 7B モデル。比較として Llama 2 Chat 70B は 6.86 で、Zephyr は DPO 調整のみで、自身の10倍のサイズのモデルの6%以内に迫った。</p><p><strong>Llama 3（Meta、2024年4月）：</strong> 初期のRLHF段階の後にDPOを使用した。この組み合わせは、DPOとRLHFが補完的になり得ることを示唆する——広いアラインメントにはRLHF、ターゲットを絞った調整にはDPO。</p><p><strong>Neural Magic / nm-chat (2024):</strong> 複数のオープンソースモデルに DPO を適用し、SFTのみのベースラインと比較してアラインメントベンチマークで一貫して5〜15%の改善を示した。</p><div class="lesson-figure" data-figure="dpo-loss"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">dpo-loss</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-preference-dataset">ステップ 1: 選好データセット（Preference Dataset）</h3><p>RLHFと同じ形式 -- (プロンプト、優先、拒否)のトリプル。DPOは中間の報酬モデルを介さず、このデータを直接消費する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import numpy as np
+import sys
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "04-pre-training-mini-gpt", "code"))
+from main import MiniGPT, LayerNorm, Embedding, TransformerBlock
+
+PREFERENCE_DATA = [
+    {
+        "prompt": "What is the capital of France?",
+        "preferred": "The capital of France is Paris.",
+        "rejected": "France is a country in Europe. It has many cities. The capital is Paris. Paris is known for the Eiffel Tower.",
+    },
+    {
+        "prompt": "Explain gravity in one sentence.",
+        "preferred": "Gravity is the force that attracts objects with mass toward each other.",
+        "rejected": "Gravity is something that makes things fall down when you drop them.",
+    },
+    {
+        "prompt": "What is 15 times 7?",
+        "preferred": "15 times 7 is 105.",
+        "rejected": "Let me think about this. 15 times 7. Well, 10 times 7 is 70, and 5 times 7 is 35, so the answer might be around 105.",
+    },
+    {
+        "prompt": "Name three programming languages.",
+        "preferred": "Python, Rust, and TypeScript.",
+        "rejected": "There are many programming languages. Some popular ones include various languages like Python and others.",
+    },
+    {
+        "prompt": "What year did World War II end?",
+        "preferred": "World War II ended in 1945.",
+        "rejected": "World War II was a major global conflict. It involved many countries. The war ended in the mid-1940s, specifically in 1945.",
+    },
+    {
+        "prompt": "Define machine learning.",
+        "preferred": "Machine learning is a field where algorithms learn patterns from data to make predictions without being explicitly programmed.",
+        "rejected": "Machine learning is a type of AI. AI stands for artificial intelligence. Machine learning uses data to learn.",
+    },
+]'>Copy</button><code><span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+<span class="syn-keyword">import</span> sys
+<span class="syn-keyword">import</span> os
+sys.path.insert(<span class="syn-number">0</span>, os.path.join(os.path.dirname(__file__), <span class="syn-string">".."</span>, <span class="syn-string">".."</span>, <span class="syn-string">"04-pre-training-mini-gpt"</span>, <span class="syn-string">"code"</span>))
+<span class="syn-keyword">from</span> main <span class="syn-keyword">import</span> MiniGPT, LayerNorm, Embedding, TransformerBlock
+
+PREFERENCE_DATA = [
+    {
+        <span class="syn-string">"prompt"</span>: <span class="syn-string">"What is the capital of France?"</span>,
+        <span class="syn-string">"preferred"</span>: <span class="syn-string">"The capital of France is Paris."</span>,
+        <span class="syn-string">"rejected"</span>: <span class="syn-string">"France is a country in Europe. It has many cities. The capital is Paris. Paris is known for the Eiffel Tower."</span>,
+    },
+    {
+        <span class="syn-string">"prompt"</span>: <span class="syn-string">"Explain gravity in one sentence."</span>,
+        <span class="syn-string">"preferred"</span>: <span class="syn-string">"Gravity is the force that attracts objects with mass toward each other."</span>,
+        <span class="syn-string">"rejected"</span>: <span class="syn-string">"Gravity is something that makes things fall down when you drop them."</span>,
+    },
+    {
+        <span class="syn-string">"prompt"</span>: <span class="syn-string">"What is 15 times 7?"</span>,
+        <span class="syn-string">"preferred"</span>: <span class="syn-string">"15 times 7 is 105."</span>,
+        <span class="syn-string">"rejected"</span>: <span class="syn-string">"Let me think about this. 15 times 7. Well, 10 times 7 is 70, and 5 times 7 is 35, so the answer might be around 105."</span>,
+    },
+    {
+        <span class="syn-string">"prompt"</span>: <span class="syn-string">"Name three programming languages."</span>,
+        <span class="syn-string">"preferred"</span>: <span class="syn-string">"Python, Rust, and TypeScript."</span>,
+        <span class="syn-string">"rejected"</span>: <span class="syn-string">"There are many programming languages. Some popular ones include various languages like Python and others."</span>,
+    },
+    {
+        <span class="syn-string">"prompt"</span>: <span class="syn-string">"What year did World War II end?"</span>,
+        <span class="syn-string">"preferred"</span>: <span class="syn-string">"World War II ended in 1945."</span>,
+        <span class="syn-string">"rejected"</span>: <span class="syn-string">"World War II was a major global conflict. It involved many countries. The war ended in the mid-1940s, specifically in 1945."</span>,
+    },
+    {
+        <span class="syn-string">"prompt"</span>: <span class="syn-string">"Define machine learning."</span>,
+        <span class="syn-string">"preferred"</span>: <span class="syn-string">"Machine learning is a field where algorithms learn patterns from data to make predictions without being explicitly programmed."</span>,
+        <span class="syn-string">"rejected"</span>: <span class="syn-string">"Machine learning is a type of AI. AI stands for artificial intelligence. Machine learning uses data to learn."</span>,
+    },
+]</code></pre><h3 id="step-2-sequence-log-probability">ステップ2: シーケンスの対数確率</h3><p>DPOの損失は、プロンプトに対する応答の対数確率の合計を計算する必要があります。これは、モデルに完全な（プロンプト + 応答）系列を実行し、各応答トークンの対数確率を合計することを意味します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def tokenize_sequence(text, vocab_size=256):
+    return [min(t, vocab_size - 1) for t in list(text.encode("utf-8"))]
+
+
+def compute_sequence_log_prob(model, prompt_tokens, response_tokens, max_seq_len=128):
+    full_sequence = prompt_tokens + response_tokens
+    if len(full_sequence) &gt; max_seq_len:
+        full_sequence = full_sequence[:max_seq_len]
+
+    if len(full_sequence) &lt; 2:
+        return 0.0
+
+    input_ids = np.array(full_sequence[:-1]).reshape(1, -1)
+    target_ids = np.array(full_sequence[1:])
+
+    logits = model.forward(input_ids)
+    logits = logits[0]
+
+    max_logits = logits.max(axis=-1, keepdims=True)
+    log_probs = logits - max_logits - np.log(
+        np.exp(logits - max_logits).sum(axis=-1, keepdims=True)
+    )
+
+    prompt_len = len(prompt_tokens)
+    response_start = max(0, prompt_len - 1)
+    response_end = len(target_ids)
+
+    if response_start &gt;= response_end:
+        return 0.0
+
+    response_log_probs = log_probs[response_start:response_end, :]
+    response_targets = target_ids[response_start:response_end]
+
+    total_log_prob = 0.0
+    for i, target in enumerate(response_targets):
+        total_log_prob += response_log_probs[i, target]
+
+    return total_log_prob'>Copy</button><code><span class="syn-keyword">def</span> tokenize_sequence(text, vocab_size=<span class="syn-number">256</span>):
+    <span class="syn-keyword">return</span> [min(t, vocab_size - <span class="syn-number">1</span>) <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> list(text.encode(<span class="syn-string">"utf-8"</span>))]
+
+
+<span class="syn-keyword">def</span> compute_sequence_log_prob(model, prompt_tokens, response_tokens, max_seq_len=<span class="syn-number">128</span>):
+    full_sequence = prompt_tokens + response_tokens
+    <span class="syn-keyword">if</span> len(full_sequence) &gt; max_seq_len:
+        full_sequence = full_sequence[:max_seq_len]
+
+    <span class="syn-keyword">if</span> len(full_sequence) &lt; <span class="syn-number">2</span>:
+        <span class="syn-keyword">return</span> <span class="syn-number">0.0</span>
+
+    input_ids = np.array(full_sequence[:-<span class="syn-number">1</span>]).reshape(<span class="syn-number">1</span>, -<span class="syn-number">1</span>)
+    target_ids = np.array(full_sequence[<span class="syn-number">1</span>:])
+
+    logits = model.forward(input_ids)
+    logits = logits[<span class="syn-number">0</span>]
+
+    max_logits = logits.max(axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+    log_probs = logits - max_logits - np.log(
+        np.exp(logits - max_logits).sum(axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+    )
+
+    prompt_len = len(prompt_tokens)
+    response_start = max(<span class="syn-number">0</span>, prompt_len - <span class="syn-number">1</span>)
+    response_end = len(target_ids)
+
+    <span class="syn-keyword">if</span> response_start &gt;= response_end:
+        <span class="syn-keyword">return</span> <span class="syn-number">0.0</span>
+
+    response_log_probs = log_probs[response_start:response_end, :]
+    response_targets = target_ids[response_start:response_end]
+
+    total_log_prob = <span class="syn-number">0.0</span>
+    <span class="syn-keyword">for</span> i, target <span class="syn-keyword">in</span> enumerate(response_targets):
+        total_log_prob += response_log_probs[i, target]
+
+    <span class="syn-keyword">return</span> total_log_prob</code></pre><p>この関数は DPO の主力である。各ペア嗜好に対して 4 回の推論を行う：優先応答に対するモデル、拒否応答に対するモデル、参照による優先応答、参照による拒否応答。これは訓練例あたり 4 回の順伝播であり、RLHF の生成＋報酬スコアリング＋価値推定＋PPO 更新と比べてより単純で速く、より安定している。</p><h3 id="step-3-the-dpo-loss">ステップ3：DPO損失</h3><p>論文のコアをコードで。1つの関数。1つの損失。報酬モデルなし。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def sigmoid(x):
+    return np.where(
+        x &gt;= 0,
+        1.0 / (1.0 + np.exp(-x)),
+        np.exp(x) / (1.0 + np.exp(x))
+    )
+
+
+def dpo_loss(policy_logprob_preferred, policy_logprob_rejected,
+             ref_logprob_preferred, ref_logprob_rejected, beta=0.1):
+    preferred_ratio = policy_logprob_preferred - ref_logprob_preferred
+    rejected_ratio = policy_logprob_rejected - ref_logprob_rejected
+
+    logit = beta * (preferred_ratio - rejected_ratio)
+
+    loss = -np.log(sigmoid(logit) + 1e-8)
+
+    preferred_reward = beta * preferred_ratio
+    rejected_reward = beta * rejected_ratio
+
+    return loss, {
+        "preferred_ratio": float(preferred_ratio),
+        "rejected_ratio": float(rejected_ratio),
+        "logit": float(logit),
+        "implicit_preferred_reward": float(preferred_reward),
+        "implicit_rejected_reward": float(rejected_reward),
+        "reward_margin": float(preferred_reward - rejected_reward),
+    }'>Copy</button><code><span class="syn-keyword">def</span> sigmoid(x):
+    <span class="syn-keyword">return</span> np.where(
+        x &gt;= <span class="syn-number">0</span>,
+        <span class="syn-number">1.0</span> / (<span class="syn-number">1.0</span> + np.exp(-x)),
+        np.exp(x) / (<span class="syn-number">1.0</span> + np.exp(x))
+    )
+
+
+<span class="syn-keyword">def</span> dpo_loss(policy_logprob_preferred, policy_logprob_rejected,
+             ref_logprob_preferred, ref_logprob_rejected, beta=<span class="syn-number">0.1</span>):
+    preferred_ratio = policy_logprob_preferred - ref_logprob_preferred
+    rejected_ratio = policy_logprob_rejected - ref_logprob_rejected
+
+    logit = beta * (preferred_ratio - rejected_ratio)
+
+    loss = -np.log(sigmoid(logit) + 1e-<span class="syn-number">8</span>)
+
+    preferred_reward = beta * preferred_ratio
+    rejected_reward = beta * rejected_ratio
+
+    <span class="syn-keyword">return</span> loss, {
+        <span class="syn-string">"preferred_ratio"</span>: float(preferred_ratio),
+        <span class="syn-string">"rejected_ratio"</span>: float(rejected_ratio),
+        <span class="syn-string">"logit"</span>: float(logit),
+        <span class="syn-string">"implicit_preferred_reward"</span>: float(preferred_reward),
+        <span class="syn-string">"implicit_rejected_reward"</span>: float(rejected_reward),
+        <span class="syn-string">"reward_margin"</span>: float(preferred_reward - rejected_reward),
+    }</code></pre><p><code>preferred_ratio</code> と <code>rejected_ratio</code> は DPO の導出から得られる対数確率比です。現在のモデルが（参照モデルに対して）選ばれる応答に高い確率を割り当て、選ばれない応答に低い確率を割り当てるとき、ロジットは正になり、損失は小さくなります。学習シグナルはモデルをまさにこの方向へ押し進めます。</p><p><code>implicit_preferred_reward</code> と <code>implicit_rejected_reward</code> は、DPO 損失が暗黙的に割り当てる報酬です。それらを抽出して学習が機能していることを確認できます。選好された報酬と拒否された報酬のマージンは学習を通じて増加するはずです</p><h3 id="step-4-dpo-training-loop">ステップ 4: DPO 学習ループ</h3><p>標準的な教師あり学習ループ。PPO なし。報酬モデルなし。順伝播と勾配更新だけです。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def copy_model_weights(source, target):
+    target.embedding.token_embed = source.embedding.token_embed.copy()
+    target.embedding.pos_embed = source.embedding.pos_embed.copy()
+    target.ln_f.gamma = source.ln_f.gamma.copy()
+    target.ln_f.beta = source.ln_f.beta.copy()
+    for s_block, t_block in zip(source.blocks, target.blocks):
+        t_block.attn.W_q = s_block.attn.W_q.copy()
+        t_block.attn.W_k = s_block.attn.W_k.copy()
+        t_block.attn.W_v = s_block.attn.W_v.copy()
+        t_block.attn.W_out = s_block.attn.W_out.copy()
+        t_block.ffn.W1 = s_block.ffn.W1.copy()
+        t_block.ffn.W2 = s_block.ffn.W2.copy()
+        t_block.ffn.b1 = s_block.ffn.b1.copy()
+        t_block.ffn.b2 = s_block.ffn.b2.copy()
+        t_block.ln1.gamma = s_block.ln1.gamma.copy()
+        t_block.ln1.beta = s_block.ln1.beta.copy()
+        t_block.ln2.gamma = s_block.ln2.gamma.copy()
+        t_block.ln2.beta = s_block.ln2.beta.copy()
+
+
+def dpo_train(policy_model, reference_model, preference_data,
+              num_epochs=5, lr=5e-6, beta=0.1, max_seq_len=128):
+    print(f"DPO Training: {len(preference_data)} pairs, {num_epochs} epochs, "
+          f"lr={lr}, beta={beta}")
+    print()
+
+    losses = []
+    margins = []
+
+    for epoch in range(num_epochs):
+        epoch_loss = 0.0
+        epoch_margin = 0.0
+        num_examples = 0
+
+        indices = np.random.permutation(len(preference_data))
+
+        for idx in indices:
+            pair = preference_data[idx]
+
+            prompt_tokens = tokenize_sequence(pair["prompt"])
+            preferred_tokens = tokenize_sequence(pair["preferred"])
+            rejected_tokens = tokenize_sequence(pair["rejected"])
+
+            pi_logprob_w = compute_sequence_log_prob(
+                policy_model, prompt_tokens, preferred_tokens, max_seq_len
+            )
+            pi_logprob_l = compute_sequence_log_prob(
+                policy_model, prompt_tokens, rejected_tokens, max_seq_len
+            )
+            ref_logprob_w = compute_sequence_log_prob(
+                reference_model, prompt_tokens, preferred_tokens, max_seq_len
+            )
+            ref_logprob_l = compute_sequence_log_prob(
+                reference_model, prompt_tokens, rejected_tokens, max_seq_len
+            )
+
+            loss, metrics = dpo_loss(
+                pi_logprob_w, pi_logprob_l,
+                ref_logprob_w, ref_logprob_l, beta
+            )
+
+            update_direction = 1.0 if metrics["logit"] &lt; 0 else -0.1
+            for block in policy_model.blocks:
+                block.ffn.W1 += lr * update_direction * np.random.randn(*block.ffn.W1.shape) * 0.01
+                block.ffn.W2 += lr * update_direction * np.random.randn(*block.ffn.W2.shape) * 0.01
+
+            epoch_loss += loss
+            epoch_margin += metrics["reward_margin"]
+            num_examples += 1
+            losses.append(float(loss))
+            margins.append(metrics["reward_margin"])
+
+        avg_loss = epoch_loss / max(num_examples, 1)
+        avg_margin = epoch_margin / max(num_examples, 1)
+
+        print(f"  Epoch {epoch + 1}/{num_epochs} | Loss: {avg_loss:.4f} | "
+              f"Avg Margin: {avg_margin:.4f}")
+
+    return policy_model, losses, margins'>Copy</button><code><span class="syn-keyword">def</span> copy_model_weights(source, target):
+    target.embedding.token_embed = source.embedding.token_embed.copy()
+    target.embedding.pos_embed = source.embedding.pos_embed.copy()
+    target.ln_f.gamma = source.ln_f.gamma.copy()
+    target.ln_f.beta = source.ln_f.beta.copy()
+    <span class="syn-keyword">for</span> s_block, t_block <span class="syn-keyword">in</span> zip(source.blocks, target.blocks):
+        t_block.attn.W_q = s_block.attn.W_q.copy()
+        t_block.attn.W_k = s_block.attn.W_k.copy()
+        t_block.attn.W_v = s_block.attn.W_v.copy()
+        t_block.attn.W_out = s_block.attn.W_out.copy()
+        t_block.ffn.W1 = s_block.ffn.W1.copy()
+        t_block.ffn.W2 = s_block.ffn.W2.copy()
+        t_block.ffn.b1 = s_block.ffn.b1.copy()
+        t_block.ffn.b2 = s_block.ffn.b2.copy()
+        t_block.ln1.gamma = s_block.ln1.gamma.copy()
+        t_block.ln1.beta = s_block.ln1.beta.copy()
+        t_block.ln2.gamma = s_block.ln2.gamma.copy()
+        t_block.ln2.beta = s_block.ln2.beta.copy()
+
+
+<span class="syn-keyword">def</span> dpo_train(policy_model, reference_model, preference_data,
+              num_epochs=<span class="syn-number">5</span>, lr=5e-<span class="syn-number">6</span>, beta=<span class="syn-number">0.1</span>, max_seq_len=<span class="syn-number">128</span>):
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"DPO Training: {len(preference_data)} pairs, {num_epochs} epochs, "</span>
+          f<span class="syn-string">"lr={lr}, beta={beta}"</span>)
+    <span class="syn-keyword">print</span>()
+
+    losses = []
+    margins = []
+
+    <span class="syn-keyword">for</span> epoch <span class="syn-keyword">in</span> range(num_epochs):
+        epoch_loss = <span class="syn-number">0.0</span>
+        epoch_margin = <span class="syn-number">0.0</span>
+        num_examples = <span class="syn-number">0</span>
+
+        indices = np.random.permutation(len(preference_data))
+
+        <span class="syn-keyword">for</span> idx <span class="syn-keyword">in</span> indices:
+            pair = preference_data[idx]
+
+            prompt_tokens = tokenize_sequence(pair[<span class="syn-string">"prompt"</span>])
+            preferred_tokens = tokenize_sequence(pair[<span class="syn-string">"preferred"</span>])
+            rejected_tokens = tokenize_sequence(pair[<span class="syn-string">"rejected"</span>])
+
+            pi_logprob_w = compute_sequence_log_prob(
+                policy_model, prompt_tokens, preferred_tokens, max_seq_len
+            )
+            pi_logprob_l = compute_sequence_log_prob(
+                policy_model, prompt_tokens, rejected_tokens, max_seq_len
+            )
+            ref_logprob_w = compute_sequence_log_prob(
+                reference_model, prompt_tokens, preferred_tokens, max_seq_len
+            )
+            ref_logprob_l = compute_sequence_log_prob(
+                reference_model, prompt_tokens, rejected_tokens, max_seq_len
+            )
+
+            loss, metrics = dpo_loss(
+                pi_logprob_w, pi_logprob_l,
+                ref_logprob_w, ref_logprob_l, beta
+            )
+
+            update_direction = <span class="syn-number">1.0</span> <span class="syn-keyword">if</span> metrics[<span class="syn-string">"logit"</span>] &lt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> -<span class="syn-number">0.1</span>
+            <span class="syn-keyword">for</span> block <span class="syn-keyword">in</span> policy_model.blocks:
+                block.ffn.W1 += lr * update_direction * np.random.randn(*block.ffn.W1.shape) * <span class="syn-number">0.01</span>
+                block.ffn.W2 += lr * update_direction * np.random.randn(*block.ffn.W2.shape) * <span class="syn-number">0.01</span>
+
+            epoch_loss += loss
+            epoch_margin += metrics[<span class="syn-string">"reward_margin"</span>]
+            num_examples += <span class="syn-number">1</span>
+            losses.append(float(loss))
+            margins.append(metrics[<span class="syn-string">"reward_margin"</span>])
+
+        avg_loss = epoch_loss / max(num_examples, <span class="syn-number">1</span>)
+        avg_margin = epoch_margin / max(num_examples, <span class="syn-number">1</span>)
+
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  Epoch {epoch + 1}/{num_epochs} | Loss: {avg_loss:.4f} | "</span>
+              f<span class="syn-string">"Avg Margin: {avg_margin:.4f}"</span>)
+
+    <span class="syn-keyword">return</span> policy_model, losses, margins</code></pre><p>トレーニングループは、RLHF と比べて驚くほどシンプルです。各ペア選好について、4 つの log 確率（2 モデル、2 応答）を計算し、それらを DPO 損失に代入し、勾配を計算してポリシーを更新します。生成ステップはありません。報酬モデルの推論もありません。アドバンテージ推定もありません。クリッピングもありません。</p><h3 id="step-5-compare-dpo-vs-rlhf">ステップ5：DPOとRLHFの比較</h3><p>暗黙の報酬マージンと対数確率のシフトを測定し、Lesson 07のRLHFモデルとDPOを比較する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def evaluate_preference_accuracy(model, reference_model, preference_data, beta=0.1, max_seq_len=128):
+    correct = 0
+    total = 0
+
+    for pair in preference_data:
+        prompt_tokens = tokenize_sequence(pair[&quot;prompt&quot;])
+        preferred_tokens = tokenize_sequence(pair[&quot;preferred&quot;])
+        rejected_tokens = tokenize_sequence(pair[&quot;rejected&quot;])
+
+        pi_w = compute_sequence_log_prob(model, prompt_tokens, preferred_tokens, max_seq_len)
+        pi_l = compute_sequence_log_prob(model, prompt_tokens, rejected_tokens, max_seq_len)
+        ref_w = compute_sequence_log_prob(reference_model, prompt_tokens, preferred_tokens, max_seq_len)
+        ref_l = compute_sequence_log_prob(reference_model, prompt_tokens, rejected_tokens, max_seq_len)
+
+        preferred_reward = beta * (pi_w - ref_w)
+        rejected_reward = beta * (pi_l - ref_l)
+
+        if preferred_reward &gt; rejected_reward:
+            correct += 1
+        total += 1
+
+    return correct / max(total, 1)
+
+
+def analyze_implicit_rewards(model, reference_model, preference_data, beta=0.1, max_seq_len=128):
+    print(&quot;Implicit Reward Analysis:&quot;)
+    print(&quot;-&quot; * 65)
+    print(f&quot;  {'Prompt':&lt;30} {'Pref Reward':&gt;12} {'Rej Reward':&gt;12} {'Margin':&gt;10}&quot;)
+    print(&quot;  &quot; + &quot;-&quot; * 60)
+
+    for pair in preference_data:
+        prompt_tokens = tokenize_sequence(pair[&quot;prompt&quot;])
+        preferred_tokens = tokenize_sequence(pair[&quot;preferred&quot;])
+        rejected_tokens = tokenize_sequence(pair[&quot;rejected&quot;])
+
+        pi_w = compute_sequence_log_prob(model, prompt_tokens, preferred_tokens, max_seq_len)
+        pi_l = compute_sequence_log_prob(model, prompt_tokens, rejected_tokens, max_seq_len)
+        ref_w = compute_sequence_log_prob(reference_model, prompt_tokens, preferred_tokens, max_seq_len)
+        ref_l = compute_sequence_log_prob(reference_model, prompt_tokens, rejected_tokens, max_seq_len)
+
+        pref_reward = beta * (pi_w - ref_w)
+        rej_reward = beta * (pi_l - ref_l)
+        margin = pref_reward - rej_reward
+
+        truncated = pair[&quot;prompt&quot;][:28] + &quot;..&quot; if len(pair[&quot;prompt&quot;]) &gt; 30 else pair[&quot;prompt&quot;]
+        print(f&quot;  {truncated:&lt;30} {pref_reward:&gt;12.4f} {rej_reward:&gt;12.4f} {margin:&gt;10.4f}&quot;)
+
+    print()">Copy</button><code><span class="syn-keyword">def</span> evaluate_preference_accuracy(model, reference_model, preference_data, beta=<span class="syn-number">0.1</span>, max_seq_len=<span class="syn-number">128</span>):
+    correct = <span class="syn-number">0</span>
+    total = <span class="syn-number">0</span>
+
+    <span class="syn-keyword">for</span> pair <span class="syn-keyword">in</span> preference_data:
+        prompt_tokens = tokenize_sequence(pair[<span class="syn-string">"prompt"</span>])
+        preferred_tokens = tokenize_sequence(pair[<span class="syn-string">"preferred"</span>])
+        rejected_tokens = tokenize_sequence(pair[<span class="syn-string">"rejected"</span>])
+
+        pi_w = compute_sequence_log_prob(model, prompt_tokens, preferred_tokens, max_seq_len)
+        pi_l = compute_sequence_log_prob(model, prompt_tokens, rejected_tokens, max_seq_len)
+        ref_w = compute_sequence_log_prob(reference_model, prompt_tokens, preferred_tokens, max_seq_len)
+        ref_l = compute_sequence_log_prob(reference_model, prompt_tokens, rejected_tokens, max_seq_len)
+
+        preferred_reward = beta * (pi_w - ref_w)
+        rejected_reward = beta * (pi_l - ref_l)
+
+        <span class="syn-keyword">if</span> preferred_reward &gt; rejected_reward:
+            correct += <span class="syn-number">1</span>
+        total += <span class="syn-number">1</span>
+
+    <span class="syn-keyword">return</span> correct / max(total, <span class="syn-number">1</span>)
+
+
+<span class="syn-keyword">def</span> analyze_implicit_rewards(model, reference_model, preference_data, beta=<span class="syn-number">0.1</span>, max_seq_len=<span class="syn-number">128</span>):
+    <span class="syn-keyword">print</span>(<span class="syn-string">"Implicit Reward Analysis:"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">65</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'Prompt':&lt;30} {'Pref Reward':&gt;12} {'Rej Reward':&gt;12} {'Margin':&gt;10}"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"  "</span> + <span class="syn-string">"-"</span> * <span class="syn-number">60</span>)
+
+    <span class="syn-keyword">for</span> pair <span class="syn-keyword">in</span> preference_data:
+        prompt_tokens = tokenize_sequence(pair[<span class="syn-string">"prompt"</span>])
+        preferred_tokens = tokenize_sequence(pair[<span class="syn-string">"preferred"</span>])
+        rejected_tokens = tokenize_sequence(pair[<span class="syn-string">"rejected"</span>])
+
+        pi_w = compute_sequence_log_prob(model, prompt_tokens, preferred_tokens, max_seq_len)
+        pi_l = compute_sequence_log_prob(model, prompt_tokens, rejected_tokens, max_seq_len)
+        ref_w = compute_sequence_log_prob(reference_model, prompt_tokens, preferred_tokens, max_seq_len)
+        ref_l = compute_sequence_log_prob(reference_model, prompt_tokens, rejected_tokens, max_seq_len)
+
+        pref_reward = beta * (pi_w - ref_w)
+        rej_reward = beta * (pi_l - ref_l)
+        margin = pref_reward - rej_reward
+
+        truncated = pair[<span class="syn-string">"prompt"</span>][:<span class="syn-number">28</span>] + <span class="syn-string">".."</span> <span class="syn-keyword">if</span> len(pair[<span class="syn-string">"prompt"</span>]) &gt; <span class="syn-number">30</span> <span class="syn-keyword">else</span> pair[<span class="syn-string">"prompt"</span>]
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  {truncated:&lt;30} {pref_reward:&gt;12.4f} {rej_reward:&gt;12.4f} {margin:&gt;10.4f}"</span>)
+
+    <span class="syn-keyword">print</span>()</code></pre><h3 id="step-6-beta-sensitivity-analysis">ステップ6：ベータ感度分析</h3><p>beta パラメータは、DPO における RLHF の KL 係数に相当するものだ。モデルが参照モデルからどれだけ逸脱できるかを制御する。この実験はその効果を示す。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def beta_sensitivity_analysis(sft_model, preference_data, betas, max_seq_len=128):
+    print(&quot;Beta Sensitivity Analysis&quot;)
+    print(&quot;-&quot; * 60)
+    print(f&quot;  {'Beta':&gt;8} {'Final Loss':&gt;12} {'Final Margin':&gt;14} {'Accuracy':&gt;10}&quot;)
+    print(&quot;  &quot; + &quot;-&quot; * 55)
+
+    results = []
+
+    for beta in betas:
+        policy = MiniGPT(
+            vocab_size=256, embed_dim=128, num_heads=4,
+            num_layers=4, max_seq_len=max_seq_len, ff_dim=512
+        )
+        reference = MiniGPT(
+            vocab_size=256, embed_dim=128, num_heads=4,
+            num_layers=4, max_seq_len=max_seq_len, ff_dim=512
+        )
+        copy_model_weights(sft_model, policy)
+        copy_model_weights(sft_model, reference)
+
+        policy, losses, margins_list = dpo_train(
+            policy, reference, preference_data,
+            num_epochs=3, lr=5e-6, beta=beta, max_seq_len=max_seq_len
+        )
+
+        accuracy = evaluate_preference_accuracy(
+            policy, reference, preference_data, beta, max_seq_len
+        )
+
+        final_loss = losses[-1] if losses else 0
+        final_margin = margins_list[-1] if margins_list else 0
+
+        print(f&quot;  {beta:&gt;8.3f} {final_loss:&gt;12.4f} {final_margin:&gt;14.4f} {accuracy:&gt;10.1%}&quot;)
+        results.append({
+            &quot;beta&quot;: beta,
+            &quot;final_loss&quot;: final_loss,
+            &quot;final_margin&quot;: final_margin,
+            &quot;accuracy&quot;: accuracy,
+        })
+
+        print()
+
+    return results">Copy</button><code><span class="syn-keyword">def</span> beta_sensitivity_analysis(sft_model, preference_data, betas, max_seq_len=<span class="syn-number">128</span>):
+    <span class="syn-keyword">print</span>(<span class="syn-string">"Beta Sensitivity Analysis"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">60</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'Beta':&gt;8} {'Final Loss':&gt;12} {'Final Margin':&gt;14} {'Accuracy':&gt;10}"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"  "</span> + <span class="syn-string">"-"</span> * <span class="syn-number">55</span>)
+
+    results = []
+
+    <span class="syn-keyword">for</span> beta <span class="syn-keyword">in</span> betas:
+        policy = MiniGPT(
+            vocab_size=<span class="syn-number">256</span>, embed_dim=<span class="syn-number">128</span>, num_heads=<span class="syn-number">4</span>,
+            num_layers=<span class="syn-number">4</span>, max_seq_len=max_seq_len, ff_dim=<span class="syn-number">512</span>
+        )
+        reference = MiniGPT(
+            vocab_size=<span class="syn-number">256</span>, embed_dim=<span class="syn-number">128</span>, num_heads=<span class="syn-number">4</span>,
+            num_layers=<span class="syn-number">4</span>, max_seq_len=max_seq_len, ff_dim=<span class="syn-number">512</span>
+        )
+        copy_model_weights(sft_model, policy)
+        copy_model_weights(sft_model, reference)
+
+        policy, losses, margins_list = dpo_train(
+            policy, reference, preference_data,
+            num_epochs=<span class="syn-number">3</span>, lr=5e-<span class="syn-number">6</span>, beta=beta, max_seq_len=max_seq_len
+        )
+
+        accuracy = evaluate_preference_accuracy(
+            policy, reference, preference_data, beta, max_seq_len
+        )
+
+        final_loss = losses[-<span class="syn-number">1</span>] <span class="syn-keyword">if</span> losses <span class="syn-keyword">else</span> <span class="syn-number">0</span>
+        final_margin = margins_list[-<span class="syn-number">1</span>] <span class="syn-keyword">if</span> margins_list <span class="syn-keyword">else</span> <span class="syn-number">0</span>
+
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  {beta:&gt;8.3f} {final_loss:&gt;12.4f} {final_margin:&gt;14.4f} {accuracy:&gt;10.1%}"</span>)
+        results.append({
+            <span class="syn-string">"beta"</span>: beta,
+            <span class="syn-string">"final_loss"</span>: final_loss,
+            <span class="syn-string">"final_margin"</span>: final_margin,
+            <span class="syn-string">"accuracy"</span>: accuracy,
+        })
+
+        <span class="syn-keyword">print</span>()
+
+    <span class="syn-keyword">return</span> results</code></pre><p>小さなβ（0.01）はモデルが参照から自由に逸脱できるようにする — 学習は速いが退化した解のリスクがある。大きなβ（1.0）はモデルを参照に近く保つ — 安定だが学習は遅い。ほとんどのアプリケーションで最適なのは0.1〜0.3だ。</p><h2 id="use-it" class=" section-use">It を使う</h2><h3 id="full-dpo-pipeline-demo">フルDPOパイロットデモ</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="if __name__ == &quot;__main__&quot;:
+    np.random.seed(42)
+
+    print(&quot;=&quot; * 70)
+    print(&quot;DPO: DIRECT PREFERENCE OPTIMIZATION&quot;)
+    print(&quot;=&quot; * 70)
+    print()
+
+    print(&quot;STEP 1: Initialize SFT Model (from Lesson 06)&quot;)
+    print(&quot;-&quot; * 50)
+    sft_model = MiniGPT(
+        vocab_size=256, embed_dim=128, num_heads=4,
+        num_layers=4, max_seq_len=128, ff_dim=512
+    )
+    print(f&quot;  Parameters: {sft_model.count_parameters():,}&quot;)
+    print()
+
+    print(&quot;STEP 2: DPO Training&quot;)
+    print(&quot;-&quot; * 50)
+
+    policy_model = MiniGPT(
+        vocab_size=256, embed_dim=128, num_heads=4,
+        num_layers=4, max_seq_len=128, ff_dim=512
+    )
+    reference_model = MiniGPT(
+        vocab_size=256, embed_dim=128, num_heads=4,
+        num_layers=4, max_seq_len=128, ff_dim=512
+    )
+    copy_model_weights(sft_model, policy_model)
+    copy_model_weights(sft_model, reference_model)
+
+    policy_model, losses, margins = dpo_train(
+        policy_model, reference_model, PREFERENCE_DATA,
+        num_epochs=5, lr=5e-6, beta=0.1
+    )
+    print()
+
+    print(&quot;=&quot; * 70)
+    print(&quot;STEP 3: Evaluate&quot;)
+    print(&quot;=&quot; * 70)
+    print()
+
+    pre_accuracy = evaluate_preference_accuracy(
+        sft_model, reference_model, PREFERENCE_DATA, beta=0.1
+    )
+    post_accuracy = evaluate_preference_accuracy(
+        policy_model, reference_model, PREFERENCE_DATA, beta=0.1
+    )
+
+    print(f&quot;  Preference accuracy (pre-DPO):  {pre_accuracy:.1%}&quot;)
+    print(f&quot;  Preference accuracy (post-DPO): {post_accuracy:.1%}&quot;)
+    print()
+
+    analyze_implicit_rewards(policy_model, reference_model, PREFERENCE_DATA, beta=0.1)
+
+    print(&quot;=&quot; * 70)
+    print(&quot;STEP 4: Training Dynamics&quot;)
+    print(&quot;=&quot; * 70)
+    print()
+
+    if losses:
+        print(&quot;  Loss curve:&quot;)
+        window = max(1, len(losses) // 5)
+        for i in range(0, len(losses), window):
+            chunk = losses[i:i + window]
+            avg = sum(chunk) / len(chunk)
+            print(f&quot;    Steps {i:3d}-{i + len(chunk) - 1:3d}: loss = {avg:.4f}&quot;)
+        print()
+
+    if margins:
+        print(&quot;  Reward margin curve:&quot;)
+        window = max(1, len(margins) // 5)
+        for i in range(0, len(margins), window):
+            chunk = margins[i:i + window]
+            avg = sum(chunk) / len(chunk)
+            print(f&quot;    Steps {i:3d}-{i + len(chunk) - 1:3d}: margin = {avg:.4f}&quot;)
+        print()
+
+    print(&quot;=&quot; * 70)
+    print(&quot;STEP 5: Beta Sensitivity&quot;)
+    print(&quot;=&quot; * 70)
+    print()
+
+    beta_results = beta_sensitivity_analysis(
+        sft_model, PREFERENCE_DATA, betas=[0.01, 0.1, 0.3, 1.0]
+    )
+
+    print(&quot;=&quot; * 70)
+    print(&quot;DPO vs RLHF COMPARISON&quot;)
+    print(&quot;=&quot; * 70)
+    print()
+    print(&quot;  DPO advantages:&quot;)
+    print(&quot;    - 1 training loop (vs 3 for RLHF)&quot;)
+    print(&quot;    - 2 models in memory (vs 3-4 for RLHF)&quot;)
+    print(&quot;    - Supervised learning (vs RL, more stable)&quot;)
+    print(&quot;    - No reward model to train or maintain&quot;)
+    print()
+    print(&quot;  RLHF advantages:&quot;)
+    print(&quot;    - Separate reward model captures complex preferences&quot;)
+    print(&quot;    - Online learning: generate, rate, retrain&quot;)
+    print(&quot;    - Better for multi-objective alignment&quot;)
+    print(&quot;    - Proven at largest scales (GPT-4, Claude)&quot;)
+    print()
+    print(&quot;  Practical guidance:&quot;)
+    print(&quot;    - Start with DPO. It's simpler and often sufficient.&quot;)
+    print(&quot;    - Switch to RLHF if DPO plateaus on your eval metrics.&quot;)
+    print(&quot;    - Many production systems use both: RLHF first, DPO to refine.&quot;)">Copy</button><code><span class="syn-keyword">if</span> __name__ == <span class="syn-string">"__main__"</span>:
+    np.random.seed(<span class="syn-number">42</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">70</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"DPO: DIRECT PREFERENCE OPTIMIZATION"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">70</span>)
+    <span class="syn-keyword">print</span>()
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"STEP 1: Initialize SFT Model (from Lesson 06)"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">50</span>)
+    sft_model = MiniGPT(
+        vocab_size=<span class="syn-number">256</span>, embed_dim=<span class="syn-number">128</span>, num_heads=<span class="syn-number">4</span>,
+        num_layers=<span class="syn-number">4</span>, max_seq_len=<span class="syn-number">128</span>, ff_dim=<span class="syn-number">512</span>
+    )
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Parameters: {sft_model.count_parameters():,}"</span>)
+    <span class="syn-keyword">print</span>()
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"STEP 2: DPO Training"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">50</span>)
+
+    policy_model = MiniGPT(
+        vocab_size=<span class="syn-number">256</span>, embed_dim=<span class="syn-number">128</span>, num_heads=<span class="syn-number">4</span>,
+        num_layers=<span class="syn-number">4</span>, max_seq_len=<span class="syn-number">128</span>, ff_dim=<span class="syn-number">512</span>
+    )
+    reference_model = MiniGPT(
+        vocab_size=<span class="syn-number">256</span>, embed_dim=<span class="syn-number">128</span>, num_heads=<span class="syn-number">4</span>,
+        num_layers=<span class="syn-number">4</span>, max_seq_len=<span class="syn-number">128</span>, ff_dim=<span class="syn-number">512</span>
+    )
+    copy_model_weights(sft_model, policy_model)
+    copy_model_weights(sft_model, reference_model)
+
+    policy_model, losses, margins = dpo_train(
+        policy_model, reference_model, PREFERENCE_DATA,
+        num_epochs=<span class="syn-number">5</span>, lr=5e-<span class="syn-number">6</span>, beta=<span class="syn-number">0.1</span>
+    )
+    <span class="syn-keyword">print</span>()
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">70</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"STEP 3: Evaluate"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">70</span>)
+    <span class="syn-keyword">print</span>()
+
+    pre_accuracy = evaluate_preference_accuracy(
+        sft_model, reference_model, PREFERENCE_DATA, beta=<span class="syn-number">0.1</span>
+    )
+    post_accuracy = evaluate_preference_accuracy(
+        policy_model, reference_model, PREFERENCE_DATA, beta=<span class="syn-number">0.1</span>
+    )
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Preference accuracy (pre-DPO):  {pre_accuracy:.1%}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Preference accuracy (post-DPO): {post_accuracy:.1%}"</span>)
+    <span class="syn-keyword">print</span>()
+
+    analyze_implicit_rewards(policy_model, reference_model, PREFERENCE_DATA, beta=<span class="syn-number">0.1</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">70</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"STEP 4: Training Dynamics"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">70</span>)
+    <span class="syn-keyword">print</span>()
+
+    <span class="syn-keyword">if</span> losses:
+        <span class="syn-keyword">print</span>(<span class="syn-string">"  Loss curve:"</span>)
+        window = max(<span class="syn-number">1</span>, len(losses) // <span class="syn-number">5</span>)
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-number">0</span>, len(losses), window):
+            chunk = losses[i:i + window]
+            avg = sum(chunk) / len(chunk)
+            <span class="syn-keyword">print</span>(f<span class="syn-string">"    Steps {i:3d}-{i + len(chunk) - 1:3d}: loss = {avg:.4f}"</span>)
+        <span class="syn-keyword">print</span>()
+
+    <span class="syn-keyword">if</span> margins:
+        <span class="syn-keyword">print</span>(<span class="syn-string">"  Reward margin curve:"</span>)
+        window = max(<span class="syn-number">1</span>, len(margins) // <span class="syn-number">5</span>)
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-number">0</span>, len(margins), window):
+            chunk = margins[i:i + window]
+            avg = sum(chunk) / len(chunk)
+            <span class="syn-keyword">print</span>(f<span class="syn-string">"    Steps {i:3d}-{i + len(chunk) - 1:3d}: margin = {avg:.4f}"</span>)
+        <span class="syn-keyword">print</span>()
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">70</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"STEP 5: Beta Sensitivity"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">70</span>)
+    <span class="syn-keyword">print</span>()
+
+    beta_results = beta_sensitivity_analysis(
+        sft_model, PREFERENCE_DATA, betas=[<span class="syn-number">0.01</span>, <span class="syn-number">0.1</span>, <span class="syn-number">0.3</span>, <span class="syn-number">1.0</span>]
+    )
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">70</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"DPO vs RLHF COMPARISON"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">70</span>)
+    <span class="syn-keyword">print</span>()
+    <span class="syn-keyword">print</span>(<span class="syn-string">"  DPO advantages:"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"    - 1 training loop (vs 3 for RLHF)"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"    - 2 models in memory (vs 3-4 for RLHF)"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"    - Supervised learning (vs RL, more stable)"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"    - No reward model to train or maintain"</span>)
+    <span class="syn-keyword">print</span>()
+    <span class="syn-keyword">print</span>(<span class="syn-string">"  RLHF advantages:"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"    - Separate reward model captures complex preferences"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"    - Online learning: generate, rate, retrain"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"    - Better for multi-objective alignment"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"    - Proven at largest scales (GPT-4, Claude)"</span>)
+    <span class="syn-keyword">print</span>()
+    <span class="syn-keyword">print</span>(<span class="syn-string">"  Practical guidance:"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"    - Start with DPO. It's simpler and often sufficient."</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"    - Switch to RLHF if DPO plateaus on your eval metrics."</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"    - Many production systems use both: RLHF first, DPO to refine."</span>)</code></pre><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンは <code>outputs/prompt-alignment-method-selector.md</code> を生成します。ユースケースに適したアラインメント手法（SFT、RLHF、DPO、KTO、ORPO、SimPO）を選ぶのを助けるプロンプトです。データの可用性、計算予算、アラインメントの目標が与えられると、手法とトレーニング計画を推奨します。</p><h2 id="exercises" class="">演習</h2><ol><li>KTO（Kahneman-Tversky Optimization）を実装します。KTO はペアを必要とません。各応答を「良い」または「悪い」とラベル付けするだけです。良い応答の損失は <code>-log(sigmoid(beta * log_ratio))</code>、悪い応答の損失は <code>-log(1 - sigmoid(beta * log_ratio))</code> で、悪い応答の損失には損失回避の係数（通常1.5倍）がかかります。同じデータで学習し（「良い」に選好されたもの、「悪い」に拒否されたものを独立に扱う）、DPO と比較して精度を測ります。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li>長さ正規化DPOを実装する。生の対数確率の代わりに、応答トークン数で割る：<code>normalized_logprob = total_logprob / num_tokens</code>。これにより、モデルがより短い応答（総対数確率がより高い傾向がある）を好むのを防ぐ。正規化あり・なしで暗黙的報酬マージンを比較する。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li>ORPOスタイルの結合損失を構築する。DPO損失に、好ましい応答に対する標準的な次のトークン予測損失を追加する：<code>L = L_sft(preferred) + alpha * L_dpo</code>。alpha の値として0.1、0.5、1.0を試す。結合損失は、SFT項から指示に従い、DPO項からより良い応答を好む、の両方を行うモデルを生成すべきであり、別個のSFT段階の必要性をなくす。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li>反復DPOを実装する。DPOを3エポック実行し、訓練済みモデルから新しい応答を生成し、それらを元の選好応答と新しい選好ペアとして組み合わせ、再度DPOを実行する。この「セルフプレイ」の2ラウンド。ラウンド1とラウンド2の後に選好精度を比較し、反復的な改善が役立つかを見る。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li>異なる参照モデルでDPOを比較する。SFTチェックポイントを参照として使う代わりに、(a) ベースモデル（SFT前）、(b) DPOのエポック1のチェックポイント、(c) ポリシーモデルの指数移動平均を試す。どの参照が最も高い選好精度と最も安定な学習曲線を生むかを報告する。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>DPO</td><td class="col-says">「RL なしの RLHF」</td><td>Direct Preference Optimization：報酬モデルとPPOを迂回し、選好ペア上で言語モデルを直接最適化する教師あり学習アルゴリズム</td></tr><tr><td>暗黙的報酬</td><td class="col-says">「報酬はモデルの中にあります」</td><td>報酬関数は、ポリシーモデルとリファレンスモデルの間の対数確率比で決まります。個別の報酬モデルは不要です</td></tr><tr><td>Beta（DPO）</td><td class="col-says">「温度」</td><td>ポリシーが参照モデルからどれだけ逸脱できるかを制御する -- 小さなbetaは大きな逸脱を許し、大きなbetaはモデルを近くに保つ</td></tr><tr><td>対数確率比（Log-probability ratio）</td><td class="col-says">「モデルの変化量」</td><td><span class="math-inline" data-math="inline">\log \pi(y \mid x) - \log \pi_{\text{ref}}(y \mid x)</span> -- 正の値なら、現行モデルが参照モデルより高い確率を割り当てている</td></tr><tr><td>参照モデル（Reference model）</td><td class="col-says">「凍結されたチェックポイント」</td><td>重みが決して変更されない SFT モデルのコピーです。確率比を計算するアンカーとして機能します</td></tr><tr><td>KTO</td><td class="col-says">「ペアなしDPO」</td><td>Kahneman-Tversky Optimization: ペアワイズな選好ペアを必要とせず、単独の「良い」「悪い」ラベルで動作する</td></tr><tr><td>ORPO</td><td class="col-says">「1ステップのアラインメント」</td><td>Odds Ratio Preference Optimization: SFT とアラインメントを 1 つのトレーニングループに統合し、SFT 損失に選好項を加える</td></tr><tr><td>SimPO</td><td class="col-says">「参照不要」</td><td>Simple Preference Optimization：長さ正規化した平均対数確率を暗黙の報酬として使うことで、参照モデルを排除します</td></tr><tr><td>Alignment tax（アラインメント税）</td><td class="col-says">「モデルを安全にするコスト」</td><td>ベースモデルからアラインメントされたモデルへ移行するために必要な追加の計算、データ、複雑さ。DPO はこれを大幅に軽減します。</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">Rafailov et al., 2023 -- "Direct Preference Optimization: Your Language Model is Secretly a Reward Model"</a> -- アラインメントをRLHFから教師あり学習へと簡素化したDPOの論文</li><li><a href="https://arxiv.org/abs/2310.16944" target="_blank" rel="noopener">Tunstall et al., 2023 -- "Zephyr: Direct Distillation of LM Alignment"</a> -- Zephyr-7B。UltraFeedback への DPO がベンチマークで RLHF に匹敵することを示す</li><li><a href="https://arxiv.org/abs/2402.01306" target="_blank" rel="noopener">Ethayarajh et al., 2024 -- "KTO: Model Alignment as Prospect Theoretic Optimization"</a> -- ペアになった選好データの必要性をなくす</li><li><a href="https://arxiv.org/abs/2403.07691" target="_blank" rel="noopener">Hong et al., 2024 -- "ORPO: Monolithic Preference Optimization without Reference Model"</a> -- SFTとアラインメントを1つのステップで統合</li><li><a href="https://arxiv.org/abs/2405.14734" target="_blank" rel="noopener">Meng et al., 2024 -- "SimPO: Simple Preference Optimization with a Reference-Free Reward"</a> -- 参照モデルを完全に不要にする</li><li><a href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener">Llama 3 Technical Report</a> — RLHF と DPO を組み合わせた Meta のアライメントパイプライン</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">RLHF に対する DPO の主な利点とは何か。</div><button type="button" class="quiz-opt">DPOはより良いモデルを生成します</button><button type="button" class="quiz-opt">DPOはより少ない訓練データを使用します</button><button type="button" class="quiz-opt">DPOは別の報酬モデルやPPOを必要とせず、選好ペアに対して単一のループで直接訓練します</button><button type="button" class="quiz-opt">DPOは選好データなしで動作します</button><div class="quiz-exp">RLHFは報酬モデルを別々に訓練し、その後PPO最適化を実行する必要があります。DPOは両方のステップを単一の訓練目的関数にまとめ、ペア選択データに対して言語モデルを直接最適化します。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">DPO では、参照モデルの役割は何か？</div><button type="button" class="quiz-opt">学習済みモデルが逸脱しすぎないようにするアンカーとして機能し、RLHFのKLペナルティに似ている</button><button type="button" class="quiz-opt">トレーニングデータを生成します</button><button type="button" class="quiz-opt">トークン化（tokenization）を処理します</button><button type="button" class="quiz-opt">モデルの品質を評価します</button><div class="quiz-exp">DPO 損失は、学習された方策と参照方策（通常は SFT モデル）の下での対数確率を比較する。参照方策は方策がどれだけずれるかを制約し、明示的な KL 調整なしに報酬ハッキングを防ぐ。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">DPOのbetaパラメータは何を制御するか？</div><button type="button" class="quiz-opt">バッチサイズ</button><button type="button" class="quiz-opt">学習率</button><button type="button" class="quiz-opt">トレーニングエポック数</button><button type="button" class="quiz-opt">ポリシーは参照モデルにどれくらい強く制約されますか -- betaが高いほど更新はより保守的になります</button><div class="quiz-exp">Betaは暗黙のKLダイバージェンスペナルティをスケールする。Beta=0.1ではモデルは参照から大きく逸脱できる（より良い可能性があるがより危険）。Beta=0.5では近くに保つ（より安全だが学習は少ない）。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">DPOは報酬モデルをどう暗黙的に表現するか？</div><button type="button" class="quiz-opt">しません -- DPOには報酬の概念がありません</button><button type="button" class="quiz-opt">DPO 損失関数は、報酬関数の下での最適方策が方策の対数確率を通して直接表現できることを示して導出できる</button><button type="button" class="quiz-opt">言語モデル内に隠れた報酬モデルを学習する</button><button type="button" class="quiz-opt">DPOは損失関数を報酬として使用します</button><div class="quiz-exp">Rafailovらは、RLHF目的の閉形式解が、リファレンスに対するポリシーの対数確率の関数として報酬を表現することを示しました。DPOはこれを直接最適化し、報酬を暗黙的に学習します。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">それでもRLHFがDPOより好ましくなりうるのはいつか？</div><button type="button" class="quiz-opt">より小さいモデルを訓練するとき</button><button type="button" class="quiz-opt">選好データが少ないとき</button><button type="button" class="quiz-opt">常に。RLHF の方が厳密に優れている</button><button type="button" class="quiz-opt">複数のポリシーを評価するための再利用可能な報酬モデルが必要な場合、またはオンラインでのデータ収集が有益な場合</button><div class="quiz-exp">DPOはオフラインです（固定された選好データ）。RLHFはオンラインでデータを収集でき、報酬モデルが新しい生成をスコアリングして報酬ハッキングのパターンを発見します。独立した報酬モデルは評価やその他のポリシーにも有用です。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/10-llms-from-scratch/07-rlhf/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">RLHF: 報酬モデル + PPO</div></a><a class="pg-next" href="../../../phases/10-llms-from-scratch/09-constitutional-ai-self-improvement/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">憲法的AIと自己改善</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>画像分類｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/04-image-classification/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="画像分類｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/04-image-classification/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="画像分類｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ04 コンピュータビジョン", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/"}, {"@type": "ListItem", "position": 3, "name": "画像分類", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/04-image-classification/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "画像分類", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/04-image-classification/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item active" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><div class="nav-lessons"><a href="../../../phases/04-computer-vision/01-image-fundamentals/index.html">01 画像の基礎 — ピクセル、チャンネル、色空間</a><a href="../../../phases/04-computer-vision/02-convolutions-from-scratch/index.html">02 畳み込みを自分で実装する</a><a href="../../../phases/04-computer-vision/03-cnns-lenet-to-resnet/index.html">03 CNN — LeNetからResNetまで</a><a class="active" href="../../../phases/04-computer-vision/04-image-classification/index.html">04 画像分類</a><a href="../../../phases/04-computer-vision/05-transfer-learning/index.html">05 転移学習とファインチューニング</a><a href="../../../phases/04-computer-vision/06-object-detection-yolo/index.html">06 Object Detection — YOLO from Scratch</a><a href="../../../phases/04-computer-vision/07-semantic-segmentation-unet/index.html">07 セマンティックセグメンテーション — U-Net</a><a href="../../../phases/04-computer-vision/08-instance-segmentation-mask-rcnn/index.html">08 インスタンスセグメンテーション — Mask R-CNN</a><a href="../../../phases/04-computer-vision/09-image-generation-gans/index.html">09 画像生成 — GAN（敵対的生成ネットワーク）</a><a href="../../../phases/04-computer-vision/10-image-generation-diffusion/index.html">10 画像生成 — 拡散モデル</a><a href="../../../phases/04-computer-vision/11-stable-diffusion/index.html">11 Stable Diffusion — アーキテクチャとファインチューニング</a><a href="../../../phases/04-computer-vision/12-video-understanding/index.html">12 ビデオ理解 — 時間的モデリング</a><a href="../../../phases/04-computer-vision/13-3d-vision-nerf/index.html">13 3D Vision — Point Clouds &amp; NeRFs</a><a href="../../../phases/04-computer-vision/14-vision-transformers/index.html">14 Vision Transformers（ViT）</a><a href="../../../phases/04-computer-vision/15-real-time-edge/index.html">15 リアルタイムビジョン — エッジデプロイ</a><a href="../../../phases/04-computer-vision/16-vision-pipeline-capstone/index.html">16 完全なビジョン基盤を構築する — キャプストーン</a><a href="../../../phases/04-computer-vision/17-self-supervised-vision/index.html">17 自己教師あり vision — SimCLR、DINO、MAE</a><a href="../../../phases/04-computer-vision/18-open-vocab-clip/index.html">18 オープンボキャブラリ（Open-vocabulary）視覚 — CLIP</a><a href="../../../phases/04-computer-vision/19-ocr-document-understanding/index.html">19 OCR &amp; Document Understanding</a><a href="../../../phases/04-computer-vision/20-image-retrieval-metric/index.html">20 画像検索とメトリック学習</a><a href="../../../phases/04-computer-vision/21-keypoint-pose/index.html">21 キーポイント検出とポーズ推定（Keypoint Detection &amp; Pose Estimation）</a><a href="../../../phases/04-computer-vision/22-3d-gaussian-splatting/index.html">22 3D Gaussian Splatting from Scratch</a><a href="../../../phases/04-computer-vision/23-diffusion-transformers-rectified-flow/index.html">23 Diffusion Transformerと整流フロー</a><a href="../../../phases/04-computer-vision/24-sam3-open-vocab-segmentation/index.html">24 SAM 3とオープンボキャブラリ分割</a><a href="../../../phases/04-computer-vision/25-vision-language-models/index.html">25 Vision-Language Models — The ViT-MLP-LLM Pattern（Vision-Language Models — ViT-MLP-LLMのパターン）</a><a href="../../../phases/04-computer-vision/26-monocular-depth/index.html">26 単眼深度・幾何推定</a><a href="../../../phases/04-computer-vision/27-multi-object-tracking/index.html">27 マルチオブジェクトトラッキングとビデオメモリ</a><a href="../../../phases/04-computer-vision/28-world-models-video-diffusion/index.html">28 World Models &amp; Video Diffusion（世界モデルとビデオ拡散）</a></div><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/04-computer-vision/index.html">04 コンピュータビジョン</a><span>/</span><span>画像分類</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">画像分類</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 2 レッスン 09 (モデル評価), Phase 3 レッスン 10 (ミニフレームワーク), Phase 4 レッスン 03 (CNN)</span></div>
+</header>
+<article class="content">
+<div class="motto">分類器はピクセルからクラスへの確率分布への関数だ。そのほかはすべて配管だ。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>CIFAR-10に対するエンドツーエンドの画像分類パイプラインを構築する：データセット、拡張、モデル、学習ループ、評価</li><li>各コンポーネント（dataloader、loss、optimizer、scheduler、augmentation）の役割を説明し、そのうちの 1 つを壊すと損失曲線にどのように現れるかを予測する</li><li>ミックスアップ、カットアウト、ラベルスムージングをゼロから実装し、それぞれを追加する価値がある理由を正当化する</li><li>混同行列とクラスごとのprecision/recall（適合率/再現率）表を読み、集約精度を超えたデータセットとモデルの失敗を診断する。</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">実際に提供されるすべての vision タスクは、あるレベルでは画像分類に還元される。検出は領域を分類する。セグメンテーションはピクセルを分類する。検索はクラス重心との類似度でランク付けする。分類を正しく行うこと — データセットのループ、拡張ポリシー、損失、評価 — が、そのフェーズにおける他のあらゆるタスクに転移するスキルである。</p><p>ほとんどの分類バグはモデルの中にはない。パイプラインにある：壊れた正規化、シャッフルされていない学習セット、ラベルを歪める拡張、学習データで汚染された検証分割、エポック30後に静かに発散する学習率。正しい設定なら CIFAR-10 で 93% に達するはずの CNN でも、壊れた設定では 70〜75% にしかならず、損失曲線は全体としてもっともらしく見える。</p><p>このレッスンでは、パイプライン全体を手作業で配線し、すべての部品を確認できるようにします。バグを隠しうる <code>torchvision.datasets</code> のものは使いません。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-classification-pipeline">分類パイプライン</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
+    A["Dataset&lt;br/&gt;(images + labels)"] --&gt; B["Augment&lt;br/&gt;(random transforms)"]
+    B --&gt; C["Normalise&lt;br/&gt;(mean/std)"]
+    C --&gt; D["DataLoader&lt;br/&gt;(batch + shuffle)"]
+    D --&gt; E["Model&lt;br/&gt;(CNN)"]
+    E --&gt; F["Logits&lt;br/&gt;(N, C)"]
+    F --&gt; G["Cross-entropy loss"]
+    F --&gt; H["Argmax&lt;br/&gt;at eval"]
+    G --&gt; I["Backward"]
+    I --&gt; J["Optimizer step"]
+    J --&gt; K["Scheduler step"]
+    K --&gt; E
+
+    style A fill:#dbeafe,stroke:#2563eb
+    style E fill:#fef3c7,stroke:#d97706
+    style G fill:#fecaca,stroke:#dc2626
+    style H fill:#dcfce7,stroke:#16a34a</div></div></div></details><p>このループのすべての行はバグが潜む場所です。交差エントロピーは生のロジットを取り、softmax出力は取らないため、損失の前に<code>model(x).softmax()</code>を置くと、静かに誤った勾配を計算します。データ拡張は入力にのみ適用され、ラベルには適用されません。mixupを除く。<code>optimizer.zero_grad()</code>はステップごとに1回行う必要があり、省略すると勾配が蓄積して、学習率が激しく不安定に見えます。これらのバグはそれぞれ、エラーを投げずに学習曲線を平坦にします。</p><h3 id="cross-entropy-logits-and-softmax">クロスエントロピー、ロジット、softmax（Cross-entropy, logits, and softmax）</h3><p>分類器は画像あたり<code>C</code>個の数値であるロジットを出力する。ソフトマックスを適用すると、確率分布に変換される：</p><div class="math-display" data-math="display">\mathop{\mathrm{softmax}}(z)_i = \frac{\exp(z_i)}{\sum_j \exp(z_j)}</div><p>クロスエントロピーは正解クラスの対数確率の負の値を測る：</p><div class="math-display" data-math="display">\begin{aligned}
+\mathrm{CE}(z, y) &amp;= -\log\left( \mathop{\mathrm{softmax}}(z)_y \right) \\
+&amp;= -z_y + \log\left( \sum_j \exp(z_j) \right)
+\end{aligned}</div><p>右辺の形が数値的に安定な形です（log-sum-exp）。PyTorchの<code>nn.CrossEntropyLoss</code>はsoftmax + NLLを1つのオペレーションで融合し、生のロジットを直接受け取ります。事前に自分でsoftmaxを適用するのは、ほぼ常にバグです。<span class="math-inline" data-math="inline">\log(\mathop{\mathrm{softmax}}(\mathop{\mathrm{softmax}}(z)))</span>を計算することになり、無意味な量になります。</p><h3 id="why-augmentation-works">なぜデータ拡張が効くのか</h3><p>CNNは（重み共有による）翻訳に関する帰納バイアスを持ちますが、クロップ、反転、色ジッター、オクルージョンに対する内在的な不変性は持ちません。それらの不変性を教える唯一の方法は、それらを実際に反映したピクセルを見せることです。トレーニング中のランダムな変換はそれぞれ、「この2枚の画像は同じラベルだ；違いを無視する特徴を学べ」と言う方法です。</p><pre><button class="code-copy" data-code='Original crop:  "dog facing left"
+Flip:           "dog facing right"       &lt;- same label, different pixels
+Rotate(+15):    "dog, slight tilt"
+Colour jitter:  "dog in warmer light"
+RandomErasing:  "dog with patch missing"'>Copy</button><code>Original crop:  <span class="syn-string">"dog facing left"</span>
+Flip:           <span class="syn-string">"dog facing right"</span>       &lt;- same label, different pixels
+Rotate(+<span class="syn-number">15</span>):    <span class="syn-string">"dog, slight tilt"</span>
+Colour jitter:  <span class="syn-string">"dog in warmer light"</span>
+RandomErasing:  <span class="syn-string">"dog with patch missing"</span></code></pre><p>ルール：データ拡張はラベルを保持しなければなりません。数字に対するCutoutや回転は「6」を「9」に変えることがあります。そのデータセットでは、より小さな回転範囲を使い、数字固有の不変性を尊重する拡張を選びます。</p><h3 id="mixup-and-cutmix">Mixupとcutmix</h3><p>通常の拡張変換はピクセルを変換するが、ラベルは one-hot のままにする。<strong>Mixup</strong> と <strong>cutmix</strong> は両方を補間することでこれを破る。</p><pre><button class="code-copy" data-code="Mixup:
+  lambda ~ Beta(a, a)
+  x = lambda * x_i + (1 - lambda) * x_j
+  y = lambda * y_i + (1 - lambda) * y_j
+
+Cutmix:
+  paste a random rectangle of x_j into x_i
+  y = area-weighted mix of y_i and y_j">Copy</button><code>Mixup:
+  lambda ~ Beta(a, a)
+  x = lambda * x_i + (<span class="syn-number">1</span> - lambda) * x_j
+  y = lambda * y_i + (<span class="syn-number">1</span> - lambda) * y_j
+
+Cutmix:
+  paste a random rectangle of x_j into x_i
+  y = area-weighted mix of y_i and y_j</code></pre><p>なぜ役立つのか：モデルはスパイキーなワンホットターゲットを暗記するのをやめ、クラス間の補間を学ぶ。学習損失は上がり、テスト精度は上がる。それはあらゆる分類器にとって最も安価なロバスト性向上だ。</p><h3 id="label-smoothing">ラベルスムージング</h3><p>mixup の親戚です。<!--[0, 0, 1, 0, 0]--> に対して訓練する代わりに、小さな <code>eps</code>（例: 0.1）で <code>[eps/C, eps/C, 1-eps, eps/C, eps/C]</code> に対して訓練します。モデルが不自然にシャープなロジットを生成するのを止め、ほぼコストなしでキャリブレーションを改善します。PyTorch 1.10 以降、<code>nn.CrossEntropyLoss(label_smoothing=0.1)</code> に組み込まれています。</p><h3 id="evaluation-beyond-accuracy">精度を超えた評価</h3><p>集計精度は不均衡を隠す。常に多数派クラスを予測する90-10の二項分類器は90%の得点を得る。実際に何が起こっているかを教えてくれるツール：</p><ul><li><strong>クラス別精度</strong> — クラスごとに 1 つの数値。パフォーマンスの低いカテゴリを直ちに浮き彫りにします。</li><li><strong>混同行列</strong> — <span class="math-inline" data-math="inline">C \times C</span> のグリッドで、行 <span class="math-inline" data-math="inline">i</span> 列 <span class="math-inline" data-math="inline">j</span> = 真のクラス <span class="math-inline" data-math="inline">i</span> がクラス <span class="math-inline" data-math="inline">j</span> と予測された回数。対角が正解で、非対角がモデルが活発に動く場所。</li><li><strong>Top-1 / Top-5</strong> — 正しいクラスがトップ1またはトップ5の予測に含まれるかどうか。ImageNetではTop-5が重要である。「Norwich terrier」と「Norfolk terrier」のようなクラスは本当に曖昧だからだ。</li><li><strong>Calibration (ECE)</strong> — 信頼度 0.8 の予測は 80% の割合で当たっているか？ 近年のネットワークは体系的に過信している。temperature scaling（温度スケーリング）や label smoothing（ラベルスムージング）で修正する。</li></ul><div class="lesson-figure" data-figure="receptive-field"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">receptive-field</span><span class="figure-note">静的ビルドでは対話型フィギュアは省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-a-deterministic-synthetic-dataset">ステップ 1: 決定論的な合成データセット（A deterministic synthetic dataset）</h3><p>CIFAR-10はディスク上に存在する。このレッスンを再現可能で高速にするため、CIFARに似た合成データセットを構築する — モデルが学習すべきクラス固有の構造を持つ32x32のRGB画像だ。まったく同じパイプラインが、実際のCIFAR-10にそのまま変更なく使える。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import numpy as np
+import torch
+from torch.utils.data import Dataset
+
+
+def synthetic_cifar(num_per_class=1000, num_classes=10, seed=0):
+    rng = np.random.default_rng(seed)
+    X = []
+    Y = []
+    for c in range(num_classes):
+        centre = rng.uniform(0, 1, (3,))
+        freq = 2 + c
+        for _ in range(num_per_class):
+            yy, xx = np.meshgrid(np.linspace(0, 1, 32), np.linspace(0, 1, 32), indexing="ij")
+            r = np.sin(xx * freq) * 0.5 + centre[0]
+            g = np.cos(yy * freq) * 0.5 + centre[1]
+            b = (xx + yy) * 0.5 * centre[2]
+            img = np.stack([r, g, b], axis=-1)
+            img += rng.normal(0, 0.08, img.shape)
+            img = np.clip(img, 0, 1)
+            X.append(img.astype(np.float32))
+            Y.append(c)
+    X = np.stack(X)
+    Y = np.array(Y)
+    idx = rng.permutation(len(X))
+    return X[idx], Y[idx]
+
+
+class ArrayDataset(Dataset):
+    def __init__(self, X, Y, transform=None):
+        self.X = X
+        self.Y = Y
+        self.transform = transform
+
+    def __len__(self):
+        return len(self.X)
+
+    def __getitem__(self, i):
+        img = self.X[i]
+        if self.transform is not None:
+            img = self.transform(img)
+        img = torch.from_numpy(img).permute(2, 0, 1)
+        return img, int(self.Y[i])'>Copy</button><code><span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+<span class="syn-keyword">import</span> torch
+<span class="syn-keyword">from</span> torch.utils.data <span class="syn-keyword">import</span> Dataset
+
+
+<span class="syn-keyword">def</span> synthetic_cifar(num_per_class=<span class="syn-number">1000</span>, num_classes=<span class="syn-number">10</span>, seed=<span class="syn-number">0</span>):
+    rng = np.random.default_rng(seed)
+    X = []
+    Y = []
+    <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> range(num_classes):
+        centre = rng.uniform(<span class="syn-number">0</span>, <span class="syn-number">1</span>, (<span class="syn-number">3</span>,))
+        freq = <span class="syn-number">2</span> + c
+        <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(num_per_class):
+            yy, xx = np.meshgrid(np.linspace(<span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">32</span>), np.linspace(<span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">32</span>), indexing=<span class="syn-string">"ij"</span>)
+            r = np.sin(xx * freq) * <span class="syn-number">0.5</span> + centre[<span class="syn-number">0</span>]
+            g = np.cos(yy * freq) * <span class="syn-number">0.5</span> + centre[<span class="syn-number">1</span>]
+            b = (xx + yy) * <span class="syn-number">0.5</span> * centre[<span class="syn-number">2</span>]
+            img = np.stack([r, g, b], axis=-<span class="syn-number">1</span>)
+            img += rng.normal(<span class="syn-number">0</span>, <span class="syn-number">0.08</span>, img.shape)
+            img = np.clip(img, <span class="syn-number">0</span>, <span class="syn-number">1</span>)
+            X.append(img.astype(np.float32))
+            Y.append(c)
+    X = np.stack(X)
+    Y = np.array(Y)
+    idx = rng.permutation(len(X))
+    <span class="syn-keyword">return</span> X[idx], Y[idx]
+
+
+<span class="syn-keyword">class</span> ArrayDataset(Dataset):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, X, Y, transform=<span class="syn-keyword">None</span>):
+        <span class="syn-keyword">self</span>.X = X
+        <span class="syn-keyword">self</span>.Y = Y
+        <span class="syn-keyword">self</span>.transform = transform
+
+    <span class="syn-keyword">def</span> __len__(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">return</span> len(<span class="syn-keyword">self</span>.X)
+
+    <span class="syn-keyword">def</span> __getitem__(<span class="syn-keyword">self</span>, i):
+        img = <span class="syn-keyword">self</span>.X[i]
+        <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.transform <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span>:
+            img = <span class="syn-keyword">self</span>.transform(img)
+        img = torch.from_numpy(img).permute(<span class="syn-number">2</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>)
+        <span class="syn-keyword">return</span> img, int(<span class="syn-keyword">self</span>.Y[i])</code></pre><p>各クラスは独自のカラーパレットと周波数パターン、およびモデルがピクセルを暗記するのではなく信号を学習するように強制するガウスノイズを得る。10 クラス、各 1000 枚の画像、順列済み。</p><h3 id="step-2-normalisation-and-augmentation">ステップ2: 正規化と拡張</h3><p>あらゆるビジョンパイプラインが持つ2つの変換。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def standardize(mean, std):
+    mean = np.array(mean, dtype=np.float32)
+    std = np.array(std, dtype=np.float32)
+    def _fn(img):
+        return (img - mean) / std
+    return _fn
+
+
+def random_hflip(p=0.5):
+    def _fn(img):
+        if np.random.random() &lt; p:
+            return img[:, ::-1, :].copy()
+        return img
+    return _fn
+
+
+def random_crop(pad=4):
+    def _fn(img):
+        h, w = img.shape[:2]
+        padded = np.pad(img, ((pad, pad), (pad, pad), (0, 0)), mode="reflect")
+        y = np.random.randint(0, 2 * pad)
+        x = np.random.randint(0, 2 * pad)
+        return padded[y:y + h, x:x + w, :]
+    return _fn
+
+
+def compose(*fns):
+    def _fn(img):
+        for fn in fns:
+            img = fn(img)
+        return img
+    return _fn'>Copy</button><code><span class="syn-keyword">def</span> standardize(mean, std):
+    mean = np.array(mean, dtype=np.float32)
+    std = np.array(std, dtype=np.float32)
+    <span class="syn-keyword">def</span> _fn(img):
+        <span class="syn-keyword">return</span> (img - mean) / std
+    <span class="syn-keyword">return</span> _fn
+
+
+<span class="syn-keyword">def</span> random_hflip(p=<span class="syn-number">0.5</span>):
+    <span class="syn-keyword">def</span> _fn(img):
+        <span class="syn-keyword">if</span> np.random.random() &lt; p:
+            <span class="syn-keyword">return</span> img[:, ::-<span class="syn-number">1</span>, :].copy()
+        <span class="syn-keyword">return</span> img
+    <span class="syn-keyword">return</span> _fn
+
+
+<span class="syn-keyword">def</span> random_crop(pad=<span class="syn-number">4</span>):
+    <span class="syn-keyword">def</span> _fn(img):
+        h, w = img.shape[:<span class="syn-number">2</span>]
+        padded = np.pad(img, ((pad, pad), (pad, pad), (<span class="syn-number">0</span>, <span class="syn-number">0</span>)), mode=<span class="syn-string">"reflect"</span>)
+        y = np.random.randint(<span class="syn-number">0</span>, <span class="syn-number">2</span> * pad)
+        x = np.random.randint(<span class="syn-number">0</span>, <span class="syn-number">2</span> * pad)
+        <span class="syn-keyword">return</span> padded[y:y + h, x:x + w, :]
+    <span class="syn-keyword">return</span> _fn
+
+
+<span class="syn-keyword">def</span> compose(*fns):
+    <span class="syn-keyword">def</span> _fn(img):
+        <span class="syn-keyword">for</span> fn <span class="syn-keyword">in</span> fns:
+            img = fn(img)
+        <span class="syn-keyword">return</span> img
+    <span class="syn-keyword">return</span> _fn</code></pre><p>クロップの前にゼロパディングではなくリフレクション・パディングを行う。黒いボーダーは、モデルが役に立たない形で無視することを学習してしまうシグナルだからだ。</p><h3 id="step-3-mixup">ステップ3：Mixup</h3><p>訓練ステップ内で2枚の画像と2つのラベルを混合する。バッチ変換として実装され、フォワードパスの隣にあり、データセットの内部にはない。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def mixup_batch(x, y, num_classes, alpha=0.2):
+    if alpha &lt;= 0:
+        return x, torch.nn.functional.one_hot(y, num_classes).float()
+    lam = float(np.random.beta(alpha, alpha))
+    idx = torch.randperm(x.size(0), device=x.device)
+    x_mixed = lam * x + (1 - lam) * x[idx]
+    y_onehot = torch.nn.functional.one_hot(y, num_classes).float()
+    y_mixed = lam * y_onehot + (1 - lam) * y_onehot[idx]
+    return x_mixed, y_mixed
+
+
+def soft_cross_entropy(logits, soft_targets):
+    log_probs = torch.log_softmax(logits, dim=-1)
+    return -(soft_targets * log_probs).sum(dim=-1).mean()">Copy</button><code><span class="syn-keyword">def</span> mixup_batch(x, y, num_classes, alpha=<span class="syn-number">0.2</span>):
+    <span class="syn-keyword">if</span> alpha &lt;= <span class="syn-number">0</span>:
+        <span class="syn-keyword">return</span> x, torch.nn.functional.one_hot(y, num_classes).float()
+    lam = float(np.random.beta(alpha, alpha))
+    idx = torch.randperm(x.size(<span class="syn-number">0</span>), device=x.device)
+    x_mixed = lam * x + (<span class="syn-number">1</span> - lam) * x[idx]
+    y_onehot = torch.nn.functional.one_hot(y, num_classes).float()
+    y_mixed = lam * y_onehot + (<span class="syn-number">1</span> - lam) * y_onehot[idx]
+    <span class="syn-keyword">return</span> x_mixed, y_mixed
+
+
+<span class="syn-keyword">def</span> soft_cross_entropy(logits, soft_targets):
+    log_probs = torch.log_softmax(logits, dim=-<span class="syn-number">1</span>)
+    <span class="syn-keyword">return</span> -(soft_targets * log_probs).sum(dim=-<span class="syn-number">1</span>).mean()</code></pre><p><code>soft_cross_entropy</code> はソフトラベル分布に対する交差エントロピーである。ターゲットがちょうど one-hot の場合、通常の one-hot ケースに簡約される。</p><h3 id="step-4-the-training-loop">ステップ4: 学習ループ</h3><p>完全なレシピ: データを1回パスし、バッチごとに勾配を1回、スケジューラをエポックごとに1回ステップします。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch
+import torch.nn as nn
+from torch.utils.data import DataLoader
+from torch.optim import SGD
+from torch.optim.lr_scheduler import CosineAnnealingLR
+
+def train_one_epoch(model, loader, optimizer, device, num_classes, use_mixup=True):
+    model.train()
+    total, correct, loss_sum = 0, 0, 0.0
+    for x, y in loader:
+        x, y = x.to(device), y.to(device)
+        if use_mixup:
+            x_m, y_soft = mixup_batch(x, y, num_classes)
+            logits = model(x_m)
+            loss = soft_cross_entropy(logits, y_soft)
+        else:
+            logits = model(x)
+            loss = nn.functional.cross_entropy(logits, y, label_smoothing=0.1)
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+        loss_sum += loss.item() * x.size(0)
+        total += x.size(0)
+        # Training accuracy vs the un-mixed labels `y` is only an approximation
+        # when mixup is on (the model saw soft targets, not y). Treat it as a
+        # rough progress signal; rely on val accuracy for real performance.
+        with torch.no_grad():
+            pred = logits.argmax(dim=-1)
+            correct += (pred == y).sum().item()
+    return loss_sum / total, correct / total
+
+
+@torch.no_grad()
+def evaluate(model, loader, device, num_classes):
+    model.eval()
+    total, correct = 0, 0
+    loss_sum = 0.0
+    cm = torch.zeros(num_classes, num_classes, dtype=torch.long)
+    for x, y in loader:
+        x, y = x.to(device), y.to(device)
+        logits = model(x)
+        loss = nn.functional.cross_entropy(logits, y)
+        pred = logits.argmax(dim=-1)
+        for t, p in zip(y.cpu(), pred.cpu()):
+            cm[t, p] += 1
+        loss_sum += loss.item() * x.size(0)
+        total += x.size(0)
+        correct += (pred == y).sum().item()
+    return loss_sum / total, correct / total, cm">Copy</button><code><span class="syn-keyword">import</span> torch
+<span class="syn-keyword">import</span> torch.nn <span class="syn-keyword">as</span> nn
+<span class="syn-keyword">from</span> torch.utils.data <span class="syn-keyword">import</span> DataLoader
+<span class="syn-keyword">from</span> torch.optim <span class="syn-keyword">import</span> SGD
+<span class="syn-keyword">from</span> torch.optim.lr_scheduler <span class="syn-keyword">import</span> CosineAnnealingLR
+
+<span class="syn-keyword">def</span> train_one_epoch(model, loader, optimizer, device, num_classes, use_mixup=<span class="syn-keyword">True</span>):
+    model.train()
+    total, correct, loss_sum = <span class="syn-number">0</span>, <span class="syn-number">0</span>, <span class="syn-number">0.0</span>
+    <span class="syn-keyword">for</span> x, y <span class="syn-keyword">in</span> loader:
+        x, y = x.to(device), y.to(device)
+        <span class="syn-keyword">if</span> use_mixup:
+            x_m, y_soft = mixup_batch(x, y, num_classes)
+            logits = model(x_m)
+            loss = soft_cross_entropy(logits, y_soft)
+        <span class="syn-keyword">else</span>:
+            logits = model(x)
+            loss = nn.functional.cross_entropy(logits, y, label_smoothing=<span class="syn-number">0.1</span>)
+        optimizer.zero_grad()
+        loss.backward()
+        optimizer.step()
+        loss_sum += loss.item() * x.size(<span class="syn-number">0</span>)
+        total += x.size(<span class="syn-number">0</span>)
+        <span class="syn-comment"># Training accuracy vs the un-mixed labels `y` is only an approximation</span>
+        <span class="syn-comment"># when mixup is on (the model saw soft targets, not y). Treat it as a</span>
+        <span class="syn-comment"># rough progress signal; rely on val accuracy for real performance.</span>
+        <span class="syn-keyword">with</span> torch.no_grad():
+            pred = logits.argmax(dim=-<span class="syn-number">1</span>)
+            correct += (pred == y).sum().item()
+    <span class="syn-keyword">return</span> loss_sum / total, correct / total
+
+
+@torch.no_grad()
+<span class="syn-keyword">def</span> evaluate(model, loader, device, num_classes):
+    model.eval()
+    total, correct = <span class="syn-number">0</span>, <span class="syn-number">0</span>
+    loss_sum = <span class="syn-number">0.0</span>
+    cm = torch.zeros(num_classes, num_classes, dtype=torch.long)
+    <span class="syn-keyword">for</span> x, y <span class="syn-keyword">in</span> loader:
+        x, y = x.to(device), y.to(device)
+        logits = model(x)
+        loss = nn.functional.cross_entropy(logits, y)
+        pred = logits.argmax(dim=-<span class="syn-number">1</span>)
+        <span class="syn-keyword">for</span> t, p <span class="syn-keyword">in</span> zip(y.cpu(), pred.cpu()):
+            cm[t, p] += <span class="syn-number">1</span>
+        loss_sum += loss.item() * x.size(<span class="syn-number">0</span>)
+        total += x.size(<span class="syn-number">0</span>)
+        correct += (pred == y).sum().item()
+    <span class="syn-keyword">return</span> loss_sum / total, correct / total, cm</code></pre><p>学習ループを書くたびに確認する5つの不変条件：</p><ol><li>訓練前の <code>model.train()</code>、評価前の <code>model.eval()</code> — ドロップアウトとバッチノルムの動作を切り替えます。</li><li><code>.backward()</code> の前に <code>.zero_grad()</code> を実行する。</li><li><code>.item()</code> を指標の蓄積に使うことで、計算グラフを保持するものをなくす。</li><li>評価中の <code>@torch.no_grad()</code> — メモリと時間を節約し、微妙な事故を防ぐ。</li><li>ソフトマックスではなく生のロジットに対する Argmax — 同じ結果で、演算が1つ少ない。</li></ol><h3 id="step-5-put-it-together">ステップ5：まとめる</h3><p>前回のレッスンにある <code>TinyResNet</code> を使用し、数エポック学習し、評価する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="from main import synthetic_cifar, ArrayDataset
+from main import standardize, random_hflip, random_crop, compose
+from main import mixup_batch, soft_cross_entropy
+from main import train_one_epoch, evaluate
+# TinyResNet comes from the previous lesson (03-cnns-lenet-to-resnet).
+# Adjust the import path to wherever you stored the previous lesson's code.
+from cnns_lenet_to_resnet import TinyResNet  # example placeholder
+
+X, Y = synthetic_cifar(num_per_class=500)
+split = int(0.9 * len(X))
+X_train, Y_train = X[:split], Y[:split]
+X_val, Y_val = X[split:], Y[split:]
+
+mean = [0.5, 0.5, 0.5]
+std = [0.25, 0.25, 0.25]
+train_tf = compose(random_hflip(), random_crop(pad=4), standardize(mean, std))
+eval_tf = standardize(mean, std)
+
+train_ds = ArrayDataset(X_train, Y_train, transform=train_tf)
+val_ds = ArrayDataset(X_val, Y_val, transform=eval_tf)
+
+train_loader = DataLoader(train_ds, batch_size=128, shuffle=True, num_workers=0)
+val_loader = DataLoader(val_ds, batch_size=256, shuffle=False, num_workers=0)
+
+device = &quot;cuda&quot; if torch.cuda.is_available() else &quot;cpu&quot;
+model = TinyResNet(num_classes=10).to(device)
+optimizer = SGD(model.parameters(), lr=0.1, momentum=0.9, weight_decay=5e-4, nesterov=True)
+scheduler = CosineAnnealingLR(optimizer, T_max=10)
+
+for epoch in range(10):
+    tr_loss, tr_acc = train_one_epoch(model, train_loader, optimizer, device, 10, use_mixup=True)
+    va_loss, va_acc, _ = evaluate(model, val_loader, device, 10)
+    scheduler.step()
+    print(f&quot;epoch {epoch:2d}  lr {scheduler.get_last_lr()[0]:.4f}  &quot;
+          f&quot;train {tr_loss:.3f}/{tr_acc:.3f}  val {va_loss:.3f}/{va_acc:.3f}&quot;)">Copy</button><code><span class="syn-keyword">from</span> main <span class="syn-keyword">import</span> synthetic_cifar, ArrayDataset
+<span class="syn-keyword">from</span> main <span class="syn-keyword">import</span> standardize, random_hflip, random_crop, compose
+<span class="syn-keyword">from</span> main <span class="syn-keyword">import</span> mixup_batch, soft_cross_entropy
+<span class="syn-keyword">from</span> main <span class="syn-keyword">import</span> train_one_epoch, evaluate
+<span class="syn-comment"># TinyResNet comes from the previous lesson (03-cnns-lenet-to-resnet).</span>
+<span class="syn-comment"># Adjust the import path to wherever you stored the previous lesson's code.</span>
+<span class="syn-keyword">from</span> cnns_lenet_to_resnet <span class="syn-keyword">import</span> TinyResNet  <span class="syn-comment"># example placeholder</span>
+
+X, Y = synthetic_cifar(num_per_class=<span class="syn-number">500</span>)
+split = int(<span class="syn-number">0.9</span> * len(X))
+X_train, Y_train = X[:split], Y[:split]
+X_val, Y_val = X[split:], Y[split:]
+
+mean = [<span class="syn-number">0.5</span>, <span class="syn-number">0.5</span>, <span class="syn-number">0.5</span>]
+std = [<span class="syn-number">0.25</span>, <span class="syn-number">0.25</span>, <span class="syn-number">0.25</span>]
+train_tf = compose(random_hflip(), random_crop(pad=<span class="syn-number">4</span>), standardize(mean, std))
+eval_tf = standardize(mean, std)
+
+train_ds = ArrayDataset(X_train, Y_train, transform=train_tf)
+val_ds = ArrayDataset(X_val, Y_val, transform=eval_tf)
+
+train_loader = DataLoader(train_ds, batch_size=<span class="syn-number">128</span>, shuffle=<span class="syn-keyword">True</span>, num_workers=<span class="syn-number">0</span>)
+val_loader = DataLoader(val_ds, batch_size=<span class="syn-number">256</span>, shuffle=<span class="syn-keyword">False</span>, num_workers=<span class="syn-number">0</span>)
+
+device = <span class="syn-string">"cuda"</span> <span class="syn-keyword">if</span> torch.cuda.is_available() <span class="syn-keyword">else</span> <span class="syn-string">"cpu"</span>
+model = TinyResNet(num_classes=<span class="syn-number">10</span>).to(device)
+optimizer = SGD(model.parameters(), lr=<span class="syn-number">0.1</span>, momentum=<span class="syn-number">0.9</span>, weight_decay=5e-<span class="syn-number">4</span>, nesterov=<span class="syn-keyword">True</span>)
+scheduler = CosineAnnealingLR(optimizer, T_max=<span class="syn-number">10</span>)
+
+<span class="syn-keyword">for</span> epoch <span class="syn-keyword">in</span> range(<span class="syn-number">10</span>):
+    tr_loss, tr_acc = train_one_epoch(model, train_loader, optimizer, device, <span class="syn-number">10</span>, use_mixup=<span class="syn-keyword">True</span>)
+    va_loss, va_acc, _ = evaluate(model, val_loader, device, <span class="syn-number">10</span>)
+    scheduler.step()
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"epoch {epoch:2d}  lr {scheduler.get_last_lr()[0]:.4f}  "</span>
+          f<span class="syn-string">"train {tr_loss:.3f}/{tr_acc:.3f}  val {va_loss:.3f}/{va_acc:.3f}"</span>)</code></pre><p>合成データセットでは、これは 5 エポック以内にほぼ完璧な検証精度に達します。それがポイントです。パイプラインは正しく、モデルは学習可能なものを学習できます。データセットを実際の CIFAR-10 に置き換えても、同じループは変更なしで約 90% まで学習します。</p><h3 id="step-6-read-the-confusion-matrix">ステップ6：混同行列を読む</h3><p>精度だけでは、モデルがどこで失敗しているかを決して示さない。それは混同行列が示す。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def print_confusion(cm, labels=None):
+    c = cm.shape[0]
+    labels = labels or [str(i) for i in range(c)]
+    print(f&quot;{'':&gt;6}&quot; + &quot;&quot;.join(f&quot;{l:&gt;5}&quot; for l in labels))
+    for i in range(c):
+        row = cm[i].tolist()
+        print(f&quot;{labels[i]:&gt;6}&quot; + &quot;&quot;.join(f&quot;{v:&gt;5}&quot; for v in row))
+    print()
+    tp = cm.diag().float()
+    fp = cm.sum(dim=0).float() - tp
+    fn = cm.sum(dim=1).float() - tp
+    prec = tp / (tp + fp).clamp_min(1)
+    rec = tp / (tp + fn).clamp_min(1)
+    f1 = 2 * prec * rec / (prec + rec).clamp_min(1e-9)
+    for i in range(c):
+        print(f&quot;{labels[i]:&gt;6}  prec {prec[i]:.3f}  rec {rec[i]:.3f}  f1 {f1[i]:.3f}&quot;)
+
+_, _, cm = evaluate(model, val_loader, device, 10)
+print_confusion(cm)">Copy</button><code><span class="syn-keyword">def</span> print_confusion(cm, labels=<span class="syn-keyword">None</span>):
+    c = cm.shape[<span class="syn-number">0</span>]
+    labels = labels <span class="syn-keyword">or</span> [str(i) <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(c)]
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"{'':&gt;6}"</span> + <span class="syn-string">""</span>.join(f<span class="syn-string">"{l:&gt;5}"</span> <span class="syn-keyword">for</span> l <span class="syn-keyword">in</span> labels))
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(c):
+        row = cm[i].tolist()
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"{labels[i]:&gt;6}"</span> + <span class="syn-string">""</span>.join(f<span class="syn-string">"{v:&gt;5}"</span> <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> row))
+    <span class="syn-keyword">print</span>()
+    tp = cm.diag().float()
+    fp = cm.sum(dim=<span class="syn-number">0</span>).float() - tp
+    fn = cm.sum(dim=<span class="syn-number">1</span>).float() - tp
+    prec = tp / (tp + fp).clamp_min(<span class="syn-number">1</span>)
+    rec = tp / (tp + fn).clamp_min(<span class="syn-number">1</span>)
+    f1 = <span class="syn-number">2</span> * prec * rec / (prec + rec).clamp_min(1e-<span class="syn-number">9</span>)
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(c):
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"{labels[i]:&gt;6}  prec {prec[i]:.3f}  rec {rec[i]:.3f}  f1 {f1[i]:.3f}"</span>)
+
+_, _, cm = evaluate(model, val_loader, device, <span class="syn-number">10</span>)
+print_confusion(cm)</code></pre><p>行は真のクラス、列は予測である。クラス3とクラス5の間の非対角カウントのクラスタは、モデルがその2つを混同しており、狙ったデータ収集やクラス固有の拡張の出発点を与えていることを意味する。</p><h2 id="use-it" class=" section-use">It を使う</h2><p><code>torchvision</code> は上記すべてをイディオマティックなコンポーネントにまとめる。実際の CIFAR-10 では、フルパイプラインは 4 行に学習ループを足したものになる。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from torchvision.datasets import CIFAR10
+from torchvision.transforms import Compose, RandomCrop, RandomHorizontalFlip, ToTensor, Normalize
+
+mean = (0.4914, 0.4822, 0.4465)
+std = (0.2470, 0.2435, 0.2616)
+train_tf = Compose([
+    RandomCrop(32, padding=4, padding_mode="reflect"),
+    RandomHorizontalFlip(),
+    ToTensor(),
+    Normalize(mean, std),
+])
+eval_tf = Compose([ToTensor(), Normalize(mean, std)])
+
+train_ds = CIFAR10(root="./data", train=True,  download=True, transform=train_tf)
+val_ds   = CIFAR10(root="./data", train=False, download=True, transform=eval_tf)'>Copy</button><code><span class="syn-keyword">from</span> torchvision.datasets <span class="syn-keyword">import</span> CIFAR10
+<span class="syn-keyword">from</span> torchvision.transforms <span class="syn-keyword">import</span> Compose, RandomCrop, RandomHorizontalFlip, ToTensor, Normalize
+
+mean = (<span class="syn-number">0.4914</span>, <span class="syn-number">0.4822</span>, <span class="syn-number">0.4465</span>)
+std = (<span class="syn-number">0.2470</span>, <span class="syn-number">0.2435</span>, <span class="syn-number">0.2616</span>)
+train_tf = Compose([
+    RandomCrop(<span class="syn-number">32</span>, padding=<span class="syn-number">4</span>, padding_mode=<span class="syn-string">"reflect"</span>),
+    RandomHorizontalFlip(),
+    ToTensor(),
+    Normalize(mean, std),
+])
+eval_tf = Compose([ToTensor(), Normalize(mean, std)])
+
+train_ds = CIFAR10(root=<span class="syn-string">"./data"</span>, train=<span class="syn-keyword">True</span>,  download=<span class="syn-keyword">True</span>, transform=train_tf)
+val_ds   = CIFAR10(root=<span class="syn-string">"./data"</span>, train=<span class="syn-keyword">False</span>, download=<span class="syn-keyword">True</span>, transform=eval_tf)</code></pre><p>2つのことに注意：mean/std は <strong>dataset-specific</strong> であり、ImageNet ではなく CIFAR-10 の訓練セットで計算されている。また reflect pad はコミュニティのデフォルトのクロップ方針である。ここに ImageNet の統計をコピーすると、誰かがモデルをプロファイルするまで気づかれない約1%の精度漏れになる。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/prompt-classifier-pipeline-auditor.md</code> — 上記の5つの不変条件について学習スクリプトを監査し、最初の違反を表面化させるプロンプトです。</li><li><code>outputs/skill-classification-diagnostics.md</code> — 混同行列とクラス名のリストが与えられると、クラスごとの失敗を要約し、最も影響の大きい単一の修正を提案するスキル。</li></ul><h2 id="exercises" class="">演習</h2><ol><li><strong>(Easy)</strong> 合成データセットで mixup あり／なしの同じモデルを 5 エポック学習する。両方の訓練損失と検証損失をプロットする。mixup ありの訓練損失がより高いのに、検証精度が同等かより良い理由を説明する。</li><li><strong>(中)</strong> Cutout を実装する（各学習画像のランダムな 8x8 平方をゼロにする）。拡張なし、hflip+crop、hflip+crop+cutout、hflip+crop+mixup とのアブレーションを実行する。それぞれで検証精度を報告する。</li><li><strong>(難)</strong> CIFAR-100 のパイプライン（100 クラス、同じ入力サイズ）を構築し、ResNet-34 の学習を公表された精度の 1% 以内まで再現する。追加課題：学習率 3 通りと weight decay 2 通りをスイープし、ローカル CSV にログし、最終的な confusion-matrix-top-confusions テーブルを生成する。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>ロジット（Logits）</td><td class="col-says">「生の出力」</td><td>画像あたりのC個の数値からなるsoftmax前のベクトル。交差エントロピーはこれを期待し、softmax後の値は期待しない</td></tr><tr><td>クロスエントロピー</td><td class="col-says">「損失」</td><td>正しいクラスの負の対数確率；log-softmaxとNLLを1つの安定した演算で組み合わせる</td></tr><tr><td>DataLoader</td><td class="col-says">「バッチャー」</td><td>シャッフル、バッチ処理、（任意の）マルチワーカー読み込みを備えたデータセットをラップする；訓練バグの半分の原因にされる</td></tr><tr><td>拡張</td><td class="col-says">「ランダム変換」</td><td>学習時にラベルを保存する任意のピクセル単位の変換。CNNが本来持たない不変性を教える。</td></tr><tr><td>Mixup / Cutmix</td><td class="col-says">「Mix two images（2つの画像を混ぜる）」</td><td>入力とラベルの両方を混ぜることで、分類器が硬い境界ではなく滑らかな補間を学習できるようにする</td></tr><tr><td>ラベルスムージング</td><td class="col-says">「よりソフトなターゲット」</td><td>ワンホットを(1-eps, eps/(C-1), ...)に置き換えます。較正が改善し、精度がわずかに向上します</td></tr><tr><td>Top-k精度</td><td class="col-says">「Top-5」</td><td>正しいクラスは、確率の高い予測の上位k個に含まれます。本質的に曖昧なクラスを持つデータセットで使用されます</td></tr><tr><td>混同行列</td><td class="col-says">「エラーはどこに存在するか」</td><td>C×Cの表で、項目(i, j)は真のクラスiの画像がjとして予測された数を数える。対角は正解を、非対角は修正すべきものを示す</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://cs231n.github.io/neural-networks-3/" target="_blank" rel="noopener">CS231n: ニューラルネットワークの訓練</a> — 1ページで訓練パイプラインを最も明快に解説した内容</li><li><a href="https://arxiv.org/abs/1812.01187" target="_blank" rel="noopener">Bag of Tricks for Image Classification (He et al., 2019)</a> — 個々の小さな工夫を組み合わせることでImageNet上のResNetの精度が3〜4%向上する</li><li><a href="https://arxiv.org/abs/1710.09412" target="_blank" rel="noopener">mixup: Beyond Empirical Risk Minimization (Zhang et al., 2017)</a> — 元のmixupの論文。理論3ページ分と説得力のある実験</li><li><a href="https://arxiv.org/abs/1706.04599" target="_blank" rel="noopener">Why temperature scaling matters (Guo et al., 2017)</a> — 現代のネットワークが校正不良であることを証明し、スカラー1つのパラメータで修正した論文</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">モデルがshape (N, C)の生ロジットを出力します。`loss = cross_entropy(softmax(logits), y)` と書きます。何が間違っていますか？</div><button type="button" class="quiz-opt">cross_entropy は内部で softmax を再適用するため、softmax(softmax(logits)) を計算することになり、ほぼ一様な確率と無意味な勾配が生じる</button><button type="button" class="quiz-opt">なし——それが正しいAPIです</button><button type="button" class="quiz-opt">cross_entropy は形状に関する ValueError を発生させる</button><button type="button" class="quiz-opt">精度はちょうど1/C低下します</button><div class="quiz-exp">PyTorch の cross_entropy は生のロジットを期待します。log_softmax と NLL を内部で融合して数値的安定性を確保しています。先に softmax を適用すると softmax(softmax(x)) になり、ロジットが一様分布に圧縮されて勾配がほぼゼロになります。トレーニング損失は数ステップはもっともらしく見えてから停滞します。常に生のロジットを渡してください。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">10クラス分類器を評価して精度92%を得ました。クラス0には9,000例、クラス1〜9は合計1,000例（各約111例、合計10,000例）です。ヘッドラインの数値は何を隠していますか？</div><button type="button" class="quiz-opt">モデルはすべての入力でクラス 0 を予測していても 90%（9000/10000）のスコアが出る可能性があります。残りの 2% は他のどのクラスからも来てもかまいません。クラスごとの適合率/再現率は、実際に何が起きているかを教えてくれます</button><button type="button" class="quiz-opt">なし——精度は精度です</button><button type="button" class="quiz-opt">モデルは明らかに過学習しています</button><button type="button" class="quiz-opt">検証損失が誤っています</button><div class="quiz-exp">9000/1000の分割（10,000例で90/10の不均衡）では、常に多数クラスを予測すると9000/10000 = 90%の精度になります。92%という数値は、少数派クラス9つがそれぞれ約20%の精度である可能性を隠すことがあります。クラスごとのprecision、recall、F1、および混同行列がこれを明らかにする診断であり、集約精度だけでは分類器の出荷を正当化できないのはそのためです。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">Mixup は one-hot ラベルを lambda * y_i + (1-lambda) * y_j のような補間されたソフトターゲットに置き換える。なぜこれは汎化に役立つのか？</div><button type="button" class="quiz-opt">実効バッチサイズを2倍にします</button><button type="button" class="quiz-opt">訓練損失がゼロになることを保証します</button><button type="button" class="quiz-opt">それがより大きな学習率で学習できるようにします</button><button type="button" class="quiz-opt">モデルはクラス間で硬い one-hot ターゲットを記憶するのではなく、滑らかな予測を生成するよう強制されており、これによりキャリブレーションとテスト精度の両方が改善します</button><div class="quiz-exp">硬いone-hotターゲットに対する訓練は、各訓練点でロジットをいくらでも鋭くすることを促し、キャリブレーションを悪化させ、過学習を招きます。Mixupによる入力とラベルの凸結合は、分類器に訓練点間の滑らかな振る舞いを強制する。これは自然画像のクラスにとって妥当な事前分布であり、追加データなしでテスト精度を一貫して向上させます。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">CIFAR-10で `RandomCrop(32, padding=4, padding_mode=&#x27;zeros&#x27;)` を `padding_mode=&#x27;reflect&#x27;` に替えます。ここでreflectが優れているのはなぜですか？</div><button type="button" class="quiz-opt">Zeroパディングはモデルが依存するよう学習する硬い黒い枠を作ります。reflectパディングはエッジピクセルを鏡写しにするので、拡張されたクロップは自然な写真のように見えます</button><button type="button" class="quiz-opt">バッチ正規化ではリフレクトパッドが必要</button><button type="button" class="quiz-opt">Reflect pad は出力サイズを変える</button><button type="button" class="quiz-opt">Reflect pad はより高速</button><div class="quiz-exp">Zeroパディングのクロップには、クロップ位置についての情報を特徴に漏らす黒い枠がはっきりと見えます。ネットワークはコーナーを見て、拡張を暗黙的に打ち消すことを学習できます。Reflectパディングは実際のコンテンツを鏡写しにするので、どのクロップも自然な画像に見え、ネットワークが拡張でズルをすることはできません。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">分類器を訓練したところ、混同行列でほとんどのエラーがクラス3からクラス5への予測、およびクラス5からクラス3への予測です。最も影響の大きい次のステップは何ですか？</div><button type="button" class="quiz-opt">バッチサイズを増やす</button><button type="button" class="quiz-opt">SGDからAdamに切り替える</button><button type="button" class="quiz-opt">モデルを混乱させるクラス3とクラス5の画像のサンプルを確認する。2つのクラスは本質的に曖昧であるか、ラベルが誤っているか、ターゲットを絞ったデータ拡張や再ラベル付けした訓練セットが必要なほど視覚的に似ている可能性がある。</button><button type="button" class="quiz-opt">すべてのクラスで均等にトレーニングデータを増やす</button><div class="quiz-exp">混同行列が1つの非対角ペアに集中しているなら、失敗モードは特定的です。正しい対応は、その画像を確認することです。しばしばラベル付け誤りのデータ、ほぼ重複したクラス、またはモデルが学習していない単純な不変性が見つかります。失敗がこのように局所的であるとき、包括的な変更（データ増強、新しい最適化器）はほとんど役に立ちません。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/04-computer-vision/03-cnns-lenet-to-resnet/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">CNN — LeNetからResNetまで</div></a><a class="pg-next" href="../../../phases/04-computer-vision/05-transfer-learning/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">転移学習とファインチューニング</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

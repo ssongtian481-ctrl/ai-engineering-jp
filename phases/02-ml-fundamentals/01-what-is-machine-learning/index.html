@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Is Machine Learning｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/01-what-is-machine-learning/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="What Is Machine Learning｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/01-what-is-machine-learning/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="What Is Machine Learning｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ02 機械学習の基礎", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/"}, {"@type": "ListItem", "position": 3, "name": "What Is Machine Learning", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/01-what-is-machine-learning/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "What Is Machine Learning", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/01-what-is-machine-learning/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item active" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><div class="nav-lessons"><a class="active" href="../../../phases/02-ml-fundamentals/01-what-is-machine-learning/index.html">01 What Is Machine Learning</a><a href="../../../phases/02-ml-fundamentals/02-linear-regression/index.html">02 線形回帰</a><a href="../../../phases/02-ml-fundamentals/03-logistic-regression/index.html">03 ロジスティック回帰（Logistic Regression）</a><a href="../../../phases/02-ml-fundamentals/04-decision-trees/index.html">04 決定木とランダムフォレスト</a><a href="../../../phases/02-ml-fundamentals/05-support-vector-machines/index.html">05 サポートベクターマシン</a><a href="../../../phases/02-ml-fundamentals/06-knn-and-distances/index.html">06 K近傍法と距離</a><a href="../../../phases/02-ml-fundamentals/07-unsupervised-learning/index.html">07 教師なし学習</a><a href="../../../phases/02-ml-fundamentals/08-feature-engineering/index.html">08 特徴エンジニアリングと選択</a><a href="../../../phases/02-ml-fundamentals/09-model-evaluation/index.html">09 モデル評価</a><a href="../../../phases/02-ml-fundamentals/10-bias-variance/index.html">10 バイアス・分散トレードオフ</a><a href="../../../phases/02-ml-fundamentals/11-ensemble-methods/index.html">11 アンサンブル手法</a><a href="../../../phases/02-ml-fundamentals/12-hyperparameter-tuning/index.html">12 ハイパーパラメータのチューニング</a><a href="../../../phases/02-ml-fundamentals/13-ml-pipelines/index.html">13 ML Pipelines</a><a href="../../../phases/02-ml-fundamentals/14-naive-bayes/index.html">14 ナイーブベイズ</a><a href="../../../phases/02-ml-fundamentals/15-time-series/index.html">15 時系列の基礎</a><a href="../../../phases/02-ml-fundamentals/16-anomaly-detection/index.html">16 異常検出</a><a href="../../../phases/02-ml-fundamentals/17-imbalanced-data/index.html">17 不均衡データの処理</a><a href="../../../phases/02-ml-fundamentals/18-feature-selection/index.html">18 特徴選択</a><a href="../../../phases/02-ml-fundamentals/19-ml-system-design/index.html">19 ML System Design — From Problem to Deployed Model</a><a href="../../../phases/02-ml-fundamentals/20-model-monitoring-and-drift/index.html">20 生産環境でのモデルの監視 — データドリフトとコンセプトドリフト</a><a href="../../../phases/02-ml-fundamentals/21-feature-stores-and-training-serving-skew/index.html">21 機能ストアと学習・サービングのずれ</a></div><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/02-ml-fundamentals/index.html">02 機械学習の基礎</a><span>/</span><span>What Is Machine Learning</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">What Is Machine Learning</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>学ぶ</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約45分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: フェーズ 1（数学の基礎）</span></div>
+</header>
+<article class="content">
+<div class="motto">機械学習とは、コンピュータにデータ内のパターンを探させることであり、ルールを手書きすることではない。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>supervised、unsupervised、reinforcement learning の違いを説明し、与えられた問題にどのタイプが当てはまるかを特定する</li><li>最近傍セントロイド分類器をゼロから実装し、ランダムベースラインと比較して評価する</li><li>分類タスクと回帰タスクを区別し、それぞれに適した損失関数を選ぶ</li><li>与えられたビジネス課題が ML に適しているか、決定論的なルールで解決する方が適切かを評価する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">スパムフィルタを構築したい。従来のアプローチは、数百のルールを書き下すことです。「メールに'FREE MONEY'が含まれていたらスパムとしてマークする。感嘆符が3つ以上ならスパムとしてマークする」。何週間もかけてルールを書きます。するとスパム送信者が文言を変えます。ルールが破綻します。さらにルールを書きます。このサイクルは終わりません。</p><p>機械学習はこれを逆転させる。ルールを書く代わりに、コンピュータに数千のラベル付きメール（「スパム」または「スパムでない」）を与え、ルール自体を発見させる。コンピュータは誰も思いつかなかったパターンを見つける。スパマーが戦術を変えるとき、コードを書き直すのではなく新しいデータで再訓練する。</p><p>「ルールによるプログラミング」から「データからの学習」への移行が、機械学習の核心です。すべてのレコメンドエンジン、音声アシスタント、自動運転車、言語モデルはこのように動作します。</p><h2 id="the-concept" class="">概念</h2><h3 id="learning-from-data-not-rules">ルールではなくデータからの学習</h3><p>従来のプログラミングと機械学習は逆方向の問題を解きます。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
+    subgraph Traditional["Traditional Programming"]
+        direction LR
+        R[Rules] --&gt; P1[Program]
+        D1[Data] --&gt; P1
+        P1 --&gt; O1[Output]
+    end
+
+    subgraph ML["Machine Learning"]
+        direction LR
+        D2[Data] --&gt; P2[Learning Algorithm]
+        O2[Expected Output] --&gt; P2
+        P2 --&gt; M[Model / Rules]
+    end</div></div></div></details><p>従来のプログラミング：ルールを書きます。プログラムはそれをデータに適用して出力を生成します。</p><p>機械学習：データと期待される出力を提供する。アルゴリズムがルールを発見する。</p><p>学習から出てくる「model」は、それ自体がルールであり、数値（重み、パラメータ）としてエンコードされています。見たことのある例から一般化して、見たことのないデータに対する予測を行います。</p><h3 id="the-three-types-of-machine-learning">機械学習の 3 つのタイプ</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">flowchart TD
+    ML[Machine Learning] --&gt; SL[Supervised Learning]
+    ML --&gt; UL[Unsupervised Learning]
+    ML --&gt; RL[Reinforcement Learning]
+
+    SL --&gt; C[Classification]
+    SL --&gt; R[Regression]
+
+    UL --&gt; CL[Clustering]
+    UL --&gt; DR[Dimensionality Reduction]
+
+    RL --&gt; PO[Policy Optimization]
+    RL --&gt; VL[Value Learning]</div></div></div></details><p><strong>教師あり学習</strong>: 入力出力のペアがある。モデルは入力を出力にマップする方法を学習する。</p><ul><li>「ここに猫か犬とラベル付けされた10,000枚の写真があります。見分けることを学んでください。」</li><li>「ここに家の特徴と価格があります。価格を予測することを学んでください。」</li></ul><p><strong>教師なし学習</strong>: 入力のみがある。ラベルはない。モデルが自ら構造を見つける。</p><ul><li>「ここに10,000件の顧客購買履歴があります。自然なグループを見つけてください。」</li><li>「ここに1,000次元のデータポイントがあります。構造を保ちながら2次元に縮小してください。」</li></ul><p><strong>強化学習</strong>：エージェントは環境で行動を取り、報酬やペナルティを受け取る。総報酬を最大化する戦略（ポリシー）を学習する。</p><ul><li>「このゲームをプレイしてください。勝つと+1、負けると-1。戦略を考え出してください。」</li><li>「このロボットアームを制御する。物体を拾い上げると+1、無駄に1秒経つごとに-0.01。」</li></ul><p>実務で構築するものの大半は教師あり学習を使います。教師なし学習は前処理や探索で一般的です。強化学習はゲームAI、ロボティクス、言語モデルのRLHFを支えています。</p><h3 id="beyond-the-big-three">Big Threeを超えて</h3><p>上記の3つのカテゴリは明確ですが、実際の ML では境界が曖昧なことが多いです。</p><p><strong>半教師あり学習</strong>は小さなラベル付きデータセットと大きなラベルなしデータセットを使用します。ラベル付き医療画像100枚とラベルなし画像100,000枚がある場合があります。手法には以下が含まれます：</p><ul><li><strong>ラベル伝播:</strong> 類似したデータポイントを接続するグラフを構築する。ラベルはラベル付きノードからグラフを通じたラベルなしの近傍へ広がる。</li><li><strong>擬似ラベリング:</strong> ラベル付きデータでモデルを訓練し、それを使ってラベルなしデータのラベルを予測し、その後すべてで再訓練します。モデルは自分の訓練セットをブートストラップします。</li><li><strong>一貫性の正則化:</strong> モデルは、入力とそのわずかに摂動したバージョンに対して同じ予測を与えるべきです。これはラベルがなくても機能します。</li></ul><p><strong>自己教師あり学習</strong>はデータ自体から監督信号を作り出します。人間によるラベルはまったく必要ありません。モデルはデータの構造から自分の予測タスクを作り出します。</p><ul><li><strong>マスク付き言語モデリング（BERT）:</strong> 文の単語の15%を隠し、モデルに欠けている単語を予測させる。「ラベル」は元のテキストから来る。</li><li><strong>対照学習（SimCLR）:</strong> 画像を 1 枚取り、2 つの拡張版を作る。モデルがそれらが同じ画像から来たことを認識し、同時に他の画像の拡張版と区別できるように学習する。</li><li><strong>Next-token prediction (GPT):</strong> すべての前の単語が与えられたときに次の単語を予測する。すべてのテキスト文書が学習例になる。</li></ul><p>これらは大分類3つとは別カテゴリではありません。教師ありと教師なしのアイデアを組み合わせた戦略です。自己教師あり学習は技術的には教師あり（モデルは何かを予測する）ですが、ラベルは人間ではなく自動生成されます。</p><h3 id="classification-vs-regression">分類 vs 回帰</h3><p>これらは2つの主要な教師あり学習タスクです。</p><div class="table-wrap"><table><thead><tr><th>側面</th><th>分類</th><th>回帰</th></tr></thead><tbody><tr><td>出力（Output）</td><td>離散カテゴリ</td><td>連続数値</td></tr><tr><td>例</td><td>「このメールはスパムか?」</td><td>「家の価格はいくらになるか？」</td></tr><tr><td>出力空間（Output space）</td><td>{cat, dog, bird}</td><td>任意の実数</td></tr><tr><td>損失関数（Loss function）</td><td>クロスエントロピー、精度（Cross-entropy, accuracy）</td><td>二乗平均平方根誤差、MAE</td></tr><tr><td>決定</td><td>クラス間の境界</td><td>データにフィットする曲線</td></tr></tbody></table></div><p>分類は「どのカテゴリーか」に答えます。回帰は「どれくらいか」に答えます。</p><p>同じ問題をどちらの立場でも定式化できることがあります。株式が上がるか下がるかを予測するのはclassificationです。正確な価格を予測するのはregressionです。</p><h3 id="the-ml-workflow">MLワークフロー</h3><p>すべての機械学習プロジェクトは、アルゴリズムにかかわらず同じパイプラインに従います。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">flowchart LR
+    A[Collect Data] --&gt; B[Clean &amp; Explore]
+    B --&gt; C[Feature Engineering]
+    C --&gt; D[Split Data]
+    D --&gt; E[Train Model]
+    E --&gt; F[Evaluate]
+    F --&gt;|Not good enough| C
+    F --&gt;|Good enough| G[Deploy]
+    G --&gt; H[Monitor]
+    H --&gt;|Performance drops| A</div></div></div></details><p><strong>データ収集</strong>: 生データを収集する。データは多いほどほぼ常に良いが、量よりも品質が重要だ。</p><p><strong>Clean &amp; Explore</strong>: 欠損値を処理し、重複を削除し、分布を可視化し、異常を発見する。このステップはプロジェクト全体の 60〜80% の時間を占めることが多い。</p><p><strong>特徴量エンジニアリング</strong>: 生データをモデルが使える特徴量に変換する。日付を曜日にする。数値列を正規化する。カテゴリ変数をエンコードする。良い特徴量は凝ったアルゴリズムよりも重要。</p><p><strong>Split Data</strong>: 訓練、検証、テストセットに分割します。モデルは訓練データで訓練し、検証データでハイパーパラメータを調整し、テストデータで最終性能を報告します。</p><p><strong>モデルの訓練</strong>: 訓練データをアルゴリズムに投入する。アルゴリズムは内部パラメータを調整して損失関数を最小化する。</p><p><strong>Evaluate</strong>: 検証/テストデータでの性能を測定します。性能が許容できない場合は、戻って異なる特徴、アルゴリズム、またはハイパーパラメータを試します。</p><p><strong>デプロイ</strong>: モデルを本番環境に配置し、新しいデータに対して予測を行わせる。</p><p><strong>監視</strong>: 時間経過に伴う性能を追跡します。データ分布は変化し（データドリフト）、モデルは劣化します。性能が低下したら再トレーニングしてください。</p><h3 id="training-validation-and-test-splits">学習・検証・テスト分割</h3><p>これは初心者が最も間違える重要な概念です。訓練中に一度も見ていないデータでモデルを評価しなければなりません。そうでなければ、学習ではなく記憶を測っています。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="4"><div class="mermaid mermaid-source" id="mermaid-4">flowchart LR
+    subgraph Dataset["Full Dataset (100%)"]
+        direction LR
+        TR["Training Set (70%)"]
+        VA["Validation Set (15%)"]
+        TE["Test Set (15%)"]
+    end
+
+    TR --&gt;|Train model| M[Model]
+    M --&gt;|Tune hyperparameters| VA
+    VA --&gt;|Final evaluation| TE</div></div></div></details><div class="table-wrap"><table><thead><tr><th>分割</th><th>目的</th><th>使用される</th><th>典型的なサイズ</th></tr></thead><tbody><tr><td>学習</td><td>モデルはこのデータから学習する</td><td>訓練中</td><td>60-80%</td></tr><tr><td>検証</td><td>ハイパーパラメータを調整し、モデルを比較する</td><td>各トレーニング実行後</td><td>10-20%</td></tr><tr><td>テスト</td><td>最終的な不偏の性能推定</td><td>非常に最後に、一度だけ</td><td>10-20%</td></tr></tbody></table></div><p>テストセットは神聖です。見るのは一度だけです。テストのパフォーマンスに基づいてモデルを調整し続けると、実質的にテストセットで訓練していることになり、報告した数値は無意味になります。</p><p>小さなデータセットでは、k分割交差検証（k-fold cross-validation）を使います：データを<span class="math-inline" data-math="inline">k</span>個の部分に分割し、<span class="math-inline" data-math="inline">k-1</span>個で学習し、残り1つで検証し、交互に繰り返し、結果を平均します。</p><h3 id="overfitting-vs-underfitting">過剰適合と過小適合</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="5"><div class="mermaid mermaid-source" id="mermaid-5">flowchart LR
+    subgraph UF["Underfitting"]
+        U1["Model too simple"]
+        U2["High bias"]
+        U3["Misses patterns"]
+    end
+
+    subgraph GF["Good Fit"]
+        G1["Right complexity"]
+        G2["Balanced"]
+        G3["Generalizes well"]
+    end
+
+    subgraph OF["Overfitting"]
+        O1["Model too complex"]
+        O2["High variance"]
+        O3["Memorizes noise"]
+    end
+
+    UF --&gt;|Increase complexity| GF
+    GF --&gt;|Too much complexity| OF</div></div></div></details><p><strong>過学習</strong>: モデルが単純すぎてデータのパターンを捉えられない。曲線関係に直線を当てようとする。学習誤差が高い。テスト誤差も高い。</p><p><strong>過学習</strong>: モデルが複雑すぎ、ノイズを含む訓練データを記憶する。すべての訓練点を通るが新しいデータで失敗する、波打つ曲線。訓練誤差は低い。テスト誤差は高い。</p><p><strong>Good fit</strong>: モデルがノイズを記憶せず、実際のパターンを捉えている。Training error と test error はどちらもかなり低い。</p><p>過学習の兆候：</p><ul><li>訓練精度は検証精度よりはるかに高い</li><li>モデルはトレーニングデータではよく性能を出しますが、新しいデータでは性能が低くなります</li><li>トレーニングデータを増やすと性能が向上する（モデルは学習していたのではなく記憶していた）</li></ul><p>過学習の修正：</p><ul><li>訓練データをさらに増やす</li><li>モデルの複雑さを減らす（パラメータを減らす、より単純なアーキテクチャ）</li><li>正則化（大きな重みにペナルティを加える）</li><li>ドロップアウト（学習中にニューロンをランダムにゼロにする）</li><li>Early stopping（検証誤差が上がり始めたら訓練を止める）</li></ul><p>未学習の修正：</p><ul><li>より複雑なモデルを使う</li><li>特徴を追加する</li><li>正則化を減らす（Reduce regularization）</li><li>より長く訓練する</li></ul><h3 id="the-bias-variance-tradeoff">バイアス・バリアンストレードオフ</h3><p>これは過学習と未学習の背後にある数学的フレームワークです。</p><p><strong>バイアス</strong>: モデル内の誤った仮定による誤差。線形モデルは、真の関係が非線形なときに高いバイアスを持つ。高いバイアスは未適合につながる。</p><p><strong>分散</strong>：訓練データの小さな変動への感度に起因する誤差。分散の高いモデルは、データの異なるサブセットで訓練すると非常に異なる予測を与える。分散が高いと過学習につながる。</p><div class="table-wrap"><table><thead><tr><th>モデルの複雑さ</th><th>バイアス</th><th>分散</th><th>結果</th></tr></thead><tbody><tr><td>低すぎる（曲線データに対する線形モデル）</td><td>高</td><td>低</td><td>過学習</td></tr><tr><td>ちょうどよい</td><td>中程度</td><td>中程度</td><td>良い汎化</td></tr><tr><td>高すぎる（10点に対する20次多項式）</td><td>低</td><td>高</td><td>過剰適合</td></tr></tbody></table></div><p><span class="math-inline" data-math="inline">\text{Total error} = \text{Bias}^2 + \text{Variance} + \text{Irreducible noise}</span></p><p>還元不可能なノイズ（それ自体がデータのランダム性です）は減らせません。<span class="math-inline" data-math="inline">\text{bias}^2 + \text{variance}</span> が最小になるスイートスポットを見つけたいのです。</p><h3 id="no-free-lunch-theorem">ノー・フリー・ランチ定理</h3><p>あらゆる問題に最適に機能する単一のアルゴリズムはありません。あるクラスの問題でよく機能するアルゴリズムは、別のクラスではあまり機能しません。データサイエンティストが複数のアルゴリズムを試して結果を比較するのはこのためです。</p><p>実践では、選択は次に依存します：</p><ul><li>どれだけのデータがあるか</li><li>特徴量がいくつあるか</li><li>関係は線形か非線形か</li><li>解釈可能性が必要か</li><li>どれだけの計算資源を割り当てられるか</li></ul><h3 id="when-not-to-use-machine-learning">機械学習を使うべきでないとき</h3><p>MLは強力ですが、常に正しいツールとは限りません。モデルに頼る前に、実際にモデルが必要かどうかを尋ねてください。</p><p><strong>ML を使用しない場合:</strong></p><ul><li><strong>Rules are simple and well-defined.</strong> 税計算、ソートアルゴリズム、単位変換。ロジックを数個のif文で書けるなら、モデルは利益なしに複雑さを加えるだけになる。</li><li><strong>データがない、またはごくわずかしかない。</strong> ML は学習のための例を必要とする。データ点が10個では、意味のある学習はできない。まずデータを収集する。</li><li><strong>誤りのコストは壊滅的であり、保証された正しさが必要です。</strong> 医療用投与量の計算、原子炉の制御、暗号検証。MLモデルは確率的です。ときには間違えます。「ときどき間違える」が許容できない場合は、決定論的な手法を使ってください。</li><li><strong>A lookup table or heuristic solves the problem.</strong> 単純なしきい値や表で99%のケースをカバーできるなら、MLを追加しても意味のある改善なしにメンテナンスコストが増えるだけである。</li><li><strong>決定を説明できず、説明可能性が求められる。</strong> 規制産業（融資、保険、刑事司法）では、すべての決定を完全に説明できることが時々要求される。線形回帰や小さな決定木など、解釈可能な ML モデルもある。ほとんどのモデルはそうではない。</li><li><strong>問題は、再学習できるより速く変化します。</strong> ルールが毎日変わり、再学習に1週間かかるなら、モデルは常に古くなっています。</li></ul><p>この意思決定フローチャートを使用する:</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="6"><div class="mermaid mermaid-source" id="mermaid-6">flowchart TD
+    A["Do you have data?"] --&gt;|No| B["Collect data first or use rules"]
+    A --&gt;|Yes| C["Can you write the rules explicitly?"]
+    C --&gt;|"Yes, and they are simple"| D["Use rules. Skip ML."]
+    C --&gt;|"No, or they are too complex"| E["Is the cost of errors acceptable?"]
+    E --&gt;|"No, need guaranteed correctness"| F["Use deterministic methods"]
+    E --&gt;|Yes| G["Do you need explainability?"]
+    G --&gt;|"Yes, strictly"| H["Use interpretable models only"]
+    G --&gt;|"No, or partially"| I["Use ML"]
+    I --&gt; J["Do you have enough labeled data?"]
+    J --&gt;|Yes| K["Supervised learning"]
+    J --&gt;|"Some labels"| L["Semi-supervised learning"]
+    J --&gt;|"No labels"| M["Unsupervised or self-supervised"]</div></div></div></details><div class="lesson-figure" data-figure="f3-learning-boundary"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">f3-learning-boundary</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><p><code>code/ml_intro.py</code> のコードは、最もシンプルな機械学習アルゴリズムである最近傍セントロイド分類器をゼロから実装します。コアとなる考え方、つまりデータから学び、新しいデータで予測することを示します。</p><h3 id="step-1-nearest-centroid-classifier-from-scratch">ステップ 1: 最近傍セントロイド分類器をゼロから実装（Nearest Centroid Classifier from Scratch）</h3><p>最近傍セントロイド分類器は、訓練データにおける各クラスの中心（平均）を計算する。予測時には、各新しい点を、中心が最も近いクラスに割り当てる。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class NearestCentroid:
+    def fit(self, X, y):
+        self.classes = np.unique(y)
+        self.centroids = np.array([
+            X[y == c].mean(axis=0) for c in self.classes
+        ])
+
+    def predict(self, X):
+        distances = np.array([
+            np.sqrt(((X - c) ** 2).sum(axis=1))
+            for c in self.centroids
+        ])
+        return self.classes[distances.argmin(axis=0)]">Copy</button><code><span class="syn-keyword">class</span> NearestCentroid:
+    <span class="syn-keyword">def</span> fit(<span class="syn-keyword">self</span>, X, y):
+        <span class="syn-keyword">self</span>.classes = np.unique(y)
+        <span class="syn-keyword">self</span>.centroids = np.array([
+            X[y == c].mean(axis=<span class="syn-number">0</span>) <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.classes
+        ])
+
+    <span class="syn-keyword">def</span> predict(<span class="syn-keyword">self</span>, X):
+        distances = np.array([
+            np.sqrt(((X - c) ** <span class="syn-number">2</span>).sum(axis=<span class="syn-number">1</span>))
+            <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.centroids
+        ])
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.classes[distances.argmin(axis=<span class="syn-number">0</span>)]</code></pre><p>それがアルゴリズム全体だ。Fit は 2 つの平均を計算する。Predict は距離を計算する。勾配降下も、反復も、ハイパーパラメータもない。</p><h3 id="step-2-train-on-synthetic-data">ステップ2: 合成データでの学習</h3><p>私たちは2つのクラスがわずかに重なる2D分類データセットを生成する。重心分類器はクラス中心の間に線形の決定境界を描く。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="rng = np.random.RandomState(42)
+X_class0 = rng.randn(100, 2) + np.array([1.0, 1.0])
+X_class1 = rng.randn(100, 2) + np.array([-1.0, -1.0])
+X = np.vstack([X_class0, X_class1])
+y = np.array([0] * 100 + [1] * 100)">Copy</button><code>rng = np.random.RandomState(<span class="syn-number">42</span>)
+X_class0 = rng.randn(<span class="syn-number">100</span>, <span class="syn-number">2</span>) + np.array([<span class="syn-number">1.0</span>, <span class="syn-number">1.0</span>])
+X_class1 = rng.randn(<span class="syn-number">100</span>, <span class="syn-number">2</span>) + np.array([-<span class="syn-number">1.0</span>, -<span class="syn-number">1.0</span>])
+X = np.vstack([X_class0, X_class1])
+y = np.array([<span class="syn-number">0</span>] * <span class="syn-number">100</span> + [<span class="syn-number">1</span>] * <span class="syn-number">100</span>)</code></pre><h3 id="step-3-compare-against-a-baseline">ステップ3：ベースラインとの比較</h3><p>すべてのMLモデルは、些細なベースラインと比較すべきです。ここでは、ベースラインはランダムなクラスを予測します。MLモデルがランダム推測を上回らないなら、何かが間違っています。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="baseline_preds = rng.choice([0, 1], size=len(y_test))
+baseline_acc = np.mean(baseline_preds == y_test)">Copy</button><code>baseline_preds = rng.choice([<span class="syn-number">0</span>, <span class="syn-number">1</span>], size=len(y_test))
+baseline_acc = np.mean(baseline_preds == y_test)</code></pre><p>重心分類器は、このきれいなデータセットで約90%以上の精度になるはずです。ランダムベースラインは約50%です。</p><h3 id="why-this-matters">なぜこれが重要なのか</h3><p>最近傍セントロイド分類器は極めて単純である。ハイパーパラメータもなく、反復もなく、勾配降下もない。それでも基本的なMLパターンを捉えている：</p><ol><li><strong>Learn</strong> トレーニングデータから（セントロイドの）表現を学ぶ</li><li><strong>Predict（予測）</strong>: その表現（最近傍距離）を用いて新しいデータ上で予測する</li><li><strong>Evaluate</strong> against a baseline (random guessing)</li></ol><p>すべてのMLアルゴリズムは、ロジスティック回帰からトランスフォーマーまで、同じこの3ステップのパターンに従います。表現はより複雑になりますが、ワークフローは同じままです。</p><h3 id="step-4-what-the-centroid-classifier-cannot-do">ステップ4: 重心分類器ができないこと</h3><p>最近傍セントロイド分類器は、各クラスが単一の塊（blob）を形成すると仮定する。線形の決定境界を描く。次の場合に失敗する：</p><ul><li>クラスには複数のクラスタがあります（例：数字の「1」はいくつかの異なる方法で書けます）</li><li>決定境界は非線形です（例：1つのクラスがもう1つを囲む）</li><li>特徴量のスケールが非常に異なる（距離は最大スケールの特徴量に支配される）</li></ul><p>これらの制限は、今後学ぶすべてのアルゴリズムを動機づけます。K近傍法は複数のクラスタを扱えます。決定木は非線形な境界を扱えます。特徴量のスケーリングはスケールの問題を修正します。各レッスンは前のレッスンの制限を踏まえて構築されます。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>sklearn は <code>NearestCentroid</code> と合成データ生成器を提供する:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from sklearn.neighbors import NearestCentroid
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+
+X, y = make_classification(
+    n_samples=500, n_features=2, n_redundant=0,
+    n_clusters_per_class=1, random_state=42
+)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.3)
+
+clf = NearestCentroid()
+clf.fit(X_train, y_train)
+print(f"Accuracy: {clf.score(X_test, y_test):.3f}")'>Copy</button><code><span class="syn-keyword">from</span> sklearn.neighbors <span class="syn-keyword">import</span> NearestCentroid
+<span class="syn-keyword">from</span> sklearn.datasets <span class="syn-keyword">import</span> make_classification
+<span class="syn-keyword">from</span> sklearn.model_selection <span class="syn-keyword">import</span> train_test_split
+
+X, y = make_classification(
+    n_samples=<span class="syn-number">500</span>, n_features=<span class="syn-number">2</span>, n_redundant=<span class="syn-number">0</span>,
+    n_clusters_per_class=<span class="syn-number">1</span>, random_state=<span class="syn-number">42</span>
+)
+X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=<span class="syn-number">0.3</span>)
+
+clf = NearestCentroid()
+clf.fit(X_train, y_train)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Accuracy: {clf.score(X_test, y_test):.3f}"</span>)</code></pre><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンは <code>outputs/prompt-ml-problem-framer.md</code> を生成します。漠然としたビジネス課題を具体的な ML タスクに変換するプロンプトです。問題の説明（「churn を減らしたい」など、または「来四半期の需要を予測する」）を与えると、学習タイプを特定し、予測ターゲットを定義し、候補特徴量を挙げ、成功指標を選び、ベースラインを設定し、データリークやクラス不均衡といった落とし穴をフラグします。誤ったものを作らないように、ML プロジェクトの開始時にこれを使ってください。</p><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>モデル</td><td class="col-says">「AI」</td><td>学習可能なパラメータを持ち、入力を出力に写す数学的関数</td></tr><tr><td>学習</td><td class="col-says">「AIに教える」</td><td>予測が既知の出力に一致するようにモデルパラメータを調整する最適化アルゴリズムを実行する</td></tr><tr><td>特徴</td><td class="col-says">「入力列」</td><td>モデルが予測に使う、データの測定可能な性質</td></tr><tr><td>ラベル</td><td class="col-says">「答え」</td><td>訓練例の既知の出力で、エラー信号を計算するために使用されます</td></tr><tr><td>ハイパーパラメータ</td><td class="col-says">"ユーザーが調整する設定"</td><td>訓練前のパラメータセットで、学習プロセス（学習率、層の数など）を制御するもの</td></tr><tr><td>損失関数（Loss function）</td><td class="col-says">「モデルの誤差」</td><td>予測出力と実際の出力の間のギャップを測る関数で、訓練はそれを最小化しようとする。</td></tr><tr><td>過剰適合</td><td class="col-says">「テストを暗記した」</td><td>モデルは一般的なパターンではなく、トレーニング固有のノイズを学習したため、新しいデータで失敗します</td></tr><tr><td>過学習</td><td class="col-says">「何も学習していない」</td><td>モデルはデータの実際のパターンを捉えるには単純すぎます</td></tr><tr><td>一般化</td><td class="col-says">「新しいデータでも動く」</td><td>モデルが訓練されていないデータでも正確な予測を行う能力</td></tr><tr><td>クロスバリデーション（Cross-validation）</td><td class="col-says">「異なるチャンクでのテスト」</td><td>データを訓練/テストのフォールドに繰り返し分割し、結果を平均することで、より堅牢な性能推定値を与える</td></tr><tr><td>正則化</td><td class="col-says">「重みを小さく保つ」</td><td>過度に複雑なモデルを抑制するペナルティ項を損失関数に追加する</td></tr><tr><td>データドリフト</td><td class="col-says">「世界が変わった」</td><td>入力データの統計的分布が時間とともに変化し、モデル性能が低下する</td></tr></tbody></table></div><h2 id="exercises" class="">演習</h2><ol><li>任意のデータセット（例：Iris、Titanic）を取れ。70/15/15でtrain/validation/testに分割せよ。なぜハイパーパラメータをテストセットでチューニングすべきでないか説明せよ。</li><li>実世界の3つの問題を列挙する。それぞれについて、それが分類、回帰、クラスタリングのどれか、ならびに教師ありか教師なしかを特定する。</li><li>モデルは訓練データで99%の精度だが、テストデータでは60%だ。問題を診断し、修正するために試すことを3つ挙げよ。</li></ol><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://www.statlearning.com/" target="_blank" rel="noopener">An Introduction to Statistical Learning</a> — 古典的な機械学習手法をすべて実践的な例とともに扱う無料の教科書</li><li><a href="https://developers.google.com/machine-learning/crash-course" target="_blank" rel="noopener">Google の機械学習クラッシュコース</a> - ML 概念の簡潔なビジュアル入門</li><li><a href="https://scikit-learn.org/stable/user_guide.html" target="_blank" rel="noopener">Scikit-learn ユーザーガイド</a> - Python で ML を実装するための実践的なリファレンス</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">教師あり学習では、モデルは訓練中に何を受け取りますか？</div><button type="button" class="quiz-opt">正しい答えが提供された入力-出力ペア</button><button type="button" class="quiz-opt">人間専門家が書いたルールのセット</button><button type="button" class="quiz-opt">取られた各行動に対する報酬信号</button><button type="button" class="quiz-opt">ラベルのない入力データのみ</button><div class="quiz-exp">教師あり学習は入力–出力ペア（ラベル付きデータ）で学習する。モデルは入力を既定の正しい出力に写すことを学ぶ。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">データを訓練セットとテストセットに分ける目的は何ですか？</div><button type="button" class="quiz-opt">学習データが失われた場合に備えてバックアップデータを用意するため</button><button type="button" class="quiz-opt">モデルが訓練中に一度も見ていないデータに一般化するかどうかを評価するために</button><button type="button" class="quiz-opt">データ量を減らして学習を速くするため</button><button type="button" class="quiz-opt">データセットのクラスをバランスさせるために</button><div class="quiz-exp">テストセットは汎化を測定します。トレーニングデータで評価すると、学習ではなく記憶を測定することになります。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">モデルが学習データでは 98% の精度ですが、テストデータでは 55% です。これはどの例ですか。</div><button type="button" class="quiz-opt">データドリフト：テスト分布が変化しました</button><button type="button" class="quiz-opt">過学習：モデルが単純すぎます</button><button type="button" class="quiz-opt">過学習：モデルは一般的なパターンを学習するのではなく、訓練ノイズを記憶した</button><button type="button" class="quiz-opt">良い汎化：モデルは真のパターンを学習した</button><div class="quiz-exp">トレーニング精度（高い）とテスト精度（低い）の大きなギャップは過学習の特徴である。モデルはトレーニングデータを記憶した。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">電子商取引サイトが、事前に定義されたラベルなしで購入行動に基づいて顧客をセグメントに分類したい。どのタイプの ML か？</div><button type="button" class="quiz-opt">教師なし学習（クラスタリング）</button><button type="button" class="quiz-opt">教師あり学習（回帰）</button><button type="button" class="quiz-opt">教師あり学習（分類）</button><button type="button" class="quiz-opt">強化学習</button><div class="quiz-exp">事前に定義されたラベルなしでデータ内の自然なグループを見つけるのはクラスタリング（clustering）であり、これは教師なし学習（unsupervised learning）の一形態です。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">機械学習の良いユースケースではないのはどのシナリオですか？</div><button type="button" class="quiz-opt">数百万の支払いのストリームで不正取引を検出する</button><button type="button" class="quiz-opt">過去の行動データから顧客離反を予測する</button><button type="button" class="quiz-opt">皮膚病変の画像を良性または悪性として分類する</button><button type="button" class="quiz-opt">温度を摂氏から華氏に変換する</button><div class="quiz-exp">摂氏から華氏への変換は固定の式（F = 9/5 * C + 32）です。単純で明確なルールにはMLは必要ありません。MLは利点なしに複雑さを加えます。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/01-math-foundations/22-stochastic-processes/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">確率過程</div></a><a class="pg-next" href="../../../phases/02-ml-fundamentals/02-linear-regression/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">線形回帰</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

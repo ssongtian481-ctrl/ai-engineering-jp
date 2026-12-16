@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>リアルタイム音声処理｜フェーズ06 音声とオーディオ｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/06-speech-and-audio/11-real-time-audio-processing/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="リアルタイム音声処理｜フェーズ06 音声とオーディオ｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/06-speech-and-audio/11-real-time-audio-processing/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="リアルタイム音声処理｜フェーズ06 音声とオーディオ｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ06 音声とオーディオ", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/06-speech-and-audio/"}, {"@type": "ListItem", "position": 3, "name": "リアルタイム音声処理", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/06-speech-and-audio/11-real-time-audio-processing/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "リアルタイム音声処理", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/06-speech-and-audio/11-real-time-audio-processing/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item active" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><div class="nav-lessons"><a href="../../../phases/06-speech-and-audio/01-audio-fundamentals/index.html">01 音声の基礎 — 波形、サンプリング、フーリエ変換</a><a href="../../../phases/06-speech-and-audio/02-spectrograms-mel-features/index.html">02 スペクトログラム、メル尺度、音声特徴</a><a href="../../../phases/06-speech-and-audio/03-audio-classification/index.html">03 音声分類 — MFCC上のk-NNからASTおよびBEATsまで</a><a href="../../../phases/06-speech-and-audio/04-speech-recognition-asr/index.html">04 音声認識（ASR）— CTC、RNN-T、アテンション</a><a href="../../../phases/06-speech-and-audio/05-whisper-architecture-finetuning/index.html">05 Whisper — アーキテクチャとファインチューニング</a><a href="../../../phases/06-speech-and-audio/06-speaker-recognition-verification/index.html">06 話者認識および検証</a><a href="../../../phases/06-speech-and-audio/07-text-to-speech/index.html">07 テキスト読み上げ（TTS）— Tacotron から F5 と Kokoro まで</a><a href="../../../phases/06-speech-and-audio/08-voice-cloning-conversion/index.html">08 Voice Cloning &amp; Voice Conversion（音声クローニングと音声変換）</a><a href="../../../phases/06-speech-and-audio/09-music-generation/index.html">09 音楽生成 — MusicGen、Stable Audio、Suno、そしてライセンスの地震</a><a href="../../../phases/06-speech-and-audio/10-audio-language-models/index.html">10 音声言語モデル — Qwen2.5-Omni、Audio Flamingo、GPT-4o Audio</a><a class="active" href="../../../phases/06-speech-and-audio/11-real-time-audio-processing/index.html">11 リアルタイム音声処理</a><a href="../../../phases/06-speech-and-audio/12-voice-assistant-pipeline/index.html">12 音声アシスタントパイプライン — フェーズ6のキャプストーン</a><a href="../../../phases/06-speech-and-audio/13-neural-audio-codecs/index.html">13 Neural Audio Codecs — EnCodec、SNAC、Mimi、DAC、およびSemantic-Acoustic Split</a><a href="../../../phases/06-speech-and-audio/14-voice-activity-detection-turn-taking/index.html">14 Voice Activity Detection &amp; Turn-Taking — Silero、Cobra、Flush Trick（音声活動検出とターン取り — Silero、Cobra、フラッシュトリック）</a><a href="../../../phases/06-speech-and-audio/15-streaming-speech-to-speech-moshi-hibiki/index.html">15 ストリーミングSpeech-to-Speech — Moshi、Hibiki、およびフルデュプレックス対話</a><a href="../../../phases/06-speech-and-audio/16-anti-spoofing-audio-watermarking/index.html">16 Voice Anti-Spoofing &amp; Audio Watermarking — ASVspoof 5、AudioSeal、WaveVerify（音声スプーフィング対策と音声ウォーターマーク — ASVspoof 5、AudioSeal、WaveVerify）</a><a href="../../../phases/06-speech-and-audio/17-audio-evaluation-metrics/index.html">17 音声評価 — WER、MOS、UTMOS、MMAU、FAD、およびオープンのリーダーボード</a></div><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/06-speech-and-audio/index.html">06 音声とオーディオ</a><span>/</span><span>リアルタイム音声処理</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">リアルタイム音声処理</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 6 · 02 (Spectrograms)、Phase 6 · 04 (ASR)、Phase 6 · 07 (TTS)</span></div>
+</header>
+<article class="content">
+<div class="motto">バッチパイプラインはファイルを処理する。リアルタイムパイプラインは次の20ミリ秒が到着する前に次の20ミリ秒を処理する。すべての会話型AI、放送スタジオ、電話ボットはこのレイテンシ予算によって成り立つ。</div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">生きたように感じる音声アシスタントが欲しいです。人間の会話のターン取りのレイテンシは約230ms（無音から応答まで）です。500msを超えるとロボット的で、1500msを超えると壊れたように感じます。2026年の完全な<strong>hear → understand → respond → speak</strong>ループの予算は次のとおりです。</p><div class="table-wrap"><table><thead><tr><th>ステージ</th><th>予算</th></tr></thead><tbody><tr><td>マイク→バッファ</td><td>20 ms</td></tr><tr><td>VAD</td><td>10 ms</td></tr><tr><td>ASR（ストリーミング）</td><td>150ミリ秒</td></tr><tr><td>LLM（最初のトークン）</td><td>100ミリ秒</td></tr><tr><td>TTS（最初のチャンク）</td><td>100ミリ秒</td></tr><tr><td>レンダリング → スピーカー</td><td>20 ms</td></tr><tr><td><strong>合計</strong></td><td><strong>約 400 ms</strong></td></tr></tbody></table></div><p>Moshi（Kyutai, 2024）は 200 ms の全二重を実現した。GPT-4o-realtime（2024）は約 320 ms。2022年のカスケードパイプラインは 2500 ms で出荷された。10倍の改善は3つの技術から来た：(1) どこでもストリーミング、(2) 部分結果を伴う非同期パイプライン化、(3) 割り込み可能な生成。</p><h2 id="the-concept" class="">概念</h2><p><img src="../../../assets/img/static/phases/06-speech-and-audio/11-real-time-audio-processing/assets/real-time.svg" alt="Streaming audio pipeline with ring buffer, VAD gate, interruption" loading="lazy"></p><p><strong>フレーム／チャンク／ウィンドウ.</strong> リアルタイム音声は固定サイズのブロックとして流れます。一般的な選択は 20 ms（16 kHz で 320 サンプル）です。下流のすべてがこの周期に追随する必要があります。</p><p><strong>リングバッファ。</strong> 固定サイズの循環バッファ。プロデューサースレッドが新しいフレームを書き込み、コンシューマースレッドが読み取る。ホットパスでのアロケーションを防ぐ。サイズは最大レイテンシ × サンプルレートにほぼ等しく、2 秒の 16 kHz リングバッファは 32,000 サンプル。</p><p><strong>VAD（Voice Activity Detection）。</strong>誰も話していないときに下流の処理をゲートする。Silero VAD 4.0（2024）はCPU上で30 msフレームあたり&lt;1 msで動作する。<code>webrtcvad</code> はより古い代替手段。</p><p><strong>ストリーミング ASR。</strong> 音声が到着するにつれて部分的な文字起こしを出力するモデル。Parakeet-CTC-0.6B のストリーミングモード (NeMo, 2024) は 320 ms のレイテンシで 2〜5% の WER を達成する。Whisper-Streaming (Macháček et al., 2023) は Whisper をチャンク化し、約 2 秒のレイテンシでほぼストリーミングを実現する。</p><p><strong>Interruption.</strong> アシスタントが話している間にユーザーが話した場合、(a) バージインを検出し、(b) TTSを止め、(c) 残りのLLM出力を破棄しなければならない。すべて100 ms以内で行わないと、ユーザーは聞こえないアシスタントだと感じる。</p><p><strong>WebRTC Opus transport.</strong> 20 ms フレーム、48 kHz、適応ビットレート 8〜128 kbps。ブラウザとモバイルの標準。2026 年の音声アプリ構築スタックは LiveKit、Daily.co、Pion。</p><p><strong>Jitter buffer.</strong> ネットワークパケットは順不同で／遅れて到着する。ジッタバッファは並べ替えと平滑化を行う。小さすぎると聞こえるギャップが生じ、大きすぎると遅延になる。典型的には60–80 ms。</p><h3 id="common-gotchas">一般的な落とし穴</h3><ul><li><strong>スレッド競合（Thread contention）。</strong> Python の GIL と高負荷なモデルがオーディオスレッドを飢えさせる可能性があります。C コールバック型のオーディオライブラリ（sounddevice、PortAudio）を使い、ホットパスから Python を遠ざけてください。</li><li><strong>サンプリングレート変換の遅延。</strong> パイプライン内のリサンプリングは 5–20 ms の遅延を加える。事前にリサンプリングするか、ゼロ遅延リサンプラー（PolyPhase、<code>soxr_hq</code>）を使う。</li><li><strong>TTS プライミング。</strong> Kokoro のような高速な TTS でも、最初のリクエストでは 100〜200 ms のウォームアップがあります。モデルをキャッシュし、最初の実際のターンの前にダミー実行で温めてください。</li><li><strong>エコーキャンセル。</strong> AEC がないと、TTS の出力がマイクに戻り、ボット自身の声で ASR をトリガーします。WebRTC AEC3 がオープンソースの既定です。</li></ul><div class="lesson-figure" data-figure="nyquist-aliasing"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">nyquist-aliasing</span><span class="figure-note">静的ビルドでは対話型フィギュアは省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-ring-buffer">ステップ1：リングバッファ</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import collections
+
+class RingBuffer:
+    def __init__(self, capacity):
+        self.buf = collections.deque(maxlen=capacity)
+    def write(self, frame):
+        self.buf.extend(frame)
+    def read(self, n):
+        return [self.buf.popleft() for _ in range(min(n, len(self.buf)))]
+    def level(self):
+        return len(self.buf)">Copy</button><code><span class="syn-keyword">import</span> collections
+
+<span class="syn-keyword">class</span> RingBuffer:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, capacity):
+        <span class="syn-keyword">self</span>.buf = collections.deque(maxlen=capacity)
+    <span class="syn-keyword">def</span> write(<span class="syn-keyword">self</span>, frame):
+        <span class="syn-keyword">self</span>.buf.extend(frame)
+    <span class="syn-keyword">def</span> read(<span class="syn-keyword">self</span>, n):
+        <span class="syn-keyword">return</span> [<span class="syn-keyword">self</span>.buf.popleft() <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(min(n, len(<span class="syn-keyword">self</span>.buf)))]
+    <span class="syn-keyword">def</span> level(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">return</span> len(<span class="syn-keyword">self</span>.buf)</code></pre><p>容量が最大バッファリング遅延を決定します。16 kHz で 32,000 サンプルは 2 秒です。</p><h3 id="step-2-vad-gate">ステップ2: VADゲート</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def simple_energy_vad(frame, threshold=0.01):
+    return sum(x * x for x in frame) / len(frame) &gt; threshold ** 2">Copy</button><code><span class="syn-keyword">def</span> simple_energy_vad(frame, threshold=<span class="syn-number">0.01</span>):
+    <span class="syn-keyword">return</span> sum(x * x <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> frame) / len(frame) &gt; threshold ** <span class="syn-number">2</span></code></pre><p>本番環境で Silero VAD に置き換える：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import torch
+vad, _ = torch.hub.load("snakers4/silero-vad", "silero_vad")
+is_speech = vad(torch.tensor(frame), 16000).item() &gt; 0.5'>Copy</button><code><span class="syn-keyword">import</span> torch
+vad, _ = torch.hub.load(<span class="syn-string">"snakers4/silero-vad"</span>, <span class="syn-string">"silero_vad"</span>)
+is_speech = vad(torch.tensor(frame), <span class="syn-number">16000</span>).item() &gt; <span class="syn-number">0.5</span></code></pre><h3 id="step-3-streaming-asr">ステップ 3: ストリーミング ASR</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='# Parakeet-CTC-0.6B streaming via NeMo
+from nemo.collections.asr.models import EncDecCTCModelBPE
+asr = EncDecCTCModelBPE.from_pretrained("nvidia/parakeet-ctc-0.6b")
+# chunk_ms=320 ms, look_ahead_ms=80 ms
+for chunk in audio_stream():
+    partial_text = asr.transcribe_streaming(chunk)
+    print(partial_text, end="\r")'>Copy</button><code><span class="syn-comment"># Parakeet-CTC-0.6B streaming via NeMo</span>
+<span class="syn-keyword">from</span> nemo.collections.asr.models <span class="syn-keyword">import</span> EncDecCTCModelBPE
+asr = EncDecCTCModelBPE.from_pretrained(<span class="syn-string">"nvidia/parakeet-ctc-0.6b"</span>)
+<span class="syn-comment"># chunk_ms=320 ms, look_ahead_ms=80 ms</span>
+<span class="syn-keyword">for</span> chunk <span class="syn-keyword">in</span> audio_stream():
+    partial_text = asr.transcribe_streaming(chunk)
+    <span class="syn-keyword">print</span>(partial_text, end=<span class="syn-string">"\r"</span>)</code></pre><h3 id="step-4-interruption-handler">ステップ4: 中断ハンドラー</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="class Dialog:
+    def __init__(self):
+        self.tts_task = None
+
+    def on_user_speech(self, frame):
+        if self.tts_task and not self.tts_task.done():
+            self.tts_task.cancel()   # barge-in
+        # then feed to streaming ASR
+
+    def on_final_user_utterance(self, text):
+        self.tts_task = asyncio.create_task(self.reply(text))
+
+    async def reply(self, text):
+        async for tts_chunk in llm_then_tts(text):
+            speaker.write(tts_chunk)">Copy</button><code><span class="syn-keyword">class</span> Dialog:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">self</span>.tts_task = <span class="syn-keyword">None</span>
+
+    <span class="syn-keyword">def</span> on_user_speech(<span class="syn-keyword">self</span>, frame):
+        <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.tts_task <span class="syn-keyword">and</span> <span class="syn-keyword">not</span> <span class="syn-keyword">self</span>.tts_task.done():
+            <span class="syn-keyword">self</span>.tts_task.cancel()   <span class="syn-comment"># barge-in</span>
+        <span class="syn-comment"># then feed to streaming ASR</span>
+
+    <span class="syn-keyword">def</span> on_final_user_utterance(<span class="syn-keyword">self</span>, text):
+        <span class="syn-keyword">self</span>.tts_task = asyncio.create_task(<span class="syn-keyword">self</span>.reply(text))
+
+    async <span class="syn-keyword">def</span> reply(<span class="syn-keyword">self</span>, text):
+        async <span class="syn-keyword">for</span> tts_chunk <span class="syn-keyword">in</span> llm_then_tts(text):
+            speaker.write(tts_chunk)</code></pre><p>非同期 I/O とキャンセル可能な TTS ストリーミングに依存します。音声トラックに対する WebRTC の peerconnection.stop() が標準的な方法です。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>2026年のスタック：</p><div class="table-wrap"><table><thead><tr><th>層</th><th>選択（Pick）</th></tr></thead><tbody><tr><td>トランスポート</td><td>LiveKit（WebRTC）または Pion（Go）</td></tr><tr><td>VAD</td><td>Silero VAD 4.0</td></tr><tr><td>ストリーミングASR</td><td>Parakeet-CTC-0.6B または Whisper-Streaming</td></tr><tr><td>LLMの最初のトークン</td><td>Groq、Cerebras、vLLM-streaming</td></tr><tr><td>ストリーミングTTS</td><td>Kokoro または ElevenLabs Turbo v2.5</td></tr><tr><td>Echo cancel</td><td>WebRTC AEC3</td></tr><tr><td>エンドツーエンドのネイティブ</td><td>OpenAI Realtime API または Moshi</td></tr></tbody></table></div><h2 id="pitfalls" class="">落とし穴</h2><ul><li><strong>安全のために500 msのバッファを挟む。</strong> バッファが <em>そのまま</em> レイテンシの下限になります。縮めてください。</li><li><strong>スレッドをピン留めしない。</strong> UI より優先度の低いスレッドでのオーディオコールバックは、負荷時にグリッチを起こします。</li><li><strong>TTS チャンクが小さすぎる。</strong> 200 ms 未満のチャンクはボコーダの artifacts を聞き取れるようにします。320 ms のチャンクが最適点です。</li><li><strong>No jitter buffer.</strong> 実ネットワークはジッターがある。平滑化なしではプツプツした音になる。</li><li><strong>単発のエラー処理。</strong> オーディオ パイプラインはクラッシュ耐性が必要です。1 つの例外がセッションを終了させます。</li></ul><h2 id="ship-it" class=" section-ship">送り出す</h2><p><code>outputs/skill-realtime-designer.md</code> として保存する。各ステージの具体的なレイテンシ予算を含む、リアルタイム音声パイプラインを設計する。</p><h2 id="exercises" class="">演習</h2><ol><li><strong>簡単です。</strong> <code>code/main.py</code> を実行します。リングバッファ＋エネルギー VAD をシミュレートし、偽の 10 秒ストリームについて各段階のレイテンシーを出力します。</li><li><strong>中程度。</strong> <code>sounddevice</code> を使って、マイクを 20 ms フレームで処理し、各フレームで VAD 状態を出力するパススルーループを構築する。</li><li><strong>難易度高。</strong> <code>aiortc</code> を使ったフルデュプレックスのエコーテストを構築する: ブラウザ → WebRTC → Python → WebRTC → ブラウザ。1 kHz のパルスでグラス・トゥ・グラスのレイテンシを測る。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>リング バッファ</td><td class="col-says">循環キュー</td><td>音声フレーム用の固定サイズ、ロックフリー（またはSPSCロック）のFIFO。</td></tr><tr><td>VAD</td><td class="col-says">サイレンスゲート</td><td>モデルは音声か非音声かをマークするヒューリスティック。</td></tr><tr><td>ストリーミングASR</td><td class="col-says">リアルタイムSTT</td><td>音声が到着するにつれて部分的なテキストを出力する。限定的な先読み（bounded lookahead）を行う。</td></tr><tr><td>ジッターバッファ</td><td class="col-says">ネットワークスムーザ</td><td>キューによるパケットの順序外再配置; 典型的には 60–80 ms。</td></tr><tr><td>AEC</td><td class="col-says">Echo cancellation</td><td>話者からマイクへのフィードバック経路を差し引く。</td></tr><tr><td>バー・イン</td><td class="col-says">ユーザーの割り込み</td><td>システムは TTS の途中のユーザー発話を検出し、再生をキャンセルしなければならない。</td></tr><tr><td>フルデュプレックス</td><td class="col-says">両方向同時に</td><td>ユーザーとボットは同時に話せる。Moshi は全二重である。</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/2307.14743" target="_blank" rel="noopener">Macháček et al. (2023). Whisper-Streaming</a> — チャンク単位のほぼストリーミング Whisper。</li><li><a href="https://kyutai.org/Moshi.pdf" target="_blank" rel="noopener">Kyutai (2024). Moshi</a> — フルデュプレックスで200 msの遅延。</li><li><a href="https://docs.livekit.io/agents/" target="_blank" rel="noopener">LiveKit Agents フレームワーク（2024年）</a> — 本番向けオーディオエージェントのオーケストレーション。</li><li><a href="https://github.com/snakers4/silero-vad" target="_blank" rel="noopener">Silero VAD リポジトリ</a> — 1 ms 未満の VAD、Apache 2.0。</li><li><a href="https://webrtc.googlesource.com/src/+/main/modules/audio_processing/aec3/" target="_blank" rel="noopener">WebRTC AEC3論文</a> — オープンソースによるエコーキャンセル。</li></ul><section class="lesson-diagrams"><h2 class="lesson-diagrams-head"><span>図</span><span class="lesson-diagrams-count">1 figure</span></h2><div class="lesson-diagrams-body"><figure><img src="../../../assets/img/static/phases/06-speech-and-audio/11-real-time-audio-processing/assets/real-time.svg" alt="real-time diagram" loading="lazy"><figcaption>リアルタイム</figcaption></figure></div></section>
+
+</article>
+
+<!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/06-speech-and-audio/10-audio-language-models/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">音声言語モデル — Qwen2.5-Omni、Audio Flamingo、GPT-4o Audio</div></a><a class="pg-next" href="../../../phases/06-speech-and-audio/12-voice-assistant-pipeline/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">音声アシスタントパイプライン — フェーズ6のキャプストーン</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

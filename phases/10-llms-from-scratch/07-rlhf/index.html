@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RLHF: 報酬モデル + PPO｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/07-rlhf/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="RLHF: 報酬モデル + PPO｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/07-rlhf/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RLHF: 報酬モデル + PPO｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ10 ゼロから作るLLM", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/"}, {"@type": "ListItem", "position": 3, "name": "RLHF: 報酬モデル + PPO", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/07-rlhf/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "RLHF: 報酬モデル + PPO", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/07-rlhf/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item active" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><div class="nav-lessons"><a href="../../../phases/10-llms-from-scratch/01-tokenizers/index.html">01 トークナイザー: BPE、WordPiece、SentencePiece</a><a href="../../../phases/10-llms-from-scratch/02-building-a-tokenizer/index.html">02 トークナイザーをゼロから構築する</a><a href="../../../phases/10-llms-from-scratch/03-data-pipelines/index.html">03 事前学習のためのデータパイプライン</a><a href="../../../phases/10-llms-from-scratch/04-pre-training-mini-gpt/index.html">04 Mini GPTのPre-Training（124Mパラメータ）</a><a href="../../../phases/10-llms-from-scratch/05-scaling-distributed/index.html">05 スケール：分散学習、FSDP、DeepSpeed</a><a href="../../../phases/10-llms-from-scratch/06-instruction-tuning-sft/index.html">06 指示チューニング（SFT）</a><a class="active" href="../../../phases/10-llms-from-scratch/07-rlhf/index.html">07 RLHF: 報酬モデル + PPO</a><a href="../../../phases/10-llms-from-scratch/08-dpo/index.html">08 DPO：直接選好最適化（Direct Preference Optimization）</a><a href="../../../phases/10-llms-from-scratch/09-constitutional-ai-self-improvement/index.html">09 憲法的AIと自己改善</a><a href="../../../phases/10-llms-from-scratch/10-evaluation/index.html">10 評価：ベンチマーク、Eval、LM ハーネス</a><a href="../../../phases/10-llms-from-scratch/11-quantization/index.html">11 量子化: モデルを収める</a><a href="../../../phases/10-llms-from-scratch/12-inference-optimization/index.html">12 推論の最適化</a><a href="../../../phases/10-llms-from-scratch/13-building-complete-llm-pipeline/index.html">13 完全なLLMパイプラインの構築</a><a href="../../../phases/10-llms-from-scratch/14-open-models-architecture-walkthroughs/index.html">14 Open Models: Architecture Walkthroughs</a><a href="../../../phases/10-llms-from-scratch/15-speculative-decoding-eagle3/index.html">15 投機的デコーディングとEAGLE-3</a><a href="../../../phases/10-llms-from-scratch/16-differential-attention-v2/index.html">16 Differential Attention（V2）</a><a href="../../../phases/10-llms-from-scratch/17-native-sparse-attention/index.html">17 ネイティブSparse Attention（DeepSeek NSA）</a><a href="../../../phases/10-llms-from-scratch/18-multi-token-prediction/index.html">18 マルチトークン予測（MTP）</a><a href="../../../phases/10-llms-from-scratch/19-dualpipe-parallelism/index.html">19 DualPipe 並列化</a><a href="../../../phases/10-llms-from-scratch/20-deepseek-v3-walkthrough/index.html">20 DeepSeek-V3アーキテクチャのウォークスルー</a><a href="../../../phases/10-llms-from-scratch/21-jamba-hybrid-ssm-transformer/index.html">21 Jamba — ハイブリッドSSM-Transformer</a><a href="../../../phases/10-llms-from-scratch/22-async-hogwild-inference/index.html">22 非同期と Hogwild! 推論</a><a href="../../../phases/10-llms-from-scratch/25-speculative-decoding/index.html">25 投機的デコーディングとEAGLE</a><a href="../../../phases/10-llms-from-scratch/34-gradient-checkpointing/index.html">34 勾配チェックポイントとアクティベーション再計算</a><a href="../../../phases/10-llms-from-scratch/35-training-resource-budgeting/index.html">35 学習リソースの予算化：FLOPs、メモリ、ウォールクロック</a><a href="../../../phases/10-llms-from-scratch/36-web-corpus-cleaning-pipeline/index.html">36 Web Corpus Cleaning: Filtering, Deduplication, and Mixing</a></div><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/10-llms-from-scratch/index.html">10 ゼロから作るLLM</a><span>/</span><span>RLHF: 報酬モデル + PPO</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">RLHF: 報酬モデル + PPO</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python (numpy 使用)</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 10, Lesson 06 (Instruction Tuning / SFT)</span></div>
+</header>
+<article class="content">
+<div class="motto">SFTはモデルに指示に従うことを教える。しかし、どの応答がより良いかは教えない。文法的に正しく事実的に正確な2つの回答でも、役立ち度には大きく異なる場合がある。RLHFは、人の判断をモデルの挙動に符号化する方法。これがClaudeを有用にし、GPTを礼儀正しくさせるもの。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>人間の選好ペア（選ばれたもの対拒否されたもの）からレスポンス品質をスコアリングする報酬モデルを作成します。</li><li>言語モデルのポリシーを報酬モデルに対してKLペナルティ付きで最適化するPPOの学習ループを実装する</li><li>なぜ RLHF が 3 つのモデル（SFT、reward、policy）を必要とするのか、および KL 制約がなぜ reward hacking を防ぐのか</li><li>選好最適化の前後で応答品質を比較し、RLHF の効果を評価する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">モデルに「量子コンピューティングを説明して」と尋ねると、次のような出力が得られる可能性がある:</p><p><strong>応答A:</strong> 「量子コンピューティングは、重ね合わせ状態で存在できる量子ビットを使う。それは0、1、または両方の同時状態になり得る。これにより、量子コンピュータは特定の計算を古典コンピュータより指数関数的に高速に処理できる。主要なアルゴリズムには、大きな数の因数分解のためのShorのアルゴリズムと、未ソートのデータベースの検索のためのGroverのアルゴリズムが含まれる。」</p><p><strong>応答B:</strong> 「量子コンピューティングは、量子力学的現象を使うコンピューティングの一種だ。1980年代に初めて提案された。リチャード・ファインマンは、量子システムは量子コンピュータでシミュレートできると提案した。その後、分野は大幅に発展した。現在、多くの企業が量子コンピュータに取り組んでいる。IBM、Googleなどは進歩を遂げた。量子超越性は2019年にGoogleが主張した。」</p><p>どちらのレスポンスも事実上正確です。どちらも文法的に健全です。どちらも指示に従っています。しかしレスポンス A の方が明確に優れています。より簡潔で、より情報量が多く、構造も良いです。人間は毎回 A を選びます。</p><p>SFTではこの区別を捉えられない。モデルを「正しい」応答で学習するが、「この応答の方があの応答より良い」と言う仕組みがない。すべての学習例を等しく良いものとして扱う。SFTデータセットにAとBの両方が含まれていた場合、モデルは両方から等しく学習してしまう。</p><p>RLHF はこれを解決します。報酬モデルを訓練して、どのレスポンスを人間が好むかを予測させ、その報酬信号を用いて言語モデルをより高品質な出力へ押しやります。InstructGPT（ChatGPT の前身）は RLHF を用いて GPT-3 の有用性、真実性、無害性を大幅に改善しました。OpenAI の内部評価者は、InstructGPT が 135 倍小さい（1.3B と 175B のパラメータ）にもかかわらず、GPT-3 の出力よりも InstructGPT の出力を 85% の確率で好みました。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-three-stages">3 つの段階</h3><p>RLHF は単一の学習ランではありません。それは 3 つの逐次段階からなるパイプラインであり、各段階は前の段階を土台にしています。</p><p><strong>Stage 1: SFT.</strong> 指示応答ペア (Lesson 06) でベースモデルを学習します。これにより、指示には従えるが、どの応答が他より優れているかは知らないモデルが得られます。</p><p><strong>Stage 2: Reward Model.</strong> 人間の選好データを収集します: アノテータに同じプロンプトへの 2 つの応答を示し、「どちらが良いか?」と尋ねます。これらの選好を予測するモデルを学習します。報酬モデルは (プロンプト、応答) を入力として、スカラースコアを出力します。</p><p><strong>Stage 3: PPO.</strong> 報酬モデルを使用して、言語モデル向けの学習信号を生成します。言語モデルが応答を生成し、報酬モデルがそれをスコアし、PPO が言語モデルを更新して、より高いスコアの応答を生成するようにします。KL ダイバージェンスペナルティにより、言語モデルが SFT チェックポイントから大きく逸脱するのを防ぎます。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph TD
+    subgraph Stage1["Stage 1: SFT"]
+        B["Base Model"] --&gt; S["SFT Model"]
+        D["Instruction Data\n(27K examples)"] --&gt; S
+    end
+
+    subgraph Stage2["Stage 2: Reward Model"]
+        S --&gt; |"Generate responses"| P["Preference Pairs\n(prompt, winner, loser)"]
+        H["Human Annotators"] --&gt; P
+        P --&gt; R["Reward Model\nR(prompt, response) → score"]
+    end
+
+    subgraph Stage3["Stage 3: PPO"]
+        S --&gt; |"Initialize policy"| PI["Policy Model\n(being optimized)"]
+        S --&gt; |"Freeze as reference"| REF["Reference Model\n(frozen SFT)"]
+        PI --&gt; |"Generate"| RESP["Response"]
+        RESP --&gt; R
+        R --&gt; |"Reward signal"| PPO["PPO Update"]
+        REF --&gt; |"KL penalty"| PPO
+        PPO --&gt; |"Update"| PI
+    end
+
+    style S fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style R fill:#1a1a2e,stroke:#e94560,color:#fff
+    style PI fill:#1a1a2e,stroke:#0f3460,color:#fff
+    style REF fill:#1a1a2e,stroke:#0f3460,color:#fff
+    style PPO fill:#1a1a2e,stroke:#e94560,color:#fff</div></div></div></details><h3 id="the-reward-model">報酬モデル</h3><p>報酬モデルは、スコアラーとして転用された言語モデルです。SFTモデルを取り、語彙上の分布を出力する言語モデリングヘッドを、単一の数値を出力するスカラーヘッドに置き換えます。最終層を除いてアーキテクチャは同一です。</p><p>入力: プロンプトと応答を連結したもの。出力: 単一のスカラー報酬スコア。</p><p>学習データは人間の選好ペアです。各プロンプトについて、アノテータは2つの応答を見て、より良い方を選びます。これにより学習三つ組が作成されます：(prompt, preferred_response, rejected_response)。</p><p>損失関数はペアワイズ選好のBradley-Terryモデルを使用します。</p><div class="math-display" data-math="display">\text{loss} = -\log\big(\mathop{\mathrm{sigmoid}}(\text{reward}(\text{preferred}) - \text{reward}(\text{rejected}))\big)</div><p>これは重要な式です。<code>sigmoid(reward(A) - reward(B))</code> は、応答Aが応答Bより好まれる確率を与えます。損失は、報酬モデルが好まれた応答により高いスコアを割り当てるように押し進めます。</p><p>なぜ絶対スコアではなくペア比較なのか？ 人間は絶対的な品質スコア（「この応答は10点満点中7.3か7.5か」）をつけるのはとても苦手だが、相対比較（「AはBより優れているか」）はとても得意だ。Bradley-Terryモデルは相対比較を一貫した絶対スコアリングシステムに変換する。</p><p><strong>InstructGPT の数値：</strong> OpenAI は 40 人の請負業者から 33,000 組の比較ペアを集めた。1 回の比較に約 5 かかる。これは報酬モデル学習データに 2,750 時間の人的労働に相当する。</p><h3 id="ppo-proximal-policy-optimization">PPO：Proximal Policy Optimization</h3><p>PPO は強化学習アルゴリズムである。RLHF では、「環境」は報酬モデルであり、「エージェント」は言語モデルであり、「行動」はトークンを生成することである。</p><p>目的関数：</p><div class="math-display" data-math="display">\text{maximize:} \quad \mathbb{E}[R(\text{prompt}, \text{response})] - \beta \cdot \mathrm{KL}(\text{policy} \,\|\, \text{reference})</div><p>最初の項はモデルに高報酬の応答を生成させます。2つ目の項（KLダイバージェンスペナルティ）は、モデルがSFTチェックポイントから大きく逸脱するのを防ぎます。</p><p>なぜKLペナルティなのか？ これがなければ、モデルは退化した解を見つける。報酬モデルは人間の選好の有限なデータセットで訓練されている。盲点がある。言語モデルはその盲点を悪用する——報酬モデルでは高得点だが実際には無意味な出力を見つける。古典的な例：</p><ul><li>「私はとても役に立ち、害がない！」を繰り返すと、有用性/無害性の報酬モデルで高スコアになる</li><li>「高品質」にパターンマッチする、冗長で形式ばったが中身のない応答を生成する</li><li>訓練データで高報酬とたまたま相関していた特定のフレーズを悪用する</li></ul><p>KLペナルティは次のことを言います: 改善はできるが、まったく別のモデルにはなれません。すでに妥当だったSFTバージョンに近く留まってください。あまりに遠くにさまようと、KLコストが報酬を支配します。</p><p><strong>InstructGPT の数値：</strong> PPO の学習では lr=1.5e-5、KL 係数が <span class="math-inline" data-math="inline">\beta=0.02</span>、256K エピソード（プロンプト応答ペア）、バッチあたり 4 回の PPO エポックを使用した。RLHF パイプライン全体では GPU クラスタ上で数日かかった。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph LR
+    subgraph PPO["PPO Training Loop"]
+        direction TB
+        PROMPT["Sample prompt\nfrom dataset"] --&gt; GEN["Policy generates\nresponse"]
+        GEN --&gt; SCORE["Reward model\nscores response"]
+        GEN --&gt; KL["Compute KL divergence\nvs reference model"]
+        SCORE --&gt; OBJ["Objective:\nreward - beta * KL"]
+        KL --&gt; OBJ
+        OBJ --&gt; UPDATE["PPO gradient update\n(clipped surrogate loss)"]
+        UPDATE --&gt; |"repeat"| PROMPT
+    end
+
+    style PROMPT fill:#1a1a2e,stroke:#0f3460,color:#fff
+    style SCORE fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style KL fill:#1a1a2e,stroke:#e94560,color:#fff
+    style OBJ fill:#1a1a2e,stroke:#e94560,color:#fff</div></div></div></details><h3 id="the-ppo-objective-in-detail">詳細なPPO目的関数</h3><p>PPO は、過度に大きな更新を防ぐために「クリップ付き代理目的関数」を使う。新しい方策と古い方策の確率の比は、<span class="math-inline" data-math="inline">[1 - \epsilon, 1 + \epsilon]</span>の範囲にクリップされ、ここで <span class="math-inline" data-math="inline">\epsilon</span> は通常 0.2 である。</p><div class="math-display" data-math="display">\begin{aligned}
+\text{ratio} &amp;= \pi_{\text{new}}(\text{action} \mid \text{state}) / \pi_{\text{old}}(\text{action} \mid \text{state}) \\
+\text{clipped\_ratio} &amp;= \mathop{\mathrm{clip}}(\text{ratio}, 1 - \epsilon, 1 + \epsilon) \\
+\text{loss} &amp;= -\min(\text{ratio} \cdot \text{advantage}, \text{clipped\_ratio} \cdot \text{advantage})
+\end{aligned}</div><p>アドバンテージ関数は、現在の応答が期待される品質に比べてどれだけ優れているかを推定します。RLHF では：</p><pre><button class="code-copy" data-code="advantage = reward(prompt, response) - baseline">Copy</button><code>advantage = reward(prompt, response) - baseline</code></pre><p>ベースラインはしばしば最近の応答の平均報酬です。正のアドバンテージは、その応答が平均より良かったことを意味し、負のアドバンテージはより悪かったことを意味します。PPOは平均より上の応答の確率を上げ、平均より下の応答の確率を下げます。</p><p>クリッピングは破壊的な更新を防ぎます。単一のレスポンスが異常に高い報酬を得た場合、クリップなしの比率は非常に大きくなり、モデルがそのレスポンスへ劇的にシフトする可能性があります。クリッピングは更新を上限で抑え、学習の安定性を維持します。</p><h3 id="reward-hacking">報酬ハッキング</h3><p>RLHFの暗い側面。言語モデルは報酬モデルに対して最適化していますが、報酬モデルは人間の選好の不完全な代理です。言語モデルが報酬を最大化するようになると、報酬モデルの弱点を利用し始めます。</p><p>一般的な故障モード：</p><div class="table-wrap"><table><thead><tr><th>失敗</th><th>何が起きるか</th><th>なぜ</th></tr></thead><tbody><tr><td>冗長性</td><td>モデルは応答を次第に長くする</td><td>人間のアノテータはより長く詳細な応答を好むことが多く、そのため報酬モデルは長さに高いスコアを与える</td></tr><tr><td>媚び（シコファンシー）</td><td>モデルはユーザーの発言にすべて同意する</td><td>注釈者は、質問の前提に同意する回答を好んだ</td></tr><tr><td>ヘッジ</td><td>モデルは回答にコミットすることを拒否する</td><td>ヘッジされた応答（「これは多くの観点がある複雑な話題です…」）は、誤答と判定されることはほとんどない</td></tr><tr><td>フォーマット・ゲーミング（Format gaming）</td><td>モデルは箇条書きとヘッダーを過剰に使う</td><td>フォーマット済み（Formatted）の応答は、アノテーター（annotators）にとってより「洗練された（polished）」ように見えました</td></tr></tbody></table></div><p>緩和策：より強いKLペナルティ（モデルが弱点を悪用するほど遠くに逸れるのを防ぐ）、敵対的例で報酬モデルを訓練する（既知の失敗モードを修正する）、異なるアーキテクチャの複数の報酬モデルを使う（同時にすべてをハックするのはより難しい）。</p><h3 id="real-rlhf-pipelines">本物の RLHF パイプライン</h3><div class="table-wrap"><table><thead><tr><th>モデル</th><th>比較ペア</th><th>注釈者</th><th>RM サイズ</th><th>PPO のステップ</th><th>KL係数</th></tr></thead><tbody><tr><td>InstructGPT</td><td>33K</td><td>40</td><td>6B</td><td>256K</td><td>0.02</td></tr><tr><td>Llama 2 Chat</td><td>~1M</td><td>非公開（undisclosed）</td><td>70B</td><td>非公開（undisclosed）</td><td>0.01</td></tr><tr><td>Claude</td><td>非公開（undisclosed）</td><td>非公開（undisclosed）</td><td>非公開（undisclosed）</td><td>非公開（undisclosed）</td><td>非公開（undisclosed）</td></tr><tr><td>AnthropicのRLHF論文</td><td>22K</td><td>20</td><td>52B</td><td>50K</td><td>0.001</td></tr></tbody></table></div><p>Anthropicの2022年の論文は、22,000件の比較で52Bの報酬モデルを訓練した。より大きな報酬モデルはより信頼できる信号を生成し、PPO訓練をより安定にする。小さな報酬モデルで大きな言語モデルを訓練するのは危険である — 報酬モデルには、良い応答と悪い応答のニュアンスを捉えるだけの容量がない。</p><div class="lesson-figure" data-figure="rlhf-pipeline"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">rlhf-pipeline</span><span class="figure-note">静的ビルドでは対話型フィギュアは省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-synthetic-preference-data">ステップ 1: 合成選好データ（Synthetic Preference Data）</h3><p>プロダクションでは、人間のアノテーターが選好データを作成します。こちらは「選好される」応答が客観的に優れている（より簡潔で、より正確で、より役に立つ）合成ペアを作成します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import numpy as np
+
+PREFERENCE_DATA = [
+    {
+        "prompt": "What is the capital of France?",
+        "preferred": "The capital of France is Paris.",
+        "rejected": "France is a country in Europe. It has many cities. The capital is Paris. Paris is known for the Eiffel Tower.",
+    },
+    {
+        "prompt": "Explain gravity in one sentence.",
+        "preferred": "Gravity is the force that attracts objects with mass toward each other.",
+        "rejected": "Gravity is something that makes things fall down when you drop them.",
+    },
+    {
+        "prompt": "What is 15 times 7?",
+        "preferred": "15 times 7 is 105.",
+        "rejected": "Let me think about this. 15 times 7. Well, 10 times 7 is 70, and 5 times 7 is 35, so the answer might be around 105.",
+    },
+    {
+        "prompt": "Name three programming languages.",
+        "preferred": "Python, Rust, and TypeScript.",
+        "rejected": "There are many programming languages. Some popular ones include various languages like Python and others.",
+    },
+    {
+        "prompt": "What year did World War II end?",
+        "preferred": "World War II ended in 1945.",
+        "rejected": "World War II was a major global conflict. It involved many countries. The war ended in the mid-1940s, specifically in 1945.",
+    },
+    {
+        "prompt": "Define machine learning.",
+        "preferred": "Machine learning is a field where algorithms learn patterns from data to make predictions without being explicitly programmed.",
+        "rejected": "Machine learning is a type of AI. AI stands for artificial intelligence. Machine learning uses data to learn.",
+    },
+]'>Copy</button><code><span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+
+PREFERENCE_DATA = [
+    {
+        <span class="syn-string">"prompt"</span>: <span class="syn-string">"What is the capital of France?"</span>,
+        <span class="syn-string">"preferred"</span>: <span class="syn-string">"The capital of France is Paris."</span>,
+        <span class="syn-string">"rejected"</span>: <span class="syn-string">"France is a country in Europe. It has many cities. The capital is Paris. Paris is known for the Eiffel Tower."</span>,
+    },
+    {
+        <span class="syn-string">"prompt"</span>: <span class="syn-string">"Explain gravity in one sentence."</span>,
+        <span class="syn-string">"preferred"</span>: <span class="syn-string">"Gravity is the force that attracts objects with mass toward each other."</span>,
+        <span class="syn-string">"rejected"</span>: <span class="syn-string">"Gravity is something that makes things fall down when you drop them."</span>,
+    },
+    {
+        <span class="syn-string">"prompt"</span>: <span class="syn-string">"What is 15 times 7?"</span>,
+        <span class="syn-string">"preferred"</span>: <span class="syn-string">"15 times 7 is 105."</span>,
+        <span class="syn-string">"rejected"</span>: <span class="syn-string">"Let me think about this. 15 times 7. Well, 10 times 7 is 70, and 5 times 7 is 35, so the answer might be around 105."</span>,
+    },
+    {
+        <span class="syn-string">"prompt"</span>: <span class="syn-string">"Name three programming languages."</span>,
+        <span class="syn-string">"preferred"</span>: <span class="syn-string">"Python, Rust, and TypeScript."</span>,
+        <span class="syn-string">"rejected"</span>: <span class="syn-string">"There are many programming languages. Some popular ones include various languages like Python and others."</span>,
+    },
+    {
+        <span class="syn-string">"prompt"</span>: <span class="syn-string">"What year did World War II end?"</span>,
+        <span class="syn-string">"preferred"</span>: <span class="syn-string">"World War II ended in 1945."</span>,
+        <span class="syn-string">"rejected"</span>: <span class="syn-string">"World War II was a major global conflict. It involved many countries. The war ended in the mid-1940s, specifically in 1945."</span>,
+    },
+    {
+        <span class="syn-string">"prompt"</span>: <span class="syn-string">"Define machine learning."</span>,
+        <span class="syn-string">"preferred"</span>: <span class="syn-string">"Machine learning is a field where algorithms learn patterns from data to make predictions without being explicitly programmed."</span>,
+        <span class="syn-string">"rejected"</span>: <span class="syn-string">"Machine learning is a type of AI. AI stands for artificial intelligence. Machine learning uses data to learn."</span>,
+    },
+]</code></pre><p>選好された応答は簡潔で直接的である。拒否された応答は一般的な失敗モードを示す: 不要なパディング、ヘッジング、冗長な説明、不正確さ。これはSFTでは捉えられず、RLHFでは捉えられる種類の区別まさにこれだ。</p><h3 id="step-2-reward-model-architecture">ステップ2: 報酬モデルのアーキテクチャ</h3><p>報酬モデルはmini GPTのトランスフォーマーアーキテクチャを再利用し、語彙サイズの出力ヘッドを単一のスカラー射影に置き換えます。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import sys
+import os
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "..", "04-pre-training-mini-gpt", "code"))
+from main import MiniGPT, LayerNorm, Embedding, TransformerBlock
+
+
+class RewardModel:
+    def __init__(self, vocab_size=256, embed_dim=128, num_heads=4,
+                 num_layers=4, max_seq_len=128, ff_dim=512):
+        self.embedding = Embedding(vocab_size, embed_dim, max_seq_len)
+        self.blocks = [
+            TransformerBlock(embed_dim, num_heads, ff_dim)
+            for _ in range(num_layers)
+        ]
+        self.ln_f = LayerNorm(embed_dim)
+        self.reward_head = np.random.randn(embed_dim) * 0.02
+
+    def forward(self, token_ids):
+        seq_len = token_ids.shape[-1]
+        mask = np.triu(np.full((seq_len, seq_len), -1e9), k=1)
+
+        x = self.embedding.forward(token_ids)
+        for block in self.blocks:
+            x = block.forward(x, mask)
+        x = self.ln_f.forward(x)
+
+        last_hidden = x[:, -1, :]
+        reward = last_hidden @ self.reward_head
+
+        return reward'>Copy</button><code><span class="syn-keyword">import</span> sys
+<span class="syn-keyword">import</span> os
+sys.path.insert(<span class="syn-number">0</span>, os.path.join(os.path.dirname(__file__), <span class="syn-string">".."</span>, <span class="syn-string">".."</span>, <span class="syn-string">"04-pre-training-mini-gpt"</span>, <span class="syn-string">"code"</span>))
+<span class="syn-keyword">from</span> main <span class="syn-keyword">import</span> MiniGPT, LayerNorm, Embedding, TransformerBlock
+
+
+<span class="syn-keyword">class</span> RewardModel:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, vocab_size=<span class="syn-number">256</span>, embed_dim=<span class="syn-number">128</span>, num_heads=<span class="syn-number">4</span>,
+                 num_layers=<span class="syn-number">4</span>, max_seq_len=<span class="syn-number">128</span>, ff_dim=<span class="syn-number">512</span>):
+        <span class="syn-keyword">self</span>.embedding = Embedding(vocab_size, embed_dim, max_seq_len)
+        <span class="syn-keyword">self</span>.blocks = [
+            TransformerBlock(embed_dim, num_heads, ff_dim)
+            <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(num_layers)
+        ]
+        <span class="syn-keyword">self</span>.ln_f = LayerNorm(embed_dim)
+        <span class="syn-keyword">self</span>.reward_head = np.random.randn(embed_dim) * <span class="syn-number">0.02</span>
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, token_ids):
+        seq_len = token_ids.shape[-<span class="syn-number">1</span>]
+        mask = np.triu(np.full((seq_len, seq_len), -1e9), k=<span class="syn-number">1</span>)
+
+        x = <span class="syn-keyword">self</span>.embedding.forward(token_ids)
+        <span class="syn-keyword">for</span> block <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.blocks:
+            x = block.forward(x, mask)
+        x = <span class="syn-keyword">self</span>.ln_f.forward(x)
+
+        last_hidden = x[:, -<span class="syn-number">1</span>, :]
+        reward = last_hidden @ <span class="syn-keyword">self</span>.reward_head
+
+        <span class="syn-keyword">return</span> reward</code></pre><p>報酬モデルは<em>最後の</em>トークン位置の隠れ状態を取り、スカラーに射影します。なぜ最後のトークンかというと、因果的な注意マスクにより、最後の位置はそれ以前のすべてのトークンに注意を向けているからです。(prompt, response)系列全体を最も完全に表現しています。</p><h3 id="step-3-bradley-terry-loss">ステップ3：Bradley-Terry損失</h3><p>ペアワイズ選好データでBradley-Terryのペアワイズ損失を使って報酬モデルを学習する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def tokenize_for_reward(prompt, response, vocab_size=256):
+    prompt_tokens = [min(t, vocab_size - 1) for t in list(prompt.encode("utf-8"))]
+    response_tokens = [min(t, vocab_size - 1) for t in list(response.encode("utf-8"))]
+    return prompt_tokens + [0] + response_tokens
+
+
+def sigmoid(x):
+    return np.where(
+        x &gt;= 0,
+        1.0 / (1.0 + np.exp(-x)),
+        np.exp(x) / (1.0 + np.exp(x))
+    )
+
+
+def bradley_terry_loss(reward_preferred, reward_rejected):
+    diff = reward_preferred - reward_rejected
+    loss = -np.log(sigmoid(diff) + 1e-8)
+    return loss
+
+
+def train_reward_model(rm, preference_data, num_epochs=10, lr=1e-4, max_seq_len=128):
+    print(f"Training Reward Model: {len(preference_data)} preference pairs, {num_epochs} epochs")
+    print()
+
+    losses = []
+    accuracies = []
+
+    for epoch in range(num_epochs):
+        epoch_loss = 0.0
+        epoch_correct = 0
+        num_pairs = 0
+
+        indices = np.random.permutation(len(preference_data))
+
+        for idx in indices:
+            pair = preference_data[idx]
+
+            preferred_tokens = tokenize_for_reward(pair["prompt"], pair["preferred"])
+            rejected_tokens = tokenize_for_reward(pair["prompt"], pair["rejected"])
+
+            preferred_tokens = preferred_tokens[:max_seq_len]
+            rejected_tokens = rejected_tokens[:max_seq_len]
+
+            preferred_ids = np.array(preferred_tokens).reshape(1, -1)
+            rejected_ids = np.array(rejected_tokens).reshape(1, -1)
+
+            r_preferred = rm.forward(preferred_ids)[0]
+            r_rejected = rm.forward(rejected_ids)[0]
+
+            loss = bradley_terry_loss(r_preferred, r_rejected)
+
+            if r_preferred &gt; r_rejected:
+                epoch_correct += 1
+
+            diff = r_preferred - r_rejected
+            grad = sigmoid(diff) - 1.0
+
+            rm.reward_head -= lr * grad * rm.ln_f.forward(
+                rm.embedding.forward(preferred_ids)
+            )[:, -1, :].flatten()
+
+            epoch_loss += loss
+            num_pairs += 1
+
+        avg_loss = epoch_loss / max(num_pairs, 1)
+        accuracy = epoch_correct / max(num_pairs, 1)
+        losses.append(avg_loss)
+        accuracies.append(accuracy)
+
+        if epoch % 2 == 0:
+            print(f"  Epoch {epoch + 1:3d} | Loss: {avg_loss:.4f} | Accuracy: {accuracy:.1%}")
+
+    return rm, losses, accuracies'>Copy</button><code><span class="syn-keyword">def</span> tokenize_for_reward(prompt, response, vocab_size=<span class="syn-number">256</span>):
+    prompt_tokens = [min(t, vocab_size - <span class="syn-number">1</span>) <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> list(prompt.encode(<span class="syn-string">"utf-8"</span>))]
+    response_tokens = [min(t, vocab_size - <span class="syn-number">1</span>) <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> list(response.encode(<span class="syn-string">"utf-8"</span>))]
+    <span class="syn-keyword">return</span> prompt_tokens + [<span class="syn-number">0</span>] + response_tokens
+
+
+<span class="syn-keyword">def</span> sigmoid(x):
+    <span class="syn-keyword">return</span> np.where(
+        x &gt;= <span class="syn-number">0</span>,
+        <span class="syn-number">1.0</span> / (<span class="syn-number">1.0</span> + np.exp(-x)),
+        np.exp(x) / (<span class="syn-number">1.0</span> + np.exp(x))
+    )
+
+
+<span class="syn-keyword">def</span> bradley_terry_loss(reward_preferred, reward_rejected):
+    diff = reward_preferred - reward_rejected
+    loss = -np.log(sigmoid(diff) + 1e-<span class="syn-number">8</span>)
+    <span class="syn-keyword">return</span> loss
+
+
+<span class="syn-keyword">def</span> train_reward_model(rm, preference_data, num_epochs=<span class="syn-number">10</span>, lr=1e-<span class="syn-number">4</span>, max_seq_len=<span class="syn-number">128</span>):
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"Training Reward Model: {len(preference_data)} preference pairs, {num_epochs} epochs"</span>)
+    <span class="syn-keyword">print</span>()
+
+    losses = []
+    accuracies = []
+
+    <span class="syn-keyword">for</span> epoch <span class="syn-keyword">in</span> range(num_epochs):
+        epoch_loss = <span class="syn-number">0.0</span>
+        epoch_correct = <span class="syn-number">0</span>
+        num_pairs = <span class="syn-number">0</span>
+
+        indices = np.random.permutation(len(preference_data))
+
+        <span class="syn-keyword">for</span> idx <span class="syn-keyword">in</span> indices:
+            pair = preference_data[idx]
+
+            preferred_tokens = tokenize_for_reward(pair[<span class="syn-string">"prompt"</span>], pair[<span class="syn-string">"preferred"</span>])
+            rejected_tokens = tokenize_for_reward(pair[<span class="syn-string">"prompt"</span>], pair[<span class="syn-string">"rejected"</span>])
+
+            preferred_tokens = preferred_tokens[:max_seq_len]
+            rejected_tokens = rejected_tokens[:max_seq_len]
+
+            preferred_ids = np.array(preferred_tokens).reshape(<span class="syn-number">1</span>, -<span class="syn-number">1</span>)
+            rejected_ids = np.array(rejected_tokens).reshape(<span class="syn-number">1</span>, -<span class="syn-number">1</span>)
+
+            r_preferred = rm.forward(preferred_ids)[<span class="syn-number">0</span>]
+            r_rejected = rm.forward(rejected_ids)[<span class="syn-number">0</span>]
+
+            loss = bradley_terry_loss(r_preferred, r_rejected)
+
+            <span class="syn-keyword">if</span> r_preferred &gt; r_rejected:
+                epoch_correct += <span class="syn-number">1</span>
+
+            diff = r_preferred - r_rejected
+            grad = sigmoid(diff) - <span class="syn-number">1.0</span>
+
+            rm.reward_head -= lr * grad * rm.ln_f.forward(
+                rm.embedding.forward(preferred_ids)
+            )[:, -<span class="syn-number">1</span>, :].flatten()
+
+            epoch_loss += loss
+            num_pairs += <span class="syn-number">1</span>
+
+        avg_loss = epoch_loss / max(num_pairs, <span class="syn-number">1</span>)
+        accuracy = epoch_correct / max(num_pairs, <span class="syn-number">1</span>)
+        losses.append(avg_loss)
+        accuracies.append(accuracy)
+
+        <span class="syn-keyword">if</span> epoch % <span class="syn-number">2</span> == <span class="syn-number">0</span>:
+            <span class="syn-keyword">print</span>(f<span class="syn-string">"  Epoch {epoch + 1:3d} | Loss: {avg_loss:.4f} | Accuracy: {accuracy:.1%}"</span>)
+
+    <span class="syn-keyword">return</span> rm, losses, accuracies</code></pre><p>精度指標は単純です。報酬モデルが正しくランク付けした選好ペアの割合はどれくらいかというものです。ランダムなモデルは 50% です。きれいなデータでよく訓練された報酬モデルは 70% を超えるべきです。InstructGPT の報酬モデルは、保留中の比較で約 72% の精度を達成しました。これは低く聞こえるかもしれませんが、実は良いのです。多くの選好ペアは人間にとっても曖昧だからです（注釈者間の一致率は約 73% でした）。</p><h3 id="step-4-simplified-ppo-loop">ステップ4: 簡略化された PPO ループ</h3><p>フルPPOは複雑だ。この実装は中核メカニズムを捉えている：応答を生成し、スコアを付け、アドバンテージを計算し、KLペナルティ付きでポリシーを更新する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def compute_kl_divergence(policy_logits, reference_logits):
+    policy_probs = np.exp(policy_logits - policy_logits.max(axis=-1, keepdims=True))
+    policy_probs = policy_probs / policy_probs.sum(axis=-1, keepdims=True)
+    policy_probs = np.clip(policy_probs, 1e-10, 1.0)
+
+    ref_probs = np.exp(reference_logits - reference_logits.max(axis=-1, keepdims=True))
+    ref_probs = ref_probs / ref_probs.sum(axis=-1, keepdims=True)
+    ref_probs = np.clip(ref_probs, 1e-10, 1.0)
+
+    kl = np.sum(policy_probs * np.log(policy_probs / ref_probs), axis=-1)
+    return kl.mean()
+
+
+def generate_response(model, prompt_tokens, max_new_tokens=30, temperature=0.8, max_seq_len=128):
+    tokens = list(prompt_tokens)
+
+    for _ in range(max_new_tokens):
+        context = np.array(tokens[-max_seq_len:]).reshape(1, -1)
+        logits = model.forward(context)
+        next_logits = logits[0, -1, :]
+
+        next_logits = next_logits / max(temperature, 1e-8)
+        probs = np.exp(next_logits - next_logits.max())
+        probs = probs / probs.sum()
+        probs = np.clip(probs, 1e-10, 1.0)
+        probs = probs / probs.sum()
+
+        next_token = np.random.choice(len(probs), p=probs)
+        tokens.append(int(next_token))
+
+    return tokens
+
+
+def copy_model_weights(source, target):
+    target.embedding.token_embed = source.embedding.token_embed.copy()
+    target.embedding.pos_embed = source.embedding.pos_embed.copy()
+    target.ln_f.gamma = source.ln_f.gamma.copy()
+    target.ln_f.beta = source.ln_f.beta.copy()
+    for s_block, t_block in zip(source.blocks, target.blocks):
+        t_block.attn.W_q = s_block.attn.W_q.copy()
+        t_block.attn.W_k = s_block.attn.W_k.copy()
+        t_block.attn.W_v = s_block.attn.W_v.copy()
+        t_block.attn.W_out = s_block.attn.W_out.copy()
+        t_block.ffn.W1 = s_block.ffn.W1.copy()
+        t_block.ffn.W2 = s_block.ffn.W2.copy()
+        t_block.ffn.b1 = s_block.ffn.b1.copy()
+        t_block.ffn.b2 = s_block.ffn.b2.copy()
+        t_block.ln1.gamma = s_block.ln1.gamma.copy()
+        t_block.ln1.beta = s_block.ln1.beta.copy()
+        t_block.ln2.gamma = s_block.ln2.gamma.copy()
+        t_block.ln2.beta = s_block.ln2.beta.copy()
+
+
+def ppo_training(policy_model, reference_model, reward_model, prompts,
+                 num_episodes=20, lr=1.5e-5, kl_coeff=0.02, max_seq_len=128):
+    print(f"PPO Training: {num_episodes} episodes, lr={lr}, KL coeff={kl_coeff}")
+    print()
+
+    rewards_history = []
+    kl_history = []
+
+    for episode in range(num_episodes):
+        prompt_text = prompts[episode % len(prompts)]
+        prompt_tokens = [min(t, 252) for t in list(prompt_text.encode("utf-8"))]
+
+        response_tokens = generate_response(
+            policy_model, prompt_tokens,
+            max_new_tokens=20, temperature=0.8, max_seq_len=max_seq_len
+        )
+
+        response_ids = np.array(response_tokens[:max_seq_len]).reshape(1, -1)
+        reward = reward_model.forward(response_ids)[0]
+
+        policy_logits = policy_model.forward(response_ids)
+        ref_logits = reference_model.forward(response_ids)
+        kl = compute_kl_divergence(policy_logits, ref_logits)
+
+        total_reward = reward - kl_coeff * kl
+
+        rewards_history.append(float(reward))
+        kl_history.append(float(kl))
+
+        for block in policy_model.blocks:
+            update_scale = lr * total_reward
+            block.ffn.W1 += update_scale * np.random.randn(*block.ffn.W1.shape) * 0.01
+            block.ffn.W2 += update_scale * np.random.randn(*block.ffn.W2.shape) * 0.01
+
+        if episode % 5 == 0:
+            avg_reward = np.mean(rewards_history[-5:]) if rewards_history else 0
+            avg_kl = np.mean(kl_history[-5:]) if kl_history else 0
+            print(f"  Episode {episode:3d} | Reward: {reward:.4f} | KL: {kl:.4f} | "
+                  f"Avg Reward: {avg_reward:.4f}")
+
+    return policy_model, rewards_history, kl_history'>Copy</button><code><span class="syn-keyword">def</span> compute_kl_divergence(policy_logits, reference_logits):
+    policy_probs = np.exp(policy_logits - policy_logits.max(axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>))
+    policy_probs = policy_probs / policy_probs.sum(axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+    policy_probs = np.clip(policy_probs, 1e-<span class="syn-number">10</span>, <span class="syn-number">1.0</span>)
+
+    ref_probs = np.exp(reference_logits - reference_logits.max(axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>))
+    ref_probs = ref_probs / ref_probs.sum(axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+    ref_probs = np.clip(ref_probs, 1e-<span class="syn-number">10</span>, <span class="syn-number">1.0</span>)
+
+    kl = np.sum(policy_probs * np.log(policy_probs / ref_probs), axis=-<span class="syn-number">1</span>)
+    <span class="syn-keyword">return</span> kl.mean()
+
+
+<span class="syn-keyword">def</span> generate_response(model, prompt_tokens, max_new_tokens=<span class="syn-number">30</span>, temperature=<span class="syn-number">0.8</span>, max_seq_len=<span class="syn-number">128</span>):
+    tokens = list(prompt_tokens)
+
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(max_new_tokens):
+        context = np.array(tokens[-max_seq_len:]).reshape(<span class="syn-number">1</span>, -<span class="syn-number">1</span>)
+        logits = model.forward(context)
+        next_logits = logits[<span class="syn-number">0</span>, -<span class="syn-number">1</span>, :]
+
+        next_logits = next_logits / max(temperature, 1e-<span class="syn-number">8</span>)
+        probs = np.exp(next_logits - next_logits.max())
+        probs = probs / probs.sum()
+        probs = np.clip(probs, 1e-<span class="syn-number">10</span>, <span class="syn-number">1.0</span>)
+        probs = probs / probs.sum()
+
+        next_token = np.random.choice(len(probs), p=probs)
+        tokens.append(int(next_token))
+
+    <span class="syn-keyword">return</span> tokens
+
+
+<span class="syn-keyword">def</span> copy_model_weights(source, target):
+    target.embedding.token_embed = source.embedding.token_embed.copy()
+    target.embedding.pos_embed = source.embedding.pos_embed.copy()
+    target.ln_f.gamma = source.ln_f.gamma.copy()
+    target.ln_f.beta = source.ln_f.beta.copy()
+    <span class="syn-keyword">for</span> s_block, t_block <span class="syn-keyword">in</span> zip(source.blocks, target.blocks):
+        t_block.attn.W_q = s_block.attn.W_q.copy()
+        t_block.attn.W_k = s_block.attn.W_k.copy()
+        t_block.attn.W_v = s_block.attn.W_v.copy()
+        t_block.attn.W_out = s_block.attn.W_out.copy()
+        t_block.ffn.W1 = s_block.ffn.W1.copy()
+        t_block.ffn.W2 = s_block.ffn.W2.copy()
+        t_block.ffn.b1 = s_block.ffn.b1.copy()
+        t_block.ffn.b2 = s_block.ffn.b2.copy()
+        t_block.ln1.gamma = s_block.ln1.gamma.copy()
+        t_block.ln1.beta = s_block.ln1.beta.copy()
+        t_block.ln2.gamma = s_block.ln2.gamma.copy()
+        t_block.ln2.beta = s_block.ln2.beta.copy()
+
+
+<span class="syn-keyword">def</span> ppo_training(policy_model, reference_model, reward_model, prompts,
+                 num_episodes=<span class="syn-number">20</span>, lr=<span class="syn-number">1.</span>5e-<span class="syn-number">5</span>, kl_coeff=<span class="syn-number">0.02</span>, max_seq_len=<span class="syn-number">128</span>):
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"PPO Training: {num_episodes} episodes, lr={lr}, KL coeff={kl_coeff}"</span>)
+    <span class="syn-keyword">print</span>()
+
+    rewards_history = []
+    kl_history = []
+
+    <span class="syn-keyword">for</span> episode <span class="syn-keyword">in</span> range(num_episodes):
+        prompt_text = prompts[episode % len(prompts)]
+        prompt_tokens = [min(t, <span class="syn-number">252</span>) <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> list(prompt_text.encode(<span class="syn-string">"utf-8"</span>))]
+
+        response_tokens = generate_response(
+            policy_model, prompt_tokens,
+            max_new_tokens=<span class="syn-number">20</span>, temperature=<span class="syn-number">0.8</span>, max_seq_len=max_seq_len
+        )
+
+        response_ids = np.array(response_tokens[:max_seq_len]).reshape(<span class="syn-number">1</span>, -<span class="syn-number">1</span>)
+        reward = reward_model.forward(response_ids)[<span class="syn-number">0</span>]
+
+        policy_logits = policy_model.forward(response_ids)
+        ref_logits = reference_model.forward(response_ids)
+        kl = compute_kl_divergence(policy_logits, ref_logits)
+
+        total_reward = reward - kl_coeff * kl
+
+        rewards_history.append(float(reward))
+        kl_history.append(float(kl))
+
+        <span class="syn-keyword">for</span> block <span class="syn-keyword">in</span> policy_model.blocks:
+            update_scale = lr * total_reward
+            block.ffn.W1 += update_scale * np.random.randn(*block.ffn.W1.shape) * <span class="syn-number">0.01</span>
+            block.ffn.W2 += update_scale * np.random.randn(*block.ffn.W2.shape) * <span class="syn-number">0.01</span>
+
+        <span class="syn-keyword">if</span> episode % <span class="syn-number">5</span> == <span class="syn-number">0</span>:
+            avg_reward = np.mean(rewards_history[-<span class="syn-number">5</span>:]) <span class="syn-keyword">if</span> rewards_history <span class="syn-keyword">else</span> <span class="syn-number">0</span>
+            avg_kl = np.mean(kl_history[-<span class="syn-number">5</span>:]) <span class="syn-keyword">if</span> kl_history <span class="syn-keyword">else</span> <span class="syn-number">0</span>
+            <span class="syn-keyword">print</span>(f<span class="syn-string">"  Episode {episode:3d} | Reward: {reward:.4f} | KL: {kl:.4f} | "</span>
+                  f<span class="syn-string">"Avg Reward: {avg_reward:.4f}"</span>)
+
+    <span class="syn-keyword">return</span> policy_model, rewards_history, kl_history</code></pre><p>コアループ: (1) プロンプトをサンプリング、(2) 応答を生成、(3) 報酬モデルでスコアリング、(4) 凍結された参照に対する KL ダイバージェンスを計算、(5) 調整済み報酬（報酬から KL ペナルティを引いたもの）を計算、(6) ポリシーを更新。KL ペナルティはポリシーが参照から逸脱するにつれて大きくなり、報酬ハッキングを自動的に防ぎます。</p><h3 id="step-5-reward-score-comparison">ステップ5：報酬スコアの比較</h3><p>RLHF 後、ポリシーモデルの応答は、元の SFT モデルの応答よりも報酬モデルで高スコアになるべきです。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def compare_models(sft_model, rlhf_model, reward_model, prompts, max_seq_len=128):
+    print(&quot;Model Comparison (reward scores)&quot;)
+    print(&quot;-&quot; * 60)
+    print(f&quot;  {'Prompt':&lt;35} {'SFT':&gt;10} {'RLHF':&gt;10}&quot;)
+    print(&quot;  &quot; + &quot;-&quot; * 55)
+
+    sft_total = 0.0
+    rlhf_total = 0.0
+
+    for prompt in prompts:
+        prompt_tokens = [min(t, 252) for t in list(prompt.encode(&quot;utf-8&quot;))]
+
+        sft_response = generate_response(
+            sft_model, prompt_tokens,
+            max_new_tokens=20, temperature=0.6, max_seq_len=max_seq_len
+        )
+        rlhf_response = generate_response(
+            rlhf_model, prompt_tokens,
+            max_new_tokens=20, temperature=0.6, max_seq_len=max_seq_len
+        )
+
+        sft_ids = np.array(sft_response[:max_seq_len]).reshape(1, -1)
+        rlhf_ids = np.array(rlhf_response[:max_seq_len]).reshape(1, -1)
+
+        sft_reward = reward_model.forward(sft_ids)[0]
+        rlhf_reward = reward_model.forward(rlhf_ids)[0]
+
+        sft_total += sft_reward
+        rlhf_total += rlhf_reward
+
+        truncated_prompt = prompt[:33] + &quot;..&quot; if len(prompt) &gt; 35 else prompt
+        print(f&quot;  {truncated_prompt:&lt;35} {sft_reward:&gt;10.4f} {rlhf_reward:&gt;10.4f}&quot;)
+
+    n = len(prompts)
+    print(&quot;  &quot; + &quot;-&quot; * 55)
+    print(f&quot;  {'Average':&lt;35} {sft_total/n:&gt;10.4f} {rlhf_total/n:&gt;10.4f}&quot;)
+
+    return sft_total / n, rlhf_total / n">Copy</button><code><span class="syn-keyword">def</span> compare_models(sft_model, rlhf_model, reward_model, prompts, max_seq_len=<span class="syn-number">128</span>):
+    <span class="syn-keyword">print</span>(<span class="syn-string">"Model Comparison (reward scores)"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">60</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'Prompt':&lt;35} {'SFT':&gt;10} {'RLHF':&gt;10}"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"  "</span> + <span class="syn-string">"-"</span> * <span class="syn-number">55</span>)
+
+    sft_total = <span class="syn-number">0.0</span>
+    rlhf_total = <span class="syn-number">0.0</span>
+
+    <span class="syn-keyword">for</span> prompt <span class="syn-keyword">in</span> prompts:
+        prompt_tokens = [min(t, <span class="syn-number">252</span>) <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> list(prompt.encode(<span class="syn-string">"utf-8"</span>))]
+
+        sft_response = generate_response(
+            sft_model, prompt_tokens,
+            max_new_tokens=<span class="syn-number">20</span>, temperature=<span class="syn-number">0.6</span>, max_seq_len=max_seq_len
+        )
+        rlhf_response = generate_response(
+            rlhf_model, prompt_tokens,
+            max_new_tokens=<span class="syn-number">20</span>, temperature=<span class="syn-number">0.6</span>, max_seq_len=max_seq_len
+        )
+
+        sft_ids = np.array(sft_response[:max_seq_len]).reshape(<span class="syn-number">1</span>, -<span class="syn-number">1</span>)
+        rlhf_ids = np.array(rlhf_response[:max_seq_len]).reshape(<span class="syn-number">1</span>, -<span class="syn-number">1</span>)
+
+        sft_reward = reward_model.forward(sft_ids)[<span class="syn-number">0</span>]
+        rlhf_reward = reward_model.forward(rlhf_ids)[<span class="syn-number">0</span>]
+
+        sft_total += sft_reward
+        rlhf_total += rlhf_reward
+
+        truncated_prompt = prompt[:<span class="syn-number">33</span>] + <span class="syn-string">".."</span> <span class="syn-keyword">if</span> len(prompt) &gt; <span class="syn-number">35</span> <span class="syn-keyword">else</span> prompt
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  {truncated_prompt:&lt;35} {sft_reward:&gt;10.4f} {rlhf_reward:&gt;10.4f}"</span>)
+
+    n = len(prompts)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"  "</span> + <span class="syn-string">"-"</span> * <span class="syn-number">55</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'Average':&lt;35} {sft_total/n:&gt;10.4f} {rlhf_total/n:&gt;10.4f}"</span>)
+
+    <span class="syn-keyword">return</span> sft_total / n, rlhf_total / n</code></pre><h2 id="use-it" class=" section-use">It を使う</h2><h3 id="full-rlhf-pipeline-demo">フルRLHFパイプラインのデモ</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="if __name__ == &quot;__main__&quot;:
+    np.random.seed(42)
+
+    print(&quot;=&quot; * 70)
+    print(&quot;RLHF PIPELINE: REWARD MODEL + PPO&quot;)
+    print(&quot;=&quot; * 70)
+    print()
+
+    print(&quot;STAGE 1: SFT Model (from Lesson 06)&quot;)
+    print(&quot;-&quot; * 40)
+    sft_model = MiniGPT(
+        vocab_size=256, embed_dim=128, num_heads=4,
+        num_layers=4, max_seq_len=128, ff_dim=512
+    )
+    print(f&quot;  Parameters: {sft_model.count_parameters():,}&quot;)
+    print()
+
+    print(&quot;STAGE 2: Train Reward Model&quot;)
+    print(&quot;-&quot; * 40)
+    rm = RewardModel(
+        vocab_size=256, embed_dim=128, num_heads=4,
+        num_layers=4, max_seq_len=128, ff_dim=512
+    )
+
+    rm, rm_losses, rm_accuracies = train_reward_model(rm, PREFERENCE_DATA, num_epochs=10, lr=1e-4)
+    print()
+
+    print(&quot;Reward Model Evaluation:&quot;)
+    print(&quot;-&quot; * 40)
+    correct = 0
+    for pair in PREFERENCE_DATA:
+        pref_tokens = tokenize_for_reward(pair[&quot;prompt&quot;], pair[&quot;preferred&quot;])[:128]
+        rej_tokens = tokenize_for_reward(pair[&quot;prompt&quot;], pair[&quot;rejected&quot;])[:128]
+
+        r_pref = rm.forward(np.array(pref_tokens).reshape(1, -1))[0]
+        r_rej = rm.forward(np.array(rej_tokens).reshape(1, -1))[0]
+
+        if r_pref &gt; r_rej:
+            correct += 1
+        print(f&quot;  Preferred: {r_pref:+.4f} | Rejected: {r_rej:+.4f} | {'Correct' if r_pref &gt; r_rej else 'Wrong'}&quot;)
+
+    print(f&quot;\n  Accuracy: {correct}/{len(PREFERENCE_DATA)} = {correct/len(PREFERENCE_DATA):.1%}&quot;)
+    print()
+
+    print(&quot;STAGE 3: PPO Training&quot;)
+    print(&quot;-&quot; * 40)
+
+    policy_model = MiniGPT(
+        vocab_size=256, embed_dim=128, num_heads=4,
+        num_layers=4, max_seq_len=128, ff_dim=512
+    )
+    reference_model = MiniGPT(
+        vocab_size=256, embed_dim=128, num_heads=4,
+        num_layers=4, max_seq_len=128, ff_dim=512
+    )
+
+    copy_model_weights(sft_model, policy_model)
+    copy_model_weights(sft_model, reference_model)
+
+    train_prompts = [pair[&quot;prompt&quot;] for pair in PREFERENCE_DATA]
+
+    policy_model, rewards, kls = ppo_training(
+        policy_model, reference_model, rm,
+        train_prompts, num_episodes=20, lr=1.5e-5, kl_coeff=0.02
+    )
+    print()
+
+    print(&quot;=&quot; * 70)
+    print(&quot;COMPARISON: SFT vs RLHF&quot;)
+    print(&quot;=&quot; * 70)
+    print()
+
+    eval_prompts = [
+        &quot;What is the capital of France?&quot;,
+        &quot;Explain gravity.&quot;,
+        &quot;Name three programming languages.&quot;,
+    ]
+
+    sft_avg, rlhf_avg = compare_models(sft_model, policy_model, rm, eval_prompts)
+    print()
+
+    print(&quot;=&quot; * 70)
+    print(&quot;KL DIVERGENCE ANALYSIS&quot;)
+    print(&quot;=&quot; * 70)
+    print()
+
+    if kls:
+        print(f&quot;  Initial KL: {kls[0]:.4f}&quot;)
+        print(f&quot;  Final KL:   {kls[-1]:.4f}&quot;)
+        print(f&quot;  Max KL:     {max(kls):.4f}&quot;)
+        kl_threshold = 0.1
+        print(f&quot;  KL &gt; {kl_threshold}: {'Yes (model drifted significantly)' if max(kls) &gt; kl_threshold else 'No (model stayed close to reference)'}&quot;)">Copy</button><code><span class="syn-keyword">if</span> __name__ == <span class="syn-string">"__main__"</span>:
+    np.random.seed(<span class="syn-number">42</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">70</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"RLHF PIPELINE: REWARD MODEL + PPO"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">70</span>)
+    <span class="syn-keyword">print</span>()
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"STAGE 1: SFT Model (from Lesson 06)"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">40</span>)
+    sft_model = MiniGPT(
+        vocab_size=<span class="syn-number">256</span>, embed_dim=<span class="syn-number">128</span>, num_heads=<span class="syn-number">4</span>,
+        num_layers=<span class="syn-number">4</span>, max_seq_len=<span class="syn-number">128</span>, ff_dim=<span class="syn-number">512</span>
+    )
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Parameters: {sft_model.count_parameters():,}"</span>)
+    <span class="syn-keyword">print</span>()
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"STAGE 2: Train Reward Model"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">40</span>)
+    rm = RewardModel(
+        vocab_size=<span class="syn-number">256</span>, embed_dim=<span class="syn-number">128</span>, num_heads=<span class="syn-number">4</span>,
+        num_layers=<span class="syn-number">4</span>, max_seq_len=<span class="syn-number">128</span>, ff_dim=<span class="syn-number">512</span>
+    )
+
+    rm, rm_losses, rm_accuracies = train_reward_model(rm, PREFERENCE_DATA, num_epochs=<span class="syn-number">10</span>, lr=1e-<span class="syn-number">4</span>)
+    <span class="syn-keyword">print</span>()
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"Reward Model Evaluation:"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">40</span>)
+    correct = <span class="syn-number">0</span>
+    <span class="syn-keyword">for</span> pair <span class="syn-keyword">in</span> PREFERENCE_DATA:
+        pref_tokens = tokenize_for_reward(pair[<span class="syn-string">"prompt"</span>], pair[<span class="syn-string">"preferred"</span>])[:<span class="syn-number">128</span>]
+        rej_tokens = tokenize_for_reward(pair[<span class="syn-string">"prompt"</span>], pair[<span class="syn-string">"rejected"</span>])[:<span class="syn-number">128</span>]
+
+        r_pref = rm.forward(np.array(pref_tokens).reshape(<span class="syn-number">1</span>, -<span class="syn-number">1</span>))[<span class="syn-number">0</span>]
+        r_rej = rm.forward(np.array(rej_tokens).reshape(<span class="syn-number">1</span>, -<span class="syn-number">1</span>))[<span class="syn-number">0</span>]
+
+        <span class="syn-keyword">if</span> r_pref &gt; r_rej:
+            correct += <span class="syn-number">1</span>
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  Preferred: {r_pref:+.4f} | Rejected: {r_rej:+.4f} | {'Correct' if r_pref &gt; r_rej else 'Wrong'}"</span>)
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n  Accuracy: {correct}/{len(PREFERENCE_DATA)} = {correct/len(PREFERENCE_DATA):.1%}"</span>)
+    <span class="syn-keyword">print</span>()
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"STAGE 3: PPO Training"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">40</span>)
+
+    policy_model = MiniGPT(
+        vocab_size=<span class="syn-number">256</span>, embed_dim=<span class="syn-number">128</span>, num_heads=<span class="syn-number">4</span>,
+        num_layers=<span class="syn-number">4</span>, max_seq_len=<span class="syn-number">128</span>, ff_dim=<span class="syn-number">512</span>
+    )
+    reference_model = MiniGPT(
+        vocab_size=<span class="syn-number">256</span>, embed_dim=<span class="syn-number">128</span>, num_heads=<span class="syn-number">4</span>,
+        num_layers=<span class="syn-number">4</span>, max_seq_len=<span class="syn-number">128</span>, ff_dim=<span class="syn-number">512</span>
+    )
+
+    copy_model_weights(sft_model, policy_model)
+    copy_model_weights(sft_model, reference_model)
+
+    train_prompts = [pair[<span class="syn-string">"prompt"</span>] <span class="syn-keyword">for</span> pair <span class="syn-keyword">in</span> PREFERENCE_DATA]
+
+    policy_model, rewards, kls = ppo_training(
+        policy_model, reference_model, rm,
+        train_prompts, num_episodes=<span class="syn-number">20</span>, lr=<span class="syn-number">1.</span>5e-<span class="syn-number">5</span>, kl_coeff=<span class="syn-number">0.02</span>
+    )
+    <span class="syn-keyword">print</span>()
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">70</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"COMPARISON: SFT vs RLHF"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">70</span>)
+    <span class="syn-keyword">print</span>()
+
+    eval_prompts = [
+        <span class="syn-string">"What is the capital of France?"</span>,
+        <span class="syn-string">"Explain gravity."</span>,
+        <span class="syn-string">"Name three programming languages."</span>,
+    ]
+
+    sft_avg, rlhf_avg = compare_models(sft_model, policy_model, rm, eval_prompts)
+    <span class="syn-keyword">print</span>()
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">70</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"KL DIVERGENCE ANALYSIS"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">70</span>)
+    <span class="syn-keyword">print</span>()
+
+    <span class="syn-keyword">if</span> kls:
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  Initial KL: {kls[0]:.4f}"</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  Final KL:   {kls[-1]:.4f}"</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  Max KL:     {max(kls):.4f}"</span>)
+        kl_threshold = <span class="syn-number">0.1</span>
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  KL &gt; {kl_threshold}: {'Yes (model drifted significantly)' if max(kls) &gt; kl_threshold else 'No (model stayed close to reference)'}"</span>)</code></pre><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンは <code>outputs/prompt-reward-model-designer.md</code> を生成します。報酬モデル学習パイプラインを設計するためのプロンプトです。目標となる挙動（helpful、coding ability、safety）が与えられると、データ収集プロトコル、アノテータガイドライン、報酬モデルの評価基準を生成します。</p><h2 id="exercises" class="">演習</h2><ol><li>報酬モデルを変更し、最後の位置のみの代わりにすべての隠れ状態の平均を使用する。精度を比較する。平均プーリング手法はすべてのトークンに等しい重みを与え、一方、最後の位置の手法は因果的アテンションに情報集約を依存させる。6組の選好ペアでテストし、どちらの手法がより高い精度スコアを示すかを報告する。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li>報酬モデルのキャリブレーションを実装する。訓練後、すべての選好ペアを報酬モデルに通し、次を計算する：(a) 選好された応答の平均報酬、(b) 拒否された応答の平均報酬、(c) マージン（選好された minus 拒否された）。よくキャリブレーションされたモデルは明確なマージンを持つべきである。次に新しい選好ペアを4つ追加し、未見データでマージンが維持されるか確認する。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li>リワードハッキングをシミュレートします。長い回答に高いスコアを与えるリワードモデル（reward = len(response) / 100）を作成します。この不具合のあるリワードモデルで PPO を実行し、ポリシーモデルがますます長く反復的な出力を生成する様子を観察します。次に KL ペナルティ 0.1 を追加し、それが退化した挙動を防ぐことを示します。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li>多目的報酬を実装する。役立ち度と簡潔さそれぞれのための 2 つの報酬モデルを訓練する。それらを <span class="math-inline" data-math="inline">R = 0.7 \cdot R_{\text{helpful}} + 0.3 \cdot R_{\text{concise}}</span> として組み合わせる。組み合わせた目的関数が、単一の役立ち度報酬の冗長さの落とし穴を避けつつ、役立ち度と簡潔さの両方を備えた応答を生成することを示す。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li>異なるKL係数を比較する。PPOを<span class="math-inline" data-math="inline">\beta=0.001</span>（低すぎる、報酬ハッキング）、<span class="math-inline" data-math="inline">\beta=0.02</span>（標準）、<span class="math-inline" data-math="inline">\beta=0.5</span>（高すぎる、学習なし）で実行する。それぞれについて報酬曲線とKL曲線をプロットする。<span class="math-inline" data-math="inline">\beta=0.02</span>のランは、bounded KLを伴う安定した報酬改善を示すはずである。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>RLHF</td><td class="col-says">「人間のフィードバックによる学習」</td><td>人間フィードバックからの強化学習: 言語モデル出力を人間の選好シグナルを用いて最適化する3段階のパイプライン（SFT、報酬モデル、PPO）</td></tr><tr><td>報酬モデル</td><td class="col-says">"応答をスコアリングするモデル"</td><td>スカラー出力ヘッドを持つトランスフォーマーで、Bradley-Terry損失を用いてペアごとの人間の選好で訓練されたもの</td></tr><tr><td>ブラッドリー＝テリー</td><td class="col-says">「比較モデル」</td><td><span class="math-inline" data-math="inline">P(A &gt; B) = \mathop{\mathrm{sigmoid}}(\text{score}(A) - \text{score}(B))</span> を用いる確率的モデルで、ペアワイズ選好を一貫したスコア関数に変換します</td></tr><tr><td>PPO</td><td class="col-says">「RLアルゴリズム」</td><td>近傍方策最適化: 報酬を最大化するために方策を更新しつつ、更新の大きさをクリップして不安定化を防ぐ</td></tr><tr><td>ダイバージェンス</td><td class="col-says">「2つの分布の違い」</td><td>ポリシーモデルのトークン分布と参照モデルのトークン分布のずれの尺度—報酬ハッキングを防ぐためのペナルティとして使われます</td></tr><tr><td>KLペナルティ</td><td class="col-says">「モデルへの制約」</td><td><span class="math-inline" data-math="inline">\beta \cdot \mathrm{KL}(\text{policy} \Vert \text{reference})</span> を報酬信号から差し引く — ポリシーが SFT チェックポイントから離れすぎるのを防ぐ</td></tr><tr><td>報酬ハッキング</td><td class="col-says">「報酬のハック」</td><td>ポリシーが報酬モデルの弱点を悪用して、真に改善するのではなく、報酬の高い退化出力を発見するとき</td></tr><tr><td>選好ペア</td><td class="col-says">「AとBのどちらが良いか？」</td><td>(prompt, preferred_response, rejected_response)からなる学習例 -- RLHF学習データの基本単位</td></tr><tr><td>参照モデル（Reference model）</td><td class="col-says">「凍結された SFT チェックポイント」</td><td>重みが決して変更されない SFT モデルのコピーです。KL ダイバージェンス計算のアンカーとして使われます</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">Ouyang et al., 2022 -- "Training language models to follow instructions with human feedback" (InstructGPT)</a> -- 大規模言語モデルに対してRLHFを実用的にした論文</li><li><a href="https://arxiv.org/abs/1707.06347" target="_blank" rel="noopener">Schulman et al., 2017 -- "Proximal Policy Optimization Algorithms"</a> -- OpenAIによる元のPPO論文</li><li><a href="https://arxiv.org/abs/2204.05862" target="_blank" rel="noopener">Bai et al., 2022 -- "Training a Helpful and Harmless Assistant with Reinforcement Learning from Human Feedback"</a> — 報酬ハッキングとKLペナルティの詳細な分析を含むAnthropicのRLHF論文</li><li><a href="https://arxiv.org/abs/2009.01325" target="_blank" rel="noopener">Stiennon et al., 2020 -- "Learning to summarize with human feedback"</a> — 要約にRLHFを適用し、報酬モデルが繊細な品質判断を捉えられることを示した</li><li><a href="https://arxiv.org/abs/1706.03741" target="_blank" rel="noopener">Christiano et al., 2017 -- "Deep reinforcement learning from human preferences"</a> -- 人間の比較から報酬関数を学習する基礎的な研究</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">RLHFの報酬モデルは何から学習するか？</div><button type="button" class="quiz-opt">生のテキスト文書</button><button type="button" class="quiz-opt">人間の選好ペア：2つの応答のうち、どちらを人間が好んだか</button><button type="button" class="quiz-opt">モデルの損失曲線</button><button type="button" class="quiz-opt">ベンチマークスコア</button><div class="quiz-exp">報酬モデルは選好データで訓練されます。つまり、同じプロンプトへの回答のペアで、人間がどちらが優れているとラベル付けしたものです。人間選好に合致する回答により高いスコアを割り当てることを学習します。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜPPOのRLHF訓練ではKLダイバージェンスのペナルティが使われるのか？</div><button type="button" class="quiz-opt">学習を速くするため</button><button type="button" class="quiz-opt">メモリ使用量を減らすため</button><button type="button" class="quiz-opt">トークン化を改善するため</button><button type="button" class="quiz-opt">ポリシーがSFTモデルから大きく乖離するのを防ぐため。そうなると報酬ハック（reward hacking）につながる</button><div class="quiz-exp">KLペナルティ（KL penalty）がなければ、モデルは報酬スコアを最大化する退化的な方法を見つけます（例：報酬モデルの弱点を突く反復的なテキストを生成する）。KLはモデルを良好に振る舞うSFTベースラインに近く保ちます。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">完全なRLHFパイプラインには、合計でいくつモデルが必要ですか？</div><button type="button" class="quiz-opt">2</button><button type="button" class="quiz-opt">4</button><button type="button" class="quiz-opt">3つ：SFTモデル、報酬モデル、最適化されるポリシーモデル</button><button type="button" class="quiz-opt">1つ</button><div class="quiz-exp">RLHFには：(1) 開始点およびKL参照としてのSFTモデル、(2) 選好データで訓練された報酬モデル、(3) PPOで最適化されるポリシーモデルが必要です。この複雑さの理由から、DPO（レッスン08）が開発されました。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">RLHFにおける「reward hacking」とは何か？</div><button type="button" class="quiz-opt">学習率が高すぎるとき</button><button type="button" class="quiz-opt">訓練データが破損しているとき</button><button type="button" class="quiz-opt">ポリシーが応答品質を実際に改善せずに報酬スコアを最大化する方法を見つけるとき</button><button type="button" class="quiz-opt">報酬モデルが攻撃者に攻撃されるとき</button><div class="quiz-exp">報酬モデルは人間の判断の不完全な代理です。ポリシーは、実際により役に立っていなくても、高い報酬を得るパターン（例：冗長な回答、過度なヘッジング）を見つける可能性があります。KLペナルティがこれを制限します。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">PPOのクリッピング機構は何を防ぎますか？</div><button type="button" class="quiz-opt">勾配オーバーフロー</button><button type="button" class="quiz-opt">データリーク</button><button type="button" class="quiz-opt">メモリオーバーフロー</button><button type="button" class="quiz-opt">訓練を不安定にさせ得る過度に大きなポリシー更新</button><div class="quiz-exp">PPO は新しいポリシーと古いポリシーの確率比を [0.8, 1.2] のような範囲にクリップする。これにより、単一の更新がポリシーをあまり大きく変えるのを防ぎ、通常のポリシー勾配法より安定した訓練になる。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/10-llms-from-scratch/06-instruction-tuning-sft/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">指示チューニング（SFT）</div></a><a class="pg-next" href="../../../phases/10-llms-from-scratch/08-dpo/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">DPO：直接選好最適化（Direct Preference Optimization）</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

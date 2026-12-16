@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>最適化｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/08-optimization/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="最適化｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/08-optimization/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="最適化｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ01 数学の基礎", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/"}, {"@type": "ListItem", "position": 3, "name": "最適化", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/08-optimization/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "最適化", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/08-optimization/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item active" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><div class="nav-lessons"><a href="../../../phases/01-math-foundations/01-linear-algebra-intuition/index.html">01 線形代数の直観</a><a href="../../../phases/01-math-foundations/02-vectors-matrices-operations/index.html">02 ベクトル、行列、演算</a><a href="../../../phases/01-math-foundations/03-matrix-transformations/index.html">03 行列の変換</a><a href="../../../phases/01-math-foundations/04-calculus-for-ml/index.html">04 機械学習のための微積分</a><a href="../../../phases/01-math-foundations/05-chain-rule-and-autodiff/index.html">05 連鎖律と自動微分</a><a href="../../../phases/01-math-foundations/06-probability-and-distributions/index.html">06 確率と分布</a><a href="../../../phases/01-math-foundations/07-bayes-theorem/index.html">07 Bayes&#x27; Theorem</a><a class="active" href="../../../phases/01-math-foundations/08-optimization/index.html">08 最適化</a><a href="../../../phases/01-math-foundations/09-information-theory/index.html">09 情報理論</a><a href="../../../phases/01-math-foundations/10-dimensionality-reduction/index.html">10 次元削減</a><a href="../../../phases/01-math-foundations/11-singular-value-decomposition/index.html">11 特異値分解</a><a href="../../../phases/01-math-foundations/12-tensor-operations/index.html">12 テンソル演算</a><a href="../../../phases/01-math-foundations/13-numerical-stability/index.html">13 Numerical Stability</a><a href="../../../phases/01-math-foundations/14-norms-and-distances/index.html">14 ノルムと距離</a><a href="../../../phases/01-math-foundations/15-statistics-for-ml/index.html">15 状態 機械学習のための統計学</a><a href="../../../phases/01-math-foundations/16-sampling-methods/index.html">16 サンプリング手法</a><a href="../../../phases/01-math-foundations/17-linear-systems/index.html">17 線形システム</a><a href="../../../phases/01-math-foundations/18-convex-optimization/index.html">18 凸最適化</a><a href="../../../phases/01-math-foundations/19-complex-numbers/index.html">19 AIのための複素数</a><a href="../../../phases/01-math-foundations/20-fourier-transform/index.html">20 フーリエ変換</a><a href="../../../phases/01-math-foundations/21-graph-theory/index.html">21 機械学習のためのグラフ理論（Graph Theory for Machine Learning）</a><a href="../../../phases/01-math-foundations/22-stochastic-processes/index.html">22 確率過程</a></div><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/01-math-foundations/index.html">01 数学の基礎</a><span>/</span><span>最適化</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">最適化</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 1、レッスン 04-05（微分、勾配）</span></div>
+</header>
+<article class="content">
+<div class="motto">ニューラルネットワークの学習とは、谷の底を見つけることにほかならない。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>バニラ勾配降下法、モメンタム付きSGD、Adamをゼロから実装する</li><li>Rosenbrock関数での最適化器の収束を比較し、Adamが重みごとに学習率を適応させる理由を説明する</li><li>凸と非凸の損失地形を区別し、高次元における鞍点の役割を説明する</li><li>学習の安定性のために、学習率スケジュール（ステップ減衰、コサインアニーリング、ウォームアップ）を設定します</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">損失関数があります。これはモデルのどれだけ間違っているかを示します。勾配があります。損失を悪化させる方向を示します。今、坂を下るための戦略が必要です。</p><p>素朴なアプローチは単純です：勾配と逆方向に動く。ステップを学習率と呼ばれる数でスケールします。繰り返します。これが勾配降下法であり、機能します。ただし「機能する」には注意点があります。学習率が大きすぎると、谷を完全に飛び越えて、壁の間を跳ね返ります。小さすぎると、不要な何千回ものステップをかけて答えの方へ這うように進みます。サドルポイントに到達すると、最小値を見つけてはいないのに動きが止まります。</p><p>深層学習のすべてのオプティマイザは、同じ問いへの答えです：谷の底に、より速く、より確実にどうやってたどり着くか？</p><h2 id="the-concept" class="">概念</h2><h3 id="what-optimization-means">最適化とは何か</h3><p>最適化とは、関数を最小化（または最大化）する入力値を見つけること。機械学習では、関数は損失である。入力はモデルの重み。学習とは最適化である。</p><pre><button class="code-copy" data-code="minimize L(w) where:
+  L = loss function
+  w = model weights (could be millions of parameters)">Copy</button><code>minimize L(w) where:
+  L = loss <span class="syn-keyword">function</span>
+  w = model weights (could be millions of parameters)</code></pre><h3 id="gradient-descent-vanilla">勾配降下法（バニラ）</h3><p>最も簡単なオプティマイザ。損失のすべての重みに関する勾配を計算します。各重みを勾配と逆方向に動かします。ステップを学習率でスケールします。</p><div class="math-display" data-math="display">w = w - \text{lr} \cdot \text{gradient}</div><p>それがアルゴリズム全体だ。1 行だ。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph TD
+    A["* Starting point (high loss)"] --&gt; B["Moving downhill along gradient"]
+    B --&gt; C["Approaching minimum"]
+    C --&gt; D["o Minimum (low loss)"]</div></div></div></details><h3 id="learning-rate-the-most-important-hyperparameter">学習率：最も重要なハイパーパラメータ</h3><p>学習率はステップサイズを制御します。それは収束に関するすべてを決定します。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph LR
+    subgraph TooLarge["Too Large (lr = 1.0)"]
+        A1["Step 1"] --&gt;|overshoot| A2["Step 2"]
+        A2 --&gt;|overshoot| A3["Step 3"]
+        A3 --&gt;|diverging| A4["..."]
+    end
+    subgraph TooSmall["Too Small (lr = 0.0001)"]
+        B1["Step 1"] --&gt;|tiny step| B2["Step 2"]
+        B2 --&gt;|tiny step| B3["Step 3"]
+        B3 --&gt;|10,000 steps later| B4["Minimum"]
+    end
+    subgraph JustRight["Just Right (lr = 0.01)"]
+        C1["Start"] --&gt; C2["..."] --&gt; C3["Converged in ~100 steps"]
+    end</div></div></div></details><p>正しい学習率の公式はありません。実験で見つけます。一般的な開始値は、Adam で 0.001、モメンタム付き SGD で 0.01 です。</p><h3 id="sgd-vs-batch-vs-mini-batch">SGDとバッチとミニバッチ</h3><p>バニラ勾配降下法は、1 ステップを取る前にデータセット全体の勾配を計算する。これはバッチ勾配降下法と呼ばれる。安定だが遅い。</p><p>確率的勾配降下法（SGD）は、単一のランダムサンプルで勾配を計算し、すぐにステップします。ノイズがありますが高速です。</p><p>ミニバッチ勾配降下法は中間を取る。小さなバッチ（32、64、128、256サンプル）上で勾配を計算してからステップする。これが実際に誰もが使っている。</p><div class="table-wrap"><table><thead><tr><th>バリアント</th><th>Batch size</th><th>勾配の品質</th><th>1ステップあたりの速度</th><th>ノイズ</th></tr></thead><tbody><tr><td>Batch GD</td><td>データセット全体</td><td>完全一致</td><td>遅い</td><td>なし</td></tr><tr><td>SGD</td><td>1 サンプル</td><td>非常にノイズが多い</td><td>速い</td><td>高</td></tr><tr><td>ミニバッチ</td><td>32-256</td><td>良い推定</td><td>バランスが取れている</td><td>中程度</td></tr></tbody></table></div><p>SGDとミニバッチのノイズはバグではない。それは浅い局所最小値やサドルポイントから抜け出すのに役立つ。</p><h3 id="momentum-the-ball-rolling-downhill">モメンタム：下り坂を転がるボール</h3><p>バニラ勾配降下法は現在の勾配だけを見る。勾配がジグザグする（狭い谷でよくある）と、進展は遅い。モメンタムは、過去の勾配を速度項に蓄積することでこれを修正する。</p><div class="math-display" data-math="display">\begin{aligned}
+v &amp;= \beta \cdot v + \text{gradient} \\
+w &amp;= w - \text{lr} \cdot v
+\end{aligned}</div><p>比喩：下り坂を転がるボールです。それは毎回の凸凹で止まったり再開したりしません。一貫した方向に速度を積み上げ、振動を減衰させます。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">graph TD
+    subgraph Without["Without Momentum (zigzag, slow)"]
+        W1["Start"] --&gt;|left| W2[" "]
+        W2 --&gt;|right| W3[" "]
+        W3 --&gt;|left| W4[" "]
+        W4 --&gt;|right| W5[" "]
+        W5 --&gt;|left| W6[" "]
+        W6 --&gt; W7["Minimum"]
+    end
+    subgraph With["With Momentum (smooth, fast)"]
+        M1["Start"] --&gt; M2[" "] --&gt; M3[" "] --&gt; M4["Minimum"]
+    end</div></div></div></details><p><code>beta</code>（通常 0.9）は保持する履歴の量を制御します。beta が高いほどモメンタムが大きく、パスはなめらかになりますが、方向の変化への反応は遅くなります。</p><h3 id="adam-adaptive-learning-rates">Adam: 適応的な学習率</h3><p>異なる重みには異なる学習率が必要。大きな勾配をほとんど受けない重みは、最後に大きな勾配を受けたときにより大きなステップを取るべきだ。巨大な勾配を常に受ける重みは、より小さなステップを取るべきだ。</p><p>Adam（Adaptive Moment Estimation）は、重みごとに2つのものを追跡する：</p><ol><li>最初のモーメント（<span class="math-inline" data-math="inline">m</span>）：勾配の移動平均（モメンタムのような）</li><li>2次モーメント（<span class="math-inline" data-math="inline">v</span>）：勾配の二乗（勾配の大きさ）の移動平均</li></ol><div class="math-display" data-math="display">\begin{aligned}
+m &amp;= \beta_1 \cdot m + (1 - \beta_1) \cdot \text{gradient} \\
+v &amp;= \beta_2 \cdot v + (1 - \beta_2) \cdot \text{gradient}^2 \\[4pt]
+\hat{m} &amp;= m / (1 - \beta_1^t) \quad \text{bias correction} \\
+\hat{v} &amp;= v / (1 - \beta_2^t) \quad \text{bias correction} \\[4pt]
+w &amp;= w - \text{lr} \cdot \hat{m} / (\sqrt{\hat{v}} + \epsilon)
+\end{aligned}</div><p><code>sqrt(v_hat)</code> で割るのが要点です。勾配が大きい重みは大きい数で割られます（実効ステップが小さくなる）。勾配が小さい重みは小さい数で割られます（実効ステップが大きくなる）。各重みは独自の適応学習率を持ちます。</p><p>デフォルトのハイパーパラメータ：<code>lr=0.001, beta1=0.9, beta2=0.999, epsilon=1e-8</code>。これらのデフォルトはほとんどの問題でうまく機能する。</p><h3 id="learning-rate-schedules">学習率スケジュール</h3><p>固定学習率は妥協である。訓練の初期は大きなステップで素早く進歩したい。訓練の終盤は小さなステップで最小値付近を微調整したい。</p><p>一般的なスケジュール：</p><div class="table-wrap"><table><thead><tr><th>スケジュール</th><th>数式（Formula）</th><th>ケース</th></tr></thead><tbody><tr><td>ステップ減衰</td><td><span class="math-inline" data-math="inline">\text{lr} = \text{lr} \cdot \text{factor}</span> を <span class="math-inline" data-math="inline">N</span> エポックごとに</td><td>単純な手動制御</td></tr><tr><td>指数関数的減衰</td><td><span class="math-inline" data-math="inline">\text{lr} = \text{lr}_0 \cdot \text{decay}^t</span></td><td>滑らかな低減</td></tr><tr><td>コサインアニーリング</td><td><span class="math-inline" data-math="inline">\text{lr} = \text{lr} _{\min} + 0.5 \cdot (\text{lr} _{\max} - \text{lr} _{\min}) \cdot (1 + \cos(\pi t / T))</span></td><td>Transformer、現代の学習</td></tr><tr><td>ウォームアップ＋減衰</td><td>線形にランプアップし、その後減衰</td><td>Large models, prevents early instability</td></tr></tbody></table></div><h3 id="convex-vs-non-convex">凸と非凸</h3><p>凸関数は最小値が1つしかありません。勾配降下法は常にそれを発見します。<span class="math-inline" data-math="inline">f(x) = x^2</span> のような二次関数は凸です。</p><p>ニューラルネットワークの損失関数は非凸である。多くの局所最小点、鞍点、平坦領域を持つ。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="4"><div class="mermaid mermaid-source" id="mermaid-4">graph LR
+    subgraph Convex["Convex: One valley, one answer"]
+        direction TB
+        CV1["High loss"] --&gt; CV2["Global minimum"]
+    end
+    subgraph NonConvex["Non-convex: Multiple valleys, saddle points"]
+        direction TB
+        NC1["Start"] --&gt; NC2["Local minimum"]
+        NC1 --&gt; NC3["Saddle point"]
+        NC1 --&gt; NC4["Global minimum"]
+    end</div></div></div></details><p>実践では、高次元ニューラルネットワークの局所最小値は問題になることがほとんどありません。ほとんどの局所最小値の損失値は大域最小値に近いです。本当の障害はサドルポイント（いくつかの方向では平坦で、他の方向では曲がっている）です。モメンタムとミニバッチからのノイズがそれらから抜け出す助けになります。</p><h3 id="loss-landscape-visualization">損失ランドスケープの可視化（Loss landscape visualization）</h3><p>損失はすべての重みの関数です。100万個の重みを持つモデルでは、損失の風景（loss landscape）は1,000,001次元の空間に存在します。重み空間内で2つのランダムな方向を選び、その方向に沿って損失をプロットすることで、2次元の面を作成して可視化します。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="5"><div class="mermaid mermaid-source" id="mermaid-5">graph TD
+    HL["High loss region"] --&gt; SP["Saddle point"]
+    HL --&gt; LM["Local minimum"]
+    SP --&gt; LM
+    SP --&gt; GM["Global minimum"]
+    LM -.-&gt;|"shallow barrier"| GM
+    style HL fill:#ff6666,color:#000
+    style SP fill:#ffcc66,color:#000
+    style LM fill:#66ccff,color:#000
+    style GM fill:#66ff66,color:#000</div></div></div></details><p>鋭い極小は一般化が悪い。平坦な極小は一般化が良い。モメンタム付きSGDが最終テスト精度でAdamより優れることが多い理由の一つは、そのノイズが鋭い極小への収束を防ぐことです。</p><div class="lesson-figure" data-figure="gradient-descent"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">gradient-descent</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-define-a-test-function">ステップ 1: テスト関数の定義（Define a test function）</h3><p>Rosenbrock 関数は古典的な最適化ベンチマークです。その最小値は (1, 1) にあり、見つけるのは簡単だがたどるのは難しい狭い曲がり谷の中にあります。</p><div class="math-display" data-math="display">f(x, y) = (1 - x)^2 + 100 \cdot (y - x^2)^2</div><pre><span class="code-lang">python</span><button class="code-copy" data-code="def rosenbrock(params):
+    x, y = params
+    return (1 - x) ** 2 + 100 * (y - x ** 2) ** 2
+
+def rosenbrock_gradient(params):
+    x, y = params
+    df_dx = -2 * (1 - x) + 200 * (y - x ** 2) * (-2 * x)
+    df_dy = 200 * (y - x ** 2)
+    return [df_dx, df_dy]">Copy</button><code><span class="syn-keyword">def</span> rosenbrock(params):
+    x, y = params
+    <span class="syn-keyword">return</span> (<span class="syn-number">1</span> - x) ** <span class="syn-number">2</span> + <span class="syn-number">100</span> * (y - x ** <span class="syn-number">2</span>) ** <span class="syn-number">2</span>
+
+<span class="syn-keyword">def</span> rosenbrock_gradient(params):
+    x, y = params
+    df_dx = -<span class="syn-number">2</span> * (<span class="syn-number">1</span> - x) + <span class="syn-number">200</span> * (y - x ** <span class="syn-number">2</span>) * (-<span class="syn-number">2</span> * x)
+    df_dy = <span class="syn-number">200</span> * (y - x ** <span class="syn-number">2</span>)
+    <span class="syn-keyword">return</span> [df_dx, df_dy]</code></pre><h3 id="step-2-vanilla-gradient-descent">ステップ2: 素朴な勾配降下法</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="class GradientDescent:
+    def __init__(self, lr=0.001):
+        self.lr = lr
+
+    def step(self, params, grads):
+        return [p - self.lr * g for p, g in zip(params, grads)]">Copy</button><code><span class="syn-keyword">class</span> GradientDescent:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, lr=<span class="syn-number">0.001</span>):
+        <span class="syn-keyword">self</span>.lr = lr
+
+    <span class="syn-keyword">def</span> step(<span class="syn-keyword">self</span>, params, grads):
+        <span class="syn-keyword">return</span> [p - <span class="syn-keyword">self</span>.lr * g <span class="syn-keyword">for</span> p, g <span class="syn-keyword">in</span> zip(params, grads)]</code></pre><h3 id="step-3-sgd-with-momentum">ステップ3：モメンタム付きSGD</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="class SGDMomentum:
+    def __init__(self, lr=0.001, momentum=0.9):
+        self.lr = lr
+        self.momentum = momentum
+        self.velocity = None
+
+    def step(self, params, grads):
+        if self.velocity is None:
+            self.velocity = [0.0] * len(params)
+        self.velocity = [
+            self.momentum * v + g
+            for v, g in zip(self.velocity, grads)
+        ]
+        return [p - self.lr * v for p, v in zip(params, self.velocity)]">Copy</button><code><span class="syn-keyword">class</span> SGDMomentum:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, lr=<span class="syn-number">0.001</span>, momentum=<span class="syn-number">0.9</span>):
+        <span class="syn-keyword">self</span>.lr = lr
+        <span class="syn-keyword">self</span>.momentum = momentum
+        <span class="syn-keyword">self</span>.velocity = <span class="syn-keyword">None</span>
+
+    <span class="syn-keyword">def</span> step(<span class="syn-keyword">self</span>, params, grads):
+        <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.velocity <span class="syn-keyword">is</span> <span class="syn-keyword">None</span>:
+            <span class="syn-keyword">self</span>.velocity = [<span class="syn-number">0.0</span>] * len(params)
+        <span class="syn-keyword">self</span>.velocity = [
+            <span class="syn-keyword">self</span>.momentum * v + g
+            <span class="syn-keyword">for</span> v, g <span class="syn-keyword">in</span> zip(<span class="syn-keyword">self</span>.velocity, grads)
+        ]
+        <span class="syn-keyword">return</span> [p - <span class="syn-keyword">self</span>.lr * v <span class="syn-keyword">for</span> p, v <span class="syn-keyword">in</span> zip(params, <span class="syn-keyword">self</span>.velocity)]</code></pre><h3 id="step-4-adam">ステップ 4: Adam</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="class Adam:
+    def __init__(self, lr=0.001, beta1=0.9, beta2=0.999, epsilon=1e-8):
+        self.lr = lr
+        self.beta1 = beta1
+        self.beta2 = beta2
+        self.epsilon = epsilon
+        self.m = None
+        self.v = None
+        self.t = 0
+
+    def step(self, params, grads):
+        if self.m is None:
+            self.m = [0.0] * len(params)
+            self.v = [0.0] * len(params)
+
+        self.t += 1
+
+        self.m = [
+            self.beta1 * m + (1 - self.beta1) * g
+            for m, g in zip(self.m, grads)
+        ]
+        self.v = [
+            self.beta2 * v + (1 - self.beta2) * g ** 2
+            for v, g in zip(self.v, grads)
+        ]
+
+        m_hat = [m / (1 - self.beta1 ** self.t) for m in self.m]
+        v_hat = [v / (1 - self.beta2 ** self.t) for v in self.v]
+
+        return [
+            p - self.lr * mh / (vh ** 0.5 + self.epsilon)
+            for p, mh, vh in zip(params, m_hat, v_hat)
+        ]">Copy</button><code><span class="syn-keyword">class</span> Adam:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, lr=<span class="syn-number">0.001</span>, beta1=<span class="syn-number">0.9</span>, beta2=<span class="syn-number">0.999</span>, epsilon=1e-<span class="syn-number">8</span>):
+        <span class="syn-keyword">self</span>.lr = lr
+        <span class="syn-keyword">self</span>.beta1 = beta1
+        <span class="syn-keyword">self</span>.beta2 = beta2
+        <span class="syn-keyword">self</span>.epsilon = epsilon
+        <span class="syn-keyword">self</span>.m = <span class="syn-keyword">None</span>
+        <span class="syn-keyword">self</span>.v = <span class="syn-keyword">None</span>
+        <span class="syn-keyword">self</span>.t = <span class="syn-number">0</span>
+
+    <span class="syn-keyword">def</span> step(<span class="syn-keyword">self</span>, params, grads):
+        <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.m <span class="syn-keyword">is</span> <span class="syn-keyword">None</span>:
+            <span class="syn-keyword">self</span>.m = [<span class="syn-number">0.0</span>] * len(params)
+            <span class="syn-keyword">self</span>.v = [<span class="syn-number">0.0</span>] * len(params)
+
+        <span class="syn-keyword">self</span>.t += <span class="syn-number">1</span>
+
+        <span class="syn-keyword">self</span>.m = [
+            <span class="syn-keyword">self</span>.beta1 * m + (<span class="syn-number">1</span> - <span class="syn-keyword">self</span>.beta1) * g
+            <span class="syn-keyword">for</span> m, g <span class="syn-keyword">in</span> zip(<span class="syn-keyword">self</span>.m, grads)
+        ]
+        <span class="syn-keyword">self</span>.v = [
+            <span class="syn-keyword">self</span>.beta2 * v + (<span class="syn-number">1</span> - <span class="syn-keyword">self</span>.beta2) * g ** <span class="syn-number">2</span>
+            <span class="syn-keyword">for</span> v, g <span class="syn-keyword">in</span> zip(<span class="syn-keyword">self</span>.v, grads)
+        ]
+
+        m_hat = [m / (<span class="syn-number">1</span> - <span class="syn-keyword">self</span>.beta1 ** <span class="syn-keyword">self</span>.t) <span class="syn-keyword">for</span> m <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.m]
+        v_hat = [v / (<span class="syn-number">1</span> - <span class="syn-keyword">self</span>.beta2 ** <span class="syn-keyword">self</span>.t) <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.v]
+
+        <span class="syn-keyword">return</span> [
+            p - <span class="syn-keyword">self</span>.lr * mh / (vh ** <span class="syn-number">0.5</span> + <span class="syn-keyword">self</span>.epsilon)
+            <span class="syn-keyword">for</span> p, mh, vh <span class="syn-keyword">in</span> zip(params, m_hat, v_hat)
+        ]</code></pre><h3 id="step-5-run-and-compare">ステップ5：実行して比較</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def optimize(optimizer, func, grad_func, start, steps=5000):
+    params = list(start)
+    history = [params[:]]
+    for _ in range(steps):
+        grads = grad_func(params)
+        params = optimizer.step(params, grads)
+        history.append(params[:])
+    return history
+
+start = [-1.0, 1.0]
+
+gd_history = optimize(GradientDescent(lr=0.0005), rosenbrock, rosenbrock_gradient, start)
+sgd_history = optimize(SGDMomentum(lr=0.0001, momentum=0.9), rosenbrock, rosenbrock_gradient, start)
+adam_history = optimize(Adam(lr=0.01), rosenbrock, rosenbrock_gradient, start)
+
+for name, history in [("GD", gd_history), ("SGD+M", sgd_history), ("Adam", adam_history)]:
+    final = history[-1]
+    loss = rosenbrock(final)
+    print(f"{name:6s} -&gt; x={final[0]:.6f}, y={final[1]:.6f}, loss={loss:.8f}")'>Copy</button><code><span class="syn-keyword">def</span> optimize(optimizer, func, grad_func, start, steps=<span class="syn-number">5000</span>):
+    params = list(start)
+    history = [params[:]]
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(steps):
+        grads = grad_func(params)
+        params = optimizer.step(params, grads)
+        history.append(params[:])
+    <span class="syn-keyword">return</span> history
+
+start = [-<span class="syn-number">1.0</span>, <span class="syn-number">1.0</span>]
+
+gd_history = optimize(GradientDescent(lr=<span class="syn-number">0.0005</span>), rosenbrock, rosenbrock_gradient, start)
+sgd_history = optimize(SGDMomentum(lr=<span class="syn-number">0.0001</span>, momentum=<span class="syn-number">0.9</span>), rosenbrock, rosenbrock_gradient, start)
+adam_history = optimize(Adam(lr=<span class="syn-number">0.01</span>), rosenbrock, rosenbrock_gradient, start)
+
+<span class="syn-keyword">for</span> name, history <span class="syn-keyword">in</span> [(<span class="syn-string">"GD"</span>, gd_history), (<span class="syn-string">"SGD+M"</span>, sgd_history), (<span class="syn-string">"Adam"</span>, adam_history)]:
+    final = history[-<span class="syn-number">1</span>]
+    loss = rosenbrock(final)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"{name:6s} -&gt; x={final[0]:.6f}, y={final[1]:.6f}, loss={loss:.8f}"</span>)</code></pre><p>期待出力：Adamが最速で収束します。モメンタム付きSGDはより滑らかな経路をたどります。純粋なGDは狭い谷に沿ってゆっくりとしか進みません。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>実践では、PyTorchまたはJAXのオプティマイザーを使用してください。パラメータグループ、weight decay、勾配クリッピング、GPUアクセラレーションを扱います。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch
+
+model = torch.nn.Linear(784, 10)
+
+sgd = torch.optim.SGD(model.parameters(), lr=0.01, momentum=0.9)
+adam = torch.optim.Adam(model.parameters(), lr=0.001)
+adamw = torch.optim.AdamW(model.parameters(), lr=0.001, weight_decay=0.01)
+
+scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(adam, T_max=100)">Copy</button><code><span class="syn-keyword">import</span> torch
+
+model = torch.nn.Linear(<span class="syn-number">784</span>, <span class="syn-number">10</span>)
+
+sgd = torch.optim.SGD(model.parameters(), lr=<span class="syn-number">0.01</span>, momentum=<span class="syn-number">0.9</span>)
+adam = torch.optim.Adam(model.parameters(), lr=<span class="syn-number">0.001</span>)
+adamw = torch.optim.AdamW(model.parameters(), lr=<span class="syn-number">0.001</span>, weight_decay=<span class="syn-number">0.01</span>)
+
+scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(adam, T_max=<span class="syn-number">100</span>)</code></pre><p>経験則：</p><ul><li>Adam（lr=0.001）から始めます。ほとんどの問題では調整なしでうまく機能します。</li><li>最高の最終精度が必要で、より多くのチューニングが可能なら、Momentum 付き SGD（lr=0.01、momentum=0.9）に切り替えます。</li><li>トランスフォーマーには AdamW (重み減衰が分離された Adam) を使う。</li><li>数エポックを超える学習実行には、常に学習率スケジュールを使う。</li><li>学習が不安定な場合は学習率を下げてください。学習が遅すぎる場合は上げてください。</li></ul><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは、適切なオプティマイザーを選択するためのプロンプトを生成します。<code>outputs/prompt-optimizer-guide.md</code> を参照してください。</p><p>ここで構築されたオプティマイザークラスは、ニューラルネットワークをゼロからトレーニングするPhase 3で再登場します。</p><h2 id="exercises" class="">演習</h2><ol><li><strong>Learning rate sweep.</strong> ローズンブロック関数上で通常の勾配降下を学習率 [0.0001, 0.0005, 0.001, 0.005, 0.01] で実行する。各々について 5000 ステップ後の最終損失をプロットまたは出力する。それでも収束する最大の学習率を見つける。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>モメンタムの比較。</strong> Rosenbrock関数で、SGDをモーメンタム値 [0.0, 0.5, 0.9, 0.99] で実行してください。各ステップで損失を追跡してください。どのモーメンタム値が最も速く収束しますか？どれがオーバーシュートしますか？</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>Saddle point escape.</strong> 関数 <span class="math-inline" data-math="inline">f(x, y) = x^2 - y^2</span>（原点にサドル点）を定義する。(0.01, 0.01) から開始する。通常の GD、モーメンタム付き SGD、Adam の挙動を比較する。どれがサドル点を脱出するか？</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li><strong>Implement learning rate decay.</strong> GradientDescent クラスに指数減衰スケジュールを追加する：<code>lr = lr_0 * 0.999^step</code>。Rosenbrock 関数で、減衰あり／なしの収束を比較する。</li></ol><h3 id="hints">ヒント</h3><p><strong>演習1.</strong> 学習率についてループし、それぞれについて <code>GradientDescent(lr=...)</code> を作成し、<code>rosenbrock</code> と <code>rosenbrock_gradient</code> と一緒に <code>optimize</code> に渡す。発散する実行では、損失が増えるか <code>nan</code> になる。最小点は <span class="math-inline" data-math="inline">(1, 1)</span> で、損失は0。</p><p><strong>演習2.</strong> 各値について <code>SGDMomentum(momentum=m)</code> を作り、各ステップ後の損失を記録します。<code>find_convergence_step</code> を使って速度を比較し、損失が上下するオーバーシュートを探します。</p><p><strong>Exercise 3.</strong> 勾配 <span class="math-inline" data-math="inline">(2x, -2y)</span> を書き、(0.01, 0.01) から3つの最適化手法を実行します。100ステップごとに <span class="math-inline" data-math="inline">y</span> を出力すると、脱出するのは <span class="math-inline" data-math="inline">\lvert y \rvert</span> が大きくなる最適化手法です。</p><p><strong>Exercise 4.</strong> <code>lr_0</code> とステップカウンタを <code>GradientDescent</code> に保存し、<code>step</code> の中で <code>lr = lr_0 * 0.999 ** step</code> を計算します。ステップ0とステップ1000で学習率を出力すると、<span class="math-inline">lr_0</span> からおよそ <span class="math-inline">0.37 \times \text{lr}_0</span> まで下がらなければなりません。</p><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>勾配降下法</td><td class="col-says">「下り坂を進む」</td><td>学習率でスケールした勾配を引いて重みを更新する。最も基本的なオプティマイザ。</td></tr><tr><td>学習率</td><td class="col-says">「ステップサイズ」</td><td>各更新が重みをどれだけ動かすかを制御するスカラー。大きすぎると発散します。小さすぎると計算を無駄にします。</td></tr><tr><td>モメンタム</td><td class="col-says">「転がし続ける」</td><td>過去の勾配を速度ベクトルに蓄積する。振動を減衰させ、一貫した方向への移動を加速する。</td></tr><tr><td>SGD</td><td class="col-says">「ランダムサンプリング」</td><td>確率的勾配降下法。全データセットの代わりにランダムなサブセットで勾配を計算します。実用上はほぼ常にミニバッチ SGD を意味します。</td></tr><tr><td>ミニバッチ</td><td class="col-says">"データのチャンク"</td><td>勾配の推定に使う小型のトレーニングデータのサブセット（32〜256サンプル）。速度と勾配精度のバランスを取ります。</td></tr><tr><td>Adam</td><td class="col-says">「デフォルトの最適化器」</td><td>Adaptive Moment Estimation（適応的モーメント推定）。勾配と二乗勾配の重みごとの移動平均を追跡し、各重みが独自の学習率を得られるようにします。</td></tr><tr><td>バイアス補正</td><td class="col-says">「コールドスタートを修正する」</td><td>Adamの第一および第二モーメントはゼロに初期化される。バイアス補正は <span class="math-inline" data-math="inline">(1 - \beta^t)</span> で割ることで、初期ステップの間の不足を補償する。</td></tr><tr><td>学習率スケジュール</td><td class="col-says">「時間とともにlrを変更する」</td><td>訓練中に学習率を調整する関数。初期は大きなステップ、終盤は小さなステップ。</td></tr><tr><td>凸関数</td><td class="col-says">「1つの谷」</td><td>どの局所最小も大域最小である関数。勾配降下は常にそれを見つける。ニューラルネットワークの損失は凸ではない。</td></tr><tr><td>鞍点</td><td class="col-says">「平坦だが最小ではない」</td><td>勾配がゼロだが、方向によっては最小で、別の方向では最大である点。高次元でよく見られます。</td></tr><tr><td>損失ランドスケープ（Loss landscape）</td><td class="col-says">「地形」</td><td>損失関数を重み空間にプロットしたもの。2つのランダムな方向に沿ってスライスすることで可視化されます。</td></tr><tr><td>収束</td><td class="col-says">「そこへ到達する」</td><td>オプティマイザーは、さらなるステップが損失を実質的に減らさない点に到達しました。</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://ruder.io/optimizing-gradient-descent/" target="_blank" rel="noopener">Sebastian Ruder: An overview of gradient descent optimization algorithms</a> - すべての主要オプティマイザーを網羅したサーベイ</li><li><a href="https://distill.pub/2017/momentum/" target="_blank" rel="noopener">モメンタムが実際に機能する理由（Distill）</a> - モメンタムのダイナミクスを視覚化するインタラクティブな図</li><li><a href="https://arxiv.org/abs/1412.6980" target="_blank" rel="noopener">Adam: A Method for Stochastic Optimization (Kingma &amp; Ba, 2014)</a> - 元の Adam 論文で、読みやすく短い</li><li><a href="https://arxiv.org/abs/1712.09913" target="_blank" rel="noopener">Visualizing the Loss Landscape of Neural Nets (Li et al., 2018)</a> - 鋭い最小値とフラットな最小値の違いを示した論文</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">ニューラルネットワークの学習における「最適化」とは何か？</div><button type="button" class="quiz-opt">損失関数（loss function）を最小化するモデル重み（model weights）を求めること</button><button type="button" class="quiz-opt">コードをより速く実行する</button><button type="button" class="quiz-opt">モデル内のパラメータ数を減らす</button><button type="button" class="quiz-opt">トレーニングに最適なハードウェアを選ぶ</button><div class="quiz-exp">ニューラルネットワークの訓練とは最適化のことです。損失関数はモデルの誤り具合を測り、最適化はそれを可能な限り小さくする重み値を見つけ出します。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">勾配降下中に学習率が大きすぎると、どうなるのか？</div><button type="button" class="quiz-opt">訓練はグローバル最小値により速く収束する</button><button type="button" class="quiz-opt">オプティマイザーが最小値を飛び越え、損失が発散します（バウンスしたり増加したりする）</button><button type="button" class="quiz-opt">モデルは自動的に学習率を下げます</button><button type="button" class="quiz-opt">勾配はゼロになります</button><div class="quiz-exp">大きすぎる学習率は、各ステップで谷を飛び越えさせ、壁の間を跳ねたり完全に発散したりする可能性がある。損失は減少せずに増加する。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">Adamはバニラの勾配降下法とどう異なるか？</div><button type="button" class="quiz-opt">Adam は厳密な2次微分を計算するが、GD は1次微分を使う</button><button type="button" class="quiz-opt">Adam は固定学習率を使うが、GD は適応的学習率を使う</button><button type="button" class="quiz-opt">Adam は1ステップでデータセット全体を処理するが、GD はミニバッチを使う</button><button type="button" class="quiz-opt">Adam は勾配と二乗勾配の移動平均を追跡し、各重みに独自の適応学習率を与える</button><div class="quiz-exp">Adam は重みごとの1次モーメント（勾配方向）と2次モーメント（勾配大きさ）の推定値を維持する。sqrt(2次モーメント) で割ることで、勾配の大きい重みには小さなステップ、勾配の小さい重みには大きなステップを与える。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">ミニバッチSGDのノイズはなぜ単なる妨げではなく有益だと考えるのですか？</div><button type="button" class="quiz-opt">ノイズは損失関数を凸にします</button><button type="button" class="quiz-opt">ノイズは最適化器を浅い局所最小値や鞍点から逃げ出させるのに役立ちます。ノイズなしの最適化器はそこに詰まってしまいます</button><button type="button" class="quiz-opt">ノイズは有益ではありません。常に収束を遅くします</button><button type="button" class="quiz-opt">ノイズは学習中のメモリ使用量を減らします</button><div class="quiz-exp">ランダムなミニバッチによる確率的ノイズは、最適化器を浅い局所最小値や鞍点の外に押し出すランダムな摂動を与え、より良い一般化につながります。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">コサインアニーリングの学習率スケジュールは何をしますか？</div><button type="button" class="quiz-opt">コサイン曲線に従って、トレーニング全体で学習率を増やす</button><button type="button" class="quiz-opt">高い学習率で始めて、コスカーブに従ってスムーズに減少させ、任意のウォームアップを設けます</button><button type="button" class="quiz-opt">学習率を 2 つの固定値の間で交互に切り替える</button><button type="button" class="quiz-opt">学習率を現在のエポック番号のコサインに設定する</button><div class="quiz-exp">コスインアニーリングは、半コスイン曲線に従って学習率をlr_maxからlr_minへ滑らかに減少させる。これにより、早期には大きなステップで高速な進展を、後期には小さなステップで細かい収束を可能にする。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/01-math-foundations/07-bayes-theorem/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">Bayes&#x27; Theorem</div></a><a class="pg-next" href="../../../phases/01-math-foundations/09-information-theory/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">情報理論</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

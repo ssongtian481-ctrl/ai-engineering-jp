@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>画像生成｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/10-image-generation-diffusion/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="画像生成｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/10-image-generation-diffusion/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="画像生成｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ04 コンピュータビジョン", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/"}, {"@type": "ListItem", "position": 3, "name": "画像生成", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/10-image-generation-diffusion/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "画像生成", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/10-image-generation-diffusion/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item active" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><div class="nav-lessons"><a href="../../../phases/04-computer-vision/01-image-fundamentals/index.html">01 画像の基礎 — ピクセル、チャンネル、色空間</a><a href="../../../phases/04-computer-vision/02-convolutions-from-scratch/index.html">02 畳み込みを自分で実装する</a><a href="../../../phases/04-computer-vision/03-cnns-lenet-to-resnet/index.html">03 CNN — LeNetからResNetまで</a><a href="../../../phases/04-computer-vision/04-image-classification/index.html">04 画像分類</a><a href="../../../phases/04-computer-vision/05-transfer-learning/index.html">05 転移学習とファインチューニング</a><a href="../../../phases/04-computer-vision/06-object-detection-yolo/index.html">06 Object Detection — YOLO from Scratch</a><a href="../../../phases/04-computer-vision/07-semantic-segmentation-unet/index.html">07 セマンティックセグメンテーション — U-Net</a><a href="../../../phases/04-computer-vision/08-instance-segmentation-mask-rcnn/index.html">08 インスタンスセグメンテーション — Mask R-CNN</a><a href="../../../phases/04-computer-vision/09-image-generation-gans/index.html">09 画像生成 — GAN（敵対的生成ネットワーク）</a><a class="active" href="../../../phases/04-computer-vision/10-image-generation-diffusion/index.html">10 画像生成 — 拡散モデル</a><a href="../../../phases/04-computer-vision/11-stable-diffusion/index.html">11 Stable Diffusion — アーキテクチャとファインチューニング</a><a href="../../../phases/04-computer-vision/12-video-understanding/index.html">12 ビデオ理解 — 時間的モデリング</a><a href="../../../phases/04-computer-vision/13-3d-vision-nerf/index.html">13 3D Vision — Point Clouds &amp; NeRFs</a><a href="../../../phases/04-computer-vision/14-vision-transformers/index.html">14 Vision Transformers（ViT）</a><a href="../../../phases/04-computer-vision/15-real-time-edge/index.html">15 リアルタイムビジョン — エッジデプロイ</a><a href="../../../phases/04-computer-vision/16-vision-pipeline-capstone/index.html">16 完全なビジョン基盤を構築する — キャプストーン</a><a href="../../../phases/04-computer-vision/17-self-supervised-vision/index.html">17 自己教師あり vision — SimCLR、DINO、MAE</a><a href="../../../phases/04-computer-vision/18-open-vocab-clip/index.html">18 オープンボキャブラリ（Open-vocabulary）視覚 — CLIP</a><a href="../../../phases/04-computer-vision/19-ocr-document-understanding/index.html">19 OCR &amp; Document Understanding</a><a href="../../../phases/04-computer-vision/20-image-retrieval-metric/index.html">20 画像検索とメトリック学習</a><a href="../../../phases/04-computer-vision/21-keypoint-pose/index.html">21 キーポイント検出とポーズ推定（Keypoint Detection &amp; Pose Estimation）</a><a href="../../../phases/04-computer-vision/22-3d-gaussian-splatting/index.html">22 3D Gaussian Splatting from Scratch</a><a href="../../../phases/04-computer-vision/23-diffusion-transformers-rectified-flow/index.html">23 Diffusion Transformerと整流フロー</a><a href="../../../phases/04-computer-vision/24-sam3-open-vocab-segmentation/index.html">24 SAM 3とオープンボキャブラリ分割</a><a href="../../../phases/04-computer-vision/25-vision-language-models/index.html">25 Vision-Language Models — The ViT-MLP-LLM Pattern（Vision-Language Models — ViT-MLP-LLMのパターン）</a><a href="../../../phases/04-computer-vision/26-monocular-depth/index.html">26 単眼深度・幾何推定</a><a href="../../../phases/04-computer-vision/27-multi-object-tracking/index.html">27 マルチオブジェクトトラッキングとビデオメモリ</a><a href="../../../phases/04-computer-vision/28-world-models-video-diffusion/index.html">28 World Models &amp; Video Diffusion（世界モデルとビデオ拡散）</a></div><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/04-computer-vision/index.html">04 コンピュータビジョン</a><span>/</span><span>画像生成 — 拡散モデル</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">画像生成 — 拡散モデル</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 4 Lesson 07 (U-Net)、Phase 1 Lesson 06 (Probability)、Phase 3 Lesson 06 (Optimizers)</span></div>
+</header>
+<article class="content">
+<div class="motto">拡散モデルはノイズ除去を学習する。ノイズ入りの画像からごくわずかなノイズを取り除くように学習し、それを1000回逆向きに繰り返せば、画像生成器になる。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>順伝播のノイズ付け過程 <code>x_0 -&gt; x_1 -&gt; ... -&gt; x_T</code> を導出し、任意の t で閉形式 <code>q(x_t | x_0)</code> が成立する理由を説明する</li><li>各ステップで追加されたノイズを回帰する DDPM スタイルの訓練目的と、純粋なノイズから画像へ戻るサンプラーを実装する</li><li>任意のタイムステップのノイズを予測する、CPUで学習できるほど小さな時間条件付きU-Netを構築する</li><li>DDPM と DDIM のサンプリングの違いと、それぞれが適切なタイミングを説明する（Lesson 23 では flow matching と rectified flow を詳しく扱う）</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">GANsはワンショットで生成する：ノイズを入れて画像を出し、順伝播1回。速いが訓練が難しい。拡散モデルは反復的に生成する：純粋なノイズから始め、小さなステップでノイズを除去し、画像が現れる。遅いが訓練しやすい。ここ5年、後者の性質が支配してきた。小さなチームでも拡散モデルを訓練してまともなサンプルを得られる。GANの訓練は、何年も失敗した実行を通じて身につく職人技だ。</p><p>訓練の安定性を超えて、拡散の反復的構造こそが、現代の画像生成が行うすべて（テキスト条件付け、インペインティング、画像編集、スーパーリゾリューション、制御可能なスタイル）を可能にする。サンプリングループの各ステップは、新しい制約を注入する場所である。そのフックこそが、Stable Diffusion、Imagen、DALL-E 3、Midjourney、およびあなたが使うことになるあらゆる制御可能な画像モデルがすべて拡散ベースである理由である。</p><p>このレッスンでは、最小限の DDPM（順方向ノイズ付加、逆方向デノイジング、トレーニングループ）を構築します。次のレッスン（Stable Diffusion）では、VAE、テキストエンコーダ、classifier-free guidance を備えた生産システムにそれを組み込みます。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-forward-process">フォワードプロセス</h3><p>画像<code>x_0</code>を取れ。微小なガウシアンノイズを加えて<code>x_1</code>を得る。さらに微小なノイズを加えて<code>x_2</code>を得る。<span class="math-inline" data-math="inline">T</span>ステップ繰り返し、<code>x_T</code>が純粋なガウシアンノイズとほぼ区別できなくなるまで続ける。</p><div class="math-display" data-math="display">q(x_t \mid x_{t-1}) = \mathcal{N}\left(x_t; \sqrt{1 - \beta_t} \, x_{t-1}, \; \beta_t I\right)</div><p><code>beta_t</code> は小さな分散スケジュールで、通常は <span class="math-inline" data-math="inline">T=1000</span> ステップにわたって 0.0001 から 0.02 への線形です。各ステップで信号がわずかに縮み、新しいノイズが注入されます。</p><h3 id="the-closed-form-jump">閉形式のジャンプ</h3><p>ノイズを1ステップずつ加えるのはマルコフ連鎖だが、数学はまとまる：<code>x_t</code>を<code>x_0</code>から1ステップで直接サンプリングできる。</p><div class="math-display" data-math="display">\begin{aligned}
+&amp;\text{Define } \alpha_t = 1 - \beta_t \\
+&amp;\text{Define } \bar{\alpha}_t = \prod_{s=1}^{t} \alpha_s \\[6pt]
+&amp;\text{Then: } q(x_t \mid x_0) = \mathcal{N}\left(x_t; \sqrt{\bar{\alpha}_t} \, x_0, \; (1 - \bar{\alpha}_t) I\right) \\[6pt]
+&amp;\text{Equivalently: } x_t = \sqrt{\bar{\alpha}_t} \, x_0 + \sqrt{1 - \bar{\alpha}_t} \, \epsilon \quad \text{where } \epsilon \sim \mathcal{N}(0, I)
+\end{aligned}</div><p>この 1 つの式が、拡散を実用的にする理由のすべてです。訓練中はランダムな <code>t</code> を選び、<code>x_0</code> から <code>x_t</code> を直接サンプリングし、1 ステップで訓練します。マルコフ連鎖全体のシミュレーションは不要です。</p><h3 id="the-reverse-process">逆過程</h3><p>フォワードプロセスは固定である。逆プロセス <code>p(x_{t-1} | x_t)</code> はニューラルネットワークが学習するものだ。拡散モデルは <code>x_{t-1}</code> を直接予測しない。ステップ <span class="math-inline" data-math="inline">t</span> で加えられたノイズ <code>epsilon</code> を予測し、そこから数学的に <code>x_{t-1}</code> を導出する。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
+    X0["x_0&lt;br/&gt;(clean image)"] --&gt; Q1["q(x_t|x_0)&lt;br/&gt;add noise"]
+    Q1 --&gt; XT["x_t&lt;br/&gt;(noisy)"]
+    XT --&gt; MODEL["model(x_t, t)"]
+    MODEL --&gt; EPS["predicted epsilon"]
+    EPS --&gt; LOSS["MSE against&lt;br/&gt;true epsilon"]
+
+    XT -.-&gt;|sampling| STEP["p(x_{t-1}|x_t)"]
+    STEP -.-&gt; XT1["x_{t-1}"]
+    XT1 -.-&gt;|repeat 1000x| X0S["x_0 (sampled)"]
+
+    style X0 fill:#dcfce7,stroke:#16a34a
+    style MODEL fill:#fef3c7,stroke:#d97706
+    style LOSS fill:#fecaca,stroke:#dc2626
+    style X0S fill:#dbeafe,stroke:#2563eb</div></div></div></details><h3 id="the-training-loss">トレーニング損失</h3><p>各訓練ステップについて：</p><ol><li>実画像<code>x_0</code>をサンプリングする。</li><li><span class="math-inline" data-math="inline">[1, T]</span>からタイムステップ<code>t</code>を一様サンプリングする。</li><li>ノイズ<code>epsilon ~ N(0, I)</code>をサンプリングする。</li><li><code>x_t = sqrt(alpha_bar_t) * x_0 + sqrt(1 - alpha_bar_t) * epsilon</code> を計算する。</li><li>ネットワークで<code>epsilon_theta(x_t, t)</code>を予測する。</li><li><code>|| epsilon - epsilon_theta(x_t, t) ||^2</code> を最小化する。</li></ol><p>それでおわりだ。ニューラルネットワークは、任意のタイムステップでのノイズを予測することを学ぶ。損失は MSE である。敵対的ゲームも、崩壊も、振動もない。</p><h3 id="the-sampler-ddpm">サンプラー（DDPM）</h3><p>生成する場合：<code>x_T ~ N(0, I)</code>から始め、1ステップずつ後ろにたどります。</p><pre><button class="code-copy" data-code="for t = T, T-1, ..., 1:
+    eps = model(x_t, t)
+    x_{t-1} = (1 / sqrt(alpha_t)) * (x_t - (beta_t / sqrt(1 - alpha_bar_t)) * eps) + sqrt(beta_t) * z
+    where z ~ N(0, I) if t &gt; 1, else 0
+return x_0">Copy</button><code><span class="syn-keyword">for</span> t = T, T-<span class="syn-number">1</span>, ..., <span class="syn-number">1</span>:
+    eps = model(x_t, t)
+    x_{t-<span class="syn-number">1</span>} = (<span class="syn-number">1</span> / sqrt(alpha_t)) * (x_t - (beta_t / sqrt(<span class="syn-number">1</span> - alpha_bar_t)) * eps) + sqrt(beta_t) * z
+    where z ~ N(<span class="syn-number">0</span>, I) <span class="syn-keyword">if</span> t &gt; <span class="syn-number">1</span>, <span class="syn-keyword">else</span> <span class="syn-number">0</span>
+<span class="syn-keyword">return</span> x_0</code></pre><p>鍵は、逆条件付きが一般には閉形式で知られていないということですが、この特定のガウス順過程では知られています。見栄えのしない係数は、ベイズの定理が与えるものです。</p><h3 id="why-1000-steps">なぜ1000ステップなのか</h3><p>フォワードノイズスケジュールは、各ステップが十分なノイズを加え、逆方向のステップがほぼガウス分布になるように選ばれる。ステップが少なすぎると、逆方向のステップはガウス分布から大きく離れ、ネットワークはそれをよくモデル化できない。ステップが多すぎると、サンプリングが利益が逓減するにつれて高コストになる。<span class="math-inline" data-math="inline">T=1000</span> と線形スケジュールは DDPM のデフォルトである。</p><h3 id="ddim-20x-faster-sampling">DDIM：サンプリングが 20 倍高速</h3><p>学習も同じです。サンプリングが変わります。DDIM（Song et al., 2020）は、再学習なしでタイムステップをスキップする決定的な逆プロセスを定義します。DDIMで50ステップのサンプリングは、ほぼ1000ステップのDDPMの品質を与えます。すべての本番システムはDDIMまたはさらに高速なバリアント（DPM-Solver、Euler ancestral）を使用します。</p><h3 id="time-conditioning">時間条件付け</h3><p>ネットワーク <code>epsilon_theta(x_t, t)</code> は、どのタイムステップのノイズ除去を行っているのかを知る必要がある。現代の拡散モデルは、<code>t</code> を正弦波的な時間埋め込み（Transformerの位置エンコーディングと同じ考え方）を介して注入し、それをU-Netの各レベルで特徴マップに加算する。</p><pre><button class="code-copy" data-code="t_embedding = sinusoidal(t)
+feature_map += MLP(t_embedding)">Copy</button><code>t_embedding = sinusoidal(t)
+feature_map += MLP(t_embedding)</code></pre><p>時間条件がなければ、ネットワークは画像そのものからノイズレベルを推測しなければならない。それは機能するが、サンプル効率ははるかに悪い。</p><div class="lesson-figure" data-figure="cv-diffusion-image"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">cv-diffusion-image</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-noise-schedule">ステップ 1: ノイズスケジュール（Noise schedule）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='import torch
+
+def linear_beta_schedule(T=1000, beta_start=1e-4, beta_end=2e-2):
+    return torch.linspace(beta_start, beta_end, T)
+
+
+def precompute_schedule(betas):
+    alphas = 1.0 - betas
+    alphas_cumprod = torch.cumprod(alphas, dim=0)
+    return {
+        "betas": betas,
+        "alphas": alphas,
+        "alphas_cumprod": alphas_cumprod,
+        "sqrt_alphas_cumprod": torch.sqrt(alphas_cumprod),
+        "sqrt_one_minus_alphas_cumprod": torch.sqrt(1.0 - alphas_cumprod),
+        "sqrt_recip_alphas": torch.sqrt(1.0 / alphas),
+    }
+
+schedule = precompute_schedule(linear_beta_schedule(T=1000))'>Copy</button><code><span class="syn-keyword">import</span> torch
+
+<span class="syn-keyword">def</span> linear_beta_schedule(T=<span class="syn-number">1000</span>, beta_start=1e-<span class="syn-number">4</span>, beta_end=2e-<span class="syn-number">2</span>):
+    <span class="syn-keyword">return</span> torch.linspace(beta_start, beta_end, T)
+
+
+<span class="syn-keyword">def</span> precompute_schedule(betas):
+    alphas = <span class="syn-number">1.0</span> - betas
+    alphas_cumprod = torch.cumprod(alphas, dim=<span class="syn-number">0</span>)
+    <span class="syn-keyword">return</span> {
+        <span class="syn-string">"betas"</span>: betas,
+        <span class="syn-string">"alphas"</span>: alphas,
+        <span class="syn-string">"alphas_cumprod"</span>: alphas_cumprod,
+        <span class="syn-string">"sqrt_alphas_cumprod"</span>: torch.sqrt(alphas_cumprod),
+        <span class="syn-string">"sqrt_one_minus_alphas_cumprod"</span>: torch.sqrt(<span class="syn-number">1.0</span> - alphas_cumprod),
+        <span class="syn-string">"sqrt_recip_alphas"</span>: torch.sqrt(<span class="syn-number">1.0</span> / alphas),
+    }
+
+schedule = precompute_schedule(linear_beta_schedule(T=<span class="syn-number">1000</span>))</code></pre><p>一度事前計算し、訓練とサンプリング中にインデックスで収集する。</p><h3 id="step-2-forward-diffusion-q-sample">ステップ2：順方向拡散（q_sample）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def q_sample(x0, t, noise, schedule):
+    sqrt_a = schedule["sqrt_alphas_cumprod"][t].view(-1, 1, 1, 1)
+    sqrt_one_minus_a = schedule["sqrt_one_minus_alphas_cumprod"][t].view(-1, 1, 1, 1)
+    return sqrt_a * x0 + sqrt_one_minus_a * noise'>Copy</button><code><span class="syn-keyword">def</span> q_sample(x0, t, noise, schedule):
+    sqrt_a = schedule[<span class="syn-string">"sqrt_alphas_cumprod"</span>][t].view(-<span class="syn-number">1</span>, <span class="syn-number">1</span>, <span class="syn-number">1</span>, <span class="syn-number">1</span>)
+    sqrt_one_minus_a = schedule[<span class="syn-string">"sqrt_one_minus_alphas_cumprod"</span>][t].view(-<span class="syn-number">1</span>, <span class="syn-number">1</span>, <span class="syn-number">1</span>, <span class="syn-number">1</span>)
+    <span class="syn-keyword">return</span> sqrt_a * x0 + sqrt_one_minus_a * noise</code></pre><p>1行の閉形式。<code>t</code>はバッチ内の画像ごとに1つのタイムステップのバッチである。</p><h3 id="step-3-a-tiny-time-conditioned-u-net">ステップ3：小さな時間条件付きU-Net</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch.nn as nn
+import torch.nn.functional as F
+import math
+
+def timestep_embedding(t, dim=64):
+    half = dim // 2
+    freqs = torch.exp(-math.log(10000) * torch.arange(half, device=t.device) / half)
+    args = t[:, None].float() * freqs[None]
+    emb = torch.cat([args.sin(), args.cos()], dim=-1)
+    return emb
+
+
+class TinyUNet(nn.Module):
+    def __init__(self, img_channels=3, base=32, t_dim=64):
+        super().__init__()
+        self.t_mlp = nn.Sequential(
+            nn.Linear(t_dim, base * 4),
+            nn.SiLU(),
+            nn.Linear(base * 4, base * 4),
+        )
+        self.t_dim = t_dim
+        self.enc1 = nn.Conv2d(img_channels, base, 3, padding=1)
+        self.enc2 = nn.Conv2d(base, base * 2, 4, stride=2, padding=1)
+        self.mid = nn.Conv2d(base * 2, base * 2, 3, padding=1)
+        self.dec1 = nn.ConvTranspose2d(base * 2, base, 4, stride=2, padding=1)
+        self.dec2 = nn.Conv2d(base * 2, img_channels, 3, padding=1)
+        self.time_proj = nn.Linear(base * 4, base * 2)
+
+    def forward(self, x, t):
+        t_emb = timestep_embedding(t, self.t_dim)
+        t_emb = self.t_mlp(t_emb)
+        t_proj = self.time_proj(t_emb)[:, :, None, None]
+
+        h1 = F.silu(self.enc1(x))
+        h2 = F.silu(self.enc2(h1)) + t_proj
+        h3 = F.silu(self.mid(h2))
+        d1 = F.silu(self.dec1(h3))
+        d2 = torch.cat([d1, h1], dim=1)
+        return self.dec2(d2)">Copy</button><code><span class="syn-keyword">import</span> torch.nn <span class="syn-keyword">as</span> nn
+<span class="syn-keyword">import</span> torch.nn.functional <span class="syn-keyword">as</span> F
+<span class="syn-keyword">import</span> math
+
+<span class="syn-keyword">def</span> timestep_embedding(t, dim=<span class="syn-number">64</span>):
+    half = dim // <span class="syn-number">2</span>
+    freqs = torch.exp(-math.log(<span class="syn-number">10000</span>) * torch.arange(half, device=t.device) / half)
+    args = t[:, <span class="syn-keyword">None</span>].float() * freqs[<span class="syn-keyword">None</span>]
+    emb = torch.cat([args.sin(), args.cos()], dim=-<span class="syn-number">1</span>)
+    <span class="syn-keyword">return</span> emb
+
+
+<span class="syn-keyword">class</span> TinyUNet(nn.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, img_channels=<span class="syn-number">3</span>, base=<span class="syn-number">32</span>, t_dim=<span class="syn-number">64</span>):
+        super().__init__()
+        <span class="syn-keyword">self</span>.t_mlp = nn.Sequential(
+            nn.Linear(t_dim, base * <span class="syn-number">4</span>),
+            nn.SiLU(),
+            nn.Linear(base * <span class="syn-number">4</span>, base * <span class="syn-number">4</span>),
+        )
+        <span class="syn-keyword">self</span>.t_dim = t_dim
+        <span class="syn-keyword">self</span>.enc1 = nn.Conv2d(img_channels, base, <span class="syn-number">3</span>, padding=<span class="syn-number">1</span>)
+        <span class="syn-keyword">self</span>.enc2 = nn.Conv2d(base, base * <span class="syn-number">2</span>, <span class="syn-number">4</span>, stride=<span class="syn-number">2</span>, padding=<span class="syn-number">1</span>)
+        <span class="syn-keyword">self</span>.mid = nn.Conv2d(base * <span class="syn-number">2</span>, base * <span class="syn-number">2</span>, <span class="syn-number">3</span>, padding=<span class="syn-number">1</span>)
+        <span class="syn-keyword">self</span>.dec1 = nn.ConvTranspose2d(base * <span class="syn-number">2</span>, base, <span class="syn-number">4</span>, stride=<span class="syn-number">2</span>, padding=<span class="syn-number">1</span>)
+        <span class="syn-keyword">self</span>.dec2 = nn.Conv2d(base * <span class="syn-number">2</span>, img_channels, <span class="syn-number">3</span>, padding=<span class="syn-number">1</span>)
+        <span class="syn-keyword">self</span>.time_proj = nn.Linear(base * <span class="syn-number">4</span>, base * <span class="syn-number">2</span>)
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x, t):
+        t_emb = timestep_embedding(t, <span class="syn-keyword">self</span>.t_dim)
+        t_emb = <span class="syn-keyword">self</span>.t_mlp(t_emb)
+        t_proj = <span class="syn-keyword">self</span>.time_proj(t_emb)[:, :, <span class="syn-keyword">None</span>, <span class="syn-keyword">None</span>]
+
+        h1 = F.silu(<span class="syn-keyword">self</span>.enc1(x))
+        h2 = F.silu(<span class="syn-keyword">self</span>.enc2(h1)) + t_proj
+        h3 = F.silu(<span class="syn-keyword">self</span>.mid(h2))
+        d1 = F.silu(<span class="syn-keyword">self</span>.dec1(h3))
+        d2 = torch.cat([d1, h1], dim=<span class="syn-number">1</span>)
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.dec2(d2)</code></pre><p>ボトルネックに時間条件付けを注入した2レベル U-Net。実画像には深さと幅を広げる。</p><h3 id="step-4-training-loop">ステップ4: 学習ループ</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def train_step(model, x0, schedule, optimizer, device, T=1000):
+    model.train()
+    x0 = x0.to(device)
+    bs = x0.size(0)
+    t = torch.randint(0, T, (bs,), device=device)
+    noise = torch.randn_like(x0)
+    x_t = q_sample(x0, t, noise, schedule)
+    pred = model(x_t, t)
+    loss = F.mse_loss(pred, noise)
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+    return loss.item()">Copy</button><code><span class="syn-keyword">def</span> train_step(model, x0, schedule, optimizer, device, T=<span class="syn-number">1000</span>):
+    model.train()
+    x0 = x0.to(device)
+    bs = x0.size(<span class="syn-number">0</span>)
+    t = torch.randint(<span class="syn-number">0</span>, T, (bs,), device=device)
+    noise = torch.randn_like(x0)
+    x_t = q_sample(x0, t, noise, schedule)
+    pred = model(x_t, t)
+    loss = F.mse_loss(pred, noise)
+    optimizer.zero_grad()
+    loss.backward()
+    optimizer.step()
+    <span class="syn-keyword">return</span> loss.item()</code></pre><p>それが学習ループ全体だ。GAN ゲームも、特殊な損失もなく、MSE 呼び出し 1 回だけだ。</p><h3 id="step-5-sampler-ddpm">ステップ5：サンプラー（DDPM）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='@torch.no_grad()
+def sample(model, schedule, shape, T=1000, device="cpu"):
+    model.eval()
+    x = torch.randn(shape, device=device)
+    betas = schedule["betas"].to(device)
+    sqrt_one_minus_a = schedule["sqrt_one_minus_alphas_cumprod"].to(device)
+    sqrt_recip_alphas = schedule["sqrt_recip_alphas"].to(device)
+
+    for t in reversed(range(T)):
+        t_batch = torch.full((shape[0],), t, dtype=torch.long, device=device)
+        eps = model(x, t_batch)
+        coef = betas[t] / sqrt_one_minus_a[t]
+        mean = sqrt_recip_alphas[t] * (x - coef * eps)
+        if t &gt; 0:
+            x = mean + torch.sqrt(betas[t]) * torch.randn_like(x)
+        else:
+            x = mean
+    return x'>Copy</button><code>@torch.no_grad()
+<span class="syn-keyword">def</span> sample(model, schedule, shape, T=<span class="syn-number">1000</span>, device=<span class="syn-string">"cpu"</span>):
+    model.eval()
+    x = torch.randn(shape, device=device)
+    betas = schedule[<span class="syn-string">"betas"</span>].to(device)
+    sqrt_one_minus_a = schedule[<span class="syn-string">"sqrt_one_minus_alphas_cumprod"</span>].to(device)
+    sqrt_recip_alphas = schedule[<span class="syn-string">"sqrt_recip_alphas"</span>].to(device)
+
+    <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> reversed(range(T)):
+        t_batch = torch.full((shape[<span class="syn-number">0</span>],), t, dtype=torch.long, device=device)
+        eps = model(x, t_batch)
+        coef = betas[t] / sqrt_one_minus_a[t]
+        mean = sqrt_recip_alphas[t] * (x - coef * eps)
+        <span class="syn-keyword">if</span> t &gt; <span class="syn-number">0</span>:
+            x = mean + torch.sqrt(betas[t]) * torch.randn_like(x)
+        <span class="syn-keyword">else</span>:
+            x = mean
+    <span class="syn-keyword">return</span> x</code></pre><p>1バッチのサンプルを生成するために1000回のフォワードパスを行う。実際のコードでは、これをDDIMの50ステップサンプラーに置き換える。</p><h3 id="step-6-ddim-sampler-deterministic-20x-faster">ステップ6：DDIM サンプラー（決定論的、約20倍高速）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='@torch.no_grad()
+def sample_ddim(model, schedule, shape, steps=50, T=1000, device="cpu", eta=0.0):
+    model.eval()
+    x = torch.randn(shape, device=device)
+    alphas_cumprod = schedule["alphas_cumprod"].to(device)
+
+    ts = torch.linspace(T - 1, 0, steps + 1).long()
+    for i in range(steps):
+        t = ts[i]
+        t_prev = ts[i + 1]
+        t_batch = torch.full((shape[0],), t, dtype=torch.long, device=device)
+        eps = model(x, t_batch)
+        a_t = alphas_cumprod[t]
+        a_prev = alphas_cumprod[t_prev] if t_prev &gt;= 0 else torch.tensor(1.0, device=device)
+        x0_pred = (x - torch.sqrt(1 - a_t) * eps) / torch.sqrt(a_t)
+        sigma = eta * torch.sqrt((1 - a_prev) / (1 - a_t) * (1 - a_t / a_prev))
+        dir_xt = torch.sqrt(1 - a_prev - sigma ** 2) * eps
+        noise = sigma * torch.randn_like(x) if eta &gt; 0 else 0
+        x = torch.sqrt(a_prev) * x0_pred + dir_xt + noise
+    return x'>Copy</button><code>@torch.no_grad()
+<span class="syn-keyword">def</span> sample_ddim(model, schedule, shape, steps=<span class="syn-number">50</span>, T=<span class="syn-number">1000</span>, device=<span class="syn-string">"cpu"</span>, eta=<span class="syn-number">0.0</span>):
+    model.eval()
+    x = torch.randn(shape, device=device)
+    alphas_cumprod = schedule[<span class="syn-string">"alphas_cumprod"</span>].to(device)
+
+    ts = torch.linspace(T - <span class="syn-number">1</span>, <span class="syn-number">0</span>, steps + <span class="syn-number">1</span>).long()
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(steps):
+        t = ts[i]
+        t_prev = ts[i + <span class="syn-number">1</span>]
+        t_batch = torch.full((shape[<span class="syn-number">0</span>],), t, dtype=torch.long, device=device)
+        eps = model(x, t_batch)
+        a_t = alphas_cumprod[t]
+        a_prev = alphas_cumprod[t_prev] <span class="syn-keyword">if</span> t_prev &gt;= <span class="syn-number">0</span> <span class="syn-keyword">else</span> torch.tensor(<span class="syn-number">1.0</span>, device=device)
+        x0_pred = (x - torch.sqrt(<span class="syn-number">1</span> - a_t) * eps) / torch.sqrt(a_t)
+        sigma = eta * torch.sqrt((<span class="syn-number">1</span> - a_prev) / (<span class="syn-number">1</span> - a_t) * (<span class="syn-number">1</span> - a_t / a_prev))
+        dir_xt = torch.sqrt(<span class="syn-number">1</span> - a_prev - sigma ** <span class="syn-number">2</span>) * eps
+        noise = sigma * torch.randn_like(x) <span class="syn-keyword">if</span> eta &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0</span>
+        x = torch.sqrt(a_prev) * x0_pred + dir_xt + noise
+    <span class="syn-keyword">return</span> x</code></pre><p><code>eta=0</code> は完全に決定的である（同じノイズ入力は常に同じ出力を生む）。<code>eta=1</code> はDDPMを再現する。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>本番作業では、<code>diffusers</code> を使用します：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="from diffusers import DDPMScheduler, UNet2DModel
+
+unet = UNet2DModel(sample_size=32, in_channels=3, out_channels=3, layers_per_block=2)
+scheduler = DDPMScheduler(num_train_timesteps=1000)">Copy</button><code><span class="syn-keyword">from</span> diffusers <span class="syn-keyword">import</span> DDPMScheduler, UNet2DModel
+
+unet = UNet2DModel(sample_size=<span class="syn-number">32</span>, in_channels=<span class="syn-number">3</span>, out_channels=<span class="syn-number">3</span>, layers_per_block=<span class="syn-number">2</span>)
+scheduler = DDPMScheduler(num_train_timesteps=<span class="syn-number">1000</span>)</code></pre><p>ライブラリは、既製のスケジューラー（DDPM、DDIM、DPM-Solver、Euler、Heun）、設定可能な U-Net、text-to-image および image-to-image 用のパイプライン、LoRA ファインチューニングのヘルパーを提供します。</p><p>研究では、<code>k-diffusion</code>（Katherine Crowson）が最も忠実な参照実装と最良のサンプリングバリアントを備えています。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/prompt-diffusion-sampler-picker.md</code> — 品質目標、レイテンシ予算、条件付けタイプに基づいて DDPM / DDIM / DPM-Solver / Euler を選ぶプロンプトです。</li><li><code>outputs/skill-noise-schedule-designer.md</code> — T と目標の破壊レベルから線形・コサイン・シグモイドの beta スケジュールを生成し、時間経過に対する信号対雑音比の診断プロットも出力するスキル。</li></ul><h2 id="exercises" class="">演習</h2><ol><li><strong>(Easy)</strong> 順過程を可視化する: 1 枚の画像を取り、<code>t in [0, 100, 250, 500, 750, 1000]</code> で <code>x_t</code> をプロットする。<code>x_1000</code> が純粋なガウス ノイズのように見えることを検証する。</li><li><strong>(中級)</strong> TinyUNetを合成-circlesデータセットで20エポック学習し、16個の円をサンプリングする。DDPM（1000ステップ）とDDIM（50ステップ）のサンプリングを比較する — 同じノイズシードから似た画像が得られるか。</li><li><strong>(難)</strong> コサインノイズスケジュール（Nichol &amp; Dhariwal, 2021）を実装する：<code>alpha_bar_t = cos^2((t/T + s) / (1 + s) * pi / 2)</code>。同じモデルを線形スケジュールとコサインスケジュールで学習し、ステップ数が少ないときにコサインの方が良いサンプルになることを示す。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>フォワードプロセス</td><td class="col-says">「時間とともにノイズを加える」</td><td><span class="math-inline" data-math="inline">T</span>ステップかけて画像をガウスノイズに変換する固定マルコフ連鎖</td></tr><tr><td>逆プロセス</td><td class="col-says">「ノイズ除去を段階的に行う」</td><td>ノイズから画像へ戻ることを学習した分布</td></tr><tr><td>エプシロン予測</td><td class="col-says">「ノイズを予測する」</td><td>トレーニング目標：<code>epsilon_theta(x_t, t)</code> がステップ <span class="math-inline" data-math="inline">t</span> で追加されたノイズを予測します</td></tr><tr><td>Betaスケジュール</td><td class="col-says">「ノイズ量」</td><td>1ステップあたりどれだけのノイズが入るかを定義する、<span class="math-inline" data-math="inline">T</span> 個の小さな分散</td></tr><tr><td><span class="math-inline" data-math="inline">\bar{\alpha}_t</span></td><td class="col-says">「累積保持係数」</td><td>時刻<span class="math-inline" data-math="inline">t</span>までの<span class="math-inline" data-math="inline">(1 - \beta_s)</span>の積。<span class="math-inline" data-math="inline">t</span>が大きいほど、残っている信号は少なくなります</td></tr><tr><td>DDPM サンプラー</td><td class="col-says">「祖先的、確率的」</td><td><span class="math-inline" data-math="inline">x_{t-1}</span>を条件付きガウスからサンプリングする; 1000ステップ</td></tr><tr><td>DDIM サンプラー</td><td class="col-says">「決定論的で高速」</td><td>サンプリングを決定論的 ODE として書き換える。20-100 ステップで同程度の品質</td></tr><tr><td>時間条件付け</td><td class="col-says">「モデルにtを伝える」</td><td><span class="math-inline" data-math="inline">t</span> の正弦波埋め込みをU-Netに注入し、ノイズレベルを把握できるようにする</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/2006.11239" target="_blank" rel="noopener">Denoising Diffusion Probabilistic Models (Ho et al., 2020)</a> — 拡散モデルを実用的にし、FIDでGANを上回った論文</li><li><a href="https://arxiv.org/abs/2102.09672" target="_blank" rel="noopener">Improved DDPM (Nichol &amp; Dhariwal, 2021)</a> — 余弦スケジュールとv-parameterisation</li><li><a href="https://arxiv.org/abs/2010.02502" target="_blank" rel="noopener">DDIM (Song, Meng, Ermon, 2020)</a> — リアルタイム推論を可能にした決定的サンプラー</li><li><a href="https://arxiv.org/abs/2206.00364" target="_blank" rel="noopener">Elucidating the Design Space of Diffusion (Karras et al., 2022)</a> — すべての拡散設計選択の統一的な見方；現在の最良の参照</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜ拡散モデル（diffusion）の学習では、順方向マルコフ連鎖を1ステップずつシミュレートするのではなく、時刻tを直接任意に選べるのですか？</div><button type="button" class="quiz-opt">中間ステップを無視した近似です</button><button type="button" class="quiz-opt">PyTorchのautograd（PyTorchのautograd）に必要です</button><button type="button" class="quiz-opt">多くのガウス加算の合成はそれでもガウス分布になるため、q(x_t|x_0) = N(sqrt(alpha_bar_t) x_0, (1 - alpha_bar_t) I)という閉形式が得られ、1ステップでサンプリングできるから</button><button type="button" class="quiz-opt">x_tはx_0と独立だから</button><div class="quiz-exp">繰り返しのGaussian加算は解析的に閉じる。累積積alpha_bar_tは「tステップ後にどれだけ信号が残るか」を符号化し、連鎖を実行せずにx_tを直接サンプリングできる。これが拡散の訓練がO(T)ではなく1ステップあたりO(1)である理由である。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">DDPMのニューラルネットワークは実際に何を予測しますか？</div><button type="button" class="quiz-opt">次の画像 x_{t-1} を直接</button><button type="button" class="quiz-opt">入力のクラスラベル</button><button type="button" class="quiz-opt">ステップ t で追加されたノイズ epsilon、そこから x_{t-1} の平均が解析的に導出されます</button><button type="button" class="quiz-opt">信号対雑音比</button><div class="quiz-exp">DDPMはモデルをεを予測するようにパラメータ化します。ノイズ予測とノイズスケジュールから、x_{t-1}のガウス平均と分散は閉形式です。x_0やx_{t-1}ではなくεを予測することで、損失は単純なMSEに簡略化され、数値的に優れた勾配が得られます。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜDDIMは、約20倍少ないステップでDDPMに似たサンプル品質を達成できるのですか？</div><button type="button" class="quiz-opt">DDIMはより小さい画像を生成します</button><button type="button" class="quiz-opt">DDIMはサンプリングを決定論的なODEとして定式化し、その軌道をはるかに少ないステップで離散化しつつ、ほぼ同じ終点に到達できます。再訓練は不要です</button><button type="button" class="quiz-opt">DDIMはより高速なモデルアーキテクチャを使用します</button><button type="button" class="quiz-opt">DDIMは訓練目的を変更します</button><div class="quiz-exp">DDIMの鍵となる観察は、逆プロセスが決定論的に再パラメータ化されると、数ステップでよく近似できるODEになることです。モデル（重みと損失）はDDPMから変わっておらず、サンプラーのみが異なります。DDPMチェックポイントはDDIM、DPM-Solver、Eulerサンプラーのいずれかと互換に使用できます。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">T=1000の線形ベータスケジュールで `alpha_bar_t` をプロットすると、t=600までにほぼゼロまで下がることに気づきます。なぜこれが重要なのですか？</div><button type="button" class="quiz-opt">問題になりません</button><button type="button" class="quiz-opt">alpha_bar_tは最後にゼロでなければならない</button><button type="button" class="quiz-opt">PyTorch は線形スケジュールを要求します</button><button type="button" class="quiz-opt">最後の40%の時刻ステップはほぼ信号を加えません。その時刻ステップを学習すると、ネットワークはすでにほぼ N(0, I) であるノイズを denoising するようになり、容量を無駄にします。コサインまたはシグモイドのスケジュールは、ノイズの注入をより均等に分散させることでこれを修正します</button><div class="quiz-exp">線形ベーススケジュールは、拡散プロセスを早すぎる段階で終わらせます。t=600（時刻600）では、信号はすでに破壊されています。t=600〜1000のトレーニングとサンプリングを追加しても何も得られません。コサインスケジュール（Nichol &amp; Dhariwal）は信号をより長く保つため、現代のモデルは特に低解像度でそれらを使用します。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜ時間条件付けは、one-hotのタイムステップではなく正弦波埋め込みを通じてU-Netに追加されるのか？</div><button type="button" class="quiz-opt">One-hotは連鎖律に違反します</button><button type="button" class="quiz-opt">One-hotベクトルが大きすぎる</button><button type="button" class="quiz-opt">ノコギリ波埋め込みは t に対して滑らかであり、ネットワークが正確に見ていないタイムステップ間を補間できるようにし、アーキテクチャが複数の深さで加算的に利用できるスケール情報を符号化する</button><button type="button" class="quiz-opt">正弦波は BatchNorm に必要</button><div class="quiz-exp">正弦波埋め込みは、複数の周波数で t の連続表現をネットワークに与えます。任意の時刻は、その埋め込み空間内の一意な点であり、近い時刻は近い埋め込みになります。これにより、モデルは学習された時刻ごとの埋め込みよりもはるかに少ないパラメータで、すべての T 値にわたって一般化できます。Transformerの位置エンコーディングと同じ考え方です。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/04-computer-vision/09-image-generation-gans/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">画像生成 — GAN（敵対的生成ネットワーク）</div></a><a class="pg-next" href="../../../phases/04-computer-vision/11-stable-diffusion/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">Stable Diffusion — アーキテクチャとファインチューニング</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>事前学習のためのデータパイプライン｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/03-data-pipelines/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="事前学習のためのデータパイプライン｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/03-data-pipelines/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="事前学習のためのデータパイプライン｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ10 ゼロから作るLLM", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/"}, {"@type": "ListItem", "position": 3, "name": "事前学習のためのデータパイプライン", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/03-data-pipelines/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "事前学習のためのデータパイプライン", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/03-data-pipelines/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item active" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><div class="nav-lessons"><a href="../../../phases/10-llms-from-scratch/01-tokenizers/index.html">01 トークナイザー: BPE、WordPiece、SentencePiece</a><a href="../../../phases/10-llms-from-scratch/02-building-a-tokenizer/index.html">02 トークナイザーをゼロから構築する</a><a class="active" href="../../../phases/10-llms-from-scratch/03-data-pipelines/index.html">03 事前学習のためのデータパイプライン</a><a href="../../../phases/10-llms-from-scratch/04-pre-training-mini-gpt/index.html">04 Mini GPTのPre-Training（124Mパラメータ）</a><a href="../../../phases/10-llms-from-scratch/05-scaling-distributed/index.html">05 スケール：分散学習、FSDP、DeepSpeed</a><a href="../../../phases/10-llms-from-scratch/06-instruction-tuning-sft/index.html">06 指示チューニング（SFT）</a><a href="../../../phases/10-llms-from-scratch/07-rlhf/index.html">07 RLHF: 報酬モデル + PPO</a><a href="../../../phases/10-llms-from-scratch/08-dpo/index.html">08 DPO：直接選好最適化（Direct Preference Optimization）</a><a href="../../../phases/10-llms-from-scratch/09-constitutional-ai-self-improvement/index.html">09 憲法的AIと自己改善</a><a href="../../../phases/10-llms-from-scratch/10-evaluation/index.html">10 評価：ベンチマーク、Eval、LM ハーネス</a><a href="../../../phases/10-llms-from-scratch/11-quantization/index.html">11 量子化: モデルを収める</a><a href="../../../phases/10-llms-from-scratch/12-inference-optimization/index.html">12 推論の最適化</a><a href="../../../phases/10-llms-from-scratch/13-building-complete-llm-pipeline/index.html">13 完全なLLMパイプラインの構築</a><a href="../../../phases/10-llms-from-scratch/14-open-models-architecture-walkthroughs/index.html">14 Open Models: Architecture Walkthroughs</a><a href="../../../phases/10-llms-from-scratch/15-speculative-decoding-eagle3/index.html">15 投機的デコーディングとEAGLE-3</a><a href="../../../phases/10-llms-from-scratch/16-differential-attention-v2/index.html">16 Differential Attention（V2）</a><a href="../../../phases/10-llms-from-scratch/17-native-sparse-attention/index.html">17 ネイティブSparse Attention（DeepSeek NSA）</a><a href="../../../phases/10-llms-from-scratch/18-multi-token-prediction/index.html">18 マルチトークン予測（MTP）</a><a href="../../../phases/10-llms-from-scratch/19-dualpipe-parallelism/index.html">19 DualPipe 並列化</a><a href="../../../phases/10-llms-from-scratch/20-deepseek-v3-walkthrough/index.html">20 DeepSeek-V3アーキテクチャのウォークスルー</a><a href="../../../phases/10-llms-from-scratch/21-jamba-hybrid-ssm-transformer/index.html">21 Jamba — ハイブリッドSSM-Transformer</a><a href="../../../phases/10-llms-from-scratch/22-async-hogwild-inference/index.html">22 非同期と Hogwild! 推論</a><a href="../../../phases/10-llms-from-scratch/25-speculative-decoding/index.html">25 投機的デコーディングとEAGLE</a><a href="../../../phases/10-llms-from-scratch/34-gradient-checkpointing/index.html">34 勾配チェックポイントとアクティベーション再計算</a><a href="../../../phases/10-llms-from-scratch/35-training-resource-budgeting/index.html">35 学習リソースの予算化：FLOPs、メモリ、ウォールクロック</a><a href="../../../phases/10-llms-from-scratch/36-web-corpus-cleaning-pipeline/index.html">36 Web Corpus Cleaning: Filtering, Deduplication, and Mixing</a></div><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/10-llms-from-scratch/index.html">10 ゼロから作るLLM</a><span>/</span><span>事前学習のためのデータパイプライン</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">事前学習のためのデータパイプライン</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 10, Lessons 01-02 (Tokenizers, Building a Tokenizer)</span></div>
+</header>
+<article class="content">
+<div class="motto">モデルは鏡です。与えられたデータをそのまま反映します。ゴミを入れれば、流暢さは完璧なままゴミを反映します。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>テラバイト単位のテキストを、すべてメモリに読み込まずに、トークン化、チャンク化、シャッフル、バッチ処理を行うストリーミングデータパイプラインを構築する</li><li>実際の事前学習パイプラインで使われるデータ品質フィルタ（重複排除、言語検出、コンテンツフィルタリング）を実装する</li><li>適切な注意マスクと文書境界の処理を備えた、固定長の学習シーケンスを作成する</li><li>データローダーがGPUトレーニングの速度に追従していることを確認するため、パイプラインのスループットをプロファイルする</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">トークナイザーがあります。今、データが必要です。</p><p>データセットではない。CSVファイルでもない。テラバイト単位のテキスト — クリーニングされ、重複排除され、品質のためにフィルタされ、固定長のシーケンスにトークン化され、ランダム化されたバッチで高速に提供され、8-GPUクラスタが次のバッチを待つことが決してない。</p><p>ほとんどの人はLLMのトレーニングはモデルのアーキテクチャの話だと考えます。違います。Llama 3は15.6兆トークンを使用しました。GPT-3は3000億トークン。DeepSeek-V2は8.1兆トークン。3つすべてのアーキテクチャはほぼ同じで、注意機構とフィードフォワード層を持つスタックのTransformerブロックです。出力品質の違いは、圧倒的にデータから来ます。</p><p>DeepMindのChinchilla論文はこれを精密にしました。与えられた計算予算に対して、モデルパラメータと学習トークンの最適な比率があります。Chinchillaは、2022年のほとんどのモデルが著しく未学習であったこと — 見たデータ量に対してパラメータが多すぎたこと — を示しました。1.4兆トークンで学習した70Bパラメータモデル（Chinchilla最適）は、3000億トークンで学習した280Bモデル（Gopher）を上回りました。</p><p>あなたのデータパイプラインは、モデルが言語を学ぶのかノイズを学ぶのかを決めます。</p><h2 id="the-concept" class="">概念</h2><h3 id="where-the-data-comes-from">データの出所</h3><p>すべての大規模言語モデルはソースのミックスで学習されます。正確な構成はほとんどのラボで厳重に守られた秘密ですが、カテゴリを理解するのに十分なことは分かっています。</p><div class="table-wrap"><table><thead><tr><th>ソース</th><th>サイズ</th><th>品質</th><th>利用者</th></tr></thead><tbody><tr><td>Common Crawl</td><td>約 250 TB  raw</td><td>低（重いフィルタリングが必要）</td><td>GPT-3、Llama、ほとんどのオープンモデル</td></tr><tr><td>Wikipedia</td><td>約 20 GB</td><td>高</td><td>すべての主要なLLM</td></tr><tr><td>GitHubコード</td><td>約 1 TB+</td><td>中程度（重複が多く、デッドコードあり）</td><td>StarCoder、CodeLlama、DeepSeek-Coder</td></tr><tr><td>書籍（BookCorpus、Pile）</td><td>約 100 GB</td><td>高</td><td>GPT-2、GPT-3、初期モデル</td></tr><tr><td>学術論文（arXiv、S2ORC）</td><td>約 100 GB</td><td>STEM向けに高い</td><td>Llama、Galactica</td></tr><tr><td>StackOverflow、Reddit</td><td>約 100 GB</td><td>中程度</td><td>Llama、Falcon</td></tr><tr><td>キュレーション済みのウェブ（C4、RefinedWeb）</td><td>約 5 TB</td><td>中程度から高い（事前フィルタ済み）</td><td>T5、Falcon</td></tr></tbody></table></div><p>Llama 3 はデータミックスを開示しました。およそ 50% がウェブデータ、25% がコード、13% が書籍および学術論文、8% が数学データ、4% が多言語ウェブデータです。合計は 15.6 兆トークンで、5TB を超える生テキストのソースから得られました。</p><p>比は総サイズと同じくらい重要である。Webデータが多すぎるとモデルはRedditの物真似になる。コードが少なすぎるとプログラムできない。数学が少なすぎると推論に失敗する。このミックスを正しくすることはLLMの訓練で最も難しい部分の一つであり、公式は存在しない――実験と評価が必要である。</p><h3 id="data-cleaning">データクリーニング</h3><p>Raw の Web データは汚い。典型的な Common Crawl のダンプには次のものが含まれる：</p><ul><li>HTMLタグとJavaScript</li><li>定型文のヘッダー、フッター、ナビゲーションメニュー</li><li>重複ページ（完全一致と近重複）</li><li>機械生成のスパム</li><li>個人を特定できる情報（PII）</li><li>低品質テキスト（キーワードの一覧、SEO スパム）</li><li>テキストとしてエンコードされた非テキストコンテンツ</li></ul><p>このクリーニングは任意ではない。それは一貫した段落を生成するモデルと、製品一覧と混ざった HTML タグを出力するモデルとの差である。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph TD
+    A[Raw Text] --&gt; B[HTML Strip]
+    B --&gt; C[Language Detection]
+    C --&gt; D[Quality Filter]
+    D --&gt; E[Deduplication]
+    E --&gt; F[PII Removal]
+    F --&gt; G[Clean Text]
+
+    style A fill:#1a1a2e,stroke:#e94560,color:#fff
+    style B fill:#1a1a2e,stroke:#e94560,color:#fff
+    style C fill:#1a1a2e,stroke:#e94560,color:#fff
+    style D fill:#1a1a2e,stroke:#e94560,color:#fff
+    style E fill:#1a1a2e,stroke:#e94560,color:#fff
+    style F fill:#1a1a2e,stroke:#e94560,color:#fff
+    style G fill:#1a1a2e,stroke:#e94560,color:#fff</div></div></div></details><p>各ステップはノイズのカテゴリを1つ排除する：</p><p><strong>HTML stripping:</strong> すべてのマークアップを削除する。可視テキストのみを残す。<code>trafilatura</code> や <code>readability</code> のようなライブラリは、ナビゲーション、広告、ブートストラップを捨てながら記事コンテンツを抽出する。</p><p><strong>Language detection:</strong> fastText の言語識別モデル（lid.176.bin）を使って各文書を分類する。ターゲット言語に絞り込む。英語と分類されても信頼度が 0.8 未満の場合は、クリーンな英語ではない可能性が高い。</p><p><strong>品質フィルタリング:</strong> ここが興味深くなるところです。RefinedWeb（Falconの裏のデータセット）はパープレキシティベースのフィルタを使用します。Wikipediaで小さな言語モデルを訓練し、その後各ドキュメントをスコアリングします。パープレキシティが高い場合、そのドキュメントはWikipediaと似ていない可能性が高い — おそらくスパム、キーワードリスト、または機械生成コンテンツです。パープレキシティが閾値を超えるドキュメントは削除されます。</p><p><strong>重複排除：</strong> 最も影響の大きいクリーニングステップです。Common Crawl には法的免責事項、Cookie 通知、利用規約など、膨大な重複ページが含まれています。重複で学習すると計算が無駄になり、モデルが特定の箇所を逐語的に記憶して再生する可能性があります。</p><p><strong>PIIの除去：</strong> 名前、メールアドレス、電話番号、社会保障番号。構造化されたPIIには正規表現ベースの検出、文脈内の名前にはNERモデル。</p><h3 id="deduplication-with-minhash">MinHashによる重複除去</h3><p>完全一致の重複排除は簡単だ：各ドキュメントをハッシュし、重複を削除する。しかし本当の問題は近重複にある。周囲に少し異なる広告が付いた同じニュース記事の2つのコピーは近重複だ。内容は95%同一だが、バイト単位では異なる。</p><p>MinHash＋Locality-Sensitive Hashing（LSH）がこれを効率的に解決する。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph LR
+    A[Document] --&gt; B[Shingling]
+    B --&gt; C[MinHash Signature]
+    C --&gt; D[LSH Buckets]
+    D --&gt; E[Candidate Pairs]
+    E --&gt; F[Jaccard Similarity]
+    F --&gt; G[Deduplicated Set]
+
+    style A fill:#1a1a2e,stroke:#e94560,color:#fff
+    style B fill:#1a1a2e,stroke:#e94560,color:#fff
+    style C fill:#1a1a2e,stroke:#e94560,color:#fff
+    style D fill:#1a1a2e,stroke:#e94560,color:#fff
+    style E fill:#1a1a2e,stroke:#e94560,color:#fff
+    style F fill:#1a1a2e,stroke:#e94560,color:#fff
+    style G fill:#1a1a2e,stroke:#e94560,color:#fff</div></div></div></details><p>そのアイデア:</p><ol><li><strong>シングリング：</strong> 各ドキュメントを n グラムのセットに変換します（例：単語または文字の 5 グラム）。「the quick brown fox」を 3 語シングルのドキュメントに変換すると {"the quick brown", "quick brown fox"} になります。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>MinHash:</strong> 各文書のシャード集合について、k 個のハッシュ値を計算する。各ハッシュ値は、異なるハッシュ関数下での全シャードの最小ハッシュ値。これにより、任意の 2 つの文書間の Jaccard 類似度を近似する固定サイズの「シグネチャ」ができる。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>LSH:</strong> MinHash署名のバンドに基づいて文書をバケットにグループ化する。同じバケット内の文書は候補の準重複である。これによりすべてのペアを比較する必要がなくなり、候補だけを比較すればよい。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li><strong>検証：</strong> 各候補ペアについて、正確なJaccard類似度を計算する。類似度が閾値（通常0.8）を超える場合は、1つのコピーを削除する。</li></ol><p>Llamaチームは重複排除によりWebデータの約38%を削除したと報告した。これは小さくない数だ。Common Crawlの3分の1以上が重複または近重複コンテンツである。</p><h3 id="sequence-packing">シーケンスパッキング</h3><p>あなたのモデルは固定長入力シーケンスを期待します。ドキュメントは可変長です。50 トークンのものもあれば、50,000 トークンのものもあります。</p><p>素朴なアプローチ：各文書を最大系列長までパディングする。これは学習に寄与しないパディングトークンに莫大な計算を浪費します。</p><p>より良いアプローチ：複数の文書を1つの系列に詰め込み、系列終了トークンで区切る。2048トークンの系列には、間に[EOS]トークンを挟んで連結された3つの短い文書が含まれることがある。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">graph TD
+    subgraph Naive Packing
+        A1["Doc A (200 tokens)"] --&gt; P1["[PAD] x 1848"]
+        A2["Doc B (500 tokens)"] --&gt; P2["[PAD] x 1548"]
+        A3["Doc C (100 tokens)"] --&gt; P3["[PAD] x 1948"]
+    end
+
+    subgraph Efficient Packing
+        B1["Doc A (200) | Doc B (500) | Doc C (100) | Doc D (400) | Doc E (848)"]
+    end
+
+    style A1 fill:#1a1a2e,stroke:#e94560,color:#fff
+    style A2 fill:#1a1a2e,stroke:#e94560,color:#fff
+    style A3 fill:#1a1a2e,stroke:#e94560,color:#fff
+    style P1 fill:#333,stroke:#666,color:#999
+    style P2 fill:#333,stroke:#666,color:#999
+    style P3 fill:#333,stroke:#666,color:#999
+    style B1 fill:#1a1a2e,stroke:#16c784,color:#fff</div></div></div></details><p>注意マスクは正しく設定する必要があります。Document Aのトークンは、同じパック済みシーケンス内のDocument Bのトークンに注意を向けてはいけません。これにはブロック対角の注意マスクが必要です。</p><p>長いドキュメントは、シーケンス境界で切り詰められたりチャンクに分割されたりする。分割位置が重要である。文の途中で分割すると、モデルが不完全な思考を見ることを強制する。一部のパイプラインでは、可能な場合は段落や文の境界に分割を合わせる。</p><h3 id="the-chinchilla-scaling-law">Chinchillaのスケーリング則</h3><p>固定の計算予算 <span class="math-inline" data-math="inline">C</span>（FLOPs で測定）の場合、最適なモデルサイズ <span class="math-inline" data-math="inline">N</span> とデータセットサイズ <span class="math-inline" data-math="inline">D</span> は次のようになります：</p><div class="math-display" data-math="display">\begin{aligned}
+N_{\text{opt}} &amp;\sim C^{0.5} \\
+D_{\text{opt}} &amp;\sim C^{0.5}
+\end{aligned}</div><p>実践では、これはモデルサイズとデータセットサイズをほぼ等しくスケールする必要があることを意味します。パラメータが10倍多いモデルは、同じ損失に到達するためにおよそ10倍のトレーニングトークンが必要です。</p><div class="table-wrap"><table><thead><tr><th>モデル</th><th>パラメータ</th><th>学習トークン</th><th>Chinchilla-Optimal？</th></tr></thead><tbody><tr><td>GPT-3</td><td>175B</td><td>300B</td><td>いいえ（未訓練で3〜4倍）</td></tr><tr><td>Chinchilla</td><td>70B</td><td>1.4T</td><td>はい（設計上）</td></tr><tr><td>Llama 2</td><td>70B</td><td>2T</td><td>意図的な過剰学習</td></tr><tr><td>Llama 3</td><td>70B</td><td>15T</td><td>著しく過学習</td></tr></tbody></table></div><p>Llama 3 は Chinchilla の法則を意図的に破っています。Meta は、計算最適比率をはるかに超えるより多くのデータでの過剰学習が、推論により良いモデルを生み出すことを発見しました。追加の学習コストは一度だけ支払われますが、より小さいモデルは永続的に提供する方が安価です。これは時に「推論最適」スケーリング手法と呼ばれ、2024 年以降業界標準となりました。</p><div class="lesson-figure" data-figure="l5-data-pipeline"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">l5-data-pipeline</span><span class="figure-note">静的ビルドでは省略されたインタラクティブな図</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-text-cleaning">ステップ 1: テキストクリーニング（Text Cleaning）</h3><p>HTMLを削除し、空白を正規化し、非テキストコンテンツを削除する。小さなコーパスとしてパブリックドメインのテキスト（Project Gutenberg）を使用する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import re
+
+def clean_text(text):
+    text = re.sub(r"&lt;[^&gt;]+&gt;", "", text)
+    text = re.sub(r"http\S+", "", text)
+    text = re.sub(r"[^\x20-\x7E\n]", "", text)
+    text = re.sub(r"\n{3,}", "\n\n", text)
+    text = re.sub(r" {2,}", " ", text)
+    return text.strip()
+
+def quality_filter(text, min_words=50, max_ratio_caps=0.3, max_ratio_special=0.1):
+    words = text.split()
+    if len(words) &lt; min_words:
+        return False
+    caps_ratio = sum(1 for w in words if w.isupper()) / len(words)
+    if caps_ratio &gt; max_ratio_caps:
+        return False
+    special_chars = sum(1 for c in text if not c.isalnum() and not c.isspace())
+    if special_chars / max(len(text), 1) &gt; max_ratio_special:
+        return False
+    return True'>Copy</button><code><span class="syn-keyword">import</span> re
+
+<span class="syn-keyword">def</span> clean_text(text):
+    text = re.sub(r<span class="syn-string">"&lt;[^&gt;]+&gt;"</span>, <span class="syn-string">""</span>, text)
+    text = re.sub(r<span class="syn-string">"http\S+"</span>, <span class="syn-string">""</span>, text)
+    text = re.sub(r<span class="syn-string">"[^\x20-\x7E\n]"</span>, <span class="syn-string">""</span>, text)
+    text = re.sub(r<span class="syn-string">"\n{3,}"</span>, <span class="syn-string">"\n\n"</span>, text)
+    text = re.sub(r<span class="syn-string">" {2,}"</span>, <span class="syn-string">" "</span>, text)
+    <span class="syn-keyword">return</span> text.strip()
+
+<span class="syn-keyword">def</span> quality_filter(text, min_words=<span class="syn-number">50</span>, max_ratio_caps=<span class="syn-number">0.3</span>, max_ratio_special=<span class="syn-number">0.1</span>):
+    words = text.split()
+    <span class="syn-keyword">if</span> len(words) &lt; min_words:
+        <span class="syn-keyword">return</span> <span class="syn-keyword">False</span>
+    caps_ratio = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> w <span class="syn-keyword">in</span> words <span class="syn-keyword">if</span> w.isupper()) / len(words)
+    <span class="syn-keyword">if</span> caps_ratio &gt; max_ratio_caps:
+        <span class="syn-keyword">return</span> <span class="syn-keyword">False</span>
+    special_chars = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> text <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> c.isalnum() <span class="syn-keyword">and</span> <span class="syn-keyword">not</span> c.isspace())
+    <span class="syn-keyword">if</span> special_chars / max(len(text), <span class="syn-number">1</span>) &gt; max_ratio_special:
+        <span class="syn-keyword">return</span> <span class="syn-keyword">False</span>
+    <span class="syn-keyword">return</span> <span class="syn-keyword">True</span></code></pre><p>品質フィルターは、SEOスパム（ALL CAPS）、機械生成ノイズ（特殊文字の比率が高い）、スタブページ（短すぎる）を捕捉する。これらの3つのチェックだけでも、Webクロールから驚くほど多くのゴミを除去できる。</p><h3 id="step-2-minhash-deduplication">ステップ2: MinHashによる重複排除</h3><p>MinHash をゼロから実装する。外部ライブラリは不要で、<code>hashlib</code> のみを使用する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import hashlib
+from collections import defaultdict
+
+def get_shingles(text, k=5):
+    words = text.lower().split()
+    if len(words) &lt; k:
+        return set()
+    return {" ".join(words[i:i+k]) for i in range(len(words) - k + 1)}
+
+def minhash_signature(shingles, num_hashes=128):
+    signature = []
+    for i in range(num_hashes):
+        min_hash = float("inf")
+        for shingle in shingles:
+            h = int(hashlib.sha256(f"{i}:{shingle}".encode()).hexdigest(), 16)
+            min_hash = min(min_hash, h)
+        signature.append(min_hash)
+    return signature
+
+def lsh_buckets(signature, bands=16):
+    rows_per_band = len(signature) // bands
+    buckets = []
+    for b in range(bands):
+        start = b * rows_per_band
+        band_data = tuple(signature[start:start + rows_per_band])
+        bucket_hash = hashlib.md5(str(band_data).encode()).hexdigest()
+        buckets.append((b, bucket_hash))
+    return buckets
+
+def deduplicate(documents, threshold=0.8, num_hashes=128, bands=16):
+    signatures = []
+    shingle_sets = []
+    for doc in documents:
+        shingles = get_shingles(doc)
+        shingle_sets.append(shingles)
+        signatures.append(minhash_signature(shingles, num_hashes))
+
+    bucket_map = defaultdict(list)
+    for doc_idx, sig in enumerate(signatures):
+        for band_id, bucket_hash in lsh_buckets(sig, bands):
+            bucket_map[(band_id, bucket_hash)].append(doc_idx)
+
+    duplicate_pairs = set()
+    for bucket_docs in bucket_map.values():
+        if len(bucket_docs) &lt; 2:
+            continue
+        for i in range(len(bucket_docs)):
+            for j in range(i + 1, len(bucket_docs)):
+                duplicate_pairs.add((bucket_docs[i], bucket_docs[j]))
+
+    removed = set()
+    for i, j in duplicate_pairs:
+        if i in removed or j in removed:
+            continue
+        s1, s2 = shingle_sets[i], shingle_sets[j]
+        if not s1 or not s2:
+            continue
+        jaccard = len(s1 &amp; s2) / len(s1 | s2)
+        if jaccard &gt;= threshold:
+            removed.add(j)
+
+    return [doc for idx, doc in enumerate(documents) if idx not in removed], len(removed)'>Copy</button><code><span class="syn-keyword">import</span> hashlib
+<span class="syn-keyword">from</span> collections <span class="syn-keyword">import</span> defaultdict
+
+<span class="syn-keyword">def</span> get_shingles(text, k=<span class="syn-number">5</span>):
+    words = text.lower().split()
+    <span class="syn-keyword">if</span> len(words) &lt; k:
+        <span class="syn-keyword">return</span> set()
+    <span class="syn-keyword">return</span> {<span class="syn-string">" "</span>.join(words[i:i+k]) <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(words) - k + <span class="syn-number">1</span>)}
+
+<span class="syn-keyword">def</span> minhash_signature(shingles, num_hashes=<span class="syn-number">128</span>):
+    signature = []
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(num_hashes):
+        min_hash = float(<span class="syn-string">"inf"</span>)
+        <span class="syn-keyword">for</span> shingle <span class="syn-keyword">in</span> shingles:
+            h = int(hashlib.sha256(f<span class="syn-string">"{i}:{shingle}"</span>.encode()).hexdigest(), <span class="syn-number">16</span>)
+            min_hash = min(min_hash, h)
+        signature.append(min_hash)
+    <span class="syn-keyword">return</span> signature
+
+<span class="syn-keyword">def</span> lsh_buckets(signature, bands=<span class="syn-number">16</span>):
+    rows_per_band = len(signature) // bands
+    buckets = []
+    <span class="syn-keyword">for</span> b <span class="syn-keyword">in</span> range(bands):
+        start = b * rows_per_band
+        band_data = tuple(signature[start:start + rows_per_band])
+        bucket_hash = hashlib.md5(str(band_data).encode()).hexdigest()
+        buckets.append((b, bucket_hash))
+    <span class="syn-keyword">return</span> buckets
+
+<span class="syn-keyword">def</span> deduplicate(documents, threshold=<span class="syn-number">0.8</span>, num_hashes=<span class="syn-number">128</span>, bands=<span class="syn-number">16</span>):
+    signatures = []
+    shingle_sets = []
+    <span class="syn-keyword">for</span> doc <span class="syn-keyword">in</span> documents:
+        shingles = get_shingles(doc)
+        shingle_sets.append(shingles)
+        signatures.append(minhash_signature(shingles, num_hashes))
+
+    bucket_map = defaultdict(list)
+    <span class="syn-keyword">for</span> doc_idx, sig <span class="syn-keyword">in</span> enumerate(signatures):
+        <span class="syn-keyword">for</span> band_id, bucket_hash <span class="syn-keyword">in</span> lsh_buckets(sig, bands):
+            bucket_map[(band_id, bucket_hash)].append(doc_idx)
+
+    duplicate_pairs = set()
+    <span class="syn-keyword">for</span> bucket_docs <span class="syn-keyword">in</span> bucket_map.values():
+        <span class="syn-keyword">if</span> len(bucket_docs) &lt; <span class="syn-number">2</span>:
+            <span class="syn-keyword">continue</span>
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(bucket_docs)):
+            <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(i + <span class="syn-number">1</span>, len(bucket_docs)):
+                duplicate_pairs.add((bucket_docs[i], bucket_docs[j]))
+
+    removed = set()
+    <span class="syn-keyword">for</span> i, j <span class="syn-keyword">in</span> duplicate_pairs:
+        <span class="syn-keyword">if</span> i <span class="syn-keyword">in</span> removed <span class="syn-keyword">or</span> j <span class="syn-keyword">in</span> removed:
+            <span class="syn-keyword">continue</span>
+        s1, s2 = shingle_sets[i], shingle_sets[j]
+        <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> s1 <span class="syn-keyword">or</span> <span class="syn-keyword">not</span> s2:
+            <span class="syn-keyword">continue</span>
+        jaccard = len(s1 &amp; s2) / len(s1 | s2)
+        <span class="syn-keyword">if</span> jaccard &gt;= threshold:
+            removed.add(j)
+
+    <span class="syn-keyword">return</span> [doc <span class="syn-keyword">for</span> idx, doc <span class="syn-keyword">in</span> enumerate(documents) <span class="syn-keyword">if</span> idx <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> removed], len(removed)</code></pre><p><code>num_hashes=128</code> と <code>bands=16</code> パラメータが precision-recall のトレードオフを制御します。ハッシュを増やすと類似度の推定がより正確になります。バンドを増やすと再現率（より多くの重複を検出）が上がりますが、誤検出が増えるというコストがあります。これらの値は典型的なウェブテキストにはよく適しています。</p><h3 id="step-3-tokenize-and-pack-sequences">ステップ 3: 系列のトークン化とパッキング</h3><p>クリーンで重複除去済みのテキストを取り、トークン化し、固定長シーケンスにパックして訓練用とする。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def tokenize_corpus(documents, tokenizer):
+    all_tokens = []
+    for doc in documents:
+        tokens = tokenizer.encode(doc)
+        all_tokens.extend(tokens)
+        all_tokens.append(tokenizer.eos_id)
+    return all_tokens
+
+def pack_sequences(token_ids, seq_length, pad_id=0):
+    sequences = []
+    attention_masks = []
+    for i in range(0, len(token_ids), seq_length):
+        seq = token_ids[i:i + seq_length]
+        mask = [1] * len(seq)
+        if len(seq) &lt; seq_length:
+            pad_count = seq_length - len(seq)
+            seq = seq + [pad_id] * pad_count
+            mask = mask + [0] * pad_count
+        sequences.append(seq)
+        attention_masks.append(mask)
+    return sequences, attention_masks">Copy</button><code><span class="syn-keyword">def</span> tokenize_corpus(documents, tokenizer):
+    all_tokens = []
+    <span class="syn-keyword">for</span> doc <span class="syn-keyword">in</span> documents:
+        tokens = tokenizer.encode(doc)
+        all_tokens.extend(tokens)
+        all_tokens.append(tokenizer.eos_id)
+    <span class="syn-keyword">return</span> all_tokens
+
+<span class="syn-keyword">def</span> pack_sequences(token_ids, seq_length, pad_id=<span class="syn-number">0</span>):
+    sequences = []
+    attention_masks = []
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-number">0</span>, len(token_ids), seq_length):
+        seq = token_ids[i:i + seq_length]
+        mask = [<span class="syn-number">1</span>] * len(seq)
+        <span class="syn-keyword">if</span> len(seq) &lt; seq_length:
+            pad_count = seq_length - len(seq)
+            seq = seq + [pad_id] * pad_count
+            mask = mask + [<span class="syn-number">0</span>] * pad_count
+        sequences.append(seq)
+        attention_masks.append(mask)
+    <span class="syn-keyword">return</span> sequences, attention_masks</code></pre><h3 id="step-4-dataloader-for-training">ステップ 4: 学習用の DataLoader</h3><p>パックされたシーケンスのランダム化されたバッチを生成します。これがトレーニングループが消費するものです。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import random
+
+class PreTrainingDataLoader:
+    def __init__(self, sequences, attention_masks, batch_size, shuffle=True):
+        self.sequences = sequences
+        self.attention_masks = attention_masks
+        self.batch_size = batch_size
+        self.shuffle = shuffle
+
+    def __len__(self):
+        return (len(self.sequences) + self.batch_size - 1) // self.batch_size
+
+    def __iter__(self):
+        indices = list(range(len(self.sequences)))
+        if self.shuffle:
+            random.shuffle(indices)
+        for start in range(0, len(indices), self.batch_size):
+            batch_idx = indices[start:start + self.batch_size]
+            batch_seqs = [self.sequences[i] for i in batch_idx]
+            batch_masks = [self.attention_masks[i] for i in batch_idx]
+            yield batch_seqs, batch_masks">Copy</button><code><span class="syn-keyword">import</span> random
+
+<span class="syn-keyword">class</span> PreTrainingDataLoader:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, sequences, attention_masks, batch_size, shuffle=<span class="syn-keyword">True</span>):
+        <span class="syn-keyword">self</span>.sequences = sequences
+        <span class="syn-keyword">self</span>.attention_masks = attention_masks
+        <span class="syn-keyword">self</span>.batch_size = batch_size
+        <span class="syn-keyword">self</span>.shuffle = shuffle
+
+    <span class="syn-keyword">def</span> __len__(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">return</span> (len(<span class="syn-keyword">self</span>.sequences) + <span class="syn-keyword">self</span>.batch_size - <span class="syn-number">1</span>) // <span class="syn-keyword">self</span>.batch_size
+
+    <span class="syn-keyword">def</span> __iter__(<span class="syn-keyword">self</span>):
+        indices = list(range(len(<span class="syn-keyword">self</span>.sequences)))
+        <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.shuffle:
+            random.shuffle(indices)
+        <span class="syn-keyword">for</span> start <span class="syn-keyword">in</span> range(<span class="syn-number">0</span>, len(indices), <span class="syn-keyword">self</span>.batch_size):
+            batch_idx = indices[start:start + <span class="syn-keyword">self</span>.batch_size]
+            batch_seqs = [<span class="syn-keyword">self</span>.sequences[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> batch_idx]
+            batch_masks = [<span class="syn-keyword">self</span>.attention_masks[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> batch_idx]
+            <span class="syn-keyword">yield</span> batch_seqs, batch_masks</code></pre><h3 id="step-5-dataset-statistics">ステップ5：データセット統計</h3><p>重要な数値を計算する：総トークン数、一意トークン数、圧縮率、文書長分布。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from collections import Counter
+
+def compute_statistics(documents, token_ids, sequences, tokenizer_vocab_size):
+    total_chars = sum(len(d) for d in documents)
+    total_tokens = len(token_ids)
+    unique_tokens = len(set(token_ids))
+    compression_ratio = total_chars / total_tokens
+
+    doc_lengths = [len(d.split()) for d in documents]
+    avg_doc_length = sum(doc_lengths) / max(len(doc_lengths), 1)
+    max_doc_length = max(doc_lengths) if doc_lengths else 0
+    min_doc_length = min(doc_lengths) if doc_lengths else 0
+
+    token_counts = Counter(token_ids)
+    top_tokens = token_counts.most_common(10)
+
+    non_pad_tokens = sum(sum(1 for t in seq if t != 0) for seq in sequences)
+    total_positions = sum(len(seq) for seq in sequences)
+    utilization = non_pad_tokens / max(total_positions, 1)
+
+    stats = {
+        "total_documents": len(documents),
+        "total_characters": total_chars,
+        "total_tokens": total_tokens,
+        "unique_tokens": unique_tokens,
+        "vocab_utilization": unique_tokens / tokenizer_vocab_size,
+        "compression_ratio": compression_ratio,
+        "avg_doc_length_words": avg_doc_length,
+        "max_doc_length_words": max_doc_length,
+        "min_doc_length_words": min_doc_length,
+        "num_sequences": len(sequences),
+        "sequence_utilization": utilization,
+        "top_10_tokens": top_tokens,
+    }
+    return stats'>Copy</button><code><span class="syn-keyword">from</span> collections <span class="syn-keyword">import</span> Counter
+
+<span class="syn-keyword">def</span> compute_statistics(documents, token_ids, sequences, tokenizer_vocab_size):
+    total_chars = sum(len(d) <span class="syn-keyword">for</span> d <span class="syn-keyword">in</span> documents)
+    total_tokens = len(token_ids)
+    unique_tokens = len(set(token_ids))
+    compression_ratio = total_chars / total_tokens
+
+    doc_lengths = [len(d.split()) <span class="syn-keyword">for</span> d <span class="syn-keyword">in</span> documents]
+    avg_doc_length = sum(doc_lengths) / max(len(doc_lengths), <span class="syn-number">1</span>)
+    max_doc_length = max(doc_lengths) <span class="syn-keyword">if</span> doc_lengths <span class="syn-keyword">else</span> <span class="syn-number">0</span>
+    min_doc_length = min(doc_lengths) <span class="syn-keyword">if</span> doc_lengths <span class="syn-keyword">else</span> <span class="syn-number">0</span>
+
+    token_counts = Counter(token_ids)
+    top_tokens = token_counts.most_common(<span class="syn-number">10</span>)
+
+    non_pad_tokens = sum(sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> seq <span class="syn-keyword">if</span> t != <span class="syn-number">0</span>) <span class="syn-keyword">for</span> seq <span class="syn-keyword">in</span> sequences)
+    total_positions = sum(len(seq) <span class="syn-keyword">for</span> seq <span class="syn-keyword">in</span> sequences)
+    utilization = non_pad_tokens / max(total_positions, <span class="syn-number">1</span>)
+
+    stats = {
+        <span class="syn-string">"total_documents"</span>: len(documents),
+        <span class="syn-string">"total_characters"</span>: total_chars,
+        <span class="syn-string">"total_tokens"</span>: total_tokens,
+        <span class="syn-string">"unique_tokens"</span>: unique_tokens,
+        <span class="syn-string">"vocab_utilization"</span>: unique_tokens / tokenizer_vocab_size,
+        <span class="syn-string">"compression_ratio"</span>: compression_ratio,
+        <span class="syn-string">"avg_doc_length_words"</span>: avg_doc_length,
+        <span class="syn-string">"max_doc_length_words"</span>: max_doc_length,
+        <span class="syn-string">"min_doc_length_words"</span>: min_doc_length,
+        <span class="syn-string">"num_sequences"</span>: len(sequences),
+        <span class="syn-string">"sequence_utilization"</span>: utilization,
+        <span class="syn-string">"top_10_tokens"</span>: top_tokens,
+    }
+    <span class="syn-keyword">return</span> stats</code></pre><p>圧縮率は、このコーパスに対するトークナイザの効率を示す。英語テキストは通常、トークンあたり約3〜4文字に圧縮される。トークンあたり1.5文字が見える場合、トークナイザが分割しすぎている。8以上なら、非常にドメイン固有のマージを学習している。</p><p>シーケンス利用率により、パックされたシーケンスのどれだけが実データでどれだけがパディングかがわかる。90%未満なら、パッキングは非効率であり、パディングトークンに計算を浪費している。</p><h2 id="use-it" class=" section-use">It を使う</h2><h3 id="compare-with-huggingface-datasets">HuggingFace Datasetsと比較する</h3><p>同じコーパスを HuggingFace の datasets ライブラリを通じてロードし、パイプラインの速度を比較します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from datasets import load_dataset
+from transformers import AutoTokenizer
+
+ds = load_dataset("wikitext", "wikitext-2-raw-v1", split="train")
+tokenizer = AutoTokenizer.from_pretrained("meta-llama/Meta-Llama-3-8B")
+
+import time
+
+start = time.time()
+tokenized = ds.map(
+    lambda x: tokenizer(x["text"], truncation=True, max_length=2048),
+    batched=True,
+    num_proc=4,
+)
+hf_time = time.time() - start
+total_tokens = sum(len(t) for t in tokenized["input_ids"])
+print(f"HuggingFace: {total_tokens:,} tokens in {hf_time:.2f}s ({total_tokens/hf_time:,.0f} tokens/sec)")'>Copy</button><code><span class="syn-keyword">from</span> datasets <span class="syn-keyword">import</span> load_dataset
+<span class="syn-keyword">from</span> transformers <span class="syn-keyword">import</span> AutoTokenizer
+
+ds = load_dataset(<span class="syn-string">"wikitext"</span>, <span class="syn-string">"wikitext-2-raw-v1"</span>, split=<span class="syn-string">"train"</span>)
+tokenizer = AutoTokenizer.from_pretrained(<span class="syn-string">"meta-llama/Meta-Llama-3-8B"</span>)
+
+<span class="syn-keyword">import</span> time
+
+start = time.time()
+tokenized = ds.map(
+    <span class="syn-keyword">lambda</span> x: tokenizer(x[<span class="syn-string">"text"</span>], truncation=<span class="syn-keyword">True</span>, max_length=<span class="syn-number">2048</span>),
+    batched=<span class="syn-keyword">True</span>,
+    num_proc=<span class="syn-number">4</span>,
+)
+hf_time = time.time() - start
+total_tokens = sum(len(t) <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> tokenized[<span class="syn-string">"input_ids"</span>])
+<span class="syn-keyword">print</span>(f<span class="syn-string">"HuggingFace: {total_tokens:,} tokens in {hf_time:.2f}s ({total_tokens/hf_time:,.0f} tokens/sec)"</span>)</code></pre><p>HuggingFaceパイプラインは内部でRustのtokenizersを使用し、4コアで並列処理します。純Pythonのパイプラインは10〜50倍遅くなります。この差が、生産チームがコンパイル済みtokenizersを使用する理由です。アルゴリズムは同じです。実装言語の違いが差を生みます。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは、LLM 学習パイプラインにおけるデータ品質の検証とデバッグのためのプロンプトを生成します。<code>outputs/prompt-data-quality-checker.md</code> を参照してください。</p><h2 id="exercises" class="">演習</h2><ol><li><strong>簡単です：</strong> 単純なヒューリスティック（文字セット分析）を使って、クリーニングパイプラインに言語検出を追加します。英語のドキュメントのみに絞り、どれだけのドキュメントが除外されるかを測定します。</li><li><strong>中程度：</strong> MinHash による近重複排除と並行して、SHA-256 ハッシュを使った厳密な重複排除を実装する。Web スクレイピングしたコーパスで各手法が検出する重複の数を比較する。</li><li><strong>難易度: 高:</strong> ペルプランシティベースの品質フィルタを構築します。Wikipedia テキストで小さなバイグラム言語モデルを学習し、ペルプランシティで各文書をスコアリングして下位 20% を削除します。フィルタ済みデータと未フィルタデータで学習した場合とのモデル出力品質を比較します。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>Common Crawl</td><td class="col-says">「インターネット」</td><td>月に一度ウェブをクロールする非営利団体 -- 約 250TB の生データ、ほとんどの LLM 訓練データの出発点</td></tr><tr><td>MinHash</td><td class="col-says">「ちょっとしたハッシングトリック」</td><td>固定サイズのシグネチャを用いて集合間のJaccard類似度を推定する技術 -- スケール上でのほぼ重複検出を可能にする。</td></tr><tr><td>LSH</td><td class="col-says">「局所感度ハッシュ（Locality-Sensitive Hashing）」</td><td>類似したアイテムを同じバケットにまとめる手法—ペアワイズ比較を <span class="math-inline">O(n^2)</span> からほぼ線形に減らします</td></tr><tr><td>シーケンスパッキング</td><td class="col-says">「文書への連結」</td><td>適切なattentionマスク付きで固定長シーケンスに複数の文書をフィットする -- パディングの無駄をなくす</td></tr><tr><td>Chinchillaのスケーリング</td><td class="col-says">「より多くのデータで学習」</td><td>固定の計算予算の場合、最適な性能にはモデルサイズと学習トークンをほぼ等しくスケールさせる必要があります。</td></tr><tr><td>受精能</td><td class="col-says">「単語あたりのトークン数」</td><td>単語あたりの平均トークン数 -- 英語ではGPT-4で1.3、非ラテン文字ではより高い</td></tr><tr><td>データ混合</td><td class="col-says">「訓練データの選択」</td><td>コード対テキスト対数学対多言語データの比率 -- 公式はなく、実験が必要</td></tr><tr><td>ペルプリシティのフィルタ</td><td class="col-says">「品質スコアリング」</td><td>文書には小さな言語モデルでスコアを付ける -- 高いパープレキシティは、そのテキストがきれいな参照 データと異なることを意味する</td></tr><tr><td>重複除去</td><td class="col-says">「コピーの除去」</td><td>完全重複とほぼ重複した文書を除去する -- 通常、生のウェブデータの30〜40%が除去されます</td></tr><tr><td>Attention マスク</td><td class="col-says">「どのトークンを注目すべきか」</td><td>パックされた系列において文書境界をまたぐ注意を防ぐ二値マスク</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/2203.15556" target="_blank" rel="noopener">Hoffmann et al., 2022 -- Training Compute-Optimal Large Language Models (Chinchilla)</a> — データの規模についての考え方を変えた論文</li><li><a href="https://arxiv.org/abs/2306.01116" target="_blank" rel="noopener">Penedo et al., 2023 -- The RefinedWeb Dataset for Falcon LLM</a> -- Common Crawlを高品質にフィルタする方法</li><li><a href="https://arxiv.org/abs/2307.09288" target="_blank" rel="noopener">Touvron et al., 2023 -- Llama 2: Open Foundation and Fine-Tuned Chat Models</a> — Llama 2 のデータパイプラインの詳細</li><li><a href="https://arxiv.org/abs/2107.06499" target="_blank" rel="noopener">Lee et al., 2022 -- Deduplicating Training Data Makes Language Models Better</a> — 重複排除が思っている以上に重要な理由</li><li><a href="https://ieeexplore.ieee.org/document/666900" target="_blank" rel="noopener">Broder, 1997 -- On the Resemblance and Containment of Documents</a> — 元のMinHash論文</li><li><a href="https://arxiv.org/abs/2407.21783" target="_blank" rel="noopener">Meta, 2024 -- Llama 3 Technical Report</a> — 15.6T トークン、データ混合比率、フィルタリングパイプライン</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜ事前学習データすべてをメモリに読み込むだけでは済まないのですか？</div><button type="button" class="quiz-opt">事前学習コーパスはテラバイト規模で、利用可能なRAMをはるかに超えるため、ストリーミングパイプラインが必要</button><button type="button" class="quiz-opt">メモリへのデータ読み込みはより遅いです</button><button type="button" class="quiz-opt">メモリはモデル重みにのみ必要</button><button type="button" class="quiz-opt">Pythonは大規模な配列をサポートしていません</button><div class="quiz-exp">LLMの事前学習データは通常、テキストで1〜15 TBです。256 GBのRAMがあっても、データセット全体を保持することはできません。ストリーミングパイプラインはデータをオンデマンドで処理し、現在のバッチに必要なものだけを読み込みます。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜ事前学習ではデータの重複排除が重要なのか？</div><button type="button" class="quiz-opt">ディスク容量を節約する</button><button type="button" class="quiz-opt">重複した文書は、モデルが特定のテキストを逐語的に暗記し、繰り返しコンテンツに学習計算を浪費させる。</button><button type="button" class="quiz-opt">語彙サイズを削減します</button><button type="button" class="quiz-opt">トークン化を高速化する</button><div class="quiz-exp">近い重複コンテンツ（定型文、スクレイピングされた重複）は、モデルが汎化ではなく記憶することを引き起こす。重複排除は、訓練信号を多様に保つことで訓練計算の無駄を減らし、モデルの品質を向上させる。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">可変長ドキュメントから固定長の訓練系列を作る目的は何ですか？</div><button type="button" class="quiz-opt">トークンの総数を削減します</button><button type="button" class="quiz-opt">それがテキストを読みやすくします</button><button type="button" class="quiz-opt">GPUの訓練は均一なテンソル形状を必要とするため、文書は固定長のシーケンスにパッキングまたはパディングする必要があります</button><button type="button" class="quiz-opt">固定長のシーケンス（Fixed-length sequences）の方が正確です</button><div class="quiz-exp">GPUは同一の形状のテンソルのバッチを処理します。可変長の文書は、文書境界で適切なattentionマスクを付けながら、固定長のシーケンス（例：2048または4096トークン）にチャンク化する必要があります。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">データパイプラインがGPUのトレーニング速度より遅いと、どうなるのか？</div><button type="button" class="quiz-opt">なし——パイプラインは非同期に実行されます</button><button type="button" class="quiz-opt">訓練は自動的に速度を落として合わせる</button><button type="button" class="quiz-opt">モデルは同じバッチを繰り返し学習します</button><button type="button" class="quiz-opt">GPU はバッチを待つ間遊んで、高価な計算時間を浪費する</button><div class="quiz-exp">データローダーがバッチを十分速く供給できない場合、GPUはステップの間で停止します。$30/時間以上かかるA100クラスターでは、パイプラインのボトルネックが直接コストを無駄にします。パイプラインのスループットのプロファイリングが不可欠です。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜデータ品質のフィルタリング（言語検出、コンテンツフィルタリング）はトークン化の前に適用されるのか？</div><button type="button" class="quiz-opt">トークン化時間を削減します</button><button type="button" class="quiz-opt">低品質のデータ（スパム、定型文、有害コンテンツ）は、訓練データに占める割合に比例してモデルの能力を劣化させる</button><button type="button" class="quiz-opt">トークン化後のフィルタリングは不可能です</button><button type="button" class="quiz-opt">トークナイザーは低品質なテキストを扱えません</button><div class="quiz-exp">モデルは見たデータから学習します。トレーニングデータの 10% がスパムや低品質コンテンツであれば、モデルはそのパターンの再現に容量の 10% を割り当てます。早期にフィルタリングすることで、高品質なシグナルだけがモデルに届きます。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/10-llms-from-scratch/02-building-a-tokenizer/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">トークナイザーをゼロから構築する</div></a><a class="pg-next" href="../../../phases/10-llms-from-scratch/04-pre-training-mini-gpt/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">Mini GPTのPre-Training（124Mパラメータ）</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>状態 機械学習のための統計学｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/15-statistics-for-ml/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="状態 機械学習のための統計学｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/15-statistics-for-ml/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="状態 機械学習のための統計学｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ01 数学の基礎", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/"}, {"@type": "ListItem", "position": 3, "name": "状態 機械学習のための統計学", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/15-statistics-for-ml/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "状態 機械学習のための統計学", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/15-statistics-for-ml/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item active" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><div class="nav-lessons"><a href="../../../phases/01-math-foundations/01-linear-algebra-intuition/index.html">01 線形代数の直観</a><a href="../../../phases/01-math-foundations/02-vectors-matrices-operations/index.html">02 ベクトル、行列、演算</a><a href="../../../phases/01-math-foundations/03-matrix-transformations/index.html">03 行列の変換</a><a href="../../../phases/01-math-foundations/04-calculus-for-ml/index.html">04 機械学習のための微積分</a><a href="../../../phases/01-math-foundations/05-chain-rule-and-autodiff/index.html">05 連鎖律と自動微分</a><a href="../../../phases/01-math-foundations/06-probability-and-distributions/index.html">06 確率と分布</a><a href="../../../phases/01-math-foundations/07-bayes-theorem/index.html">07 Bayes&#x27; Theorem</a><a href="../../../phases/01-math-foundations/08-optimization/index.html">08 最適化</a><a href="../../../phases/01-math-foundations/09-information-theory/index.html">09 情報理論</a><a href="../../../phases/01-math-foundations/10-dimensionality-reduction/index.html">10 次元削減</a><a href="../../../phases/01-math-foundations/11-singular-value-decomposition/index.html">11 特異値分解</a><a href="../../../phases/01-math-foundations/12-tensor-operations/index.html">12 テンソル演算</a><a href="../../../phases/01-math-foundations/13-numerical-stability/index.html">13 Numerical Stability</a><a href="../../../phases/01-math-foundations/14-norms-and-distances/index.html">14 ノルムと距離</a><a class="active" href="../../../phases/01-math-foundations/15-statistics-for-ml/index.html">15 状態 機械学習のための統計学</a><a href="../../../phases/01-math-foundations/16-sampling-methods/index.html">16 サンプリング手法</a><a href="../../../phases/01-math-foundations/17-linear-systems/index.html">17 線形システム</a><a href="../../../phases/01-math-foundations/18-convex-optimization/index.html">18 凸最適化</a><a href="../../../phases/01-math-foundations/19-complex-numbers/index.html">19 AIのための複素数</a><a href="../../../phases/01-math-foundations/20-fourier-transform/index.html">20 フーリエ変換</a><a href="../../../phases/01-math-foundations/21-graph-theory/index.html">21 機械学習のためのグラフ理論（Graph Theory for Machine Learning）</a><a href="../../../phases/01-math-foundations/22-stochastic-processes/index.html">22 確率過程</a></div><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/01-math-foundations/index.html">01 数学の基礎</a><span>/</span><span>状態 機械学習のための統計学</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">状態 機械学習のための統計学</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約 120 分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 1、レッスン 06（確率と分布）、07（ベイズの定理）</span></div>
+</header>
+<article class="content">
+<div class="motto">状態 統計学は、自分のモデルが実際に機能するのか、それともただ運が良かっただけなのかを知る方法です。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>記述統計、Pearson/Spearman相関、共分散行列をゼロから計算する</li><li>仮説検定（t検定、カイ二乗検定）を行い、p値と信頼区間を正しく解釈する</li><li>分布の仮定なしに、あらゆる指標の信頼区間を構成するためにブートストラップ リサンプリングを使う</li><li>効果量の指標を用いて、統計的有意性と実践的有意性を区別する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">2つのモデルを訓練しました。モデルAはテストセットで0.87、モデルBは0.89です。モデルBをデプロイしました。3週間後、本番メトリクスはデプロイ前より悪くなっています。何が起きたのでしょうか。</p><p>モデルBは実際にモデルAを上回らなかった。0.02の差はノイズだった。テストセットが小さすぎたか、分散が高すぎたか、その両方だ。改善と装ったランダム性を出荷してしまった。</p><p>これは絶えず起こる。Kaggle のリーダーボードの揺れ。再現に失敗する論文。数百のサンプルだけで勝者を宣言する A/B テスト。根本原因はいつも同じだ。誰かが統計を飛ばした。</p><p>状態 統計学は、シグナルとノイズを区別するツールを提供します。差が本物か、どれくらい自信を持つべきか、結果を信頼する前にどれだけのデータが必要かを教えてくれます。すべてのMLパイプライン、すべてのモデル比較、すべての実験に統計が必要です。それがなければ、推測しているだけです。</p><h2 id="the-concept" class="">概念</h2><h3 id="descriptive-statistics-summarizing-your-data">記述統計：データの要約</h3><p>何かをモデル化する前に、データがどうなっているかを知る必要があります。記述統計は、データセットの形状を捉えるいくつかの数値にデータセットを圧縮します。</p><p><strong>代表値の尺度</strong>は「中央はどこか」に答える。</p><pre><button class="code-copy" data-code="Mean:   sum of all values / count
+        mu = (1/n) * sum(x_i)
+
+Median: middle value when sorted
+        Robust to outliers. If you have [1, 2, 3, 4, 1000], the mean is 202
+        but the median is 3.
+
+Mode:   most frequent value
+        Useful for categorical data. For continuous data, rarely informative.">Copy</button><code>Mean:   sum of all values / count
+        mu = (<span class="syn-number">1</span>/n) * sum(x_i)
+
+Median: middle value when sorted
+        Robust to outliers. If you have [<span class="syn-number">1</span>, <span class="syn-number">2</span>, <span class="syn-number">3</span>, <span class="syn-number">4</span>, <span class="syn-number">1000</span>], the mean is <span class="syn-number">202</span>
+        but the median is <span class="syn-number">3</span>.
+
+Mode:   most frequent value
+        Useful <span class="syn-keyword">for</span> categorical data. For continuous data, rarely informative.</code></pre><p>平均はバランス点です。中央値は中間点です。両者が乖離すると、分布は歪んでいます。所得分布は<code>\text{mean} \gg \text{median}</code>（富裕層による右裾）です。学習中の損失分布はしばしば<code>\text{mean} \ll \text{median}</code>（簡単なサンプルによる左裾）です。</p><p><strong>ばらつきの尺度</strong>は「データはどれだけ散らばっているか」に答える。</p><pre><button class="code-copy" data-code="Variance:   average squared deviation from the mean
+            sigma^2 = (1/n) * sum((x_i - mu)^2)
+
+Standard deviation:  square root of variance
+                     sigma = sqrt(sigma^2)
+                     Same units as the data, so more interpretable.
+
+Range:      max - min
+            Sensitive to outliers. Almost never useful alone.
+
+IQR:        Q3 - Q1 (interquartile range)
+            The range of the middle 50% of the data.
+            Robust to outliers. Used for box plots and outlier detection.">Copy</button><code>Variance:   average squared deviation <span class="syn-keyword">from</span> the mean
+            sigma^<span class="syn-number">2</span> = (<span class="syn-number">1</span>/n) * sum((x_i - mu)^<span class="syn-number">2</span>)
+
+Standard deviation:  square root of variance
+                     sigma = sqrt(sigma^<span class="syn-number">2</span>)
+                     Same units as the data, so more interpretable.
+
+Range:      max - min
+            Sensitive to outliers. Almost never useful alone.
+
+IQR:        Q3 - Q1 (interquartile range)
+            The range of the middle <span class="syn-number">50</span>% of the data.
+            Robust to outliers. Used <span class="syn-keyword">for</span> box plots and outlier detection.</code></pre><p><strong>パーセンタイル</strong>は、ソートされたデータを 100 個の等しい部分に分割します。25 パーセンタイル（Q1）は、値の 25% がこのポイントより下に落ちることを意味します。50 パーセンタイルは中央値です。75 パーセンタイルは Q3 です。</p><pre><button class="code-copy" data-code="For latency monitoring:
+  P50 = median latency        (typical user experience)
+  P95 = 95th percentile       (bad but not worst case)
+  P99 = 99th percentile       (tail latency, often 10x the median)">Copy</button><code>For latency monitoring:
+  P50 = median latency        (typical user experience)
+  P95 = 95th percentile       (bad but not worst case)
+  P99 = 99th percentile       (tail latency, often 10x the median)</code></pre><p>MLでは、推論レイテンシのパーセンタイル、予測の信頼度分布、誤差分布の理解にパーセンタイルが重要になる。平均誤差は低いがP99の誤差がひどいモデルは、安全性重視のアプリケーションには役立たないかもしれない。</p><p><strong>サンプルと母集団の統計。</strong> サンプルから分散を計算するときは、<span class="math-inline" data-math="inline">(n-1)</span> で割る（<span class="math-inline" data-math="inline">n</span> ではなく）。これがベッセルの補正である。サンプル平均が真の母集団平均ではないことを補償する。分母に <span class="math-inline" data-math="inline">n</span> を使うと、真の分散を系統的に過小評価する。<span class="math-inline" data-math="inline">(n-1)</span> を使うと、その推定は不偏になる。</p><div class="math-display" data-math="display">\begin{aligned}
+\text{Population variance:} \quad \sigma^2 &amp;= \frac{1}{N} \sum (x_i - \mu)^2 \\
+\text{Sample variance:} \quad s^2 &amp;= \frac{1}{n-1} \sum (x_i - \bar{x})^2
+\end{aligned}</div><p>実践：<span class="math-inline" data-math="inline">n</span> が大きい場合（数千のサンプル）、その違いは無視できます。<span class="math-inline" data-math="inline">n</span> が小さい場合（数十のサンプル）、それは重要になります。</p><h3 id="correlation-how-variables-move-together">相関: 変数が一緒にどう動くか</h3><p>相関は、2つの変数間の線形関係の強さと方向を測ります。</p><p><strong>Pearson 相関係数</strong>は線形な関連を測ります:</p><pre><button class="code-copy" data-code="r = sum((x_i - x_bar)(y_i - y_bar)) / (n * s_x * s_y)
+
+r = +1:  perfect positive linear relationship
+r = -1:  perfect negative linear relationship
+r =  0:  no linear relationship (but there might be a nonlinear one!)
+
+Range: [-1, 1]">Copy</button><code>r = sum((x_i - x_bar)(y_i - y_bar)) / (n * s_x * s_y)
+
+r = +<span class="syn-number">1</span>:  perfect positive linear relationship
+r = -<span class="syn-number">1</span>:  perfect negative linear relationship
+r =  <span class="syn-number">0</span>:  no linear relationship (but there might be a nonlinear one!)
+
+Range: [-<span class="syn-number">1</span>, <span class="syn-number">1</span>]</code></pre><p>Pearsonは関係が線形で、両変数がおおよそ正規分布すると仮定する。外れ値に敏感だ。1つの極端な点が<span class="math-inline" data-math="inline">r</span>を0.1から0.9に引きずりうる。</p><p><strong>スピアマンの順位相関</strong> は単調な関連を測定します:</p><pre><button class="code-copy" data-code="1. Replace each value with its rank (1, 2, 3, ...)
+2. Compute Pearson correlation on the ranks
+
+Spearman catches any monotonic relationship, not just linear.
+If y = x^3, Pearson gives r &lt; 1 but Spearman gives rho = 1.">Copy</button><code><span class="syn-number">1</span>. Replace each value with its rank (<span class="syn-number">1</span>, <span class="syn-number">2</span>, <span class="syn-number">3</span>, ...)
+<span class="syn-number">2</span>. Compute Pearson correlation on the ranks
+
+Spearman catches any monotonic relationship, not just linear.
+If y = x^<span class="syn-number">3</span>, Pearson gives r &lt; <span class="syn-number">1</span> but Spearman gives rho = <span class="syn-number">1</span>.</code></pre><p><strong>When to use each:</strong></p><pre><button class="code-copy" data-code="Pearson:    Both variables are continuous and roughly normal.
+            You care about the linear relationship specifically.
+            No extreme outliers.
+
+Spearman:   Ordinal data (rankings, ratings).
+            Data is not normally distributed.
+            You suspect a monotonic but not linear relationship.
+            Outliers are present.">Copy</button><code>Pearson:    Both variables are continuous and roughly normal.
+            You care about the linear relationship specifically.
+            No extreme outliers.
+
+Spearman:   Ordinal data (rankings, ratings).
+            Data is not normally distributed.
+            You suspect a monotonic but not linear relationship.
+            Outliers are present.</code></pre><p><strong>黄金律：</strong> 相関は因果を意味しません。アイスクリームの売上と溺死者数は、どちらも夏に増えるため相関します。モデルの精度とパラメータ数は相関しますが、パラメータを増やしても自動的に精度が向上するとは限りません（過学習を参照）。</p><h3 id="covariance-matrix">共分散行列（Covariance Matrix）</h3><p>2つの変数の共分散は、それらがどのように一緒に変動するかを測ります。</p><pre><button class="code-copy" data-code="Cov(X, Y) = (1/n) * sum((x_i - x_bar)(y_i - y_bar))
+
+Cov(X, Y) &gt; 0:  X and Y tend to increase together
+Cov(X, Y) &lt; 0:  when X increases, Y tends to decrease
+Cov(X, Y) = 0:  no linear co-movement">Copy</button><code>Cov(X, Y) = (<span class="syn-number">1</span>/n) * sum((x_i - x_bar)(y_i - y_bar))
+
+Cov(X, Y) &gt; <span class="syn-number">0</span>:  X and Y tend to increase together
+Cov(X, Y) &lt; <span class="syn-number">0</span>:  when X increases, Y tends to decrease
+Cov(X, Y) = <span class="syn-number">0</span>:  no linear co-movement</code></pre><p><span class="math-inline" data-math="inline">d</span> 個の特徴量がある場合、共分散行列 <span class="math-inline" data-math="inline">C</span> は <span class="math-inline" data-math="inline">d \times d</span> の行列で、<span class="math-inline" data-math="inline">C[i][j] = \mathop{\mathrm{Cov}}(\text{feature}_i, \text{feature}_j)</span> となります。対角成分 <span class="math-inline" data-math="inline">C[i][i]</span> は各特徴量の分散です。</p><pre><button class="code-copy" data-code="C = | Var(x1)      Cov(x1,x2)  Cov(x1,x3) |
+    | Cov(x2,x1)  Var(x2)      Cov(x2,x3) |
+    | Cov(x3,x1)  Cov(x3,x2)  Var(x3)     |
+
+Properties:
+  - Symmetric: C[i][j] = C[j][i]
+  - Positive semi-definite: all eigenvalues &gt;= 0
+  - Diagonal = variances
+  - Off-diagonal = covariances">Copy</button><code>C = | Var(x1)      Cov(x1,x2)  Cov(x1,x3) |
+    | Cov(x2,x1)  Var(x2)      Cov(x2,x3) |
+    | Cov(x3,x1)  Cov(x3,x2)  Var(x3)     |
+
+Properties:
+  - Symmetric: C[i][j] = C[j][i]
+  - Positive semi-definite: all eigenvalues &gt;= <span class="syn-number">0</span>
+  - Diagonal = variances
+  - Off-diagonal = covariances</code></pre><p><strong>PCA との関連。</strong> PCA は共分散行列を固有分解する。固有ベクトルが主成分（最大分散の方向）である。固有値は各成分がどれだけの分散を捉えているかを示す。これはまさに Lesson 10 で扱った内容だが、なぜ共分散行列を分解するのが正しいのかが今わかる。それはデータ内のすべてのペアワイズな線形関係を符号化している。</p><p><strong>相関との関連。</strong> 相関行列は標準化された変数（それぞれを標準偏差で割ったもの）の共分散行列である。相関は共分散を正規化して、すべての値が <span class="math-inline" data-math="inline">[-1, 1]</span> に収まるようにする。</p><h3 id="hypothesis-testing">仮説検定</h3><p>仮説検定は、不確実性下で意思決定するための枠組みだ。主張から始め、データを集め、そのデータが主張と整合するかを判断する。</p><p><strong>設定：</strong></p><pre><button class="code-copy" data-code='Null hypothesis (H0):        the default assumption, usually "no effect"
+Alternative hypothesis (H1): what you are trying to show
+
+Example:
+  H0: Model A and Model B have the same accuracy
+  H1: Model B has higher accuracy than Model A'>Copy</button><code>Null hypothesis (H0):        the default assumption, usually <span class="syn-string">"no effect"</span>
+Alternative hypothesis (H1): what you are trying to show
+
+Example:
+  H0: Model A and Model B have the same accuracy
+  H1: Model B has higher accuracy than Model A</code></pre><p><strong>p値</strong>は、H0が真であると仮定して、観察したものと同程度に極端なデータを見る確率です。H0が真である確率ではありません。これは統計学で最も一般的な誤解です。</p><pre><button class="code-copy" data-code='p-value = P(data this extreme | H0 is true)
+
+If p-value &lt; alpha (typically 0.05):
+    Reject H0. The result is "statistically significant."
+If p-value &gt;= alpha:
+    Fail to reject H0. You do not have enough evidence.
+    This does NOT mean H0 is true.'>Copy</button><code>p-value = P(data this extreme | H0 is <span class="syn-keyword">true</span>)
+
+If p-value &lt; alpha (typically <span class="syn-number">0.05</span>):
+    Reject H0. The result is <span class="syn-string">"statistically significant."</span>
+If p-value &gt;= alpha:
+    Fail to reject H0. You do not have enough evidence.
+    This does NOT mean H0 is <span class="syn-keyword">true</span>.</code></pre><p><strong>信頼区間</strong>はパラメータの妥当な値の範囲を与える：</p><pre><button class="code-copy" data-code="95% confidence interval for the mean:
+    x_bar +/- z * (s / sqrt(n))
+
+where z = 1.96 for 95% confidence
+
+Interpretation: if you repeated this experiment many times, 95% of the
+computed intervals would contain the true mean. It does NOT mean there
+is a 95% probability the true mean is in this specific interval.">Copy</button><code><span class="syn-number">95</span>% confidence interval <span class="syn-keyword">for</span> the mean:
+    x_bar +/- z * (s / sqrt(n))
+
+where z = <span class="syn-number">1.96</span> <span class="syn-keyword">for</span> <span class="syn-number">95</span>% confidence
+
+Interpretation: <span class="syn-keyword">if</span> you repeated this experiment many times, <span class="syn-number">95</span>% of the
+computed intervals would contain the <span class="syn-keyword">true</span> mean. It does NOT mean there
+is a <span class="syn-number">95</span>% probability the <span class="syn-keyword">true</span> mean is in this specific interval.</code></pre><p>信頼区間の幅は精度について教えてくれます。区間が広いほど不確実性が高いです。区間が狭いほど推定は精密です（ただし、データにバイアスがあれば必ずしも正確とは限りません）。</p><h3 id="the-t-test">t 検定（t-test）</h3><p>t 検定は平均を比較します。いくつかの種類があります。</p><p><strong>1標本t検定:</strong> 母平均が仮説値と異なるか？</p><div class="math-display" data-math="display">\begin{aligned}
+t &amp;= \frac{\bar{x} - \mu_0}{s / \sqrt{n}} \\[4pt]
+\text{degrees of freedom} &amp;= n - 1
+\end{aligned}</div><p><strong>2標本t検定（独立）：</strong>2つの群の平均は異なるか。</p><pre><button class="code-copy" data-code="t = (x_bar_1 - x_bar_2) / sqrt(s1^2/n1 + s2^2/n2)
+
+This is Welch's t-test, which does not assume equal variances.
+Always use Welch's unless you have a specific reason for equal variances.">Copy</button><code>t = (x_bar_1 - x_bar_2) / sqrt(s1^<span class="syn-number">2</span>/n1 + s2^<span class="syn-number">2</span>/n2)
+
+This is Welch's t-test, which does not assume equal variances.
+Always use Welch's unless you have a specific reason <span class="syn-keyword">for</span> equal variances.</code></pre><p><strong>対応のある t 検定:</strong> 測定値がペアで得られる場合（同じモデルを同じデータ分割で評価した場合）:</p><pre><button class="code-copy" data-code="Compute d_i = x_i - y_i for each pair
+Then run a one-sample t-test on the d_i values against mu_0 = 0">Copy</button><code>Compute d_i = x_i - y_i <span class="syn-keyword">for</span> each pair
+Then run a one-sample t-test on the d_i values against mu_0 = <span class="syn-number">0</span></code></pre><p>MLでは、対応のあるt検定がよく使われる。同じ10の交差検証フォールドで両方のモデルを実行し、スコアをペアで比較する。</p><h3 id="chi-squared-test">カイ二乗検定</h3><p>カイ二乗検定は、観測頻度が期待頻度と一致するかを確認します。カテゴリデータに有用です。</p><pre><button class="code-copy" data-code="chi^2 = sum((observed - expected)^2 / expected)
+
+Example: does a language model's output distribution match the
+training distribution across categories?
+
+Category    Observed   Expected
+Positive       120        100
+Negative        80        100
+chi^2 = (120-100)^2/100 + (80-100)^2/100 = 4 + 4 = 8
+
+With 1 degree of freedom, chi^2 = 8 gives p &lt; 0.005.
+The difference is significant.">Copy</button><code>chi^<span class="syn-number">2</span> = sum((observed - expected)^<span class="syn-number">2</span> / expected)
+
+Example: does a language model's output distribution match the
+training distribution across categories?
+
+Category    Observed   Expected
+Positive       <span class="syn-number">120</span>        <span class="syn-number">100</span>
+Negative        <span class="syn-number">80</span>        <span class="syn-number">100</span>
+chi^<span class="syn-number">2</span> = (<span class="syn-number">120</span>-<span class="syn-number">100</span>)^<span class="syn-number">2</span>/<span class="syn-number">100</span> + (<span class="syn-number">80</span>-<span class="syn-number">100</span>)^<span class="syn-number">2</span>/<span class="syn-number">100</span> = <span class="syn-number">4</span> + <span class="syn-number">4</span> = <span class="syn-number">8</span>
+
+With <span class="syn-number">1</span> degree of freedom, chi^<span class="syn-number">2</span> = <span class="syn-number">8</span> gives p &lt; <span class="syn-number">0.005</span>.
+The difference is significant.</code></pre><h3 id="a-b-testing-for-ml-models">MLモデルのA/Bテスト</h3><p>MLにおけるA/Bテストは、WebのA/Bテストとは同じではない。モデル比較には固有の課題がある：</p><pre><button class="code-copy" data-code="1. Same test set:    Both models must be evaluated on identical data.
+                     Different test sets make comparison meaningless.
+
+2. Multiple metrics: Accuracy alone is not enough. You need precision,
+                     recall, F1, latency, and fairness metrics.
+
+3. Variance:         Use cross-validation or bootstrap to estimate
+                     the variance of each metric, not just point estimates.
+
+4. Data leakage:     If the test set was used during model selection,
+                     your comparison is biased. Hold out a final test set.">Copy</button><code><span class="syn-number">1</span>. Same test set:    Both models must be evaluated on identical data.
+                     Different test sets make comparison meaningless.
+
+<span class="syn-number">2</span>. Multiple metrics: Accuracy alone is not enough. You need precision,
+                     recall, F1, latency, and fairness metrics.
+
+<span class="syn-number">3</span>. Variance:         Use cross-validation or bootstrap to estimate
+                     the variance of each metric, not just point estimates.
+
+<span class="syn-number">4</span>. Data leakage:     If the test set was used during model selection,
+                     your comparison is biased. Hold out a final test set.</code></pre><p><strong>手順：</strong></p><pre><button class="code-copy" data-code="1. Define your metric and significance level (alpha = 0.05)
+2. Run both models on the same k-fold cross-validation splits
+3. Collect paired scores: [(a1, b1), (a2, b2), ..., (ak, bk)]
+4. Compute differences: d_i = b_i - a_i
+5. Run a paired t-test on the differences
+6. Check: is the mean difference significantly different from 0?
+7. Compute a confidence interval for the mean difference
+8. Compute effect size (Cohen's d) to judge practical significance">Copy</button><code><span class="syn-number">1</span>. Define your metric and significance level (alpha = <span class="syn-number">0.05</span>)
+<span class="syn-number">2</span>. Run both models on the same k-fold cross-validation splits
+<span class="syn-number">3</span>. Collect paired scores: [(a1, b1), (a2, b2), ..., (ak, bk)]
+<span class="syn-number">4</span>. Compute differences: d_i = b_i - a_i
+<span class="syn-number">5</span>. Run a paired t-test on the differences
+<span class="syn-number">6</span>. Check: is the mean difference significantly different <span class="syn-keyword">from</span> <span class="syn-number">0</span>?
+<span class="syn-number">7</span>. Compute a confidence interval <span class="syn-keyword">for</span> the mean difference
+<span class="syn-number">8</span>. Compute effect size (Cohen's d) to judge practical significance</code></pre><h3 id="statistical-significance-vs-practical-significance">状態 統計的有意性と実用的有意性</h3><p>結果は統計的に有意でも、実用上は意味がないことがあります。データが十分にあれば、わずかな差でも統計的に有意になります。</p><pre><button class="code-copy" data-code="Example:
+  Model A accuracy: 0.9234
+  Model B accuracy: 0.9237
+  n = 1,000,000 test samples
+  p-value = 0.001
+
+Statistically significant? Yes.
+Practically significant? A 0.03% improvement is not worth the
+engineering cost of deploying a new model.">Copy</button><code>Example:
+  Model A accuracy: <span class="syn-number">0.9234</span>
+  Model B accuracy: <span class="syn-number">0.9237</span>
+  n = <span class="syn-number">1</span>,<span class="syn-number">000</span>,<span class="syn-number">000</span> test samples
+  p-value = <span class="syn-number">0.001</span>
+
+Statistically significant? Yes.
+Practically significant? A <span class="syn-number">0.03</span>% improvement is not worth the
+engineering cost of deploying a new model.</code></pre><p><strong>効果量</strong> はサンプルサイズとは独立に、差がどれほど大きいかを示します：</p><div class="math-display" data-math="display">\begin{aligned}
+\text{Cohen's } d &amp;= \frac{\text{mean}_1 - \text{mean}_2}{\text{pooled\_std}} \\[4pt]
+d &amp;= 0.2: \quad \text{small effect} \\
+d &amp;= 0.5: \quad \text{medium effect} \\
+d &amp;= 0.8: \quad \text{large effect}
+\end{aligned}</div><p>p値と効果量の両方を常に報告する。p値は差が本物かどうかを示す。効果量はそれが重要かどうかを示す。</p><h3 id="multiple-comparison-problem">多重比較問題</h3><p>多くの仮説を検証すると、その一部は偶然に「有意」になります。<span class="math-inline" data-math="inline">\alpha = 0.05</span> で 20 個のことを検証すると、何も本当でなくても偽陽性を 1 つ期待することになります。</p><pre><button class="code-copy" data-code="P(at least one false positive) = 1 - (1 - alpha)^m
+
+m = 20 tests, alpha = 0.05:
+P(false positive) = 1 - 0.95^20 = 0.64
+
+You have a 64% chance of at least one false positive.">Copy</button><code>P(at least one <span class="syn-keyword">false</span> positive) = <span class="syn-number">1</span> - (<span class="syn-number">1</span> - alpha)^m
+
+m = <span class="syn-number">20</span> tests, alpha = <span class="syn-number">0.05</span>:
+P(<span class="syn-keyword">false</span> positive) = <span class="syn-number">1</span> - <span class="syn-number">0.95</span>^<span class="syn-number">20</span> = <span class="syn-number">0.64</span>
+
+You have a <span class="syn-number">64</span>% chance of at least one <span class="syn-keyword">false</span> positive.</code></pre><p><strong>Bonferroni補正:</strong> <span class="math-inline" data-math="inline">\alpha</span> を検定の数で割る。</p><pre><button class="code-copy" data-code="Adjusted alpha = alpha / m = 0.05 / 20 = 0.0025
+
+Only reject H0 if p-value &lt; 0.0025.
+Conservative but simple. Works when tests are independent.">Copy</button><code>Adjusted alpha = alpha / m = <span class="syn-number">0.05</span> / <span class="syn-number">20</span> = <span class="syn-number">0.0025</span>
+
+Only reject H0 <span class="syn-keyword">if</span> p-value &lt; <span class="syn-number">0.0025</span>.
+Conservative but simple. Works when tests are independent.</code></pre><p>MLでは、複数の指標でモデルを比較する場合、多数のハイパーパラメータ設定を試す場合、または複数のデータセットで評価する場合に、これが重要になる。</p><h3 id="bootstrap-methods">ブートストラップ手法</h3><p>ブートストラップ法は、データを置換して再サンプリングすることで統計量の標本分布を推定します。基礎となる分布についての仮定は不要です。</p><p><strong>アルゴリズム:</strong></p><pre><button class="code-copy" data-code="1. You have n data points
+2. Draw n samples WITH replacement (some points appear multiple times,
+   some not at all)
+3. Compute your statistic on this bootstrap sample
+4. Repeat B times (typically B = 1000 to 10000)
+5. The distribution of bootstrap statistics approximates the
+   sampling distribution">Copy</button><code><span class="syn-number">1</span>. You have n data points
+<span class="syn-number">2</span>. Draw n samples WITH replacement (some points appear multiple times,
+   some not at all)
+<span class="syn-number">3</span>. Compute your statistic on this bootstrap sample
+<span class="syn-number">4</span>. Repeat B times (typically B = <span class="syn-number">1000</span> to <span class="syn-number">10000</span>)
+<span class="syn-number">5</span>. The distribution of bootstrap statistics approximates the
+   sampling distribution</code></pre><p><strong>ブートストラップ信頼区間（パーセンタイル法）:</strong></p><pre><button class="code-copy" data-code="Sort the B bootstrap statistics
+95% CI = [2.5th percentile, 97.5th percentile]">Copy</button><code>Sort the B bootstrap statistics
+<span class="syn-number">95</span>% CI = [<span class="syn-number">2.</span>5th percentile, <span class="syn-number">97.</span>5th percentile]</code></pre><p><strong>ブートストラップが ML においてなぜ重要か：</strong></p><pre><button class="code-copy" data-code="- Test set accuracy is a point estimate. Bootstrap gives you
+  confidence intervals.
+- You cannot assume metric distributions are normal (especially
+  for AUC, F1, precision at k).
+- Bootstrap works for ANY statistic: median, ratio of two means,
+  difference in AUC between two models.
+- No closed-form formula needed.">Copy</button><code>- Test set accuracy is a point estimate. Bootstrap gives you
+  confidence intervals.
+- You cannot assume metric distributions are normal (especially
+  <span class="syn-keyword">for</span> AUC, F1, precision at k).
+- Bootstrap works <span class="syn-keyword">for</span> ANY statistic: median, ratio of two means,
+  difference in AUC between two models.
+- No closed-form formula needed.</code></pre><p><strong>モデル比較のためのブートストラップ:</strong></p><pre><button class="code-copy" data-code="1. You have predictions from Model A and Model B on the same test set
+2. For each bootstrap iteration:
+   a. Resample test indices with replacement
+   b. Compute metric_A and metric_B on the resampled set
+   c. Store diff = metric_B - metric_A
+3. 95% CI for the difference:
+   [2.5th percentile of diffs, 97.5th percentile of diffs]
+4. If the CI does not contain 0, the difference is significant">Copy</button><code><span class="syn-number">1</span>. You have predictions <span class="syn-keyword">from</span> Model A and Model B on the same test set
+<span class="syn-number">2</span>. For each bootstrap iteration:
+   a. Resample test indices with replacement
+   b. Compute metric_A and metric_B on the resampled set
+   c. Store diff = metric_B - metric_A
+<span class="syn-number">3</span>. <span class="syn-number">95</span>% CI <span class="syn-keyword">for</span> the difference:
+   [<span class="syn-number">2.</span>5th percentile of diffs, <span class="syn-number">97.</span>5th percentile of diffs]
+<span class="syn-number">4</span>. If the CI does not contain <span class="syn-number">0</span>, the difference is significant</code></pre><p>これは分布に関する仮定をしないため、対応のある t 検定より頑健です。</p><h3 id="parametric-vs-non-parametric-tests">パラメトリック検定とノンパラメトリック検定</h3><p><strong>パラメトリック検定</strong>は特定の分布（通常は正規分布）を仮定します:</p><pre><button class="code-copy" data-code="t-test:         assumes normally distributed data (or large n by CLT)
+ANOVA:          assumes normality and equal variances
+Pearson r:      assumes bivariate normality">Copy</button><code>t-test:         assumes normally distributed data (or large n by CLT)
+ANOVA:          assumes normality and equal variances
+Pearson r:      assumes bivariate normality</code></pre><p><strong>ノンパラメトリック検定</strong>は分布に関する仮定を置きません：</p><pre><button class="code-copy" data-code="Mann-Whitney U:     compares two groups (replaces independent t-test)
+Wilcoxon signed-rank: compares paired data (replaces paired t-test)
+Spearman rho:       correlation on ranks (replaces Pearson)
+Kruskal-Wallis:     compares multiple groups (replaces ANOVA)">Copy</button><code>Mann-Whitney U:     compares two groups (replaces independent t-test)
+Wilcoxon signed-rank: compares paired data (replaces paired t-test)
+Spearman rho:       correlation on ranks (replaces Pearson)
+Kruskal-Wallis:     compares multiple groups (replaces ANOVA)</code></pre><p><strong>When to use non-parametric:</strong></p><pre><button class="code-copy" data-code="- Small sample size (n &lt; 30) and data is clearly non-normal
+- Ordinal data (ratings, rankings)
+- Heavy outliers you cannot remove
+- Skewed distributions">Copy</button><code>- Small sample size (n &lt; <span class="syn-number">30</span>) and data is clearly non-normal
+- Ordinal data (ratings, rankings)
+- Heavy outliers you cannot remove
+- Skewed distributions</code></pre><p><strong>When to use parametric:</strong></p><pre><button class="code-copy" data-code="- Large sample size (CLT makes the test statistic approximately normal)
+- Data is roughly symmetric without extreme outliers
+- More statistical power (better at detecting real differences)">Copy</button><code>- Large sample size (CLT makes the test statistic approximately normal)
+- Data is roughly symmetric without extreme outliers
+- More statistical power (better at detecting real differences)</code></pre><p>ML実験では、通常は小さな <span class="math-inline" data-math="inline">n</span>（5〜10の交差検証フォールド）なので、Wilcoxon符号順位検定のようなノンパラメトリック検定が、t検定よりも適切なことが多い。</p><h3 id="central-limit-theorem-practical-implications">中心極限定理: 実用的な意味</h3><p>CLTは、<span class="math-inline" data-math="inline">n</span> が大きくなるにつれて、標本平均の分布が基礎となる母集団分布に関係なく正規分布に近づくことを述べています。</p><pre><button class="code-copy" data-code="If X_1, X_2, ..., X_n are iid with mean mu and variance sigma^2:
+
+    X_bar ~ Normal(mu, sigma^2 / n)    as n -&gt; infinity
+
+Works for n &gt;= 30 in most cases.
+For highly skewed distributions, you might need n &gt;= 100.">Copy</button><code>If X_1, X_2, ..., X_n are iid with mean mu and variance sigma^<span class="syn-number">2</span>:
+
+    X_bar ~ Normal(mu, sigma^<span class="syn-number">2</span> / n)    as n -&gt; infinity
+
+Works <span class="syn-keyword">for</span> n &gt;= <span class="syn-number">30</span> in most cases.
+For highly skewed distributions, you might need n &gt;= <span class="syn-number">100</span>.</code></pre><p><strong>なぜこれが ML において重要か：</strong></p><pre><button class="code-copy" data-code="1. Justifies confidence intervals and t-tests on aggregated metrics
+2. Explains why averaging over cross-validation folds gives stable
+   estimates even when individual folds vary wildly
+3. Mini-batch gradient descent works because the average gradient
+   over a batch approximates the true gradient (CLT in action)
+4. Ensemble methods: averaging predictions from many models gives
+   more stable output than any single model">Copy</button><code><span class="syn-number">1</span>. Justifies confidence intervals and t-tests on aggregated metrics
+<span class="syn-number">2</span>. Explains why averaging over cross-validation folds gives stable
+   estimates even when individual folds vary wildly
+<span class="syn-number">3</span>. Mini-batch gradient descent works because the average gradient
+   over a batch approximates the <span class="syn-keyword">true</span> gradient (CLT in action)
+<span class="syn-number">4</span>. Ensemble methods: averaging predictions <span class="syn-keyword">from</span> many models gives
+   more stable output than any single model</code></pre><p><strong>What CLT does NOT do:</strong></p><pre><button class="code-copy" data-code="- Does NOT make your data normal. It makes the MEAN of samples normal.
+- Does NOT work for heavy-tailed distributions with infinite variance
+  (Cauchy distribution).
+- Does NOT apply to dependent data (time series without correction).">Copy</button><code>- Does NOT make your data normal. It makes the MEAN of samples normal.
+- Does NOT work <span class="syn-keyword">for</span> heavy-tailed distributions with infinite variance
+  (Cauchy distribution).
+- Does NOT apply to dependent data (time series without correction).</code></pre><h3 id="common-statistical-mistakes-in-ml-papers">Common Statistical Mistakes in ML Papers</h3><ol><li><strong>訓練セットでのテスト。</strong> 過学習を保証する。訓練中にモデルが決して見ないデータを常に保持する。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>No confidence intervals.</strong> 不確実性なしに単一の精度数値を報告すると、結果は再現できず検証もできない。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>Ignoring multiple comparisons.</strong> 50 個の構成をテストし、補正なしで最良のものを報告すると、偽陽性率が膨らむ。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li><strong>統計的有意性と実用的有意性を混同する。</strong> 0.01% の精度改善に対する p 値 0.001 は意味があるとは言えない。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li><strong>不均衡データでの精度の使用。</strong>99%が負クラスのデータセットで99%の精度は、モデルが何も学んでいないことを意味する。precision、recall、F1、またはAUCを使う。</li></ol><ol start="6" style="counter-reset: ol-counter 5"><li><strong>Cherry-picking metrics.</strong> モデルが勝つ指標だけを報告すること。誠実な評価は関連するすべての指標を報告する。</li></ol><ol start="7" style="counter-reset: ol-counter 6"><li><strong>Leaking information across train/test splits.</strong> 分割前に正規化する、または未来のデータで過去を予測する。</li></ol><ol start="8" style="counter-reset: ol-counter 7"><li><strong>分散推定なしの小さなテストセット。</strong> 100サンプルで評価して2%の改善を主張するのは、信号ではなくノイズです。</li></ol><ol start="9" style="counter-reset: ol-counter 8"><li><strong>データが独立でないときに独立を仮定する。</strong> 同じ患者からの医療画像、同じ文書からの複数の文。グループ内の観測は相関する。</li></ol><ol start="10" style="counter-reset: ol-counter 9"><li><strong>pハッキング。</strong> <span class="math-inline" data-math="inline">p &lt; 0.05</span> が得られるまで、異なる検定、部分集合、または除外基準を試す。結果は探索の産物である。</li></ol><h2 id="building-it" class="">それを構築する</h2><p>次のものを実装します：</p><ol><li><strong>記述統計をゼロから</strong>(平均、中央値、最頻値、標準偏差、パーセンタイル、IQR)</li><li><strong>相関関数</strong>（ピアソンとスピアマン、共分散行列付き）</li><li><strong>Hypothesis tests</strong>（一標本 t検定、二標本 t検定、カイ二乗検定）</li><li><strong>ブートストラップ信頼区間</strong>（任意の統計量に、仮定不要）</li><li><strong>A/B テストシミュレーター</strong>（データ生成、テスト、Type I エラーと Type II エラーの確認）</li><li><strong>統計的有意性 vs 実用的有意性のデモ</strong>（大規模な <span class="math-inline" data-math="inline">n</span> がすべてを「有意」にすることを示す）</li></ol><p>すべてゼロから、<code>math</code>と<code>random</code>だけを使って実装する。numpyもscipyも使わない。</p><div class="lesson-figure" data-figure="f3-bootstrap-resample"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">f3-bootstrap-resample</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap"><table><thead><tr><th>用語</th><th>定義</th></tr></thead><tbody><tr><td>平均</td><td>値の合計を個数で割ったもの。外れ値に敏感</td></tr><tr><td>中央値</td><td>ソート済みデータの中央値。外れ値に頑健。</td></tr><tr><td>標準的な標準偏差</td><td>分散の平方根。元の単位でのばらつきを測る。</td></tr><tr><td>パーセンタイル</td><td>与えられたデータの特定割合が下にある値。</td></tr><tr><td>IQR</td><td>四分位範囲。Q3からQ1を引いた値。中央50%のばらつき。</td></tr><tr><td>Pearson相関</td><td>2つの変数間の線形な関連を測定する。範囲は <span class="math-inline" data-math="inline">[-1, 1]</span>。</td></tr><tr><td>スペアマン相関</td><td>順位を用いて単調な関連を測定する。</td></tr><tr><td>共分散行列</td><td>すべての特徴量の間のペアワイズ共分散の行列。</td></tr><tr><td>Null hypothesis</td><td>効果なしまたは差なしというデフォルトの仮定。</td></tr><tr><td>p値（p-value）</td><td>帰無仮説が真のとき、これだけ極端なデータが得られる確率。</td></tr><tr><td>信頼区間</td><td>与えられた信頼水準でパラメータの妥当な値の範囲。</td></tr><tr><td>t-test</td><td>平均が有意に異なるかどうかをテストします。t分布を使用します。</td></tr><tr><td>カイ二乗検定</td><td>観測された頻度が期待される頻度と異なるかどうかをテストします。</td></tr><tr><td>効果量</td><td>差の大きさで、サンプルサイズに依存しない。Cohenのdが一般的である。</td></tr><tr><td>Bonferroni 補正</td><td>偽陽性を制御するために、有意性閾値を通検定数で除算する。</td></tr><tr><td>ブートストラップ</td><td>サンプリング分布を推定するために、置換を伴うリサンプリングを行います。</td></tr><tr><td>第1種の誤り</td><td>偽陽性。H0が真であるときにH0を棄却すること。</td></tr><tr><td>第2種の誤り</td><td>偽陰性。H0が偽であるときにH0を棄却しないこと。</td></tr><tr><td>状態 統計的検出力</td><td>誤ったH0を正しく棄却する確率。検出力 = 1 - 第2種の誤り率。</td></tr><tr><td>中心極限定理</td><td>サンプル平均はサンプルサイズが増えるにつれて正規分布に収束する。</td></tr><tr><td>パラメトリック検定</td><td>データの特定の分布（通常は正規）を仮定する。</td></tr><tr><td>非パラメトリック検定</td><td>分布的な仮定を一切置かない。ランクや符号で動作する。</td></tr></tbody></table></div>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">仮説検定でp値が0.03であることは何を意味しますか？</div><button type="button" class="quiz-opt">帰無仮説が真である場合、これほど極端なデータを見る確率は3%です</button><button type="button" class="quiz-opt">モデルは 3% 改善しました</button><button type="button" class="quiz-opt">帰無仮説が真である確率は3%です</button><button type="button" class="quiz-opt">データの97%が対立仮説を支持する</button><div class="quiz-exp">p 値は、帰無仮説が真であると仮定したとき、実際に得られたデータと同様に極端なデータを観察する確率です。H0 が真である確率ではありません。これは統計で最もよくある誤解の 1 つです。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜ標本分散を計算するとき、nではなく(n-1)で割るのですか？</div><button type="button" class="quiz-opt">分散を標準偏差に変換します</button><button type="button" class="quiz-opt">それがサンプルサイズが奇数のときにのみ適用されます</button><button type="button" class="quiz-opt">それが計算をより速くします</button><button type="button" class="quiz-opt">サンプル平均が真の母集団平均ではないという事実を考慮する（ベッセルの補正）</button><div class="quiz-exp">Besselの補正（n-1で割る）は、標本平均を真の母集団平均の代わりに用いることで生じるバイアスを補正する。これがないと、標本分散は真の母集団分散を系統的に過小評価する。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">alpha = 0.05で20種類のモデル構成をテストします。少なくとも1つの偽陽性が出るおおよその確率はどれくらいですか？</div><button type="button" class="quiz-opt">5%</button><button type="button" class="quiz-opt">25%</button><button type="button" class="quiz-opt">95%</button><button type="button" class="quiz-opt">64%</button><div class="quiz-exp">P(少なくとも 1 つの偽陽性) = 1 - (1 - 0.05)^20 = 1 - 0.95^20 ≈ 0.64（64%）。これが多重比較問題である。ボンフェローニ補正は、それぞれを alpha/20 = 0.0025 で検定することでこれを解決する。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">Model A は 100 万のテストサンプルで 0.9234、Model B は 0.9237 で、p-value = 0.001。何を結論すべきか？</div><button type="button" class="quiz-opt">Model A が先にテストされたから優れている</button><button type="button" class="quiz-opt">Model B は有意に優れており、直ちにデプロイすべきである</button><button type="button" class="quiz-opt">差は統計的に有意ですが、0.03%の改善は実用上有意でない可能性があります</button><button type="button" class="quiz-opt">サンプルサイズが大きすぎるため、テストは無効です</button><div class="quiz-exp">100万サンプルがあれば、わずかな差でも統計的に有意になります。p値は差が実在することを示しますが、効果量（0.03%の精度向上）はデプロイの工数コストを正当化しないかもしれません。p値と効果量の両方を常に報告してください。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">2 つの ML モデルを比較するとき、ブートストラップは対応のある t 検定に対してどのような利点があるか？</div><button type="button" class="quiz-opt">Bootstrapはニューラルネットワークでのみ使える</button><button type="button" class="quiz-opt">Bootstrapは常により小さいp値を生成する</button><button type="button" class="quiz-opt">Bootstrapは分布に関する仮定を必要とせず、任意のメトリクス（AUC、F1、median）に使える</button><button type="button" class="quiz-opt">Bootstrapは有意性に達するのにより少ないサンプルで済む</button><div class="quiz-exp">Bootstrapの再サンプリングは、任意の統計量の標本分布を復元抽出によって推定する。t検定と異なり、正規性を仮定しない。AUC、F1、precision@k、medianなど任意のメトリクスに、閉形式の式を必要とせずに使える。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/01-math-foundations/14-norms-and-distances/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">ノルムと距離</div></a><a class="pg-next" href="../../../phases/01-math-foundations/16-sampling-methods/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">サンプリング手法</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

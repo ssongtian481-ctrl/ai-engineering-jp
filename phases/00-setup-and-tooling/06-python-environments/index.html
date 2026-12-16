@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python環境｜フェーズ00 セットアップとツール｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 開発環境 02 Gitとコラボレーション 03 GPUセットアップとクラウド 04 APIとキー 05 Jupyter Noteb…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/00-setup-and-tooling/06-python-environments/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="Python環境｜フェーズ00 セットアップとツール｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 開発環境 02 Gitとコラボレーション 03 GPUセットアップとクラウド 04 APIとキー 05 Jupyter Noteb…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/00-setup-and-tooling/06-python-environments/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Python環境｜フェーズ00 セットアップとツール｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 開発環境 02 Gitとコラボレーション 03 GPUセットアップとクラウド 04 APIとキー 05 Jupyter Noteb…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ00 セットアップとツール", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/00-setup-and-tooling/"}, {"@type": "ListItem", "position": 3, "name": "Python環境", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/00-setup-and-tooling/06-python-environments/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "Python環境", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 開発環境 02 Gitとコラボレーション 03 GPUセットアップとクラウド 04 APIとキー 05 Jupyter Noteb…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/00-setup-and-tooling/06-python-environments/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item active" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><div class="nav-lessons"><a href="../../../phases/00-setup-and-tooling/01-dev-environment/index.html">01 開発環境</a><a href="../../../phases/00-setup-and-tooling/02-git-and-collaboration/index.html">02 Gitとコラボレーション</a><a href="../../../phases/00-setup-and-tooling/03-gpu-setup-and-cloud/index.html">03 GPUセットアップとクラウド</a><a href="../../../phases/00-setup-and-tooling/04-apis-and-keys/index.html">04 APIとキー</a><a href="../../../phases/00-setup-and-tooling/05-jupyter-notebooks/index.html">05 Jupyter Notebook</a><a class="active" href="../../../phases/00-setup-and-tooling/06-python-environments/index.html">06 Python環境</a><a href="../../../phases/00-setup-and-tooling/07-docker-for-ai/index.html">07 AI 向け Docker</a><a href="../../../phases/00-setup-and-tooling/08-editor-setup/index.html">08 エディターの設定</a><a href="../../../phases/00-setup-and-tooling/09-data-management/index.html">09 データ管理</a><a href="../../../phases/00-setup-and-tooling/10-terminal-and-shell/index.html">10 端末とシェル</a><a href="../../../phases/00-setup-and-tooling/11-linux-for-ai/index.html">11 AI 向け Linux</a><a href="../../../phases/00-setup-and-tooling/12-debugging-and-profiling/index.html">12 デバッグとプロファイリング</a><a href="../../../phases/00-setup-and-tooling/13-python-for-ai-engineering/index.html">13 AIエンジニアリングのためのPython</a><a href="../../../phases/00-setup-and-tooling/14-domestic-gpu-ecosystems/index.html">14 国内GPUエコシステム: Ascend、Cambricon、およびハードウェア選択</a></div><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/00-setup-and-tooling/index.html">00 セットアップとツール</a><span>/</span><span>Python環境</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">Python環境</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約30分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Shell</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: フェーズ 0、レッスン 01</span></div>
+</header>
+<article class="content">
+<div class="motto">依存関係の地獄は実在する。仮想環境が特効薬だ。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li><code>uv</code>、<code>venv</code>、または<code>conda</code>を使って隔離された仮想環境を作成する</li><li><code>pyproject.toml</code> にオプション依存グループを付けて書く。再現性のためロックファイルを生成する。</li><li>一般的な落とし穴を診断して修正する：グローバルインストール、pip/conda の混在、CUDA バージョンの不一致</li><li>依存関係が衝突するプロジェクト向けのフェーズ別環境戦略を実装する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">ファインチューニングプロジェクトのために PyTorch 2.4 をインストールします。翌週、別のプロジェクトでは CUDA ビルドが固定されているため PyTorch 2.1 が必要になります。グローバルにアップグレードすると、最初のプロジェクトが壊れます。ダウングレードすると、2つ目が壊れます。</p><p>これは依存性の地獄（dependency hell）です。AI/ML では次の理由で常に発生します。</p><ul><li>PyTorch、JAX、TensorFlow はそれぞれ独自の CUDA バインディングを同梱しています</li><li>モデルライブラリは特定のフレームワークバージョンを固定する</li><li>グローバルな <code>pip install</code> は、以前そこにあったものを上書きします</li><li>CUDA 11.8 のビルドは CUDA 12.x のドライバでは動作しない（逆も同様）</li></ul><p>修正：各プロジェクトに、独自のパッケージを持つ隔離された環境を 1 つ与える。</p><h2 id="the-concept" class="">概念</h2><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph TD
+    subgraph without["Without virtual environments"]
+        SP[System Python] --&gt; T24["torch 2.4.0 (CUDA 12.4)\nProject A needs this"]
+        SP --&gt; T21["torch 2.1.0 (CUDA 11.8)\nProject B needs this"]
+        SP --&gt; CONFLICT["CONFLICT: only one\ntorch version can exist"]
+    end
+
+    subgraph with["With virtual environments"]
+        PA["Project A (.venv/)"] --&gt; PA1["torch 2.4.0 (CUDA 12.4)"]
+        PA --&gt; PA2["transformers 4.44"]
+        PB["Project B (.venv/)"] --&gt; PB1["torch 2.1.0 (CUDA 11.8)"]
+        PB --&gt; PB2["diffusers 0.28"]
+    end</div></div></div></details><div class="lesson-figure" data-figure="s0-env-isolation"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">s0-env-isolation</span><span class="figure-note">静的ビルドでは対話型フィギュアは省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="option-1-uv-venv-recommended">オプション 1: uv venv（推奨）</h3><p><code>uv</code> は最速の Python パッケージマネージャーです（pip より 10〜100 倍速い）。仮想環境、Python バージョン、依存関係の解決を 1 つのツールで扱います。</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="curl -LsSf https://astral.sh/uv/install.sh | sh
+
+uv python install 3.12
+
+cd your-project
+uv venv
+source .venv/bin/activate">Copy</button><code>curl -LsSf https:<span class="syn-comment">//astral.sh/uv/install.sh | sh</span>
+
+uv python install <span class="syn-number">3.12</span>
+
+cd your-project
+uv venv
+source .venv/bin/activate</code></pre><p>パッケージをインストールする:</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="uv pip install torch numpy">Copy</button><code>uv pip install torch numpy</code></pre><p>1ステップで<code>pyproject.toml</code>を含むプロジェクトを作成する：</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="uv init my-ai-project
+cd my-ai-project
+uv add torch numpy matplotlib">Copy</button><code>uv init my-ai-project
+cd my-ai-project
+uv add torch numpy matplotlib</code></pre><h3 id="option-2-venv-built-in">オプション 2: venv（組み込み）</h3><p><code>uv</code> をインストールできない場合、Python は <code>venv</code> を同梱しています:</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="python3 -m venv .venv
+source .venv/bin/activate  # Linux/macOS
+.venv\Scripts\activate     # Windows
+
+pip install torch numpy">Copy</button><code>python3 -m venv .venv
+source .venv/bin/activate  <span class="syn-comment"># Linux/macOS</span>
+.venv\Scripts\activate     <span class="syn-comment"># Windows</span>
+
+pip install torch numpy</code></pre><p><code>uv</code>より遅いが、Pythonがインストールされたどこでも動く。</p><h3 id="option-3-conda-when-you-need-it">オプション 3: conda（必要なとき）</h3><p>Condaは、CUDAツールキット、cuDNN、Cライブラリなどの非Python依存関係を管理します。次の場合に使用します：</p><ul><li>システム全体にインストールせずに、特定の CUDA toolkit のバージョンが必要です</li><li>共有クラスタ上で、システムパッケージをインストールできない状況です</li><li>ライブラリのインストール手順には「conda を使う」と書かれています</li></ul><pre><span class="code-lang">bash</span><button class="code-copy" data-code="# Install miniconda (not the full Anaconda)
+curl -LsSf https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -o miniconda.sh
+bash miniconda.sh -b
+
+conda create -n myproject python=3.12
+conda activate myproject
+
+conda install pytorch torchvision torchaudio pytorch-cuda=12.4 -c pytorch -c nvidia">Copy</button><code><span class="syn-comment"># Install miniconda (not the full Anaconda)</span>
+curl -LsSf https:<span class="syn-comment">//repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -o miniconda.sh</span>
+bash miniconda.sh -b
+
+conda create -n myproject python=<span class="syn-number">3.12</span>
+conda activate myproject
+
+conda install pytorch torchvision torchaudio pytorch-cuda=<span class="syn-number">12.4</span> -c pytorch -c nvidia</code></pre><p>1つのルール: 環境にcondaを使用するなら、その環境内のすべてのパッケージにcondaを使用します。conda環境に<code>pip install</code>を混在させると、デバッグが困難な依存関係の競合が発生します。</p><h3 id="for-this-course-per-phase-strategy">このコースの場合：フェーズ別戦略</h3><p>コース全体で1つの環境を作れます。そうしないでください。フェーズごとに異なる（時に相反する）依存関係が必要です。</p><p>戦略：</p><pre><button class="code-copy" data-code="ai-engineering-from-scratch/
+├── .venv/                    &lt;-- shared lightweight env for phases 0-3
+├── phases/
+│   ├── 04-neural-networks/
+│   │   └── .venv/            &lt;-- PyTorch env
+│   ├── 05-cnns/
+│   │   └── .venv/            &lt;-- same PyTorch env (symlink or shared)
+│   ├── 08-transformers/
+│   │   └── .venv/            &lt;-- might need different transformer versions
+│   └── 11-llm-apis/
+│       └── .venv/            &lt;-- API SDKs, no torch needed">Copy</button><code>ai-engineering-<span class="syn-keyword">from</span>-scratch/
+├── .venv/                    &lt;-- shared lightweight env <span class="syn-keyword">for</span> phases <span class="syn-number">0</span>-<span class="syn-number">3</span>
+├── phases/
+│   ├── <span class="syn-number">04</span>-neural-networks/
+│   │   └── .venv/            &lt;-- PyTorch env
+│   ├── <span class="syn-number">05</span>-cnns/
+│   │   └── .venv/            &lt;-- same PyTorch env (symlink or shared)
+│   ├── <span class="syn-number">08</span>-transformers/
+│   │   └── .venv/            &lt;-- might need different transformer versions
+│   └── <span class="syn-number">11</span>-llm-apis/
+│       └── .venv/            &lt;-- API SDKs, no torch needed</code></pre><p><code>code/env_setup.sh</code> のスクリプトは、このコース用のベース環境を作成します。</p><h2 id="pyproject-toml-basics" class="">pyproject.toml の基本</h2><p>すべてのPythonプロジェクトには<code>pyproject.toml</code>があるべきです。これは<code>setup.py</code>、<code>setup.cfg</code>、<code>requirements.txt</code>を1つのファイルに置き換えます。</p><pre><span class="code-lang">toml</span><button class="code-copy" data-code='[project]
+name = "ai-engineering-from-scratch"
+version = "0.1.0"
+requires-python = "&gt;=3.11"
+dependencies = [
+    "numpy&gt;=1.26",
+    "matplotlib&gt;=3.8",
+    "jupyter&gt;=1.0",
+    "scikit-learn&gt;=1.4",
+]
+
+[project.optional-dependencies]
+torch = ["torch&gt;=2.3", "torchvision&gt;=0.18"]
+llm = ["anthropic&gt;=0.39", "openai&gt;=1.50"]'>Copy</button><code>[project]
+name = <span class="syn-string">"ai-engineering-from-scratch"</span>
+version = <span class="syn-string">"0.1.0"</span>
+requires-python = <span class="syn-string">"&gt;=3.11"</span>
+dependencies = [
+    <span class="syn-string">"numpy&gt;=1.26"</span>,
+    <span class="syn-string">"matplotlib&gt;=3.8"</span>,
+    <span class="syn-string">"jupyter&gt;=1.0"</span>,
+    <span class="syn-string">"scikit-learn&gt;=1.4"</span>,
+]
+
+[project.optional-dependencies]
+torch = [<span class="syn-string">"torch&gt;=2.3"</span>, <span class="syn-string">"torchvision&gt;=0.18"</span>]
+llm = [<span class="syn-string">"anthropic&gt;=0.39"</span>, <span class="syn-string">"openai&gt;=1.50"</span>]</code></pre><p>次にインストールします：</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code='uv pip install -e ".[torch]"    # base + PyTorch
+uv pip install -e ".[llm]"     # base + LLM SDKs
+uv pip install -e ".[torch,llm]" # everything'>Copy</button><code>uv pip install -e <span class="syn-string">".[torch]"</span>    <span class="syn-comment"># base + PyTorch</span>
+uv pip install -e <span class="syn-string">".[llm]"</span>     <span class="syn-comment"># base + LLM SDKs</span>
+uv pip install -e <span class="syn-string">".[torch,llm]"</span> <span class="syn-comment"># everything</span></code></pre><h2 id="lockfiles" class="">ロックファイル</h2><p>ロックファイルはすべての依存関係（推移的なものも含む）を正確なバージョンに固定します。これにより再現性が保証されます。ロックファイルからインストールする誰もが、まったく同じパッケージを取得します。</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="# uv generates uv.lock automatically when using uv add
+uv add numpy
+
+# pip-tools approach
+uv pip compile pyproject.toml -o requirements.lock
+uv pip install -r requirements.lock">Copy</button><code><span class="syn-comment"># uv generates uv.lock automatically when using uv add</span>
+uv add numpy
+
+<span class="syn-comment"># pip-tools approach</span>
+uv pip compile pyproject.toml -o requirements.lock
+uv pip install -r requirements.lock</code></pre><p>ロックファイルをgitにコミットする。誰かがリポジトリをcloneすると、ロックファイルからインストールし、同一バージョンを取得する。</p><h2 id="common-mistakes" class="">Common Mistakes</h2><h3 id="1-installing-globally">1. グローバルにインストールする</h3><pre><span class="code-lang">bash</span><button class="code-copy" data-code="pip install torch  # BAD: installs to system Python
+
+source .venv/bin/activate
+pip install torch  # GOOD: installs to virtual environment">Copy</button><code>pip install torch  <span class="syn-comment"># BAD: installs to system Python</span>
+
+source .venv/bin/activate
+pip install torch  <span class="syn-comment"># GOOD: installs to virtual environment</span></code></pre><p>自分のパッケージがどこへ行くか確認する：</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="which python       # should show .venv/bin/python, not /usr/bin/python
+which pip           # should show .venv/bin/pip">Copy</button><code>which python       <span class="syn-comment"># should show .venv/bin/python, not /usr/bin/python</span>
+which pip           <span class="syn-comment"># should show .venv/bin/pip</span></code></pre><h3 id="2-mixing-pip-and-conda">2. pipとcondaの混在</h3><pre><span class="code-lang">bash</span><button class="code-copy" data-code="conda create -n myenv python=3.12
+conda activate myenv
+conda install pytorch -c pytorch
+pip install some-other-package   # BAD: can break conda's dependency tracking
+conda install some-other-package # GOOD: let conda manage everything">Copy</button><code>conda create -n myenv python=<span class="syn-number">3.12</span>
+conda activate myenv
+conda install pytorch -c pytorch
+pip install some-other-package   <span class="syn-comment"># BAD: can break conda's dependency tracking</span>
+conda install some-other-package <span class="syn-comment"># GOOD: let conda manage everything</span></code></pre><p>conda 内で pip を使う必要がある場合（一部のパッケージは pip のみ）、まずすべての conda パッケージをインストールし、その後で pip パッケージを最後にインストールしてください。</p><h3 id="3-forgetting-to-activate">3. 有効化を忘れる</h3><pre><span class="code-lang">bash</span><button class="code-copy" data-code="python train.py           # uses system Python, missing packages
+source .venv/bin/activate
+python train.py           # uses project Python, packages found">Copy</button><code>python train.py           <span class="syn-comment"># uses system Python, missing packages</span>
+source .venv/bin/activate
+python train.py           <span class="syn-comment"># uses project Python, packages found</span></code></pre><p>自分のシェルプロンプトには環境名を表示すべき：</p><pre><button class="code-copy" data-code="(.venv) $ python train.py">Copy</button><code>(.venv) $ python train.py</code></pre><h3 id="4-committing-venv-to-git">4. .venvをgitにコミットする</h3><pre><span class="code-lang">bash</span><button class="code-copy" data-code='echo ".venv/" &gt;&gt; .gitignore'>Copy</button><code>echo <span class="syn-string">".venv/"</span> &gt;&gt; .gitignore</code></pre><p>仮想環境は200MB〜2GBです。ローカルであり、マシン間でポータブルではありません。代わりに <code>pyproject.toml</code> とロックファイルをコミットしてください。</p><h3 id="5-cuda-version-mismatch">5. CUDAバージョンの不一致</h3><pre><span class="code-lang">bash</span><button class="code-copy" data-code='nvidia-smi                # shows driver CUDA version (e.g., 12.4)
+python -c "import torch; print(torch.version.cuda)"  # shows PyTorch CUDA version
+
+# These must be compatible.
+# PyTorch CUDA version must be &lt;= driver CUDA version.'>Copy</button><code>nvidia-smi                <span class="syn-comment"># shows driver CUDA version (e.g., 12.4)</span>
+python -c <span class="syn-string">"import torch; print(torch.version.cuda)"</span>  <span class="syn-comment"># shows PyTorch CUDA version</span>
+
+<span class="syn-comment"># These must be compatible.</span>
+<span class="syn-comment"># PyTorch CUDA version must be &lt;= driver CUDA version.</span></code></pre><h2 id="use-it" class=" section-use">It を使う</h2><p>セットアップスクリプトを実行してコース環境を作成する:</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="bash phases/00-setup-and-tooling/06-python-environments/code/env_setup.sh">Copy</button><code>bash phases/<span class="syn-number">00</span>-setup-and-tooling/<span class="syn-number">06</span>-python-environments/code/env_setup.sh</code></pre><p>これはリポジトリのルートに <code>.venv</code> を作成し、コアの依存関係をインストールして検証します。</p><h2 id="exercises" class="">演習</h2><ol><li><code>env_setup.sh</code> を実行し、すべてのチェックが通過することを確認します</li><li>2つ目の仮想環境を作成し、そこに別のバージョンのnumpyをインストールし、2つの環境が分離されていることを確認する</li><li>PyTorch と Anthropic SDK の両方が必要なプロジェクトの <code>pyproject.toml</code> を書く</li><li>パッケージをグローバルに意図的にインストールし（venvを有効化せず）、どこに入ったか確認してからアンインストールする</li></ol><h3 id="hints">ヒント</h3><p><strong>演習1.</strong> リポジトリのルートから <code>bash phases/00-setup-and-tooling/06-python-environments/code/env_setup.sh</code> を実行する。出力の各行を読み、チェックが失敗したらその1項目を修正し、チェックが失敗しなくなるまでスクリプトを再度実行する。</p><p><strong>演習2.</strong> 新しいフォルダで2つ目の環境を <code>uv venv</code> で作成し、アクティブにして、<code>numpy==1.26.4</code> のようなバージョンピンで古い numpy をインストールします。各環境で <code>python -c "import numpy; print(numpy.__version__)"</code> を実行します。2つのバージョンは異なる必要があります。</p><p><strong>Exercise 3.</strong> pyproject.toml Basicsの例から始め、<code>dependencies</code> の下に <code>torch</code> と <code>anthropic</code> を列挙する。新しい環境で <code>uv pip install -e .</code> または <code>uv sync</code> を実行する。両方のパッケージがエラーなくimportできれば、ファイルは正しい。</p><p><strong>Exercise 4.</strong> すべての環境を無効化し、<code>pip install --user &lt;small package&gt;</code> を実行してから <code>pip show &lt;package&gt;</code> を実行し、<code>Location</code> 行を読みます。<code>pip uninstall &lt;package&gt;</code> でアンインストールし、もう一度 <code>pip show</code> を実行して消えたことを確認します。</p><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>仮想環境</td><td class="col-says">"A venv"</td><td>システムの Python とは別に、Python インタプリタとパッケージを含む隔離されたディレクトリ</td></tr><tr><td>ロックファイル</td><td class="col-says">「固定された依存関係」</td><td>すべてのパッケージと正確なバージョンを列挙し、マシン間で同一インストールを保証するファイル</td></tr><tr><td>pyproject.toml</td><td class="col-says">「新しい setup.py」</td><td>標準的なPythonプロジェクト設定ファイルで、setup.py/setup.cfg/requirements.txt を置き換えるもの</td></tr><tr><td>推移的依存関係</td><td class="col-says">"依存関係の依存関係"</td><td>パッケージBはCに依存する。Bに依存するAをインストールすると、CはAの推移的依存関係になる</td></tr><tr><td>CUDA の不一致</td><td class="col-says">「My GPU isn't working（私のGPUが動かない）」</td><td>PyTorch はあなたの GPU ドライバがサポートするとは異なる CUDA バージョン用にコンパイルされています</td></tr></tbody></table></div>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">仮想環境が解決する問題は何ですか？</div><button type="button" class="quiz-opt">これらは Python スクリプトを管理するためのグラフィカルインターフェースを提供する</button><button type="button" class="quiz-opt">これらはプロジェクトの依存関係を分離し、異なるプロジェクトが異なるパッケージバージョンを使用できるようにする</button><button type="button" class="quiz-opt">これらはパッケージを最新バージョンに自動更新する</button><button type="button" class="quiz-opt">これらはインタプリタを最適化することで Python コードの実行を高速化する</button><div class="quiz-exp">仮想環境は、各プロジェクトに独自の隔離されたパッケージセットを与える。それがないと、あるプロジェクトでPyTorch 2.4をインストールすると、別のプロジェクトで必要なPyTorch 2.1を上書きしてしまう。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">Pythonの依存関係管理の文脈におけるロックファイルとは何か？</div><button type="button" class="quiz-opt">Pythonインタープリタのバージョンをロックするファイル</button><button type="button" class="quiz-opt">プロジェクトの依存関係を暗号化するファイル</button><button type="button" class="quiz-opt">他のユーザーがコードを編集することを防ぐファイル</button><button type="button" class="quiz-opt">すべてのパッケージを正確なバージョンに固定し、再現可能なインストールを可能にするファイル</button><div class="quiz-exp">ロックファイルはすべてのパッケージ（推移的依存関係を含む）の正確なバージョンを記録し、そこからインストールする誰もが同じパッケージを得られるようにして、再現性を保証する。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">pipとpythonコマンドがシステムPythonではなく仮想環境を使っていることをどう検証するか？</div><button type="button" class="quiz-opt">&#x27;python --check-env&#x27;を実行して確認する</button><button type="button" class="quiz-opt">&#x27;pip --version&#x27;を実行してバージョン番号を確認する</button><button type="button" class="quiz-opt">&#x27;which python&#x27;を実行し、.venv/bin/pythonと表示されることを確認する。/usr/bin/pythonではない。</button><button type="button" class="quiz-opt">ターミナルの背景色が変化したか確認する</button><div class="quiz-exp">&#x27;which python&#x27;（Windowsでは&#x27;where python&#x27;）はインタープリターのフルパスを表示する。それが.venv/bin/pythonを指しているなら、仮想環境にいる。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜ同じ環境でpipとcondaを混在させると問題があるのか？</div><button type="button" class="quiz-opt">PipパッケージはcondaのPythonインタプリタと互換性がない</button><button type="button" class="quiz-opt">Pipインストールはcondaの依存関係の追跡を壊し、デバッグが難しい競合を起こすことがある</button><button type="button" class="quiz-opt">すべてのパッケージが使用するディスク容量を2倍にします</button><button type="button" class="quiz-opt">Condaは、pipですでにインストールされたパッケージをインストールできない</button><div class="quiz-exp">Condaは独自の依存関係ソルバーを維持する。Pipによるインストールはそれをバイパスするため、Condaは環境の真の状態を把握できなくなる。これにより、解決が難しい依存関係の競合が発生する。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">PyTorchコードがNVIDIA GPUがあるにもかかわらず &#x27;CUDA not available&#x27; と報告します。最も可能性の高い原因は何ですか？</div><button type="button" class="quiz-opt">PyTorch はお使いのGPUドライバと互換性のないCUDAバージョンでインストールされました</button><button type="button" class="quiz-opt">GPUがCUDAをサポートしていない</button><button type="button" class="quiz-opt">torch.cudaモジュールをインポートするのを忘れました</button><button type="button" class="quiz-opt">仮想環境はGPUハードウェアにアクセスできない</button><div class="quiz-exp">PyTorch は特定のCUDAバージョン向けにコンパイルされたCUDAバインディングを同梱しています。PyTorch の CUDA バージョンがドライバの CUDA バージョンを超えると、CUDA は利用できません。nvidia-smi と torch.version.cuda で確認してください。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/00-setup-and-tooling/05-jupyter-notebooks/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">Jupyter Notebook</div></a><a class="pg-next" href="../../../phases/00-setup-and-tooling/07-docker-for-ai/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">AI 向け Docker</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

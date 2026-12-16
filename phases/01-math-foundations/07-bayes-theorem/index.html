@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bayes&amp;#x27; Theorem｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/07-bayes-theorem/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="Bayes&amp;#x27; Theorem｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/07-bayes-theorem/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Bayes&amp;#x27; Theorem｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ01 数学の基礎", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/"}, {"@type": "ListItem", "position": 3, "name": "Bayes&#x27; Theorem", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/07-bayes-theorem/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "Bayes&#x27; Theorem", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/07-bayes-theorem/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item active" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><div class="nav-lessons"><a href="../../../phases/01-math-foundations/01-linear-algebra-intuition/index.html">01 線形代数の直観</a><a href="../../../phases/01-math-foundations/02-vectors-matrices-operations/index.html">02 ベクトル、行列、演算</a><a href="../../../phases/01-math-foundations/03-matrix-transformations/index.html">03 行列の変換</a><a href="../../../phases/01-math-foundations/04-calculus-for-ml/index.html">04 機械学習のための微積分</a><a href="../../../phases/01-math-foundations/05-chain-rule-and-autodiff/index.html">05 連鎖律と自動微分</a><a href="../../../phases/01-math-foundations/06-probability-and-distributions/index.html">06 確率と分布</a><a class="active" href="../../../phases/01-math-foundations/07-bayes-theorem/index.html">07 Bayes&#x27; Theorem</a><a href="../../../phases/01-math-foundations/08-optimization/index.html">08 最適化</a><a href="../../../phases/01-math-foundations/09-information-theory/index.html">09 情報理論</a><a href="../../../phases/01-math-foundations/10-dimensionality-reduction/index.html">10 次元削減</a><a href="../../../phases/01-math-foundations/11-singular-value-decomposition/index.html">11 特異値分解</a><a href="../../../phases/01-math-foundations/12-tensor-operations/index.html">12 テンソル演算</a><a href="../../../phases/01-math-foundations/13-numerical-stability/index.html">13 Numerical Stability</a><a href="../../../phases/01-math-foundations/14-norms-and-distances/index.html">14 ノルムと距離</a><a href="../../../phases/01-math-foundations/15-statistics-for-ml/index.html">15 状態 機械学習のための統計学</a><a href="../../../phases/01-math-foundations/16-sampling-methods/index.html">16 サンプリング手法</a><a href="../../../phases/01-math-foundations/17-linear-systems/index.html">17 線形システム</a><a href="../../../phases/01-math-foundations/18-convex-optimization/index.html">18 凸最適化</a><a href="../../../phases/01-math-foundations/19-complex-numbers/index.html">19 AIのための複素数</a><a href="../../../phases/01-math-foundations/20-fourier-transform/index.html">20 フーリエ変換</a><a href="../../../phases/01-math-foundations/21-graph-theory/index.html">21 機械学習のためのグラフ理論（Graph Theory for Machine Learning）</a><a href="../../../phases/01-math-foundations/22-stochastic-processes/index.html">22 確率過程</a></div><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/01-math-foundations/index.html">01 数学の基礎</a><span>/</span><span>Bayes&#x27; Theorem</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">Bayes' Theorem</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 1、レッスン 06（確率の基礎）</span></div>
+</header>
+<article class="content">
+<div class="motto">確率は、あなたが期待することについてのものです。ベイズの定理は、あなたが学ぶことについてのものです。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>事前分布、尤度、証拠から事後確率を計算するためにベイズの定理を適用する</li><li>ラプラス平滑化と対数空間計算を用いて、ナイーブベイズテキスト分類器をゼロから構築する</li><li>MLEとMAP推定を比較し、MAPがL2正則化に対応する理由を説明する</li><li>Beta-Binomialの共役事前分布を用いたA/Bテストの逐次ベイズ更新を実装する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">医療検査の精度は99%です。あなたは陽性になりました。実際にその病気である確率はどれくらいでしょうか。</p><p>ほとんどの人は99%と言います。実際の答えは、病気がどれくらい珍しいかによります。1万人あたり1人がかかっている場合、陽性結果は、病気である可能性が約1%しか与えません。陽性結果の残りの99%は、健康な人からの誤警報です。</p><p>これは引っかけ問題ではありません。ベイズの定理です。あらゆるスパムフィルタ、あらゆる医療診断、不確実性を定量化するあらゆる機械学習モデルが、この正確な推論を使います。信念から始め、証拠を見つけ、更新します。</p><p>これについて理解せずに ML システムを構築すると、モデル出力の解釈を誤り、悪い閾値を設定し、過信した予測を配備することになります。</p><h2 id="the-concept" class="">概念</h2><h3 id="from-joint-probability-to-bayes">結合確率からベイズへ</h3><p>Lesson 06 で、条件付き確率は次のとおりだとすでに知っています：</p><div class="math-display" data-math="display">P(A \mid B) = \frac{P(A \text{ and } B)}{P(B)}</div><p>そして対称的に：</p><div class="math-display" data-math="display">P(B \mid A) = \frac{P(A \text{ and } B)}{P(A)}</div><p>どちらの式も同じ分子 <span class="math-inline" data-math="inline">P(A \text{ and } B)</span> を共有します。等しく置いて変形します：</p><div class="math-display" data-math="display">\begin{aligned}
+P(A \text{ and } B) &amp;= P(A \mid B) \cdot P(B) = P(B \mid A) \cdot P(A) \\[4pt]
+&amp;\text{Therefore:} \\[4pt]
+P(A \mid B) &amp;= \frac{P(B \mid A) \cdot P(A)}{P(B)}
+\end{aligned}</div><p>それはベイズの定理だ。4 つの量が 1 つの式にある。</p><h3 id="the-four-parts">4つのパート</h3><div class="table-wrap"><table><thead><tr><th>パート</th><th>名前</th><th>何を意味するか</th></tr></thead><tbody><tr><td><span class="math-inline" data-math="inline">P(A \mid B)</span></td><td>事後分布</td><td>証拠<span class="math-inline" data-math="inline">B</span>を見た後の<span class="math-inline" data-math="inline">A</span>についての更新された信念</td></tr><tr><td><span class="math-inline" data-math="inline">P(B \mid A)</span></td><td>尤度</td><td>A が真のとき、証拠 <span class="math-inline" data-math="inline">B</span> がどれくらいあり得るか</td></tr><tr><td><span class="math-inline" data-math="inline">P(A)</span></td><td>事前</td><td>どんな証拠も見る前の、あなたの <span class="math-inline" data-math="inline">A</span> についての信念</td></tr><tr><td><span class="math-inline" data-math="inline">P(B)</span></td><td>証拠</td><td>すべての可能性の下で<span class="math-inline" data-math="inline">B</span>を見る合計確率</td></tr></tbody></table></div><p>証拠項<span class="math-inline" data-math="inline">P(B)</span>は正規化として働きます。全確率の法則を使って展開できます：</p><div class="math-display" data-math="display">P(B) = P(B \mid A) \cdot P(A) + P(B \mid \text{not } A) \cdot P(\text{not } A)</div><h3 id="medical-test-example">医療検査の例</h3><p>ある病気が10,000人に1人に影響する。テストは99%正確で、99%の患者を検出し、1%の割合で偽陽性を与える。</p><div class="math-display" data-math="display">\begin{aligned}
+P(\text{sick}) &amp;= 0.0001 \quad \text{(prior: disease is rare)} \\
+P(\text{positive} \mid \text{sick}) &amp;= 0.99 \quad \text{(likelihood: test catches it)} \\
+P(\text{positive} \mid \text{healthy}) &amp;= 0.01 \quad \text{(false positive rate)} \\[6pt]
+P(\text{positive}) &amp;= P(\text{positive} \mid \text{sick}) \cdot P(\text{sick}) + P(\text{positive} \mid \text{healthy}) \cdot P(\text{healthy}) \\
+&amp;= 0.99 \cdot 0.0001 + 0.01 \cdot 0.9999 \\
+&amp;= 0.000099 + 0.009999 \\
+&amp;= 0.010098 \\[6pt]
+P(\text{sick} \mid \text{positive}) &amp;= P(\text{positive} \mid \text{sick}) \cdot P(\text{sick}) / P(\text{positive}) \\
+&amp;= 0.99 \cdot 0.0001 / 0.010098 \\
+&amp;= 0.0098 \\
+&amp;= 0.98\%
+\end{aligned}</div><p>1% 未満。事前分布が支配する。条件がまれだと、精度の高いテストでも主に偽陽性になる。だから医師は確認検査を注文するのだ。</p><h3 id="spam-filter-example">スパムフィルターの例</h3><p>「lottery」という単語を含むメールを受け取りました。スパムですか。</p><div class="math-display" data-math="display">\begin{aligned}
+P(\text{spam}) &amp;= 0.3 \quad \text{(30\% of email is spam)} \\
+P(\text{"lottery"} \mid \text{spam}) &amp;= 0.05 \quad \text{(5\% of spam emails contain "lottery")} \\
+P(\text{"lottery"} \mid \text{not spam}) &amp;= 0.001 \quad \text{(0.1\% of legitimate emails contain "lottery")} \\[6pt]
+P(\text{"lottery"}) &amp;= 0.05 \cdot 0.3 + 0.001 \cdot 0.7 \\
+&amp;= 0.015 + 0.0007 \\
+&amp;= 0.0157 \\[6pt]
+P(\text{spam} \mid \text{"lottery"}) &amp;= 0.05 \cdot 0.3 / 0.0157 \\
+&amp;= 0.955 \\
+&amp;= 95.5\%
+\end{aligned}</div><p>1つの単語が確率を30%から95.5%へ変える。実際のスパムフィルタは何百もの単語にわたって同時にベイズを適用する。</p><h3 id="naive-bayes-independence-assumption">Naive Bayes：独立性の仮定</h3><p>Naive Bayesは、クラスが与えられたときにすべての特徴が条件付きで独立であると仮定することで、これを複数の特徴に拡張します：</p><div class="math-display" data-math="display">P(\text{class} \mid \text{feature}_1, \text{feature}_2, \ldots, \text{feature}_n) = \frac{P(\text{class}) \cdot P(\text{feature}_1 \mid \text{class}) \cdot P(\text{feature}_2 \mid \text{class}) \cdots P(\text{feature}_n \mid \text{class})}{P(\text{feature}_1, \text{feature}_2, \ldots, \text{feature}_n)}</div><p>「naive」の部分は独立性の仮定です。テキストでは、語の出現は独立ではありません（「New」と「York」は相関します）。しかし、この仮定は実践では驚くほどよく機能します。分類器はクラスターをランク付けするだけでよく、較正された確率を生成する必要はないからです。</p><p>分母はすべてのクラスで同じなので、それを飛ばして分子だけを比較できます：</p><div class="math-display" data-math="display">\text{score}(\text{class}) = P(\text{class}) \cdot \prod_i P(\text{feature}_i \mid \text{class})</div><p>スコアが最も高いクラスを選んでください。</p><h3 id="maximum-likelihood-estimation-mle">最尤推定（MLE）</h3><p>訓練データから <span class="math-inline" data-math="inline">P(\text{feature} \mid \text{class})</span> をどのように得るか。数える。</p><div class="math-display" data-math="display">P(\text{"free"} \mid \text{spam}) = \frac{\text{number of spam emails containing "free"}}{\text{total spam emails}}</div><p>これは MLE だ。観測されたデータを最も可能性高くするパラメータ値を選ぶ。尤度関数を最大化しており、離散カウントでは相対頻度に簡約される。</p><p>問題：単語が学習中にスパムで一度も出現しない場合、最尤推定（MLE）ではその単語の確率がゼロになります。未見の単語が1つあるだけで、製品全体が破綻します。これをラプラス平滑化で修正します：</p><div class="math-display" data-math="display">P(\text{word} \mid \text{class}) = \frac{\text{count}(\text{word}, \text{class}) + 1}{\text{total\_words\_in\_class} + \text{vocabulary\_size}}</div><p>すべてのカウントに1を追加すると、確率が決してゼロにならない。</p><h3 id="maximum-a-posteriori-map">最大事後確率（MAP）</h3><p>MLE asks: what parameters maximize <span class="math-inline" data-math="inline">P(\text{data} \mid \text{parameters})</span>?</p><p>MAP は何が <span class="math-inline" data-math="inline">P(\text{parameters} \mid \text{data})</span> を最大化するかを問う？</p><p>ベイズの定理により：</p><div class="math-display" data-math="display">P(\text{parameters} \mid \text{data}) \propto P(\text{data} \mid \text{parameters}) \cdot P(\text{parameters})</div><p>MAP はパラメータ自体への事前分布を追加する。パラメータは小さいべきだと信じるなら、それを大きな値を罰する事前分布として符号化する。これは ML における L2 正則化と同一である。リッジ回帰の「リッジ」ペナルティは、文字通り重みへのガウス事前分布である。</p><div class="table-wrap"><table><thead><tr><th>推定</th><th>最適化する</th><th>ML equivalent</th></tr></thead><tbody><tr><td>MLE</td><td><span class="math-inline" data-math="inline">P(\text{data} \mid \text{params})</span></td><td>正則化なしの学習</td></tr><tr><td>MAP</td><td><span class="math-inline" data-math="inline">P(\text{data} \mid \text{params}) \cdot P(\text{params})</span></td><td>L2 / L1正則化</td></tr></tbody></table></div><h3 id="bayesian-vs-frequentist-the-practical-difference">Bayesian vs frequentist: the practical difference</h3><p>頻度主義者はパラメータを固定された未知数として扱う。彼らは問う：「この実験を何度も繰り返したら、何が起きるか？」</p><p>ベイジアンはパラメータを分布として扱います。彼らはこう問います。「観測したことを踏まえ、パラメータについて何を信じるか？」</p><p>MLシステムを構築するときの実用的な違い：</p><div class="table-wrap"><table><thead><tr><th>側面</th><th>頻度主義</th><th>Bayesian</th></tr></thead><tbody><tr><td>出力（Output）</td><td>ポイント推定</td><td>値の分布</td></tr><tr><td>不確実性</td><td>信頼区間（手続きについて）</td><td>信頼できる区間（パラメータについて）（Credible intervals）</td></tr><tr><td>小さなデータ</td><td>過学習する可能性があります</td><td>事前は正則化として機能する</td></tr><tr><td>計算</td><td>通常はより速い</td><td>よくサンプリング（MCMC）を必要とする</td></tr></tbody></table></div><p>ほとんどの本番MLは頻度論的です（SGD、点推定）。ベイズ手法は、較正された不確実性（医療判断、安全性クリティカルなシステム）が必要なときや、データが乏しいとき（few-shot learning、コールドスタート）に輝きます。</p><h3 id="why-bayesian-thinking-matters-for-ml">なぜベイズ的思考がMLに重要なのか</h3><p>接続は比喩より深い:</p><p><strong>Priors are regularization（事前分布は正則化）</strong>. 重みへのガウス事前分布は L2 正則化。ラプラス事前分布は L1。正則化項を追加するたびに、どのようなパラメータ値を期待するかについてのベイズ的な主張をしていることになる。</p><p><strong>事後分布は不確実性。</strong> 単一の予測確率は、その推定に対するモデルの自信度について何も教えてくれない。ベイズ手法は分布を与える：「私は <span class="math-inline" data-math="inline">P(\text{spam})</span> が0.8から0.95の間だと思う」。</p><p><strong>ベイズ更新はオンライン学習である。</strong> 今日の事後分布が明日の事前分布になる。モデルが新しいデータを見ると、最初から学習し直すのではなく、信念を段階的に更新する。</p><p><strong>モデル比較はベイズ的です。</strong> ベイズ情報量規準（BIC）、周辺尤度、ベイズ因子はいずれも、過学習せずにモデル間で選択するためにベイズ推論を使用します。</p><div class="lesson-figure" data-figure="bayes-update"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">ベイズ更新 (bayes-update)</span><span class="figure-note">静的ビルドでは対話型図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-bayes-theorem-function">ステップ 1: ベイズの定理の関数（Bayes theorem function）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def bayes(prior, likelihood, false_positive_rate):
+    evidence = likelihood * prior + false_positive_rate * (1 - prior)
+    posterior = likelihood * prior / evidence
+    return posterior
+
+result = bayes(prior=0.0001, likelihood=0.99, false_positive_rate=0.01)
+print(f"P(sick|positive) = {result:.4f}")'>Copy</button><code><span class="syn-keyword">def</span> bayes(prior, likelihood, false_positive_rate):
+    evidence = likelihood * prior + false_positive_rate * (<span class="syn-number">1</span> - prior)
+    posterior = likelihood * prior / evidence
+    <span class="syn-keyword">return</span> posterior
+
+result = bayes(prior=<span class="syn-number">0.0001</span>, likelihood=<span class="syn-number">0.99</span>, false_positive_rate=<span class="syn-number">0.01</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"P(sick|positive) = {result:.4f}"</span>)</code></pre><h3 id="step-2-naive-bayes-classifier">ステップ2: ナイーブベイズ分類器</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='import math
+from collections import defaultdict
+
+class NaiveBayes:
+    def __init__(self, smoothing=1.0):
+        self.smoothing = smoothing
+        self.class_counts = defaultdict(int)
+        self.word_counts = defaultdict(lambda: defaultdict(int))
+        self.class_word_totals = defaultdict(int)
+        self.vocab = set()
+
+    def train(self, documents, labels):
+        for doc, label in zip(documents, labels):
+            self.class_counts[label] += 1
+            words = doc.lower().split()
+            for word in words:
+                self.word_counts[label][word] += 1
+                self.class_word_totals[label] += 1
+                self.vocab.add(word)
+
+    def predict(self, document):
+        words = document.lower().split()
+        total_docs = sum(self.class_counts.values())
+        vocab_size = len(self.vocab)
+        best_class = None
+        best_score = float("-inf")
+        for cls in self.class_counts:
+            score = math.log(self.class_counts[cls] / total_docs)
+            for word in words:
+                count = self.word_counts[cls].get(word, 0)
+                total = self.class_word_totals[cls]
+                score += math.log((count + self.smoothing) / (total + self.smoothing * vocab_size))
+            if score &gt; best_score:
+                best_score = score
+                best_class = cls
+        return best_class'>Copy</button><code><span class="syn-keyword">import</span> math
+<span class="syn-keyword">from</span> collections <span class="syn-keyword">import</span> defaultdict
+
+<span class="syn-keyword">class</span> NaiveBayes:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, smoothing=<span class="syn-number">1.0</span>):
+        <span class="syn-keyword">self</span>.smoothing = smoothing
+        <span class="syn-keyword">self</span>.class_counts = defaultdict(int)
+        <span class="syn-keyword">self</span>.word_counts = defaultdict(<span class="syn-keyword">lambda</span>: defaultdict(int))
+        <span class="syn-keyword">self</span>.class_word_totals = defaultdict(int)
+        <span class="syn-keyword">self</span>.vocab = set()
+
+    <span class="syn-keyword">def</span> train(<span class="syn-keyword">self</span>, documents, labels):
+        <span class="syn-keyword">for</span> doc, label <span class="syn-keyword">in</span> zip(documents, labels):
+            <span class="syn-keyword">self</span>.class_counts[label] += <span class="syn-number">1</span>
+            words = doc.lower().split()
+            <span class="syn-keyword">for</span> word <span class="syn-keyword">in</span> words:
+                <span class="syn-keyword">self</span>.word_counts[label][word] += <span class="syn-number">1</span>
+                <span class="syn-keyword">self</span>.class_word_totals[label] += <span class="syn-number">1</span>
+                <span class="syn-keyword">self</span>.vocab.add(word)
+
+    <span class="syn-keyword">def</span> predict(<span class="syn-keyword">self</span>, document):
+        words = document.lower().split()
+        total_docs = sum(<span class="syn-keyword">self</span>.class_counts.values())
+        vocab_size = len(<span class="syn-keyword">self</span>.vocab)
+        best_class = <span class="syn-keyword">None</span>
+        best_score = float(<span class="syn-string">"-inf"</span>)
+        <span class="syn-keyword">for</span> cls <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.class_counts:
+            score = math.log(<span class="syn-keyword">self</span>.class_counts[cls] / total_docs)
+            <span class="syn-keyword">for</span> word <span class="syn-keyword">in</span> words:
+                count = <span class="syn-keyword">self</span>.word_counts[cls].get(word, <span class="syn-number">0</span>)
+                total = <span class="syn-keyword">self</span>.class_word_totals[cls]
+                score += math.log((count + <span class="syn-keyword">self</span>.smoothing) / (total + <span class="syn-keyword">self</span>.smoothing * vocab_size))
+            <span class="syn-keyword">if</span> score &gt; best_score:
+                best_score = score
+                best_class = cls
+        <span class="syn-keyword">return</span> best_class</code></pre><p>対数確率はアンダーフローを防ぐ。多数の小さい確率を掛け合わせると、浮動小数点では表現できないほど小さな数値になる。対数確率の合計は数値的に安定で、数学的にも等価である。</p><h3 id="step-3-train-on-spam-data">ステップ 3: スパムデータで学習する</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="train_docs = [
+    &quot;win free money now&quot;,
+    &quot;free lottery ticket winner&quot;,
+    &quot;claim your prize today free&quot;,
+    &quot;urgent offer free cash&quot;,
+    &quot;congratulations you won free&quot;,
+    &quot;meeting tomorrow at noon&quot;,
+    &quot;project update attached&quot;,
+    &quot;can we schedule a call&quot;,
+    &quot;quarterly report review&quot;,
+    &quot;lunch on thursday sounds good&quot;,
+    &quot;team standup notes attached&quot;,
+    &quot;please review the pull request&quot;,
+]
+
+train_labels = [
+    &quot;spam&quot;, &quot;spam&quot;, &quot;spam&quot;, &quot;spam&quot;, &quot;spam&quot;,
+    &quot;ham&quot;, &quot;ham&quot;, &quot;ham&quot;, &quot;ham&quot;, &quot;ham&quot;, &quot;ham&quot;, &quot;ham&quot;,
+]
+
+classifier = NaiveBayes()
+classifier.train(train_docs, train_labels)
+
+test_messages = [
+    &quot;free money waiting for you&quot;,
+    &quot;meeting rescheduled to friday&quot;,
+    &quot;you won a free prize&quot;,
+    &quot;please review the attached report&quot;,
+]
+
+for msg in test_messages:
+    print(f&quot;  '{msg}' -&gt; {classifier.predict(msg)}&quot;)">Copy</button><code>train_docs = [
+    <span class="syn-string">"win free money now"</span>,
+    <span class="syn-string">"free lottery ticket winner"</span>,
+    <span class="syn-string">"claim your prize today free"</span>,
+    <span class="syn-string">"urgent offer free cash"</span>,
+    <span class="syn-string">"congratulations you won free"</span>,
+    <span class="syn-string">"meeting tomorrow at noon"</span>,
+    <span class="syn-string">"project update attached"</span>,
+    <span class="syn-string">"can we schedule a call"</span>,
+    <span class="syn-string">"quarterly report review"</span>,
+    <span class="syn-string">"lunch on thursday sounds good"</span>,
+    <span class="syn-string">"team standup notes attached"</span>,
+    <span class="syn-string">"please review the pull request"</span>,
+]
+
+train_labels = [
+    <span class="syn-string">"spam"</span>, <span class="syn-string">"spam"</span>, <span class="syn-string">"spam"</span>, <span class="syn-string">"spam"</span>, <span class="syn-string">"spam"</span>,
+    <span class="syn-string">"ham"</span>, <span class="syn-string">"ham"</span>, <span class="syn-string">"ham"</span>, <span class="syn-string">"ham"</span>, <span class="syn-string">"ham"</span>, <span class="syn-string">"ham"</span>, <span class="syn-string">"ham"</span>,
+]
+
+classifier = NaiveBayes()
+classifier.train(train_docs, train_labels)
+
+test_messages = [
+    <span class="syn-string">"free money waiting for you"</span>,
+    <span class="syn-string">"meeting rescheduled to friday"</span>,
+    <span class="syn-string">"you won a free prize"</span>,
+    <span class="syn-string">"please review the attached report"</span>,
+]
+
+<span class="syn-keyword">for</span> msg <span class="syn-keyword">in</span> test_messages:
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  '{msg}' -&gt; {classifier.predict(msg)}"</span>)</code></pre><h3 id="step-4-inspect-the-learned-probabilities">ステップ4: 学習された確率の確認</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def show_top_words(classifier, cls, n=5):
+    vocab_size = len(classifier.vocab)
+    total = classifier.class_word_totals[cls]
+    probs = {}
+    for word in classifier.vocab:
+        count = classifier.word_counts[cls].get(word, 0)
+        probs[word] = (count + classifier.smoothing) / (total + classifier.smoothing * vocab_size)
+    sorted_words = sorted(probs.items(), key=lambda x: x[1], reverse=True)
+    for word, prob in sorted_words[:n]:
+        print(f"    {word}: {prob:.4f}")
+
+print("\nTop spam words:")
+show_top_words(classifier, "spam")
+print("\nTop ham words:")
+show_top_words(classifier, "ham")'>Copy</button><code><span class="syn-keyword">def</span> show_top_words(classifier, cls, n=<span class="syn-number">5</span>):
+    vocab_size = len(classifier.vocab)
+    total = classifier.class_word_totals[cls]
+    probs = {}
+    <span class="syn-keyword">for</span> word <span class="syn-keyword">in</span> classifier.vocab:
+        count = classifier.word_counts[cls].get(word, <span class="syn-number">0</span>)
+        probs[word] = (count + classifier.smoothing) / (total + classifier.smoothing * vocab_size)
+    sorted_words = sorted(probs.items(), key=<span class="syn-keyword">lambda</span> x: x[<span class="syn-number">1</span>], reverse=<span class="syn-keyword">True</span>)
+    <span class="syn-keyword">for</span> word, prob <span class="syn-keyword">in</span> sorted_words[:n]:
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"    {word}: {prob:.4f}"</span>)
+
+<span class="syn-keyword">print</span>(<span class="syn-string">"\nTop spam words:"</span>)
+show_top_words(classifier, <span class="syn-string">"spam"</span>)
+<span class="syn-keyword">print</span>(<span class="syn-string">"\nTop ham words:"</span>)
+show_top_words(classifier, <span class="syn-string">"ham"</span>)</code></pre><h2 id="use-it" class=" section-use">It を使う</h2><p>Scikit-learnは本番対応のナイーブベイズ実装を同梱している：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.naive_bayes import MultinomialNB
+from sklearn.metrics import classification_report
+
+vectorizer = CountVectorizer()
+X_train = vectorizer.fit_transform(train_docs)
+clf = MultinomialNB()
+clf.fit(X_train, train_labels)
+
+X_test = vectorizer.transform(test_messages)
+predictions = clf.predict(X_test)
+for msg, pred in zip(test_messages, predictions):
+    print(f&quot;  '{msg}' -&gt; {pred}&quot;)">Copy</button><code><span class="syn-keyword">from</span> sklearn.feature_extraction.text <span class="syn-keyword">import</span> CountVectorizer
+<span class="syn-keyword">from</span> sklearn.naive_bayes <span class="syn-keyword">import</span> MultinomialNB
+<span class="syn-keyword">from</span> sklearn.metrics <span class="syn-keyword">import</span> classification_report
+
+vectorizer = CountVectorizer()
+X_train = vectorizer.fit_transform(train_docs)
+clf = MultinomialNB()
+clf.fit(X_train, train_labels)
+
+X_test = vectorizer.transform(test_messages)
+predictions = clf.predict(X_test)
+<span class="syn-keyword">for</span> msg, pred <span class="syn-keyword">in</span> zip(test_messages, predictions):
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  '{msg}' -&gt; {pred}"</span>)</code></pre><p>同じアルゴリズム。CountVectorizer はトークン化と語彙構築を処理します。MultinomialNB は平滑化と対数確率を内部で処理します。自作版は同じことを 40 行で行います。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>ここに構築したNaiveBayesクラスは、トークン化、ラプラス平滑化を用いた確率推定、対数空間での予測という完全なパイプラインを示す。<code>code/bayes.py</code>のコードは、Python標準ライブラリ以外の依存なしにエンドツーエンドで実行される。</p><h3 id="conjugate-priors">共役事前分布</h3><p>事前分布と事後分布が同じ分布ファミリーに属する場合、その事前分布は「共役」と呼ばれます。これによりベイズ更新は代数的にきれいになります。数値積分なしで閉形式の事後分布が得られます。</p><div class="table-wrap"><table><thead><tr><th>尤度</th><th>共役事前分布</th><th>事後分布</th><th>例</th></tr></thead><tbody><tr><td>ベルヌーイ</td><td><span class="math-inline" data-math="inline">\text{Beta}(a, b)</span></td><td><span class="math-inline" data-math="inline">\text{Beta}(a + \text{successes}, b + \text{failures})</span></td><td>コインの偏り推定</td></tr><tr><td>通常（分散既知）</td><td><span class="math-inline" data-math="inline">\text{Normal}(\mu_0, \sigma_0)</span></td><td>通常（重み付き平均、より小さな分散）</td><td>センサー校正</td></tr><tr><td>ポアソン</td><td><span class="math-inline" data-math="inline">\text{Gamma}(a, b)</span></td><td><span class="math-inline" data-math="inline">\text{Gamma}(a + \text{sum of counts}, b + n)</span></td><td>到着率のモデリング</td></tr><tr><td>多項</td><td><span class="math-inline" data-math="inline">\text{Dirichlet}(\alpha)</span></td><td><span class="math-inline" data-math="inline">\text{Dirichlet}(\alpha + \text{counts})</span></td><td>トピックモデリング、言語モデル</td></tr></tbody></table></div><p>なぜこれが重要なのか: 共役事前分布がないと、事後分布を近似するにはモンテカルロサンプリングか変分推論が必要です。共役事前分布があれば、2つの数値を更新するだけです。</p><p>ベータ分布は実務で最も一般的な共役事前分布です。<span class="math-inline" data-math="inline">\text{Beta}(a, b)</span> は確率パラメータに対するあなたの信念を表します。平均は <span class="math-inline" data-math="inline">a/(a+b)</span> です。<span class="math-inline" data-math="inline">a+b</span> が大きいほど、分布はより集中し（より確信的になります）。</p><p>Beta事前分布の特殊ケース：</p><ul><li><span class="math-inline" data-math="inline">\text{Beta}(1, 1)</span> = 一様分布。パラメータについて意見を持たない。</li><li><span class="math-inline" data-math="inline">\text{Beta}(10, 10)</span> = 0.5 に鋭く集中。パラメータが 0.5 付近にあると強く信じている。</li><li><span class="math-inline" data-math="inline">\text{Beta}(1, 10)</span> = 0 に偏る。パラメータが小さいと信じている。</li></ul><p>更新ルールは非常に単純である:</p><div class="math-display" data-math="display">\begin{aligned}
+\text{Prior:} \quad &amp; \text{Beta}(a, b) \\
+\text{Data:} \quad &amp; s \text{ successes}, f \text{ failures} \\
+\text{Posterior:} \quad &amp; \text{Beta}(a + s, b + f)
+\end{aligned}</div><p>積分なし。サンプリングなし。足し算だけ。</p><h3 id="sequential-bayesian-updating">逐次ベイズ更新</h3><p>ベイズ推論はもともと逐次的です。今日の事後分布が明日の事前分布になります。これが、実際のシステムが過去のデータすべてを再処理することなく段階的に学習する方法です。</p><p>具体的な例：コインが公正かどうかを推定すること。</p><p><strong>1日目：データはまだありません。</strong></p><p><span class="math-inline" data-math="inline">\text{Beta}(1, 1)</span> から始めます -- 一様な事前分布です。意見はありません。</p><ul><li>事前平均：0.5</li><li>事前は[0, 1]全体で一様</li></ul><p><strong>2日目：7 heads（表）、3 tails（裏）を観察。</strong></p><p><span class="math-inline" data-math="inline">\text{Posterior} = \text{Beta}(1 + 7, 1 + 3) = \text{Beta}(8, 4)</span></p><ul><li>平均事後分布：<span class="math-inline" data-math="inline">8/12 = 0.667</span></li><li>証拠はコインが表に偏っていることを示唆する</li></ul><p><strong>3日目：さらに5 heads（表）、5 tails（裏）を観察。</strong></p><p>昨日の事後分布を今日の事前分布として使用する。</p><p><span class="math-inline" data-math="inline">\text{Posterior} = \text{Beta}(8 + 5, 4 + 5) = \text{Beta}(13, 9)</span></p><ul><li>事後平均：<span class="math-inline" data-math="inline">13/22 = 0.591</span></li><li>バランスの取れた新しいデータが推定値を0.5に戻した</li></ul><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph LR
+    A["Prior&lt;br/&gt;Beta(1,1)&lt;br/&gt;mean = 0.50"] --&gt;|"7H, 3T"| B["Posterior 1&lt;br/&gt;Beta(8,4)&lt;br/&gt;mean = 0.67"]
+    B --&gt;|"becomes prior"| C["Prior 2&lt;br/&gt;Beta(8,4)"]
+    C --&gt;|"5H, 5T"| D["Posterior 2&lt;br/&gt;Beta(13,9)&lt;br/&gt;mean = 0.59"]</div></div></div></details><p>観測の順序は関係ありません。<span class="math-inline" data-math="inline">\text{Beta}(1,1)</span>に12のヘッドと8のテールを一度に更新すると、<span class="math-inline" data-math="inline">\text{Beta}(13, 9)</span>になります。同じ結果です。逐次更新とバッチ更新は数学的に等価です。ただし、逐次更新なら、生のデータを保存せずに各ステップで決定を下せます。</p><p>これは本番MLシステムにおけるオンライン学習の基盤です。バンディットのThompsonサンプリング、インクリメンタルなレコメンデーションシステム、ストリーミング異常検出器は、すべてこのパターンを使います。</p><h3 id="connection-to-a-b-testing">A/Bテストとの関連</h3><p>A/Bテストはベイズ推論の裏返しである。</p><p>セットアップ：2 つのボタン色をテストしている。バリアント A（青）とバリアント B（緑）。どちらがより多くのクリックを得るかを知りたい。</p><p>ベイズ的A/Bテスト：</p><ol><li><strong>Prior（事前分布）</strong>. 両方のバリアントに <span class="math-inline" data-math="inline">\text{Beta}(1, 1)</span> から始める。事前の選好はない。</li><li><strong>データ。</strong> バリアント A：1000 ビュー中 50 クリック。バリアント B：1000 ビュー中 65 クリック。</li><li><strong>事後分布。</strong></li></ol><p>- A: <span class="math-inline" data-math="inline">\text{Beta}(1 + 50, 1 + 950) = \text{Beta}(51, 951)</span>。平均 = 0.051</p><p>- B: <span class="math-inline" data-math="inline">\text{Beta}(1 + 65, 1 + 935) = \text{Beta}(66, 936)</span>。平均 = 0.066</p><ol start="4" style="counter-reset: ol-counter 3"><li><strong>決定。</strong> <span class="math-inline" data-math="inline">P(B &gt; A)</span> を計算します。B の真の転換率が A より高い確率です。</li></ol><p><span class="math-inline" data-math="inline">P(B &gt; A)</span> を解析的に計算するのは難しいです。しかし、モンテカルロ法を使えば簡単になります：</p><pre><button class="code-copy" data-code="1. Draw 100,000 samples from Beta(51, 951)  -&gt; samples_A
+2. Draw 100,000 samples from Beta(66, 936)  -&gt; samples_B
+3. P(B &gt; A) = fraction of samples where B &gt; A">Copy</button><code><span class="syn-number">1</span>. Draw <span class="syn-number">100</span>,<span class="syn-number">000</span> samples <span class="syn-keyword">from</span> Beta(<span class="syn-number">51</span>, <span class="syn-number">951</span>)  -&gt; samples_A
+<span class="syn-number">2</span>. Draw <span class="syn-number">100</span>,<span class="syn-number">000</span> samples <span class="syn-keyword">from</span> Beta(<span class="syn-number">66</span>, <span class="syn-number">936</span>)  -&gt; samples_B
+<span class="syn-number">3</span>. P(B &gt; A) = fraction of samples where B &gt; A</code></pre><p><span class="math-inline" data-math="inline">P(B &gt; A) &gt; 0.95</span>ならバリアントBを出す。0.05から0.95の間ならデータを収集し続ける。<span class="math-inline" data-math="inline">P(B &gt; A) &lt; 0.05</span>ならバリアントAを出す。</p><p>頻度論的なA/Bテストに対する利点：</p><ul><li>直接的な確率の記述を得ます：「B がより良い確率は97%」</li><li>p値の混同なし。「帰無仮説を棄却できない」という留保なし。</li><li>偽陽性率を水増しすることなく（いわゆる「のぞき見問題」なしで）いつでも結果を確認できます。</li><li>事前知識を取り入れられます（例：過去のテストでは変換率は通常3〜8%であることが示唆されています）</li></ul><div class="table-wrap"><table><thead><tr><th>側面</th><th>頻度主義のA/B</th><th>Bayesian A/B</th></tr></thead><tbody><tr><td>出力（Output）</td><td>p値（p-value）</td><td><span class="math-inline" data-math="inline">P(B &gt; A)</span></td></tr><tr><td>解釈</td><td>「A=Bだとしたらこのデータはどれくらい驚くべきか」</td><td>「BはAより良いか？」</td></tr><tr><td>Early stopping</td><td>偽陽性を増やす</td><td>任意の時点で安全（適切な事前分布と正しく指定されたモデルが与えられた場合）</td></tr><tr><td>事前知識</td><td>Not used</td><td>ベータ事前分布としてエンコード</td></tr><tr><td>決定ルール</td><td><span class="math-inline" data-math="inline">p &lt; 0.05</span></td><td><span class="math-inline" data-math="inline">P(B &gt; A) &gt; \text{threshold}</span></td></tr></tbody></table></div><h2 id="exercises" class="">演習</h2><ol><li><strong>複数のテスト。</strong> 患者が独立した2回の検査で陽性となる（どちらも精度99%、疾患の有病率は10,000人に1人）。2回の検査後の <span class="math-inline" data-math="inline">P(\text{sick})</span> はいくつか？ 1回目の検査の事後確率を2回目の事前確率として使う。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>スムージングの影響。</strong> 0.01、0.1、1.0、10.0のスムージング値でスパム分類器を実行します。上位語の確率はどう変化しますか？ smoothing=0で、hamにのみ出現する語があるとどうなりますか？</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>機能を追加する。</strong> NaiveBayes クラスを拡張し、単語数に加えてメッセージ長（短い／長い）を特徴として使うようにする。訓練データから <span class="math-inline" data-math="inline">P(\text{short} \mid \text{spam})</span> と <span class="math-inline" data-math="inline">P(\text{short} \mid \text{ham})</span> を推定し、予測スコアに組み込む。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li><strong>MAPを手計算で.</strong> 観測データ（コイン10回で7回表）が与えられたとき、<span class="math-inline" data-math="inline">\text{Beta}(2,2)</span> 事前分布を用いてバイアスのMAP推定値を計算する。MLE推定値（<span class="math-inline" data-math="inline">7/10</span>）と比較する。</li></ol><h3 id="hints">ヒント</h3><p><strong>演習1.</strong> テスト1の後の事後分布を得るために <code>bayes</code> を1回呼び、次にその事後分布を事前分布として再度 <code>bayes</code> を呼ぶ。<code>sequential_bayes(prior, likelihood, false_positive_rate, 2)</code> は 0.5 に近い同じ値を返さなければならない。</p><p><strong>演習2.</strong> 各値について <code>NaiveBayes(smoothing=s)</code> を1つずつ作り、同じデータで学習し、それぞれについて <code>top_words</code> を出力します。スムージングが0のとき、スパムに一度も現れない単語は確率0になるため、その対数は定義されません。</p><p><strong>Exercise 3.</strong> スパムとハムのメッセージのうち短いものの数を数え、各クラスのメッセージ数で割り、その比の対数を <code>predict</code> のスコアに加える。各クラスの2つの確率の和が1になることを確認する。</p><p><strong>Exercise 4.</strong> <span class="math-inline">\text{Beta}(\alpha, \beta)</span> 事前分布では、MAP 推定値は <span class="math-inline">\frac{h + \alpha - 1}{n + \alpha + \beta - 2}</span> です。<span class="math-inline">h = 7</span>、<span class="math-inline">n = 10</span> を入れると、結果は MLE (0.7) と事前分布の最頻値 (0.5) の間でなければなりません。</p><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>事前</td><td class="col-says">「My initial guess（私の初期の推測）」</td><td><span class="math-inline" data-math="inline">P(\text{hypothesis})</span> 証拠を観測する前。ML では正則化項。</td></tr><tr><td>尤度</td><td class="col-says">「データのフィットの良さ」</td><td><span class="math-inline" data-math="inline">P(\text{evidence} \mid \text{hypothesis})</span>。特定の仮説のもとで観測されたデータがどの程度起こりやすいか。</td></tr><tr><td>事後分布</td><td class="col-says">「My updated belief（私の更新された信念）」</td><td><span class="math-inline" data-math="inline">P(\text{hypothesis} \mid \text{evidence})</span>。事前確率に尤度を掛けてから正規化したもの。</td></tr><tr><td>証拠</td><td class="col-says">「正規化定数」</td><td><span class="math-inline" data-math="inline">P(\text{data})</span> をすべての仮説について。事後分布が合計1になることを保証する。</td></tr><tr><td>ナイーブベイズ</td><td class="col-says">「あの単純なテキスト分類器」</td><td>特徴がクラスが与えられたときに独立であると仮定する分類器。誤った仮定にもかかわらずよく機能する。</td></tr><tr><td>Laplace smoothing</td><td class="col-says">「Add-one smoothing（加算1平滑化）」</td><td>未見データからのゼロ確率が支配するのを防ぐため、すべての特徴に小さなカウントを追加する</td></tr><tr><td>MLE</td><td class="col-says">「頻度をそのまま使うだけ」</td><td><span class="math-inline" data-math="inline">P(\text{data} \mid \text{parameters})</span>を最大化するパラメータを選ぶ。事前分布なし。データが少ないと過学習する可能性がある。</td></tr><tr><td>MAP</td><td class="col-says">「事前分布付きMLE（MLE with a prior）」</td><td><span class="math-inline" data-math="inline">P(\text{data} \mid \text{parameters}) \cdot P(\text{parameters})</span>を最大化するパラメータを選ぶ。正則化付きMLEに相当する。</td></tr><tr><td>対数確率（Log-probability）</td><td class="col-says">「ログ空間で作業する」</td><td>多くの小さな数値を乗算するときの浮動小数点アンダーフローを避けるため、<span class="math-inline" data-math="inline">\log(P)</span> を <span class="math-inline" data-math="inline">P</span> の代わりに使う。</td></tr><tr><td>偽陽性</td><td class="col-says">"誤ったアラーム"</td><td>テストは陽性と言いますが、真の状態は陰性です。基礎率の誤謬を駆動します。</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://www.youtube.com/watch?v=HZGCoVF3YvM" target="_blank" rel="noopener">3Blue1Brown: ベイズの定理</a> - 医療検査の例を使った視覚的な解説</li><li><a href="https://cs229.stanford.edu/main_notes.pdf" target="_blank" rel="noopener">Stanford CS229: 生成学習アルゴリズム</a> - ナイーブベイズと識別モデルの関連性</li><li><a href="https://greenteapress.com/wp/think-bayes/" target="_blank" rel="noopener">Think Bayes</a> - 無料の書籍。Python コードによるベイズ統計</li><li><a href="https://scikit-learn.org/stable/modules/naive_bayes.html" target="_blank" rel="noopener">scikit-learn ナイーブベイズ</a> - 本番実装と、各バリアントを使うべき場面</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">ベイズの定理において「事前分布」とは何ですか？</div><button type="button" class="quiz-opt">証拠を確認した後の最終更新確率</button><button type="button" class="quiz-opt">仮説が与えられたときの証拠の確率</button><button type="button" class="quiz-opt">証拠の確率</button><button type="button" class="quiz-opt">証拠を観測する前の仮説についてのあなたの信念</button><div class="quiz-exp">事前確率 P(A) は、データを観測する前に仮説 A について持つ初期の信念を表します。証拠 B を観測した後、事後確率 P(A|B) に更新されます。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">希少疾患は1万人に1人の割合で発症する。99%正確な検査が陽性となった。あなたがその疾患にかかっているおおよその確率は？</div><button type="button" class="quiz-opt">99%</button><button type="button" class="quiz-opt">10%</button><button type="button" class="quiz-opt">50%</button><button type="button" class="quiz-opt">約1%</button><div class="quiz-exp">テスト精度99%でも、病気は非常に稀（0.01%）であるため、陽性結果のほとんどは健康な人（偽陽性）から出ます。ベイズの定理により P(sick|positive) = ~0.98% であり、99%ではありません。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">Naive Bayes分類器におけるLaplaceスムージングとは何か、なぜ必要なのか？</div><button type="button" class="quiz-opt">特徴空間の次元を削減します</button><button type="button" class="quiz-opt">未見の単語によるゼロ確率が全体的な積をゼロにしてしまわないよう、すべての特徴に小さなカウントを加える</button><button type="button" class="quiz-opt">クラス間の決定境界をなめらかにする</button><button type="button" class="quiz-opt">それが特徴量を平均0、分散1になるように正規化します</button><div class="quiz-exp">平滑化（smoothing）がなければ、スパム訓練データで一度も見られない単語はP(word|spam)=0になり、他の強いスパム指標に関係なく全体的な積がゼロになります。各カウントに1を追加するとこれを防げます。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">MAP（最大事後確率）推定はMLE（最尤推定）とどう異なるか？</div><button type="button" class="quiz-opt">MAP は MLE より計算が速い</button><button type="button" class="quiz-opt">MLE は常に MAP より良い結果を出す</button><button type="button" class="quiz-opt">MAP はパラメータに関する事前分布（prior distribution）を組み込み、正則化を加えるのと同じで、MLE は尤度（likelihood）のみを使う</button><button type="button" class="quiz-opt">MAP は MLE より大きなデータセットを使う</button><div class="quiz-exp">MAP は P(data|params) * P(params) を最大化し、MLE は P(data|params) 単独を最大化する。事前分布 P(params) は正則化として働く — ガウス事前分布は L2 正則化に等しく、ラプラス事前分布は L1 に等しい。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">逐次ベイズ更新では、Beta(1,1)から始め、表7回・裏3回を観測します。事後分布は何ですか？</div><button type="button" class="quiz-opt">Beta(8, 4)</button><button type="button" class="quiz-opt">Beta(1.7, 1.3)</button><button type="button" class="quiz-opt">Normal(0.7, 0.1)</button><button type="button" class="quiz-opt">Beta(7, 3)</button><div class="quiz-exp">Beta-Binomial の共役更新は、成功数を最初のパラメータに、失敗数を 2 番目のパラメータに加える：Beta(1+7, 1+3) = Beta(8, 4)。事後平均は 8/12 = 0.667 です。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/01-math-foundations/06-probability-and-distributions/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">確率と分布</div></a><a class="pg-next" href="../../../phases/01-math-foundations/08-optimization/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">最適化</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

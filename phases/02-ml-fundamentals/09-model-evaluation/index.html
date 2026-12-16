@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>モデル評価｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/09-model-evaluation/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="モデル評価｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/09-model-evaluation/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="モデル評価｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ02 機械学習の基礎", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/"}, {"@type": "ListItem", "position": 3, "name": "モデル評価", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/09-model-evaluation/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "モデル評価", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/09-model-evaluation/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item active" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><div class="nav-lessons"><a href="../../../phases/02-ml-fundamentals/01-what-is-machine-learning/index.html">01 What Is Machine Learning</a><a href="../../../phases/02-ml-fundamentals/02-linear-regression/index.html">02 線形回帰</a><a href="../../../phases/02-ml-fundamentals/03-logistic-regression/index.html">03 ロジスティック回帰（Logistic Regression）</a><a href="../../../phases/02-ml-fundamentals/04-decision-trees/index.html">04 決定木とランダムフォレスト</a><a href="../../../phases/02-ml-fundamentals/05-support-vector-machines/index.html">05 サポートベクターマシン</a><a href="../../../phases/02-ml-fundamentals/06-knn-and-distances/index.html">06 K近傍法と距離</a><a href="../../../phases/02-ml-fundamentals/07-unsupervised-learning/index.html">07 教師なし学習</a><a href="../../../phases/02-ml-fundamentals/08-feature-engineering/index.html">08 特徴エンジニアリングと選択</a><a class="active" href="../../../phases/02-ml-fundamentals/09-model-evaluation/index.html">09 モデル評価</a><a href="../../../phases/02-ml-fundamentals/10-bias-variance/index.html">10 バイアス・分散トレードオフ</a><a href="../../../phases/02-ml-fundamentals/11-ensemble-methods/index.html">11 アンサンブル手法</a><a href="../../../phases/02-ml-fundamentals/12-hyperparameter-tuning/index.html">12 ハイパーパラメータのチューニング</a><a href="../../../phases/02-ml-fundamentals/13-ml-pipelines/index.html">13 ML Pipelines</a><a href="../../../phases/02-ml-fundamentals/14-naive-bayes/index.html">14 ナイーブベイズ</a><a href="../../../phases/02-ml-fundamentals/15-time-series/index.html">15 時系列の基礎</a><a href="../../../phases/02-ml-fundamentals/16-anomaly-detection/index.html">16 異常検出</a><a href="../../../phases/02-ml-fundamentals/17-imbalanced-data/index.html">17 不均衡データの処理</a><a href="../../../phases/02-ml-fundamentals/18-feature-selection/index.html">18 特徴選択</a><a href="../../../phases/02-ml-fundamentals/19-ml-system-design/index.html">19 ML System Design — From Problem to Deployed Model</a><a href="../../../phases/02-ml-fundamentals/20-model-monitoring-and-drift/index.html">20 生産環境でのモデルの監視 — データドリフトとコンセプトドリフト</a><a href="../../../phases/02-ml-fundamentals/21-feature-stores-and-training-serving-skew/index.html">21 機能ストアと学習・サービングのずれ</a></div><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/02-ml-fundamentals/index.html">02 機械学習の基礎</a><span>/</span><span>モデル評価</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">モデル評価</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: フェーズ 1（確率と分布、機械学習のための統計）、フェーズ 2 レッスン 1〜8</span></div>
+</header>
+<article class="content">
+<div class="motto">モデルの良さは、測り方の良さに等しい。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>K-fold および層化K-foldの交差検証をゼロから実装し、不均衡データで層化がなぜ重要かを説明する</li><li>precision、recall、F1、AUC-ROC、回帰指標（MSE、RMSE、MAE、R-squared）をゼロから計算する</li><li>学習曲線を解釈し、モデルが高バイアスか高分散かを診断する</li><li>データ漏洩、不適切な指標選択、テストセット汚染を含む、一般的な評価のミスを特定する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">モデルを訓練しました。自分のデータで95%の精度です。良いのでしょうか。</p><p>かもしれないし、かもしれない。データの95%が1つのクラスに属する場合、そのクラスを常に予測するモデルは95%の精度を得るが、完全に無用である。訓練に使ったのと同じデータで評価した場合、その95%という数値は無意味である。モデルは単に答えを暗記しただけだからだ。データセットに時間的要素があり、分割前にランダムにシャッフルした場合、モデルが未来のデータを使って過去を予測している可能性がある。</p><p>モデル評価は、ほとんどの ML プロジェクトが失敗する場所である。誤った指標は、悪いモデルを良く見せる。誤った分割は、モデルにカンニングを許す。誤った比較は、より悪いモデルを選ぶことになる。評価を正しく行うことは任意ではない。プロダクションで機能するモデルと、実データを見た瞬間に失敗するモデルの違いである。</p><h2 id="the-concept" class="">概念</h2><h3 id="train-validation-test">訓練、検証、テスト</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
+    A[Full Dataset] --&gt; B[Train Set 60-70%]
+    A --&gt; C[Validation Set 15-20%]
+    A --&gt; D[Test Set 15-20%]
+    B --&gt; E[Fit Model]
+    E --&gt; C
+    C --&gt; F[Tune Hyperparameters]
+    F --&gt; E
+    F --&gt; G[Final Model]
+    G --&gt; D
+    D --&gt; H[Report Performance]</div></div></div></details><p>3つの分割、3つの目的：</p><ul><li><strong>訓練セット</strong>: モデルはこのデータから学習する。訓練中にこれらの例を見る。</li><li><strong>検証セット</strong>：ハイパーパラメータの調整とモデル間の選択に使う。モデルはこのデータで学習しないが、あなたの判断はこのデータの影響を受ける。</li><li><strong>テストセット</strong>: 最終性能を報告するために、ごく最後に一度だけ触れる。テスト性能を見てからモデルを修正しに戻るなら、それはもはやテストセットではない。2つ目の検証セットになってしまう。</li></ul><p>テストセットは、報告されたパフォーマンスがモデルが本当に未知のデータでどう振る舞うかを反映することを保証するホールドアウトです。</p><h3 id="k-fold-cross-validation">K分割交差検証</h3><p>小さなデータセットでは、単一の訓練/検証分割はデータを浪費し、ノイズの多い推定になります。K 分割交差検証は、訓練と検証の両方にすべてのデータを使用します:</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">flowchart TB
+    subgraph Fold1["Fold 1"]
+        direction LR
+        V1["Val"] --- T1a["Train"] --- T1b["Train"] --- T1c["Train"] --- T1d["Train"]
+    end
+    subgraph Fold2["Fold 2"]
+        direction LR
+        T2a["Train"] --- V2["Val"] --- T2b["Train"] --- T2c["Train"] --- T2d["Train"]
+    end
+    subgraph Fold3["Fold 3"]
+        direction LR
+        T3a["Train"] --- T3b["Train"] --- V3["Val"] --- T3c["Train"] --- T3d["Train"]
+    end
+    subgraph Fold4["Fold 4"]
+        direction LR
+        T4a["Train"] --- T4b["Train"] --- T4c["Train"] --- V4["Val"] --- T4d["Train"]
+    end
+    subgraph Fold5["Fold 5"]
+        direction LR
+        T5a["Train"] --- T5b["Train"] --- T5c["Train"] --- T5d["Train"] --- V5["Val"]
+    end
+    Fold1 --&gt; R["Average scores"]
+    Fold2 --&gt; R
+    Fold3 --&gt; R
+    Fold4 --&gt; R
+    Fold5 --&gt; R</div></div></div></details><ol><li>データを<code>K</code>個の等サイズのフォールドに分割する</li><li>各フォールドについて、<span class="math-inline" data-math="inline">K-1</span> つのフォールドで学習し、残りのフォールドで検証します</li><li><span class="math-inline" data-math="inline">K</span> 個の検証スコアを平均する</li></ol><p><span class="math-inline" data-math="inline">K=5</span> または <span class="math-inline" data-math="inline">K=10</span> が標準的な選択です。すべてのデータ点は検証にちょうど 1 回ずつ使われます。平均スコアは単一の分割よりも安定した推定になります。</p><p><strong>層化 K 分割</strong>: 各フォールドでクラス分布を保つ。データセットがクラス A 70%、クラス B 30% なら、各フォールドもほぼ同じ比率になる。これは少数派サンプルがすべて 1 つのフォールドに入る可能性がある不均衡データセットで重要だ。</p><h3 id="classification-metrics">分類の指標</h3><p><strong>混同行列</strong>: 基礎となるもの。二値分類の場合:</p><div class="table-wrap"><table><thead><tr><th></th><th>予測された正</th><th>予測された負</th></tr></thead><tbody><tr><td>実際にはポジティブ</td><td>True Positive（TP）</td><td>偽陰性（FN）</td></tr><tr><td>実際にはネガティブ</td><td>偽陽性（FP）</td><td>真の陰性（TN）</td></tr></tbody></table></div><p>この行列から、他のすべての指標が導かれる：</p><ul><li><strong>Accuracy</strong> = <span class="math-inline" data-math="inline">(TP + TN) / (TP + TN + FP + FN)</span>。正しい予測の割合。クラスが不均衡なときは誤解を招きます。</li><li><strong>Precision</strong> = <span class="math-inline" data-math="inline">TP / (TP + FP)</span>。正と予測されたもののうち、実際にどれだけが正だったか？ 偽陽性がコストになる場合に使う（例：スパムフィルタが実メールをスパムとマークする）。</li><li><strong>Recall</strong>（感度）= <span class="math-inline" data-math="inline">TP / (TP + FN)</span>。実際の陽性のうち、どれだけを検出できたか？ 偽陰性がコストが高い場合（例：がんスクリーニングで腫瘍を見逃す）に使用します。</li><li><strong>F1 score</strong> = <span class="math-inline" data-math="inline">2 \cdot \text{precision} \cdot \text{recall} / (\text{precision} + \text{recall})</span>. precision と recall の調和平均です。どちらかが明確に優位でない場合に両方をバランスさせます。</li><li><strong>AUC-ROC</strong>: Receiver Operating Characteristic 曲線の下の面積。さまざまな分類閾値で真陽性率と偽陽性率をプロットします。AUC = 0.5 はランダムな推測、AUC = 1.0 は完全な分離を意味します。閾値に依存しません。選択したカットオフに関係なく、正例を負例より上位に置くモデルの性能を測ります。</li></ul><h3 id="regression-metrics">回帰メトリクス</h3><ul><li><strong>MSE</strong>（Mean Squared Error、平均二乗誤差）= <span class="math-inline" data-math="inline">\text{mean}((y_{\text{true}} - y_{\text{pred}})^2)</span>。大きな誤差を二次的に罰する。外れ値に敏感。</li><li><strong>RMSE</strong>（Root Mean Squared Error）= <span class="math-inline" data-math="inline">\sqrt{\text{MSE}}</span>。目的変数と同じ単位。MSEより解釈しやすい。</li><li><strong>MAE</strong>（平均絶対誤差）= <span class="math-inline" data-math="inline">\text{mean}(\lvert y_{\text{true}} - y_{\text{pred}} \rvert)</span>。すべての誤差を線形に扱う。MSEより外れ値に強い。</li><li><strong>R-squared</strong> = <span class="math-inline" data-math="inline">1 - SS_{\text{res}} / SS_{\text{tot}}</span>、ここで <span class="math-inline" data-math="inline">SS_{\text{res}} = \sum (y_{\text{true}} - y_{\text{pred}})^2</span> と <span class="math-inline" data-math="inline">SS_{\text{tot}} = \sum (y_{\text{true}} - y_{\text{mean}})^2</span>。モデルによって説明される分散の割合。<span class="math-inline" data-math="inline">R^2 = 1.0</span> は完璧です。<span class="math-inline" data-math="inline">R^2 = 0.0</span> は、モデルが常に平均を予測するより良くないことを意味します。<span class="math-inline" data-math="inline">R^2</span> は、モデルが平均より悪い場合に負になることがあります。</li></ul><h3 id="learning-curves">学習曲線</h3><p>訓練セットサイズの関数として、訓練スコアと検証スコアをプロットする：</p><ul><li><strong>高いバイアス (未学習)</strong>: 両方の曲線が低いスコアに収束します。データを増やしても改善しません。より複雑なモデルが必要です。</li><li><strong>高い分散 (過学習)</strong>: 訓練スコアは高いが、検証スコアはかなり低い。両者の差は大きい。データを増やせば改善するはずです。</li></ul><h3 id="validation-curves">検証カーブ</h3><p>ハイパーパラメータの関数として、訓練スコアと検証スコアをプロットする：</p><ul><li>低い複雑度では、両方のスコアは低い（未学習）</li><li>適切な複雑さでは：両方のスコアが高く、互いに近い</li><li>高い複雑度では、トレーニングスコアは高いままですが、検証スコアが下がります（過学習）</li></ul><p>最適なハイパーパラメータの値は、検証スコアがピークになる場所です。</p><h3 id="common-evaluation-mistakes">Common Evaluation Mistakes</h3><p><strong>データリーク</strong>: テストセットの情報が学習に漏れます。例：分割前に全データセットでスケーラーを fit する、時系列予測に未来のデータを含める、目標から派生した特徴量を使う。まず分割し、その後で前処理してください。</p><p><strong>クラス不均衡</strong>: 取引の 99% は正当で、1% が不正。「常に正当」と予測するモデルは 99% の精度になる。代わりに precision、recall、F1、または AUC-ROC を使う。</p><p><strong>指標が誤っている</strong>：再現率を最適化すべきところ（医療診断）で精度を最適化する場合、またはデータに外れ値が多い場合（代わりに MAE を使う）に RMSE を最適化する場合。</p><p><strong>層化分割を使っていない</strong>：不均衡データでは、ランダム分割だと検証フォールドに少数クラスのサンプルが非常に少なくなり、推定が不安定になることがあります。</p><p><strong>テストの頻繁な実行</strong>: テスト性能を見て調整するたびに、テストセットに過学習する。テストセットは一度きり。</p><div class="lesson-figure" data-figure="precision-recall-threshold"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">precision-recall-threshold</span><span class="figure-note">静的ビルドでは対話型フィギュアは省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-train-validation-test-split">ステップ 1: 訓練/検証/テスト分割（Train/validation/test split）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import random
+import math
+
+
+def train_val_test_split(X, y, train_ratio=0.6, val_ratio=0.2, seed=42):
+    random.seed(seed)
+    n = len(X)
+    indices = list(range(n))
+    random.shuffle(indices)
+
+    train_end = int(n * train_ratio)
+    val_end = int(n * (train_ratio + val_ratio))
+
+    train_idx = indices[:train_end]
+    val_idx = indices[train_end:val_end]
+    test_idx = indices[val_end:]
+
+    X_train = [X[i] for i in train_idx]
+    y_train = [y[i] for i in train_idx]
+    X_val = [X[i] for i in val_idx]
+    y_val = [y[i] for i in val_idx]
+    X_test = [X[i] for i in test_idx]
+    y_test = [y[i] for i in test_idx]
+
+    return X_train, y_train, X_val, y_val, X_test, y_test">Copy</button><code><span class="syn-keyword">import</span> random
+<span class="syn-keyword">import</span> math
+
+
+<span class="syn-keyword">def</span> train_val_test_split(X, y, train_ratio=<span class="syn-number">0.6</span>, val_ratio=<span class="syn-number">0.2</span>, seed=<span class="syn-number">42</span>):
+    random.seed(seed)
+    n = len(X)
+    indices = list(range(n))
+    random.shuffle(indices)
+
+    train_end = int(n * train_ratio)
+    val_end = int(n * (train_ratio + val_ratio))
+
+    train_idx = indices[:train_end]
+    val_idx = indices[train_end:val_end]
+    test_idx = indices[val_end:]
+
+    X_train = [X[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> train_idx]
+    y_train = [y[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> train_idx]
+    X_val = [X[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> val_idx]
+    y_val = [y[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> val_idx]
+    X_test = [X[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> test_idx]
+    y_test = [y[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> test_idx]
+
+    <span class="syn-keyword">return</span> X_train, y_train, X_val, y_val, X_test, y_test</code></pre><h3 id="step-2-k-fold-and-stratified-k-fold-cross-validation">ステップ2：K分割交差検証と層化K分割交差検証</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def kfold_split(n, k=5, seed=42):
+    random.seed(seed)
+    indices = list(range(n))
+    random.shuffle(indices)
+
+    fold_size = n // k
+    folds = []
+
+    for i in range(k):
+        start = i * fold_size
+        end = start + fold_size if i &lt; k - 1 else n
+        val_idx = indices[start:end]
+        train_idx = indices[:start] + indices[end:]
+        folds.append((train_idx, val_idx))
+
+    return folds
+
+
+def stratified_kfold_split(y, k=5, seed=42):
+    random.seed(seed)
+
+    class_indices = {}
+    for i, label in enumerate(y):
+        class_indices.setdefault(label, []).append(i)
+
+    for label in class_indices:
+        random.shuffle(class_indices[label])
+
+    folds = [{"train": [], "val": []} for _ in range(k)]
+
+    for label, indices in class_indices.items():
+        fold_size = len(indices) // k
+        for i in range(k):
+            start = i * fold_size
+            end = start + fold_size if i &lt; k - 1 else len(indices)
+            val_part = indices[start:end]
+            train_part = indices[:start] + indices[end:]
+            folds[i]["val"].extend(val_part)
+            folds[i]["train"].extend(train_part)
+
+    return [(f["train"], f["val"]) for f in folds]
+
+
+def cross_validate(X, y, model_fn, k=5, metric_fn=None, stratified=False):
+    n = len(X)
+
+    if stratified:
+        folds = stratified_kfold_split(y, k)
+    else:
+        folds = kfold_split(n, k)
+
+    scores = []
+    for train_idx, val_idx in folds:
+        X_train = [X[i] for i in train_idx]
+        y_train = [y[i] for i in train_idx]
+        X_val = [X[i] for i in val_idx]
+        y_val = [y[i] for i in val_idx]
+
+        model = model_fn()
+        model.fit(X_train, y_train)
+        predictions = [model.predict(x) for x in X_val]
+
+        if metric_fn:
+            score = metric_fn(y_val, predictions)
+        else:
+            score = sum(1 for yt, yp in zip(y_val, predictions) if yt == yp) / len(y_val)
+        scores.append(score)
+
+    return scores'>Copy</button><code><span class="syn-keyword">def</span> kfold_split(n, k=<span class="syn-number">5</span>, seed=<span class="syn-number">42</span>):
+    random.seed(seed)
+    indices = list(range(n))
+    random.shuffle(indices)
+
+    fold_size = n // k
+    folds = []
+
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(k):
+        start = i * fold_size
+        end = start + fold_size <span class="syn-keyword">if</span> i &lt; k - <span class="syn-number">1</span> <span class="syn-keyword">else</span> n
+        val_idx = indices[start:end]
+        train_idx = indices[:start] + indices[end:]
+        folds.append((train_idx, val_idx))
+
+    <span class="syn-keyword">return</span> folds
+
+
+<span class="syn-keyword">def</span> stratified_kfold_split(y, k=<span class="syn-number">5</span>, seed=<span class="syn-number">42</span>):
+    random.seed(seed)
+
+    class_indices = {}
+    <span class="syn-keyword">for</span> i, label <span class="syn-keyword">in</span> enumerate(y):
+        class_indices.setdefault(label, []).append(i)
+
+    <span class="syn-keyword">for</span> label <span class="syn-keyword">in</span> class_indices:
+        random.shuffle(class_indices[label])
+
+    folds = [{<span class="syn-string">"train"</span>: [], <span class="syn-string">"val"</span>: []} <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(k)]
+
+    <span class="syn-keyword">for</span> label, indices <span class="syn-keyword">in</span> class_indices.items():
+        fold_size = len(indices) // k
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(k):
+            start = i * fold_size
+            end = start + fold_size <span class="syn-keyword">if</span> i &lt; k - <span class="syn-number">1</span> <span class="syn-keyword">else</span> len(indices)
+            val_part = indices[start:end]
+            train_part = indices[:start] + indices[end:]
+            folds[i][<span class="syn-string">"val"</span>].extend(val_part)
+            folds[i][<span class="syn-string">"train"</span>].extend(train_part)
+
+    <span class="syn-keyword">return</span> [(f[<span class="syn-string">"train"</span>], f[<span class="syn-string">"val"</span>]) <span class="syn-keyword">for</span> f <span class="syn-keyword">in</span> folds]
+
+
+<span class="syn-keyword">def</span> cross_validate(X, y, model_fn, k=<span class="syn-number">5</span>, metric_fn=<span class="syn-keyword">None</span>, stratified=<span class="syn-keyword">False</span>):
+    n = len(X)
+
+    <span class="syn-keyword">if</span> stratified:
+        folds = stratified_kfold_split(y, k)
+    <span class="syn-keyword">else</span>:
+        folds = kfold_split(n, k)
+
+    scores = []
+    <span class="syn-keyword">for</span> train_idx, val_idx <span class="syn-keyword">in</span> folds:
+        X_train = [X[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> train_idx]
+        y_train = [y[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> train_idx]
+        X_val = [X[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> val_idx]
+        y_val = [y[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> val_idx]
+
+        model = model_fn()
+        model.fit(X_train, y_train)
+        predictions = [model.predict(x) <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> X_val]
+
+        <span class="syn-keyword">if</span> metric_fn:
+            score = metric_fn(y_val, predictions)
+        <span class="syn-keyword">else</span>:
+            score = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> yt, yp <span class="syn-keyword">in</span> zip(y_val, predictions) <span class="syn-keyword">if</span> yt == yp) / len(y_val)
+        scores.append(score)
+
+    <span class="syn-keyword">return</span> scores</code></pre><h3 id="step-3-confusion-matrix-and-classification-metrics">ステップ3：混同行列と分類指標</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def confusion_matrix(y_true, y_pred):
+    tp = sum(1 for yt, yp in zip(y_true, y_pred) if yt == 1 and yp == 1)
+    tn = sum(1 for yt, yp in zip(y_true, y_pred) if yt == 0 and yp == 0)
+    fp = sum(1 for yt, yp in zip(y_true, y_pred) if yt == 0 and yp == 1)
+    fn = sum(1 for yt, yp in zip(y_true, y_pred) if yt == 1 and yp == 0)
+    return tp, tn, fp, fn
+
+
+def accuracy(y_true, y_pred):
+    tp, tn, fp, fn = confusion_matrix(y_true, y_pred)
+    total = tp + tn + fp + fn
+    return (tp + tn) / total if total &gt; 0 else 0.0
+
+
+def precision(y_true, y_pred):
+    tp, tn, fp, fn = confusion_matrix(y_true, y_pred)
+    return tp / (tp + fp) if (tp + fp) &gt; 0 else 0.0
+
+
+def recall(y_true, y_pred):
+    tp, tn, fp, fn = confusion_matrix(y_true, y_pred)
+    return tp / (tp + fn) if (tp + fn) &gt; 0 else 0.0
+
+
+def f1_score(y_true, y_pred):
+    p = precision(y_true, y_pred)
+    r = recall(y_true, y_pred)
+    return 2 * p * r / (p + r) if (p + r) &gt; 0 else 0.0
+
+
+def roc_curve(y_true, y_scores):
+    thresholds = sorted(set(y_scores), reverse=True)
+    tpr_list = []
+    fpr_list = []
+
+    total_positives = sum(y_true)
+    total_negatives = len(y_true) - total_positives
+
+    for threshold in thresholds:
+        y_pred = [1 if s &gt;= threshold else 0 for s in y_scores]
+        tp = sum(1 for yt, yp in zip(y_true, y_pred) if yt == 1 and yp == 1)
+        fp = sum(1 for yt, yp in zip(y_true, y_pred) if yt == 0 and yp == 1)
+
+        tpr = tp / total_positives if total_positives &gt; 0 else 0.0
+        fpr = fp / total_negatives if total_negatives &gt; 0 else 0.0
+
+        tpr_list.append(tpr)
+        fpr_list.append(fpr)
+
+    return fpr_list, tpr_list, thresholds
+
+
+def auc_roc(y_true, y_scores):
+    fpr_list, tpr_list, _ = roc_curve(y_true, y_scores)
+
+    pairs = sorted(zip(fpr_list, tpr_list))
+    fpr_sorted = [p[0] for p in pairs]
+    tpr_sorted = [p[1] for p in pairs]
+
+    area = 0.0
+    for i in range(1, len(fpr_sorted)):
+        width = fpr_sorted[i] - fpr_sorted[i - 1]
+        height = (tpr_sorted[i] + tpr_sorted[i - 1]) / 2
+        area += width * height
+
+    return area">Copy</button><code><span class="syn-keyword">def</span> confusion_matrix(y_true, y_pred):
+    tp = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> yt, yp <span class="syn-keyword">in</span> zip(y_true, y_pred) <span class="syn-keyword">if</span> yt == <span class="syn-number">1</span> <span class="syn-keyword">and</span> yp == <span class="syn-number">1</span>)
+    tn = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> yt, yp <span class="syn-keyword">in</span> zip(y_true, y_pred) <span class="syn-keyword">if</span> yt == <span class="syn-number">0</span> <span class="syn-keyword">and</span> yp == <span class="syn-number">0</span>)
+    fp = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> yt, yp <span class="syn-keyword">in</span> zip(y_true, y_pred) <span class="syn-keyword">if</span> yt == <span class="syn-number">0</span> <span class="syn-keyword">and</span> yp == <span class="syn-number">1</span>)
+    fn = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> yt, yp <span class="syn-keyword">in</span> zip(y_true, y_pred) <span class="syn-keyword">if</span> yt == <span class="syn-number">1</span> <span class="syn-keyword">and</span> yp == <span class="syn-number">0</span>)
+    <span class="syn-keyword">return</span> tp, tn, fp, fn
+
+
+<span class="syn-keyword">def</span> accuracy(y_true, y_pred):
+    tp, tn, fp, fn = confusion_matrix(y_true, y_pred)
+    total = tp + tn + fp + fn
+    <span class="syn-keyword">return</span> (tp + tn) / total <span class="syn-keyword">if</span> total &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+
+
+<span class="syn-keyword">def</span> precision(y_true, y_pred):
+    tp, tn, fp, fn = confusion_matrix(y_true, y_pred)
+    <span class="syn-keyword">return</span> tp / (tp + fp) <span class="syn-keyword">if</span> (tp + fp) &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+
+
+<span class="syn-keyword">def</span> recall(y_true, y_pred):
+    tp, tn, fp, fn = confusion_matrix(y_true, y_pred)
+    <span class="syn-keyword">return</span> tp / (tp + fn) <span class="syn-keyword">if</span> (tp + fn) &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+
+
+<span class="syn-keyword">def</span> f1_score(y_true, y_pred):
+    p = precision(y_true, y_pred)
+    r = recall(y_true, y_pred)
+    <span class="syn-keyword">return</span> <span class="syn-number">2</span> * p * r / (p + r) <span class="syn-keyword">if</span> (p + r) &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+
+
+<span class="syn-keyword">def</span> roc_curve(y_true, y_scores):
+    thresholds = sorted(set(y_scores), reverse=<span class="syn-keyword">True</span>)
+    tpr_list = []
+    fpr_list = []
+
+    total_positives = sum(y_true)
+    total_negatives = len(y_true) - total_positives
+
+    <span class="syn-keyword">for</span> threshold <span class="syn-keyword">in</span> thresholds:
+        y_pred = [<span class="syn-number">1</span> <span class="syn-keyword">if</span> s &gt;= threshold <span class="syn-keyword">else</span> <span class="syn-number">0</span> <span class="syn-keyword">for</span> s <span class="syn-keyword">in</span> y_scores]
+        tp = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> yt, yp <span class="syn-keyword">in</span> zip(y_true, y_pred) <span class="syn-keyword">if</span> yt == <span class="syn-number">1</span> <span class="syn-keyword">and</span> yp == <span class="syn-number">1</span>)
+        fp = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> yt, yp <span class="syn-keyword">in</span> zip(y_true, y_pred) <span class="syn-keyword">if</span> yt == <span class="syn-number">0</span> <span class="syn-keyword">and</span> yp == <span class="syn-number">1</span>)
+
+        tpr = tp / total_positives <span class="syn-keyword">if</span> total_positives &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+        fpr = fp / total_negatives <span class="syn-keyword">if</span> total_negatives &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+
+        tpr_list.append(tpr)
+        fpr_list.append(fpr)
+
+    <span class="syn-keyword">return</span> fpr_list, tpr_list, thresholds
+
+
+<span class="syn-keyword">def</span> auc_roc(y_true, y_scores):
+    fpr_list, tpr_list, _ = roc_curve(y_true, y_scores)
+
+    pairs = sorted(zip(fpr_list, tpr_list))
+    fpr_sorted = [p[<span class="syn-number">0</span>] <span class="syn-keyword">for</span> p <span class="syn-keyword">in</span> pairs]
+    tpr_sorted = [p[<span class="syn-number">1</span>] <span class="syn-keyword">for</span> p <span class="syn-keyword">in</span> pairs]
+
+    area = <span class="syn-number">0.0</span>
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-number">1</span>, len(fpr_sorted)):
+        width = fpr_sorted[i] - fpr_sorted[i - <span class="syn-number">1</span>]
+        height = (tpr_sorted[i] + tpr_sorted[i - <span class="syn-number">1</span>]) / <span class="syn-number">2</span>
+        area += width * height
+
+    <span class="syn-keyword">return</span> area</code></pre><h3 id="step-4-regression-metrics">ステップ4: 回帰の評価指標</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def mse(y_true, y_pred):
+    n = len(y_true)
+    return sum((yt - yp) ** 2 for yt, yp in zip(y_true, y_pred)) / n
+
+
+def rmse(y_true, y_pred):
+    return math.sqrt(mse(y_true, y_pred))
+
+
+def mae(y_true, y_pred):
+    n = len(y_true)
+    return sum(abs(yt - yp) for yt, yp in zip(y_true, y_pred)) / n
+
+
+def r_squared(y_true, y_pred):
+    mean_y = sum(y_true) / len(y_true)
+    ss_res = sum((yt - yp) ** 2 for yt, yp in zip(y_true, y_pred))
+    ss_tot = sum((yt - mean_y) ** 2 for yt in y_true)
+    if ss_tot == 0:
+        return 0.0
+    return 1.0 - ss_res / ss_tot">Copy</button><code><span class="syn-keyword">def</span> mse(y_true, y_pred):
+    n = len(y_true)
+    <span class="syn-keyword">return</span> sum((yt - yp) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> yt, yp <span class="syn-keyword">in</span> zip(y_true, y_pred)) / n
+
+
+<span class="syn-keyword">def</span> rmse(y_true, y_pred):
+    <span class="syn-keyword">return</span> math.sqrt(mse(y_true, y_pred))
+
+
+<span class="syn-keyword">def</span> mae(y_true, y_pred):
+    n = len(y_true)
+    <span class="syn-keyword">return</span> sum(abs(yt - yp) <span class="syn-keyword">for</span> yt, yp <span class="syn-keyword">in</span> zip(y_true, y_pred)) / n
+
+
+<span class="syn-keyword">def</span> r_squared(y_true, y_pred):
+    mean_y = sum(y_true) / len(y_true)
+    ss_res = sum((yt - yp) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> yt, yp <span class="syn-keyword">in</span> zip(y_true, y_pred))
+    ss_tot = sum((yt - mean_y) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> yt <span class="syn-keyword">in</span> y_true)
+    <span class="syn-keyword">if</span> ss_tot == <span class="syn-number">0</span>:
+        <span class="syn-keyword">return</span> <span class="syn-number">0.0</span>
+    <span class="syn-keyword">return</span> <span class="syn-number">1.0</span> - ss_res / ss_tot</code></pre><h3 id="step-5-learning-curves">ステップ5：学習曲線</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def learning_curve(X, y, model_fn, metric_fn, train_sizes=None, val_ratio=0.2, seed=42):
+    random.seed(seed)
+    n = len(X)
+    indices = list(range(n))
+    random.shuffle(indices)
+
+    val_size = int(n * val_ratio)
+    val_idx = indices[:val_size]
+    pool_idx = indices[val_size:]
+
+    X_val = [X[i] for i in val_idx]
+    y_val = [y[i] for i in val_idx]
+
+    if train_sizes is None:
+        train_sizes = [int(len(pool_idx) * r) for r in [0.1, 0.2, 0.4, 0.6, 0.8, 1.0]]
+
+    train_scores = []
+    val_scores = []
+
+    for size in train_sizes:
+        subset = pool_idx[:size]
+        X_train = [X[i] for i in subset]
+        y_train = [y[i] for i in subset]
+
+        model = model_fn()
+        model.fit(X_train, y_train)
+
+        train_pred = [model.predict(x) for x in X_train]
+        val_pred = [model.predict(x) for x in X_val]
+
+        train_scores.append(metric_fn(y_train, train_pred))
+        val_scores.append(metric_fn(y_val, val_pred))
+
+    return train_sizes, train_scores, val_scores">Copy</button><code><span class="syn-keyword">def</span> learning_curve(X, y, model_fn, metric_fn, train_sizes=<span class="syn-keyword">None</span>, val_ratio=<span class="syn-number">0.2</span>, seed=<span class="syn-number">42</span>):
+    random.seed(seed)
+    n = len(X)
+    indices = list(range(n))
+    random.shuffle(indices)
+
+    val_size = int(n * val_ratio)
+    val_idx = indices[:val_size]
+    pool_idx = indices[val_size:]
+
+    X_val = [X[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> val_idx]
+    y_val = [y[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> val_idx]
+
+    <span class="syn-keyword">if</span> train_sizes <span class="syn-keyword">is</span> <span class="syn-keyword">None</span>:
+        train_sizes = [int(len(pool_idx) * r) <span class="syn-keyword">for</span> r <span class="syn-keyword">in</span> [<span class="syn-number">0.1</span>, <span class="syn-number">0.2</span>, <span class="syn-number">0.4</span>, <span class="syn-number">0.6</span>, <span class="syn-number">0.8</span>, <span class="syn-number">1.0</span>]]
+
+    train_scores = []
+    val_scores = []
+
+    <span class="syn-keyword">for</span> size <span class="syn-keyword">in</span> train_sizes:
+        subset = pool_idx[:size]
+        X_train = [X[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> subset]
+        y_train = [y[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> subset]
+
+        model = model_fn()
+        model.fit(X_train, y_train)
+
+        train_pred = [model.predict(x) <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> X_train]
+        val_pred = [model.predict(x) <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> X_val]
+
+        train_scores.append(metric_fn(y_train, train_pred))
+        val_scores.append(metric_fn(y_val, val_pred))
+
+    <span class="syn-keyword">return</span> train_sizes, train_scores, val_scores</code></pre><h3 id="step-6-a-simple-classifier-for-testing-plus-the-full-demo">ステップ6：テスト用の単純な分類器とフルデモ</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="class SimpleLogistic:
+    def __init__(self, lr=0.1, epochs=100):
+        self.lr = lr
+        self.epochs = epochs
+        self.weights = None
+        self.bias = 0.0
+
+    def sigmoid(self, z):
+        z = max(-500, min(500, z))
+        return 1.0 / (1.0 + math.exp(-z))
+
+    def fit(self, X, y):
+        n_features = len(X[0])
+        self.weights = [0.0] * n_features
+        self.bias = 0.0
+
+        for _ in range(self.epochs):
+            for xi, yi in zip(X, y):
+                z = sum(w * x for w, x in zip(self.weights, xi)) + self.bias
+                pred = self.sigmoid(z)
+                error = yi - pred
+                for j in range(n_features):
+                    self.weights[j] += self.lr * error * xi[j]
+                self.bias += self.lr * error
+
+    def predict_proba(self, x):
+        z = sum(w * xi for w, xi in zip(self.weights, x)) + self.bias
+        return self.sigmoid(z)
+
+    def predict(self, x):
+        return 1 if self.predict_proba(x) &gt;= 0.5 else 0
+
+
+class SimpleLinearRegression:
+    def __init__(self, lr=0.001, epochs=200):
+        self.lr = lr
+        self.epochs = epochs
+        self.weights = None
+        self.bias = 0.0
+
+    def fit(self, X, y):
+        n_features = len(X[0])
+        self.weights = [0.0] * n_features
+        self.bias = 0.0
+        n = len(X)
+
+        for _ in range(self.epochs):
+            for xi, yi in zip(X, y):
+                pred = sum(w * x for w, x in zip(self.weights, xi)) + self.bias
+                error = yi - pred
+                for j in range(n_features):
+                    self.weights[j] += self.lr * error * xi[j] / n
+                self.bias += self.lr * error / n
+
+    def predict(self, x):
+        return sum(w * xi for w, xi in zip(self.weights, x)) + self.bias
+
+
+def standardize(values):
+    n = len(values)
+    mean = sum(values) / n
+    var = sum((v - mean) ** 2 for v in values) / n
+    std = math.sqrt(var) if var &gt; 0 else 1.0
+    return [(v - mean) / std for v in values], mean, std
+
+
+def make_classification_data(n=300, seed=42):
+    random.seed(seed)
+    X = []
+    y = []
+    for _ in range(n):
+        x1 = random.gauss(0, 1)
+        x2 = random.gauss(0, 1)
+        label = 1 if (x1 + x2 + random.gauss(0, 0.5)) &gt; 0 else 0
+        X.append([x1, x2])
+        y.append(label)
+    return X, y
+
+
+def make_regression_data(n=200, seed=42):
+    random.seed(seed)
+    X = []
+    y = []
+    for _ in range(n):
+        x1 = random.uniform(0, 10)
+        x2 = random.uniform(0, 5)
+        target = 3 * x1 + 2 * x2 + random.gauss(0, 2)
+        X.append([x1, x2])
+        y.append(target)
+    return X, y
+
+
+def make_imbalanced_data(n=300, minority_ratio=0.05, seed=42):
+    random.seed(seed)
+    X = []
+    y = []
+    for _ in range(n):
+        if random.random() &lt; minority_ratio:
+            x1 = random.gauss(3, 0.5)
+            x2 = random.gauss(3, 0.5)
+            label = 1
+        else:
+            x1 = random.gauss(0, 1)
+            x2 = random.gauss(0, 1)
+            label = 0
+        X.append([x1, x2])
+        y.append(label)
+    return X, y
+
+
+if __name__ == &quot;__main__&quot;:
+    X_clf, y_clf = make_classification_data(300)
+
+    print(&quot;=== Train/Validation/Test Split ===&quot;)
+    X_train, y_train, X_val, y_val, X_test, y_test = train_val_test_split(X_clf, y_clf)
+    print(f&quot;  Train: {len(X_train)}, Val: {len(X_val)}, Test: {len(X_test)}&quot;)
+    print(f&quot;  Train class distribution: {sum(y_train)}/{len(y_train)} positive&quot;)
+    print(f&quot;  Val class distribution: {sum(y_val)}/{len(y_val)} positive&quot;)
+
+    model = SimpleLogistic(lr=0.1, epochs=200)
+    model.fit(X_train, y_train)
+
+    print(&quot;\n=== Classification Metrics ===&quot;)
+    y_pred = [model.predict(x) for x in X_test]
+    tp, tn, fp, fn = confusion_matrix(y_test, y_pred)
+    print(f&quot;  Confusion matrix: TP={tp}, TN={tn}, FP={fp}, FN={fn}&quot;)
+    print(f&quot;  Accuracy:  {accuracy(y_test, y_pred):.4f}&quot;)
+    print(f&quot;  Precision: {precision(y_test, y_pred):.4f}&quot;)
+    print(f&quot;  Recall:    {recall(y_test, y_pred):.4f}&quot;)
+    print(f&quot;  F1 Score:  {f1_score(y_test, y_pred):.4f}&quot;)
+
+    y_scores = [model.predict_proba(x) for x in X_test]
+    auc = auc_roc(y_test, y_scores)
+    print(f&quot;  AUC-ROC:   {auc:.4f}&quot;)
+
+    print(&quot;\n=== K-Fold Cross-Validation (K=5) ===&quot;)
+    cv_scores = cross_validate(
+        X_clf, y_clf,
+        model_fn=lambda: SimpleLogistic(lr=0.1, epochs=200),
+        k=5,
+        metric_fn=accuracy,
+    )
+    mean_cv = sum(cv_scores) / len(cv_scores)
+    std_cv = math.sqrt(sum((s - mean_cv) ** 2 for s in cv_scores) / len(cv_scores))
+    print(f&quot;  Fold scores: {[round(s, 4) for s in cv_scores]}&quot;)
+    print(f&quot;  Mean: {mean_cv:.4f} (+/- {std_cv:.4f})&quot;)
+
+    print(&quot;\n=== Stratified K-Fold Cross-Validation (K=5) ===&quot;)
+    strat_scores = cross_validate(
+        X_clf, y_clf,
+        model_fn=lambda: SimpleLogistic(lr=0.1, epochs=200),
+        k=5,
+        metric_fn=accuracy,
+        stratified=True,
+    )
+    strat_mean = sum(strat_scores) / len(strat_scores)
+    strat_std = math.sqrt(sum((s - strat_mean) ** 2 for s in strat_scores) / len(strat_scores))
+    print(f&quot;  Fold scores: {[round(s, 4) for s in strat_scores]}&quot;)
+    print(f&quot;  Mean: {strat_mean:.4f} (+/- {strat_std:.4f})&quot;)
+
+    print(&quot;\n=== Imbalanced Data: Why Accuracy Lies ===&quot;)
+    X_imb, y_imb = make_imbalanced_data(300, minority_ratio=0.05)
+    positives = sum(y_imb)
+    print(f&quot;  Class distribution: {positives} positive, {len(y_imb) - positives} negative ({positives/len(y_imb)*100:.1f}% positive)&quot;)
+
+    always_negative = [0] * len(y_imb)
+    print(f&quot;  Always-negative baseline:&quot;)
+    print(f&quot;    Accuracy:  {accuracy(y_imb, always_negative):.4f}&quot;)
+    print(f&quot;    Precision: {precision(y_imb, always_negative):.4f}&quot;)
+    print(f&quot;    Recall:    {recall(y_imb, always_negative):.4f}&quot;)
+    print(f&quot;    F1 Score:  {f1_score(y_imb, always_negative):.4f}&quot;)
+
+    X_tr_i, y_tr_i, X_v_i, y_v_i, X_te_i, y_te_i = train_val_test_split(X_imb, y_imb)
+    model_imb = SimpleLogistic(lr=0.5, epochs=500)
+    model_imb.fit(X_tr_i, y_tr_i)
+    y_pred_imb = [model_imb.predict(x) for x in X_te_i]
+    print(f&quot;\n  Trained model on imbalanced data:&quot;)
+    print(f&quot;    Accuracy:  {accuracy(y_te_i, y_pred_imb):.4f}&quot;)
+    print(f&quot;    Precision: {precision(y_te_i, y_pred_imb):.4f}&quot;)
+    print(f&quot;    Recall:    {recall(y_te_i, y_pred_imb):.4f}&quot;)
+    print(f&quot;    F1 Score:  {f1_score(y_te_i, y_pred_imb):.4f}&quot;)
+
+    print(&quot;\n=== Regression Metrics ===&quot;)
+    X_reg, y_reg = make_regression_data(200)
+
+    col0 = [x[0] for x in X_reg]
+    col1 = [x[1] for x in X_reg]
+    col0_s, m0, s0 = standardize(col0)
+    col1_s, m1, s1 = standardize(col1)
+    X_reg_scaled = [[col0_s[i], col1_s[i]] for i in range(len(X_reg))]
+
+    X_tr_r, y_tr_r, X_v_r, y_v_r, X_te_r, y_te_r = train_val_test_split(X_reg_scaled, y_reg)
+    reg_model = SimpleLinearRegression(lr=0.01, epochs=500)
+    reg_model.fit(X_tr_r, y_tr_r)
+    y_pred_r = [reg_model.predict(x) for x in X_te_r]
+
+    print(f&quot;  MSE:       {mse(y_te_r, y_pred_r):.4f}&quot;)
+    print(f&quot;  RMSE:      {rmse(y_te_r, y_pred_r):.4f}&quot;)
+    print(f&quot;  MAE:       {mae(y_te_r, y_pred_r):.4f}&quot;)
+    print(f&quot;  R-squared: {r_squared(y_te_r, y_pred_r):.4f}&quot;)
+
+    mean_baseline = [sum(y_tr_r) / len(y_tr_r)] * len(y_te_r)
+    print(f&quot;\n  Mean baseline:&quot;)
+    print(f&quot;    MSE:       {mse(y_te_r, mean_baseline):.4f}&quot;)
+    print(f&quot;    R-squared: {r_squared(y_te_r, mean_baseline):.4f}&quot;)
+
+    print(&quot;\n=== Learning Curve ===&quot;)
+    sizes, train_sc, val_sc = learning_curve(
+        X_clf, y_clf,
+        model_fn=lambda: SimpleLogistic(lr=0.1, epochs=200),
+        metric_fn=accuracy,
+    )
+    print(f&quot;  {'Size':&gt;6} {'Train':&gt;8} {'Val':&gt;8}&quot;)
+    for s, tr, va in zip(sizes, train_sc, val_sc):
+        print(f&quot;  {s:&gt;6} {tr:&gt;8.4f} {va:&gt;8.4f}&quot;)
+
+    print(&quot;\n=== Statistical Model Comparison ===&quot;)
+    model_a_scores = cross_validate(
+        X_clf, y_clf,
+        model_fn=lambda: SimpleLogistic(lr=0.1, epochs=100),
+        k=5, metric_fn=accuracy,
+    )
+    model_b_scores = cross_validate(
+        X_clf, y_clf,
+        model_fn=lambda: SimpleLogistic(lr=0.1, epochs=500),
+        k=5, metric_fn=accuracy,
+    )
+    diffs = [a - b for a, b in zip(model_a_scores, model_b_scores)]
+    mean_diff = sum(diffs) / len(diffs)
+    std_diff = math.sqrt(sum((d - mean_diff) ** 2 for d in diffs) / len(diffs))
+    t_stat = mean_diff / (std_diff / math.sqrt(len(diffs))) if std_diff &gt; 0 else 0.0
+    print(f&quot;  Model A (100 epochs) mean: {sum(model_a_scores)/len(model_a_scores):.4f}&quot;)
+    print(f&quot;  Model B (500 epochs) mean: {sum(model_b_scores)/len(model_b_scores):.4f}&quot;)
+    print(f&quot;  Mean difference: {mean_diff:.4f}&quot;)
+    print(f&quot;  Paired t-statistic: {t_stat:.4f}&quot;)
+    print(f&quot;  (|t| &gt; 2.78 for significance at p&lt;0.05 with df=4)&quot;)">Copy</button><code><span class="syn-keyword">class</span> SimpleLogistic:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, lr=<span class="syn-number">0.1</span>, epochs=<span class="syn-number">100</span>):
+        <span class="syn-keyword">self</span>.lr = lr
+        <span class="syn-keyword">self</span>.epochs = epochs
+        <span class="syn-keyword">self</span>.weights = <span class="syn-keyword">None</span>
+        <span class="syn-keyword">self</span>.bias = <span class="syn-number">0.0</span>
+
+    <span class="syn-keyword">def</span> sigmoid(<span class="syn-keyword">self</span>, z):
+        z = max(-<span class="syn-number">500</span>, min(<span class="syn-number">500</span>, z))
+        <span class="syn-keyword">return</span> <span class="syn-number">1.0</span> / (<span class="syn-number">1.0</span> + math.exp(-z))
+
+    <span class="syn-keyword">def</span> fit(<span class="syn-keyword">self</span>, X, y):
+        n_features = len(X[<span class="syn-number">0</span>])
+        <span class="syn-keyword">self</span>.weights = [<span class="syn-number">0.0</span>] * n_features
+        <span class="syn-keyword">self</span>.bias = <span class="syn-number">0.0</span>
+
+        <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.epochs):
+            <span class="syn-keyword">for</span> xi, yi <span class="syn-keyword">in</span> zip(X, y):
+                z = sum(w * x <span class="syn-keyword">for</span> w, x <span class="syn-keyword">in</span> zip(<span class="syn-keyword">self</span>.weights, xi)) + <span class="syn-keyword">self</span>.bias
+                pred = <span class="syn-keyword">self</span>.sigmoid(z)
+                error = yi - pred
+                <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(n_features):
+                    <span class="syn-keyword">self</span>.weights[j] += <span class="syn-keyword">self</span>.lr * error * xi[j]
+                <span class="syn-keyword">self</span>.bias += <span class="syn-keyword">self</span>.lr * error
+
+    <span class="syn-keyword">def</span> predict_proba(<span class="syn-keyword">self</span>, x):
+        z = sum(w * xi <span class="syn-keyword">for</span> w, xi <span class="syn-keyword">in</span> zip(<span class="syn-keyword">self</span>.weights, x)) + <span class="syn-keyword">self</span>.bias
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.sigmoid(z)
+
+    <span class="syn-keyword">def</span> predict(<span class="syn-keyword">self</span>, x):
+        <span class="syn-keyword">return</span> <span class="syn-number">1</span> <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.predict_proba(x) &gt;= <span class="syn-number">0.5</span> <span class="syn-keyword">else</span> <span class="syn-number">0</span>
+
+
+<span class="syn-keyword">class</span> SimpleLinearRegression:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, lr=<span class="syn-number">0.001</span>, epochs=<span class="syn-number">200</span>):
+        <span class="syn-keyword">self</span>.lr = lr
+        <span class="syn-keyword">self</span>.epochs = epochs
+        <span class="syn-keyword">self</span>.weights = <span class="syn-keyword">None</span>
+        <span class="syn-keyword">self</span>.bias = <span class="syn-number">0.0</span>
+
+    <span class="syn-keyword">def</span> fit(<span class="syn-keyword">self</span>, X, y):
+        n_features = len(X[<span class="syn-number">0</span>])
+        <span class="syn-keyword">self</span>.weights = [<span class="syn-number">0.0</span>] * n_features
+        <span class="syn-keyword">self</span>.bias = <span class="syn-number">0.0</span>
+        n = len(X)
+
+        <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.epochs):
+            <span class="syn-keyword">for</span> xi, yi <span class="syn-keyword">in</span> zip(X, y):
+                pred = sum(w * x <span class="syn-keyword">for</span> w, x <span class="syn-keyword">in</span> zip(<span class="syn-keyword">self</span>.weights, xi)) + <span class="syn-keyword">self</span>.bias
+                error = yi - pred
+                <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(n_features):
+                    <span class="syn-keyword">self</span>.weights[j] += <span class="syn-keyword">self</span>.lr * error * xi[j] / n
+                <span class="syn-keyword">self</span>.bias += <span class="syn-keyword">self</span>.lr * error / n
+
+    <span class="syn-keyword">def</span> predict(<span class="syn-keyword">self</span>, x):
+        <span class="syn-keyword">return</span> sum(w * xi <span class="syn-keyword">for</span> w, xi <span class="syn-keyword">in</span> zip(<span class="syn-keyword">self</span>.weights, x)) + <span class="syn-keyword">self</span>.bias
+
+
+<span class="syn-keyword">def</span> standardize(values):
+    n = len(values)
+    mean = sum(values) / n
+    var = sum((v - mean) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> values) / n
+    std = math.sqrt(var) <span class="syn-keyword">if</span> var &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">1.0</span>
+    <span class="syn-keyword">return</span> [(v - mean) / std <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> values], mean, std
+
+
+<span class="syn-keyword">def</span> make_classification_data(n=<span class="syn-number">300</span>, seed=<span class="syn-number">42</span>):
+    random.seed(seed)
+    X = []
+    y = []
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n):
+        x1 = random.gauss(<span class="syn-number">0</span>, <span class="syn-number">1</span>)
+        x2 = random.gauss(<span class="syn-number">0</span>, <span class="syn-number">1</span>)
+        label = <span class="syn-number">1</span> <span class="syn-keyword">if</span> (x1 + x2 + random.gauss(<span class="syn-number">0</span>, <span class="syn-number">0.5</span>)) &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0</span>
+        X.append([x1, x2])
+        y.append(label)
+    <span class="syn-keyword">return</span> X, y
+
+
+<span class="syn-keyword">def</span> make_regression_data(n=<span class="syn-number">200</span>, seed=<span class="syn-number">42</span>):
+    random.seed(seed)
+    X = []
+    y = []
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n):
+        x1 = random.uniform(<span class="syn-number">0</span>, <span class="syn-number">10</span>)
+        x2 = random.uniform(<span class="syn-number">0</span>, <span class="syn-number">5</span>)
+        target = <span class="syn-number">3</span> * x1 + <span class="syn-number">2</span> * x2 + random.gauss(<span class="syn-number">0</span>, <span class="syn-number">2</span>)
+        X.append([x1, x2])
+        y.append(target)
+    <span class="syn-keyword">return</span> X, y
+
+
+<span class="syn-keyword">def</span> make_imbalanced_data(n=<span class="syn-number">300</span>, minority_ratio=<span class="syn-number">0.05</span>, seed=<span class="syn-number">42</span>):
+    random.seed(seed)
+    X = []
+    y = []
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n):
+        <span class="syn-keyword">if</span> random.random() &lt; minority_ratio:
+            x1 = random.gauss(<span class="syn-number">3</span>, <span class="syn-number">0.5</span>)
+            x2 = random.gauss(<span class="syn-number">3</span>, <span class="syn-number">0.5</span>)
+            label = <span class="syn-number">1</span>
+        <span class="syn-keyword">else</span>:
+            x1 = random.gauss(<span class="syn-number">0</span>, <span class="syn-number">1</span>)
+            x2 = random.gauss(<span class="syn-number">0</span>, <span class="syn-number">1</span>)
+            label = <span class="syn-number">0</span>
+        X.append([x1, x2])
+        y.append(label)
+    <span class="syn-keyword">return</span> X, y
+
+
+<span class="syn-keyword">if</span> __name__ == <span class="syn-string">"__main__"</span>:
+    X_clf, y_clf = make_classification_data(<span class="syn-number">300</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"=== Train/Validation/Test Split ==="</span>)
+    X_train, y_train, X_val, y_val, X_test, y_test = train_val_test_split(X_clf, y_clf)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Train: {len(X_train)}, Val: {len(X_val)}, Test: {len(X_test)}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Train class distribution: {sum(y_train)}/{len(y_train)} positive"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Val class distribution: {sum(y_val)}/{len(y_val)} positive"</span>)
+
+    model = SimpleLogistic(lr=<span class="syn-number">0.1</span>, epochs=<span class="syn-number">200</span>)
+    model.fit(X_train, y_train)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n=== Classification Metrics ==="</span>)
+    y_pred = [model.predict(x) <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> X_test]
+    tp, tn, fp, fn = confusion_matrix(y_test, y_pred)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Confusion matrix: TP={tp}, TN={tn}, FP={fp}, FN={fn}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Accuracy:  {accuracy(y_test, y_pred):.4f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Precision: {precision(y_test, y_pred):.4f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Recall:    {recall(y_test, y_pred):.4f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  F1 Score:  {f1_score(y_test, y_pred):.4f}"</span>)
+
+    y_scores = [model.predict_proba(x) <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> X_test]
+    auc = auc_roc(y_test, y_scores)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  AUC-ROC:   {auc:.4f}"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n=== K-Fold Cross-Validation (K=5) ==="</span>)
+    cv_scores = cross_validate(
+        X_clf, y_clf,
+        model_fn=<span class="syn-keyword">lambda</span>: SimpleLogistic(lr=<span class="syn-number">0.1</span>, epochs=<span class="syn-number">200</span>),
+        k=<span class="syn-number">5</span>,
+        metric_fn=accuracy,
+    )
+    mean_cv = sum(cv_scores) / len(cv_scores)
+    std_cv = math.sqrt(sum((s - mean_cv) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> s <span class="syn-keyword">in</span> cv_scores) / len(cv_scores))
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Fold scores: {[round(s, 4) for s in cv_scores]}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Mean: {mean_cv:.4f} (+/- {std_cv:.4f})"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n=== Stratified K-Fold Cross-Validation (K=5) ==="</span>)
+    strat_scores = cross_validate(
+        X_clf, y_clf,
+        model_fn=<span class="syn-keyword">lambda</span>: SimpleLogistic(lr=<span class="syn-number">0.1</span>, epochs=<span class="syn-number">200</span>),
+        k=<span class="syn-number">5</span>,
+        metric_fn=accuracy,
+        stratified=<span class="syn-keyword">True</span>,
+    )
+    strat_mean = sum(strat_scores) / len(strat_scores)
+    strat_std = math.sqrt(sum((s - strat_mean) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> s <span class="syn-keyword">in</span> strat_scores) / len(strat_scores))
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Fold scores: {[round(s, 4) for s in strat_scores]}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Mean: {strat_mean:.4f} (+/- {strat_std:.4f})"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n=== Imbalanced Data: Why Accuracy Lies ==="</span>)
+    X_imb, y_imb = make_imbalanced_data(<span class="syn-number">300</span>, minority_ratio=<span class="syn-number">0.05</span>)
+    positives = sum(y_imb)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Class distribution: {positives} positive, {len(y_imb) - positives} negative ({positives/len(y_imb)*100:.1f}% positive)"</span>)
+
+    always_negative = [<span class="syn-number">0</span>] * len(y_imb)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Always-negative baseline:"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"    Accuracy:  {accuracy(y_imb, always_negative):.4f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"    Precision: {precision(y_imb, always_negative):.4f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"    Recall:    {recall(y_imb, always_negative):.4f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"    F1 Score:  {f1_score(y_imb, always_negative):.4f}"</span>)
+
+    X_tr_i, y_tr_i, X_v_i, y_v_i, X_te_i, y_te_i = train_val_test_split(X_imb, y_imb)
+    model_imb = SimpleLogistic(lr=<span class="syn-number">0.5</span>, epochs=<span class="syn-number">500</span>)
+    model_imb.fit(X_tr_i, y_tr_i)
+    y_pred_imb = [model_imb.predict(x) <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> X_te_i]
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n  Trained model on imbalanced data:"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"    Accuracy:  {accuracy(y_te_i, y_pred_imb):.4f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"    Precision: {precision(y_te_i, y_pred_imb):.4f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"    Recall:    {recall(y_te_i, y_pred_imb):.4f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"    F1 Score:  {f1_score(y_te_i, y_pred_imb):.4f}"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n=== Regression Metrics ==="</span>)
+    X_reg, y_reg = make_regression_data(<span class="syn-number">200</span>)
+
+    col0 = [x[<span class="syn-number">0</span>] <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> X_reg]
+    col1 = [x[<span class="syn-number">1</span>] <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> X_reg]
+    col0_s, m0, s0 = standardize(col0)
+    col1_s, m1, s1 = standardize(col1)
+    X_reg_scaled = [[col0_s[i], col1_s[i]] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(X_reg))]
+
+    X_tr_r, y_tr_r, X_v_r, y_v_r, X_te_r, y_te_r = train_val_test_split(X_reg_scaled, y_reg)
+    reg_model = SimpleLinearRegression(lr=<span class="syn-number">0.01</span>, epochs=<span class="syn-number">500</span>)
+    reg_model.fit(X_tr_r, y_tr_r)
+    y_pred_r = [reg_model.predict(x) <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> X_te_r]
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  MSE:       {mse(y_te_r, y_pred_r):.4f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  RMSE:      {rmse(y_te_r, y_pred_r):.4f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  MAE:       {mae(y_te_r, y_pred_r):.4f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  R-squared: {r_squared(y_te_r, y_pred_r):.4f}"</span>)
+
+    mean_baseline = [sum(y_tr_r) / len(y_tr_r)] * len(y_te_r)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n  Mean baseline:"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"    MSE:       {mse(y_te_r, mean_baseline):.4f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"    R-squared: {r_squared(y_te_r, mean_baseline):.4f}"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n=== Learning Curve ==="</span>)
+    sizes, train_sc, val_sc = learning_curve(
+        X_clf, y_clf,
+        model_fn=<span class="syn-keyword">lambda</span>: SimpleLogistic(lr=<span class="syn-number">0.1</span>, epochs=<span class="syn-number">200</span>),
+        metric_fn=accuracy,
+    )
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {'Size':&gt;6} {'Train':&gt;8} {'Val':&gt;8}"</span>)
+    <span class="syn-keyword">for</span> s, tr, va <span class="syn-keyword">in</span> zip(sizes, train_sc, val_sc):
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  {s:&gt;6} {tr:&gt;8.4f} {va:&gt;8.4f}"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n=== Statistical Model Comparison ==="</span>)
+    model_a_scores = cross_validate(
+        X_clf, y_clf,
+        model_fn=<span class="syn-keyword">lambda</span>: SimpleLogistic(lr=<span class="syn-number">0.1</span>, epochs=<span class="syn-number">100</span>),
+        k=<span class="syn-number">5</span>, metric_fn=accuracy,
+    )
+    model_b_scores = cross_validate(
+        X_clf, y_clf,
+        model_fn=<span class="syn-keyword">lambda</span>: SimpleLogistic(lr=<span class="syn-number">0.1</span>, epochs=<span class="syn-number">500</span>),
+        k=<span class="syn-number">5</span>, metric_fn=accuracy,
+    )
+    diffs = [a - b <span class="syn-keyword">for</span> a, b <span class="syn-keyword">in</span> zip(model_a_scores, model_b_scores)]
+    mean_diff = sum(diffs) / len(diffs)
+    std_diff = math.sqrt(sum((d - mean_diff) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> d <span class="syn-keyword">in</span> diffs) / len(diffs))
+    t_stat = mean_diff / (std_diff / math.sqrt(len(diffs))) <span class="syn-keyword">if</span> std_diff &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Model A (100 epochs) mean: {sum(model_a_scores)/len(model_a_scores):.4f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Model B (500 epochs) mean: {sum(model_b_scores)/len(model_b_scores):.4f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Mean difference: {mean_diff:.4f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Paired t-statistic: {t_stat:.4f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  (|t| &gt; 2.78 for significance at p&lt;0.05 with df=4)"</span>)</code></pre><h2 id="use-it" class=" section-use">It を使う</h2><p>scikit-learn を使う場合、評価はワークフローに組み込まれています:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from sklearn.model_selection import cross_val_score, StratifiedKFold, learning_curve
+from sklearn.metrics import (
+    accuracy_score, precision_score, recall_score, f1_score,
+    roc_auc_score, confusion_matrix, mean_squared_error, r2_score,
+)
+from sklearn.linear_model import LogisticRegression
+
+model = LogisticRegression()
+scores = cross_val_score(model, X, y, cv=StratifiedKFold(5), scoring="f1")'>Copy</button><code><span class="syn-keyword">from</span> sklearn.model_selection <span class="syn-keyword">import</span> cross_val_score, StratifiedKFold, learning_curve
+<span class="syn-keyword">from</span> sklearn.metrics <span class="syn-keyword">import</span> (
+    accuracy_score, precision_score, recall_score, f1_score,
+    roc_auc_score, confusion_matrix, mean_squared_error, r2_score,
+)
+<span class="syn-keyword">from</span> sklearn.linear_model <span class="syn-keyword">import</span> LogisticRegression
+
+model = LogisticRegression()
+scores = cross_val_score(model, X, y, cv=StratifiedKFold(<span class="syn-number">5</span>), scoring=<span class="syn-string">"f1"</span>)</code></pre><p>ゼロから書いたバージョンは、クロスバリデーションが何をするか（魔法なし、for ループとインデックス管理だけ）、各指標がどう計算されるか（TP/FP/TN/FN を数えるだけ）、なぜ層化が重要か（各フォールドでクラス比率を保つ）を正確に示す。ライブラリのバージョンは並列性、より多くのスコアリングオプション、パイプラインとの統合を追加する。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/skill-evaluation.md</code> - 分類モデルと回帰モデルの評価戦略を扱うスキル</li></ul><h2 id="exercises" class="">演習</h2><ol><li>精度再現率曲線を実装する：異なる閾値で精度対再現率をプロットする。平均精度（PR曲線下の計算）を求める。不均衡データセットでPR曲線をROC曲線と比較し、どちらがより情報量があるか説明する。</li><li>ネストされた交差検証ループを作成します。外側のループがモデル性能を評価し、内側のループがハイパーパラメータを調整します。検証データを評価に漏らさずに2つのモデルを公平に比較するために使用します。</li><li>モデル比較のための順列検定を実装する：ラベルをシャッフルし、再訓練し、性能を測る。これを 100 回繰り返して帰無分布を構築する。観測されたモデル性能について、この分布に対する p 値を計算する。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>過剰適合</td><td class="col-says">「訓練データの暗記」</td><td>モデルはトレーニングデータのノイズを捉え、トレーニングではよく性能を出しますが、未見のデータでは性能が低くなります</td></tr><tr><td>クロスバリデーション（Cross-validation）</td><td class="col-says">「異なるサブセットでのテスト」</td><td>検証に使うデータの部分を体系的にローテーションし、すべてのローテーションにわたって結果を平均する</td></tr><tr><td>精度</td><td class="col-says">「予測された陽性のうち正しい数」</td><td><span class="math-inline" data-math="inline">TP / (TP + FP)</span>: 陽性予測のうち実際に陽性である割合</td></tr><tr><td>再現率</td><td class="col-says">「実際に見つかった陽性の数」</td><td><span class="math-inline" data-math="inline">TP / (TP + FN)</span>: 実際の陽性のうち正しく識別された割合</td></tr><tr><td>AUC-ROC</td><td class="col-says">「モデルがクラスをどれだけ分離できるか」</td><td>真陽性率と偽陽性率の面積下積（全しきい値にわたって、0.5（ランダム）から1.0（完全）まで）</td></tr><tr><td>R-squared</td><td class="col-says">「説明できる分散の量」</td><td><span class="math-inline" data-math="inline">1 - (\text{sum of squared residuals} / \text{total sum of squares})</span>: モデルが捉えた目標分散の割合</td></tr><tr><td>データリーク</td><td class="col-says">「モデルが不正をした」</td><td>予測時には利用できない情報を学習時に使うことで、楽観的な評価につながる</td></tr><tr><td>学習曲線</td><td class="col-says">「データが増えると性能がどう変わるか」</td><td>訓練セットのサイズに対する訓練スコアと検証スコアのグラフ。未学習や過学習が明らかになります。</td></tr><tr><td>層化分割</td><td class="col-says">「クラス比率のバランスを保つ」</td><td>各サブセットが完全なデータセットと同じ割合で各クラスを含むようにデータを分割する</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://scikit-learn.org/stable/model_selection.html" target="_blank" rel="noopener">scikit-learn モデル選択ガイド</a> - クロスバリデーション、指標、ハイパーパラメータチューニングに関する包括的なリファレンス</li><li><a href="https://developers.google.com/machine-learning/crash-course/classification/precision-and-recall" target="_blank" rel="noopener">精度を超えて: 適合率と再現率（Google ML Crash Course）</a> - インタラクティブな例を伴うわかりやすい解説</li><li><a href="https://projecteuclid.org/journals/statistics-surveys/volume-4/issue-none/A-survey-of-cross-validation-procedures-for-model-selection/10.1214/09-SS054.full" target="_blank" rel="noopener">A Survey of Cross-Validation Procedures (Arlot &amp; Celisse, 2010)</a> - いつ、なぜさまざまな CV 戦略が機能するかを厳密に扱う</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜテストセットのパフォーマンスに基づいてハイパーパラメータを調整してはいけないのですか？</div><button type="button" class="quiz-opt">テストセットが信頼できる推定には小さすぎます</button><button type="button" class="quiz-opt">テスト結果に基づいてモデルを調整すると、実質的にテストセットでトレーニングすることになり、報告された性能は無意味になる</button><button type="button" class="quiz-opt">ハイパーパラメータは訓練後に変更できません</button><button type="button" class="quiz-opt">テストセットは常にトレーニングセットと異なる特徴を持ちます</button><div class="quiz-exp">テスト性能に基づいてモデルを調整するたびに、テスト情報がモデリングの判断に漏れる。テストセットは、偏りのない推定のために最後に一度だけ使用しなければならない。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">データセットは95%が負例、5%が正例です。モデルがすべてのサンプルで「negative」と予測します。その精度はどれですか。</div><button type="button" class="quiz-opt">0%</button><button type="button" class="quiz-opt">95%</button><button type="button" class="quiz-opt">50%</button><button type="button" class="quiz-opt">5%</button><div class="quiz-exp">精度 = 正しい予測 / 全体 = 950/1000 = 95%。これが、不均衡データで精度が誤解を招く理由を示します。役に立たないモデルでも非常に良く見えるからです。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">K=5のK分割交差検証では、各データ点は何回検証に使用されますか？</div><button type="button" class="quiz-opt">正確に一度</button><button type="button" class="quiz-opt">5回</button><button type="button" class="quiz-opt">乱数シードに依存します</button><button type="button" class="quiz-opt">決して — すべてのデータが訓練に使われる</button><div class="quiz-exp">K分割CVでは、データをK個の等しいフォールドに分割します。各フォールドは検証セットとしてちょうど1回使用され、残りのK-1個のフォールドは学習に使用されます。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">学習曲線はトレーニングスコア＝0.95、検証スコア＝0.60を示し、データを増やしても改善しない。何を試すべきか。</div><button type="button" class="quiz-opt">学習率を上げる</button><button type="button" class="quiz-opt">より単純なモデルを使うか、正則化を追加して分散を減らします（過学習）</button><button type="button" class="quiz-opt">モデルに訓練データを多く与えるために検証セットを削除する</button><button type="button" class="quiz-opt">学習データをより多く集める</button><div class="quiz-exp">トレーニング（高い）と検証（低い）のスコアの大きなギャップは高分散（過学習）である。対策は、より単純なモデル、より正則化、またはドロップアウトなどの技術である。ギャップが残る場合はデータを増やしてもよいとは限らない。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">AUC-ROC = 0.5（二値分類器）。これは何を示しますか？</div><button type="button" class="quiz-opt">モデルは2つのクラスを完全に分離します</button><button type="button" class="quiz-opt">モデルは正例を負例より上位にランク付けする点で、ランダム推測より良い性能を示しません</button><button type="button" class="quiz-opt">モデルの精度は 50% です</button><button type="button" class="quiz-opt">モデルの適合率と再現率は等しい</button><div class="quiz-exp">AUC-ROC = 0.5は、モデルの正例と負例のランキングがランダムより良くないことを意味します。AUC = 1.0は完全な分離です。この指標は閾値に依存しません。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/02-ml-fundamentals/08-feature-engineering/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">特徴エンジニアリングと選択</div></a><a class="pg-next" href="../../../phases/02-ml-fundamentals/10-bias-variance/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">バイアス・分散トレードオフ</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

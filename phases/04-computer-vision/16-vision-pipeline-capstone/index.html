@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>完全なビジョン基盤を構築する｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/16-vision-pipeline-capstone/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="完全なビジョン基盤を構築する｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/16-vision-pipeline-capstone/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="完全なビジョン基盤を構築する｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ04 コンピュータビジョン", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/"}, {"@type": "ListItem", "position": 3, "name": "完全なビジョン基盤を構築する", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/16-vision-pipeline-capstone/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "完全なビジョン基盤を構築する", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/16-vision-pipeline-capstone/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item active" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><div class="nav-lessons"><a href="../../../phases/04-computer-vision/01-image-fundamentals/index.html">01 画像の基礎 — ピクセル、チャンネル、色空間</a><a href="../../../phases/04-computer-vision/02-convolutions-from-scratch/index.html">02 畳み込みを自分で実装する</a><a href="../../../phases/04-computer-vision/03-cnns-lenet-to-resnet/index.html">03 CNN — LeNetからResNetまで</a><a href="../../../phases/04-computer-vision/04-image-classification/index.html">04 画像分類</a><a href="../../../phases/04-computer-vision/05-transfer-learning/index.html">05 転移学習とファインチューニング</a><a href="../../../phases/04-computer-vision/06-object-detection-yolo/index.html">06 Object Detection — YOLO from Scratch</a><a href="../../../phases/04-computer-vision/07-semantic-segmentation-unet/index.html">07 セマンティックセグメンテーション — U-Net</a><a href="../../../phases/04-computer-vision/08-instance-segmentation-mask-rcnn/index.html">08 インスタンスセグメンテーション — Mask R-CNN</a><a href="../../../phases/04-computer-vision/09-image-generation-gans/index.html">09 画像生成 — GAN（敵対的生成ネットワーク）</a><a href="../../../phases/04-computer-vision/10-image-generation-diffusion/index.html">10 画像生成 — 拡散モデル</a><a href="../../../phases/04-computer-vision/11-stable-diffusion/index.html">11 Stable Diffusion — アーキテクチャとファインチューニング</a><a href="../../../phases/04-computer-vision/12-video-understanding/index.html">12 ビデオ理解 — 時間的モデリング</a><a href="../../../phases/04-computer-vision/13-3d-vision-nerf/index.html">13 3D Vision — Point Clouds &amp; NeRFs</a><a href="../../../phases/04-computer-vision/14-vision-transformers/index.html">14 Vision Transformers（ViT）</a><a href="../../../phases/04-computer-vision/15-real-time-edge/index.html">15 リアルタイムビジョン — エッジデプロイ</a><a class="active" href="../../../phases/04-computer-vision/16-vision-pipeline-capstone/index.html">16 完全なビジョン基盤を構築する — キャプストーン</a><a href="../../../phases/04-computer-vision/17-self-supervised-vision/index.html">17 自己教師あり vision — SimCLR、DINO、MAE</a><a href="../../../phases/04-computer-vision/18-open-vocab-clip/index.html">18 オープンボキャブラリ（Open-vocabulary）視覚 — CLIP</a><a href="../../../phases/04-computer-vision/19-ocr-document-understanding/index.html">19 OCR &amp; Document Understanding</a><a href="../../../phases/04-computer-vision/20-image-retrieval-metric/index.html">20 画像検索とメトリック学習</a><a href="../../../phases/04-computer-vision/21-keypoint-pose/index.html">21 キーポイント検出とポーズ推定（Keypoint Detection &amp; Pose Estimation）</a><a href="../../../phases/04-computer-vision/22-3d-gaussian-splatting/index.html">22 3D Gaussian Splatting from Scratch</a><a href="../../../phases/04-computer-vision/23-diffusion-transformers-rectified-flow/index.html">23 Diffusion Transformerと整流フロー</a><a href="../../../phases/04-computer-vision/24-sam3-open-vocab-segmentation/index.html">24 SAM 3とオープンボキャブラリ分割</a><a href="../../../phases/04-computer-vision/25-vision-language-models/index.html">25 Vision-Language Models — The ViT-MLP-LLM Pattern（Vision-Language Models — ViT-MLP-LLMのパターン）</a><a href="../../../phases/04-computer-vision/26-monocular-depth/index.html">26 単眼深度・幾何推定</a><a href="../../../phases/04-computer-vision/27-multi-object-tracking/index.html">27 マルチオブジェクトトラッキングとビデオメモリ</a><a href="../../../phases/04-computer-vision/28-world-models-video-diffusion/index.html">28 World Models &amp; Video Diffusion（世界モデルとビデオ拡散）</a></div><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/04-computer-vision/index.html">04 コンピュータビジョン</a><span>/</span><span>完全なビジョン基盤を構築する — キャプストーン</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">完全なビジョン基盤を構築する — キャプストーン</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約 120 分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 4 Lessons 01-15</span></div>
+</header>
+<article class="content">
+<div class="motto">本番向けのビジョンシステムは、データ契約でつなぐモデルとルールの連鎖です。部品はすでにこのフェーズにあります。キャップストーンがそれらをエンドツーエンドで接続します。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>物を検出し、分類し、構造化 JSON を出力する本番用ビジョンパイプラインを設計する——すべての失敗経路を処理する</li><li>検出器（Mask R-CNNまたはYOLO）、分類器（ConvNeXt-Tiny）、データ契約（Pydantic）を1つのサービスに組み込む</li><li>エンドツーエンドのパイプラインをベンチマークし、最初のボトルネックを特定します（通常は前処理、次に検出器）。</li><li>画像アップロードを受け付け、パイプラインを実行し、分類付きの検出結果を返す最小のFastAPIサービスを配備する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">個別の視覚モデルは有用ですが、視覚製品はそれらの連鎖です。小売の棚監査は、検出器＋製品分類器＋価格OCRパイプラインです。自動運転は、2D検出器＋3D検出器＋セグメンター＋トラッカー＋プランナーです。医療の事前スクリーニングは、セグメンター＋領域分類器＋臨床医UIです。</p><p>それらのチェーンを配線することが、MLプロトタイプと製品を区別する部分です。モデル間のすべてのインターフェースは、新しいバグの場所です。すべての座標変換、すべての正規化、すべてのマスクリサイズは、サイレント障害の候補です。パイプラインは最も弱いインターフェースの強さしかありません。</p><p>このキャップストーンは最小限の実行可能なパイプライン、すなわち検出 + 分類 + 構造化出力 + サービス層をセットアップします。Phase 4 の他のすべては、この骨格に収まります。Mask R-CNN を YOLOv8 に置き換え、OCR ヘッドを追加し、セグメンテーションブランチを追加し、トラッカーを追加します。アーキテクチャは安定しており、パーツは差し替え可能です。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-pipeline">パイプライン</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
+    REQ["HTTP request&lt;br/&gt;+ image bytes"] --&gt; LOAD["Decode&lt;br/&gt;+ preprocess"]
+    LOAD --&gt; DET["Detector&lt;br/&gt;(YOLO / Mask R-CNN)"]
+    DET --&gt; CROP["Crop + resize&lt;br/&gt;each detection"]
+    CROP --&gt; CLS["Classifier&lt;br/&gt;(ConvNeXt-Tiny)"]
+    CLS --&gt; AGG["Aggregate&lt;br/&gt;detections + classes"]
+    AGG --&gt; SCHEMA["Pydantic&lt;br/&gt;validation"]
+    SCHEMA --&gt; RESP["JSON response"]
+
+    REQ -.-&gt;|error| RESP
+
+    style DET fill:#fef3c7,stroke:#d97706
+    style CLS fill:#dbeafe,stroke:#2563eb
+    style SCHEMA fill:#dcfce7,stroke:#16a34a</div></div></div></details><p>7 つのステージ。2 つのモデルステージは高コストであり、残り 5 つのステージはバグが潜む場所である。</p><h3 id="data-contracts-with-pydantic">Pydanticによるデータ契約</h3><p>すべてのモデル境界は型付きオブジェクトになります。これにより、サイレントな障害が大きな障害になります。</p><pre><button class="code-copy" data-code="Detection(
+    box: tuple[float, float, float, float],   # (x1, y1, x2, y2), absolute pixels
+    score: float,                              # [0, 1]
+    class_id: int,                             # from detector's label map
+    mask: Optional[list[list[int]]],           # RLE-encoded if present
+)
+
+PipelineResult(
+    image_id: str,
+    detections: list[Detection],
+    classifications: list[Classification],
+    inference_ms: float,
+)">Copy</button><code>Detection(
+    box: tuple[float, float, float, float],   <span class="syn-comment"># (x1, y1, x2, y2), absolute pixels</span>
+    score: float,                              <span class="syn-comment"># [0, 1]</span>
+    class_id: int,                             <span class="syn-comment"># from detector's label map</span>
+    mask: Optional[list[list[int]]],           <span class="syn-comment"># RLE-encoded if present</span>
+)
+
+PipelineResult(
+    image_id: str,
+    detections: list[Detection],
+    classifications: list[Classification],
+    inference_ms: float,
+)</code></pre><p>検出器が<code>(x1, y1, x2, y2)</code>ではなく<code>(cx, cy, w, h)</code>でボックスを返す場合、Pydanticの検証が境界で失敗し、後続のクロッピングが空の領域を黙って返すのではなく、すぐに気づくことができる。</p><h3 id="where-latency-goes">レイテンシが向かう先</h3><p>ほぼすべてのビジョン処理パイプラインで成り立つ3つの真実：</p><ol><li><strong>Preprocessing（前処理）はしばしば最大の単一ブロックになる.</strong> JPEG のデコード、カラースペース変換、リサイズ — これらは CPU 律速で、忘れやすい。</li><li><strong>検出器がGPU時間を支配します。</strong> GPU時間の70〜90%は検出のフォワードパスにあります。</li><li><strong>後処理（NMS、RLEエンコード／デコード）はGPUでは安価でCPUでは高価。</strong> 常に実際のターゲットでプロファイルする。</li></ol><p>分布を知ることが、最適化を優先順位付きリストに変える。</p><h3 id="failure-modes">失敗モード</h3><ul><li><strong>Empty detections</strong> — 空のリストを返し、クラッシュしないでください。ログを記録します。</li><li><strong>範囲外のボックス</strong> — クロップする前に画像サイズにクランプする。</li><li><strong>極小のクロップ</strong> — 分類器の最小入力より小さいボックスでは分類をスキップします。</li><li><strong>破損したアップロード</strong> — 500ではなく、特定のエラーコード付きの400レスポンス。</li><li><strong>モデル読み込み失敗</strong> — 最初のリクエスト時ではなく、サービス起動時に失敗させてください。</li></ul><p>本番向けパイプラインは、失敗を隠す汎用の <code>try/except</code> を書かずに、これらすべてを処理します。各失敗には名前付きコードと応答が付きます。</p><h3 id="batching">Batching</h3><p>本番向けサービスは複数のクライアントに提供します。リクエスト全体で検出と分類をバッチ処理すると、スループットが倍増します。トレードオフは、バッチが埋まるのを待つことによる追加のレイテンシです。典型的な構成は、リクエストを最大20ms収集し、バッチにまとめて処理し、応答を配布することです。<code>torchserve</code> と <code>triton</code> はこれをネイティブに行います。負荷が予測可能な小さなサービスは、自前のマイクロバッチャーを実装します。</p><div class="lesson-figure" data-figure="v4-vision-pipeline"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">v4-vision-pipeline</span><span class="figure-note">静的ビルドではインタラクティブな図は省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-data-contracts">ステップ 1: データ契約（Data contracts）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="from pydantic import BaseModel, Field
+from typing import List, Optional, Tuple
+
+class Detection(BaseModel):
+    box: Tuple[float, float, float, float]
+    score: float = Field(ge=0, le=1)
+    class_id: int = Field(ge=0)
+    mask_rle: Optional[str] = None
+
+
+class Classification(BaseModel):
+    detection_index: int
+    class_id: int
+    class_name: str
+    score: float = Field(ge=0, le=1)
+
+
+class PipelineResult(BaseModel):
+    image_id: str
+    detections: List[Detection]
+    classifications: List[Classification]
+    inference_ms: float">Copy</button><code><span class="syn-keyword">from</span> pydantic <span class="syn-keyword">import</span> BaseModel, Field
+<span class="syn-keyword">from</span> typing <span class="syn-keyword">import</span> List, Optional, Tuple
+
+<span class="syn-keyword">class</span> Detection(BaseModel):
+    box: Tuple[float, float, float, float]
+    score: float = Field(ge=<span class="syn-number">0</span>, le=<span class="syn-number">1</span>)
+    class_id: int = Field(ge=<span class="syn-number">0</span>)
+    mask_rle: Optional[str] = <span class="syn-keyword">None</span>
+
+
+<span class="syn-keyword">class</span> Classification(BaseModel):
+    detection_index: int
+    class_id: int
+    class_name: str
+    score: float = Field(ge=<span class="syn-number">0</span>, le=<span class="syn-number">1</span>)
+
+
+<span class="syn-keyword">class</span> PipelineResult(BaseModel):
+    image_id: str
+    detections: List[Detection]
+    classifications: List[Classification]
+    inference_ms: float</code></pre><p>5秒のコードが、真剣なパイプラインでの1時間のデバッグを節約します。</p><h3 id="step-2-a-minimal-pipeline-class">ステップ2：最小限のPipelineクラス</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='import time
+import numpy as np
+import torch
+from PIL import Image
+
+class VisionPipeline:
+    def __init__(self, detector, classifier, class_names,
+                 device="cpu", min_crop=32):
+        self.detector = detector.to(device).eval()
+        self.classifier = classifier.to(device).eval()
+        self.class_names = class_names
+        self.device = device
+        self.min_crop = min_crop
+
+    def preprocess(self, image):
+        """
+        image: PIL.Image or np.ndarray (H, W, 3) uint8
+        returns: CHW float tensor on device
+        """
+        if isinstance(image, Image.Image):
+            image = np.asarray(image.convert("RGB"))
+        tensor = torch.from_numpy(image).permute(2, 0, 1).float() / 255.0
+        return tensor.to(self.device)
+
+    @torch.no_grad()
+    def detect(self, image_tensor):
+        return self.detector([image_tensor])[0]
+
+    @torch.no_grad()
+    def classify(self, crops):
+        if len(crops) == 0:
+            return []
+        batch = torch.stack(crops).to(self.device)
+        logits = self.classifier(batch)
+        probs = logits.softmax(-1)
+        scores, cls = probs.max(-1)
+        return list(zip(cls.tolist(), scores.tolist()))
+
+    def run(self, image, image_id="anonymous"):
+        t0 = time.perf_counter()
+        tensor = self.preprocess(image)
+        det = self.detect(tensor)
+
+        crops = []
+        detections = []
+        valid_indices = []
+        for i, (box, score, cls) in enumerate(zip(det["boxes"], det["scores"], det["labels"])):
+            x1, y1, x2, y2 = [max(0, int(b)) for b in box.tolist()]
+            x2 = min(x2, tensor.shape[-1])
+            y2 = min(y2, tensor.shape[-2])
+            detections.append(Detection(
+                box=(x1, y1, x2, y2),
+                score=float(score),
+                class_id=int(cls),
+            ))
+            if (x2 - x1) &lt; self.min_crop or (y2 - y1) &lt; self.min_crop:
+                continue
+            crop = tensor[:, y1:y2, x1:x2]
+            crop = torch.nn.functional.interpolate(
+                crop.unsqueeze(0),
+                size=(224, 224),
+                mode="bilinear",
+                align_corners=False,
+            )[0]
+            crops.append(crop)
+            valid_indices.append(i)
+
+        class_preds = self.classify(crops)
+
+        classifications = []
+        for valid_idx, (cls_id, cls_score) in zip(valid_indices, class_preds):
+            classifications.append(Classification(
+                detection_index=valid_idx,
+                class_id=int(cls_id),
+                class_name=self.class_names[cls_id],
+                score=float(cls_score),
+            ))
+
+        return PipelineResult(
+            image_id=image_id,
+            detections=detections,
+            classifications=classifications,
+            inference_ms=(time.perf_counter() - t0) * 1000,
+        )'>Copy</button><code><span class="syn-keyword">import</span> time
+<span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+<span class="syn-keyword">import</span> torch
+<span class="syn-keyword">from</span> PIL <span class="syn-keyword">import</span> Image
+
+<span class="syn-keyword">class</span> VisionPipeline:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, detector, classifier, class_names,
+                 device=<span class="syn-string">"cpu"</span>, min_crop=<span class="syn-number">32</span>):
+        <span class="syn-keyword">self</span>.detector = detector.to(device).eval()
+        <span class="syn-keyword">self</span>.classifier = classifier.to(device).eval()
+        <span class="syn-keyword">self</span>.class_names = class_names
+        <span class="syn-keyword">self</span>.device = device
+        <span class="syn-keyword">self</span>.min_crop = min_crop
+
+    <span class="syn-keyword">def</span> preprocess(<span class="syn-keyword">self</span>, image):
+        <span class="syn-string">""</span><span class="syn-string">"
+        image: PIL.Image or np.ndarray (H, W, 3) uint8
+        returns: CHW float tensor on device
+        "</span><span class="syn-string">""</span>
+        <span class="syn-keyword">if</span> isinstance(image, Image.Image):
+            image = np.asarray(image.convert(<span class="syn-string">"RGB"</span>))
+        tensor = torch.from_numpy(image).permute(<span class="syn-number">2</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>).float() / <span class="syn-number">255.0</span>
+        <span class="syn-keyword">return</span> tensor.to(<span class="syn-keyword">self</span>.device)
+
+    @torch.no_grad()
+    <span class="syn-keyword">def</span> detect(<span class="syn-keyword">self</span>, image_tensor):
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.detector([image_tensor])[<span class="syn-number">0</span>]
+
+    @torch.no_grad()
+    <span class="syn-keyword">def</span> classify(<span class="syn-keyword">self</span>, crops):
+        <span class="syn-keyword">if</span> len(crops) == <span class="syn-number">0</span>:
+            <span class="syn-keyword">return</span> []
+        batch = torch.stack(crops).to(<span class="syn-keyword">self</span>.device)
+        logits = <span class="syn-keyword">self</span>.classifier(batch)
+        probs = logits.softmax(-<span class="syn-number">1</span>)
+        scores, cls = probs.max(-<span class="syn-number">1</span>)
+        <span class="syn-keyword">return</span> list(zip(cls.tolist(), scores.tolist()))
+
+    <span class="syn-keyword">def</span> run(<span class="syn-keyword">self</span>, image, image_id=<span class="syn-string">"anonymous"</span>):
+        t0 = time.perf_counter()
+        tensor = <span class="syn-keyword">self</span>.preprocess(image)
+        det = <span class="syn-keyword">self</span>.detect(tensor)
+
+        crops = []
+        detections = []
+        valid_indices = []
+        <span class="syn-keyword">for</span> i, (box, score, cls) <span class="syn-keyword">in</span> enumerate(zip(det[<span class="syn-string">"boxes"</span>], det[<span class="syn-string">"scores"</span>], det[<span class="syn-string">"labels"</span>])):
+            x1, y1, x2, y2 = [max(<span class="syn-number">0</span>, int(b)) <span class="syn-keyword">for</span> b <span class="syn-keyword">in</span> box.tolist()]
+            x2 = min(x2, tensor.shape[-<span class="syn-number">1</span>])
+            y2 = min(y2, tensor.shape[-<span class="syn-number">2</span>])
+            detections.append(Detection(
+                box=(x1, y1, x2, y2),
+                score=float(score),
+                class_id=int(cls),
+            ))
+            <span class="syn-keyword">if</span> (x2 - x1) &lt; <span class="syn-keyword">self</span>.min_crop <span class="syn-keyword">or</span> (y2 - y1) &lt; <span class="syn-keyword">self</span>.min_crop:
+                <span class="syn-keyword">continue</span>
+            crop = tensor[:, y1:y2, x1:x2]
+            crop = torch.nn.functional.interpolate(
+                crop.unsqueeze(<span class="syn-number">0</span>),
+                size=(<span class="syn-number">224</span>, <span class="syn-number">224</span>),
+                mode=<span class="syn-string">"bilinear"</span>,
+                align_corners=<span class="syn-keyword">False</span>,
+            )[<span class="syn-number">0</span>]
+            crops.append(crop)
+            valid_indices.append(i)
+
+        class_preds = <span class="syn-keyword">self</span>.classify(crops)
+
+        classifications = []
+        <span class="syn-keyword">for</span> valid_idx, (cls_id, cls_score) <span class="syn-keyword">in</span> zip(valid_indices, class_preds):
+            classifications.append(Classification(
+                detection_index=valid_idx,
+                class_id=int(cls_id),
+                class_name=<span class="syn-keyword">self</span>.class_names[cls_id],
+                score=float(cls_score),
+            ))
+
+        <span class="syn-keyword">return</span> PipelineResult(
+            image_id=image_id,
+            detections=detections,
+            classifications=classifications,
+            inference_ms=(time.perf_counter() - t0) * <span class="syn-number">1000</span>,
+        )</code></pre><p>すべてのインターフェースは型付けされています。すべての失敗パスには具体的な処理判断があります。</p><h3 id="step-3-wire-a-detector-and-a-classifier">ステップ 3: 検出器と分類器を配線する</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='from torchvision.models.detection import maskrcnn_resnet50_fpn_v2
+from torchvision.models import convnext_tiny
+
+# Use ImageNet-pretrained weights for a realistic pipeline without training
+detector = maskrcnn_resnet50_fpn_v2(weights="DEFAULT")
+classifier = convnext_tiny(weights="DEFAULT")
+class_names = [f"imagenet_class_{i}" for i in range(1000)]
+
+pipe = VisionPipeline(detector, classifier, class_names)
+
+# Smoke test with a synthetic image
+test_image = (np.random.rand(400, 600, 3) * 255).astype(np.uint8)
+result = pipe.run(test_image, image_id="demo")
+print(result.model_dump_json(indent=2)[:500])'>Copy</button><code><span class="syn-keyword">from</span> torchvision.models.detection <span class="syn-keyword">import</span> maskrcnn_resnet50_fpn_v2
+<span class="syn-keyword">from</span> torchvision.models <span class="syn-keyword">import</span> convnext_tiny
+
+<span class="syn-comment"># Use ImageNet-pretrained weights for a realistic pipeline without training</span>
+detector = maskrcnn_resnet50_fpn_v2(weights=<span class="syn-string">"DEFAULT"</span>)
+classifier = convnext_tiny(weights=<span class="syn-string">"DEFAULT"</span>)
+class_names = [f<span class="syn-string">"imagenet_class_{i}"</span> <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-number">1000</span>)]
+
+pipe = VisionPipeline(detector, classifier, class_names)
+
+<span class="syn-comment"># Smoke test with a synthetic image</span>
+test_image = (np.random.rand(<span class="syn-number">400</span>, <span class="syn-number">600</span>, <span class="syn-number">3</span>) * <span class="syn-number">255</span>).astype(np.uint8)
+result = pipe.run(test_image, image_id=<span class="syn-string">"demo"</span>)
+<span class="syn-keyword">print</span>(result.model_dump_json(indent=<span class="syn-number">2</span>)[:<span class="syn-number">500</span>])</code></pre><h3 id="step-4-fastapi-service">ステップ 4: FastAPI サービス</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='from fastapi import FastAPI, UploadFile, HTTPException
+from io import BytesIO
+
+app = FastAPI()
+pipe = None  # initialised on startup
+
+@app.on_event("startup")
+def load():
+    global pipe
+    detector = maskrcnn_resnet50_fpn_v2(weights="DEFAULT").eval()
+    classifier = convnext_tiny(weights="DEFAULT").eval()
+    pipe = VisionPipeline(detector, classifier, class_names=[f"c{i}" for i in range(1000)])
+
+@app.post("/detect")
+async def detect_endpoint(file: UploadFile):
+    if file.content_type not in {"image/jpeg", "image/png", "image/webp"}:
+        raise HTTPException(status_code=400, detail="unsupported image type")
+    data = await file.read()
+    try:
+        img = Image.open(BytesIO(data)).convert("RGB")
+    except Exception:
+        raise HTTPException(status_code=400, detail="cannot decode image")
+    result = pipe.run(img, image_id=file.filename or "upload")
+    return result.model_dump()'>Copy</button><code><span class="syn-keyword">from</span> fastapi <span class="syn-keyword">import</span> FastAPI, UploadFile, HTTPException
+<span class="syn-keyword">from</span> io <span class="syn-keyword">import</span> BytesIO
+
+app = FastAPI()
+pipe = <span class="syn-keyword">None</span>  <span class="syn-comment"># initialised on startup</span>
+
+@app.on_event(<span class="syn-string">"startup"</span>)
+<span class="syn-keyword">def</span> load():
+    <span class="syn-keyword">global</span> pipe
+    detector = maskrcnn_resnet50_fpn_v2(weights=<span class="syn-string">"DEFAULT"</span>).eval()
+    classifier = convnext_tiny(weights=<span class="syn-string">"DEFAULT"</span>).eval()
+    pipe = VisionPipeline(detector, classifier, class_names=[f<span class="syn-string">"c{i}"</span> <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-number">1000</span>)])
+
+@app.post(<span class="syn-string">"/detect"</span>)
+async <span class="syn-keyword">def</span> detect_endpoint(file: UploadFile):
+    <span class="syn-keyword">if</span> file.content_type <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> {<span class="syn-string">"image/jpeg"</span>, <span class="syn-string">"image/png"</span>, <span class="syn-string">"image/webp"</span>}:
+        <span class="syn-keyword">raise</span> HTTPException(status_code=<span class="syn-number">400</span>, detail=<span class="syn-string">"unsupported image type"</span>)
+    data = await file.read()
+    <span class="syn-keyword">try</span>:
+        img = Image.open(BytesIO(data)).convert(<span class="syn-string">"RGB"</span>)
+    <span class="syn-keyword">except</span> Exception:
+        <span class="syn-keyword">raise</span> HTTPException(status_code=<span class="syn-number">400</span>, detail=<span class="syn-string">"cannot decode image"</span>)
+    result = pipe.run(img, image_id=file.filename <span class="syn-keyword">or</span> <span class="syn-string">"upload"</span>)
+    <span class="syn-keyword">return</span> result.model_dump()</code></pre><p><code>uvicorn main:app --host 0.0.0.0 --port 8000</code>で実行する。<code>curl -F 'file=@dog.jpg' http://localhost:8000/detect</code>でテストする。</p><h3 id="step-5-benchmark-the-pipeline">ステップ5：パイプラインのベンチマーク</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='import time
+
+def benchmark(pipe, num_runs=20, image_size=(400, 600)):
+    img = (np.random.rand(*image_size, 3) * 255).astype(np.uint8)
+    pipe.run(img)  # warm up
+
+    stages = {"preprocess": [], "detect": [], "classify": [], "total": []}
+    for _ in range(num_runs):
+        t0 = time.perf_counter()
+        tensor = pipe.preprocess(img)
+        t1 = time.perf_counter()
+        det = pipe.detect(tensor)
+        t2 = time.perf_counter()
+        crops = []
+        for box in det["boxes"]:
+            x1, y1, x2, y2 = [max(0, int(b)) for b in box.tolist()]
+            x2 = min(x2, tensor.shape[-1])
+            y2 = min(y2, tensor.shape[-2])
+            if (x2 - x1) &gt;= pipe.min_crop and (y2 - y1) &gt;= pipe.min_crop:
+                crop = tensor[:, y1:y2, x1:x2]
+                crop = torch.nn.functional.interpolate(
+                    crop.unsqueeze(0), size=(224, 224), mode="bilinear", align_corners=False
+                )[0]
+                crops.append(crop)
+        pipe.classify(crops)
+        t3 = time.perf_counter()
+        stages["preprocess"].append((t1 - t0) * 1000)
+        stages["detect"].append((t2 - t1) * 1000)
+        stages["classify"].append((t3 - t2) * 1000)
+        stages["total"].append((t3 - t0) * 1000)
+
+    for stage, times in stages.items():
+        times.sort()
+        print(f"{stage:12s}  p50={times[len(times)//2]:7.1f} ms  p95={times[int(len(times)*0.95)]:7.1f} ms")'>Copy</button><code><span class="syn-keyword">import</span> time
+
+<span class="syn-keyword">def</span> benchmark(pipe, num_runs=<span class="syn-number">20</span>, image_size=(<span class="syn-number">400</span>, <span class="syn-number">600</span>)):
+    img = (np.random.rand(*image_size, <span class="syn-number">3</span>) * <span class="syn-number">255</span>).astype(np.uint8)
+    pipe.run(img)  <span class="syn-comment"># warm up</span>
+
+    stages = {<span class="syn-string">"preprocess"</span>: [], <span class="syn-string">"detect"</span>: [], <span class="syn-string">"classify"</span>: [], <span class="syn-string">"total"</span>: []}
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(num_runs):
+        t0 = time.perf_counter()
+        tensor = pipe.preprocess(img)
+        t1 = time.perf_counter()
+        det = pipe.detect(tensor)
+        t2 = time.perf_counter()
+        crops = []
+        <span class="syn-keyword">for</span> box <span class="syn-keyword">in</span> det[<span class="syn-string">"boxes"</span>]:
+            x1, y1, x2, y2 = [max(<span class="syn-number">0</span>, int(b)) <span class="syn-keyword">for</span> b <span class="syn-keyword">in</span> box.tolist()]
+            x2 = min(x2, tensor.shape[-<span class="syn-number">1</span>])
+            y2 = min(y2, tensor.shape[-<span class="syn-number">2</span>])
+            <span class="syn-keyword">if</span> (x2 - x1) &gt;= pipe.min_crop <span class="syn-keyword">and</span> (y2 - y1) &gt;= pipe.min_crop:
+                crop = tensor[:, y1:y2, x1:x2]
+                crop = torch.nn.functional.interpolate(
+                    crop.unsqueeze(<span class="syn-number">0</span>), size=(<span class="syn-number">224</span>, <span class="syn-number">224</span>), mode=<span class="syn-string">"bilinear"</span>, align_corners=<span class="syn-keyword">False</span>
+                )[<span class="syn-number">0</span>]
+                crops.append(crop)
+        pipe.classify(crops)
+        t3 = time.perf_counter()
+        stages[<span class="syn-string">"preprocess"</span>].append((t1 - t0) * <span class="syn-number">1000</span>)
+        stages[<span class="syn-string">"detect"</span>].append((t2 - t1) * <span class="syn-number">1000</span>)
+        stages[<span class="syn-string">"classify"</span>].append((t3 - t2) * <span class="syn-number">1000</span>)
+        stages[<span class="syn-string">"total"</span>].append((t3 - t0) * <span class="syn-number">1000</span>)
+
+    <span class="syn-keyword">for</span> stage, times <span class="syn-keyword">in</span> stages.items():
+        times.sort()
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"{stage:12s}  p50={times[len(times)//2]:7.1f} ms  p95={times[int(len(times)*0.95)]:7.1f} ms"</span>)</code></pre><p>CPU での典型的な出力：前処理 約3 ms、検出 300〜500 ms、分類 20〜40 ms、合計 350〜550 ms。GPU では検出が 20〜40 ms になり、前処理＋分類の相対的な影響がより大きくなり始める。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>生産テンプレートは同じ構造に収束し、さらに：</p><ul><li><strong>モデルバージョニング</strong> — 常にモデル名と重みのハッシュをレスポンスに記録してください。</li><li><strong>リクエストごとのトレース ID</strong> — すべてのリクエストについてすべてのステージのタイミングを記録し、遅いレスポンスをステージと相関できるようにします。</li><li><strong>フォールバックパス</strong> — 分類器がタイムアウトした場合、リクエスト全体を失敗させるのではなく、分類なしの検出結果を返す。</li><li><strong>安全フィルタ</strong> — NSFW / PII フィルタは分類の後、レスポンスがサービスを離れる前に実行される。</li><li><strong>バッチエンドポイント</strong> — 一括処理のために画像URLのリストを受け取る <code>/detect_batch</code>。</li></ul><p>本番向け配信では、<code>torchserve</code>、<code>Triton Inference Server</code>、<code>BentoML</code> が、バッチ処理、バージョン管理、メトリクス、ヘルスチェックを標準で処理します。<code>FastAPI</code> を直接動かすのは、プロトタイプや小規模製品には問題ありません。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/prompt-vision-service-shape-reviewer.md</code> — 視覚サービスのコードを契約/レスポンス形状の違反についてレビューし、最初に壊れるバグを特定するプロンプト。</li><li><code>outputs/skill-pipeline-budget-planner.md</code> — 目標レイテンシとスループットを指定すると、各パイプライン段階に時間予算を割り当て、どの段階が最初に予算を超過するかをフラグするスキル。</li></ul><h2 id="exercises" class="">演習</h2><ol><li><strong>(Easy)</strong> 任意のオープン データセットから 10 枚の画像にパイプラインを実行する。各ステージの平均時間と、画像ごとの検出数の分布を報告する。</li><li><strong>(中)</strong> <code>Detection</code> にマスク出力フィールドを追加し、RLE としてエンコードする。10 オブジェクトの画像でも JSON が 1MB 未満であることを検証する。</li><li><strong>(難)</strong> クラシファイア（分類器）の前にマイクロバッチャ（micro-batcher）を追加する：最大 10 ms までクロップ（crop）を収集し、1 回の GPU 呼び出しですべてを分類して、リクエストごとに相手を返す。同時 5 リクエスト/秒でのスループット改善と、追加されるレイテンシを測定する。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>パイプライン</td><td class="col-says">「システム」</td><td>前処理、推論、後処理の手順からなる順序付きの連鎖で、各ペアの間に型付きインターフェースがある</td></tr><tr><td>データ契約</td><td class="col-says">「スキーマ」</td><td>すべてのステージの入力と出力が準拠する Pydantic / dataclass 定義; 境界で統合バグを検出する</td></tr><tr><td>前処理</td><td class="col-says">「モデルの前」</td><td>デコード、色変換、リサイズ、正規化；通常はCPU時間の最大の消費先</td></tr><tr><td>後処理</td><td class="col-says">「モデルの後で」</td><td>NMS、マスクのリサイズ、閾値、RLEエンコード。GPUでは安価、CPUでは高価</td></tr><tr><td>マイクロバッチャー</td><td class="col-says">「収集してから前向き計算する」</td><td>Aggregator that waits a fixed window for multiple requests, runs a single batched forward pass</td></tr><tr><td>トレースID</td><td class="col-says">「リクエスト ID」</td><td>各段階で記録されるリクエストごとの識別子により、遅いリクエストをエンドツーエンドで追跡できる</td></tr><tr><td>失敗コード</td><td class="col-says">「Named error（名前付きエラー）」</td><td>汎用の500ではなく、失敗クラスごとに特定のエラーコード。クライアントの再試行ロジックを有効にできます</td></tr><tr><td>ヘルスチェック</td><td class="col-says">「レディネスプローブ」</td><td>サービスが応答できるかどうかを報告する安価なエンドポイント；ロードバランサはこれに依存します</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://fullstackdeeplearning.com/course/2022/lecture-5-deployment/" target="_blank" rel="noopener">Full Stack Deep Learning — Deploying Models</a> — 本番MLデプロイの標準的な概説</li><li><a href="https://docs.bentoml.com" target="_blank" rel="noopener">BentoML ドキュメント</a> — バッチ処理、バージョニング、メトリクスを備えたサービングフレームワーク</li><li><a href="https://pytorch.org/serve/" target="_blank" rel="noopener">torchserve ドキュメント</a> — PyTorch の公式サーブ用ライブラリ</li><li><a href="https://developer.nvidia.com/triton-inference-server" target="_blank" rel="noopener">NVIDIA Triton Inference Server</a> — バッチングとマルチモデル対応による高スループットの提供</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜ本番のビジョン処理パイプラインは、各段階の境界でPydanticモデル（または同等のもの）を使うのですか？</div><button type="button" class="quiz-opt">Pydanticはdictアクセスより高速です</button><button type="button" class="quiz-opt">GPU（Graphics Processing Unit）の割り当てに役立ちます</button><button type="button" class="quiz-opt">PydanticはFastAPIで必須です</button><button type="button" class="quiz-opt">型付きスキーマは境界でのインターフェース不一致を検出します。下流が(x1, y1, x2, y2)を期待しているところに検出器が(cx, cy, w, h)を返すと、空のクロップを黙って生成するのではなく、検証エラーで明確に失敗します</button><div class="quiz-exp">サイレントなインターフェースバグは ML パイプラインの最大の痛みです。あらゆる境界には座標系、チャネル順、値範囲、形状があります。境界で Pydantic を使って検証すると、すべての不一致が即時のエラーになります。コストは数マイクロ秒で、節約は何時間ものデバッグです。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">CPUのみのビジョン処理パイプラインで、最も頻繁に最大のレイテンシ要因となるのはどの段階ですか？</div><button type="button" class="quiz-opt">HTTP リクエスト本文を読む</button><button type="button" class="quiz-opt">画像の前処理（JPEGデコード、色変換、リサイズ）。これはCPU律速で、GPUが関与しない場合やGPUモデルが小さい場合にはしばしば支配的なコストになります</button><button type="button" class="quiz-opt">JSONレスポンスの書き込み（writing the JSON response）</button><button type="button" class="quiz-opt">検出器の最終 NMS</button><div class="quiz-exp">CPUでは、前処理が最も大きな単一コストになることがよくあります。JPEGデコードにミリ秒、色変換がそれ以上、モデル入力へのリサイズがさらに加わります。ルールは単純です。最適化の前にプロファイルしてください。GPUでは検出器が通常支配的ですが、CPUでもそうだと仮定しないでください。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">パイプラインの分類器は、検出のボックスサイズが 3x4 ピクセルのときにクラッシュします。正しい修正は何ですか？</div><button type="button" class="quiz-opt">バッチサイズを増やす</button><button type="button" class="quiz-opt">より小さな画像で分類器を再学習する</button><button type="button" class="quiz-opt">min_crop しきい値（例：16または32ピクセル）を設定し、それより小さい検出の分類をスキップする。スキップをログし、分類フィールドなしで検出をレスポンスに含める</button><button type="button" class="quiz-opt">グローバルな try/except を追加し、空の分類を返す</button><div class="quiz-exp">極小のクロップは正当な失敗モードです。分類器は224x224の入力で訓練されているため、3ピクセルのパッチを確実に分類できません。しきい値（min_crop）はそれらをスキップし、検出を保持し、完全で誠実な応答を生成します。汎用のtry/exceptは条件を隠し、分類をまったく返さないことは実際の失敗を隠します。正しい対応は、名前付きでログに記録するスキップです。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">分類器にバッチングを追加します（最大10ms待機、保留中のクロップをすべてバッチ化、GPUフォワード1回）。期待される効果は？</div><button type="button" class="quiz-opt">レイテンシーが厳密に減少する</button><button type="button" class="quiz-opt">効果なし</button><button type="button" class="quiz-opt">スループットは大幅に増加し、リクエストごとのレイテンシはバッチングウィンドウ（約10ms）に加えて、より大きなテンソル演算による小さな分だけ最大で増加します。正しい答えは、サービスがスループット律速かレイテンシ律速かによります</button><button type="button" class="quiz-opt">待機のためにスループットが低下する</button><div class="quiz-exp">バッチ処理はスループットとレイテンシのトレードオフである。各リクエストはウィンドウの分だけ待つため、レイテンシが増える。バッチ化された順伝播は画像あたりにより効率的なので、スループットはバッチサイズに比例してスケールする。QPSが高く、個々のレイテンシに余裕がある場合はバッチ処理を使用し、レイテンシSLAが50ms未満の場合は避ける。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">ユーザーが壊れたJPEGをアップロードすると、パイプラインの応答が500エラーになります。どう修正すべきですか？</div><button type="button" class="quiz-opt">無視してください。ユーザーが再試行します</button><button type="button" class="quiz-opt">画像デコードの失敗を前処理の早い段階で検出し、&#x27;image_decode_failed&#x27;のような具体的なエラーコード付きの400を返してください。そうすれば、サーバーエラーを示唆する500ではなく、クライアントが別のファイルで再試行できます</button><button type="button" class="quiz-opt">常に空の結果で 200 を返す</button><button type="button" class="quiz-opt">デコードを分類器に移す</button><div class="quiz-exp">壊れたユーザー入力による500はAPI契約バグ。悪い入力は4xxを返して、クライアントが自分の問題だと分かるようにすべきです。5xx応答はサーバー側の問題を示し、クライアントの再試行ロジックを同じ悪い入力でトリガーして負荷を増幅します。名前付きの失敗コード（image_decode_failed、image_too_large、unsupported_content_type）は、クライアントが正しく反応できるようにします。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/04-computer-vision/15-real-time-edge/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">リアルタイムビジョン — エッジデプロイ</div></a><a class="pg-next" href="../../../phases/04-computer-vision/17-self-supervised-vision/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">自己教師あり vision — SimCLR、DINO、MAE</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

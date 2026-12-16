@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>機械学習のための微積分｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/04-calculus-for-ml/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="機械学習のための微積分｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/04-calculus-for-ml/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="機械学習のための微積分｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ01 数学の基礎", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/"}, {"@type": "ListItem", "position": 3, "name": "機械学習のための微積分", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/04-calculus-for-ml/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "機械学習のための微積分", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/04-calculus-for-ml/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item active" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><div class="nav-lessons"><a href="../../../phases/01-math-foundations/01-linear-algebra-intuition/index.html">01 線形代数の直観</a><a href="../../../phases/01-math-foundations/02-vectors-matrices-operations/index.html">02 ベクトル、行列、演算</a><a href="../../../phases/01-math-foundations/03-matrix-transformations/index.html">03 行列の変換</a><a class="active" href="../../../phases/01-math-foundations/04-calculus-for-ml/index.html">04 機械学習のための微積分</a><a href="../../../phases/01-math-foundations/05-chain-rule-and-autodiff/index.html">05 連鎖律と自動微分</a><a href="../../../phases/01-math-foundations/06-probability-and-distributions/index.html">06 確率と分布</a><a href="../../../phases/01-math-foundations/07-bayes-theorem/index.html">07 Bayes&#x27; Theorem</a><a href="../../../phases/01-math-foundations/08-optimization/index.html">08 最適化</a><a href="../../../phases/01-math-foundations/09-information-theory/index.html">09 情報理論</a><a href="../../../phases/01-math-foundations/10-dimensionality-reduction/index.html">10 次元削減</a><a href="../../../phases/01-math-foundations/11-singular-value-decomposition/index.html">11 特異値分解</a><a href="../../../phases/01-math-foundations/12-tensor-operations/index.html">12 テンソル演算</a><a href="../../../phases/01-math-foundations/13-numerical-stability/index.html">13 Numerical Stability</a><a href="../../../phases/01-math-foundations/14-norms-and-distances/index.html">14 ノルムと距離</a><a href="../../../phases/01-math-foundations/15-statistics-for-ml/index.html">15 状態 機械学習のための統計学</a><a href="../../../phases/01-math-foundations/16-sampling-methods/index.html">16 サンプリング手法</a><a href="../../../phases/01-math-foundations/17-linear-systems/index.html">17 線形システム</a><a href="../../../phases/01-math-foundations/18-convex-optimization/index.html">18 凸最適化</a><a href="../../../phases/01-math-foundations/19-complex-numbers/index.html">19 AIのための複素数</a><a href="../../../phases/01-math-foundations/20-fourier-transform/index.html">20 フーリエ変換</a><a href="../../../phases/01-math-foundations/21-graph-theory/index.html">21 機械学習のためのグラフ理論（Graph Theory for Machine Learning）</a><a href="../../../phases/01-math-foundations/22-stochastic-processes/index.html">22 確率過程</a></div><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/01-math-foundations/index.html">01 数学の基礎</a><span>/</span><span>機械学習のための微積分</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">機械学習のための微積分</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>学ぶ</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約60分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 1、レッスン 01-03</span></div>
+</header>
+<article class="content">
+<div class="motto">微分はどちらの方向が下り坂かを示す。ニューラルネットワークが学習するために必要なのはそれだけだ。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>共通のML関数（<span class="math-inline" data-math="inline">x^2</span>、sigmoid、交差エントロピー）の数値微分と解析微分を計算する</li><li>1Dおよび2Dで損失関数を最小化するための勾配降下法をゼロから実装する</li><li>線形回帰モデルの勾配を導出し、手動の重み更新によって訓練する</li><li>ヘッセ行列、テイラー展開の近似、そして最適化手法とのつながりを説明してください</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">何百万もの重みを持つニューラルネットワークがあります。各重みはつまみです。モデルを少しだけ間違いにくくするために、すべてのつまみをどの方向に回すかを把握する必要があります。微積分がその方向を与えます。</p><p>微積分がないと、ニューラルネットワークの学習は、ランダムな変更を試して最善を祈ることになります。微分があれば、各重みが誤りにどう影響するかを正確に知ります。毎回、すべてのつまみを正しい方向に回せます。</p><h2 id="the-concept" class="">概念</h2><h3 id="what-is-a-derivative">導関数とは何か</h3><p>微分は変化の率を測る。関数<span class="math-inline" data-math="inline">y = f(x)</span>のとき、微分<span class="math-inline" data-math="inline">f'(x)</span>は次のことを示す：<span class="math-inline" data-math="inline">x</span>をごくわずかに動かすと、<span class="math-inline" data-math="inline">y</span>はどれだけ変わるか？</p><p>幾何学的に、微分はある点における接線の傾きである。</p><p><strong><span class="math-inline" data-math="inline">f(x) = x^2</span>:</strong></p><div class="table-wrap"><table><thead><tr><th><span class="math-inline" data-math="inline">x</span></th><th><span class="math-inline" data-math="inline">f(x)</span></th><th><span class="math-inline" data-math="inline">f'(x)</span>（傾き）</th></tr></thead><tbody><tr><td>0</td><td>0</td><td>0（フラット、下端）</td></tr><tr><td>1</td><td>1</td><td>2</td></tr><tr><td>2</td><td>4</td><td>4（この点における接線の傾き）</td></tr><tr><td>3</td><td>9</td><td>6</td></tr></tbody></table></div><p><span class="math-inline" data-math="inline">x=2</span> では、傾きは 4 です。<span class="math-inline" data-math="inline">x</span> をごく少し右に動かすと、<span class="math-inline" data-math="inline">y</span> はその量のおよそ4倍増えます。<span class="math-inline" data-math="inline">x=0</span> では、傾きは 0 です。ボウルの底にいます。</p><p>形式的な定義：</p><div class="math-display" data-math="display">f'(x) = \lim_{h \to 0} \frac{f(x + h) - f(x)}{h}</div><p>コードでは、極限を飛ばして非常に小さな<span class="math-inline" data-math="inline">h</span>を使うだけだ。それが数値微分だ。</p><h3 id="partial-derivatives-one-variable-at-a-time">偏微分：一度に1つの変数</h3><p>本物の関数は多数の入力を持つ。ニューラルネットワークの損失は数千の重みに依存する。偏導関数は、1 つ以外のすべての変数を定数として固定し、その 1 つについて微分する。</p><div class="math-display" data-math="display">\begin{aligned}
+f(x, y) &amp;= x^2 + 3xy + y^2 \\[4pt]
+\frac{\partial f}{\partial x} &amp;= 2x + 3y \quad \text{(treat } y \text{ as a constant)} \\
+\frac{\partial f}{\partial y} &amp;= 3x + 2y \quad \text{(treat } x \text{ as a constant)}
+\end{aligned}</div><p>各偏導関数は、ただこの1つの重みを少し動かしたとき、損失がどう変わるかへの答えです。</p><h3 id="the-gradient-vector-of-all-partial-derivatives">勾配: すべての偏微分のベクトル</h3><p>勾配はすべての偏微分を1つのベクトルにまとめます。関数<span class="math-inline" data-math="inline">f(x, y, z)</span>の場合、勾配は次のとおりです:</p><div class="math-display" data-math="display">\nabla f = \left[ \frac{\partial f}{\partial x}, \frac{\partial f}{\partial y}, \frac{\partial f}{\partial z} \right]</div><p>勾配は最急上昇の方向を指します。関数を最小化するには、逆方向に進みます。</p><p><strong><span class="math-inline" data-math="inline">f(x,y) = x^2 + y^2</span> の等高線図:</strong></p><p>この関数は同心円を等高線とするボウル形状になる。最小値は (0, 0) にある。</p><div class="table-wrap"><table><thead><tr><th>ポイント</th><th><span class="math-inline" data-math="inline">\nabla f</span></th><th><span class="math-inline" data-math="inline">-\nabla f</span>（降下方向）</th></tr></thead><tbody><tr><td>(1, 1)</td><td>[2, 2]（上り方向、最小値から離れる）</td><td>[-2, -2]（下り方向、最小値へ向かう）</td></tr><tr><td>(0, 0)</td><td>[0, 0]（平坦、最小値にいる）</td><td>[0, 0]</td></tr></tbody></table></div><p>これは勾配降下法の図解です。勾配を計算し、符号を反転し、一歩進みます。</p><h3 id="the-connection-to-optimization">最適化との接続</h3><p>ニューラルネットワークの学習は最適化です。モデルがどれだけ間違っているかを測る損失関数 <span class="math-inline" data-math="inline">L(w_1, w_2, \ldots, w_n)</span> があります。それを最小化したい。</p><pre><button class="code-copy" data-code="Gradient descent update rule:
+
+  w_new = w_old - learning_rate * dL/dw
+
+For every weight:
+  1. Compute the partial derivative of loss with respect to that weight
+  2. Subtract a small multiple of it from the weight
+  3. Repeat">Copy</button><code>Gradient descent update rule:
+
+  w_new = w_old - learning_rate * dL/dw
+
+For every weight:
+  <span class="syn-number">1</span>. Compute the partial derivative of loss with respect to that weight
+  <span class="syn-number">2</span>. Subtract a small multiple of it <span class="syn-keyword">from</span> the weight
+  <span class="syn-number">3</span>. Repeat</code></pre><p>学習率はステップサイズを制御します。大きすぎるとオーバーシュートします。小さすぎると這うようにしか進みません。</p><p><strong>損失の景観（1次元スライス）:</strong></p><p>損失関数 <span class="math-inline" data-math="inline">L(w)</span> は、重み <span class="math-inline" data-math="inline">w</span> が変化すると、山と谷を持つ曲線を形成します。</p><div class="table-wrap"><table><thead><tr><th>特徴</th><th>説明</th></tr></thead><tbody><tr><td>グローバル最小値</td><td>曲線全体の最も低い点 — 最良の解</td></tr><tr><td>ローカル最小値</td><td>隣接する領域より低いですが、全体で最低ではない谷</td></tr><tr><td>傾き</td><td>勾配降下法はどの出発点からでも下り坂の勾配に沿って進む</td></tr></tbody></table></div><p>勾配降下法は下り坂の勾配に沿って進む。局所最小値に陥ることはあるが、高次元空間（数百万の重み）ではこれは実際上ほとんど問題にならない。</p><h3 id="numerical-vs-analytical-derivatives">Numerical vs analytical derivatives</h3><p>微分を計算する方法は2つあります。</p><p>解析的: 微積分の規則を手で適用する。<span class="math-inline" data-math="inline">f(x) = x^2</span> の場合、導関数は <span class="math-inline" data-math="inline">f'(x) = 2x</span> である。正確で、高速である</p><p>数値: 定義を用いて近似します。ごく小さな<code>h</code>について<span class="math-inline" data-math="inline">f(x+h)</span>と<span class="math-inline" data-math="inline">f(x-h)</span>を計算し、その差を使います。</p><pre><button class="code-copy" data-code="Numerical (central difference):
+
+f'(x) ~= f(x + h) - f(x - h)
+          -----------------------
+                  2h
+
+h = 0.0001 works well in practice">Copy</button><code>Numerical (central difference):
+
+f'(x) ~= f(x + h) - f(x - h)
+          -----------------------
+                  2h
+
+h = <span class="syn-number">0.0001</span> works well in practice</code></pre><p>数値微分は遅いですが、どんな関数にも使えます。解析的微分は速いですが、式を自分で導出する必要があります。ニューラルネットワークのフレームワークは第三の方法、つまり自動微分を使います。これは厳密な微分を機械的に計算します。第3フェーズでそれを目にすることになります。</p><h3 id="derivatives-by-hand-for-simple-functions">単純な関数の微分を手計算で</h3><p>これらはMLで繰り返し目にする微分です。</p><pre><button class="code-copy" data-code="Function        Derivative       Used in
+--------        ----------       -------
+f(x) = x^2     f'(x) = 2x      Loss functions (MSE)
+f(x) = wx + b  f'(w) = x        Linear layer (gradient w.r.t. weight)
+                f'(b) = 1        Linear layer (gradient w.r.t. bias)
+                f'(x) = w        Linear layer (gradient w.r.t. input)
+f(x) = e^x     f'(x) = e^x     Softmax, attention
+f(x) = ln(x)   f'(x) = 1/x     Cross-entropy loss
+f(x) = 1/(1+e^-x)  f'(x) = f(x)(1-f(x))   Sigmoid activation">Copy</button><code>Function        Derivative       Used in
+--------        ----------       -------
+f(x) = x^<span class="syn-number">2</span>     f'(x) = 2x      Loss functions (MSE)
+f(x) = wx + b  f'(w) = x        Linear layer (gradient w.r.t. weight)
+                f'(b) = <span class="syn-number">1</span>        Linear layer (gradient w.r.t. bias)
+                f'(x) = w        Linear layer (gradient w.r.t. input)
+f(x) = e^x     f'(x) = e^x     Softmax, attention
+f(x) = ln(x)   f'(x) = <span class="syn-number">1</span>/x     Cross-entropy loss
+f(x) = <span class="syn-number">1</span>/(<span class="syn-number">1</span>+e^-x)  f'(x) = f(x)(<span class="syn-number">1</span>-f(x))   Sigmoid activation</code></pre><p><span class="math-inline" data-math="inline">f(x) = x^2</span> の場合：</p><pre><button class="code-copy" data-code="f(x) = x^2    f'(x) = 2x
+
+  x    f(x)   f'(x)   meaning
+  -2    4      -4      slope tilts left (decreasing)
+  -1    1      -2      slope tilts left (decreasing)
+   0    0       0      flat (minimum!)
+   1    1       2      slope tilts right (increasing)
+   2    4       4      slope tilts right (increasing)">Copy</button><code>f(x) = x^<span class="syn-number">2</span>    f'(x) = 2x
+
+  x    f(x)   f'(x)   meaning
+  -<span class="syn-number">2</span>    <span class="syn-number">4</span>      -<span class="syn-number">4</span>      slope tilts left (decreasing)
+  -<span class="syn-number">1</span>    <span class="syn-number">1</span>      -<span class="syn-number">2</span>      slope tilts left (decreasing)
+   <span class="syn-number">0</span>    <span class="syn-number">0</span>       <span class="syn-number">0</span>      flat (minimum!)
+   <span class="syn-number">1</span>    <span class="syn-number">1</span>       <span class="syn-number">2</span>      slope tilts right (increasing)
+   <span class="syn-number">2</span>    <span class="syn-number">4</span>       <span class="syn-number">4</span>      slope tilts right (increasing)</code></pre><p><span class="math-inline" data-math="inline">f(w) = wx + b</span> で <span class="math-inline" data-math="inline">x=3</span>、<span class="math-inline" data-math="inline">b=1</span> の場合：</p><pre><button class="code-copy" data-code="f(w) = 3w + 1    f'(w) = 3
+
+The derivative with respect to w is just x.
+If x is big, a small change in w causes a big change in output.">Copy</button><code>f(w) = 3w + <span class="syn-number">1</span>    f'(w) = <span class="syn-number">3</span>
+
+The derivative with respect to w is just x.
+If x is big, a small change in w causes a big change in output.</code></pre><h3 id="the-chain-rule">連鎖律</h3><p>関数が合成される場合、連鎖律は微分方法を示す。</p><pre><button class="code-copy" data-code="If y = f(g(x)), then dy/dx = f'(g(x)) * g'(x)
+
+Example: y = (3x + 1)^2
+  outer: f(u) = u^2       f'(u) = 2u
+  inner: g(x) = 3x + 1    g'(x) = 3
+  dy/dx = 2(3x + 1) * 3 = 6(3x + 1)">Copy</button><code>If y = f(g(x)), then dy/dx = f'(g(x)) * g'(x)
+
+Example: y = (3x + <span class="syn-number">1</span>)^<span class="syn-number">2</span>
+  outer: f(u) = u^<span class="syn-number">2</span>       f'(u) = 2u
+  inner: g(x) = 3x + <span class="syn-number">1</span>    g'(x) = <span class="syn-number">3</span>
+  dy/dx = <span class="syn-number">2</span>(3x + <span class="syn-number">1</span>) * <span class="syn-number">3</span> = <span class="syn-number">6</span>(3x + <span class="syn-number">1</span>)</code></pre><p>ニューラルネットワークは関数の連鎖である：入力 -&gt; 線形 -&gt; 活性化 -&gt; 線形 -&gt; 活性化 -&gt; 損失。逆伝播は出力から入力へ繰り返し適用される連鎖律である。それがアルゴリズムのすべてだ。</p><h3 id="the-hessian-matrix">ヘッセ行列</h3><p>勾配は傾きを教えてくれます。ヘッセ行列は曲率を教えてくれます。</p><p>ヘッセ行列は2階偏導関数の行列です。関数<span class="math-inline" data-math="inline">f(x_1, x_2, \ldots, x_n)</span>に対して、ヘッセ行列の<span class="math-inline" data-math="inline">(i, j)</span>の要素は次のとおりです:</p><div class="math-display" data-math="display">H_{ij} = \frac{\partial^2 f}{\partial x_i \, \partial x_j}</div><p>2 変数関数 <span class="math-inline" data-math="inline">f(x, y)</span> の場合：</p><div class="math-display" data-math="display">H = \begin{bmatrix} \dfrac{\partial^2 f}{\partial x^2} &amp; \dfrac{\partial^2 f}{\partial x \, \partial y} \\[8pt] \dfrac{\partial^2 f}{\partial y \, \partial x} &amp; \dfrac{\partial^2 f}{\partial y^2} \end{bmatrix}</div><p><strong>What the Hessian tells you at a critical point (where gradient = 0):</strong></p><div class="table-wrap"><table><thead><tr><th>ヘッセ行列の性質</th><th>意味</th><th>表面の例</th></tr></thead><tbody><tr><td>正定（すべての固有値 &gt; 0）</td><td>ローカル最小値</td><td>上向きのボウル</td></tr><tr><td>負の定値（すべての固有値が&lt; 0）</td><td>ローカル最大値</td><td>下向きのボウル</td></tr><tr><td>不定（混合固有値）</td><td>鞍点</td><td>馬の鞍型形状</td></tr></tbody></table></div><p><strong>例:</strong> <span class="math-inline" data-math="inline">f(x, y) = x^2 - y^2</span> (鞍点関数)</p><pre><button class="code-copy" data-code="df/dx = 2x       df/dy = -2y
+d^2f/dx^2 = 2    d^2f/dy^2 = -2    d^2f/dxdy = 0
+
+H = | 2   0 |
+    | 0  -2 |
+
+Eigenvalues: 2 and -2 (one positive, one negative)
+--&gt; Saddle point at (0, 0)">Copy</button><code>df/dx = 2x       df/dy = -2y
+d^2f/dx^<span class="syn-number">2</span> = <span class="syn-number">2</span>    d^2f/dy^<span class="syn-number">2</span> = -<span class="syn-number">2</span>    d^2f/dxdy = <span class="syn-number">0</span>
+
+H = | <span class="syn-number">2</span>   <span class="syn-number">0</span> |
+    | <span class="syn-number">0</span>  -<span class="syn-number">2</span> |
+
+Eigenvalues: <span class="syn-number">2</span> and -<span class="syn-number">2</span> (one positive, one negative)
+--&gt; Saddle point at (<span class="syn-number">0</span>, <span class="syn-number">0</span>)</code></pre><p><span class="math-inline" data-math="inline">f(x, y) = x^2 + y^2</span>（ボウル）と比較する：</p><pre><button class="code-copy" data-code="H = | 2  0 |
+    | 0  2 |
+
+Eigenvalues: 2 and 2 (both positive)
+--&gt; Local minimum at (0, 0)">Copy</button><code>H = | <span class="syn-number">2</span>  <span class="syn-number">0</span> |
+    | <span class="syn-number">0</span>  <span class="syn-number">2</span> |
+
+Eigenvalues: <span class="syn-number">2</span> and <span class="syn-number">2</span> (both positive)
+--&gt; Local minimum at (<span class="syn-number">0</span>, <span class="syn-number">0</span>)</code></pre><p><strong>ML においてヘッセ行列がなぜ重要か：</strong></p><p>ニュートン法は勾配降下法より良い最適化ステップをヘッセianを使って取る。単に傾きに従うのではなく、曲率を考慮する：</p><div class="math-display" data-math="display">\begin{aligned}
+\text{Newton's update:} \quad &amp; w_{\text{new}} = w_{\text{old}} - H^{-1} \cdot \text{gradient} \\
+\text{Gradient descent:} \quad &amp; w_{\text{new}} = w_{\text{old}} - \text{lr} \cdot \text{gradient}
+\end{aligned}</div><p>ニュートン法はヘッセian「勾配を再スケールする」ため、より速く収束する。急な方向はステップが小さくなり、フラットな方向はステップが大きくなる。</p><p>注意点: <span class="math-inline" data-math="inline">N</span> 個のパラメータを持つニューラルネットワークでは、ヘッセ行列は <span class="math-inline" data-math="inline">N \times N</span> です。100万パラメータのモデルでは1兆エントリの行列が必要です。これが近似を使う理由です。</p><div class="table-wrap"><table><thead><tr><th>方法</th><th>何を使うか</th><th>コスト</th><th>収束</th></tr></thead><tbody><tr><td>勾配降下法</td><td>最初の微分のみ</td><td><span class="math-inline" data-math="inline">O(N)</span> 1 ステップあたり</td><td>遅い（線形）</td></tr><tr><td>ニュートン法</td><td>フルヘッセ行列</td><td><span class="math-inline" data-math="inline">O(N^3)</span> 1 ステップあたり</td><td>速い（二次）</td></tr><tr><td>L-BFGS</td><td>勾配履歴から近似ヘッセ行列を計算する</td><td><span class="math-inline" data-math="inline">O(N)</span> 1 ステップあたり</td><td>中程度（超線形）</td></tr><tr><td>Adam</td><td>パラメータごとの適応的学習率（対角ヘッセ行列の近似）</td><td><span class="math-inline" data-math="inline">O(N)</span> 1 ステップあたり</td><td>中程度</td></tr><tr><td>自然勾配</td><td>フィッシャー情報行列（統計的ヘッセ行列）</td><td><span class="math-inline" data-math="inline">O(N^2)</span> 1 ステップあたり</td><td>速い</td></tr></tbody></table></div><p>実践では、Adamはディープラーニングのデフォルトオプティマイザーです。パラメータごとの勾配の移動平均と分散を追跡することで、二次情報を安価に近似します。</p><h3 id="taylor-series-approximation">テイラー級数近似</h3><p>任意の滑らかな関数は局所的に多項式で近似できる：</p><div class="math-display" data-math="display">f(x + h) = f(x) + f'(x)\,h + \frac{1}{2} f''(x)\,h^2 + \frac{1}{6} f'''(x)\,h^3 + \cdots</div><p>項を多く含めるほど近似は良くなります。ただし <span class="math-inline" data-math="inline">x</span> の近傍でのみです。</p><p><strong>テイラー展開が ML においてなぜ重要か：</strong></p><ul><li><strong>一次テイラー展開 = 勾配降下法。</strong> <span class="math-inline" data-math="inline">f(x + h) \approx f(x) + f'(x) h</span>を使うとき、線形近似をしている。勾配降下法はこの線形モデルを最小化して<span class="math-inline" data-math="inline">h = -\text{lr} \cdot f'(x)</span>を選ぶ。</li></ul><ul><li><strong>2次テイラー展開 = ニュートン法。</strong> <span class="math-inline" data-math="inline">f(x + h) \approx f(x) + f'(x) h + \frac{1}{2} f''(x) h^2</span> を使うと、二次モデルが得られる。これを最小化すると <span class="math-inline" data-math="inline">h = -f'(x)/f''(x)</span> -- ニュートンステップが得られる。</li></ul><ul><li><strong>損失関数の設計.</strong> MSEと交差エントロピーは滑らかであり、そのことはテイラー展開が良好に振る舞うことを意味します。これは偶然ではありません。滑らかな損失は最適化を予測可能にします。</li></ul><pre><button class="code-copy" data-code="Approximation order    What it captures    Optimization method
+-------------------    -----------------   -------------------
+0th order (constant)   Just the value      Random search
+1st order (linear)     Slope               Gradient descent
+2nd order (quadratic)  Curvature           Newton's method
+Higher orders          Finer structure     Rarely used in ML">Copy</button><code>Approximation order    What it captures    Optimization method
+-------------------    -----------------   -------------------
+0th order (constant)   Just the value      Random search
+1st order (linear)     Slope               Gradient descent
+2nd order (quadratic)  Curvature           Newton's method
+Higher orders          Finer structure     Rarely used in ML</code></pre><p>重要な洞察: 勾配ベースの最適化はすべて、本質的に損失関数を局所的に近似し、その近似の最小値へステップすることです。</p><h3 id="integrals-in-ml">MLにおける積分</h3><p>微分は変化率を示す。積分は蓄積を計算する — 曲線下の面積。</p><p>MLでは、手計算で積分を計算することはめったにないが、その概念はいたるところに登場する：</p><p><strong>Probability（確率）</strong>. 密度 <span class="math-inline" data-math="inline">p(x)</span> を持つ連続確率変数に対して:</p><div class="math-display" data-math="display">P(a &lt; X &lt; b) = \int_a^b p(x) \, dx</div><p><span class="math-inline" data-math="inline">a</span> と <span class="math-inline" data-math="inline">b</span> の間の確率密度曲線の下の面積は、その範囲に落ちる確率です。</p><p><strong>Expected value.</strong> 確率で重み付けされた平均的な結果：</p><div class="math-display" data-math="display">\mathbb{E}[f(X)] = \int f(x) \, p(x) \, dx</div><p>データ分布にわたる期待損失は積分です。学習はこれの経験的近似を最小化します。</p><p><strong>KL divergence.</strong> 2つの分布がどれだけ異なるかを測る：</p><div class="math-display" data-math="display">\mathrm{KL}(p \,\|\, q) = \int p(x) \log \frac{p(x)}{q(x)} \, dx</div><p>VAE、知識蒸留、ベイズ推論で使用される。</p><p><strong>正規化定数。</strong> ベイズ推論では：</p><div class="math-display" data-math="display">p(w \mid \text{data}) = \frac{p(\text{data} \mid w) \, p(w)}{\int p(\text{data} \mid w) \, p(w) \, dw}</div><p>分母はあり得るすべてのパラメータ値にわたる積分です。しばしば計算困難なため、MCMCや変分推論のような近似を使用します。</p><div class="table-wrap"><table><thead><tr><th>積分の概念</th><th>ML における出現箇所</th></tr></thead><tbody><tr><td>曲線下面積</td><td>密度関数からの確率</td></tr><tr><td>期待値</td><td>損失関数、リスク最小化（Loss functions, risk minimization）</td></tr><tr><td>ダイバージェンス</td><td>VAEs、ポリシー最適化、蒸留</td></tr><tr><td>正規化</td><td>Bayesian posteriors, softmax denominator</td></tr><tr><td>周辺尤度</td><td>モデル比較、エビデンス下限（ELBO）</td></tr></tbody></table></div><h3 id="multivariable-chain-rule-in-a-computation-graph">計算グラフにおける多変量連鎖律</h3><p>連鎖律は、線上のスカラー関数にだけ適用されるわけではありません。ニューラルネットワークでは、変数が分岐して合流します。単純なフォワードパスを通して微分がどのように流れるかは以下の通りです。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph LR
+    x["x (input)"] --&gt;|"*w"| z1["z1 = w*x"]
+    z1 --&gt;|"+b"| z2["z2 = w*x + b"]
+    z2 --&gt;|"sigmoid"| a["a = sigmoid(z2)"]
+    a --&gt;|"loss fn"| L["L = -(y*log(a) + (1-y)*log(1-a))"]</div></div></div></details><p>逆伝播は右から左へ勾配を計算します：</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph RL
+    dL["dL/dL = 1"] --&gt;|"dL/da"| da["dL/da = -y/a + (1-y)/(1-a)"]
+    da --&gt;|"da/dz2 = a(1-a)"| dz2["dL/dz2 = dL/da * a(1-a)"]
+    dz2 --&gt;|"dz2/dw = x"| dw["dL/dw = dL/dz2 * x"]
+    dz2 --&gt;|"dz2/db = 1"| db["dL/db = dL/dz2 * 1"]</div></div></div></details><p>各矢印は局所微分を乗じる。任意のパラメータの勾配は、損失からそのパラメータまでの経路に沿ったすべての局所微分の積である。経路が分岐して合流するときは、寄与を合計する（多変量連鎖律）。</p><p>これはバックプロパゲーションがすべてなものだ：計算グラフを通じて出力から入力へ体系的に適用された連鎖律。</p><h3 id="the-jacobian-matrix">ヤコビ行列</h3><p>関数がベクトルをベクトルに写す場合（ニューラルネットワークの層など）、その導関数は行列である。ヤコビアンには、すべての出力に対するすべての入力の偏導関数が含まれる。</p><p><span class="math-inline" data-math="inline">f: \mathbb{R}^n \to \mathbb{R}^m</span> の場合、ヤコビアン <span class="math-inline" data-math="inline">J</span> は <span class="math-inline" data-math="inline">m \times n</span> の行列です：</p><div class="table-wrap"><table><thead><tr><th></th><th><span class="math-inline" data-math="inline">x_1</span></th><th><span class="math-inline" data-math="inline">x_2</span></th><th>...</th><th><span class="math-inline" data-math="inline">x_n</span></th></tr></thead><tbody><tr><td><span class="math-inline" data-math="inline">f_1</span></td><td><span class="math-inline" data-math="inline">\partial f_1/\partial x_1</span></td><td><span class="math-inline" data-math="inline">\partial f_1/\partial x_2</span></td><td>...</td><td><span class="math-inline" data-math="inline">\partial f_1/\partial x_n</span></td></tr><tr><td><span class="math-inline" data-math="inline">f_2</span></td><td><span class="math-inline" data-math="inline">\partial f_2/\partial x_1</span></td><td><span class="math-inline" data-math="inline">\partial f_2/\partial x_2</span></td><td>...</td><td><span class="math-inline" data-math="inline">\partial f_2/\partial x_n</span></td></tr><tr><td>...</td><td>...</td><td>...</td><td>...</td><td>...</td></tr><tr><td><span class="math-inline" data-math="inline">f_m</span></td><td><span class="math-inline" data-math="inline">\partial f_m/\partial x_1</span></td><td><span class="math-inline" data-math="inline">\partial f_m/\partial x_2</span></td><td>...</td><td><span class="math-inline" data-math="inline">\partial f_m/\partial x_n</span></td></tr></tbody></table></div><p>ニューラルネットワークのヤコビアンを手計算することはありません。PyTorchが処理します。しかし、その存在を知っていることは、バックプロパゲーションの形状を理解するのに役立ちます。ある層が<span class="math-inline" data-math="inline">\mathbb{R}^n</span>から<span class="math-inline" data-math="inline">\mathbb{R}^m</span>に写像する場合、そのヤコビアンは<span class="math-inline" data-math="inline">m \times n</span>です。勾配はこの行列の転置を介して逆方向に流れます。</p><h3 id="why-this-matters-for-neural-networks">ニューラルネットワークにとってなぜこれが重要なのか</h3><p>ニューラルネットワークのすべての重みは勾配を得る。勾配は、その重みをどう調整すれば損失を減らせるかを教えてくれる。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">graph LR
+    subgraph Forward["Forward Pass"]
+        I["input"] --&gt; W1["W1"] --&gt; R["relu"] --&gt; W2["W2"] --&gt; S["softmax"] --&gt; L["loss"]
+    end</div></div></div></details><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="4"><div class="mermaid mermaid-source" id="mermaid-4">graph RL
+    subgraph Backward["Backward Pass"]
+        dL["dL/dloss"] --&gt; dW2["dL/dW2"] --&gt; d2["..."] --&gt; dW1["dL/dW1"]
+    end</div></div></div></details><p>各重み更新：</p><ul><li><code>W1 = W1 - lr * dL/dW1</code></li><li><code>W2 = W2 - lr * dL/dW2</code></li></ul><p>フォワードパスは予測と損失を計算する。バックワードパスは損失の、すべての重みに関する勾配を計算する。次に、すべての重みが小さなステップで下り坂を進む。何百万ステップも繰り返す。それが深層学習である。</p><div class="lesson-figure" data-figure="derivative-tangent"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">derivative-tangent</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-numerical-derivative-from-scratch">ステップ 1: 数値微分をゼロから実装（Numerical derivative from scratch）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def numerical_derivative(f, x, h=1e-7):
+    return (f(x + h) - f(x - h)) / (2 * h)
+
+def f(x):
+    return x ** 2
+
+for x in [-2, -1, 0, 1, 2]:
+    numerical = numerical_derivative(f, x)
+    analytical = 2 * x
+    print(f&quot;x={x:2d}  f'(x) numerical={numerical:.6f}  analytical={analytical:.1f}&quot;)">Copy</button><code><span class="syn-keyword">def</span> numerical_derivative(f, x, h=1e-<span class="syn-number">7</span>):
+    <span class="syn-keyword">return</span> (f(x + h) - f(x - h)) / (<span class="syn-number">2</span> * h)
+
+<span class="syn-keyword">def</span> f(x):
+    <span class="syn-keyword">return</span> x ** <span class="syn-number">2</span>
+
+<span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> [-<span class="syn-number">2</span>, -<span class="syn-number">1</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">2</span>]:
+    numerical = numerical_derivative(f, x)
+    analytical = <span class="syn-number">2</span> * x
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"x={x:2d}  f'(x) numerical={numerical:.6f}  analytical={analytical:.1f}"</span>)</code></pre><p>数値微分は解析微分と多くの小数点まで一致する。</p><h3 id="step-2-partial-derivatives-and-gradients">ステップ2: 偏微分と勾配</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def numerical_gradient(f, point, h=1e-7):
+    gradient = []
+    for i in range(len(point)):
+        point_plus = list(point)
+        point_minus = list(point)
+        point_plus[i] += h
+        point_minus[i] -= h
+        partial = (f(point_plus) - f(point_minus)) / (2 * h)
+        gradient.append(partial)
+    return gradient
+
+def f_multi(point):
+    x, y = point
+    return x**2 + 3*x*y + y**2
+
+grad = numerical_gradient(f_multi, [1.0, 2.0])
+print(f&quot;Numerical gradient at (1,2): {[f'{g:.4f}' for g in grad]}&quot;)
+print(f&quot;Analytical gradient at (1,2): [2*1+3*2, 3*1+2*2] = [{2*1+3*2}, {3*1+2*2}]&quot;)">Copy</button><code><span class="syn-keyword">def</span> numerical_gradient(f, point, h=1e-<span class="syn-number">7</span>):
+    gradient = []
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(point)):
+        point_plus = list(point)
+        point_minus = list(point)
+        point_plus[i] += h
+        point_minus[i] -= h
+        partial = (f(point_plus) - f(point_minus)) / (<span class="syn-number">2</span> * h)
+        gradient.append(partial)
+    <span class="syn-keyword">return</span> gradient
+
+<span class="syn-keyword">def</span> f_multi(point):
+    x, y = point
+    <span class="syn-keyword">return</span> x**<span class="syn-number">2</span> + <span class="syn-number">3</span>*x*y + y**<span class="syn-number">2</span>
+
+grad = numerical_gradient(f_multi, [<span class="syn-number">1.0</span>, <span class="syn-number">2.0</span>])
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Numerical gradient at (1,2): {[f'{g:.4f}' for g in grad]}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Analytical gradient at (1,2): [2*1+3*2, 3*1+2*2] = [{2*1+3*2}, {3*1+2*2}]"</span>)</code></pre><h3 id="step-3-gradient-descent-to-find-the-minimum-of-f-x-x-2">ステップ3：f(x) = x^2の最小値を求めるための勾配降下法</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='x = 5.0
+lr = 0.1
+for step in range(20):
+    grad = 2 * x
+    x = x - lr * grad
+    print(f"step {step:2d}  x={x:8.4f}  f(x)={x**2:10.6f}")'>Copy</button><code>x = <span class="syn-number">5.0</span>
+lr = <span class="syn-number">0.1</span>
+<span class="syn-keyword">for</span> step <span class="syn-keyword">in</span> range(<span class="syn-number">20</span>):
+    grad = <span class="syn-number">2</span> * x
+    x = x - lr * grad
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"step {step:2d}  x={x:8.4f}  f(x)={x**2:10.6f}"</span>)</code></pre><p><span class="math-inline" data-math="inline">x=5</span> から始まり、各ステップは <span class="math-inline" data-math="inline">x=0</span>（最小値）に近づきます。</p><h3 id="step-4-gradient-descent-on-a-2d-function">ステップ4: 2次元関数における勾配降下法</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def f_2d(point):
+    x, y = point
+    return x**2 + y**2
+
+point = [4.0, 3.0]
+lr = 0.1
+for step in range(30):
+    grad = numerical_gradient(f_2d, point)
+    point = [p - lr * g for p, g in zip(point, grad)]
+    loss = f_2d(point)
+    if step % 5 == 0 or step == 29:
+        print(f"step {step:2d}  point=({point[0]:7.4f}, {point[1]:7.4f})  f={loss:.6f}")'>Copy</button><code><span class="syn-keyword">def</span> f_2d(point):
+    x, y = point
+    <span class="syn-keyword">return</span> x**<span class="syn-number">2</span> + y**<span class="syn-number">2</span>
+
+point = [<span class="syn-number">4.0</span>, <span class="syn-number">3.0</span>]
+lr = <span class="syn-number">0.1</span>
+<span class="syn-keyword">for</span> step <span class="syn-keyword">in</span> range(<span class="syn-number">30</span>):
+    grad = numerical_gradient(f_2d, point)
+    point = [p - lr * g <span class="syn-keyword">for</span> p, g <span class="syn-keyword">in</span> zip(point, grad)]
+    loss = f_2d(point)
+    <span class="syn-keyword">if</span> step % <span class="syn-number">5</span> == <span class="syn-number">0</span> <span class="syn-keyword">or</span> step == <span class="syn-number">29</span>:
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"step {step:2d}  point=({point[0]:7.4f}, {point[1]:7.4f})  f={loss:.6f}"</span>)</code></pre><h3 id="step-5-comparing-numerical-and-analytical-derivatives">ステップ5：数値微分と解析微分の比較</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import math
+
+test_functions = [
+    (&quot;x^2&quot;,      lambda x: x**2,          lambda x: 2*x),
+    (&quot;x^3&quot;,      lambda x: x**3,          lambda x: 3*x**2),
+    (&quot;sin(x)&quot;,   lambda x: math.sin(x),   lambda x: math.cos(x)),
+    (&quot;e^x&quot;,      lambda x: math.exp(x),   lambda x: math.exp(x)),
+    (&quot;1/x&quot;,      lambda x: 1/x,           lambda x: -1/x**2),
+]
+
+x = 2.0
+print(f&quot;{'Function':&lt;12} {'Numerical':&gt;12} {'Analytical':&gt;12} {'Error':&gt;12}&quot;)
+print(&quot;-&quot; * 50)
+for name, f, df in test_functions:
+    num = numerical_derivative(f, x)
+    ana = df(x)
+    err = abs(num - ana)
+    print(f&quot;{name:&lt;12} {num:12.6f} {ana:12.6f} {err:12.2e}&quot;)">Copy</button><code><span class="syn-keyword">import</span> math
+
+test_functions = [
+    (<span class="syn-string">"x^2"</span>,      <span class="syn-keyword">lambda</span> x: x**<span class="syn-number">2</span>,          <span class="syn-keyword">lambda</span> x: <span class="syn-number">2</span>*x),
+    (<span class="syn-string">"x^3"</span>,      <span class="syn-keyword">lambda</span> x: x**<span class="syn-number">3</span>,          <span class="syn-keyword">lambda</span> x: <span class="syn-number">3</span>*x**<span class="syn-number">2</span>),
+    (<span class="syn-string">"sin(x)"</span>,   <span class="syn-keyword">lambda</span> x: math.sin(x),   <span class="syn-keyword">lambda</span> x: math.cos(x)),
+    (<span class="syn-string">"e^x"</span>,      <span class="syn-keyword">lambda</span> x: math.exp(x),   <span class="syn-keyword">lambda</span> x: math.exp(x)),
+    (<span class="syn-string">"1/x"</span>,      <span class="syn-keyword">lambda</span> x: <span class="syn-number">1</span>/x,           <span class="syn-keyword">lambda</span> x: -<span class="syn-number">1</span>/x**<span class="syn-number">2</span>),
+]
+
+x = <span class="syn-number">2.0</span>
+<span class="syn-keyword">print</span>(f<span class="syn-string">"{'Function':&lt;12} {'Numerical':&gt;12} {'Analytical':&gt;12} {'Error':&gt;12}"</span>)
+<span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">50</span>)
+<span class="syn-keyword">for</span> name, f, df <span class="syn-keyword">in</span> test_functions:
+    num = numerical_derivative(f, x)
+    ana = df(x)
+    err = abs(num - ana)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"{name:&lt;12} {num:12.6f} {ana:12.6f} {err:12.2e}"</span>)</code></pre><h3 id="step-6-computing-the-hessian-numerically">ステップ6：ヘッセ行列の数値計算</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def hessian_2d(f, x, y, h=1e-5):
+    fxx = (f(x + h, y) - 2 * f(x, y) + f(x - h, y)) / (h ** 2)
+    fyy = (f(x, y + h) - 2 * f(x, y) + f(x, y - h)) / (h ** 2)
+    fxy = (f(x + h, y + h) - f(x + h, y - h) - f(x - h, y + h) + f(x - h, y - h)) / (4 * h ** 2)
+    return [[fxx, fxy], [fxy, fyy]]
+
+def saddle(x, y):
+    return x ** 2 - y ** 2
+
+def bowl(x, y):
+    return x ** 2 + y ** 2
+
+H_saddle = hessian_2d(saddle, 0.0, 0.0)
+H_bowl = hessian_2d(bowl, 0.0, 0.0)
+print(f"Saddle Hessian: {H_saddle}")  # [[2, 0], [0, -2]] -- mixed signs
+print(f"Bowl Hessian:   {H_bowl}")    # [[2, 0], [0, 2]]  -- both positive'>Copy</button><code><span class="syn-keyword">def</span> hessian_2d(f, x, y, h=1e-<span class="syn-number">5</span>):
+    fxx = (f(x + h, y) - <span class="syn-number">2</span> * f(x, y) + f(x - h, y)) / (h ** <span class="syn-number">2</span>)
+    fyy = (f(x, y + h) - <span class="syn-number">2</span> * f(x, y) + f(x, y - h)) / (h ** <span class="syn-number">2</span>)
+    fxy = (f(x + h, y + h) - f(x + h, y - h) - f(x - h, y + h) + f(x - h, y - h)) / (<span class="syn-number">4</span> * h ** <span class="syn-number">2</span>)
+    <span class="syn-keyword">return</span> [[fxx, fxy], [fxy, fyy]]
+
+<span class="syn-keyword">def</span> saddle(x, y):
+    <span class="syn-keyword">return</span> x ** <span class="syn-number">2</span> - y ** <span class="syn-number">2</span>
+
+<span class="syn-keyword">def</span> bowl(x, y):
+    <span class="syn-keyword">return</span> x ** <span class="syn-number">2</span> + y ** <span class="syn-number">2</span>
+
+H_saddle = hessian_2d(saddle, <span class="syn-number">0.0</span>, <span class="syn-number">0.0</span>)
+H_bowl = hessian_2d(bowl, <span class="syn-number">0.0</span>, <span class="syn-number">0.0</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Saddle Hessian: {H_saddle}"</span>)  <span class="syn-comment"># [[2, 0], [0, -2]] -- mixed signs</span>
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Bowl Hessian:   {H_bowl}"</span>)    <span class="syn-comment"># [[2, 0], [0, 2]]  -- both positive</span></code></pre><p>サドル関数のヘッセ行列は固有値2と-2を持ちます（符号が混在しており、サドル点であることを確認します）。ボウルは固有値2と2を持ちます（ともに正で、最小点であることを確認します）。</p><h3 id="step-7-taylor-approximation-in-action">ステップ7：テイラー近似の実践</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='import math
+
+def taylor_approx(f, f_prime, f_double_prime, x0, h, order=2):
+    result = f(x0)
+    if order &gt;= 1:
+        result += f_prime(x0) * h
+    if order &gt;= 2:
+        result += 0.5 * f_double_prime(x0) * h ** 2
+    return result
+
+x0 = 0.0
+for h in [0.1, 0.5, 1.0, 2.0]:
+    true_val = math.sin(h)
+    t1 = taylor_approx(math.sin, math.cos, lambda x: -math.sin(x), x0, h, order=1)
+    t2 = taylor_approx(math.sin, math.cos, lambda x: -math.sin(x), x0, h, order=2)
+    print(f"h={h:.1f}  sin(h)={true_val:.4f}  order1={t1:.4f}  order2={t2:.4f}")'>Copy</button><code><span class="syn-keyword">import</span> math
+
+<span class="syn-keyword">def</span> taylor_approx(f, f_prime, f_double_prime, x0, h, order=<span class="syn-number">2</span>):
+    result = f(x0)
+    <span class="syn-keyword">if</span> order &gt;= <span class="syn-number">1</span>:
+        result += f_prime(x0) * h
+    <span class="syn-keyword">if</span> order &gt;= <span class="syn-number">2</span>:
+        result += <span class="syn-number">0.5</span> * f_double_prime(x0) * h ** <span class="syn-number">2</span>
+    <span class="syn-keyword">return</span> result
+
+x0 = <span class="syn-number">0.0</span>
+<span class="syn-keyword">for</span> h <span class="syn-keyword">in</span> [<span class="syn-number">0.1</span>, <span class="syn-number">0.5</span>, <span class="syn-number">1.0</span>, <span class="syn-number">2.0</span>]:
+    true_val = math.sin(h)
+    t1 = taylor_approx(math.sin, math.cos, <span class="syn-keyword">lambda</span> x: -math.sin(x), x0, h, order=<span class="syn-number">1</span>)
+    t2 = taylor_approx(math.sin, math.cos, <span class="syn-keyword">lambda</span> x: -math.sin(x), x0, h, order=<span class="syn-number">2</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"h={h:.1f}  sin(h)={true_val:.4f}  order1={t1:.4f}  order2={t2:.4f}"</span>)</code></pre><p><span class="math-inline" data-math="inline">x_0=0</span>の付近では、<span class="math-inline" data-math="inline">\sin(x) \approx x</span>（1次テイラー近似）。近似は<span class="math-inline" data-math="inline">h</span>が小さいときは非常に優れるが、<span class="math-inline" data-math="inline">h</span>が大きいと破綻する。勾配降下が小さな学習率で最もうまくいくのは、毎ステップ線形近似が正確だと仮定するからだ。</p><h3 id="step-8-why-this-matters-for-a-neural-network">ステップ8：ニューラルネットワークにとってなぜ重要か</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='import random
+
+random.seed(42)
+
+w = random.gauss(0, 1)
+b = random.gauss(0, 1)
+lr = 0.01
+
+xs = [1.0, 2.0, 3.0, 4.0, 5.0]
+ys = [3.0, 5.0, 7.0, 9.0, 11.0]
+
+for epoch in range(200):
+    total_loss = 0
+    dw = 0
+    db = 0
+    for x, y in zip(xs, ys):
+        pred = w * x + b
+        error = pred - y
+        total_loss += error ** 2
+        dw += 2 * error * x
+        db += 2 * error
+    dw /= len(xs)
+    db /= len(xs)
+    total_loss /= len(xs)
+    w -= lr * dw
+    b -= lr * db
+    if epoch % 40 == 0 or epoch == 199:
+        print(f"epoch {epoch:3d}  w={w:.4f}  b={b:.4f}  loss={total_loss:.6f}")
+
+print(f"\nLearned: y = {w:.2f}x + {b:.2f}")
+print(f"Actual:  y = 2x + 1")'>Copy</button><code><span class="syn-keyword">import</span> random
+
+random.seed(<span class="syn-number">42</span>)
+
+w = random.gauss(<span class="syn-number">0</span>, <span class="syn-number">1</span>)
+b = random.gauss(<span class="syn-number">0</span>, <span class="syn-number">1</span>)
+lr = <span class="syn-number">0.01</span>
+
+xs = [<span class="syn-number">1.0</span>, <span class="syn-number">2.0</span>, <span class="syn-number">3.0</span>, <span class="syn-number">4.0</span>, <span class="syn-number">5.0</span>]
+ys = [<span class="syn-number">3.0</span>, <span class="syn-number">5.0</span>, <span class="syn-number">7.0</span>, <span class="syn-number">9.0</span>, <span class="syn-number">11.0</span>]
+
+<span class="syn-keyword">for</span> epoch <span class="syn-keyword">in</span> range(<span class="syn-number">200</span>):
+    total_loss = <span class="syn-number">0</span>
+    dw = <span class="syn-number">0</span>
+    db = <span class="syn-number">0</span>
+    <span class="syn-keyword">for</span> x, y <span class="syn-keyword">in</span> zip(xs, ys):
+        pred = w * x + b
+        error = pred - y
+        total_loss += error ** <span class="syn-number">2</span>
+        dw += <span class="syn-number">2</span> * error * x
+        db += <span class="syn-number">2</span> * error
+    dw /= len(xs)
+    db /= len(xs)
+    total_loss /= len(xs)
+    w -= lr * dw
+    b -= lr * db
+    <span class="syn-keyword">if</span> epoch % <span class="syn-number">40</span> == <span class="syn-number">0</span> <span class="syn-keyword">or</span> epoch == <span class="syn-number">199</span>:
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"epoch {epoch:3d}  w={w:.4f}  b={b:.4f}  loss={total_loss:.6f}"</span>)
+
+<span class="syn-keyword">print</span>(f<span class="syn-string">"\nLearned: y = {w:.2f}x + {b:.2f}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Actual:  y = 2x + 1"</span>)</code></pre><p>すべての勾配ベースのトレーニングループはこのパターンに従います：予測、損失の計算、勾配の計算、重みの更新。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>NumPy を使う場合、同じ操作はより高速でより簡潔です:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import numpy as np
+
+x = np.array([1, 2, 3, 4, 5], dtype=float)
+y = np.array([3, 5, 7, 9, 11], dtype=float)
+
+w, b = np.random.randn(), np.random.randn()
+lr = 0.01
+
+for epoch in range(200):
+    pred = w * x + b
+    error = pred - y
+    loss = np.mean(error ** 2)
+    dw = np.mean(2 * error * x)
+    db = np.mean(2 * error)
+    w -= lr * dw
+    b -= lr * db
+
+print(f"Learned: y = {w:.2f}x + {b:.2f}")'>Copy</button><code><span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+
+x = np.array([<span class="syn-number">1</span>, <span class="syn-number">2</span>, <span class="syn-number">3</span>, <span class="syn-number">4</span>, <span class="syn-number">5</span>], dtype=float)
+y = np.array([<span class="syn-number">3</span>, <span class="syn-number">5</span>, <span class="syn-number">7</span>, <span class="syn-number">9</span>, <span class="syn-number">11</span>], dtype=float)
+
+w, b = np.random.randn(), np.random.randn()
+lr = <span class="syn-number">0.01</span>
+
+<span class="syn-keyword">for</span> epoch <span class="syn-keyword">in</span> range(<span class="syn-number">200</span>):
+    pred = w * x + b
+    error = pred - y
+    loss = np.mean(error ** <span class="syn-number">2</span>)
+    dw = np.mean(<span class="syn-number">2</span> * error * x)
+    db = np.mean(<span class="syn-number">2</span> * error)
+    w -= lr * dw
+    b -= lr * db
+
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Learned: y = {w:.2f}x + {b:.2f}"</span>)</code></pre><p>勾配降下法をゼロから作りました。PyTorch は勾配計算を自動化しますが、更新ループは同じです。</p><h2 id="exercises" class="">演習</h2><ol><li><code>numerical_second_derivative(f, x)</code> を、<code>numerical_derivative</code> を2回呼び出して実装します。<span class="math-inline" data-math="inline">x^3</span> の <span class="math-inline" data-math="inline">x=2</span> における2階微分が12であることを検証してください。</li><li><span class="math-inline" data-math="inline">f(x, y) = (x - 3)^2 + (y + 1)^2</span> の最小値を勾配降下法で見つける。<span class="math-inline" data-math="inline">(0, 0)</span> から開始する。答えは <span class="math-inline" data-math="inline">(3, -1)</span> に収束するはず。</li><li>勾配降下ループにモメンタムを追加する: 過去の勾配を蓄積する速度ベクトルを維持する。<span class="math-inline" data-math="inline">f(x) = x^4 - 3x^2</span> で、モメンタムの有無による収束速度を比較する。</li></ol><h3 id="hints">ヒント</h3><p><strong>演習1.</strong> <code>numerical_derivative(f, x)</code> を返すヘルパーを定義し、そのヘルパーを <code>numerical_derivative</code> に再度渡す。結果がノイズを含む場合は、両方の呼び出しで <code>h=1e-4</code> のようなより大きなステップを使う。<span class="math-inline" data-math="inline">x=2</span> での値は12に近くなければならない。</p><p><strong>Exercise 2.</strong> 勾配 <span class="math-inline" data-math="inline">(2(x - 3), 2(y + 1))</span> を書くか <code>numerical_gradient</code> を使い、<code>(0, 0)</code> から <code>gradient_descent_nd</code> を呼ぶ。10ステップごとに点を表示する。点は <span class="math-inline" data-math="inline">(3, -1)</span> のほうへ動き、損失はほぼ0まで下がるはずだ。</p><p><strong>Exercise 3.</strong> 速度 <code>v</code> を保ち、<code>v = momentum * v - lr * grad</code> で更新し、次に <code>v</code> を <code>x</code> に加える。各手法が勾配がほぼ0に到達するのに何ステップ必要かを数える。最小値は <span class="math-inline" data-math="inline">x = \pm\sqrt{1.5} \approx \pm 1.225</span> にある。</p><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>微分</td><td class="col-says">「傾き」</td><td>関数の一点における変化率。入力の単位変化あたり出力がどれだけ変化するかを示す。</td></tr><tr><td>偏微分</td><td class="col-says">「1変数の微分」</td><td>他のすべてを一定に保ったまま、1つの変数に関する導関数。</td></tr><tr><td>勾配</td><td class="col-says">「最も急な上昇の方向」</td><td>すべての偏微分のベクトル。関数を最も速く増加する方向を指します。</td></tr><tr><td>勾配降下法</td><td class="col-says">「下り坂を進む」</td><td>パラメータから勾配（学習率を掛けたもの）を引いて損失を減らす。ニューラルネットワーク学習の核心。</td></tr><tr><td>学習率</td><td class="col-says">「ステップサイズ」</td><td>各勾配降下ステップの大きさを制御するスカラー。大きすぎる：発散。小さすぎる：収束が遅い。</td></tr><tr><td>連鎖律</td><td class="col-says">「Multiply the derivatives（微分を乗算する）」</td><td>合成関数を微分する規則：<span class="math-inline" data-math="inline">\frac{df}{dx} = \frac{df}{dg} \cdot \frac{dg}{dx}</span>。逆伝播の数学的基礎です。</td></tr><tr><td>ヤコビアン</td><td class="col-says">「微分の行列（Matrix of derivatives）」</td><td>関数がベクトルをベクトルに写す場合、ヤコビアンは出力に対する入力のすべての偏導関数からなる行列である。</td></tr><tr><td>Numerical derivative</td><td class="col-says">「有限差分」</td><td>関数を2つの近接点で評価して、その間の傾きを計算することで、微分を近似する。</td></tr><tr><td>逆伝播</td><td class="col-says">「逆モードの自動微分」</td><td>連鎖律を使って、出力から入力へ層ごとに勾配を計算します。ニューラルネットワークの学習の仕組みです。</td></tr><tr><td>ヘッセ行列</td><td class="col-says">「2階微分の行列（Matrix of second derivatives）」</td><td>すべての2階偏微分の行列。関数の曲率を記述します。臨界点で正定値ヘッセ行列なら局所最小です。</td></tr><tr><td>テイラー級数</td><td class="col-says">「多項式近似」</td><td>点の近くの関数を、その微分を使って近似する: <span class="math-inline" data-math="inline">f(x+h) \approx f(x) + f'(x)h + \frac{1}{2}f''(x)h^2 + \cdots</span> 勾配降下法とニュートン法が機能する理由を理解するための基礎。</td></tr><tr><td>積分</td><td class="col-says">「曲線の下面積」</td><td>ある範囲にわたる量の累積。機械学習では、積分が確率、期待値、KL ダイバージェンスを定義します。</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://www.3blue1brown.com/topics/calculus" target="_blank" rel="noopener">3Blue1Brown: Essence of Calculus</a> - 微分、積分、連鎖律の視覚的直観</li><li><a href="https://cs231n.github.io/optimization-2/" target="_blank" rel="noopener">Stanford CS231n: 誤差逆伝播</a> - ニューラルネットワークの層を通って勾配が流れる仕組み</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">関数の一点における微分は何を教えてくれるか？</div><button type="button" class="quiz-opt">関数が到達できる最大値</button><button type="button" class="quiz-opt">その点までの関数の下の面積</button><button type="button" class="quiz-opt">その点における関数の変化率（傾き）</button><button type="button" class="quiz-opt">その点での関数の値</button><div class="quiz-exp">導関数 f&#x27;(x) は、入力の単位変化あたり出力がどれだけ変化するかを測ります。幾何学的には、その点における接線の傾きです。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">機械学習の文脈における勾配とは何か？</div><button type="button" class="quiz-opt">予測値と実際値の差</button><button type="button" class="quiz-opt">モデル精度の指標</button><button type="button" class="quiz-opt">すべての偏微分のベクトルで、最も急な上昇方向を指すもの</button><button type="button" class="quiz-opt">訓練中に使用される学習率</button><div class="quiz-exp">勾配はすべての偏微分を1つのベクトルにまとめます。勾配は関数を最も急速に増加させる方向を指します。損失を最小化するには、勾配と逆方向に移動します。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">勾配降下法では、更新規則 &#x27;w = w - lr * dL/dw&#x27; は何を達成しますか？</div><button type="button" class="quiz-opt">それが重みの大きさを1になるように正規化します</button><button type="button" class="quiz-opt">モデルのロバスト性（robustness）をテストするために損失を増やします</button><button type="button" class="quiz-opt">ウェイトを初期値から勾配を引いた値にリセットする</button><button type="button" class="quiz-opt">損失を減らす方向へ、各重みを学習率でスケールされた分だけ調整する</button><div class="quiz-exp">dL/dw は損失を増やす方向を示す。これ（学習率を掛けたもの）を引くと、損失を減らす方向に重みが動く。これはモデルのすべての重みについて繰り返される。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜニュートン法（ヘッセ行列を用いる）は、パラメータが数百万あるニューラルネットワークに直接適用できないのですか？</div><button type="button" class="quiz-opt">Newton の方法はディープネットワークには収束が遅すぎる</button><button type="button" class="quiz-opt">ヘッセ行列は N x N の行列で、1 ステップあたり O(N^2) のストレージと O(N^3) の計算を必要とし、数百万のパラメータには実行不可能である</button><button type="button" class="quiz-opt">Newton の方法は解析的微分を必要とし、ニューラルネットワークでは計算できない</button><button type="button" class="quiz-opt">Newton の方法は凸関数にのみ有効</button><div class="quiz-exp">N=100万パラメータの場合、ヘッセ行列は1兆個のエントリを持つ。それを計算して逆行列を求めることは不可能である。だからこそ、SGDやAdamのような一次手法を使って、二次情報を安価に近似する。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">f&#x27;(x) の数値（中心差分）近似はどうなりますか？</div><button type="button" class="quiz-opt">(f(x+h) - f(x)) / h</button><button type="button" class="quiz-opt">f(x) * h</button><button type="button" class="quiz-opt">(f(x+h) - f(x-h)) / (2*h)</button><button type="button" class="quiz-opt">f(x+h) / h</button><div class="quiz-exp">中心差分(f(x+h) - f(x-h)) / (2h)は、前方差分よりも正確です。xの両側の傾きを平均し、先頭の誤差項を打ち消すからです。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/01-math-foundations/03-matrix-transformations/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">行列の変換</div></a><a class="pg-next" href="../../../phases/01-math-foundations/05-chain-rule-and-autodiff/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">連鎖律と自動微分</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

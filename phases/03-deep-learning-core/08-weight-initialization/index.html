@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weight Initialization and Training Stability｜フェーズ03 ディープラーニングのコア｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/08-weight-initialization/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="Weight Initialization and Training Stability｜フェーズ03 ディープラーニングのコア｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/08-weight-initialization/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Weight Initialization and Training Stability｜フェーズ03 ディープラーニングのコア｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ03 ディープラーニングのコア", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/"}, {"@type": "ListItem", "position": 3, "name": "Weight Initialization and Training Stability", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/08-weight-initialization/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "Weight Initialization and Training Stability", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/08-weight-initialization/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item active" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><div class="nav-lessons"><a href="../../../phases/03-deep-learning-core/01-the-perceptron/index.html">01 パーセプトロン</a><a href="../../../phases/03-deep-learning-core/02-multi-layer-networks/index.html">02 マルチレイヤーネットワークとフォワードパス</a><a href="../../../phases/03-deep-learning-core/03-backpropagation/index.html">03 Backpropagation From Scratch</a><a href="../../../phases/03-deep-learning-core/04-activation-functions/index.html">04 活性化関数</a><a href="../../../phases/03-deep-learning-core/05-loss-functions/index.html">05 損失関数（Loss Functions）</a><a href="../../../phases/03-deep-learning-core/06-optimizers/index.html">06 オプティマイザ</a><a href="../../../phases/03-deep-learning-core/07-regularization/index.html">07 正則化</a><a class="active" href="../../../phases/03-deep-learning-core/08-weight-initialization/index.html">08 Weight Initialization and Training Stability</a><a href="../../../phases/03-deep-learning-core/09-learning-rate-schedules/index.html">09 学習率スケジュールとウォームアップ</a><a href="../../../phases/03-deep-learning-core/10-mini-framework/index.html">10 ミニフレームワークを自作する</a><a href="../../../phases/03-deep-learning-core/11-intro-to-pytorch/index.html">11 PyTorch入門</a><a href="../../../phases/03-deep-learning-core/12-intro-to-jax/index.html">12 JAX入門</a><a href="../../../phases/03-deep-learning-core/13-debugging-neural-networks/index.html">13 ニューラルネットワークのデバッグ</a><a href="../../../phases/03-deep-learning-core/14-experiment-tracking-sweeps/index.html">14 実験トラッキングとハイパーパラメータスイープ</a></div><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/03-deep-learning-core/index.html">03 ディープラーニングのコア</a><span>/</span><span>Weight Initialization and Training Stability</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">Weight Initialization and Training Stability</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: レッスン03.04（活性化関数）、レッスン03.07（正則化）</span></div>
+</header>
+<article class="content">
+<div class="motto">誤って初期化すると学習は始まらない。正しく初期化すると、50層でも3層と同じくらい滑らかに学習する。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>ゼロ、ランダム、Xavier/Glorot、Kaiming/Heの初期化戦略を実装し、50層を通した活性化の大きさへの効果を測定する</li><li>Xavier 初期化が Var(w) = 2/(fan_in + fan_out) を使い、Kaiming が Var(w) = 2/fan_in を使う理由を導出する</li><li>ゼロ初期化での対称性の問題を示し、ランダムなスケールだけでは不十分な理由を説明する</li><li>活性化関数に適切な初期化戦略を合わせる: sigmoid/tanh には Xavier、ReLU/GELU には Kaiming</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">すべての重みをゼロで初期化する。何も学習しない。すべてのニューロンは同じ関数を計算し、同じ勾配を受け取り、Identicallyに更新する。10,000エポック後、512ニューロンの隠れ層は依然として同じニューロンの512コピーである。512パラメータに費用を払って1つしか得なかった。</p><p>大きすぎる値を初期化する。活性化がネットワークを通じて爆発する。10層目までに値は1e15に達する。20層目までに無限にオーバーフローする。勾配も同じ軌道を逆向きにたどる。</p><p>標準正規分布からランダムに初期化する。3層では機能する。50層では、ランダムなスケールがわずかに小さすぎたか大きすぎたかによって、シグナルがゼロに崩壊するか無限に爆発する。「機能する」と「壊れている」の境界は非常に薄い。</p><p>重みの初期化は、深層学習で最も過小評価されている決定です。アーキテクチャは論文を得て、最適化手法はブログ記事を得て、初期化は脚注を得ます。しかし、間違ってしまうと他のすべてが意味をなしません。学習が始まる前にネットワークは死んでいます。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-symmetry-problem">対称性の問題</h3><p>レイヤー内の各ニューロンは同じ構造を持ちます：入力を重みで乗算し、バイアスを加え、活性化関数を適用します。すべての重みが同じ値で始まった場合（ゼロが極端なケースです）、すべてのニューロンは同じ出力を計算します。逆伝播中、すべてのニューロンは同じ勾配を受けます。更新ステップでは、すべてのニューロンが同じ量だけ変化します。</p><p>詰まってしまいます。ネットワークには数百のパラメータがありますが、すべてが同じ調子で動きます。これを対称性と呼び、それを破るための乱雑な初期化は力ずくの方法です。各ニューロンは重み空間の異なる地点から始まるため、それぞれが異なる特徴を学習します。</p><p>しかし「ランダム」では十分ではない。ランダム性の<em>スケール</em>が、ネットワークが訓練されるかどうかを決める。</p><h3 id="variance-propagation-through-layers">層を通じた分散の伝播</h3><p>fan_in 入力を持つ単一層を考える:</p><div class="math-display" data-math="display">z = w_1 x_1 + w_2 x_2 + \cdots + w_n x_n</div><p>もし各重み <span class="math-inline" data-math="inline">w_i</span> が分散 <span class="math-inline" data-math="inline">\mathrm{Var}(w)</span> の分布から引き出され、各入力 <span class="math-inline" data-math="inline">x_i</span> が分散 <span class="math-inline" data-math="inline">\mathrm{Var}(x)</span> を持つなら、出力分散は次のとおりです：</p><div class="math-display" data-math="display">\mathrm{Var}(z) = \text{fan}_{\text{in}} \cdot \mathrm{Var}(w) \cdot \mathrm{Var}(x)</div><p>もし <span class="math-inline" data-math="inline">\mathrm{Var}(w) = 1</span> かつ <span class="math-inline" data-math="inline">\text{fan}_{\text{in}} = 512</span> なら、出力分散は入力分散の 512 倍になります。10 レイヤー後：<span class="math-inline" data-math="inline">512^{10} = 1.2 \times 10^{27}</span>。信号は爆発しました。</p><p>もし <span class="math-inline" data-math="inline">\mathrm{Var}(w) = 0.001</span> なら、出力分散はレイヤーごとに <span class="math-inline" data-math="inline">0.001 \cdot 512 = 0.512</span> だけ縮みます。10 レイヤー後：<span class="math-inline" data-math="inline">0.512^{10} = 0.00013</span>。信号は消えてしまいました。</p><p>目標: <span class="math-inline" data-math="inline">\mathrm{Var}(w)</span>を選んで、<span class="math-inline" data-math="inline">\mathrm{Var}(z) = \mathrm{Var}(x)</span>とすること。信号の大きさはレイヤー間で一定に保たれます。</p><h3 id="xavier-glorot-initialization">Xavier/Glorot 初期化</h3><p>GlorotとBengio（2010）は、sigmoidおよびtanh活性化の解を導きました。順伝播と逆伝播の両方で分散を一定に保つには：</p><div class="math-display" data-math="display">\mathrm{Var}(w) = \frac{2}{\text{fan}_{\text{in}} + \text{fan}_{\text{out}}}</div><p>実践では、重みは次に従って描画されます：</p><div class="math-display" data-math="display">w \sim \text{Uniform}(-\text{limit}, \text{limit}) \quad \text{where } \text{limit} = \sqrt{\frac{6}{\text{fan}_{\text{in}} + \text{fan}_{\text{out}}}}</div><p>または：</p><div class="math-display" data-math="display">w \sim \text{Normal}\left(0, \sqrt{\frac{2}{\text{fan}_{\text{in}} + \text{fan}_{\text{out}}}}\right)</div><p>これは、シグモイドとtanhがゼロ付近でほぼ線形であり、適切に初期化された活性化がそのあたりにあるためです。分散は数十の層を通じて安定したままです。</p><h3 id="kaiming-he-initialization">Kaiming/He 初期化</h3><p>ReLU は出力の半分を殺す（負のものはすべて 0 になる）。平均して入力の半分が 0 になるため、実効的な fan_in も半分になる。Xavier 初期化はこれを考慮していない。必要な分散を過小評価する。</p><p>He et al.（2015）が式を調整した：</p><div class="math-display" data-math="display">\mathrm{Var}(w) = \frac{2}{\text{fan}_{\text{in}}}</div><p>Weights are drawn from:</p><div class="math-display" data-math="display">w \sim \text{Normal}\left(0, \sqrt{\frac{2}{\text{fan}_{\text{in}}}}\right)</div><p>係数 2 は、ReLU が活性化のち半分をゼロにすることの補償。これがないと、信号は層ごとに約 0.5x ずつ縮む。50 層では: <span class="math-inline" data-math="inline">0.5^{50} = 8.8 \times 10^{-16}</span>。Kaiming 初期化はこれを防ぐ。</p><h3 id="transformer-initialization">Transformerの初期化</h3><p>GPT-2は異なるパターンを導入しました。残差接続は各サブレイヤーの出力をその入力に加算します：</p><div class="math-display" data-math="display">x = x + \text{sublayer}(x)</div><p>各加算は分散を増やす。<span class="math-inline" data-math="inline">N</span> 個の残差層がある場合、分散は <span class="math-inline" data-math="inline">N</span> に比例して増える。GPT-2 は残差層の重みを <span class="math-inline" data-math="inline">1/\sqrt{2N}</span> でスケールする。ここで <span class="math-inline" data-math="inline">N</span> は層の数である。これにより、累積信号サイズが安定したままになる。</p><p>Llama 3（405B パラメータ、126 層）は同様の方式を使用します。このスケーリングがないと、残差ストリームは 126 層の注意機構とフィードフォワードブロックを通過する際に無制限に増大してしまいます。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart TD
+    subgraph "Zero Init"
+        Z1["Layer 1&lt;br/&gt;All weights = 0"] --&gt; Z2["Layer 2&lt;br/&gt;All neurons identical"]
+        Z2 --&gt; Z3["Layer 3&lt;br/&gt;Still identical"]
+        Z3 --&gt; ZR["Result: 1 effective neuron&lt;br/&gt;regardless of width"]
+    end
+
+    subgraph "Xavier Init"
+        X1["Layer 1&lt;br/&gt;Var = 2/(fan_in+fan_out)"] --&gt; X2["Layer 2&lt;br/&gt;Signal stable"]
+        X2 --&gt; X3["Layer 50&lt;br/&gt;Signal stable"]
+        X3 --&gt; XR["Result: Trains with&lt;br/&gt;sigmoid/tanh"]
+    end
+
+    subgraph "Kaiming Init"
+        K1["Layer 1&lt;br/&gt;Var = 2/fan_in"] --&gt; K2["Layer 2&lt;br/&gt;Signal stable"]
+        K2 --&gt; K3["Layer 50&lt;br/&gt;Signal stable"]
+        K3 --&gt; KR["Result: Trains with&lt;br/&gt;ReLU/GELU"]
+    end</div></div></div></details><h3 id="activation-magnitude-through-50-layers">50層を通じた活性化の大きさ</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph LR
+    subgraph "Mean Activation Magnitude"
+        direction LR
+        L1["Layer 1"] --&gt; L10["Layer 10"] --&gt; L25["Layer 25"] --&gt; L50["Layer 50"]
+    end
+
+    subgraph "Results"
+        R1["Random N(0,1): EXPLODES by layer 5"]
+        R2["Random N(0,0.01): Vanishes by layer 10"]
+        R3["Xavier + Sigmoid: ~1.0 at layer 50"]
+        R4["Kaiming + ReLU: ~1.0 at layer 50"]
+    end</div></div></div></details><h3 id="choosing-the-right-init">正しい初期化を選ぶ</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">flowchart TD
+    Start["What activation?"] --&gt; Act{"Activation type?"}
+
+    Act --&gt;|"Sigmoid / Tanh"| Xavier["Xavier/Glorot&lt;br/&gt;Var = 2/(fan_in + fan_out)"]
+    Act --&gt;|"ReLU / Leaky ReLU"| Kaiming["Kaiming/He&lt;br/&gt;Var = 2/fan_in"]
+    Act --&gt;|"GELU / Swish"| Kaiming2["Kaiming/He&lt;br/&gt;(same as ReLU)"]
+    Act --&gt;|"Transformer residual"| GPT["Scale by 1/sqrt(2N)&lt;br/&gt;N = num layers"]
+
+    Xavier --&gt; Check["Verify: activation magnitudes&lt;br/&gt;stay between 0.5 and 2.0&lt;br/&gt;through all layers"]
+    Kaiming --&gt; Check
+    Kaiming2 --&gt; Check
+    GPT --&gt; Check</div></div></div></details><div class="lesson-figure" data-figure="weight-init-variance"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">weight-init-variance</span><span class="figure-note">静的ビルドではインタラクティブな図は省略されています</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-initialization-strategies">ステップ 1: 初期化戦略（Initialization Strategies）</h3><p>重み行列を初期化する4つの方法。それぞれはリストのリスト（2次元行列）を返し、fan_in列とfan_out行を持つ。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import math
+import random
+
+
+def zero_init(fan_in, fan_out):
+    return [[0.0 for _ in range(fan_in)] for _ in range(fan_out)]
+
+
+def random_init(fan_in, fan_out, scale=1.0):
+    return [[random.gauss(0, scale) for _ in range(fan_in)] for _ in range(fan_out)]
+
+
+def xavier_init(fan_in, fan_out):
+    std = math.sqrt(2.0 / (fan_in + fan_out))
+    return [[random.gauss(0, std) for _ in range(fan_in)] for _ in range(fan_out)]
+
+
+def kaiming_init(fan_in, fan_out):
+    std = math.sqrt(2.0 / fan_in)
+    return [[random.gauss(0, std) for _ in range(fan_in)] for _ in range(fan_out)]">Copy</button><code><span class="syn-keyword">import</span> math
+<span class="syn-keyword">import</span> random
+
+
+<span class="syn-keyword">def</span> zero_init(fan_in, fan_out):
+    <span class="syn-keyword">return</span> [[<span class="syn-number">0.0</span> <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(fan_in)] <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(fan_out)]
+
+
+<span class="syn-keyword">def</span> random_init(fan_in, fan_out, scale=<span class="syn-number">1.0</span>):
+    <span class="syn-keyword">return</span> [[random.gauss(<span class="syn-number">0</span>, scale) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(fan_in)] <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(fan_out)]
+
+
+<span class="syn-keyword">def</span> xavier_init(fan_in, fan_out):
+    std = math.sqrt(<span class="syn-number">2.0</span> / (fan_in + fan_out))
+    <span class="syn-keyword">return</span> [[random.gauss(<span class="syn-number">0</span>, std) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(fan_in)] <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(fan_out)]
+
+
+<span class="syn-keyword">def</span> kaiming_init(fan_in, fan_out):
+    std = math.sqrt(<span class="syn-number">2.0</span> / fan_in)
+    <span class="syn-keyword">return</span> [[random.gauss(<span class="syn-number">0</span>, std) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(fan_in)] <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(fan_out)]</code></pre><h3 id="step-2-activation-functions">ステップ2：活性化関数</h3><p>私たちは各初期化戦略を意図した活性化でテストするために、sigmoid、tanh、ReLUを必要とする。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def sigmoid(x):
+    x = max(-500, min(500, x))
+    return 1.0 / (1.0 + math.exp(-x))
+
+
+def tanh_act(x):
+    return math.tanh(x)
+
+
+def relu(x):
+    return max(0.0, x)">Copy</button><code><span class="syn-keyword">def</span> sigmoid(x):
+    x = max(-<span class="syn-number">500</span>, min(<span class="syn-number">500</span>, x))
+    <span class="syn-keyword">return</span> <span class="syn-number">1.0</span> / (<span class="syn-number">1.0</span> + math.exp(-x))
+
+
+<span class="syn-keyword">def</span> tanh_act(x):
+    <span class="syn-keyword">return</span> math.tanh(x)
+
+
+<span class="syn-keyword">def</span> relu(x):
+    <span class="syn-keyword">return</span> max(<span class="syn-number">0.0</span>, x)</code></pre><h3 id="step-3-forward-pass-through-50-layers">ステップ3：50層を通るフォワードパス</h3><p>ランダムデータを深層ネットワークに通し、各層での平均活性化マグニチュードを測定する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def forward_deep(init_fn, activation_fn, n_layers=50, width=64, n_samples=100):
+    random.seed(42)
+    layer_magnitudes = []
+
+    inputs = [[random.gauss(0, 1) for _ in range(width)] for _ in range(n_samples)]
+
+    for layer_idx in range(n_layers):
+        weights = init_fn(width, width)
+        biases = [0.0] * width
+
+        new_inputs = []
+        for sample in inputs:
+            output = []
+            for neuron_idx in range(width):
+                z = sum(weights[neuron_idx][j] * sample[j] for j in range(width)) + biases[neuron_idx]
+                output.append(activation_fn(z))
+            new_inputs.append(output)
+        inputs = new_inputs
+
+        magnitudes = []
+        for sample in inputs:
+            magnitudes.append(sum(abs(v) for v in sample) / width)
+        mean_mag = sum(magnitudes) / len(magnitudes)
+        layer_magnitudes.append(mean_mag)
+
+    return layer_magnitudes">Copy</button><code><span class="syn-keyword">def</span> forward_deep(init_fn, activation_fn, n_layers=<span class="syn-number">50</span>, width=<span class="syn-number">64</span>, n_samples=<span class="syn-number">100</span>):
+    random.seed(<span class="syn-number">42</span>)
+    layer_magnitudes = []
+
+    inputs = [[random.gauss(<span class="syn-number">0</span>, <span class="syn-number">1</span>) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(width)] <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n_samples)]
+
+    <span class="syn-keyword">for</span> layer_idx <span class="syn-keyword">in</span> range(n_layers):
+        weights = init_fn(width, width)
+        biases = [<span class="syn-number">0.0</span>] * width
+
+        new_inputs = []
+        <span class="syn-keyword">for</span> sample <span class="syn-keyword">in</span> inputs:
+            output = []
+            <span class="syn-keyword">for</span> neuron_idx <span class="syn-keyword">in</span> range(width):
+                z = sum(weights[neuron_idx][j] * sample[j] <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(width)) + biases[neuron_idx]
+                output.append(activation_fn(z))
+            new_inputs.append(output)
+        inputs = new_inputs
+
+        magnitudes = []
+        <span class="syn-keyword">for</span> sample <span class="syn-keyword">in</span> inputs:
+            magnitudes.append(sum(abs(v) <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> sample) / width)
+        mean_mag = sum(magnitudes) / len(magnitudes)
+        layer_magnitudes.append(mean_mag)
+
+    <span class="syn-keyword">return</span> layer_magnitudes</code></pre><h3 id="step-4-the-experiment">ステップ4: 実験</h3><p>すべての組み合わせを実行します: ゼロ初期化、ランダム N(0,1)、ランダム N(0,0.01)、sigmoid 付き Xavier、tanh 付き Xavier、ReLU 付き Kaiming。主要な層での大きさを表示します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def run_experiment():
+    configs = [
+        (&quot;Zero init + Sigmoid&quot;, lambda fi, fo: zero_init(fi, fo), sigmoid),
+        (&quot;Random N(0,1) + ReLU&quot;, lambda fi, fo: random_init(fi, fo, 1.0), relu),
+        (&quot;Random N(0,0.01) + ReLU&quot;, lambda fi, fo: random_init(fi, fo, 0.01), relu),
+        (&quot;Xavier + Sigmoid&quot;, xavier_init, sigmoid),
+        (&quot;Xavier + Tanh&quot;, xavier_init, tanh_act),
+        (&quot;Kaiming + ReLU&quot;, kaiming_init, relu),
+    ]
+
+    print(f&quot;{'Strategy':&lt;30} {'L1':&gt;10} {'L5':&gt;10} {'L10':&gt;10} {'L25':&gt;10} {'L50':&gt;10}&quot;)
+    print(&quot;-&quot; * 80)
+
+    for name, init_fn, act_fn in configs:
+        mags = forward_deep(init_fn, act_fn)
+        row = f&quot;{name:&lt;30}&quot;
+        for idx in [0, 4, 9, 24, 49]:
+            val = mags[idx]
+            if val &gt; 1e6:
+                row += f&quot; {'EXPLODED':&gt;10}&quot;
+            elif val &lt; 1e-6:
+                row += f&quot; {'VANISHED':&gt;10}&quot;
+            else:
+                row += f&quot; {val:&gt;10.4f}&quot;
+        print(row)">Copy</button><code><span class="syn-keyword">def</span> run_experiment():
+    configs = [
+        (<span class="syn-string">"Zero init + Sigmoid"</span>, <span class="syn-keyword">lambda</span> fi, fo: zero_init(fi, fo), sigmoid),
+        (<span class="syn-string">"Random N(0,1) + ReLU"</span>, <span class="syn-keyword">lambda</span> fi, fo: random_init(fi, fo, <span class="syn-number">1.0</span>), relu),
+        (<span class="syn-string">"Random N(0,0.01) + ReLU"</span>, <span class="syn-keyword">lambda</span> fi, fo: random_init(fi, fo, <span class="syn-number">0.01</span>), relu),
+        (<span class="syn-string">"Xavier + Sigmoid"</span>, xavier_init, sigmoid),
+        (<span class="syn-string">"Xavier + Tanh"</span>, xavier_init, tanh_act),
+        (<span class="syn-string">"Kaiming + ReLU"</span>, kaiming_init, relu),
+    ]
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"{'Strategy':&lt;30} {'L1':&gt;10} {'L5':&gt;10} {'L10':&gt;10} {'L25':&gt;10} {'L50':&gt;10}"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">80</span>)
+
+    <span class="syn-keyword">for</span> name, init_fn, act_fn <span class="syn-keyword">in</span> configs:
+        mags = forward_deep(init_fn, act_fn)
+        row = f<span class="syn-string">"{name:&lt;30}"</span>
+        <span class="syn-keyword">for</span> idx <span class="syn-keyword">in</span> [<span class="syn-number">0</span>, <span class="syn-number">4</span>, <span class="syn-number">9</span>, <span class="syn-number">24</span>, <span class="syn-number">49</span>]:
+            val = mags[idx]
+            <span class="syn-keyword">if</span> val &gt; 1e6:
+                row += f<span class="syn-string">" {'EXPLODED':&gt;10}"</span>
+            <span class="syn-keyword">elif</span> val &lt; 1e-<span class="syn-number">6</span>:
+                row += f<span class="syn-string">" {'VANISHED':&gt;10}"</span>
+            <span class="syn-keyword">else</span>:
+                row += f<span class="syn-string">" {val:&gt;10.4f}"</span>
+        <span class="syn-keyword">print</span>(row)</code></pre><h3 id="step-5-symmetry-demonstration">ステップ5：対称性のデモンストレーション</h3><p>ゼロ初期化が同一のニューロンを生成することを示す。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def symmetry_demo():
+    random.seed(42)
+    weights = zero_init(2, 4)
+    biases = [0.0] * 4
+
+    inputs = [0.5, -0.3]
+    outputs = []
+    for neuron_idx in range(4):
+        z = sum(weights[neuron_idx][j] * inputs[j] for j in range(2)) + biases[neuron_idx]
+        outputs.append(sigmoid(z))
+
+    print("\nSymmetry Demo (4 neurons, zero init):")
+    for i, out in enumerate(outputs):
+        print(f"  Neuron {i}: output = {out:.6f}")
+    all_same = all(abs(outputs[i] - outputs[0]) &lt; 1e-10 for i in range(len(outputs)))
+    print(f"  All identical: {all_same}")
+    print(f"  Effective parameters: 1 (not {len(weights) * len(weights[0])})")'>Copy</button><code><span class="syn-keyword">def</span> symmetry_demo():
+    random.seed(<span class="syn-number">42</span>)
+    weights = zero_init(<span class="syn-number">2</span>, <span class="syn-number">4</span>)
+    biases = [<span class="syn-number">0.0</span>] * <span class="syn-number">4</span>
+
+    inputs = [<span class="syn-number">0.5</span>, -<span class="syn-number">0.3</span>]
+    outputs = []
+    <span class="syn-keyword">for</span> neuron_idx <span class="syn-keyword">in</span> range(<span class="syn-number">4</span>):
+        z = sum(weights[neuron_idx][j] * inputs[j] <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-number">2</span>)) + biases[neuron_idx]
+        outputs.append(sigmoid(z))
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\nSymmetry Demo (4 neurons, zero init):"</span>)
+    <span class="syn-keyword">for</span> i, out <span class="syn-keyword">in</span> enumerate(outputs):
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  Neuron {i}: output = {out:.6f}"</span>)
+    all_same = all(abs(outputs[i] - outputs[<span class="syn-number">0</span>]) &lt; 1e-<span class="syn-number">10</span> <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(outputs)))
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  All identical: {all_same}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Effective parameters: 1 (not {len(weights) * len(weights[0])})"</span>)</code></pre><h3 id="step-6-layer-by-layer-magnitude-report">ステップ6：層ごとの大きさレポート</h3><p>50層を通じた活性化の大きさを視覚的な棒グラフで出力します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def magnitude_report(name, magnitudes):
+    print(f"\n{name}:")
+    for i, mag in enumerate(magnitudes):
+        if i % 5 == 0 or i == len(magnitudes) - 1:
+            if mag &gt; 1e6:
+                bar = "X" * 50 + " EXPLODED"
+            elif mag &lt; 1e-6:
+                bar = "." + " VANISHED"
+            else:
+                bar_len = min(50, max(1, int(mag * 10)))
+                bar = "#" * bar_len
+            print(f"  Layer {i+1:3d}: {bar} ({mag:.6f})")'>Copy</button><code><span class="syn-keyword">def</span> magnitude_report(name, magnitudes):
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n{name}:"</span>)
+    <span class="syn-keyword">for</span> i, mag <span class="syn-keyword">in</span> enumerate(magnitudes):
+        <span class="syn-keyword">if</span> i % <span class="syn-number">5</span> == <span class="syn-number">0</span> <span class="syn-keyword">or</span> i == len(magnitudes) - <span class="syn-number">1</span>:
+            <span class="syn-keyword">if</span> mag &gt; 1e6:
+                bar = <span class="syn-string">"X"</span> * <span class="syn-number">50</span> + <span class="syn-string">" EXPLODED"</span>
+            <span class="syn-keyword">elif</span> mag &lt; 1e-<span class="syn-number">6</span>:
+                bar = <span class="syn-string">"."</span> + <span class="syn-string">" VANISHED"</span>
+            <span class="syn-keyword">else</span>:
+                bar_len = min(<span class="syn-number">50</span>, max(<span class="syn-number">1</span>, int(mag * <span class="syn-number">10</span>)))
+                bar = <span class="syn-string">" TOK0 
+            print(f"</span>  Layer {i+<span class="syn-number">1</span>:3d}: {bar} ({mag:.6f})")</code></pre><h2 id="use-it" class=" section-use">It を使う</h2><p>PyTorch はこれらを組み込み関数として提供します:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch
+import torch.nn as nn
+
+layer = nn.Linear(512, 256)
+
+nn.init.xavier_uniform_(layer.weight)
+nn.init.xavier_normal_(layer.weight)
+
+nn.init.kaiming_uniform_(layer.weight, nonlinearity='relu')
+nn.init.kaiming_normal_(layer.weight, nonlinearity='relu')
+
+nn.init.zeros_(layer.bias)">Copy</button><code><span class="syn-keyword">import</span> torch
+<span class="syn-keyword">import</span> torch.nn <span class="syn-keyword">as</span> nn
+
+layer = nn.Linear(<span class="syn-number">512</span>, <span class="syn-number">256</span>)
+
+nn.init.xavier_uniform_(layer.weight)
+nn.init.xavier_normal_(layer.weight)
+
+nn.init.kaiming_uniform_(layer.weight, nonlinearity='relu')
+nn.init.kaiming_normal_(layer.weight, nonlinearity='relu')
+
+nn.init.zeros_(layer.bias)</code></pre><p><code>nn.Linear(512, 256)</code> を呼び出すと、PyTorchはデフォルトでKaiming一様初期化を使用します。ほとんどの単純なネットワークが「そのまま動く」のはこのためです。PyTorchがすでに正しい選択をしているからです。ただし、カスタムアーキテクチャを構築する場合や20層より深くする場合は、何が起きているかを理解し、デフォルトを上書きする必要があるかもしれません。</p><p>transformers（Transformers）の場合、HuggingFaceモデルは通常<code>_init_weights</code>メソッドで初期化を処理します。GPT-2（GPT-2）の実装は残差射影（residual projections）を<span class="math-inline" data-math="inline">1/\sqrt{N}</span>でスケールします。Transformer（Transformer）をゼロから構築する場合、これは自分で追加する必要があります。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/prompt-init-strategy.md</code> -- 重みの初期化問題を診断し、適切な戦略を推奨するプロンプト</li></ul><h2 id="exercises" class="">演習</h2><ol><li>LeCun 初期化（<span class="math-inline" data-math="inline">\mathrm{Var} = 1/\text{fan}_{\text{in}}</span>、SELU 活性化向け）を追加します。LeCun 初期化 + tanh で 50 層の実験を実行し、Xavier + tanh と比較します。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li>GPT-2の残差スケーリングを実装する：各層の出力を<span class="math-inline" data-math="inline">1/\sqrt{2N}</span>倍して残差ストリームに加える。50層をスケーリングあり・なしで実行し、残差の大きさがどれくらい速く成長するかを測る。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li>ネットワークの層の次元と活性化関数を受け取り、正しい初期化を推奨し、現在の初期化が問題を引き起こす可能性がある場合に警告する「init health check」関数を作成する。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li><span class="math-inline" data-math="inline">\text{fan} _{\text{in}} = 16</span> と <span class="math-inline" data-math="inline">\text{fan} _{\text{in}} = 1024</span> で実験を実行する。XavierとKaimingはfan_inに適応するが、ランダム初期化は適応しない。「機能する」と「壊れる」の差がレイヤーが大きくなるほどどう広がるかを示す。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li>直交初期化（ランダム行列を生成し、そのSVDを計算し、直交行列Uを使う）を実装する。ReLUネットワークの50層でKaimingと比較する。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>Weight initialization</td><td class="col-says">「重みをランダムに初期化する」</td><td>ネットワークが学習できるかどうかを決める、初期の重み値を選ぶ戦略</td></tr><tr><td>対称性の破れ</td><td class="col-says">「ニューロンを異なるものにする（Make neurons different）」</td><td>ランダム初期化を使って、ニューロンが同一の関数を計算するのではなく、異なる特徴を学習できるようにする</td></tr><tr><td>ファンイン</td><td class="col-says">「ニューロンへの入力数」</td><td>入力接続の数。重み付き和で入力分散がどのように蓄積するかを決める。</td></tr><tr><td>ファンアウト</td><td class="col-says">「ニューロンからの出力数」</td><td>出力接続の数。逆伝播中の勾配分散を維持するのに関連する。</td></tr><tr><td>Xavier/Glorot 初期化</td><td class="col-says">「シグモイド初期化」</td><td><span class="math-inline" data-math="inline">\mathrm{Var}(w) = 2/(\text{fan} _{\text{in}} + \text{fan} _{\text{out}})</span>、sigmoid や tanh の活性化を通して分散を保つよう設計されている</td></tr><tr><td>Kaiming/He 初期化</td><td class="col-says">「ReLUの初期化」</td><td><span class="math-inline" data-math="inline">\mathrm{Var}(w) = 2/\text{fan}_{\text{in}}</span>、ReLU が活性化の半分をゼロにすることを考慮している</td></tr><tr><td>分散の伝播</td><td class="col-says">「信号がレイヤーを通じてどう増減するか」</td><td>重みスケールに基づいて、活性化の分散がレイヤーごとにどのように変化するかの数学的分析</td></tr><tr><td>残差スケーリング</td><td class="col-says">「GPT-2の初期化トリック」</td><td><span class="math-inline" data-math="inline">1/\sqrt{2N}</span> 倍で残差接続の重みをスケールし、<span class="math-inline" data-math="inline">N</span> 個の Transformer 層を通過する際の分散の増加を防ぐ</td></tr><tr><td>死んだネットワーク</td><td class="col-says">「何も学習しない」</td><td>初期化が不適切だと、すべての勾配がゼロになるか、すべての活性化が飽和してしまうネットワーク</td></tr><tr><td>爆発する活性</td><td class="col-says">「値は無限に増大」</td><td>重みの分散が高すぎて、層を通じて活性化の大きさが指数的に増大するとき</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li>Glorot &amp; Bengio、"Understanding the difficulty of training deep feedforward neural networks"（2010）-- 分散分析を伴うオリジナルのXavier初期化論文</li><li>He et al., "Delving Deep into Rectifiers"（2015）— ReLUネットワークのKaiming初期化を導入した</li><li>Radford et al., "Language Models are Unsupervised Multitask Learners" (2019) -- 残差スケーリング初期化を備えた GPT-2 論文</li><li>Mishkin &amp; Matas、"All You Need is a Good Init"（2016）— 層単位のユニットバリアント初期化、解析式の経験的代替</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">ニューラルネットワークのすべての重みをゼロで初期化すると、どうなるのか？</div><button type="button" class="quiz-opt">ネットワークは発散します</button><button type="button" class="quiz-opt">Zero initが推奨のデフォルト</button><button type="button" class="quiz-opt">ネットワークは通常どおり学習しますが、遅いです</button><button type="button" class="quiz-opt">すべてのニューロンは同一の出力を計算し、同一の勾配を受け取るため、ネットワークは層ごとに実効ニューロンが 1 つしかない</button><div class="quiz-exp">重みがゼロのとき、レイヤー内のすべてのニューロンは同じ関数を計算し、同じ勾配を受け、同一に更新されます。この「対称性」により、数百のパラメータが1つのように振る舞います。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜランダムな重み初期化のスケールは重要なのか？</div><button type="button" class="quiz-opt">スケールが問題になるのは出力層だけ</button><button type="button" class="quiz-opt">分散が高すぎると活性化が爆発し、低すぎると活性化が消失します。どちらも訓練を妨げます</button><button type="button" class="quiz-opt">より大きな重みはより速く学習します</button><button type="button" class="quiz-opt">重みが非ゼロである限り問題になりません</button><div class="quiz-exp">各層は分散を fan_in * Var(w) 倍にする。この積が 1 より大きければ、信号は層を通過するにつれて指数的に爆発する。1 より小さければ消失する。適切な初期化はこの積をちょうど 1 に保つ。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">Kaiming/He 初期化の分散の式とは何か。</div><button type="button" class="quiz-opt">Var(w) = 1/fan_in</button><button type="button" class="quiz-opt">Var(w) = 2/fan_in</button><button type="button" class="quiz-opt">Var(w) = 1/(fan_in + fan_out)</button><button type="button" class="quiz-opt">Var(w) = 2/(fan_in + fan_out)</button><div class="quiz-exp">Kaiming初期化はVar(w) = 2/fan_inを使用します。係数の2は、ReLUが活性化の半分（負の値は0になる）をゼロにするのを補償し、実効的にfan_inを半分にします。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">Kaiming/HeではなくXavier/Glorotの初期化を使うべきなのはいつか？</div><button type="button" class="quiz-opt">Adamオプティマイザを使うとき</button><button type="button" class="quiz-opt">小さなデータセットで訓練するとき</button><button type="button" class="quiz-opt">sigmoidやtanhの活性化関数を使うとき、ReLUのように出力を半分ゼロにはしない</button><button type="button" class="quiz-opt">常に。Xavier は普遍的に優れている</button><div class="quiz-exp">Xavier初期化（Xavier init）はVar(w) = 2/(fan_in + fan_out)を使用し、ゼロ付近でおおよそ線形な活性化（sigmoid、tanh）に適しています。Kaimingの余分な係数2は、Xavierでは不要なReLUの半分のゼロ化を補います。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜGPT-2は残差層の重みを1/sqrt(2N)でスケールするのですか？</div><button type="button" class="quiz-opt">トークン化を改善するため</button><button type="button" class="quiz-opt">学習を速くするため</button><button type="button" class="quiz-opt">各残差加算は分散を増やすため、スケーリングによってN層を通じて蓄積信号が無制限に大きくならないようにします。</button><button type="button" class="quiz-opt">パラメータの数を減らすため</button><div class="quiz-exp">残差接続はサブレイヤー出力を入力に加算する：x = x + sublayer(x)。各加算は分散を増加させる。N個の残差層では、分散はNに比例して増加する。1/sqrt(2N) によるスケーリングは信号を安定に保つ。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/03-deep-learning-core/07-regularization/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">正則化</div></a><a class="pg-next" href="../../../phases/03-deep-learning-core/09-learning-rate-schedules/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">学習率スケジュールとウォームアップ</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

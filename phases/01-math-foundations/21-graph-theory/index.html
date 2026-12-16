@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>機械学習のためのグラフ理論（Graph Theory for Machine Learning）｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/21-graph-theory/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="機械学習のためのグラフ理論（Graph Theory for Machine Learning）｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/21-graph-theory/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="機械学習のためのグラフ理論（Graph Theory for Machine Learning）｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ01 数学の基礎", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/"}, {"@type": "ListItem", "position": 3, "name": "機械学習のためのグラフ理論（Graph Theory for Machine Learning）", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/21-graph-theory/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "機械学習のためのグラフ理論（Graph Theory for Machine Learning）", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/21-graph-theory/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item active" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><div class="nav-lessons"><a href="../../../phases/01-math-foundations/01-linear-algebra-intuition/index.html">01 線形代数の直観</a><a href="../../../phases/01-math-foundations/02-vectors-matrices-operations/index.html">02 ベクトル、行列、演算</a><a href="../../../phases/01-math-foundations/03-matrix-transformations/index.html">03 行列の変換</a><a href="../../../phases/01-math-foundations/04-calculus-for-ml/index.html">04 機械学習のための微積分</a><a href="../../../phases/01-math-foundations/05-chain-rule-and-autodiff/index.html">05 連鎖律と自動微分</a><a href="../../../phases/01-math-foundations/06-probability-and-distributions/index.html">06 確率と分布</a><a href="../../../phases/01-math-foundations/07-bayes-theorem/index.html">07 Bayes&#x27; Theorem</a><a href="../../../phases/01-math-foundations/08-optimization/index.html">08 最適化</a><a href="../../../phases/01-math-foundations/09-information-theory/index.html">09 情報理論</a><a href="../../../phases/01-math-foundations/10-dimensionality-reduction/index.html">10 次元削減</a><a href="../../../phases/01-math-foundations/11-singular-value-decomposition/index.html">11 特異値分解</a><a href="../../../phases/01-math-foundations/12-tensor-operations/index.html">12 テンソル演算</a><a href="../../../phases/01-math-foundations/13-numerical-stability/index.html">13 Numerical Stability</a><a href="../../../phases/01-math-foundations/14-norms-and-distances/index.html">14 ノルムと距離</a><a href="../../../phases/01-math-foundations/15-statistics-for-ml/index.html">15 状態 機械学習のための統計学</a><a href="../../../phases/01-math-foundations/16-sampling-methods/index.html">16 サンプリング手法</a><a href="../../../phases/01-math-foundations/17-linear-systems/index.html">17 線形システム</a><a href="../../../phases/01-math-foundations/18-convex-optimization/index.html">18 凸最適化</a><a href="../../../phases/01-math-foundations/19-complex-numbers/index.html">19 AIのための複素数</a><a href="../../../phases/01-math-foundations/20-fourier-transform/index.html">20 フーリエ変換</a><a class="active" href="../../../phases/01-math-foundations/21-graph-theory/index.html">21 機械学習のためのグラフ理論（Graph Theory for Machine Learning）</a><a href="../../../phases/01-math-foundations/22-stochastic-processes/index.html">22 確率過程</a></div><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/01-math-foundations/index.html">01 数学の基礎</a><span>/</span><span>機械学習のためのグラフ理論（Graph Theory for Machine Learning）</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">機械学習のためのグラフ理論（Graph Theory for Machine Learning）</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 1、レッスン 01-03（線形代数、行列）</span></div>
+</header>
+<article class="content">
+<div class="motto">グラフは関係のデータ構造です。データに接続があるなら、グラフ理論が必要です。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>隣接行列／隣接リスト表現とBFSおよびDFSの走査を実装するグラフクラスを作成します。</li><li>グラフ・ラプラシアンを計算し、その固有値を使って接続コンポーネントを検出してノードをクラスタリングする</li><li>隣接行列の正規化乗算としてのGNNスタイルのメッセージパッシング1ラウンドを実装する</li><li>Fiedler ベクトルを用いてグラフを分割するためにスペクトルクラスタリングを適用する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">ソーシャルネットワーク、分子、知識ベース、引用ネットワーク、道路地図 — すべてグラフです。従来の機械学習はデータをフラットな表として扱います。各行は独立です。各特徴は列です。しかし、接続の構造が重要になるとき、表は失敗します。</p><p>ソーシャルネットワークを考える。ユーザーが購入する製品を予測したい。購入履歴は重要である。しかし、友人の購入履歴の方が重要だ。つながりがシグナルを運ぶ。</p><p>あるいは分子を考える。タンパク質に結合するかを予測したい。原子は重要だが、本当に重要なのは原子がどう結合しているかだ。構造こそがデータである。</p><p>グラフ・ニューラルネットワーク（Graph Neural Networks、GNNs）は深層学習で最も急成長している分野です。GNNは薬剤発見、ソーシャルレコメンド、不正検知、知識グラフ推論を支えています。あらゆるGNNは同じ基盤、すなわち基本的なグラフ理論に立脚しています。</p><p>4つのものが必要です：</p><ol><li>グラフを行列として表す方法（掛け算できるようにする）</li><li>グラフ構造を探索するための走査アルゴリズム</li><li>ラプラシアン――スペクトルグラフ理論で最も重要な単一の行列</li><li>メッセージパッシング -- GNNを機能させる操作</li></ol><h2 id="the-concept" class="">概念</h2><h3 id="graphs-nodes-and-edges">グラフ：ノードとエッジ（Graphs: Nodes and Edges）</h3><p>グラフ <span class="math-inline" data-math="inline">G = (V, E)</span> は頂点（ノード）<span class="math-inline" data-math="inline">V</span> と辺<span class="math-inline" data-math="inline">E</span> から構成されます。各辺は2つのノードを接続します。</p><p><strong>有向 vs 無向。</strong> 無向グラフでは、エッジ <span class="math-inline" data-math="inline">(u, v)</span> は <span class="math-inline" data-math="inline">u</span> が <span class="math-inline" data-math="inline">v</span> に接続し、かつ <span class="math-inline" data-math="inline">v</span> が <span class="math-inline" data-math="inline">u</span> に接続することを意味する。有向グラフ(ダイグラフ)では、エッジ <span class="math-inline" data-math="inline">(u, v)</span> は <span class="math-inline" data-math="inline">u</span> が <span class="math-inline" data-math="inline">v</span> を指し、逆は必ずしも成り立たない。</p><p><strong>Weighted vs unweighted.</strong> 重みなしグラフでは、エッジは存在するか存在しないか。重み付きグラフでは、各エッジに数値の重みがある — 距離、コスト、強さ。</p><div class="table-wrap"><table><thead><tr><th>グラフ型（Graph type）</th><th>例</th></tr></thead><tbody><tr><td>無向、重みなし</td><td>Facebookの友情ネットワーク</td></tr><tr><td>有向・重みなし</td><td>Twitterフォロー網</td></tr><tr><td>無向、重み付き</td><td>ロードマップ（距離）</td></tr><tr><td>有向・重み付き</td><td>Web page links (PageRank scores)</td></tr></tbody></table></div><h3 id="the-adjacency-matrix">The Adjacency Matrix</h3><p>隣接行列 <span class="math-inline" data-math="inline">A</span> は中核となる表現です。ノードが <span class="math-inline" data-math="inline">n</span> 個のグラフの場合：</p><div class="math-display" data-math="display">A[i][j] = \begin{cases} 1 &amp; \text{if there is an edge from node } i \text{ to node } j \\ 0 &amp; \text{otherwise} \end{cases}</div><p>無向グラフ（undirected graphs）の場合、<span class="math-inline" data-math="inline">A</span>は対称です：<span class="math-inline" data-math="inline">A[i][j] = A[j][i]</span>。重み付きグラフ（weighted graphs）の場合、<span class="math-inline" data-math="inline">A[i][j]</span>はエッジ<span class="math-inline" data-math="inline">(i, j)</span>の重みです。</p><p><strong>例 -- 三角形:</strong></p><pre><button class="code-copy" data-code="Nodes: 0, 1, 2
+Edges: (0,1), (1,2), (0,2)
+
+A = [[0, 1, 1],
+     [1, 0, 1],
+     [1, 1, 0]]">Copy</button><code>Nodes: <span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">2</span>
+Edges: (<span class="syn-number">0</span>,<span class="syn-number">1</span>), (<span class="syn-number">1</span>,<span class="syn-number">2</span>), (<span class="syn-number">0</span>,<span class="syn-number">2</span>)
+
+A = [[<span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">1</span>],
+     [<span class="syn-number">1</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>],
+     [<span class="syn-number">1</span>, <span class="syn-number">1</span>, <span class="syn-number">0</span>]]</code></pre><p>隣接行列はすべての GNN の入力です。<span class="math-inline" data-math="inline">A</span> に対する行列演算は、グラフに対する演算に対応します。</p><h3 id="degree">次数</h3><p>ノードの次数とは、そのノードに接続するエッジの数です。有向グラフでは、入次数（in-degree：入ってくるエッジ）と出次数（out-degree：出ていくエッジ）があります。</p><p>次数行列 <span class="math-inline" data-math="inline">D</span> は対角行列です：</p><div class="math-display" data-math="display">\begin{aligned}
+D[i][i] &amp;= \text{degree of node } i \\
+D[i][j] &amp;= 0 \quad \text{for } i \ne j
+\end{aligned}</div><p>三角形の例の場合：<span class="math-inline" data-math="inline">D = \mathop{\mathrm{diag}}(2, 2, 2)</span>。すべてのノードが2つと接続しているためです。</p><p>次数はノードの重要性について教えてくれる。次数が高い＝ハブノード。ネットワークの次数分布はその構造を明らかにする。ソーシャルネットワークはべき乗則（少数のハブと多数のリーフノード）に従う。ランダムグラフはポアソン分布する次数を持つ。</p><h3 id="bfs-and-dfs">BFSとDFS</h3><p>2つの基本的なグラフ探索アルゴリズム。どちらも必要。</p><p><strong>幅優先探索（BFS）:</strong> まずすべての隣接ノードを、その次に隣接ノードの隣接ノードを探索する。キュー（FIFO）を使う。</p><pre><button class="code-copy" data-code="BFS from node 0:
+  Visit 0
+  Queue: [1, 2]        (neighbors of 0)
+  Visit 1
+  Queue: [2, 3]        (add neighbors of 1)
+  Visit 2
+  Queue: [3]           (neighbors of 2 already visited)
+  Visit 3
+  Queue: []            (done)">Copy</button><code>BFS <span class="syn-keyword">from</span> node <span class="syn-number">0</span>:
+  Visit <span class="syn-number">0</span>
+  Queue: [<span class="syn-number">1</span>, <span class="syn-number">2</span>]        (neighbors of <span class="syn-number">0</span>)
+  Visit <span class="syn-number">1</span>
+  Queue: [<span class="syn-number">2</span>, <span class="syn-number">3</span>]        (add neighbors of <span class="syn-number">1</span>)
+  Visit <span class="syn-number">2</span>
+  Queue: [<span class="syn-number">3</span>]           (neighbors of <span class="syn-number">2</span> already visited)
+  Visit <span class="syn-number">3</span>
+  Queue: []            (done)</code></pre><p>BFSは重みなしグラフの最短経路を見つける。開始点から任意のノードまでの距離は、そのノードが最初に発見されたBFSレベルに等しい。BFSがソーシャルネットワークのホップ数距離に使われるのはこのためである。</p><p><strong>深さ優先探索(DFS):</strong> バックトラックする前に可能な限り深く進む。スタック(LIFO)または再帰を使用。</p><pre><button class="code-copy" data-code="DFS from node 0:
+  Visit 0
+  Stack: [1, 2]        (neighbors of 0)
+  Visit 2               (pop from stack)
+  Stack: [1, 3]         (add neighbors of 2)
+  Visit 3               (pop from stack)
+  Stack: [1]
+  Visit 1               (pop from stack)
+  Stack: []             (done)">Copy</button><code>DFS <span class="syn-keyword">from</span> node <span class="syn-number">0</span>:
+  Visit <span class="syn-number">0</span>
+  Stack: [<span class="syn-number">1</span>, <span class="syn-number">2</span>]        (neighbors of <span class="syn-number">0</span>)
+  Visit <span class="syn-number">2</span>               (pop <span class="syn-keyword">from</span> stack)
+  Stack: [<span class="syn-number">1</span>, <span class="syn-number">3</span>]         (add neighbors of <span class="syn-number">2</span>)
+  Visit <span class="syn-number">3</span>               (pop <span class="syn-keyword">from</span> stack)
+  Stack: [<span class="syn-number">1</span>]
+  Visit <span class="syn-number">1</span>               (pop <span class="syn-keyword">from</span> stack)
+  Stack: []             (done)</code></pre><p>DFS は次に役立つ：</p><ul><li>連結成分を見つける（未訪問のノードからDFSを実行する）</li><li>サイクル検出（DFS ツリーのバックエッジ）</li><li>トポロジカルソート（逆DFSの完了順）</li></ul><div class="table-wrap"><table><thead><tr><th>Algorithm（アルゴリズム）</th><th>データ構造</th><th>見つける</th><th>ケース</th></tr></thead><tbody><tr><td>BFS</td><td>キュー</td><td>最短経路</td><td>ソーシャルネットワーク距離、知識グラフのトラバーサル</td></tr><tr><td>DFS</td><td>スタック</td><td>コンポーネント、サイクル</td><td>接続性、トポロジカルソート</td></tr></tbody></table></div><h3 id="the-graph-laplacian">グラフ・ラプラシアン</h3><p><span class="math-inline" data-math="inline">L = D - A</span>. スペクトルグラフ理論で最も重要な行列です。</p><p>三角形の場合：</p><div class="math-display" data-math="display">D = \begin{bmatrix} 2 &amp; 0 &amp; 0 \\ 0 &amp; 2 &amp; 0 \\ 0 &amp; 0 &amp; 2 \end{bmatrix} \qquad A = \begin{bmatrix} 0 &amp; 1 &amp; 1 \\ 1 &amp; 0 &amp; 1 \\ 1 &amp; 1 &amp; 0 \end{bmatrix} \qquad L = \begin{bmatrix} 2 &amp; -1 &amp; -1 \\ -1 &amp; 2 &amp; -1 \\ -1 &amp; -1 &amp; 2 \end{bmatrix}</div><p>ラプラシアンには驚くべき性質がある：</p><ol><li><strong><span class="math-inline" data-math="inline">L</span> is positive semi-definite.</strong> すべての固有値は <span class="math-inline" data-math="inline">\ge 0</span>。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>ゼロ固有値の数は連結成分の数に等しい。</strong> 連結グラフにはゼロ固有値がちょうど1つあります。3つの非連結成分を持つグラフにはゼロ固有値が3つあります。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>最小の非ゼロ固有値（Fiedler値）は連結性を測ります。</strong> Fiedler値が大きいほど、グラフはよく接続されています。Fiedler値が小さいほど、グラフに弱点——ボトルネック——があることを意味します。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li><strong>Fiedler値（Fiedler vector）の固有ベクトルが最良の分割を明らかにします。</strong> 正の値を持つノードは一方のグループに、負の値を持つノードはもう一方のグループに入ります。これがスペクトラルクラスタリングです。</li></ol><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph TD
+    subgraph "Graph to Matrices"
+        G["Graph G"] --&gt; A["Adjacency Matrix A"]
+        G --&gt; D["Degree Matrix D"]
+        A --&gt; L["Laplacian L = D - A"]
+        D --&gt; L
+    end
+    subgraph "Spectral Analysis"
+        L --&gt; E["Eigenvalues of L"]
+        L --&gt; V["Eigenvectors of L"]
+        E --&gt; C["Connected components (zeros)"]
+        E --&gt; F["Connectivity (Fiedler value)"]
+        V --&gt; S["Spectral clustering"]
+    end</div></div></div></details><h3 id="spectral-properties">スペクトル特性</h3><p>隣接行列とラプラシアンの固有値は、いずれの走査もなしに構造的性質を明らかにします。</p><p><strong>スペクトラルクラスタリング</strong> は次のように機能します:</p><ol><li>ラプラシアン <span class="math-inline" data-math="inline">L</span> を計算する</li><li><span class="math-inline" data-math="inline">k</span> 個の最小固有ベクトルを持つ <span class="math-inline" data-math="inline">L</span>（連結グラフでは最初のものはすべて1であるため除く）を探す</li><li>これらの固有ベクトルを各ノードの新しい座標として使用する</li><li><span class="math-inline" data-math="inline">k</span>-means をこれらの座標上で実行します</li></ol><p>なぜこれが機能するのか？ <span class="math-inline" data-math="inline">L</span>の固有ベクトルは、グラフ上の「最も滑らかな」関数を符号化する。よく接続されたノードは似た固有ベクトル値を得る。ボトルネックで隔てられたノードは異なる値を得る。固有ベクトルは自然にクラスターを分離する。</p><p><strong>ランダムウォークとの関連。</strong> 正規化ラプラシアンはグラフ上のランダムウォークと関係します。ランダムウォークの定常分布はノード次数に比例します。ミキシング時間（ウォークがどれだけ速く収束するか）はスペクトルギャップに依存します。</p><h3 id="message-passing">メッセージパッシング</h3><p>Graph Neural Networks のコア操作。各ノードは隣接ノードからメッセージを収集し、それを集約して、自分自身の状態を更新します。</p><div class="math-display" data-math="display">h_v^{(k+1)} = \text{UPDATE}\left(h_v^{(k)}, \text{AGGREGATE}\left(\{h_u^{(k)} : u \in \text{neighbors}(v)\}\right)\right)</div><p>最も単純な形式では、AGGREGATE = mean、UPDATE = 線形変換 + 活性化：</p><div class="math-display" data-math="display">h_v^{(k+1)} = \sigma\left(W \cdot \text{mean}\left(\{h_u^{(k)} : u \in \text{neighbors}(v)\}\right)\right)</div><p>これは見方を変えれば行列積です。<span class="math-inline" data-math="inline">H</span> がすべてのノード特徴の行列で、<span class="math-inline" data-math="inline">A</span> が隣接行列の場合：</p><div class="math-display" data-math="display">H^{(k+1)} = \sigma\left(A_{\text{norm}} H^{(k)} W\right)</div><p>ここで <span class="math-inline" data-math="inline">A_{\text{norm}}</span> は正規化された隣接行列である（各行の合計が1になる）。</p><p>1回のメッセージパッシングで、各ノードは直接の隣人を「見る」ことができます。2回のラウンドで、隣人の隣人を見ることができます。<span class="math-inline" data-math="inline">K</span> ラウンドで、各ノードは<span class="math-inline" data-math="inline">K</span>ホップの近傍からの情報を得ます。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph LR
+    subgraph "Round 0"
+        A0["Node A: [1,0]"]
+        B0["Node B: [0,1]"]
+        C0["Node C: [1,1]"]
+    end
+    subgraph "Round 1 (aggregate neighbors)"
+        A1["Node A: avg(B,C) = [0.5, 1.0]"]
+        B1["Node B: avg(A,C) = [1.0, 0.5]"]
+        C1["Node C: avg(A,B) = [0.5, 0.5]"]
+    end
+    A0 --&gt; A1
+    B0 --&gt; A1
+    C0 --&gt; A1
+    A0 --&gt; B1
+    C0 --&gt; B1
+    A0 --&gt; C1
+    B0 --&gt; C1</div></div></div></details><h3 id="concepts-and-ml-applications">概念とMLの応用</h3><div class="table-wrap"><table><thead><tr><th>概念</th><th>ML Application</th></tr></thead><tbody><tr><td>隣接行列</td><td>GNNの入力表現</td></tr><tr><td>グラフ・ラプラシアン（Graph Laplacian）</td><td>スペクトルクラスタリング、コミュニティ検出</td></tr><tr><td>BFS/DFS</td><td>知識グラフ（Knowledge graph）のトラバーサル、パス探索</td></tr><tr><td>次数分布</td><td>ノードの重要度、特徴量エンジニアリング</td></tr><tr><td>メッセージパッシング</td><td>GNNレイヤー（GCN、GAT、GraphSAGE）</td></tr><tr><td>Lの固有値</td><td>コミュニティ検出、グラフ分割</td></tr><tr><td>スペクトルクラスタリング</td><td>教師なしのノードグループ化</td></tr><tr><td>PageRank</td><td>ノードの重要度、ウェブ検索</td></tr></tbody></table></div><div class="lesson-figure" data-figure="graph-degree-distribution"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">graph-degree-distribution</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-graph-class-from-scratch">ステップ 1: グラフクラスをゼロから実装（Graph class from scratch）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="class Graph:
+    def __init__(self, n_nodes, directed=False):
+        self.n = n_nodes
+        self.directed = directed
+        self.adj = {i: {} for i in range(n_nodes)}
+
+    def add_edge(self, u, v, weight=1.0):
+        self.adj[u][v] = weight
+        if not self.directed:
+            self.adj[v][u] = weight
+
+    def neighbors(self, node):
+        return list(self.adj[node].keys())
+
+    def degree(self, node):
+        return len(self.adj[node])
+
+    def adjacency_matrix(self):
+        import numpy as np
+        A = np.zeros((self.n, self.n))
+        for u in range(self.n):
+            for v, w in self.adj[u].items():
+                A[u][v] = w
+        return A
+
+    def degree_matrix(self):
+        import numpy as np
+        D = np.zeros((self.n, self.n))
+        for i in range(self.n):
+            D[i][i] = self.degree(i)
+        return D
+
+    def laplacian(self):
+        return self.degree_matrix() - self.adjacency_matrix()">Copy</button><code><span class="syn-keyword">class</span> Graph:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, n_nodes, directed=<span class="syn-keyword">False</span>):
+        <span class="syn-keyword">self</span>.n = n_nodes
+        <span class="syn-keyword">self</span>.directed = directed
+        <span class="syn-keyword">self</span>.adj = {i: {} <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(n_nodes)}
+
+    <span class="syn-keyword">def</span> add_edge(<span class="syn-keyword">self</span>, u, v, weight=<span class="syn-number">1.0</span>):
+        <span class="syn-keyword">self</span>.adj[u][v] = weight
+        <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> <span class="syn-keyword">self</span>.directed:
+            <span class="syn-keyword">self</span>.adj[v][u] = weight
+
+    <span class="syn-keyword">def</span> neighbors(<span class="syn-keyword">self</span>, node):
+        <span class="syn-keyword">return</span> list(<span class="syn-keyword">self</span>.adj[node].keys())
+
+    <span class="syn-keyword">def</span> degree(<span class="syn-keyword">self</span>, node):
+        <span class="syn-keyword">return</span> len(<span class="syn-keyword">self</span>.adj[node])
+
+    <span class="syn-keyword">def</span> adjacency_matrix(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+        A = np.zeros((<span class="syn-keyword">self</span>.n, <span class="syn-keyword">self</span>.n))
+        <span class="syn-keyword">for</span> u <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.n):
+            <span class="syn-keyword">for</span> v, w <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.adj[u].items():
+                A[u][v] = w
+        <span class="syn-keyword">return</span> A
+
+    <span class="syn-keyword">def</span> degree_matrix(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+        D = np.zeros((<span class="syn-keyword">self</span>.n, <span class="syn-keyword">self</span>.n))
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.n):
+            D[i][i] = <span class="syn-keyword">self</span>.degree(i)
+        <span class="syn-keyword">return</span> D
+
+    <span class="syn-keyword">def</span> laplacian(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.degree_matrix() - <span class="syn-keyword">self</span>.adjacency_matrix()</code></pre><p>隣接リスト（<code>self.adj</code>）は近傍を効率的に保存します。隣接行列への変換には numpy を使います。すべてのスペクトル演算にそれが必要なためです。</p><h3 id="step-2-bfs-and-dfs">ステップ2：BFSとDFS</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="from collections import deque
+
+def bfs(graph, start):
+    visited = set()
+    order = []
+    distances = {}
+    queue = deque([(start, 0)])
+    visited.add(start)
+    while queue:
+        node, dist = queue.popleft()
+        order.append(node)
+        distances[node] = dist
+        for neighbor in graph.neighbors(node):
+            if neighbor not in visited:
+                visited.add(neighbor)
+                queue.append((neighbor, dist + 1))
+    return order, distances
+
+
+def dfs(graph, start):
+    visited = set()
+    order = []
+    stack = [start]
+    while stack:
+        node = stack.pop()
+        if node in visited:
+            continue
+        visited.add(node)
+        order.append(node)
+        for neighbor in reversed(graph.neighbors(node)):
+            if neighbor not in visited:
+                stack.append(neighbor)
+    return order">Copy</button><code><span class="syn-keyword">from</span> collections <span class="syn-keyword">import</span> deque
+
+<span class="syn-keyword">def</span> bfs(graph, start):
+    visited = set()
+    order = []
+    distances = {}
+    queue = deque([(start, <span class="syn-number">0</span>)])
+    visited.add(start)
+    <span class="syn-keyword">while</span> queue:
+        node, dist = queue.popleft()
+        order.append(node)
+        distances[node] = dist
+        <span class="syn-keyword">for</span> neighbor <span class="syn-keyword">in</span> graph.neighbors(node):
+            <span class="syn-keyword">if</span> neighbor <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> visited:
+                visited.add(neighbor)
+                queue.append((neighbor, dist + <span class="syn-number">1</span>))
+    <span class="syn-keyword">return</span> order, distances
+
+
+<span class="syn-keyword">def</span> dfs(graph, start):
+    visited = set()
+    order = []
+    stack = [start]
+    <span class="syn-keyword">while</span> stack:
+        node = stack.pop()
+        <span class="syn-keyword">if</span> node <span class="syn-keyword">in</span> visited:
+            <span class="syn-keyword">continue</span>
+        visited.add(node)
+        order.append(node)
+        <span class="syn-keyword">for</span> neighbor <span class="syn-keyword">in</span> reversed(graph.neighbors(node)):
+            <span class="syn-keyword">if</span> neighbor <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> visited:
+                stack.append(neighbor)
+    <span class="syn-keyword">return</span> order</code></pre><p>BFSは <span class="math-inline" data-math="inline">O(1)</span> のpopleftにdeque（両端キュー）を使う。DFSはリストをスタックとして使う。どちらもすべてのノードを正確に1回訪問する -- <span class="math-inline" data-math="inline">O(V + E)</span> 時間。</p><h3 id="step-3-connected-components-and-laplacian-eigenvalues">ステップ3：連結成分とラプラシアン固有値</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def connected_components(graph):
+    visited = set()
+    components = []
+    for node in range(graph.n):
+        if node not in visited:
+            order, _ = bfs(graph, node)
+            visited.update(order)
+            components.append(order)
+    return components
+
+
+def laplacian_eigenvalues(graph):
+    import numpy as np
+    L = graph.laplacian()
+    eigenvalues = np.linalg.eigvalsh(L)
+    return eigenvalues">Copy</button><code><span class="syn-keyword">def</span> connected_components(graph):
+    visited = set()
+    components = []
+    <span class="syn-keyword">for</span> node <span class="syn-keyword">in</span> range(graph.n):
+        <span class="syn-keyword">if</span> node <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> visited:
+            order, _ = bfs(graph, node)
+            visited.update(order)
+            components.append(order)
+    <span class="syn-keyword">return</span> components
+
+
+<span class="syn-keyword">def</span> laplacian_eigenvalues(graph):
+    <span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+    L = graph.laplacian()
+    eigenvalues = np.linalg.eigvalsh(L)
+    <span class="syn-keyword">return</span> eigenvalues</code></pre><p><code>eigvalsh</code> は対称行列用です。ラプラシアンは無向グラフでは常に対称です。昇順で固有値を返します。ゼロの個数を数えて連結成分の数を求めます。</p><h3 id="step-4-spectral-clustering">ステップ4: スペクトラルクラスタリング</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def spectral_clustering(graph, k=2):
+    import numpy as np
+    L = graph.laplacian()
+    eigenvalues, eigenvectors = np.linalg.eigh(L)
+    features = eigenvectors[:, 1:k+1]
+
+    labels = np.zeros(graph.n, dtype=int)
+    for i in range(graph.n):
+        if features[i, 0] &gt;= 0:
+            labels[i] = 0
+        else:
+            labels[i] = 1
+    return labels">Copy</button><code><span class="syn-keyword">def</span> spectral_clustering(graph, k=<span class="syn-number">2</span>):
+    <span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+    L = graph.laplacian()
+    eigenvalues, eigenvectors = np.linalg.eigh(L)
+    features = eigenvectors[:, <span class="syn-number">1</span>:k+<span class="syn-number">1</span>]
+
+    labels = np.zeros(graph.n, dtype=int)
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(graph.n):
+        <span class="syn-keyword">if</span> features[i, <span class="syn-number">0</span>] &gt;= <span class="syn-number">0</span>:
+            labels[i] = <span class="syn-number">0</span>
+        <span class="syn-keyword">else</span>:
+            labels[i] = <span class="syn-number">1</span>
+    <span class="syn-keyword">return</span> labels</code></pre><p><span class="math-inline" data-math="inline">k=2</span> の場合、Fiedler ベクトルの符号がグラフを 2 つのクラスタに分割します。<span class="math-inline" data-math="inline">k&gt;2</span> の場合は、最初の <span class="math-inline" data-math="inline">k</span> 個の固有ベクトル（自明な全て 1 の固有ベクトルを除く）に対して <span class="math-inline" data-math="inline">k</span>-means を実行します。</p><h3 id="step-5-message-passing">ステップ5：メッセージパッシング</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def message_passing(graph, features, weight_matrix):
+    import numpy as np
+    A = graph.adjacency_matrix()
+    row_sums = A.sum(axis=1, keepdims=True)
+    row_sums[row_sums == 0] = 1
+    A_norm = A / row_sums
+    aggregated = A_norm @ features
+    output = aggregated @ weight_matrix
+    return output">Copy</button><code><span class="syn-keyword">def</span> message_passing(graph, features, weight_matrix):
+    <span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+    A = graph.adjacency_matrix()
+    row_sums = A.sum(axis=<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+    row_sums[row_sums == <span class="syn-number">0</span>] = <span class="syn-number">1</span>
+    A_norm = A / row_sums
+    aggregated = A_norm @ features
+    output = aggregated @ weight_matrix
+    <span class="syn-keyword">return</span> output</code></pre><p>これはGNNのメッセージパッシングの1ラウンドです。各ノードの新しい特徴は、重み行列で変換された、隣接ノードの特徴の加重平均です。複数のラウンドを積み重ねて、情報をさらに伝播させます。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>networkx と numpy を使う場合、同じ操作は1行で書けます:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import networkx as nx
+import numpy as np
+
+G = nx.karate_club_graph()
+
+A = nx.adjacency_matrix(G).toarray()
+L = nx.laplacian_matrix(G).toarray()
+
+eigenvalues = np.linalg.eigvalsh(L.astype(float))
+print(f"Smallest eigenvalues: {eigenvalues[:5]}")
+print(f"Connected components: {nx.number_connected_components(G)}")
+
+communities = nx.community.greedy_modularity_communities(G)
+print(f"Communities found: {len(communities)}")
+
+pr = nx.pagerank(G)
+top_nodes = sorted(pr.items(), key=lambda x: x[1], reverse=True)[:5]
+print(f"Top 5 PageRank nodes: {top_nodes}")'>Copy</button><code><span class="syn-keyword">import</span> networkx <span class="syn-keyword">as</span> nx
+<span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+
+G = nx.karate_club_graph()
+
+A = nx.adjacency_matrix(G).toarray()
+L = nx.laplacian_matrix(G).toarray()
+
+eigenvalues = np.linalg.eigvalsh(L.astype(float))
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Smallest eigenvalues: {eigenvalues[:5]}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Connected components: {nx.number_connected_components(G)}"</span>)
+
+communities = nx.community.greedy_modularity_communities(G)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Communities found: {len(communities)}"</span>)
+
+pr = nx.pagerank(G)
+top_nodes = sorted(pr.items(), key=<span class="syn-keyword">lambda</span> x: x[<span class="syn-number">1</span>], reverse=<span class="syn-keyword">True</span>)[:<span class="syn-number">5</span>]
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Top 5 PageRank nodes: {top_nodes}"</span>)</code></pre><p>networkx は最適化された C バックエンドで任意のサイズのグラフを扱える。本番ではこれを使う。自作実装は何をしているかを理解するために使う。</p><h3 id="numpy-spectral-analysis">numpy スペクトル解析</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='import numpy as np
+
+A = np.array([
+    [0, 1, 1, 0, 0],
+    [1, 0, 1, 0, 0],
+    [1, 1, 0, 1, 0],
+    [0, 0, 1, 0, 1],
+    [0, 0, 0, 1, 0]
+])
+
+D = np.diag(A.sum(axis=1))
+L = D - A
+
+eigenvalues, eigenvectors = np.linalg.eigh(L)
+print(f"Eigenvalues: {np.round(eigenvalues, 4)}")
+print(f"Fiedler value: {eigenvalues[1]:.4f}")
+print(f"Fiedler vector: {np.round(eigenvectors[:, 1], 4)}")
+
+fiedler = eigenvectors[:, 1]
+group_a = np.where(fiedler &gt;= 0)[0]
+group_b = np.where(fiedler &lt; 0)[0]
+print(f"Cluster A: {group_a}")
+print(f"Cluster B: {group_b}")'>Copy</button><code><span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+
+A = np.array([
+    [<span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">1</span>, <span class="syn-number">0</span>, <span class="syn-number">0</span>],
+    [<span class="syn-number">1</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">0</span>, <span class="syn-number">0</span>],
+    [<span class="syn-number">1</span>, <span class="syn-number">1</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">0</span>],
+    [<span class="syn-number">0</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>],
+    [<span class="syn-number">0</span>, <span class="syn-number">0</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">0</span>]
+])
+
+D = np.diag(A.sum(axis=<span class="syn-number">1</span>))
+L = D - A
+
+eigenvalues, eigenvectors = np.linalg.eigh(L)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Eigenvalues: {np.round(eigenvalues, 4)}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Fiedler value: {eigenvalues[1]:.4f}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Fiedler vector: {np.round(eigenvectors[:, 1], 4)}"</span>)
+
+fiedler = eigenvectors[:, <span class="syn-number">1</span>]
+group_a = np.where(fiedler &gt;= <span class="syn-number">0</span>)[<span class="syn-number">0</span>]
+group_b = np.where(fiedler &lt; <span class="syn-number">0</span>)[<span class="syn-number">0</span>]
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Cluster A: {group_a}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Cluster B: {group_b}"</span>)</code></pre><p>Fiedlerベクトルが重い処理を担います。正のエントリは一方のクラスタに、負のエントリは他方にあります。反復最適化は不要です。固有分解1回だけで済みます。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/skill-graph-analysis.md</code> -- グラフ構造データを分析するためのスキルリファレンス</li></ul><h2 id="connections" class="">関連</h2><div class="table-wrap"><table><thead><tr><th>概念</th><th>登場するところ</th></tr></thead><tbody><tr><td>隣接行列</td><td>GCN、GAT、GraphSAGEの入力</td></tr><tr><td>Laplacian</td><td>スペクトルクラスタリング、ChebNetフィルター</td></tr><tr><td>BFS</td><td>知識グラフ（Knowledge graph）のトラバーサル、最短経路クエリ</td></tr><tr><td>メッセージパッシング</td><td>すべてのGNNレイヤー、ニューラルメッセージパッシング</td></tr><tr><td>スペクトルギャップ</td><td>グラフ接続性、ランダムウォークの混合時間（Graph connectivity, mixing time of random walks）</td></tr><tr><td>次数分布</td><td>べき乗則ネットワーク、ノード特徴量エンジニアリング</td></tr><tr><td>連結成分</td><td>前処理、切断されたグラフの処理</td></tr><tr><td>PageRank</td><td>ノードの重要度ランキング、attentionの初期化</td></tr></tbody></table></div><p>GNNには特言があります。GCN（Kipf &amp; Welling, 2017）のグラフ畳み込み演算は、自己ループを追加した隣接行列、<span class="math-inline" data-math="inline">\hat{A} = A + I</span> を使用します：</p><div class="math-display" data-math="display">H^{(l+1)} = \sigma\left(\hat{D}^{-1/2} \hat{A} \hat{D}^{-1/2} H^{(l)} W^{(l)}\right)</div><p>ここで <span class="math-inline" data-math="inline">\hat{A} = A + I</span>（隣接行列に自己ループを加えたもの）であり、<span class="math-inline" data-math="inline">\hat{D}</span> は <span class="math-inline" data-math="inline">\hat{A}</span> の次数行列である。自己ループにより、各ノードは集約時に自身の特徴も含める。これは対称正規化付きのメッセージパッシングそのものである。<span class="math-inline" data-math="inline">\hat{D}^{-1/2} \hat{A} \hat{D}^{-1/2}</span> は正規化隣接行列である。ラプラシアンが現れるのは、この正規化が <span class="math-inline" data-math="inline">L_{\text{sym}} = I - D^{-1/2} A D^{-1/2}</span> に関連しているからである。ラプラシアンを理解することは、GCN がなぜ機能するかを理解することに等しい。</p><h2 id="exercises" class="">演習</h2><ol><li><strong>Implement PageRank from scratch.</strong> 一様なスコアから始める。各ステップで：score(v) = (1-d)/n + d * sum(score(u)/out_degree(u))、v を指すすべての u について。d=0.85 を使う。収束するまで実行する（変化 &lt; 1e-6）。小さなウェブグラフでテストする。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>スペクトラルクラスタリングでコミュニティを見つける。</strong> 明確に分離した2つのクラスタ（例: 単一のエッジで結ばれた2つのクリーク）を持つグラフを作成する。スペクトラルクラスタリングを実行し、正しい分割を検出しクラスタリングできるか確認する。クラスタ間エッジを増やすと何が起きるか？</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>Implement Dijkstra's algorithm</strong> 重み付きグラフの最短経路について。同じグラフの均一な重みで BFS と結果を比較する。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li><strong>2層のメッセージパッシングネットワークを構築する。</strong> 異なる重み行列でメッセージパッシングを2回適用します。2ラウンド後、各ノードが2ホップ近傍の情報を持つことを示します。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li><strong>実世界のグラフを分析する。</strong> Karate Club グラフ（34 ノード、78 エッジ）を使う。次数分布、ラプラシアン固有値、スペクトラルクラスタリングを計算する。スペクトラルクラスタリングの結果を、既知の正解の分割と比較する。</li></ol><h3 id="hints">ヒント</h3><p><strong>演習1.</strong> 演習の公式を使います。出ていく辺のないノードは、そのスコアをすべてのノードで等しく分けなければならず、そうでなければ合計が1を下回ります。各ステップの後にスコアの合計が 1 になることを確認し、結果を <code>pagerank(graph)</code> と比較します。</p><p><strong>演習2.</strong> <code>add_edge</code> で2つのクリークを作り、1本の辺でそれらをつなぎ、<code>spectral_clustering(graph, k=2)</code> を呼びます。各クリークが1つのラベルを得ることを確認します。交差する辺を追加していくと、<code>laplacian()</code> の2番目に小さい固有値を表示します。これは2つのグループが結合するにつれて大きくなります。</p><p><strong>Exercise 3.</strong> <code>heapq</code> で優先度付きキューを保ち、常に既知の距離が最も小さいノードを展開する。すべての重みを1にし、各Dijkstraの距離が <code>bfs(graph, start)</code> によるそのノードのBFSレイヤーと等しいことを確認する。</p><p><strong>Exercise 4.</strong> <code>features</code> に単位行列を使って、各列が1つのノードを示し、<code>message_passing</code> を2回適用します。すると、ノード <span class="math-inline">v</span> の行の非ゼロエントリが、<span class="math-inline">v</span> に到達したどのノードかを示します。その集合を、幅優先探索で距離2以内のノードと比較します。</p><p><strong>Exercise 5.</strong> <code>networkx.karate_club_graph()</code> は辺リストと、ノード属性 <code>club</code> の正解を与えます。辺を <code>Graph</code> にコピーし、34ノードと78辺があることを確認します。<code>spectral_clustering</code> のラベルを <code>club</code> の値と比較し、2つのラベル名が入れ替わってもよいものとします。</p><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>グラフ</td><td class="col-says">「ノードとエッジ」</td><td>ペアワイズな関係を表現する数学的構造 <span class="math-inline">G=(V,E)</span></td></tr><tr><td>隣接行列</td><td class="col-says">「接続テーブル」</td><td>ノード <span class="math-inline" data-math="inline">i</span> と <span class="math-inline" data-math="inline">j</span> が接続されている場合に <span class="math-inline" data-math="inline">A[i][j] = 1</span> となる <span class="math-inline" data-math="inline">n \times n</span> の行列</td></tr><tr><td>次数</td><td class="col-says">「ノードの接続度」</td><td>ノードに接続するエッジの数</td></tr><tr><td>Laplacian</td><td class="col-says">「DマイナスA」</td><td><span class="math-inline" data-math="inline">L = D - A</span>、グラフ構造を明らかにする固有値を持つ行列</td></tr><tr><td>フィーデラー値</td><td class="col-says">「代数的連結性」</td><td><span class="math-inline" data-math="inline">L</span>の最小の非ゼロ固有値。グラフがどれだけよく接続されているかを測ります</td></tr><tr><td>BFS</td><td class="col-says">「レベルごとの探索（Level-by-level search）」</td><td>より深く進む前にすべての隣接ノードを訪れる走査。最短経路を見つける。</td></tr><tr><td>DFS</td><td class="col-says">「まず深く進む」</td><td>1つの経路を終端までたどってから戻る走査</td></tr><tr><td>メッセージパッシング</td><td class="col-says">「ノードは隣接ノードと通信する」</td><td>各ノードは隣接ノードから情報を集約し、これがGNNの中核です</td></tr><tr><td>スペクトルクラスタリング</td><td class="col-says">「固有ベクトルによるクラスタリング」</td><td>ラプラシアンの固有ベクトルを使ってグラフを分割する</td></tr><tr><td>連結成分</td><td class="col-says">"別のピース"</td><td>すべてのノードが他のすべてのノードに到達できる最大の部分グラフ</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><strong>Kipf &amp; Welling (2017)</strong> -- "Semi-Supervised Classification with Graph Convolutional Networks." 近代的なGNN（グラフニューラルネットワーク）を登場させた論文。スペクトルグラフ畳み込みがメッセージパッシングに簡略化されることを示す。</li><li><strong>Spielman (2012)</strong> -- "Spectral Graph Theory" 講義ノート。ラプラシアン、スペクトルギャップ、グラフ分割の決定的な入門。</li><li><strong>Hamilton (2020)</strong> -- "Graph Representation Learning." GNN を基礎から応用まで扱う書籍。</li><li><strong>Bronstein et al. (2021)</strong> -- "Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges." 統一フレームワークの論文。</li><li><strong>Veličković et al. (2018)</strong> -- "Graph Attention Networks." メッセージパッシングを注意機構で拡張する。</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">隣接行列A[i][j] = 1は何を表すか？</div><button type="button" class="quiz-opt">ノード i の次数は j です</button><button type="button" class="quiz-opt">ノード i とノード j は同じラベルを持ちます</button><button type="button" class="quiz-opt">iからjへの最短経路の長さは1です</button><button type="button" class="quiz-opt">ノード i からノード j への辺がある</button><div class="quiz-exp">隣接行列はグラフの中心的な表現です。A[i][j] = 1は、ノードiとノードjを結ぶエッジがあることを意味します。無向グラフでは、行列は対称です（A[i][j] = A[j][i]）。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">BFS はどのデータ構造を使い、何を見つけるか？</div><button type="button" class="quiz-opt">スタック；連結成分を見つけます</button><button type="button" class="quiz-opt">キュー；重みなしグラフの最短経路を見つけます</button><button type="button" class="quiz-opt">優先度付きキュー；最小全域木を求める</button><button type="button" class="quiz-opt">ハッシュマップ；重複ノードを見つける</button><div class="quiz-exp">BFS はキュー（FIFO）を使って、距離 k+1 に移る前に距離 k のすべての近傍を探索する。これにより、ノードが最初に発見されるとき、必ずソースからの最短経路を通ることが保証される。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">連結グラフのグラフラプラシアン L = D - A は、ゼロ固有値をいくつ持ちますか？</div><button type="button" class="quiz-opt">Zero</button><button type="button" class="quiz-opt">ノードの数に等しい</button><button type="button" class="quiz-opt">エッジの数に等しい</button><button type="button" class="quiz-opt">正確に1つ</button><div class="quiz-exp">ラプラシアンのゼロ固有値の数は接続成分の数と等しくなります。連結グラフはちょうど1つの接続成分を持つため、ゼロ固有値はちょうど1つです。k 個の切断された部分を持つグラフは k 個のゼロ固有値を持ちます。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">GNNのメッセージパッシングでは、h_v^(k+1) = sigma(W * mean({h_u^(k) : u in neighbors(v)})) は何を計算しますか？</div><button type="button" class="quiz-opt">ノード v の PageRank スコア</button><button type="button" class="quiz-opt">vから他のすべてのノードへの最短経路</button><button type="button" class="quiz-opt">ノード v の隣接ノードの特徴を集約し、学習済み重みで変換して非線形性を適用することによる、新しい特徴ベクトル</button><button type="button" class="quiz-opt">層 k+1 におけるノード v の次数</button><div class="quiz-exp">各ノードは隣接ノードから特徴を収集し（平均集約）、学習された重み行列Wを掛け、活性化関数σを適用します。k回の反復後、各ノードはkホップ近傍の情報を持ちます。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">スペクトラルクラスタリングはFiedlerベクトル（Lの2番目に小さい固有値の固有ベクトル）をどう使うか？</div><button type="button" class="quiz-opt">Fiedlerベクトルの最大エントリを持つノードが1つのクラスターを形成します</button><button type="button" class="quiz-opt">Fiedler ベクトルがエッジ重みとして使われる</button><button type="button" class="quiz-opt">Fiedlerベクトルの値が正のノードは一方のグループに、負のノードはもう一方のグループに入ります</button><button type="button" class="quiz-opt">Fiedler ベクトルがクラスター数を決める</button><div class="quiz-exp">Fiedler ベクトルは、グラフ上で最も滑らかな非自明な関数を表す。同じ密に接続されたクラスター内のノードは似た値を持ち、ボトルネックで隔てられたノードは逆符号の値を持つ。符号の分割によってグラフは 2 つのクラスターに分けられる。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/01-math-foundations/20-fourier-transform/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">フーリエ変換</div></a><a class="pg-next" href="../../../phases/01-math-foundations/22-stochastic-processes/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">確率過程</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

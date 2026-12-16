@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>トークナイザー: BPE、WordPiece、SentencePiece｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/01-tokenizers/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="トークナイザー: BPE、WordPiece、SentencePiece｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/01-tokenizers/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="トークナイザー: BPE、WordPiece、SentencePiece｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ10 ゼロから作るLLM", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/"}, {"@type": "ListItem", "position": 3, "name": "トークナイザー: BPE、WordPiece、SentencePiece", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/01-tokenizers/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "トークナイザー: BPE、WordPiece、SentencePiece", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/01-tokenizers/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item active" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><div class="nav-lessons"><a class="active" href="../../../phases/10-llms-from-scratch/01-tokenizers/index.html">01 トークナイザー: BPE、WordPiece、SentencePiece</a><a href="../../../phases/10-llms-from-scratch/02-building-a-tokenizer/index.html">02 トークナイザーをゼロから構築する</a><a href="../../../phases/10-llms-from-scratch/03-data-pipelines/index.html">03 事前学習のためのデータパイプライン</a><a href="../../../phases/10-llms-from-scratch/04-pre-training-mini-gpt/index.html">04 Mini GPTのPre-Training（124Mパラメータ）</a><a href="../../../phases/10-llms-from-scratch/05-scaling-distributed/index.html">05 スケール：分散学習、FSDP、DeepSpeed</a><a href="../../../phases/10-llms-from-scratch/06-instruction-tuning-sft/index.html">06 指示チューニング（SFT）</a><a href="../../../phases/10-llms-from-scratch/07-rlhf/index.html">07 RLHF: 報酬モデル + PPO</a><a href="../../../phases/10-llms-from-scratch/08-dpo/index.html">08 DPO：直接選好最適化（Direct Preference Optimization）</a><a href="../../../phases/10-llms-from-scratch/09-constitutional-ai-self-improvement/index.html">09 憲法的AIと自己改善</a><a href="../../../phases/10-llms-from-scratch/10-evaluation/index.html">10 評価：ベンチマーク、Eval、LM ハーネス</a><a href="../../../phases/10-llms-from-scratch/11-quantization/index.html">11 量子化: モデルを収める</a><a href="../../../phases/10-llms-from-scratch/12-inference-optimization/index.html">12 推論の最適化</a><a href="../../../phases/10-llms-from-scratch/13-building-complete-llm-pipeline/index.html">13 完全なLLMパイプラインの構築</a><a href="../../../phases/10-llms-from-scratch/14-open-models-architecture-walkthroughs/index.html">14 Open Models: Architecture Walkthroughs</a><a href="../../../phases/10-llms-from-scratch/15-speculative-decoding-eagle3/index.html">15 投機的デコーディングとEAGLE-3</a><a href="../../../phases/10-llms-from-scratch/16-differential-attention-v2/index.html">16 Differential Attention（V2）</a><a href="../../../phases/10-llms-from-scratch/17-native-sparse-attention/index.html">17 ネイティブSparse Attention（DeepSeek NSA）</a><a href="../../../phases/10-llms-from-scratch/18-multi-token-prediction/index.html">18 マルチトークン予測（MTP）</a><a href="../../../phases/10-llms-from-scratch/19-dualpipe-parallelism/index.html">19 DualPipe 並列化</a><a href="../../../phases/10-llms-from-scratch/20-deepseek-v3-walkthrough/index.html">20 DeepSeek-V3アーキテクチャのウォークスルー</a><a href="../../../phases/10-llms-from-scratch/21-jamba-hybrid-ssm-transformer/index.html">21 Jamba — ハイブリッドSSM-Transformer</a><a href="../../../phases/10-llms-from-scratch/22-async-hogwild-inference/index.html">22 非同期と Hogwild! 推論</a><a href="../../../phases/10-llms-from-scratch/25-speculative-decoding/index.html">25 投機的デコーディングとEAGLE</a><a href="../../../phases/10-llms-from-scratch/34-gradient-checkpointing/index.html">34 勾配チェックポイントとアクティベーション再計算</a><a href="../../../phases/10-llms-from-scratch/35-training-resource-budgeting/index.html">35 学習リソースの予算化：FLOPs、メモリ、ウォールクロック</a><a href="../../../phases/10-llms-from-scratch/36-web-corpus-cleaning-pipeline/index.html">36 Web Corpus Cleaning: Filtering, Deduplication, and Mixing</a></div><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/10-llms-from-scratch/index.html">10 ゼロから作るLLM</a><span>/</span><span>トークナイザー: BPE、WordPiece、SentencePiece</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">トークナイザー: BPE、WordPiece、SentencePiece</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: フェーズ 05（NLP の基礎）</span></div>
+</header>
+<article class="content">
+<div class="motto">あなたの LLM は英語を読みません。整数を読みます。その整数が意味を運ぶか無駄にするかはトークナイザが決めます。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>BPE、WordPiece、Unigram のトークン化アルゴリズムをゼロから実装し、マージ戦略を比較する</li><li>語彙サイズがモデル効率に与える影響：小さすぎると長いシーケンスになり、大きすぎると埋め込みパラメータを無駄にします</li><li>言語やコードにわたるトークン化のアーティファクトを分析し、特定のトークナイザーがどこで破綻するかを特定する</li><li>tiktoken と sentencepiece ライブラリを使用してテキストをトークン化し、結果のトークン ID を検査する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">あなたの LLM は英語を読みません。どの言語も読みません。数値を読みます。</p><p>「Hello, world!」と [15496, 11, 995, 0] の間のギャップがトークナイザです。モデルが処理する前に、すべての単語、すべての空白、すべての句読点を整数に変換しなければなりません。この変換は中立ではありません。モデルに、後から取り消せない前提を埋め込みます。</p><p>これを誤ると、モデルは複数のトークンで一般的な語を表現するのに容量を無駄にする。「unfortunately」は1つではなく4トークンになる。128K のコンテキストウィンドウが、多音節語の多いテキストで75%縮んでしまう。正しくすれば、同じコンテキストウィンドウが2倍の意味を保持する。「このモデルはコードをうまく扱う」と「このモデルはPythonでつまずく」の違いは、しばしばトークナイザの訓練方法に帰着する。</p><p>GPT-4やClaudeへのすべてのAPI呼び出しはトークン単位で価格設定されます。モデルが生成するトークン1つごとに計算資源が消費されます。出力を表すのに必要なトークンが少ないほど、エンドツーエンドの推論は速くなります。トークン化は前処理ではありません。それはアーキテクチャです。</p><h2 id="the-concept" class="">概念</h2><h3 id="three-approaches-that-failed-and-one-that-won">失敗した3つのアプローチ（そして勝った1つ）</h3><p>テキストを数値に変換する明らかな方法は3つあります。うち2つはスケールに対応しません。</p><p><strong>単語レベルのトークン化</strong> は空白と句読点で分割する。"The cat sat" は ["The", "cat", "sat"] になる。単純である。しかし "tokenization" は？ "GPT-4o" は？ あるいは "Geschwindigkeitsbegrenzung" のようなドイツ語の複合語は？ 単語レベルでは、あらゆる言語のあらゆる単語をカバーするために巨大な語彙が必要になる。単語を逃すと、恐ろしい <code>[UNK]</code> トークン — モデルが「これは何かわからない」と言う手段 — が得られる。英語だけでも100万以上の語形がある。コード、URL、科学的表記、その他100の言語を加えると、無限の語彙が必要になる。</p><p><strong>Character-level tokenization</strong> は逆方向に進む。「hello」は ["h", "e", "l", "l", "o"] になる。語彙は非常に小さい（数百文字）。未知トークンは決して現れない。しかしシーケンスが極端に長くなる。10 個の単語レベル トークンになる文が、50 個の文字レベル トークンになる。モデルは「t」「h」「e」が揃うと「the」を意味することを学習しなければならない——人間が 3 歳で学ぶことに注意力を消費する。</p><p><strong>サブワードトークン化</strong> が最適点を見つける。一般的な語は全体として残る: "the" は 1 トークン。稀な語は意味のある断片に分解される: "unhappiness" は ["un", "happi", "ness"] になる。語彙は管理可能な範囲に保たれる (30K から 128K トークン)。系列は短く保たれる。未知トークンは実質的に消える。なぜなら、任意の語をサブワード断片から構築できるからだ。</p><p>すべての最新のLLMはサブワードトークン化を使います。GPT-2、GPT-4、BERT、Llama 3、Claude——すべてそうです。問題はどのアルゴリズムを使うかです。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph TD
+    A["Text: 'unhappiness'"] --&gt; B{"Tokenization Strategy"}
+    B --&gt;|Word-level| C["['unhappiness']\n1 token if in vocab\n[UNK] if not"]
+    B --&gt;|Character-level| D["['u','n','h','a','p','p','i','n','e','s','s']\n11 tokens"]
+    B --&gt;|Subword BPE| E["['un','happi','ness']\n3 tokens"]
+
+    style C fill:#ff6b6b,color:#fff
+    style D fill:#ffa500,color:#fff
+    style E fill:#51cf66,color:#fff</div></div></div></details><h3 id="bpe-byte-pair-encoding">BPE: Byte Pair Encoding</h3><p>BPE はトークン化に転用された貪欲な圧縮アルゴリズムです。そのアイデアはインデックスカードに収まるほど単純です。</p><p>個々の文字から始めます。学習コーパス内のすべての隣接ペアを数えます。最も頻繁なペアを新しいトークンに統合します。目標の語彙サイズに達するまで繰り返します。</p><div class="lesson-figure" data-figure="tokenizer-bpe"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">tokenizer-bpe</span><span class="figure-note">静的ビルドではインタラクティブな図は省略</span></figcaption></figure></div><p>ここに、"lower"、"lowest"、"newest"という単語を含む小さなコーパスでBPEを実行した例があります:</p><pre><button class="code-copy" data-code="Corpus (with word frequencies):
+  &quot;lower&quot;  x5
+  &quot;lowest&quot; x2
+  &quot;newest&quot; x6
+
+Step 0 -- Start with characters:
+  l o w e r       (x5)
+  l o w e s t     (x2)
+  n e w e s t     (x6)
+
+Step 1 -- Count adjacent pairs:
+  (e,s): 8    (s,t): 8    (l,o): 7    (o,w): 7
+  (w,e): 13   (e,r): 5    (n,e): 6    ...
+
+Step 2 -- Merge most frequent pair (w,e) -&gt; &quot;we&quot;:
+  l o we r        (x5)
+  l o we s t      (x2)
+  n e we s t      (x6)
+
+Step 3 -- Recount and merge (e,s) -&gt; &quot;es&quot;:
+  l o we r        (x5)
+  l o we s t      (x2)    &lt;- 'es' only forms from 'e'+'s', not 'we'+'s'
+  n e we s t      (x6)    &lt;- wait, the 'e' before 'we' and 's' after 'we'
+
+Actually tracking this precisely:
+  After &quot;we&quot; merge, remaining pairs:
+  (l,o): 7   (o,we): 7   (we,r): 5   (we,s): 8
+  (s,t): 8   (n,e): 6    (e,we): 6
+
+Step 3 -- Merge (we,s) -&gt; &quot;wes&quot; or (s,t) -&gt; &quot;st&quot; (tied at 8, pick first):
+  Merge (we,s) -&gt; &quot;wes&quot;:
+  l o we r        (x5)
+  l o wes t       (x2)
+  n e wes t       (x6)
+
+Step 4 -- Merge (wes,t) -&gt; &quot;west&quot;:
+  l o we r        (x5)
+  l o west        (x2)
+  n e west        (x6)
+
+...continue until target vocab size reached.">Copy</button><code>Corpus (with word frequencies):
+  <span class="syn-string">"lower"</span>  x5
+  <span class="syn-string">"lowest"</span> x2
+  <span class="syn-string">"newest"</span> x6
+
+Step <span class="syn-number">0</span> -- Start with characters:
+  l o w e r       (x5)
+  l o w e s t     (x2)
+  n e w e s t     (x6)
+
+Step <span class="syn-number">1</span> -- Count adjacent pairs:
+  (e,s): <span class="syn-number">8</span>    (s,t): <span class="syn-number">8</span>    (l,o): <span class="syn-number">7</span>    (o,w): <span class="syn-number">7</span>
+  (w,e): <span class="syn-number">13</span>   (e,r): <span class="syn-number">5</span>    (n,e): <span class="syn-number">6</span>    ...
+
+Step <span class="syn-number">2</span> -- Merge most frequent pair (w,e) -&gt; <span class="syn-string">"we"</span>:
+  l o we r        (x5)
+  l o we s t      (x2)
+  n e we s t      (x6)
+
+Step <span class="syn-number">3</span> -- Recount and merge (e,s) -&gt; <span class="syn-string">"es"</span>:
+  l o we r        (x5)
+  l o we s t      (x2)    &lt;- 'es' only forms <span class="syn-keyword">from</span> 'e'+'s', not 'we'+'s'
+  n e we s t      (x6)    &lt;- wait, the 'e' before 'we' and 's' after 'we'
+
+Actually tracking this precisely:
+  After <span class="syn-string">"we"</span> merge, remaining pairs:
+  (l,o): <span class="syn-number">7</span>   (o,we): <span class="syn-number">7</span>   (we,r): <span class="syn-number">5</span>   (we,s): <span class="syn-number">8</span>
+  (s,t): <span class="syn-number">8</span>   (n,e): <span class="syn-number">6</span>    (e,we): <span class="syn-number">6</span>
+
+Step <span class="syn-number">3</span> -- Merge (we,s) -&gt; <span class="syn-string">"wes"</span> or (s,t) -&gt; <span class="syn-string">"st"</span> (tied at <span class="syn-number">8</span>, pick first):
+  Merge (we,s) -&gt; <span class="syn-string">"wes"</span>:
+  l o we r        (x5)
+  l o wes t       (x2)
+  n e wes t       (x6)
+
+Step <span class="syn-number">4</span> -- Merge (wes,t) -&gt; <span class="syn-string">"west"</span>:
+  l o we r        (x5)
+  l o west        (x2)
+  n e west        (x6)
+
+...continue until target vocab size reached.</code></pre><p>マージテーブルがトークナイザーです。新しいテキストをエンコードするには、学習された順序でマージを適用します。学習コーパスがどのマージが存在するかを決め、その選択がモデルが見るものを永続的に形作ります。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph LR
+    subgraph Training["BPE Training Loop"]
+        direction TB
+        T1["Start: character vocabulary"] --&gt; T2["Count all adjacent pairs"]
+        T2 --&gt; T3["Merge most frequent pair"]
+        T3 --&gt; T4["Add merged token to vocab"]
+        T4 --&gt; T5{"Reached target\nvocab size?"}
+        T5 --&gt;|No| T2
+        T5 --&gt;|Yes| T6["Done: save merge table"]
+    end</div></div></div></details><h3 id="byte-level-bpe-gpt-2-gpt-3-gpt-4">バイトレベルBPE（GPT-2、GPT-3、GPT-4）</h3><p>標準的なBPEはUnicodeの文字単位で動作します。バイトレベルのBPEは生のバイト（0〜255）で動作します。これにより語彙の基本セットがちょうど256になり、あらゆる言語やエンコーディングを扱え、未知トークンが発生することはありません。</p><p>GPT-2はこのアプローチを導入しました。ベース語彙はすべての可能なバイトをカバーします。BPEはその上にマージを構築します。OpenAIのtiktokenライブラリは、byte-level BPEをこれらの語彙サイズで実装しています：</p><ul><li>GPT-2：50,257トークン</li><li>GPT-3.5/GPT-4：約100,256トークン（cl100k_baseエンコーディング）</li><li>GPT-4o：200,019トークン（o200k_baseエンコーディング）</li></ul><h3 id="wordpiece-bert">WordPiece（BERT）</h3><p>WordPiece は BPE に似ているが、マージの選び方が違う。生の頻度ではなく、訓練データの尤度を最大化する：</p><pre><button class="code-copy" data-code="BPE merge criterion:      count(A, B)
+WordPiece merge criterion: count(AB) / (count(A) * count(B))">Copy</button><code>BPE merge criterion:      count(A, B)
+WordPiece merge criterion: count(AB) / (count(A) * count(B))</code></pre><p>BPE は「どのペアが最も頻繁に現れるか？」と問います。WordPiece は「どのペアが偶然より頻繁に一緒に出現するか？」と問います。この微妙な違いが異なる語彙を生みます。WordPiece は、単なる頻度ではなく共起が意外なマージを優先します。</p><p>WordPiece は継続サブワードに「##」プレフィックスも使う：</p><pre><button class="code-copy" data-code='"unhappiness" -&gt; ["un", "##happi", "##ness"]
+"embedding"   -&gt; ["em", "##bed", "##ding"]'>Copy</button><code><span class="syn-string">"unhappiness"</span> -&gt; [<span class="syn-string">"un"</span>, <span class="syn-string">" TOK0 
+"</span>embedding<span class="syn-string">"   -&gt; ["</span>em<span class="syn-string">", "</span><span class="syn-comment">##bed", "##ding"]</span></code></pre><p>その「##」プレフィックスは、この断片が前のトークンの続きであることを示します。BERTはWordPieceを使い、語彙は30,522トークンです。すべてのBERTバリアントは——DistilBERT、RoBERTaのトークナイザは実際にはBPEですが、BERT自体はWordPieceです。</p><h3 id="sentencepiece-llama-t5">SentencePiece (Llama, T5)</h3><p>SentencePieceは入力を、空白を含むUnicode文字の生ストリームとして扱う。事前トークン化の手順はない。単語境界に関する言語固有のルールもない。これにより、スペースが単語を区切らない中国語、日本語、タイ語などの言語でも機能する、真に言語非依存のものになる。</p><p>SentencePieceは2つのアルゴリズムをサポートする：</p><ul><li><strong>BPEモード</strong>：標準的なBPEと同じ統合ロジックを、生の文字シーケンスに適用する</li><li><strong>Unigramモード</strong>：大きな語彙から始まり、全体的な尤度への影響が最も小さいトークンを反復的に除去する。BPEの逆——マージではなく剪定。</li></ul><p>Llama 2 は語彙数 32,000 トークンの SentencePiece BPE を使用します。T5 は 32,000 トークンの SentencePiece Unigram を使用します。注: Llama 3 は tiktoken ベースのバイトレベル BPE トークナイザー（128,256 トークン）に切り替えました。</p><h3 id="vocabulary-size-tradeoffs">語彙サイズのトレードオフ</h3><p>これは測定可能な結果を伴う実際のエンジニアリング上の決定だ。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">graph LR
+    subgraph Small["Small Vocab (32K)\ne.g., BERT, T5"]
+        S1["More tokens per text"]
+        S2["Longer sequences"]
+        S3["Smaller embedding matrix"]
+        S4["Better rare-word handling"]
+    end
+    subgraph Large["Large Vocab (128K+)\ne.g., Llama 3, GPT-4o"]
+        L1["Fewer tokens per text"]
+        L2["Shorter sequences"]
+        L3["Larger embedding matrix"]
+        L4["Faster inference"]
+    end</div></div></div></details><p>具体的な数値。128Kの語彙と4,096次元の埋め込みでは、埋め込み行列だけでも128,000 x 4,096 = 524百万パラメータです。32Kの語彙では131百万パラメータです。これはトークナイザーの選択だけで生じる400Mパラメータの差です。</p><p>しかしより大きな語彙はテキストをより積極的に圧縮する。32Kの語彙で100トークンになるのと同じ英語の段落が、128Kの語彙では70トークンになることがある。それは生成中の30%少ない順伝播を意味する。何百万ものリクエストを処理するモデルにとっては、それは計算コストの直接的な削減である。</p><p>傾向は明確です。語彙サイズは成長しています。GPT-2 は 50,257 を使用しました。GPT-4 は約 100K を使用します。Llama 3 は 128K を使用します。GPT-4o は 200K を使用します。</p><div class="table-wrap"><table><thead><tr><th>モデル</th><th>語彙サイズ</th><th>トークナイザーの種類</th><th>英語単語あたりの平均トークン数</th></tr></thead><tbody><tr><td>BERT</td><td>30,522</td><td>WordPiece</td><td>~1.4</td></tr><tr><td>GPT-2</td><td>50,257</td><td>バイトレベルBPE</td><td>~1.3</td></tr><tr><td>Llama 2</td><td>32,000</td><td>SentencePiece BPE</td><td>~1.4</td></tr><tr><td>GPT-4</td><td>~100,256</td><td>バイトレベルBPE</td><td>~1.2</td></tr><tr><td>Llama 3</td><td>128,256</td><td>バイトレベルBPE（tiktoken）</td><td>~1.1</td></tr><tr><td>GPT-4o</td><td>200,019</td><td>バイトレベルBPE</td><td>~1.0</td></tr></tbody></table></div><h3 id="the-multilingual-tax">多言語の税</h3><p>主に英語で学習されたトークナイザーは、他の言語に厳しい。GPT-2のトークナイザーでは韓国語テキストは単語あたり平均2〜3トークンになる。中国語はさらに悪くなる場合がある。これは、韓国語ユーザーが実質的に、英語ユーザーのコンテキストウィンドウの半分のサイズのコンテキストウィンドウを持つことを意味する。同じ価格でより少ない情報密度を支払うことになる。</p><p>これが Llama 3 が語彙を32Kから128Kに4倍にした理由です。非英語スクリプトに割り当てるトークンが増えるほど、言語間でより公平な圧縮になります。</p><div class="lesson-figure" data-figure="tokenizer-tradeoff"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">tokenizer-tradeoff</span><span class="figure-note">静的ビルドではインタラクティブな図は省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-character-level-tokenizer">ステップ 1: 文字レベルのトークナイザー（Character-Level Tokenizer）</h3><p>基礎から始めます。文字レベルのトークナイザは各文字をUnicodeコードポイントにマッピングします。学習は不要です。未知トークンはありません。単純な直接マッピングです。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='class CharTokenizer:
+    def encode(self, text):
+        return [ord(c) for c in text]
+
+    def decode(self, tokens):
+        return "".join(chr(t) for t in tokens)'>Copy</button><code><span class="syn-keyword">class</span> CharTokenizer:
+    <span class="syn-keyword">def</span> encode(<span class="syn-keyword">self</span>, text):
+        <span class="syn-keyword">return</span> [ord(c) <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> text]
+
+    <span class="syn-keyword">def</span> decode(<span class="syn-keyword">self</span>, tokens):
+        <span class="syn-keyword">return</span> <span class="syn-string">""</span>.join(chr(t) <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> tokens)</code></pre><p>"「hello」は [104, 101, 108, 108, 111] になる。各文字がそれぞれ独立したトークンになる。これが改善のベースライン。"</p><h3 id="step-2-bpe-tokenizer-from-scratch">ステップ2：BPEトークナイザをゼロから実装する</h3><p>実際の実装。生バイト（GPT-2と同様）で学習し、ペアを数え、最も頻度の高いものをマージし、すべてのマージを順序どおりに記録します。マージテーブルがトークナイザーです。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from collections import Counter
+
+class BPETokenizer:
+    def __init__(self):
+        self.merges = {}
+        self.vocab = {}
+
+    def _get_pairs(self, tokens):
+        pairs = Counter()
+        for i in range(len(tokens) - 1):
+            pairs[(tokens[i], tokens[i + 1])] += 1
+        return pairs
+
+    def _merge_pair(self, tokens, pair, new_token):
+        merged = []
+        i = 0
+        while i &lt; len(tokens):
+            if i &lt; len(tokens) - 1 and tokens[i] == pair[0] and tokens[i + 1] == pair[1]:
+                merged.append(new_token)
+                i += 2
+            else:
+                merged.append(tokens[i])
+                i += 1
+        return merged
+
+    def train(self, text, num_merges):
+        tokens = list(text.encode("utf-8"))
+        self.vocab = {i: bytes([i]) for i in range(256)}
+
+        for i in range(num_merges):
+            pairs = self._get_pairs(tokens)
+            if not pairs:
+                break
+            best_pair = max(pairs, key=pairs.get)
+            new_token = 256 + i
+            tokens = self._merge_pair(tokens, best_pair, new_token)
+            self.merges[best_pair] = new_token
+            self.vocab[new_token] = self.vocab[best_pair[0]] + self.vocab[best_pair[1]]
+
+        return self
+
+    def encode(self, text):
+        tokens = list(text.encode("utf-8"))
+        for pair, new_token in self.merges.items():
+            tokens = self._merge_pair(tokens, pair, new_token)
+        return tokens
+
+    def decode(self, tokens):
+        byte_sequence = b"".join(self.vocab[t] for t in tokens)
+        return byte_sequence.decode("utf-8", errors="replace")'>Copy</button><code><span class="syn-keyword">from</span> collections <span class="syn-keyword">import</span> Counter
+
+<span class="syn-keyword">class</span> BPETokenizer:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">self</span>.merges = {}
+        <span class="syn-keyword">self</span>.vocab = {}
+
+    <span class="syn-keyword">def</span> _get_pairs(<span class="syn-keyword">self</span>, tokens):
+        pairs = Counter()
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(tokens) - <span class="syn-number">1</span>):
+            pairs[(tokens[i], tokens[i + <span class="syn-number">1</span>])] += <span class="syn-number">1</span>
+        <span class="syn-keyword">return</span> pairs
+
+    <span class="syn-keyword">def</span> _merge_pair(<span class="syn-keyword">self</span>, tokens, pair, new_token):
+        merged = []
+        i = <span class="syn-number">0</span>
+        <span class="syn-keyword">while</span> i &lt; len(tokens):
+            <span class="syn-keyword">if</span> i &lt; len(tokens) - <span class="syn-number">1</span> <span class="syn-keyword">and</span> tokens[i] == pair[<span class="syn-number">0</span>] <span class="syn-keyword">and</span> tokens[i + <span class="syn-number">1</span>] == pair[<span class="syn-number">1</span>]:
+                merged.append(new_token)
+                i += <span class="syn-number">2</span>
+            <span class="syn-keyword">else</span>:
+                merged.append(tokens[i])
+                i += <span class="syn-number">1</span>
+        <span class="syn-keyword">return</span> merged
+
+    <span class="syn-keyword">def</span> train(<span class="syn-keyword">self</span>, text, num_merges):
+        tokens = list(text.encode(<span class="syn-string">"utf-8"</span>))
+        <span class="syn-keyword">self</span>.vocab = {i: bytes([i]) <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-number">256</span>)}
+
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(num_merges):
+            pairs = <span class="syn-keyword">self</span>._get_pairs(tokens)
+            <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> pairs:
+                <span class="syn-keyword">break</span>
+            best_pair = max(pairs, key=pairs.get)
+            new_token = <span class="syn-number">256</span> + i
+            tokens = <span class="syn-keyword">self</span>._merge_pair(tokens, best_pair, new_token)
+            <span class="syn-keyword">self</span>.merges[best_pair] = new_token
+            <span class="syn-keyword">self</span>.vocab[new_token] = <span class="syn-keyword">self</span>.vocab[best_pair[<span class="syn-number">0</span>]] + <span class="syn-keyword">self</span>.vocab[best_pair[<span class="syn-number">1</span>]]
+
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>
+
+    <span class="syn-keyword">def</span> encode(<span class="syn-keyword">self</span>, text):
+        tokens = list(text.encode(<span class="syn-string">"utf-8"</span>))
+        <span class="syn-keyword">for</span> pair, new_token <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.merges.items():
+            tokens = <span class="syn-keyword">self</span>._merge_pair(tokens, pair, new_token)
+        <span class="syn-keyword">return</span> tokens
+
+    <span class="syn-keyword">def</span> decode(<span class="syn-keyword">self</span>, tokens):
+        byte_sequence = b<span class="syn-string">""</span>.join(<span class="syn-keyword">self</span>.vocab[t] <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> tokens)
+        <span class="syn-keyword">return</span> byte_sequence.decode(<span class="syn-string">"utf-8"</span>, errors=<span class="syn-string">"replace"</span>)</code></pre><p>トレーニングループは BPE の核心です：ペアを数え、勝者をマージし、繰り返します。各マージでトークン総数が減ります。<code>num_merges</code> 回の後、語彙は 256（基本バイト）から 256 + num_merges に増えます。</p><p>エンコードでは、学習された順序どおりにマージを適用することが重要である。これが重要になる。マージ1が"th"を生成し、マージ5が"the"を生成した場合、"the"がマージ5で"th"＋"e"から形成できるように、エンコードはまずマージ1を適用する必要がある。</p><p>デコードは逆操作である：各トークンIDを語彙で引き当て、バイトを連結し、UTF-8にデコードする</p><h3 id="step-3-encode-and-decode-roundtrip">ステップ3：エンコードとデコードの往復</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="corpus = (
+    &quot;The cat sat on the mat. The cat ate the rat. &quot;
+    &quot;The dog sat on the log. The dog ate the frog. &quot;
+    &quot;Natural language processing is the study of how computers &quot;
+    &quot;understand and generate human language. &quot;
+    &quot;Tokenization is the first step in any NLP pipeline.&quot;
+)
+
+tokenizer = BPETokenizer()
+tokenizer.train(corpus, num_merges=40)
+
+test_sentences = [
+    &quot;The cat sat on the mat.&quot;,
+    &quot;Natural language processing&quot;,
+    &quot;tokenization pipeline&quot;,
+    &quot;unhappiness&quot;,
+]
+
+for sentence in test_sentences:
+    encoded = tokenizer.encode(sentence)
+    decoded = tokenizer.decode(encoded)
+    raw_bytes = len(sentence.encode(&quot;utf-8&quot;))
+    ratio = len(encoded) / raw_bytes
+    print(f&quot;'{sentence}'&quot;)
+    print(f&quot;  Tokens: {len(encoded)} (from {raw_bytes} bytes) -- ratio: {ratio:.2f}&quot;)
+    print(f&quot;  Roundtrip: {'PASS' if decoded == sentence else 'FAIL'}&quot;)">Copy</button><code>corpus = (
+    <span class="syn-string">"The cat sat on the mat. The cat ate the rat. "</span>
+    <span class="syn-string">"The dog sat on the log. The dog ate the frog. "</span>
+    <span class="syn-string">"Natural language processing is the study of how computers "</span>
+    <span class="syn-string">"understand and generate human language. "</span>
+    <span class="syn-string">"Tokenization is the first step in any NLP pipeline."</span>
+)
+
+tokenizer = BPETokenizer()
+tokenizer.train(corpus, num_merges=<span class="syn-number">40</span>)
+
+test_sentences = [
+    <span class="syn-string">"The cat sat on the mat."</span>,
+    <span class="syn-string">"Natural language processing"</span>,
+    <span class="syn-string">"tokenization pipeline"</span>,
+    <span class="syn-string">"unhappiness"</span>,
+]
+
+<span class="syn-keyword">for</span> sentence <span class="syn-keyword">in</span> test_sentences:
+    encoded = tokenizer.encode(sentence)
+    decoded = tokenizer.decode(encoded)
+    raw_bytes = len(sentence.encode(<span class="syn-string">"utf-8"</span>))
+    ratio = len(encoded) / raw_bytes
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"'{sentence}'"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Tokens: {len(encoded)} (from {raw_bytes} bytes) -- ratio: {ratio:.2f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Roundtrip: {'PASS' if decoded == sentence else 'FAIL'}"</span>)</code></pre><p>圧縮率はトークナイザの有効性を示します。0.50 の比率は、トークナイザがテキストを生バイトの半分のトークン数に圧縮したことを意味します。低いほど良いです。トレーニングコーパスでは比率は良くなるでしょう。コーパスに現れない「unhappiness」のような分布外テキストでは比率は悪くなります。未知のパターンには文字レベルのエンコードにフォールバックします。</p><h3 id="step-4-compare-with-tiktoken">ステップ 4: tiktoken と比較する</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import tiktoken
+
+enc = tiktoken.get_encoding(&quot;cl100k_base&quot;)
+
+texts = [
+    &quot;The cat sat on the mat.&quot;,
+    &quot;unhappiness&quot;,
+    &quot;Hello, world!&quot;,
+    &quot;def fibonacci(n): return n if n &lt; 2 else fibonacci(n-1) + fibonacci(n-2)&quot;,
+    &quot;Geschwindigkeitsbegrenzung&quot;,
+]
+
+for text in texts:
+    our_tokens = tokenizer.encode(text)
+    tiktoken_tokens = enc.encode(text)
+    tiktoken_pieces = [enc.decode([t]) for t in tiktoken_tokens]
+    print(f&quot;'{text}'&quot;)
+    print(f&quot;  Our BPE:   {len(our_tokens)} tokens&quot;)
+    print(f&quot;  tiktoken:  {len(tiktoken_tokens)} tokens -&gt; {tiktoken_pieces}&quot;)">Copy</button><code><span class="syn-keyword">import</span> tiktoken
+
+enc = tiktoken.get_encoding(<span class="syn-string">"cl100k_base"</span>)
+
+texts = [
+    <span class="syn-string">"The cat sat on the mat."</span>,
+    <span class="syn-string">"unhappiness"</span>,
+    <span class="syn-string">"Hello, world!"</span>,
+    <span class="syn-string">"def fibonacci(n): return n if n &lt; 2 else fibonacci(n-1) + fibonacci(n-2)"</span>,
+    <span class="syn-string">"Geschwindigkeitsbegrenzung"</span>,
+]
+
+<span class="syn-keyword">for</span> text <span class="syn-keyword">in</span> texts:
+    our_tokens = tokenizer.encode(text)
+    tiktoken_tokens = enc.encode(text)
+    tiktoken_pieces = [enc.decode([t]) <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> tiktoken_tokens]
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"'{text}'"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Our BPE:   {len(our_tokens)} tokens"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  tiktoken:  {len(tiktoken_tokens)} tokens -&gt; {tiktoken_pieces}"</span>)</code></pre><p>tiktoken は同じアルゴリズムを正確に使うが、数百 GB のテキストで 100,000 回のマージを使って学習している。アルゴリズムは同一である。違いは学習データとマージの数である。40 回のマージで段落を学習したトークナイザは、大規模コーパス上の tiktoken の 100K マージには太刀打ちできない。しかし、メカニズムは同じである。</p><h3 id="step-5-vocabulary-analysis">ステップ5：語彙分析</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def analyze_vocabulary(tokenizer, test_texts):
+    total_tokens = 0
+    total_chars = 0
+    token_usage = Counter()
+
+    for text in test_texts:
+        encoded = tokenizer.encode(text)
+        total_tokens += len(encoded)
+        total_chars += len(text)
+        for t in encoded:
+            token_usage[t] += 1
+
+    print(f&quot;Vocabulary size: {len(tokenizer.vocab)}&quot;)
+    print(f&quot;Total tokens across all texts: {total_tokens}&quot;)
+    print(f&quot;Total characters: {total_chars}&quot;)
+    print(f&quot;Avg tokens per character: {total_tokens / total_chars:.2f}&quot;)
+
+    print(f&quot;\nMost used tokens:&quot;)
+    for token_id, count in token_usage.most_common(10):
+        token_bytes = tokenizer.vocab[token_id]
+        display = token_bytes.decode(&quot;utf-8&quot;, errors=&quot;replace&quot;)
+        print(f&quot;  Token {token_id:4d}: '{display}' (used {count} times)&quot;)
+
+    unused = [t for t in tokenizer.vocab if t not in token_usage]
+    print(f&quot;\nUnused tokens: {len(unused)} out of {len(tokenizer.vocab)}&quot;)">Copy</button><code><span class="syn-keyword">def</span> analyze_vocabulary(tokenizer, test_texts):
+    total_tokens = <span class="syn-number">0</span>
+    total_chars = <span class="syn-number">0</span>
+    token_usage = Counter()
+
+    <span class="syn-keyword">for</span> text <span class="syn-keyword">in</span> test_texts:
+        encoded = tokenizer.encode(text)
+        total_tokens += len(encoded)
+        total_chars += len(text)
+        <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> encoded:
+            token_usage[t] += <span class="syn-number">1</span>
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"Vocabulary size: {len(tokenizer.vocab)}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"Total tokens across all texts: {total_tokens}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"Total characters: {total_chars}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"Avg tokens per character: {total_tokens / total_chars:.2f}"</span>)
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\nMost used tokens:"</span>)
+    <span class="syn-keyword">for</span> token_id, count <span class="syn-keyword">in</span> token_usage.most_common(<span class="syn-number">10</span>):
+        token_bytes = tokenizer.vocab[token_id]
+        display = token_bytes.decode(<span class="syn-string">"utf-8"</span>, errors=<span class="syn-string">"replace"</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  Token {token_id:4d}: '{display}' (used {count} times)"</span>)
+
+    unused = [t <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> tokenizer.vocab <span class="syn-keyword">if</span> t <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> token_usage]
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\nUnused tokens: {len(unused)} out of {len(tokenizer.vocab)}"</span>)</code></pre><p>これは語彙における Zipf 分布を明らかにします。少数のトークンが支配的です（空白、"the"、"e"）。ほとんどのトークンはほとんど使われません。本番のトークナイザーはこの分布に最適化されます。つまり、一般的なパターンには短いトークン IDが、稀なパターンにはより長い表現が割り当てられます。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>自分のスクラップBPEは動いた。次は本番ツールがどうなっているか見てみよう。</p><h3 id="tiktoken-openai">tiktoken（OpenAI）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='import tiktoken
+
+enc = tiktoken.get_encoding("cl100k_base")
+
+text = "Tokenizers convert text to integers"
+tokens = enc.encode(text)
+print(f"Tokens: {tokens}")
+print(f"Pieces: {[enc.decode([t]) for t in tokens]}")
+print(f"Roundtrip: {enc.decode(tokens)}")'>Copy</button><code><span class="syn-keyword">import</span> tiktoken
+
+enc = tiktoken.get_encoding(<span class="syn-string">"cl100k_base"</span>)
+
+text = <span class="syn-string">"Tokenizers convert text to integers"</span>
+tokens = enc.encode(text)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Tokens: {tokens}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Pieces: {[enc.decode([t]) for t in tokens]}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Roundtrip: {enc.decode(tokens)}"</span>)</code></pre><p>tiktoken は Rust で書かれ、Python バインディングを持つ。毎秒数百万トークンをエンコードする。同じ BPE アルゴリズムで、産業強度の実装である。</p><h3 id="hugging-face-tokenizers">Hugging Face トークナイザ</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='from tokenizers import Tokenizer
+from tokenizers.models import BPE
+from tokenizers.trainers import BpeTrainer
+from tokenizers.pre_tokenizers import ByteLevel
+
+tokenizer = Tokenizer(BPE())
+tokenizer.pre_tokenizer = ByteLevel()
+
+trainer = BpeTrainer(vocab_size=1000, special_tokens=["&lt;pad&gt;", "&lt;eos&gt;", "&lt;unk&gt;"])
+tokenizer.train(["corpus.txt"], trainer)
+
+output = tokenizer.encode("The cat sat on the mat.")
+print(f"Tokens: {output.tokens}")
+print(f"IDs: {output.ids}")'>Copy</button><code><span class="syn-keyword">from</span> tokenizers <span class="syn-keyword">import</span> Tokenizer
+<span class="syn-keyword">from</span> tokenizers.models <span class="syn-keyword">import</span> BPE
+<span class="syn-keyword">from</span> tokenizers.trainers <span class="syn-keyword">import</span> BpeTrainer
+<span class="syn-keyword">from</span> tokenizers.pre_tokenizers <span class="syn-keyword">import</span> ByteLevel
+
+tokenizer = Tokenizer(BPE())
+tokenizer.pre_tokenizer = ByteLevel()
+
+trainer = BpeTrainer(vocab_size=<span class="syn-number">1000</span>, special_tokens=[<span class="syn-string">"&lt;pad&gt;"</span>, <span class="syn-string">"&lt;eos&gt;"</span>, <span class="syn-string">"&lt;unk&gt;"</span>])
+tokenizer.train([<span class="syn-string">"corpus.txt"</span>], trainer)
+
+output = tokenizer.encode(<span class="syn-string">"The cat sat on the mat."</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Tokens: {output.tokens}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"IDs: {output.ids}"</span>)</code></pre><p>Hugging Faceのtokenizersライブラリも内部ではRustです。ギガバイト規模のコーパス上でBPEを数秒で学習します。自分のモデルを学習する際にこれを使用します。</p><h3 id="loading-llama-s-tokenizer">Llama のトークナイザーのロード</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="from transformers import AutoTokenizer
+
+tokenizer = AutoTokenizer.from_pretrained(&quot;meta-llama/Llama-3.1-8B&quot;)
+
+text = &quot;Tokenizers are the unsung heroes of LLMs&quot;
+tokens = tokenizer.encode(text)
+print(f&quot;Token IDs: {tokens}&quot;)
+print(f&quot;Tokens: {tokenizer.convert_ids_to_tokens(tokens)}&quot;)
+print(f&quot;Vocab size: {tokenizer.vocab_size}&quot;)
+
+multilingual = [&quot;Hello world&quot;, &quot;Hola mundo&quot;, &quot;Bonjour le monde&quot;]
+for text in multilingual:
+    ids = tokenizer.encode(text)
+    print(f&quot;'{text}' -&gt; {len(ids)} tokens&quot;)">Copy</button><code><span class="syn-keyword">from</span> transformers <span class="syn-keyword">import</span> AutoTokenizer
+
+tokenizer = AutoTokenizer.from_pretrained(<span class="syn-string">"meta-llama/Llama-3.1-8B"</span>)
+
+text = <span class="syn-string">"Tokenizers are the unsung heroes of LLMs"</span>
+tokens = tokenizer.encode(text)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Token IDs: {tokens}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Tokens: {tokenizer.convert_ids_to_tokens(tokens)}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Vocab size: {tokenizer.vocab_size}"</span>)
+
+multilingual = [<span class="syn-string">"Hello world"</span>, <span class="syn-string">"Hola mundo"</span>, <span class="syn-string">"Bonjour le monde"</span>]
+<span class="syn-keyword">for</span> text <span class="syn-keyword">in</span> multilingual:
+    ids = tokenizer.encode(text)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"'{text}' -&gt; {len(ids)} tokens"</span>)</code></pre><p>Llama 3 の 128K 語彙は、GPT-2 の 50K 語彙よりも非英語テキストをかなりよく圧縮します。自分で確認できます。同じ文を複数の言語でエンコードし、トークン数を数えてください。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンは <code>outputs/prompt-tokenizer-analyzer.md</code> を生成します。任意のテキストとモデルの組み合わせについてトークン化効率を分析する再利用可能なプロンプトです。テキストサンプルを入力すると、どのモデルのトークナイザがそれを最もよく扱うかを教えます。</p><h2 id="exercises" class="">演習</h2><ol><li>BPE トークナイザを変更し、各マージステップで語彙を出力します。「t」+「h」が「th」になり、次に「th」+「e」が「the」になる様子を観察します。一般的な英語の単語がどう断片ごとに組み立てられるかを追跡します。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li>BPEトークナイザーに特殊トークン（<code>&lt;pad&gt;</code>、<code>&lt;eos&gt;</code>、<code>&lt;unk&gt;</code>）を追加する。IDを0、1、2に割り当て、他のすべてのトークンをそれに合わせてずらす。BPEを実行する前に空白で分割するプリトークン化ステップを実装する。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li>WordPieceのマージ基準（頻度ではなく尤度比）を実装する。同じコーパスで同じマージ回数のBPEとWordPieceの双方を学習する。得られた語彙を比較する：どちらがより言語的に意味のあるサブワードを生成するか？</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li>多言語トークナイザ効率のベンチマークを作成します。英語、スペイン語、中国語、韓国語、アラビア語の10文を準備します。それぞれをtiktoken（cl100k_base）でトークン化し、文字あたりの平均トークン数を測定します。各言語の「多言語税」を定量化します。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li>より大きなコーパスでBPEトークナイザを学習する（Wikipediaの記事をダウンロードする）。マージ数を調整し、同じテキスト上でtiktokenに対して10%以内の圧縮率を達成する。これにより、コーパスサイズ、マージ数、圧縮品質の関係を理解することを強いられる。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>トークン</td><td class="col-says">"単語"</td><td>モデルの語彙内の単位 -- 文字、サブワード、単語、または複数語のチャンクである可能性があります</td></tr><tr><td>BPE</td><td class="col-says">「ちょっとした圧縮の仕組み」</td><td>バイトペアエンコーディング -- ターゲットの語彙サイズに到達するまで、最も頻繁な隣接トークン対を反復的に統合する</td></tr><tr><td>WordPiece</td><td class="col-says">「BERT のトークナイザ」</td><td>BPE に似ているが、マージでは生の頻度の代わりに尤度比 count(AB)/(count(A)*count(B)) を最大化する</td></tr><tr><td>SentencePiece</td><td class="col-says">"トークナイザーライブラリ"</td><td>事前トークン化なしの生のUnicodeで動作する、言語非依存のトークナイザ。BPEとUnigramアルゴリズムをサポート</td></tr><tr><td>語彙サイズ</td><td class="col-says">「知っている単語数」</td><td>ユニークトークンの総数：GPT-2は50,257、BERTは30,522、Llama 3は128,256</td></tr><tr><td>受精能</td><td class="col-says">「トークナイザーの用語ではない」</td><td>単語あたりの平均トークン数 -- 言語間のトークナイザ効率を測る（1.0が完璧、3.0はモデルが3倍の労力を要する）</td></tr><tr><td>バイトレベルBPE</td><td class="col-says">「GPTのトークナイザー」</td><td>Unicode 文字ではなく生のバイト（0-255）で動作する BPE により、どのような入力でも未知トークンが発生しないことを保証します</td></tr><tr><td>マージテーブル</td><td class="col-says">「トークナイザーファイル」</td><td>学習中に学習されたペアマージの順序付きリスト — これがトークナイザそのものであり、順序が重要</td></tr><tr><td>Pre-tokenization</td><td class="col-says">「空白で分割する」</td><td>サブワードトークン化前に適用されるルール：空白分割、数字の分離、句読点の処理</td></tr><tr><td>圧縮率</td><td class="col-says">「トークナイザの効率」</td><td>生成されたトークン数 ÷ 入力バイト数 -- 低いほど圧縮と推論が速い</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/1508.07909" target="_blank" rel="noopener">Sennrich et al., 2016 -- "Neural Machine Translation of Rare Words with Subword Units"</a> — NLPにBPE（バイグラム・パーセンタイル・エンコーディング／バイトペアエンコーディング）を導入した論文であり、1994年の圧縮アルゴリズムを現代のトークン化の基盤に変えた</li><li><a href="https://arxiv.org/abs/1808.06226" target="_blank" rel="noopener">Kudo &amp; Richardson, 2018 -- "SentencePiece: A simple and language independent subword tokenizer"</a> -- 言語に依存しないトークン化により、多言語モデルの実用化を可能にした</li><li><a href="https://github.com/openai/tiktoken" target="_blank" rel="noopener">OpenAI tiktoken repository</a> -- Python バインディング付きの Rust 実装による本番向け BPE。GPT-3.5/4/4o で使用。</li><li><a href="https://huggingface.co/docs/tokenizers" target="_blank" rel="noopener">Hugging Face Tokenizers documentation</a> -- Rust の性能を備えた本番グレードのトークナイザ学習</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">LLMパイプラインにおけるトークナイザの主な目的は何ですか？</div><button type="button" class="quiz-opt">言語間でテキストを翻訳する</button><button type="button" class="quiz-opt">ストレージ用にテキストを圧縮するために</button><button type="button" class="quiz-opt">テキストをモデルが処理できる整数のシーケンスに変換するために</button><button type="button" class="quiz-opt">テキストからストップワードを削除するため</button><div class="quiz-exp">LLMはテキストではなく数値を処理します。トークナイザーはすべての文字、単語、記号を固定語彙からの整数IDに変換します。この変換は中立ではありません。モデルが言語を「どう見るか」を決めます。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">BPE（Byte Pair Encoding）は語彙を構築するために何をするか？</div><button type="button" class="quiz-opt">サブストリングにIDをランダムに割り当てます</button><button type="button" class="quiz-opt">単語全体に対して辞書引きを使用します</button><button type="button" class="quiz-opt">テキストを個々の文字のみに分割します</button><button type="button" class="quiz-opt">目標の語彙サイズ（target vocabulary size）に達するまで、最も頻度の高い隣接するトークンのペア（adjacent pair of tokens）を繰り返し統合する</button><div class="quiz-exp">BPEは個々のバイト/文字から始まり、最も一般的な隣接ペアを繰り返しマージする。&#x27;th&#x27; + &#x27;e&#x27; は &#x27;the&#x27; になる。数千回のマージ後、一般的な語は単一トークンになり、稀な語はサブワードの断片に分割される。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜ語彙サイズはLLM設計でトレードオフを生むのか？</div><button type="button" class="quiz-opt">語彙サイズはモデル性能に影響しない</button><button type="button" class="quiz-opt">小さな語彙のほうが常に効率的です</button><button type="button" class="quiz-opt">より大きな語彙は常により良い性能を発揮します</button><button type="button" class="quiz-opt">小さすぎると長い系列（計算量増加）になり、大きすぎると希少なトークンに埋め込みパラメータを無駄にする</button><div class="quiz-exp">小さな語彙（例：文字単位）では、すべての単語が多くのトークンになり、シーケンス長と計算が増えます。大きな語彙は、訓練データにほとんど現れないトークンにパラメータを浪費します。ほとんどのLLMは32K〜100Kトークンを使用します。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">トークン化におけるバイト単位フォールバックはどの問題を解決しますか？</div><button type="button" class="quiz-opt">任意の入力（絵文字、まれなスクリプト、バイナリデータ）を「unknown」トークンなしでエンコードできることを保証します</button><button type="button" class="quiz-opt">モデルの精度を改善します</button><button type="button" class="quiz-opt">語彙サイズを削減します</button><button type="button" class="quiz-opt">トークン化を高速化する</button><div class="quiz-exp">バイト単位のフォールバックがあると、トークナイザは語彙にない任意の文字について生のバイト値（256通り）にフォールバックできます。これにより完全なカバレッジが保証され、入力が「未知」になることは決してありません。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">トークナイザーはLLMの非英語言語性能にどのように影響しますか？</div><button type="button" class="quiz-opt">トークナイザーはすべての言語で同じように機能します</button><button type="button" class="quiz-opt">非英語テキストは常に文字トークン化されます</button><button type="button" class="quiz-opt">トークン化は言語性能に影響しません</button><button type="button" class="quiz-opt">トレーニングデータで過小代表な言語はトークンマージが悪くなり、単語あたりのトークン数が増えてコンテキストウィンドウを浪費します</button><div class="quiz-exp">BPEのマージは学習データから学習される。コーパスの5%が日本語テキストなら、日本語の文字はマージが少なくなり、英語よりも1語あたり2〜5倍多くのトークンを必要とする。これにより、非英語テキストのコンテキストウィンドウが実質的に縮小する。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/09-reinforcement-learning/13-grpo-rlvr-reasoning/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">GRPOと検証可能報酬からの強化学習</div></a><a class="pg-next" href="../../../phases/10-llms-from-scratch/02-building-a-tokenizer/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">トークナイザーをゼロから構築する</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>モデルコンテキストプロトコル（MCP）｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/14-model-context-protocol/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="モデルコンテキストプロトコル（MCP）｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/14-model-context-protocol/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="モデルコンテキストプロトコル（MCP）｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ11 LLMエンジニアリング", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/"}, {"@type": "ListItem", "position": 3, "name": "モデルコンテキストプロトコル（MCP）", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/14-model-context-protocol/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "モデルコンテキストプロトコル（MCP）", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/14-model-context-protocol/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item active" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><div class="nav-lessons"><a href="../../../phases/11-llm-engineering/01-prompt-engineering/index.html">01 プロンプトエンジニアリング：テクニックとパターン</a><a href="../../../phases/11-llm-engineering/02-few-shot-cot/index.html">02 フューショット、思考の連鎖、思考のツリー</a><a href="../../../phases/11-llm-engineering/03-structured-outputs/index.html">03 構造化出力：JSON、スキーマ検証、制約付きデコーディング</a><a href="../../../phases/11-llm-engineering/04-embeddings/index.html">04 埋め込みとベクトル表現</a><a href="../../../phases/11-llm-engineering/05-context-engineering/index.html">05 コンテキストエンジニアリング: ウィンドウ、予算、メモリ、検索</a><a href="../../../phases/11-llm-engineering/06-rag/index.html">06 RAG (Retrieval-Augmented Generation)</a><a href="../../../phases/11-llm-engineering/07-advanced-rag/index.html">07 高度なRAG（チャンキング、リランキング、ハイブリッド検索）</a><a href="../../../phases/11-llm-engineering/08-fine-tuning-lora/index.html">08 LoRA &amp; QLoRAによるファインチューニング</a><a href="../../../phases/11-llm-engineering/09-function-calling/index.html">09 関数呼び出しとツール使用</a><a href="../../../phases/11-llm-engineering/10-evaluation/index.html">10 LLM アプリケーションの評価とテスト</a><a href="../../../phases/11-llm-engineering/11-caching-cost/index.html">11 キャッシュ、レート制限、コスト最適化</a><a href="../../../phases/11-llm-engineering/12-guardrails/index.html">12 ガードレール、安全性・コンテンツ・フィルタリング（Guardrails, Safety &amp; Content Filtering）</a><a href="../../../phases/11-llm-engineering/13-production-app/index.html">13 プロダクション向けLLMアプリケーションの構築</a><a class="active" href="../../../phases/11-llm-engineering/14-model-context-protocol/index.html">14 モデルコンテキストプロトコル（MCP）</a><a href="../../../phases/11-llm-engineering/15-prompt-caching/index.html">15 プロンプトキャッシングとコンテキストキャッシング</a><a href="../../../phases/11-llm-engineering/16-langgraph-state-machines/index.html">16 エージェントステートマシン — グラフ、ノード、チェックポイント</a><a href="../../../phases/11-llm-engineering/17-agent-framework-tradeoffs/index.html">17 エージェントフレームワークのトレードオフ — グラフ、ロール、アクターのオーケストレーション</a></div><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/11-llm-engineering/index.html">11 LLMエンジニアリング</a><span>/</span><span>モデルコンテキストプロトコル（MCP）</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">モデルコンテキストプロトコル（MCP）</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: フェーズ11 · 09（関数呼び出し）、フェーズ11 · 03（構造化出力）</span></div>
+</header>
+<article class="content">
+<div class="motto">MCP は AI ホストに対して、ツール・リソース・プロンプトを発見し呼び出すための 1 つのプロトコルを提供する。2026-07-28 のリビジョンでは、そのプロトコルはステートレスになる。ケイパビリティとバージョンのコンテキストは、接続に紐づくハンドシェイクではなく、すべてのリクエストと共に運ばれる。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>MCP のホスト、クライアント、サーバー、トランスポート、サーバープリミティブを区別する。</li><li>MCP 2026-07-28が要求するメタデータを含むJSON-RPCリクエストを構築する。</li><li><code>server/discover</code> を使って、バージョン、識別子、機能を検査する。</li><li>ツール、リソース、プロンプトから型付きでキャッシュ対応の結果を返す。</li><li>現代のステートレスなMCPが、ハンドシェイク時代のサーバーとどう相互運用するのかを説明してください。</li><li>サーバーに対して安全な状態、転送、承認の境界を選ぶ。</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">あなたのアプリケーションには、データベースクエリ、カレンダー操作、ファイルリーダーが必要です。共有プロトコルがなければ、あらゆる AI ホストが、同じ機能に対して独自のディスカバリ、呼び出し、エラー、トランスポート、認可の接合部分を必要とします。</p><p>MCP はその統合マトリクスを削減する。サーバーは標準の JSON-RPC 面を公開する。準拠クライアントはその面を発見し、モデルまたはユーザーに提示し、呼び出し、サーバー固有のアダプターなしに結果を解釈できる。</p><p>重要な境界は見落としやすいです。MCP は通信を標準化しますが、モデルがどのツールを呼ぶべきか、信頼できないコンテンツを安全にするか、ステートレスなリクエストを永続的なアプリケーション状態に変えるかを決めるわけではありません。これらの判断は引き続きホストとサーバーが担います。</p><h2 id="the-concept" class="">概念</h2><p><img src="../../../assets/img/static/phases/11-llm-engineering/14-model-context-protocol/assets/mcp-architecture.svg" alt="MCP host, stateless request, and server primitives" loading="lazy"></p><h3 id="the-three-server-primitives">3つのサーバープリミティブ</h3><ol><li><strong>ツール</strong>は呼び出し可能なアクションである。各ツールには名前、説明、JSON Schema入力、ハンドラがある。</li><li><strong>リソース</strong>は、クライアントが読み取ることができる、名前付きのURIアドレス指定コンテンツ。</li><li><strong>プロンプト</strong>は、ホストがユーザーに公開できる再利用可能なテンプレートです。</li></ol><p>ホストはAIアプリケーションです。そのホスト内のMCPクライアントは1つのサーバーと通信します。トランスポートは両者間でJSON-RPCメッセージを運びます。</p><h3 id="stateless-requests-replace-the-handshake">状態 ステートレスなリクエストがハンドシェイクを置き換える</h3><p>MCP 2026-07-28 は <code>initialize</code> と <code>notifications/initialized</code> を削除する。プロトコルレベルのセッションも削除する。すべてのリクエストは <code>params._meta</code> で解釈に必要なコンテキストを運ぶ:</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/list",
+  "params": {
+    "_meta": {
+      "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+      "io.modelcontextprotocol/clientCapabilities": {},
+      "io.modelcontextprotocol/clientInfo": {
+        "name": "lesson-client",
+        "version": "1.0.0"
+      }
+    }
+  }
+}'>Copy</button><code>{
+  <span class="syn-string">"jsonrpc"</span>: <span class="syn-string">"2.0"</span>,
+  <span class="syn-string">"id"</span>: <span class="syn-number">1</span>,
+  <span class="syn-string">"method"</span>: <span class="syn-string">"tools/list"</span>,
+  <span class="syn-string">"params"</span>: {
+    <span class="syn-string">"_meta"</span>: {
+      <span class="syn-string">"io.modelcontextprotocol/protocolVersion"</span>: <span class="syn-string">"2026-07-28"</span>,
+      <span class="syn-string">"io.modelcontextprotocol/clientCapabilities"</span>: {},
+      <span class="syn-string">"io.modelcontextprotocol/clientInfo"</span>: {
+        <span class="syn-string">"name"</span>: <span class="syn-string">"lesson-client"</span>,
+        <span class="syn-string">"version"</span>: <span class="syn-string">"1.0.0"</span>
+      }
+    }
+  }
+}</code></pre><p>プロトコルのバージョンとクライアントの機能は必須である。クライアントの識別は推奨される。<code>_meta</code> の欠落、必須フィールドの欠落、または型が誤った必須フィールドは不正な形式であり、Invalid Params（<code>-32602</code>）を返す。サーバーがサポートしない、適切に形式化されたバージョン文字列は <code>UnsupportedProtocolVersionError</code>（<code>-32022</code>）を返す。サーバーは、以前の交渉記録を復元しなくても有効なリクエストを処理できる。</p><p>状態 ステートレスとは、アプリケーションが決して状態を維持できないという意味ではありません。状態がMCP接続や <code>Mcp-Session-Id</code> の背後に隠れていないという意味です。ワークフローに継続性が必要な場合、サーバーは不透明なハンドルを発行し、クライアントはそのハンドルを後続の呼び出しでの通常のツール引数として渡します。認可は依然としてすべてのリクエストでチェックする必要があります。</p><h3 id="discovery-and-version-selection">発見とバージョン選択</h3><p>すべての最新のサーバーは <code>server/discover</code> を実装しています。その結果は、対応するバージョン、機能、サーバーの識別子を宣伝します：</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "resultType": "complete",
+    "supportedVersions": ["2026-07-28"],
+    "capabilities": {
+      "tools": {},
+      "resources": {},
+      "prompts": {}
+    },
+    "ttlMs": 3600000,
+    "cacheScope": "public",
+    "_meta": {
+      "io.modelcontextprotocol/serverInfo": {
+        "name": "demo-server",
+        "version": "1.0.0"
+      }
+    }
+  }
+}'>Copy</button><code>{
+  <span class="syn-string">"jsonrpc"</span>: <span class="syn-string">"2.0"</span>,
+  <span class="syn-string">"id"</span>: <span class="syn-number">1</span>,
+  <span class="syn-string">"result"</span>: {
+    <span class="syn-string">"resultType"</span>: <span class="syn-string">"complete"</span>,
+    <span class="syn-string">"supportedVersions"</span>: [<span class="syn-string">"2026-07-28"</span>],
+    <span class="syn-string">"capabilities"</span>: {
+      <span class="syn-string">"tools"</span>: {},
+      <span class="syn-string">"resources"</span>: {},
+      <span class="syn-string">"prompts"</span>: {}
+    },
+    <span class="syn-string">"ttlMs"</span>: <span class="syn-number">3600000</span>,
+    <span class="syn-string">"cacheScope"</span>: <span class="syn-string">"public"</span>,
+    <span class="syn-string">"_meta"</span>: {
+      <span class="syn-string">"io.modelcontextprotocol/serverInfo"</span>: {
+        <span class="syn-string">"name"</span>: <span class="syn-string">"demo-server"</span>,
+        <span class="syn-string">"version"</span>: <span class="syn-string">"1.0.0"</span>
+      }
+    }
+  }
+}</code></pre><p>クライアントは別のメソッドを直接呼び出してバージョンエラーを処理することもできるが、ディスカバリによって機能の表示とバージョン選択が明示的になる。サポートされていないバージョンには、コード <code>-32022</code> の <code>UnsupportedProtocolVersionError</code> が返る。そのデータには、サーバーのリビジョンの配列である <code>supported</code> と、拒否されたリビジョンである <code>requested</code> が含まれる。</p><p>stdio では、二世代クライアントが <code>server/discover</code> でプローブします。ディスカバリ結果、または <code>UnsupportedProtocolVersionError</code> のような認識済みの現代的エラーは、現代のサーバーを識別します。現代的と認識されない任意のエラーやタイムアウトは、2025-11-25 の <code>initialize</code> フローへのフォールバックを許可します。レガシー動作は互換性コードであり、現代のデフォルトではありません。</p><h3 id="results-are-explicit">結果は明示的である</h3><p>2026-07-28のすべてのコア結果には<code>resultType</code>が:</p><ul><li><code>complete</code> は操作が完了したことを意味します。</li><li><code>input_required</code> は、サーバーがマルチラウンドトリップリクエストパターン経由で別のラウンドトリップを必要とすることを意味します。コアサーバーは <code>tools/call</code>、<code>resources/read</code>、または <code>prompts/get</code> からのみこれを返すことができます。</li></ul><p>クライアントは <code>resultType</code> を欠くレガシーな結果を完了として扱わなければならない。</p><p>サーバーはすべての結果の <code>_meta</code> に <code>io.modelcontextprotocol/serverInfo</code> を含めるべきである。このアイデンティティは自己申告であり、表示、ログ、デバッグ用であり、セキュリティ判断には用いない。</p><p>リストと読み取りの結果も <code>ttlMs</code> と <code>cacheScope</code> を伴う。決定的な <code>tools/list</code> の順序と鮮度のヒントにより、クライアントはディスカバリを安全にキャッシュでき、プロンプトキャッシュの安定性が向上する。<code>cacheScope: public</code> は共有キャッシュを許可し、<code>private</code> は呼び出し元のコンテキストに限定して再利用する。</p><h3 id="the-wire-format-and-transport">ワイヤーフォーマットとトランスポート</h3><p>MCP は stdio または Streamable HTTP 上の JSON-RPC 2.0 を使用する。</p><ul><li>リクエストには<code>jsonrpc</code>、<code>id</code>、<code>method</code>、<code>params</code>があります。</li><li>レスポンスには一致する<code>id</code>と、<code>result</code>または<code>error</code>のいずれかがあります。</li><li>通知には <code>id</code> がなく、応答も期待しません。</li></ul><p>現代の Streamable HTTP は、POST を受け付ける 1 つのエンドポイントを公開します。各 JSON-RPC メッセージは個別の POST を受けます。リクエストの POST には、JSON オブジェクト 1 つ、または最終レスポンスで終わるリクエストスコープの Server-Sent Events ストリームのどちらかが返されます。受け付けられた通知の POST には、ボディのない HTTP 202 が返されます。このコアリビジョンでは、Streamable HTTP 経由のクライアントからサーバーへの通知は定義されていません。</p><p>2026-07-28 には、単体の MCP GET ストリーム、DELETE セッションエンドポイント、<code>Mcp-Session-Id</code>、<code>Last-Event-ID</code> のリプレイはありません。長寿命の変更通知は、応答が SSE ストリームとして開かれたままの <code>subscriptions/listen</code> POST を使用します。</p><h3 id="client-input-without-server-initiated-requests">サーバー主導のリクエストなしのクライアント入力</h3><p>古いリビジョンでは、サーバーがストリーム経由で <code>sampling/createMessage</code>、<code>roots/list</code>、<code>elicitation/create</code> などのリクエストを送信できた。現在のプロトコルは代わりにマルチラウンドトリップリクエストを使用する。適格なツール呼び出し、リソース読み取り、プロンプト取得は、少なくとも 1 つの <code>inputRequests</code> または <code>requestState</code> とともに <code>resultType: input_required</code> を返す。クライアントは要求された入力を収集し、新しい JSON-RPC ID と対応する <code>inputResponses</code> で元のメソッドを再試行し、<code>requestState</code> が提供された場合はその正確な <code>requestState</code> をエコーする。<code>inputRequests</code> が存在しなかった場合、再試行は <code>inputResponses</code> を含めない。</p><p>語根、サンプリング、ログは機能しているが非推奨のため、新しい実装はこれらを採用すべきではない。既存の語根またはサンプリングのリクエストは、独立したサーバーからクライアントへのJSON-RPCリクエストとしてではなく、MRTR <code>inputRequests</code>内で送信される。明示的なファイルまたはディレクトリパラメータ、リソースURI、サーバー設定、直接のモデルプロバイダー統合を優先する。stdioの診断にはstderrを、本番のテレメトリにはOpenTelemetryを使う。</p><div class="lesson-figure" data-figure="mcp-nxm-collapse"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">mcp-nxm-collapse</span><span class="figure-note">静的ビルドでは省略されたインタラクティブな図</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-register-a-server-surface">ステップ1：サーバーサーフェスを登録する</h3><p>リクエスト契約が変わっても、登録は単純なままにする:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='server = MCPServer("demo-server")
+
+@server.tool(
+    "add",
+    "Add two integers.",
+    {
+        "type": "object",
+        "properties": {
+            "a": {"type": "integer"},
+            "b": {"type": "integer"}
+        },
+        "required": ["a", "b"]
+    }
+)
+def add(a: int, b: int) -&gt; dict:
+    return {"sum": a + b}'>Copy</button><code>server = MCPServer(<span class="syn-string">"demo-server"</span>)
+
+@server.tool(
+    <span class="syn-string">"add"</span>,
+    <span class="syn-string">"Add two integers."</span>,
+    {
+        <span class="syn-string">"type"</span>: <span class="syn-string">"object"</span>,
+        <span class="syn-string">"properties"</span>: {
+            <span class="syn-string">"a"</span>: {<span class="syn-string">"type"</span>: <span class="syn-string">"integer"</span>},
+            <span class="syn-string">"b"</span>: {<span class="syn-string">"type"</span>: <span class="syn-string">"integer"</span>}
+        },
+        <span class="syn-string">"required"</span>: [<span class="syn-string">"a"</span>, <span class="syn-string">"b"</span>]
+    }
+)
+<span class="syn-keyword">def</span> add(a: int, b: int) -&gt; dict:
+    <span class="syn-keyword">return</span> {<span class="syn-string">"sum"</span>: a + b}</code></pre><p>納品される実装の<code>code/main.py</code>はリソースとプロンプトも登録します。プロトコルをSDKに委ねず、各エンベロープを確認できるよう、意図的に標準ライブラリのみを使います。</p><h3 id="step-2-attach-metadata-to-every-request">ステップ2: すべてのリクエストにメタデータを付与</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def request(method, params=None):
+    body_params = dict(params or {})
+    body_params["_meta"] = {
+        "io.modelcontextprotocol/protocolVersion": "2026-07-28",
+        "io.modelcontextprotocol/clientCapabilities": {},
+        "io.modelcontextprotocol/clientInfo": {
+            "name": "demo-client",
+            "version": "1.0.0"
+        }
+    }
+    return {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "method": method,
+        "params": body_params
+    }'>Copy</button><code><span class="syn-keyword">def</span> request(method, params=<span class="syn-keyword">None</span>):
+    body_params = dict(params <span class="syn-keyword">or</span> {})
+    body_params[<span class="syn-string">"_meta"</span>] = {
+        <span class="syn-string">"io.modelcontextprotocol/protocolVersion"</span>: <span class="syn-string">"2026-07-28"</span>,
+        <span class="syn-string">"io.modelcontextprotocol/clientCapabilities"</span>: {},
+        <span class="syn-string">"io.modelcontextprotocol/clientInfo"</span>: {
+            <span class="syn-string">"name"</span>: <span class="syn-string">"demo-client"</span>,
+            <span class="syn-string">"version"</span>: <span class="syn-string">"1.0.0"</span>
+        }
+    }
+    <span class="syn-keyword">return</span> {
+        <span class="syn-string">"jsonrpc"</span>: <span class="syn-string">"2.0"</span>,
+        <span class="syn-string">"id"</span>: <span class="syn-number">1</span>,
+        <span class="syn-string">"method"</span>: method,
+        <span class="syn-string">"params"</span>: body_params
+    }</code></pre><p>このメタデータを接続オブジェクトにだけキャッシュしてはいけない。サーバーは各リクエストでそれを検証する。</p><h3 id="step-3-optionally-discover-before-listing">ステップ 3: 必要なら列挙の前に発見する</h3><p><code>server/discover</code> を呼び、サポートされているバージョンを選び、次に <code>tools/list</code> を呼ぶ。バージョンを既に知っていて <code>-32022</code> を扱えるなら、直接の <code>tools/list</code> も有効だ。</p><p>デモはツール一覧を名前順で返し、<code>ttlMs</code>、<code>cacheScope</code>、<code>resultType</code>、サーバー識別子を付加します。ツール呼び出しは、出力が現在の状態に依存し得るため、完全でキャッシュ不可の結果を返します。</p><h3 id="step-4-map-the-same-request-to-http">ステップ4: 同じリクエストを HTTP にマッピング</h3><p>リモートの<code>tools/call</code> POSTには、JSON-RPCボディをミラーするヘッダーが含まれます:</p><pre><span class="code-lang">http</span><button class="code-copy" data-code="POST /mcp HTTP/1.1
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: 2026-07-28
+Mcp-Method: tools/call
+Mcp-Name: add">Copy</button><code>POST /mcp HTTP/<span class="syn-number">1.1</span>
+Content-Type: application/json
+Accept: application/json, text/event-stream
+MCP-Protocol-Version: <span class="syn-number">2026</span>-<span class="syn-number">07</span>-<span class="syn-number">28</span>
+Mcp-Method: tools/call
+Mcp-Name: add</code></pre><p><code>MCP-Protocol-Version</code> ヘッダーは <code>_meta</code> のバージョンと一致する必要があります。<code>Mcp-Method</code> はすべての JSON-RPC リクエストで必須であり、<code>method</code> と一致する必要があります。<code>Mcp-Name</code> は <code>tools/call</code>、<code>resources/read</code>、<code>prompts/get</code> でのみ必須で、それぞれツール名、リソース URI、プロンプト名と一致する必要があります。必須ヘッダーの欠落または不一致では、HTTP 400 とともに <code>HeaderMismatch</code> コード <code>-32020</code> が返ります</p><h3 id="step-5-enforce-safety-outside-protocol-state">ステップ5：プロトコル状態の外側で安全性を強制</h3><ul><li>すべてのHTTPリクエストで認可とオーディエンスを検証する。</li><li>ローカルサーバーをlocalhostに結び付け、Streamable HTTPでは<code>Origin</code>を検証する。</li><li>変更を伴うツールに <code>destructiveHint: true</code> を付けてマークし、ホストの承認を要求する。</li><li>非推奨のRootsに頼るのではなく、ディレクトリとファイルの範囲を明示的に渡す。</li><li>リソースとツール出力を信頼できないデータとして扱ってください。</li><li>stdio では stdout を JSON-RPC 用に予約し、診断は stderr に書く。</li></ul><h2 id="use-it" class=" section-use">It を使う</h2><p>レッスンをそのディレクトリから実行する:</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="python3 code/main.py
+cd code
+python3 -m unittest discover tests -v">Copy</button><code>python3 code/main.py
+cd code
+python3 -m unittest discover tests -v</code></pre><p>最初の行はプロトコル<code>2026-07-28</code>での<code>demo-server</code>の発見を報告するはずです。次に<code>MCPClient.request</code>を調べます。このメソッドはすべての呼び出しで<code>_meta</code>を再構築します。1つのリクエストからメタデータを削除し、サーバーがそれを拒否する様子を観察してください。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p><code>outputs/skill-mcp-server-designer.md</code> は、ドメインをステートレスな MCP 設計に変換します。その受理ゲートでは、ディスカバリ結果、リクエストごとのメタデータポリシー、決定的でキャッシュを考慮したリスト、明示的な状態ハンドル、トランスポートヘッダー、認可、承認ルールが必要です。</p><h2 id="continue-the-mcp-deep-dive" class="">MCP Deep Diveを継続する</h2><p>このレッスンでは、プロトコルモデルを提供します。フェーズ13は、4つの本番境界を個別のビルドと検証のレッスンに変換します：</p><ol><li><a href="https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/13-tools-and-protocols/28-mcp-tool-contracts-and-content/docs/en.md" target="_blank" rel="noopener">MCP Tool Contracts and Content</a> は、閉じた入力スキーマ、構造化コンテンツ、ルーティングメタデータ、不透明なページネーション、完了の認可、プロトコルエラーとツールドメインのエラーの違いを扱う。</li><li><a href="https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/13-tools-and-protocols/29-mcp-reliability-cancellation-and-flow-control/docs/en.md" target="_blank" rel="noopener">MCP Reliability, Cancellation, and Flow Control</a> は、リクエストのキャンセル、永続タスクのキャンセル、デッドライン、冪等性、バックプレッシャ、プロキシのバッファリング、再接続の挙動を扱う。</li><li><a href="https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/13-tools-and-protocols/30-mcp-registry-supply-chain-and-drift/docs/en.md" target="_blank" rel="noopener">MCP Registry Supply Chain, Admission, Drift, and Rollback</a> は、名前空間の証明、アーティファクトの来歴、変更不可能なピン、ライブのドリフト、Registry の状態、admission の証拠、ロールバックを扱う。</li><li><a href="https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/13-tools-and-protocols/31-mcp-conformance-versioning-and-operations/docs/en.md" target="_blank" rel="noopener">MCP Conformance Engineering</a> は、ゴールデンおよびネガティブのワイヤートランスクリプト、厳格なバージョンエラ、SDK の差分、プロキシの証拠、秘匿化、ヘルスゲート、リリースロールバックを扱う。</li></ol><p>サーバーがチーム境界や信頼境界をまたぐ場合は、それらを順にたどる。それらを合わせて、手法が機能するところから、展開を通じて契約が安全で診断可能なままであるところへと移行する。</p><h2 id="exercises" class="">演習</h2><ol><li><code>subtract</code> ツールを追加し、<code>tools/list</code> がアルファベット順のままであることを確認する。</li><li>プロトコルバージョンキーを削除し、Invalid Params（<code>-32602</code>）を確認します。次に、よく形成されているがサポートされていないバージョン<code>2025-11-25</code>を送信し、<code>-32022</code>を確認し、<code>requested</code>がそのリビジョンをエコーすることを確認し、<code>supported</code>から選択します。</li><li>作成操作にサーバー発行の <code>draftId</code> を追加し、次に更新の引数として必須にする。それがプロトコルのセッションではなくアプリケーション状態である理由を説明する。</li><li>ユーザー確認が必要なツールから <code>input_required</code> を返します。元の呼び出しを新しいID、<code>inputResponses</code> エントリ、正確な <code>requestState</code> で再試行し、サーバーからクライアントへのJSON-RPCリクエストを創作しないでください。</li><li>デュアル時代のstdioクライアントをスケッチせよ。結果または認識された現代のエラーは現代として扱い、認識できないエラーまたはタイムアウトについてのみ<code>initialize</code>へのフォールバックを許可する。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>MCP</td><td class="col-says">「LLM向けのツールプロトコル」</td><td>サーバー検出、ツール、リソース、プロンプト、拡張のための JSON-RPC プロトコル</td></tr><tr><td>ホスト</td><td class="col-says">「AIアプリ」</td><td>モデルと UI を所有し、1 つ以上の MCP クライアントをマウントする</td></tr><tr><td>クライアント</td><td class="col-says">「コネクター」</td><td>ホストの代理として、1つのサーバーとMCPを話します</td></tr><tr><td>状態 ステートレスなMCP</td><td class="col-says">「セッションなし」</td><td>すべてのリクエストはバージョンと機能を運びます。プロトコル状態は接続に紐づけられません</td></tr><tr><td><code>server/discover</code></td><td class="col-says">「能力プローブ」</td><td>サーバーのバージョン、機能、身元を広告する必須のサーバーメソッド</td></tr><tr><td><code>resultType</code></td><td class="col-says">「結果の状態」</td><td>結果を <code>complete</code> または <code>input_required</code> としてマークする</td></tr><tr><td>状態 ハンドル</td><td class="col-says">「ワークフローのID」</td><td>通常の引数として渡される、サーバー発行のアプリケーション識別子</td></tr><tr><td>ストリーミングHTTP</td><td class="col-says">「リモートトランスポート」</td><td>JSONまたはリクエストスコープのSSEレスポンスを返す1つのPOSTエンドポイント</td></tr><tr><td>MRTR</td><td class="col-says">「質問して再試行する」</td><td>結果に埋め込まれた入力リクエスト、続いて元の操作の再試行</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/changelog" target="_blank" rel="noopener">MCP 2026-07-28の主要な変更点</a></li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/server/discover" target="_blank" rel="noopener">MCPサーバー探索</a></li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http" target="_blank" rel="noopener">MCPストリームアブルHTTP（Streamable HTTP）</a></li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/basic/patterns/mrtr" target="_blank" rel="noopener">MCPマルチラウンドトリップリクエスト（Multi Round-Trip Requests）</a></li><li><a href="https://modelcontextprotocol.io/specification/2026-07-28/deprecated" target="_blank" rel="noopener">MCPの非推奨機能</a></li></ul><section class="lesson-diagrams"><h2 class="lesson-diagrams-head"><span>図</span><span class="lesson-diagrams-count">1 figure</span></h2><div class="lesson-diagrams-body"><figure><img src="../../../assets/img/static/phases/11-llm-engineering/14-model-context-protocol/assets/mcp-architecture.svg" alt="mcp-architecture diagram" loading="lazy"><figcaption>mcp-architecture</figcaption></figure></div></section>
+
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">MCP 2026-07-28では、クライアントはプロトコルバージョンとケイパビリティをどこに送信しますか？</div><button type="button" class="quiz-opt">HTTPクッキー内のみ</button><button type="button" class="quiz-opt">initializeリクエスト内のみ</button><button type="button" class="quiz-opt">毎リクエストの params._meta</button><button type="button" class="quiz-opt">サーバー側のセッション記録</button><div class="quiz-exp">最新の MCP はステートレスである。各リクエストは params._meta にプロトコルバージョンとクライアントの機能を運ぶ。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">check</span><div class="quiz-question">事前検出のバージョンと機能の検出のために、あらゆる現代のMCPサーバーが実装しなければならないものは何ですか？</div><button type="button" class="quiz-opt">server/discover</button><button type="button" class="quiz-opt">sessions/create</button><button type="button" class="quiz-opt">logging/setLevel</button><button type="button" class="quiz-opt">initialize</button><div class="quiz-exp">server/discover はサポートされるバージョン、サーバー機能、サーバー識別子を広告します。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">check</span><div class="quiz-question">MCP 2026-07-28で現在のStreamable HTTPの形式はどれか。</div><button type="button" class="quiz-opt">ツール呼び出しのたびに続くDELETEリクエスト</button><button type="button" class="quiz-opt">Mcp-Session-Idで識別されるWebSocketセッション</button><button type="button" class="quiz-opt">JSON-RPCメッセージごとに1つのPOST。リクエストPOSTはJSONまたはリクエストスコープのSSEを受け取ります</button><button type="button" class="quiz-opt">GETストリームと別のPOSTエンドポイント</button><div class="quiz-exp">現在のトランスポートには POST エンドポイントが1つあります。POST リクエストは JSON またはリクエストスコープの SSE を受け取り、受け付けられた通知の POST はボディなしの HTTP 202 を返します。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">check</span><div class="quiz-question">サーバーはプロトコルバージョンのメタデータ欠落と、構文は正しいがサポート外のバージョンをどう区別しますか？</div><button type="button" class="quiz-opt">両方のケースで -32022 を返す</button><button type="button" class="quiz-opt">バージョン欠落にはHTTP 301を、サポートされていないバージョンにはMcp-Session-Idを発行する</button><button type="button" class="quiz-opt">欠落または文字列でないメタデータには -32602 を、サポートされていない文字列には supported/requested 付きで -32022 を返す</button><button type="button" class="quiz-opt">バージョンの欠落を受け入れ、サポートされていないバージョンには-32601を返す</button><div class="quiz-exp">必須フィールドが欠落しているか型が正しくない場合は不正な JSON-RPC の params です。UnsupportedProtocolVersionError は、指定されたバージョン文字列が実装されていない場合にのみ適用されます。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">複数ステップのツールは呼び出しをまたいだ連続性を必要とします。現代の MCP 設計は何ですか。</div><button type="button" class="quiz-opt">変更可能な状態を clientInfo に置きます</button><button type="button" class="quiz-opt">このツールに限ってMcp-Session-Idを復元する</button><button type="button" class="quiz-opt">不透明なハンドルを発行し、それを後のツール引数として要求する</button><button type="button" class="quiz-opt">TCP接続の背後に状態を保存する</button><div class="quiz-exp">クロスコール状態は明示的なアプリケーション状態です。サーバー発行のハンドルは通常の認可された引数として運ばれます。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">現代のサーバーは、ツール操作中にユーザー、モデル、またはルートの入力要求をどうするか？</div><button type="button" class="quiz-opt">質問（question）をstderrに書き込む</button><button type="button" class="quiz-opt">それが2つ目の SSE 接続を開きます</button><button type="button" class="quiz-opt">input_requiredを返し、クライアントがinputResponsesで再試行する</button><button type="button" class="quiz-opt">独立したサーバー間クライアントJSON-RPCリクエストを送る</button><div class="quiz-exp">Multi Round-Trip Requests パターンは、input_required 結果に inputRequests を埋め込み、元の操作を再試行する。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/11-llm-engineering/13-production-app/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">プロダクション向けLLMアプリケーションの構築</div></a><a class="pg-next" href="../../../phases/11-llm-engineering/15-prompt-caching/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">プロンプトキャッシングとコンテキストキャッシング</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>報酬モデリングと RLHF｜フェーズ09 強化学習｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/09-reinforcement-learning/09-reward-modeling-rlhf/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="報酬モデリングと RLHF｜フェーズ09 強化学習｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/09-reinforcement-learning/09-reward-modeling-rlhf/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="報酬モデリングと RLHF｜フェーズ09 強化学習｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ09 強化学習", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/09-reinforcement-learning/"}, {"@type": "ListItem", "position": 3, "name": "報酬モデリングと RLHF", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/09-reinforcement-learning/09-reward-modeling-rlhf/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "報酬モデリングと RLHF", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/09-reinforcement-learning/09-reward-modeling-rlhf/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item active" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><div class="nav-lessons"><a href="../../../phases/09-reinforcement-learning/01-mdps-states-actions-rewards/index.html">01 MDPs, States, Actions &amp; Rewards</a><a href="../../../phases/09-reinforcement-learning/02-dynamic-programming/index.html">02 動的計画法 — 政策反復と値反復</a><a href="../../../phases/09-reinforcement-learning/03-monte-carlo-methods/index.html">03 モンテカルロ法 — 完全なエピソードからの学習</a><a href="../../../phases/09-reinforcement-learning/04-q-learning-sarsa/index.html">04 時間的差分 — Q学習とSARSA</a><a href="../../../phases/09-reinforcement-learning/05-dqn/index.html">05 ディープQネットワーク（DQN）</a><a href="../../../phases/09-reinforcement-learning/06-policy-gradients-reinforce/index.html">06 ポリシー・グラディエント — REINFORCEをゼロから</a><a href="../../../phases/09-reinforcement-learning/07-actor-critic-a2c-a3c/index.html">07 アクター・クリティック — A2CとA3C</a><a href="../../../phases/09-reinforcement-learning/08-ppo/index.html">08 近傍方策最適化(PPO)</a><a class="active" href="../../../phases/09-reinforcement-learning/09-reward-modeling-rlhf/index.html">09 報酬モデリングと RLHF</a><a href="../../../phases/09-reinforcement-learning/10-multi-agent-rl/index.html">10 マルチエージェントRL</a><a href="../../../phases/09-reinforcement-learning/11-sim-to-real-transfer/index.html">11 Sim-to-Real 転移</a><a href="../../../phases/09-reinforcement-learning/12-rl-for-games/index.html">12 ゲームのための RL — AlphaZero、MuZero、LLM 推論の時代</a><a href="../../../phases/09-reinforcement-learning/13-grpo-rlvr-reasoning/index.html">13 GRPOと検証可能報酬からの強化学習</a></div><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/09-reinforcement-learning/index.html">09 強化学習</a><span>/</span><span>報酬モデリングと RLHF</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">報酬モデリングと RLHF</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約45分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 5 · 05 (Sentiment)、Phase 9 · 08 (PPO)</span></div>
+</header>
+<article class="content">
+<div class="motto">人間は「良いアシスタント応答」のための報酬関数を書けないが、2つの応答を比較してより良い方を選ぶことはできる。その比較に報酬モデルを当てはめ、言語モデルをそれに対して RL する。Christiano 2017。InstructGPT 2022。GPT-3 を ChatGPT に変えたレシピだ。2026年には主に DPO に置き換えられつつあるが、精神的なモデルは残る。</div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">次トークン予測の目的で言語モデルを訓練しました。文法的に正しい英語を書きます。また、嘘をつき、脱線し、拒否することを拒否します。さらなる事前学習ではこれを解決できません。Webテキストが問題であり、解決策ではありません。</p><p>「指示Xに対して応答Aが応答Bより優れている」と示す<code>scalar reward</code>（スカラー報酬）が欲しいです。その報酬関数を手書きするのは不可能です。「Helpfulness（有用性）」はトークンに関する閉形式表現ではありません。しかし、人間は2つの出力を比較して選好をマークできます。これはスケールで収集するのに安価です。</p><p>RLHF（Christiano et al. 2017; Ouyang et al. 2022）は、選好を報酬モデルに変換し、その報酬に対して PPO により LM を最適化します。3 つの段階: SFT → RM → PPO。これは ChatGPT、Claude、Gemini、およびその他のアラインド LLM（人間の意図に沿うよう調整された LLM）が 2023–2025 年にリリースされたレシピです。</p><p>2026年、PPOのステップは、整合性調整にとってより安価でほぼ同等の性能であるため、主にDPO（Phase 10 · 08）に置き換えられています。しかし <em>報酬モデル</em> の部分は、すべてのBest-of-Nサンプラー、すべての検証可能な報酬からのRLパイプライン、プロセス報酬モデルを使うすべての推論モデルの基盤であり続けています。RLHFを理解すれば、整合性スタック全体を理解できます。</p><h2 id="the-concept" class="">概念</h2><p><img src="../../../assets/img/static/phases/09-reinforcement-learning/09-reward-modeling-rlhf/assets/rlhf.svg" alt="Three-stage RLHF: SFT, RM training on pairwise prefs, PPO with KL penalty" loading="lazy"></p><p><strong>Stage 1: Supervised Fine-Tuning (SFT).</strong> 事前学習済みのベースモデルから開始します。目標行動の人間が書いたデモンストレーション (指示追従応答、有用な返答など) でファインチューニングします。結果: <em>良好な行動に偏った</em>モデル <span class="math-inline" data-math="inline">\pi_{\text{SFT}}</span> が得られますが、依然として行動空間は無制限です。</p><p><strong>Stage 2: Reward Model training.</strong></p><ul><li>プロンプト <span class="math-inline" data-math="inline">x</span> に対する回答のペア <span class="math-inline" data-math="inline">(y_+, y_-)</span> を、人間に「y_+ の方が y_- より好ましい」とラベル付けして収集します。</li><li><span class="math-inline" data-math="inline">y_+</span>に高いスコアを与えるよう報酬モデル<span class="math-inline" data-math="inline">R_\phi(x, y)</span>を訓練する。</li><li>損失: <strong>Bradley-Terry ペアワイズロジスティック</strong>:</li></ul><p><span class="math-inline" data-math="inline">L(\phi) = -\mathbb{E}[ \log \sigma(R_\phi(x, y_+) - R_\phi(x, y_-)) ]</span></p><p><span class="math-inline" data-math="inline">\sigma</span> はシグモイド。報酬の差は選好の対数オッズを意味する。BT は 1952 年（Bradley-Terry）以来標準であり、現代の RLHF でも支配的な選択肢である。</p><ul><li><span class="math-inline" data-math="inline">R_\phi</span> は通常、SFT モデルにスカラー出力を付けたものから初期化される。同じトランスフォーマーのバックボーンを使い、線形層1つが報酬を出力する。</li></ul><p><strong>Stage 3: RM に対する KL ペナルティ付き PPO.</strong></p><ul><li>学習可能なポリシー<span class="math-inline" data-math="inline">\pi_\theta</span>を<span class="math-inline" data-math="inline">\pi_{\text{SFT}}</span>から初期化する。凍結された<em>参照</em><span class="math-inline" data-math="inline">\pi_{\text{ref}} = \pi_{\text{SFT}}</span>を保持する。</li><li>レスポンス終了時の報酬 <span class="math-inline" data-math="inline">y</span>:</li></ul><p><span class="math-inline" data-math="inline">r_{\text{total}}(x, y) = R_\phi(x, y) - \beta \cdot \mathrm{KL}(\pi_\theta(\cdot \mid x) \Vert \pi_{\text{ref}}(\cdot \mid x))</span></p><p>KLペナルティは<span class="math-inline" data-math="inline">\pi_\theta</span>が<span class="math-inline" data-math="inline">\pi_{\text{SFT}}</span>から任意にドリフトするのを防ぎます—これは<em>正則化器</em>であり、ハードな信頼領域ではありません。<span class="math-inline" data-math="inline">\beta</span>は通常0.01〜0.05です。</p><ul><li>この報酬で PPO (Lesson 08) を実行します。アドバンテージはトークンレベルの軌道で計算されますが、RM スコアは完全な応答のみを評価します。</li></ul><p><strong>なぜ KL か。</strong> それがなければ PPO は報酬ハッキング戦略を容易に見つける — 報酬モデル（RM）は分布内の完了だけに学習されている。分布外の応答は、人間が書いたどの応答よりも高いスコアを得るかもしれない。KL は <span class="math-inline" data-math="inline">\pi_\theta</span> を RM が学習された多様体の近くに保つ。それは RLHF における最も重要なノブである。</p><p><strong>2026年の状況:</strong></p><ul><li><strong>DPO</strong>（Rafailov 2023）：閉形式の代数がStage 2+3を、選好データ上の単一の教師あり損失に統合する。RMもPPOも不要。計算量をごく一部で、整合性ベンチマークでは同じ品質。Phase 10 · 08で扱う。</li><li><strong>GRPO</strong>（DeepSeek 2024–2025）：クリティックではなくグループ相対のベースラインを使った PPO、人間が訓練した RM ではなく <em>verifier</em>（コードが動く／数学の答えが一致する）からの報酬。推論モデルで支配的です。Phase 9 · 12 で扱います。</li><li><strong>Process reward models (PRMs):</strong> 部分的な解（各推論ステップ）をスコア化し、推論に関する RLHF と GRPO の両方のバリアントで使われる。</li><li><strong>憲法 AI / RLAIF:</strong> 人間ではなく、アライメントされた LLM を使って選好を生成する。選好予算をスケールできる。</li></ul><div class="lesson-figure" data-figure="reward-model"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">reward-model</span><span class="figure-note">静的ビルドでは対話型フィギュアは省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><p>このレッスンでは、文字列として表された小さな合成の「プロンプト」と「レスポンス」を使います。RM はトークンの袋（bag-of-tokens）表現に対する線形スコアラーです。実際の LLM は使いません。重要なのはパイプラインの<em>形状</em>であり、規模ではありません。<code>code/main.py</code> を参照してください。</p><h3 id="step-1-synthetic-preference-data">ステップ1：合成された選好データ</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='PROMPTS = ["help me", "answer me", "explain this"]
+GOOD_WORDS = {"clear", "specific", "kind", "thorough"}
+BAD_WORDS = {"vague", "rude", "wrong", "short"}
+
+def make_pair(rng):
+    x = rng.choice(PROMPTS)
+    y_good = rng.choice(list(GOOD_WORDS)) + " " + rng.choice(list(GOOD_WORDS))
+    y_bad = rng.choice(list(BAD_WORDS)) + " " + rng.choice(list(BAD_WORDS))
+    return (x, y_good, y_bad)'>Copy</button><code>PROMPTS = [<span class="syn-string">"help me"</span>, <span class="syn-string">"answer me"</span>, <span class="syn-string">"explain this"</span>]
+GOOD_WORDS = {<span class="syn-string">"clear"</span>, <span class="syn-string">"specific"</span>, <span class="syn-string">"kind"</span>, <span class="syn-string">"thorough"</span>}
+BAD_WORDS = {<span class="syn-string">"vague"</span>, <span class="syn-string">"rude"</span>, <span class="syn-string">"wrong"</span>, <span class="syn-string">"short"</span>}
+
+<span class="syn-keyword">def</span> make_pair(rng):
+    x = rng.choice(PROMPTS)
+    y_good = rng.choice(list(GOOD_WORDS)) + <span class="syn-string">" "</span> + rng.choice(list(GOOD_WORDS))
+    y_bad = rng.choice(list(BAD_WORDS)) + <span class="syn-string">" "</span> + rng.choice(list(BAD_WORDS))
+    <span class="syn-keyword">return</span> (x, y_good, y_bad)</code></pre><p>実際のRLHFでは、これは人間のラベラーに置き換えられます。形状 — <code>(prompt, preferred_response, rejected_response)</code> — は同一です。</p><h3 id="step-2-bradley-terry-reward-model">ステップ2：Bradley-Terry報酬モデル</h3><p>線形スコア：<code>R(x, y) = w · bag(y)</code>。BT のペアワイズログロスを最小化するように学習する：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def rm_train_step(w, x, y_pos, y_neg, lr):
+    r_pos = dot(w, bag(y_pos))
+    r_neg = dot(w, bag(y_neg))
+    p = sigmoid(r_pos - r_neg)
+    for tok, cnt in bag(y_pos).items():
+        w[tok] += lr * (1 - p) * cnt
+    for tok, cnt in bag(y_neg).items():
+        w[tok] -= lr * (1 - p) * cnt">Copy</button><code><span class="syn-keyword">def</span> rm_train_step(w, x, y_pos, y_neg, lr):
+    r_pos = dot(w, bag(y_pos))
+    r_neg = dot(w, bag(y_neg))
+    p = sigmoid(r_pos - r_neg)
+    <span class="syn-keyword">for</span> tok, cnt <span class="syn-keyword">in</span> bag(y_pos).items():
+        w[tok] += lr * (<span class="syn-number">1</span> - p) * cnt
+    <span class="syn-keyword">for</span> tok, cnt <span class="syn-keyword">in</span> bag(y_neg).items():
+        w[tok] -= lr * (<span class="syn-number">1</span> - p) * cnt</code></pre><p>数百回の更新後、<code>w</code> は良い単語トークンに正の重みを、悪いトークンに負の重みを割り当てます。</p><h3 id="step-3-ppo-like-policy-on-top-of-rm">ステップ3：RM上に構築するPPOライクなポリシー</h3><p>私たちの玩具ポリシーは語彙から単一のトークンを生成します。そのトークンを RM（報酬モデル）の下でスコアリングし、<span class="math-inline" data-math="inline">\log \pi_\theta(\text{token} \mid \text{prompt})</span> を計算し、参照モデルへの KL ペナルティを加え、クリップ付き PPO の代理目的関数を適用します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def rlhf_step(theta, ref, w, prompt, rng, eps=0.2, beta=0.1, lr=0.05):
+    logits_theta = policy_logits(theta, prompt)
+    probs = softmax(logits_theta)
+    token = sample(probs, rng)
+    logits_ref = policy_logits(ref, prompt)
+    probs_ref = softmax(logits_ref)
+    reward = dot(w, bag([token])) - beta * kl(probs, probs_ref)
+    # ppo-style update on theta, treating reward as the return
+    ...">Copy</button><code><span class="syn-keyword">def</span> rlhf_step(theta, ref, w, prompt, rng, eps=<span class="syn-number">0.2</span>, beta=<span class="syn-number">0.1</span>, lr=<span class="syn-number">0.05</span>):
+    logits_theta = policy_logits(theta, prompt)
+    probs = softmax(logits_theta)
+    token = sample(probs, rng)
+    logits_ref = policy_logits(ref, prompt)
+    probs_ref = softmax(logits_ref)
+    reward = dot(w, bag([token])) - beta * kl(probs, probs_ref)
+    <span class="syn-comment"># ppo-style update on theta, treating reward as the return</span>
+    ...</code></pre><h3 id="step-4-monitor-the-kl">ステップ4: KL の監視</h3><p>更新ごとに<span class="math-inline" data-math="inline">\mathrm{KL}(\pi_\theta \Vert \pi_{\text{ref}})</span>の平均をトレースする。それが<code>~5-10</code>を上回ってじりじりと進むなら、ポリシーは<span class="math-inline" data-math="inline">\pi_{\text{SFT}}</span>から大きく逸脱している――<span class="math-inline" data-math="inline">\beta</span>の低下が進行中か、報酬ハッキングが始まっている。これは実世界のRLHFにおける最上位の診断である。</p><h3 id="step-5-the-production-recipe-with-trl">ステップ5：TRL を使った本番レシピ</h3><p>トイのパイプラインを理解したら、ここに、同じループを実際のライブラリ利用者が書く形で示します。Hugging Face の <a href="https://huggingface.co/docs/trl" target="_blank" rel="noopener">TRL</a> がリファレンス実装です — Stage 2 には <code>RewardTrainer</code>、Stage 3 には <code>PPOTrainer</code>（KL-to-reference が組み込み）。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='# Stage 2: reward model from pairwise preferences
+from trl import RewardTrainer, RewardConfig
+from transformers import AutoModelForSequenceClassification, AutoTokenizer
+
+tok = AutoTokenizer.from_pretrained("meta-llama/Llama-3.1-8B-Instruct")
+rm = AutoModelForSequenceClassification.from_pretrained(
+    "meta-llama/Llama-3.1-8B-Instruct", num_labels=1
+)
+
+# dataset rows: {"prompt", "chosen", "rejected"} — Bradley-Terry format
+trainer = RewardTrainer(
+    model=rm,
+    tokenizer=tok,
+    train_dataset=preference_data,
+    args=RewardConfig(output_dir="./rm", num_train_epochs=1, learning_rate=1e-5),
+)
+trainer.train()'>Copy</button><code><span class="syn-comment"># Stage 2: reward model from pairwise preferences</span>
+<span class="syn-keyword">from</span> trl <span class="syn-keyword">import</span> RewardTrainer, RewardConfig
+<span class="syn-keyword">from</span> transformers <span class="syn-keyword">import</span> AutoModelForSequenceClassification, AutoTokenizer
+
+tok = AutoTokenizer.from_pretrained(<span class="syn-string">"meta-llama/Llama-3.1-8B-Instruct"</span>)
+rm = AutoModelForSequenceClassification.from_pretrained(
+    <span class="syn-string">"meta-llama/Llama-3.1-8B-Instruct"</span>, num_labels=<span class="syn-number">1</span>
+)
+
+<span class="syn-comment"># dataset rows: {"prompt", "chosen", "rejected"} — Bradley-Terry format</span>
+trainer = RewardTrainer(
+    model=rm,
+    tokenizer=tok,
+    train_dataset=preference_data,
+    args=RewardConfig(output_dir=<span class="syn-string">"./rm"</span>, num_train_epochs=<span class="syn-number">1</span>, learning_rate=1e-<span class="syn-number">5</span>),
+)
+trainer.train()</code></pre><pre><span class="code-lang">python</span><button class="code-copy" data-code='# Stage 3: PPO against the RM with KL penalty to the SFT reference
+from trl import PPOTrainer, PPOConfig, AutoModelForCausalLMWithValueHead
+
+policy = AutoModelForCausalLMWithValueHead.from_pretrained("./sft-checkpoint")
+ref    = AutoModelForCausalLMWithValueHead.from_pretrained("./sft-checkpoint")  # frozen
+
+ppo = PPOTrainer(
+    config=PPOConfig(learning_rate=1.41e-5, batch_size=64, init_kl_coef=0.05,
+                     target_kl=6.0, adap_kl_ctrl=True),
+    model=policy, ref_model=ref, tokenizer=tok,
+)
+
+for batch in dataloader:
+    responses = ppo.generate(batch["query_ids"], max_new_tokens=128)
+    rewards   = rm(torch.cat([batch["query_ids"], responses], dim=-1)).logits[:, 0]
+    stats     = ppo.step(batch["query_ids"], responses, rewards)
+    # stats includes: mean_kl, clip_frac, value_loss — the three PPO diagnostics'>Copy</button><code><span class="syn-comment"># Stage 3: PPO against the RM with KL penalty to the SFT reference</span>
+<span class="syn-keyword">from</span> trl <span class="syn-keyword">import</span> PPOTrainer, PPOConfig, AutoModelForCausalLMWithValueHead
+
+policy = AutoModelForCausalLMWithValueHead.from_pretrained(<span class="syn-string">"./sft-checkpoint"</span>)
+ref    = AutoModelForCausalLMWithValueHead.from_pretrained(<span class="syn-string">"./sft-checkpoint"</span>)  <span class="syn-comment"># frozen</span>
+
+ppo = PPOTrainer(
+    config=PPOConfig(learning_rate=<span class="syn-number">1.</span>41e-<span class="syn-number">5</span>, batch_size=<span class="syn-number">64</span>, init_kl_coef=<span class="syn-number">0.05</span>,
+                     target_kl=<span class="syn-number">6.0</span>, adap_kl_ctrl=<span class="syn-keyword">True</span>),
+    model=policy, ref_model=ref, tokenizer=tok,
+)
+
+<span class="syn-keyword">for</span> batch <span class="syn-keyword">in</span> dataloader:
+    responses = ppo.generate(batch[<span class="syn-string">"query_ids"</span>], max_new_tokens=<span class="syn-number">128</span>)
+    rewards   = rm(torch.cat([batch[<span class="syn-string">"query_ids"</span>], responses], dim=-<span class="syn-number">1</span>)).logits[:, <span class="syn-number">0</span>]
+    stats     = ppo.step(batch[<span class="syn-string">"query_ids"</span>], responses, rewards)
+    <span class="syn-comment"># stats includes: mean_kl, clip_frac, value_loss — the three PPO diagnostics</span></code></pre><p>3つのことがライブラリによってあなたのために行われます。<code>adap_kl_ctrl=True</code>は適応的βスケジュールを実装します。観測されたKLが<code>target_kl</code>を超えるとβは2倍になり、半分未満ならβは半分になります。参照モデルは慣習的に凍結されます。<code>policy</code>とパラメータを誤って共有してはいけません。そして価値ヘッドはポリシーと同じバックボーン上にあります（<code>AutoModelForCausalLMWithValueHead</code>がスカラーMLPヘッドを付加する）。これがTRLが<code>policy/kl</code>と<code>value/loss</code>を別々に報告する理由です。</p><h2 id="pitfalls" class="">落とし穴</h2><ul><li><strong>過剰最適化／報酬ハッキング。</strong> RMは不完全であり、<span class="math-inline" data-math="inline">\pi_\theta</span> はスコアが高いが悪い敵対的完了を見つける。症状：報酬が無限に上がる一方、人間評価のスコアは頭打ちになるか下がる。修正：早期に停止し、<span class="math-inline" data-math="inline">\beta</span> を上げ、RMの学習データを広げる。</li><li><strong>Length hacking.</strong> ヘルプフルな応答でトレーニングされた RM は、暗黙的に長さを報酬することが多い。ポリシーは応答をパディングすることを学ぶ。緩和策: 長さ正規化された報酬、または長さに敏感な RM による RLAIF。</li><li><strong>RM が小さすぎる。</strong> RM は少なくともポリシーと同じ大きさである必要があります。非常に小さな RM では、ポリシーの出力を忠実に採点できません。</li><li><strong>KL tuning.</strong> βが低すぎるとドリフトと報酬ハッキングが起こる。βが高すぎるとポリシーがほとんど変化しない。標準的な工夫は、ステップあたりの固定KLをターゲットにする <em>adaptive</em> なβである。</li><li><strong>Preference-data noise（選好データのノイズ）</strong>. 人間によるラベルの約30%はノイズや曖昧さを含む。合意フィルタ付きデータで RM（報酬モデル）を訓練するか、BT（Bradley–Terry）で温度を調整して校正する。</li><li><strong>オフポリシーの問題。</strong> PPO のデータは最初のエポック後はわずかにオフポリシーです。Lesson 08 のようにクリップ率を監視します。</li></ul><h2 id="use-it" class=" section-use">It を使う</h2><p>2026 年の RLHF は層状になっています:</p><div class="table-wrap"><table><thead><tr><th>層</th><th>ターゲット</th><th>方法</th></tr></thead><tbody><tr><td>指示追従、有用性、有害性のなさ</td><td>Alignment（アラインメント）</td><td>DPO（Phase 10 · 08）は RLHF-PPO より優先される。</td></tr><tr><td>推論の正しさ(数学、コード)</td><td>機能</td><td>検証報酬による GRPO（Phase 9 · 12）。</td></tr><tr><td>長期的な多段階タスク（Long-horizon multi-step tasks）</td><td>Agentic（エージェント的）</td><td>ステップに対するプロセス報酬モデルを用いた PPO / GRPO。</td></tr><tr><td>安全性 / 拒否挙動</td><td>安全性</td><td>専用の安全性 RM を伴う RLHF-PPO、または Constitutional AI。</td></tr><tr><td>推論時のベストオブN</td><td>速いアラインメント</td><td>デコード時に RM を使う; ポリシー トレーニングは不要。</td></tr><tr><td>報酬蒸留</td><td>推論計算</td><td>凍結されたLMの上に小さな「報酬ヘッド」を訓練する。</td></tr></tbody></table></div><p>RLHF は 2022–2024 年の<em>唯一の</em>手法でした。2026 年の本番アラインメントパイプラインは DPO 優先であり、RM（報酬モデル）に負荷がかかる段階や安全上重要な段階でのみ PPO を用います。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p><code>outputs/skill-rlhf-architect.md</code> として保存する：</p><pre><span class="code-lang">markdown</span><button class="code-copy" data-code="---
+name: rlhf-architect
+description: Design an RLHF / DPO / GRPO alignment pipeline for a language model, including RM, KL, and data strategy.
+version: 1.0.0
+phase: 9
+lesson: 9
+tags: [rl, rlhf, alignment, llm]
+---
+
+Given a base LM, a target behavior (alignment / reasoning / refusal / agent), and a preference or verifier budget, output:
+
+1. Stage. SFT? RM? DPO? GRPO? With justification.
+2. Preference or verifier source. Humans, AI feedback, rule-based, unit-test-pass, or reward distillation.
+3. KL strategy. Fixed β, adaptive β, or DPO (implicit KL).
+4. Diagnostics. Mean KL, reward stability, over-optimization guard (holdout human eval).
+5. Safety gate. Red-team set, refusal rate, safety RM separate from helpfulness RM.
+
+Refuse to ship RLHF-PPO without a KL monitor. Refuse to use an RM smaller than the target policy. Refuse length-only rewards. Flag any pipeline that does not hold back a blind human-eval set as lacking over-optimization protection.">Copy</button><code>---
+name: rlhf-architect
+description: Design an RLHF / DPO / GRPO alignment pipeline <span class="syn-keyword">for</span> a language model, including RM, KL, and data strategy.
+version: <span class="syn-number">1.0</span>.<span class="syn-number">0</span>
+phase: <span class="syn-number">9</span>
+lesson: <span class="syn-number">9</span>
+tags: [rl, rlhf, alignment, llm]
+---
+
+Given a base LM, a target behavior (alignment / reasoning / refusal / agent), and a preference or verifier budget, output:
+
+<span class="syn-number">1</span>. Stage. SFT? RM? DPO? GRPO? With justification.
+<span class="syn-number">2</span>. Preference or verifier source. Humans, AI feedback, rule-based, unit-test-pass, or reward distillation.
+<span class="syn-number">3</span>. KL strategy. Fixed β, adaptive β, or DPO (implicit KL).
+<span class="syn-number">4</span>. Diagnostics. Mean KL, reward stability, over-optimization guard (holdout human eval).
+<span class="syn-number">5</span>. Safety gate. Red-team set, refusal rate, safety RM separate <span class="syn-keyword">from</span> helpfulness RM.
+
+Refuse to ship RLHF-PPO without a KL monitor. Refuse to use an RM smaller than the target policy. Refuse length-only rewards. Flag any pipeline that does not hold back a blind human-eval set as lacking over-optimization protection.</code></pre><h2 id="exercises" class="">演習</h2><ol><li><strong>簡単です。</strong> <code>code/main.py</code> の Bradley-Terry 報酬モデルを、500 個の合成選好ペアで学習します。ホールドアウトした 100 ペアでペアワイズ精度を測定します。90% を超えるはずです。</li><li><strong>中程度。</strong> <span class="math-inline" data-math="inline">\beta \in \lbrace 0.0, 0.1, 1.0 \rbrace</span> でトイの PPO-RLHF ループを実行する。それぞれについて更新ごとの RM スコアと参照への KL をプロットする。どの実行が報酬ハッキングを起こすか。</li><li><strong>難易度: 高.</strong> 同じ選好データに対してDPO（閉形式の選好尤度損失）を実装し、計算量と最終的なRMスコアでRLHF-PPOパイプラインと比較してください。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>RLHF</td><td class="col-says">「アライメント強化学習」</td><td>3段階のSFT＋RM＋PPOパイプライン（Christiano 2017、Ouyang 2022）。</td></tr><tr><td>報酬モデル（RM）</td><td class="col-says">「スコアリングネット」</td><td>学習済みのスカラー関数を Bradley-Terry によるペア比較の選好にフィットさせる。</td></tr><tr><td>ブラッドリー＝テリー</td><td class="col-says">「ペアワイズロジスティック損失」</td><td><span class="math-inline" data-math="inline">P(y_+ \succ y_-) = \sigma(R(y_+) - R(y_-))</span>; 標準的な RM の目的関数。</td></tr><tr><td>KLペナルティ</td><td class="col-says">「参照の近くに留まる」</td><td><span class="math-inline" data-math="inline">\beta \cdot \mathrm{KL}(\pi_\theta \Vert \pi_{\text{ref}})</span> を報酬に含める；報酬ハッキングへの対抗的正則化。</td></tr><tr><td>報酬ハッキング</td><td class="col-says">「Goodhartの法則」</td><td>ポリシーはRMの欠陥を悪用する。症状：報酬は上がるが、人間の評価は横ばい。</td></tr><tr><td>RLAIF</td><td class="col-says">"AI によるラベル付けの選好"</td><td>ラベルが人間ではなく別の LM から得られる RLHF。</td></tr><tr><td>PRM</td><td class="col-says">「プロセス報酬モデル」</td><td>部分的な推論ステップをスコア化する。推論パイプラインで使われる。</td></tr><tr><td>憲法AI（Constitutional AI）</td><td class="col-says">「Anthropicの手法」</td><td>明確なルールに導かれたAI生成の選好。</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/1706.03741" target="_blank" rel="noopener">Christiano et al. (2017). Deep Reinforcement Learning from Human Preferences</a> — RLHF（人間の選好からの深層強化学習）を始めた論文。</li><li><a href="https://arxiv.org/abs/2203.02155" target="_blank" rel="noopener">Ouyang et al. (2022). InstructGPT — Training language models to follow instructions with human feedback</a> — ChatGPTの裏側のレシピ。</li><li><a href="https://arxiv.org/abs/2009.01325" target="_blank" rel="noopener">Stiennon et al. (2020). Learning to summarize with human feedback</a> — 要約に対するより早いRLHF。</li><li><a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">Rafailov et al. (2023). Direct Preference Optimization</a> — DPO。2026年のRLHF後のデフォルト。</li><li><a href="https://arxiv.org/abs/2212.08073" target="_blank" rel="noopener">Bai et al. (2022). Constitutional AI: Harmlessness from AI Feedback</a> — RLAIFと自己批判ループ。</li><li><a href="https://arxiv.org/abs/2204.05862" target="_blank" rel="noopener">Anthropic RLHF paper (Bai et al. 2022). Training a Helpful and Harmless Assistant</a> — HHの論文。</li><li><a href="https://huggingface.co/docs/trl" target="_blank" rel="noopener">Hugging Face TRL library</a> — 本番向けの <code>RewardTrainer</code> と <code>PPOTrainer</code>。適応 KL と value head の詳細はトレーナーのソースを読むこと。</li><li><a href="https://huggingface.co/blog/rlhf" target="_blank" rel="noopener">Hugging Face — Illustrating Reinforcement Learning from Human Feedback</a> by Lambert, Castricato, von Werra, Havrilla — 3 段階パイプラインの標準的な解説で、図付き。</li><li><a href="https://github.com/huggingface/trl" target="_blank" rel="noopener">von Werra ら (2020). TRL: Transformer Reinforcement Learning</a> — ライブラリ。<code>examples/</code> には Llama、Mistral、Qwen 向けのエンドツーエンドの RLHF スクリプトがあります。</li><li><a href="http://incompleteideas.net/book/RLbook2020.pdf" target="_blank" rel="noopener">Sutton &amp; Barto (2018). Ch. 17.4 — Designing Reward Signals</a> — 報酬仮説の視点。報酬ハッキングを考えるうえでの必須の前提。</li></ul><section class="lesson-diagrams"><h2 class="lesson-diagrams-head"><span>図</span><span class="lesson-diagrams-count">1 figure</span></h2><div class="lesson-diagrams-body"><figure><img src="../../../assets/img/static/phases/09-reinforcement-learning/09-reward-modeling-rlhf/assets/rlhf.svg" alt="rlhf diagram" loading="lazy"><figcaption>rlhf</figcaption></figure></div></section>
+
+</article>
+
+<!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/09-reinforcement-learning/08-ppo/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">近傍方策最適化(PPO)</div></a><a class="pg-next" href="../../../phases/09-reinforcement-learning/10-multi-agent-rl/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">マルチエージェントRL</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

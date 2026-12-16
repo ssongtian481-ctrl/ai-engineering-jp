@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>なぜマルチエージェントなのか？｜フェーズ16 マルチエージェントとスウォーム｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/16-multi-agent-and-swarms/01-why-multi-agent/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="なぜマルチエージェントなのか？｜フェーズ16 マルチエージェントとスウォーム｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/16-multi-agent-and-swarms/01-why-multi-agent/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="なぜマルチエージェントなのか？｜フェーズ16 マルチエージェントとスウォーム｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ16 マルチエージェントとスウォーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/16-multi-agent-and-swarms/"}, {"@type": "ListItem", "position": 3, "name": "なぜマルチエージェントなのか？", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/16-multi-agent-and-swarms/01-why-multi-agent/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "なぜマルチエージェントなのか？", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/16-multi-agent-and-swarms/01-why-multi-agent/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item active" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><div class="nav-lessons"><a class="active" href="../../../phases/16-multi-agent-and-swarms/01-why-multi-agent/index.html">01 なぜマルチエージェントなのか？</a><a href="../../../phases/16-multi-agent-and-swarms/02-fipa-acl-heritage/index.html">02 FIPA-ACLとSpeech Actsの遺産</a><a href="../../../phases/16-multi-agent-and-swarms/03-communication-protocols/index.html">03 Communication Protocols</a><a href="../../../phases/16-multi-agent-and-swarms/04-primitive-model/index.html">04 マルチエージェントプリミティブモデル</a><a href="../../../phases/16-multi-agent-and-swarms/05-supervisor-orchestrator-pattern/index.html">05 監督者 / オーケストレーター・ワーカー パターン</a><a href="../../../phases/16-multi-agent-and-swarms/06-hierarchical-architecture/index.html">06 階層型アーキテクチャとその失敗モード</a><a href="../../../phases/16-multi-agent-and-swarms/07-society-of-mind-debate/index.html">07 Mind の社会とマルチエージェント討論</a><a href="../../../phases/16-multi-agent-and-swarms/08-role-specialization/index.html">08 役割の特化 — プランナー、クリティカル、実行者、検証者</a><a href="../../../phases/16-multi-agent-and-swarms/09-parallel-swarm-networks/index.html">09 並列 / スウォーム / ネットワーク型アーキテクチャ</a><a href="../../../phases/16-multi-agent-and-swarms/10-group-chat-speaker-selection/index.html">10 グループチャットと話者選択（Group Chat and Speaker Selection）</a><a href="../../../phases/16-multi-agent-and-swarms/11-handoffs-and-routines/index.html">11 ハンドオフとルーチン — ステートレスなオーケストレーション</a><a href="../../../phases/16-multi-agent-and-swarms/12-a2a-protocol/index.html">12 A2A — エージェント間プロトコル</a><a href="../../../phases/16-multi-agent-and-swarms/13-shared-memory-blackboard/index.html">13 共有メモリとブラックボードパターン</a><a href="../../../phases/16-multi-agent-and-swarms/14-consensus-and-bft/index.html">14 エージェントのコンセンサスとビザンチン障害耐性</a><a href="../../../phases/16-multi-agent-and-swarms/15-voting-debate-topology/index.html">15 投票、Self-Consistency、Debate Topology（投票、自己一貫性、討論トポロジー）</a><a href="../../../phases/16-multi-agent-and-swarms/16-negotiation-bargaining/index.html">16 交渉と入札</a><a href="../../../phases/16-multi-agent-and-swarms/17-generative-agents-simulation/index.html">17 生成エージェントと創発的シミュレーション</a><a href="../../../phases/16-multi-agent-and-swarms/18-theory-of-mind-coordination/index.html">18 心の理論と創発的協調</a><a href="../../../phases/16-multi-agent-and-swarms/19-swarm-optimization-pso-aco/index.html">19 LLM向けのスウォーム最適化（PSO、ACO）</a><a href="../../../phases/16-multi-agent-and-swarms/20-marl-maddpg-qmix-mappo/index.html">20 MARL — MADDPG、QMIX、MAPPO</a><a href="../../../phases/16-multi-agent-and-swarms/21-agent-economies/index.html">21 エージェント経済、トークンインセンティブ、レピュテーション</a><a href="../../../phases/16-multi-agent-and-swarms/22-production-scaling-queues-checkpoints/index.html">22 生産スケーリング — キュー、チェックポイント、耐久性</a><a href="../../../phases/16-multi-agent-and-swarms/23-failure-modes-mast-groupthink/index.html">23 失敗モード — MAST、集団思考、単一文化、カスケーディングエラー</a><a href="../../../phases/16-multi-agent-and-swarms/24-evaluation-coordination-benchmarks/index.html">24 評価と調整のベンチマーク</a><a href="../../../phases/16-multi-agent-and-swarms/25-case-studies-2026-sota/index.html">25 ケーススタディと2026年の最先端</a></div><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/16-multi-agent-and-swarms/index.html">16 マルチエージェントとスウォーム</a><span>/</span><span>なぜマルチエージェントなのか？</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">なぜマルチエージェントなのか？</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>学ぶ</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約60分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>TypeScript</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 14 (Agent Engineering)</span></div>
+</header>
+<article class="content">
+<div class="motto">1つのエージェントが壁にぶつかる。賢い動きは、より大きなエージェントではなく、エージェントを増やすことです。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>単一エージェントの上限（コンテキスト溢れ、専門知識の不一致、逐次ボトルネック）を特定し、複数のエージェントに分割するのが適切なタイミングを説明する</li><li>オーケストレーションパターン（パイプライン、並列ファンアウト、スーパーバイザー、階層型）を比較し、与えられたタスク構造に適切なものを選ぶ</li><li>明確な役割境界、共有状態、通信契約を備えたマルチエージェントシステムを設計する</li><li>マルチエージェントの複雑さ（レイテンシ、コスト、デバッグの難しさ）とシングルエージェントの単純さのトレードオフを分析する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">Phase 14 で単一のエージェントを構築しました。機能します。ファイルを読み、コマンドを実行し、API を呼び出し、結果について推論できます。次に、実際のコードベースを指します：200のファイル、3つの言語、インフラに依存するテスト、コードを書く前に外部 API を調査する要件。</p><p>エージェントは詰まります。LLM が愚かなからではなく、タスクが1つのエージェントループでは扱えないからです。コンテキストウィンドウはファイル内容で埋まります。エージェントは40回前のツール呼び出しで何を読んだか忘れます。研究者でありコーダーでありレビュアーでもあるふりを同時にして、3つとも下手にやります。</p><p>これがシングルエージェントの上限です。タスクが次を要求するたびに、これに当たります：</p><ul><li><strong>1つのウィンドウに収まる以上のコンテキスト</strong> - 50ファイルを読むと200kトークンを超えます</li><li><strong>段階ごとに異なる専門知識</strong> - 研究にはコード生成とは異なるプロンプトが必要</li><li><strong>並行して起こりうる作業</strong> - なぜ3つのファイルを順に読むのか、同時に読めるのに。</li></ul><h2 id="the-concept" class="">概念</h2><h3 id="the-single-agent-ceiling">単一エージェントの限界</h3><p>単一のエージェントは、1つのループ、1つのコンテキストウィンドウ、1つのシステムプロンプトである。図にすると：</p><pre><button class="code-copy" data-code="┌─────────────────────────────────────────┐
+│            SINGLE AGENT                 │
+│                                         │
+│  ┌───────────────────────────────────┐  │
+│  │         Context Window            │  │
+│  │                                   │  │
+│  │  research notes                   │  │
+│  │  + code files                     │  │
+│  │  + test output                    │  │
+│  │  + review feedback                │  │
+│  │  + API docs                       │  │
+│  │  + ...                            │  │
+│  │                                   │  │
+│  │  ██████████████████████ FULL ███  │  │
+│  └───────────────────────────────────┘  │
+│                                         │
+│  One system prompt tries to cover       │
+│  research + coding + review + testing   │
+│                                         │
+│  Result: mediocre at everything         │
+└─────────────────────────────────────────┘">Copy</button><code>┌─────────────────────────────────────────┐
+│            SINGLE AGENT                 │
+│                                         │
+│  ┌───────────────────────────────────┐  │
+│  │         Context Window            │  │
+│  │                                   │  │
+│  │  research notes                   │  │
+│  │  + code files                     │  │
+│  │  + test output                    │  │
+│  │  + review feedback                │  │
+│  │  + API docs                       │  │
+│  │  + ...                            │  │
+│  │                                   │  │
+│  │  ██████████████████████ FULL ███  │  │
+│  └───────────────────────────────────┘  │
+│                                         │
+│  One system prompt tries to cover       │
+│  research + coding + review + testing   │
+│                                         │
+│  Result: mediocre at everything         │
+└─────────────────────────────────────────┘</code></pre><p>3つのものが壊れます：</p><ol><li><strong>コンテキストの飽和</strong> - ツール結果が積み上がる。30 ターン目までに、エージェントはファイル内容、コマンド出力、以前の推論の 150k トークンを消費している。5 ターンの重要な詳細が失われる。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>役割の混同</strong> — 「あなたは研究者、コーダー、レビュアー、テスターです」というシステムプロンプトは、半分だけ研究し、半分だけコーディングし、レビューを終えることが決してないエージェントを生む。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>逐次ボトルネック</strong> - エージェントがファイルA、次にファイルB、次にファイルCを読みます。3つの逐次的なLLM呼び出し。3つの逐次的なツール実行。並列性なし。</li></ol><h3 id="the-multi-agent-solution">マルチエージェントソリューション</h3><p>作業を分割する。各エージェントに 1 つのジョブ、1 つのコンテキストウィンドウ、そのジョブに合わせて調整した 1 つのシステムプロンプトを与える：</p><pre><button class="code-copy" data-code='┌──────────────────────────────────────────────────────────┐
+│                    ORCHESTRATOR                          │
+│                                                          │
+│  "Build a REST API for user management"                  │
+│                                                          │
+│         ┌──────────┬──────────┬──────────┐               │
+│         │          │          │          │               │
+│         ▼          ▼          ▼          ▼               │
+│   ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐  │
+│   │RESEARCHER│ │  CODER   │ │ REVIEWER │ │  TESTER  │  │
+│   │          │ │          │ │          │ │          │  │
+│   │ Reads    │ │ Writes   │ │ Checks   │ │ Runs     │  │
+│   │ docs,    │ │ code     │ │ code     │ │ tests,   │  │
+│   │ finds    │ │ based on │ │ quality, │ │ reports  │  │
+│   │ patterns │ │ research │ │ finds    │ │ results  │  │
+│   │          │ │ + spec   │ │ bugs     │ │          │  │
+│   └─────┬────┘ └────┬─────┘ └────┬─────┘ └────┬─────┘  │
+│         │           │            │             │         │
+│         └───────────┴────────────┴─────────────┘         │
+│                          │                               │
+│                     Merge results                        │
+└──────────────────────────────────────────────────────────┘'>Copy</button><code>┌──────────────────────────────────────────────────────────┐
+│                    ORCHESTRATOR                          │
+│                                                          │
+│  <span class="syn-string">"Build a REST API for user management"</span>                  │
+│                                                          │
+│         ┌──────────┬──────────┬──────────┐               │
+│         │          │          │          │               │
+│         ▼          ▼          ▼          ▼               │
+│   ┌──────────┐ ┌──────────┐ ┌──────────┐ ┌──────────┐  │
+│   │RESEARCHER│ │  CODER   │ │ REVIEWER │ │  TESTER  │  │
+│   │          │ │          │ │          │ │          │  │
+│   │ Reads    │ │ Writes   │ │ Checks   │ │ Runs     │  │
+│   │ docs,    │ │ code     │ │ code     │ │ tests,   │  │
+│   │ finds    │ │ based on │ │ quality, │ │ reports  │  │
+│   │ patterns │ │ research │ │ finds    │ │ results  │  │
+│   │          │ │ + spec   │ │ bugs     │ │          │  │
+│   └─────┬────┘ └────┬─────┘ └────┬─────┘ └────┬─────┘  │
+│         │           │            │             │         │
+│         └───────────┴────────────┴─────────────┘         │
+│                          │                               │
+│                     Merge results                        │
+└──────────────────────────────────────────────────────────┘</code></pre><p>各エージェントには：</p><ul><li>焦点を絞ったシステムプロンプト（「あなたはコードレビュアーです。あなたの唯一の仕事はバグを見つけることです。」）</li><li>それ自体のコンテキストウィンドウ（他のエージェントの作業で汚染されない）</li><li>明確な入出力契約（研究ノートを受け取り、コードを出力する）</li></ul><h3 id="real-systems-that-do-this">これを実際に行う本物のシステム</h3><p><strong>Claude Code のサブエージェント</strong> - Claude Code が <code>Task</code> でサブエージェントをスポーンすると、スコープ付きタスクを持つ子エージェントを作成する。親は自分のコンテキストをきれいに保つ。子はフォーカスされた作業を行い、サマリーを返す。</p><p><strong>Devin</strong> - プランナーエージェント、コーダーエージェント、ブラウザーエージェントを実行する。プランナーは作業をステップに分割する。コーダーはコードを書く。ブラウザーはドキュメントを調査する。それぞれ別のコンテキストを持つ。</p><p><strong>マルチエージェントのコーディングチーム（SWE-bench）</strong> - SWE-benchで最高性能のシステムは、コードベースを読むリサーチャー、修正を設計するプランナー、それを実装するコーダーを使用します。単一エージェントシステムはより低いスコアになります。</p><p><strong>ChatGPT Deep Research</strong> - 複数の検索エージェントを並列に起動し、それぞれが異なる角度を探索してから結果を統合する。</p><h3 id="the-spectrum">スペクトル</h3><p>マルチエージェントは二元的ではありません。スペクトルです:</p><pre><button class="code-copy" data-code="SIMPLE ──────────────────────────────────────────── COMPLEX
+
+ Single        Sub-         Pipeline      Team         Swarm
+ Agent         agents
+
+ ┌───┐       ┌───┐        ┌───┐───┐    ┌───┐───┐    ┌─┐┌─┐┌─┐
+ │ A │       │ A │        │ A │ B │    │ A │ B │    │ ││ ││ │
+ └───┘       └─┬─┘        └───┘─┬─┘    └─┬─┘─┬─┘    └┬┘└┬┘└┬┘
+               │                │        │   │       ┌┴──┴──┴┐
+             ┌─┴─┐          ┌───┘───┐    │   │       │shared │
+             │ a │          │ C │ D │  ┌─┴───┴─┐    │ state │
+             └───┘          └───┘───┘  │  msg   │    └───────┘
+                                       │  bus   │
+ 1 loop      Parent +      Stage by    │       │    N peers,
+ 1 context   child tasks   stage       └───────┘    emergent
+                                       Explicit      behavior
+                                       roles">Copy</button><code>SIMPLE ──────────────────────────────────────────── COMPLEX
+
+ Single        Sub-         Pipeline      Team         Swarm
+ Agent         agents
+
+ ┌───┐       ┌───┐        ┌───┐───┐    ┌───┐───┐    ┌─┐┌─┐┌─┐
+ │ A │       │ A │        │ A │ B │    │ A │ B │    │ ││ ││ │
+ └───┘       └─┬─┘        └───┘─┬─┘    └─┬─┘─┬─┘    └┬┘└┬┘└┬┘
+               │                │        │   │       ┌┴──┴──┴┐
+             ┌─┴─┐          ┌───┘───┐    │   │       │shared │
+             │ a │          │ C │ D │  ┌─┴───┴─┐    │ state │
+             └───┘          └───┘───┘  │  msg   │    └───────┘
+                                       │  bus   │
+ <span class="syn-number">1</span> loop      Parent +      Stage by    │       │    N peers,
+ <span class="syn-number">1</span> context   child tasks   stage       └───────┘    emergent
+                                       Explicit      behavior
+                                       roles</code></pre><p><strong>単一エージェント</strong> - 1 つのループ、1 つのプロンプト。単純なタスクに適しています。</p><p><strong>サブエージェント</strong> - 親が focused サブタスクのために子を生成する。親が計画を維持する。子が報告する。これは Claude Code が行うことだ。</p><p><strong>パイプライン</strong> — エージェントが順に実行される。エージェントAの出力がエージェントBの入力になる。段階的ワークフローに適する：research -&gt; code -&gt; review -&gt; test。</p><p><strong>チーム</strong> - エージェントが共有メッセージ バスで並行に実行されます。それぞれに役割があります。オーケストレーターが調整します。異なるスキルを同時に必要とする場合に適しています。</p><p><strong>Swarm</strong> - 共有状態を持つ多数の同一またはほぼ同一のエージェント。固定のオーケストレータはない。エージェントはキューから仕事を拾う。高スループットの並列タスクに良い。</p><h3 id="the-four-multi-agent-patterns">4つのマルチエージェントパターン</h3><h4 id="pattern-1-pipeline">パターン1：パイプライン</h4><pre><button class="code-copy" data-code="Input ──▶ Agent A ──▶ Agent B ──▶ Agent C ──▶ Output
+          (research)  (code)      (review)">Copy</button><code>Input ──▶ Agent A ──▶ Agent B ──▶ Agent C ──▶ Output
+          (research)  (code)      (review)</code></pre><p>各エージェントはデータを変換して前方に渡す。推論は簡単。1 段階の失敗が残りをブロックする。</p><h4 id="pattern-2-fan-out-fan-in">パターン2：ファンアウト／ファンイン</h4><pre><button class="code-copy" data-code="                ┌──▶ Agent A ──┐
+                │              │
+Input ──▶ Split ├──▶ Agent B ──├──▶ Merge ──▶ Output
+                │              │
+                └──▶ Agent C ──┘">Copy</button><code>                ┌──▶ Agent A ──┐
+                │              │
+Input ──▶ Split ├──▶ Agent B ──├──▶ Merge ──▶ Output
+                │              │
+                └──▶ Agent C ──┘</code></pre><p>並列エージェント間で作業を分割し、その後結果をマージする。独立したサブタスクに分解できるタスクに適している。</p><h4 id="pattern-3-orchestrator-worker">パターン3：オーケストレーター・ワーカー</h4><pre><button class="code-copy" data-code="                    ┌──────────┐
+                    │  Orch.   │
+                    └──┬───┬───┘
+                  task │   │ task
+                 ┌─────┘   └─────┐
+                 ▼               ▼
+           ┌──────────┐   ┌──────────┐
+           │ Worker A │   │ Worker B │
+           └──────────┘   └──────────┘">Copy</button><code>                    ┌──────────┐
+                    │  Orch.   │
+                    └──┬───┬───┘
+                  task │   │ task
+                 ┌─────┘   └─────┐
+                 ▼               ▼
+           ┌──────────┐   ┌──────────┐
+           │ Worker A │   │ Worker B │
+           └──────────┘   └──────────┘</code></pre><p>スマートなオーケストレーターは何をするかを決め、ワーカーに委任し、結果を統合します。オーケストレーター自体が、ワーカーを起動するツールを持つエージェントです。</p><h4 id="pattern-4-peer-swarm">パターン4：ピア・スウォーム</h4><pre><button class="code-copy" data-code="         ┌───┐ ◄──── msg ────▶ ┌───┐
+         │ A │                  │ B │
+         └─┬─┘                  └─┬─┘
+           │                      │
+      msg  │    ┌───────────┐     │ msg
+           └───▶│  Shared   │◄────┘
+                │  State    │
+           ┌───▶│  / Queue  │◄────┐
+           │    └───────────┘     │
+      msg  │                      │ msg
+         ┌─┴─┐                  ┌─┴─┐
+         │ C │ ◄──── msg ────▶ │ D │
+         └───┘                  └───┘">Copy</button><code>         ┌───┐ ◄──── msg ────▶ ┌───┐
+         │ A │                  │ B │
+         └─┬─┘                  └─┬─┘
+           │                      │
+      msg  │    ┌───────────┐     │ msg
+           └───▶│  Shared   │◄────┘
+                │  State    │
+           ┌───▶│  / Queue  │◄────┐
+           │    └───────────┘     │
+      msg  │                      │ msg
+         ┌─┴─┐                  ┌─┴─┐
+         │ C │ ◄──── msg ────▶ │ D │
+         └───┘                  └───┘</code></pre><p>中心的なオーケストレーターなし。エージェントはピアツーピアで通信する。決定は相互作用から創発する。デバッグはより難しいが、多くのエージェントにスケールする。</p><h3 id="when-not-to-use-multi-agent">マルチエージェントを使うべきでないとき</h3><p>マルチエージェントは複雑さを増します。エージェント間のメッセージはすべて潜在的な障害点です。デバッグは「1つの会話を読む」から「5つのエージェントにまたがるメッセージをトレースする」へ変わります。</p><p><strong>単一エージェントのままにすべき場合:</strong></p><ul><li>タスクは1つのコンテキストウィンドウに収まります（作業データは約100kトークン未満）</li><li>ステージごとに異なるシステムプロンプトは必要ありません</li><li>逐次実行は十分に高速である</li><li>タスクは十分に単純で、分割すると価値よりもオーバーヘッドが増えます</li></ul><p><strong>計算コスト:</strong></p><ul><li>すべてのエージェント境界は損失のある圧縮ステップです。エージェントAのフルコンテキストは、エージェントBへのメッセージに要約されます</li><li>協調のロジック（誰が、いつ、どの順で何をするか）は、それ自体がバグの源です</li><li>レイテンシの増加：N個のエージェントは最低でもN回の逐次LLM呼び出しを意味し、相互にやり取りが必要な場合はさらに増える</li><li>コストは掛け算になります: 各エージェントが独立にトークンを消費します</li></ul><p>経験則：タスクが20未満のツール呼び出しで済み、100kトークンに収まるなら、単一エージェントのままにする。</p><div class="lesson-figure" data-figure="swarm-messages"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">swarm-messages</span><span class="figure-note">静的ビルドではインタラクティブな図は省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-the-overloaded-single-agent">ステップ 1: 過負荷の単一エージェント（The Overloaded Single Agent）</h3><p>すべてを1つのエージェントでやろうとしています。巨大なシステムプロンプトが1つあり、研究、コード、レビューを保持するコンテキストウィンドウが1つあります:</p><pre><span class="code-lang">typescript</span><button class="code-copy" data-code='type AgentResult = {
+  content: string;
+  tokensUsed: number;
+  toolCalls: number;
+};
+
+async function singleAgentApproach(task: string): Promise&lt;AgentResult&gt; {
+  const systemPrompt = `You are a full-stack developer. You must:
+1. Research the requirements
+2. Write the code
+3. Review the code for bugs
+4. Write tests
+Do ALL of these in a single conversation.`;
+
+  const contextWindow: string[] = [];
+  let totalTokens = 0;
+  let totalToolCalls = 0;
+
+  const research = await fakeLLMCall(systemPrompt, `Research: ${task}`);
+  contextWindow.push(research.output);
+  totalTokens += research.tokens;
+  totalToolCalls += research.calls;
+
+  const code = await fakeLLMCall(
+    systemPrompt,
+    `Given this research:\n${contextWindow.join("\n")}\n\nNow write code for: ${task}`
+  );
+  contextWindow.push(code.output);
+  totalTokens += code.tokens;
+  totalToolCalls += code.calls;
+
+  const review = await fakeLLMCall(
+    systemPrompt,
+    `Given all previous context:\n${contextWindow.join("\n")}\n\nReview the code.`
+  );
+  contextWindow.push(review.output);
+  totalTokens += review.tokens;
+  totalToolCalls += review.calls;
+
+  return {
+    content: contextWindow.join("\n---\n"),
+    tokensUsed: totalTokens,
+    toolCalls: totalToolCalls,
+  };
+}'>Copy</button><code>type AgentResult = {
+  content: string;
+  tokensUsed: number;
+  toolCalls: number;
+};
+
+<span class="syn-keyword">async</span> <span class="syn-keyword">function</span> singleAgentApproach(task: string): Promise&lt;AgentResult&gt; {
+  <span class="syn-keyword">const</span> systemPrompt = `You are a full-stack developer. You must:
+<span class="syn-number">1</span>. Research the requirements
+<span class="syn-number">2</span>. Write the code
+<span class="syn-number">3</span>. Review the code <span class="syn-keyword">for</span> bugs
+<span class="syn-number">4</span>. Write tests
+Do ALL of these in a single conversation.`;
+
+  <span class="syn-keyword">const</span> contextWindow: string[] = [];
+  <span class="syn-keyword">let</span> totalTokens = <span class="syn-number">0</span>;
+  <span class="syn-keyword">let</span> totalToolCalls = <span class="syn-number">0</span>;
+
+  <span class="syn-keyword">const</span> research = <span class="syn-keyword">await</span> fakeLLMCall(systemPrompt, `Research: ${task}`);
+  contextWindow.push(research.output);
+  totalTokens += research.tokens;
+  totalToolCalls += research.calls;
+
+  <span class="syn-keyword">const</span> code = <span class="syn-keyword">await</span> fakeLLMCall(
+    systemPrompt,
+    `Given <span class="syn-keyword">this</span> research:\n${contextWindow.join(<span class="syn-string">"\n"</span>)}\n\nNow write code <span class="syn-keyword">for</span>: ${task}`
+  );
+  contextWindow.push(code.output);
+  totalTokens += code.tokens;
+  totalToolCalls += code.calls;
+
+  <span class="syn-keyword">const</span> review = <span class="syn-keyword">await</span> fakeLLMCall(
+    systemPrompt,
+    `Given all previous context:\n${contextWindow.join(<span class="syn-string">"\n"</span>)}\n\nReview the code.`
+  );
+  contextWindow.push(review.output);
+  totalTokens += review.tokens;
+  totalToolCalls += review.calls;
+
+  <span class="syn-keyword">return</span> {
+    content: contextWindow.join(<span class="syn-string">"\n---\n"</span>),
+    tokensUsed: totalTokens,
+    toolCalls: totalToolCalls,
+  };
+}</code></pre><p>このアプローチの問題点：</p><ul><li>コンテキストウィンドウは各ステージで広がります。レビューの時点では、研究ノートとコードと過去の推論を含んでいます。</li><li>システムプロンプトは汎用的です。各段階に合わせて調整することはできません。</li><li>Nothing runs in parallel.</li></ul><h3 id="step-2-specialist-agents">ステップ2: スペシャリストエージェント</h3><p>次にそれを分割します。各エージェントには1つのジョブが割り当てられます：</p><pre><span class="code-lang">typescript</span><button class="code-copy" data-code='type SpecialistAgent = {
+  name: string;
+  systemPrompt: string;
+  run: (input: string) =&gt; Promise&lt;AgentResult&gt;;
+};
+
+function createSpecialist(name: string, systemPrompt: string): SpecialistAgent {
+  return {
+    name,
+    systemPrompt,
+    run: async (input: string) =&gt; {
+      const result = await fakeLLMCall(systemPrompt, input);
+      return {
+        content: result.output,
+        tokensUsed: result.tokens,
+        toolCalls: result.calls,
+      };
+    },
+  };
+}
+
+const researcher = createSpecialist(
+  "researcher",
+  "You are a technical researcher. Read documentation, find patterns, and summarize findings. Output only the facts needed for implementation."
+);
+
+const coder = createSpecialist(
+  "coder",
+  "You are a senior TypeScript developer. Given requirements and research notes, write clean, tested code. Nothing else."
+);
+
+const reviewer = createSpecialist(
+  "reviewer",
+  "You are a code reviewer. Find bugs, security issues, and logic errors. Be specific. Cite line numbers."
+);'>Copy</button><code>type SpecialistAgent = {
+  name: string;
+  systemPrompt: string;
+  run: (input: string) =&gt; Promise&lt;AgentResult&gt;;
+};
+
+<span class="syn-keyword">function</span> createSpecialist(name: string, systemPrompt: string): SpecialistAgent {
+  <span class="syn-keyword">return</span> {
+    name,
+    systemPrompt,
+    run: <span class="syn-keyword">async</span> (input: string) =&gt; {
+      <span class="syn-keyword">const</span> result = <span class="syn-keyword">await</span> fakeLLMCall(systemPrompt, input);
+      <span class="syn-keyword">return</span> {
+        content: result.output,
+        tokensUsed: result.tokens,
+        toolCalls: result.calls,
+      };
+    },
+  };
+}
+
+<span class="syn-keyword">const</span> researcher = createSpecialist(
+  <span class="syn-string">"researcher"</span>,
+  <span class="syn-string">"You are a technical researcher. Read documentation, find patterns, and summarize findings. Output only the facts needed for implementation."</span>
+);
+
+<span class="syn-keyword">const</span> coder = createSpecialist(
+  <span class="syn-string">"coder"</span>,
+  <span class="syn-string">"You are a senior TypeScript developer. Given requirements and research notes, write clean, tested code. Nothing else."</span>
+);
+
+<span class="syn-keyword">const</span> reviewer = createSpecialist(
+  <span class="syn-string">"reviewer"</span>,
+  <span class="syn-string">"You are a code reviewer. Find bugs, security issues, and logic errors. Be specific. Cite line numbers."</span>
+);</code></pre><p>各スペシャリストには焦点を絞ったプロンプトがある。それぞれは、必要な入力だけを持つクリーンなコンテキストウィンドウを得る。</p><h3 id="step-3-coordinate-through-messages">ステップ3：メッセージを通じて調整する</h3><p>明示的なメッセージパッシングでスペシャリストを一緒に配線します:</p><pre><span class="code-lang">typescript</span><button class="code-copy" data-code='type AgentMessage = {
+  from: string;
+  to: string;
+  content: string;
+  timestamp: number;
+};
+
+async function multiAgentApproach(task: string): Promise&lt;AgentResult&gt; {
+  const messages: AgentMessage[] = [];
+  let totalTokens = 0;
+  let totalToolCalls = 0;
+
+  const researchResult = await researcher.run(task);
+  messages.push({
+    from: "researcher",
+    to: "coder",
+    content: researchResult.content,
+    timestamp: Date.now(),
+  });
+  totalTokens += researchResult.tokensUsed;
+  totalToolCalls += researchResult.toolCalls;
+
+  const coderInput = messages
+    .filter((m) =&gt; m.to === "coder")
+    .map((m) =&gt; `[From ${m.from}]: ${m.content}`)
+    .join("\n");
+
+  const codeResult = await coder.run(coderInput);
+  messages.push({
+    from: "coder",
+    to: "reviewer",
+    content: codeResult.content,
+    timestamp: Date.now(),
+  });
+  totalTokens += codeResult.tokensUsed;
+  totalToolCalls += codeResult.toolCalls;
+
+  const reviewerInput = messages
+    .filter((m) =&gt; m.to === "reviewer")
+    .map((m) =&gt; `[From ${m.from}]: ${m.content}`)
+    .join("\n");
+
+  const reviewResult = await reviewer.run(reviewerInput);
+  messages.push({
+    from: "reviewer",
+    to: "orchestrator",
+    content: reviewResult.content,
+    timestamp: Date.now(),
+  });
+  totalTokens += reviewResult.tokensUsed;
+  totalToolCalls += reviewResult.toolCalls;
+
+  return {
+    content: messages.map((m) =&gt; `[${m.from} -&gt; ${m.to}]: ${m.content}`).join("\n\n"),
+    tokensUsed: totalTokens,
+    toolCalls: totalToolCalls,
+  };
+}'>Copy</button><code>type AgentMessage = {
+  <span class="syn-keyword">from</span>: string;
+  to: string;
+  content: string;
+  timestamp: number;
+};
+
+<span class="syn-keyword">async</span> <span class="syn-keyword">function</span> multiAgentApproach(task: string): Promise&lt;AgentResult&gt; {
+  <span class="syn-keyword">const</span> messages: AgentMessage[] = [];
+  <span class="syn-keyword">let</span> totalTokens = <span class="syn-number">0</span>;
+  <span class="syn-keyword">let</span> totalToolCalls = <span class="syn-number">0</span>;
+
+  <span class="syn-keyword">const</span> researchResult = <span class="syn-keyword">await</span> researcher.run(task);
+  messages.push({
+    <span class="syn-keyword">from</span>: <span class="syn-string">"researcher"</span>,
+    to: <span class="syn-string">"coder"</span>,
+    content: researchResult.content,
+    timestamp: Date.now(),
+  });
+  totalTokens += researchResult.tokensUsed;
+  totalToolCalls += researchResult.toolCalls;
+
+  <span class="syn-keyword">const</span> coderInput = messages
+    .filter((m) =&gt; m.to === <span class="syn-string">"coder"</span>)
+    .map((m) =&gt; `[From ${m.<span class="syn-keyword">from</span>}]: ${m.content}`)
+    .join(<span class="syn-string">"\n"</span>);
+
+  <span class="syn-keyword">const</span> codeResult = <span class="syn-keyword">await</span> coder.run(coderInput);
+  messages.push({
+    <span class="syn-keyword">from</span>: <span class="syn-string">"coder"</span>,
+    to: <span class="syn-string">"reviewer"</span>,
+    content: codeResult.content,
+    timestamp: Date.now(),
+  });
+  totalTokens += codeResult.tokensUsed;
+  totalToolCalls += codeResult.toolCalls;
+
+  <span class="syn-keyword">const</span> reviewerInput = messages
+    .filter((m) =&gt; m.to === <span class="syn-string">"reviewer"</span>)
+    .map((m) =&gt; `[From ${m.<span class="syn-keyword">from</span>}]: ${m.content}`)
+    .join(<span class="syn-string">"\n"</span>);
+
+  <span class="syn-keyword">const</span> reviewResult = <span class="syn-keyword">await</span> reviewer.run(reviewerInput);
+  messages.push({
+    <span class="syn-keyword">from</span>: <span class="syn-string">"reviewer"</span>,
+    to: <span class="syn-string">"orchestrator"</span>,
+    content: reviewResult.content,
+    timestamp: Date.now(),
+  });
+  totalTokens += reviewResult.tokensUsed;
+  totalToolCalls += reviewResult.toolCalls;
+
+  <span class="syn-keyword">return</span> {
+    content: messages.map((m) =&gt; `[${m.<span class="syn-keyword">from</span>} -&gt; ${m.to}]: ${m.content}`).join(<span class="syn-string">"\n\n"</span>),
+    tokensUsed: totalTokens,
+    toolCalls: totalToolCalls,
+  };
+}</code></pre><p>各エージェントは自分宛てのメッセージのみを受け取る。コンテキスト汚染はない。研究者の 50k トークンのドキュメント読み込みは、レビュアーのコンテキストに入らない。</p><h3 id="step-4-compare">ステップ 4: 比較</h3><pre><span class="code-lang">typescript</span><button class="code-copy" data-code='async function compare() {
+  const task = "Build a rate limiter middleware for an Express.js API";
+
+  console.log("=== Single Agent ===");
+  const single = await singleAgentApproach(task);
+  console.log(`Tokens: ${single.tokensUsed}`);
+  console.log(`Tool calls: ${single.toolCalls}`);
+
+  console.log("\n=== Multi-Agent ===");
+  const multi = await multiAgentApproach(task);
+  console.log(`Tokens: ${multi.tokensUsed}`);
+  console.log(`Tool calls: ${multi.toolCalls}`);
+}'>Copy</button><code><span class="syn-keyword">async</span> <span class="syn-keyword">function</span> compare() {
+  <span class="syn-keyword">const</span> task = <span class="syn-string">"Build a rate limiter middleware for an Express.js API"</span>;
+
+  <span class="syn-keyword">console</span>.log(<span class="syn-string">"=== Single Agent ==="</span>);
+  <span class="syn-keyword">const</span> single = <span class="syn-keyword">await</span> singleAgentApproach(task);
+  <span class="syn-keyword">console</span>.log(`Tokens: ${single.tokensUsed}`);
+  <span class="syn-keyword">console</span>.log(`Tool calls: ${single.toolCalls}`);
+
+  <span class="syn-keyword">console</span>.log(<span class="syn-string">"\n=== Multi-Agent ==="</span>);
+  <span class="syn-keyword">const</span> multi = <span class="syn-keyword">await</span> multiAgentApproach(task);
+  <span class="syn-keyword">console</span>.log(`Tokens: ${multi.tokensUsed}`);
+  <span class="syn-keyword">console</span>.log(`Tool calls: ${multi.toolCalls}`);
+}</code></pre><p>マルチエージェント版は総トークン数が多くなります（3エージェント、3回の独立したLLM呼び出し）。ただし、各エージェントのコンテキストはクリーンに保たれます。システムプロンプトが特殊化されるため、各段階の品質が向上します。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>このレッスンでは、マルチエージェントにするかどうかを決めるための再利用可能なプロンプトを生成します。<code>outputs/prompt-multi-agent-decision.md</code> を参照してください。</p><h2 id="exercises" class="">演習</h2><ol><li>4 番目のスペシャリスト: コードを coder から、レビューコメントを reviewer から受け取り、テストを書く "tester" エージェント</li><li>パイプラインを変更し、レビュアーがコーダーにフィードバックを送って修正ループ（最大 2 ラウンド）を行えるようにします</li><li>逐次パイプラインをファンアウトに変換する：リサーチャーと「要件アナライザー」エージェントを並列に実行し、その出力を統合してからコーダーに渡す</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>スウォーム</td><td class="col-says">"AI エージェントの集合知"</td><td>共有状態を持ち、固定されたリーダーを持たないピアエージェントの集合。振る舞いは局所的な相互作用から創発する。</td></tr><tr><td>オーケストレータ</td><td class="col-says">「ボスエージェント」</td><td>ツールに他のエージェントの生成と管理を含むエージェント。計画して委任しますが、実際の作業は行わないことがあります。</td></tr><tr><td>コーディネーター</td><td class="col-says">「交通整理役」</td><td>非エージェントのコンポーネント（多くは単なるコードで、LLM ではない）で、ルールに基づいてエージェント間のメッセージをルーティングするもの。</td></tr><tr><td>コンセンサス</td><td class="col-says">「エージェントたちは一致する」</td><td>複数のエージェントが先に進む前に合意に達しなければならないプロトコル。競合する出力を解決するときに使われます。</td></tr><tr><td>創発的行動</td><td class="col-says">「エージェントたちは自分たちで見つけた」</td><td>エージェント間の相互作用から生じるが、明示的にプログラムされていないシステムレベルのパターン。役立つことも有害なこともある。</td></tr><tr><td>ファンアウト／ファンイン</td><td class="col-says">「エージェント向けのMapReduce（Map-reduce for agents）」</td><td>タスクを並列エージェントに分割（ファンアウト）し、その結果を結合（ファンイン）する。</td></tr><tr><td>メッセージパッシング</td><td class="col-says">「エージェント同士が話す」</td><td>エージェント間の通信メカニズム: 1つのエージェントから別のエージェントへ送信される構造化データで、共有コンテキストウィンドウを置き換えます。</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/2409.02977" target="_blank" rel="noopener">The Landscape of Emerging AI Agent Architectures</a> - マルチエージェントパターンのサーベイ</li><li><a href="https://arxiv.org/abs/2308.08155" target="_blank" rel="noopener">AutoGen: Enabling Next-Gen LLM Applications</a> - Microsoft のマルチエージェント会話フレームワーク</li><li><a href="https://docs.anthropic.com/en/docs/claude-code" target="_blank" rel="noopener">Claude Code のサブエージェント ドキュメント</a> - Claude Code が Task を用いて委任する方法</li><li><a href="https://docs.crewai.com/" target="_blank" rel="noopener">CrewAI ドキュメント</a> - ロールベースのマルチエージェントフレームワーク</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">「single-agent ceiling（単一エージェントの限界）」とは何か。</div><button type="button" class="quiz-opt">単一のエージェントが、タスクが 1 つのコンテキストウィンドウを超えている、異なる専門知識を必要とする、または並列作業を必要とするために失敗するポイント</button><button type="button" class="quiz-opt">単一のGPUで実行できるモデルの最大サイズ</button><button type="button" class="quiz-opt">エージェントが使用できるツールの最大数</button><button type="button" class="quiz-opt">エージェントが1分間にできるAPI呼び出しの最大数</button><div class="quiz-exp">単一エージェントは1つのコンテキストウィンドウ、1つのシステムプロンプトを持ち、順次処理する。タスクが50ファイルの読み取り（コンテキストオーバーフロー）、研究とコーディングの切り替え（混在した専門知識）、または独立した作業の同時実行（並列性）を必要とするとき、単一エージェントは破綻する。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜ1つの強力な汎用エージェントではなく、複数の専門エージェントを使うことがあるのですか？</div><button type="button" class="quiz-opt">各エージェントは焦点を絞ったシステムプロンプト、より小さなコンテキスト、専門化されたツールを持ち、特定のサブタスクでより良いパフォーマンスにつながる</button><button type="button" class="quiz-opt">複数のエージェントは常に 1 つの大型モデルより安価である</button><button type="button" class="quiz-opt">汎用エージェントはツールを使用できません</button><button type="button" class="quiz-opt">複数のエージェントは同じコンテキストウィンドウを共有できる</button><div class="quiz-exp">検索に最適化された研究エージェント、実装に最適化されたコーダーエージェント、コード品質に最適化されたレビュアーエージェントは、それぞれが3つを同時にこなそうとする単一エージェントよりもうまく仕事をする。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">パイプライン（逐次）マルチエージェントパターンが並列ファンアウトパターンより良いのはいつか？</div><button type="button" class="quiz-opt">各ステージが前のステージの出力に依存する場合、たとえば研究→コード→レビュー</button><button type="button" class="quiz-opt">GPUの数がタスク数よりも多い場合</button><button type="button" class="quiz-opt">総レイテンシを最小化したい場合</button><button type="button" class="quiz-opt">すべてのサブタスクが互いに独立しているとき</button><div class="quiz-exp">パイプラインパターンは、ワークが本質的に順次的なときに正しい。コーダーはリサーチャーの出力を必要とし、レビュアーはコーダーの出力を必要とする。サブタスクが独立している場合は並列ファンアウトの方が良い。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">マルチエージェントシステムにおけるスーパーバイザーパターンとは何ですか？</div><button type="button" class="quiz-opt">人間が各エージェントにタスクを手動で割り当てる</button><button type="button" class="quiz-opt">エージェントが最良の応答に投票するパターン</button><button type="button" class="quiz-opt">タスクを分解し、ワーカーエージェントに委任し、結果を収集し、次の手順を決定する中央オーケストレーターエージェント</button><button type="button" class="quiz-opt">デバッグのためにエージェントの動作を記録するモニタリングシステム</button><div class="quiz-exp">監視エージェントはプロジェクトマネージャーとして機能します。タスクをサブタスクに分割し、専門のワーカーに割り当て、その出力をレビューし、反復するか確定するかを判断します。これによりワークフローに対する中央集権的な制御が提供されます。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">マルチエージェントシステムとシングルエージェントの主なトレードオフは何ですか？</div><button type="button" class="quiz-opt">マルチエージェントシステムは常に品質の低い結果を生む</button><button type="button" class="quiz-opt">マルチエージェントシステムは外部ツールを使えない</button><button type="button" class="quiz-opt">マルチエージェントシステムはより多くの訓練データを必要とする</button><button type="button" class="quiz-opt">複数のLLM呼び出しとエージェント間通信による複雑さ、レイテンシ、コストの増加。複雑なタスクの処理が向上する代わりにトレードオフされます</button><div class="quiz-exp">エージェントを追加するたびに、LLM呼び出しが増え（コスト）、ラウンドトリップが増え（レイテンシ）、故障モードが増える（デバッグの複雑さ）。マルチエージェントは、タスクが単一エージェントで処理できる範囲を本当に超える場合にのみ価値がある。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/15-autonomous-systems/22-cais-caisi-societal-risk/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">CAIS、CAISI、社会規模のリスク</div></a><a class="pg-next" href="../../../phases/16-multi-agent-and-swarms/02-fipa-acl-heritage/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">FIPA-ACLとSpeech Actsの遺産</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

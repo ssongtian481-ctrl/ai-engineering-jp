@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アンサンブル手法｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/11-ensemble-methods/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="アンサンブル手法｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/11-ensemble-methods/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="アンサンブル手法｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ02 機械学習の基礎", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/"}, {"@type": "ListItem", "position": 3, "name": "アンサンブル手法", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/11-ensemble-methods/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "アンサンブル手法", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/11-ensemble-methods/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item active" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><div class="nav-lessons"><a href="../../../phases/02-ml-fundamentals/01-what-is-machine-learning/index.html">01 What Is Machine Learning</a><a href="../../../phases/02-ml-fundamentals/02-linear-regression/index.html">02 線形回帰</a><a href="../../../phases/02-ml-fundamentals/03-logistic-regression/index.html">03 ロジスティック回帰（Logistic Regression）</a><a href="../../../phases/02-ml-fundamentals/04-decision-trees/index.html">04 決定木とランダムフォレスト</a><a href="../../../phases/02-ml-fundamentals/05-support-vector-machines/index.html">05 サポートベクターマシン</a><a href="../../../phases/02-ml-fundamentals/06-knn-and-distances/index.html">06 K近傍法と距離</a><a href="../../../phases/02-ml-fundamentals/07-unsupervised-learning/index.html">07 教師なし学習</a><a href="../../../phases/02-ml-fundamentals/08-feature-engineering/index.html">08 特徴エンジニアリングと選択</a><a href="../../../phases/02-ml-fundamentals/09-model-evaluation/index.html">09 モデル評価</a><a href="../../../phases/02-ml-fundamentals/10-bias-variance/index.html">10 バイアス・分散トレードオフ</a><a class="active" href="../../../phases/02-ml-fundamentals/11-ensemble-methods/index.html">11 アンサンブル手法</a><a href="../../../phases/02-ml-fundamentals/12-hyperparameter-tuning/index.html">12 ハイパーパラメータのチューニング</a><a href="../../../phases/02-ml-fundamentals/13-ml-pipelines/index.html">13 ML Pipelines</a><a href="../../../phases/02-ml-fundamentals/14-naive-bayes/index.html">14 ナイーブベイズ</a><a href="../../../phases/02-ml-fundamentals/15-time-series/index.html">15 時系列の基礎</a><a href="../../../phases/02-ml-fundamentals/16-anomaly-detection/index.html">16 異常検出</a><a href="../../../phases/02-ml-fundamentals/17-imbalanced-data/index.html">17 不均衡データの処理</a><a href="../../../phases/02-ml-fundamentals/18-feature-selection/index.html">18 特徴選択</a><a href="../../../phases/02-ml-fundamentals/19-ml-system-design/index.html">19 ML System Design — From Problem to Deployed Model</a><a href="../../../phases/02-ml-fundamentals/20-model-monitoring-and-drift/index.html">20 生産環境でのモデルの監視 — データドリフトとコンセプトドリフト</a><a href="../../../phases/02-ml-fundamentals/21-feature-stores-and-training-serving-skew/index.html">21 機能ストアと学習・サービングのずれ</a></div><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/02-ml-fundamentals/index.html">02 機械学習の基礎</a><span>/</span><span>アンサンブル手法</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">アンサンブル手法</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約 120 分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 2, レッスン 10 (バイアス・バリアンストレードオフ)</span></div>
+</header>
+<article class="content">
+<div class="motto">弱い学習器のグループが正しく組み合わせられると、強い学習器になります。これは比喩ではありません。定理です。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>AdaBoost と勾配ブースティングをゼロから実装し、ブースティングがどのようにバイアスを逐次的に低減するかを説明する</li><li>バギングアンサンブルを構築し、相関の低いモデルの平均がバイアスを増やさずに分散を減らすことを実証する</li><li>バギング、ブースティング、スタッキングを、それぞれがどのエラー成分をターゲットにするかの観点で比較する</li><li>アンサンブルの多様性を評価し、独立性の高い弱い学習器が増えるほど多数決の精度が向上する理由を説明する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">単一の決定木は学習が速く解釈しやすいが、過学習する。単一の線形モデルは複雑な境界では過小学習する。完璧なモデルアーキテクチャを設計するのに何日も費やすこともできる。あるいは、不完全なモデルをたくさん組み合わせて、個々よりも良いものを得ることもできる。</p><p>アンサンブル手法はまさにこれを行う。表形式データで Kaggle 競技に勝つための最も信頼できる手法であり、ほとんどの本番 ML システムを支え、バイアス・分散トレードオフを実例で示す。バギングは分散を下げる。ブースティングはバイアスを下げる。スタッキングは、どの入力でどのモデルを信頼すべきかを学習する。</p><h2 id="the-concept" class="">概念</h2><h3 id="why-ensembles-work">なぜアンサンブルが機能するのか</h3><p><span class="math-inline" data-math="inline">N</span> 個の独立した分類器があり、それぞれの精度が <span class="math-inline" data-math="inline">p &gt; 0.5</span> だとします。多数決の精度は:</p><div class="math-display" data-math="display">P(\text{majority correct}) = \sum_{k &gt; N/2} \binom{N}{k} p^k (1-p)^{N-k}</div><p>60%精度の分類器が21個ある場合、多数投票の精度は約74%である。101個では84%に上がる。モデルが異なる誤りをすれば、誤りは相殺される。</p><p>鍵となる要件は <strong>diversity</strong>（多様性）です。すべてのモデルが同じ誤りを犯す場合、それらを組み合わせても何も得られません。アンサンブルが機能するのは、次のような方法で多様なモデルを生成するからです:</p><ul><li>異なる学習サブセット（バギング）</li><li>異なる特徴サブセット（ランダムフォレスト）</li><li>逐次エラー訂正（ブースティング）</li><li>異なるモデルファミリー（スタッキング）</li></ul><h3 id="bagging-bootstrap-aggregating">バギング（Bootstrap Aggregating）</h3><p>バギングは、各モデルを訓練データの異なるブートストラップサンプルで訓練することで多様性を生み出します。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart TD
+    D[Training Data] --&gt; B1[Bootstrap Sample 1]
+    D --&gt; B2[Bootstrap Sample 2]
+    D --&gt; B3[Bootstrap Sample 3]
+    D --&gt; BN[Bootstrap Sample N]
+
+    B1 --&gt; M1[Model 1]
+    B2 --&gt; M2[Model 2]
+    B3 --&gt; M3[Model 3]
+    BN --&gt; MN[Model N]
+
+    M1 --&gt; V[Average or Majority Vote]
+    M2 --&gt; V
+    M3 --&gt; V
+    MN --&gt; V
+
+    V --&gt; P[Final Prediction]</div></div></div></details><p>ブートストラップ標本は元のデータから元と同じサイズで復元抽出して引かれる。各ブートストラップには約63.2%のユニークな標本が現れる。残りの36.8%（アウトオブバッグ標本）は無料の検証セットを提供する。</p><p>バギングはバイアスを大きく増やさずに分散を減らします。個々のツリーはそれぞれのブートストラップサンプルに過適合しますが、過適合はツリーごとに異なるため、平均化によってノイズが打ち消されます。</p><p><strong>Random Forests</strong>はバギングにさらに工夫を加えたもので、各分割で特徴のランダムな部分集合のみを考慮します。これにより、木の間の多様性がさらに高まります。候補特徴の典型的な数は、分類では<code>sqrt(n_features)</code>、回帰では<code>n_features / 3</code>です。</p><h3 id="boosting-sequential-error-correction">ブースティング（Sequential Error Correction）</h3><p>ブースティングはモデルを順次学習します。新しいモデルは、これまでのモデルが間違えた例に重点を置きます。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">flowchart LR
+    D[Data with weights] --&gt; M1[Model 1]
+    M1 --&gt; E1[Find errors]
+    E1 --&gt; W1[Increase weights on errors]
+    W1 --&gt; M2[Model 2]
+    M2 --&gt; E2[Find errors]
+    E2 --&gt; W2[Increase weights on errors]
+    W2 --&gt; M3[Model 3]
+    M3 --&gt; F[Weighted sum of all models]</div></div></div></details><p>ブースティングはバイアスを減らします。新しいモデルはそれぞれ、これまでのアンサンブルの系統誤差を修正します。最終予測はすべてのモデルの重み付き和であり、性能の高いモデルほど重みが大きくなります。</p><p>トレードオフ：ラウンドを多すぎる回数実行すると、難しい例により強く当てはめ続け、その中にはノイズのものもあるため、boosting は過学習する可能性があります。</p><h3 id="adaboost">AdaBoost</h3><p>AdaBoost（Adaptive Boosting）は、最初の実用的なブースティングアルゴリズムであった。任意のベース学習器と動作し、通常は決定ステンプ（深さ1の木）を用いる。</p><p>アルゴリズム：</p><pre><button class="code-copy" data-code="1. Initialize sample weights: w_i = 1/N for all i
+
+2. For t = 1 to T:
+   a. Train weak learner h_t on weighted data
+   b. Compute weighted error:
+      err_t = sum(w_i * I(h_t(x_i) != y_i)) / sum(w_i)
+   c. Compute model weight:
+      alpha_t = 0.5 * ln((1 - err_t) / err_t)
+   d. Update sample weights:
+      w_i = w_i * exp(-alpha_t * y_i * h_t(x_i))
+   e. Normalize weights to sum to 1
+
+3. Final prediction: H(x) = sign(sum(alpha_t * h_t(x)))">Copy</button><code><span class="syn-number">1</span>. Initialize sample weights: w_i = <span class="syn-number">1</span>/N <span class="syn-keyword">for</span> all i
+
+<span class="syn-number">2</span>. For t = <span class="syn-number">1</span> to T:
+   a. Train weak learner h_t on weighted data
+   b. Compute weighted error:
+      err_t = sum(w_i * I(h_t(x_i) != y_i)) / sum(w_i)
+   c. Compute model weight:
+      alpha_t = <span class="syn-number">0.5</span> * ln((<span class="syn-number">1</span> - err_t) / err_t)
+   d. Update sample weights:
+      w_i = w_i * exp(-alpha_t * y_i * h_t(x_i))
+   e. Normalize weights to sum to <span class="syn-number">1</span>
+
+<span class="syn-number">3</span>. Final prediction: H(x) = sign(sum(alpha_t * h_t(x)))</code></pre><p>誤差の小さいモデルほど alpha が大きくなります。誤分類されたサンプルは重みが高くなるため、次のモデルがそこに焦点を当てます。</p><h3 id="gradient-boosting">勾配ブースティング</h3><p>勾配ブースティングは、ブースティングを任意の損失関数に一般化する。サンプルの再重み付けの代わりに、現在のアンサンブルの残差（損失の負の勾配）に各新しいモデルをフィットさせる。</p><pre><button class="code-copy" data-code="1. Initialize: F_0(x) = argmin_c sum(L(y_i, c))
+
+2. For t = 1 to T:
+   a. Compute pseudo-residuals:
+      r_i = -dL(y_i, F_{t-1}(x_i)) / dF_{t-1}(x_i)
+   b. Fit a tree h_t to the residuals r_i
+   c. Find optimal step size:
+      gamma_t = argmin_gamma sum(L(y_i, F_{t-1}(x_i) + gamma * h_t(x_i)))
+   d. Update:
+      F_t(x) = F_{t-1}(x) + learning_rate * gamma_t * h_t(x)
+
+3. Final prediction: F_T(x)">Copy</button><code><span class="syn-number">1</span>. Initialize: F_0(x) = argmin_c sum(L(y_i, c))
+
+<span class="syn-number">2</span>. For t = <span class="syn-number">1</span> to T:
+   a. Compute pseudo-residuals:
+      r_i = -dL(y_i, F_{t-<span class="syn-number">1</span>}(x_i)) / dF_{t-<span class="syn-number">1</span>}(x_i)
+   b. Fit a tree h_t to the residuals r_i
+   c. Find optimal step size:
+      gamma_t = argmin_gamma sum(L(y_i, F_{t-<span class="syn-number">1</span>}(x_i) + gamma * h_t(x_i)))
+   d. Update:
+      F_t(x) = F_{t-<span class="syn-number">1</span>}(x) + learning_rate * gamma_t * h_t(x)
+
+<span class="syn-number">3</span>. Final prediction: F_T(x)</code></pre><p>二乗誤差損失（squared error loss）の場合、疑似残差（pseudo-residuals）は実際の残差そのものです：<span class="math-inline" data-math="inline">r_i = y_i - F_{t-1}(x_i)</span>。各決定木は文字通り、以前のアンサンブルの誤差に適合します。</p><p>学習率（shrinkage）は、各ツリーの寄与の大きさを制御します。学習率が小さいほどより多くのツリーが必要ですが、一般化は良くなります。典型的な値: 0.01 から 0.3。</p><h3 id="xgboost-why-it-dominates-tabular-data">XGBoost：なぜ表形式データで支配的なのか</h3><p>XGBoost（eXtreme Gradient Boosting）は、工学的な最適化により高速で正確、過学習に強い勾配ブースティングです：</p><ul><li><strong>正則化された目的関数：</strong> 葉の重みへのL1およびL2ペナルティは、個々の木が過度に自信を持つのを防ぐ</li><li><strong>2次近似：</strong> 損失の1次と2次の導関数の両方を使用し、より良い分割判断を与える。</li><li><strong>スパース性を考慮した分割:</strong> 欠損値の各分割で欠損データに対する最良の方向を学習することで、欠損値をネイティブに処理します</li><li><strong>列のサブサンプリング：</strong> ランダムフォレストのように、各分割で特徴量をサンプリングして多様性を持たせる</li><li><strong>Weighted quantile sketch:</strong> 分散データで連続特徴の分割点を効率的に見つける</li><li><strong>Cache-aware block structure:</strong> CPU キャッシュラインに最適化されたメモリレイアウト</li></ul><p>表形式データ（tabular data）では、XGBoost（およびその後継のLightGBM）がニューラルネットワークを一貫して上回ります。これはしばらくは変わらないでしょう。データが行と列の表に収まるなら、勾配ブースティング（gradient boosting）から始めてください。</p><h3 id="stacking-meta-learning">積み上げ（メタ学習）</h3><p>積み上げは、複数のベースモデルの予測をメタルーラーの特徴として用いる。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">flowchart TD
+    D[Training Data] --&gt; M1[Model 1: Random Forest]
+    D --&gt; M2[Model 2: SVM]
+    D --&gt; M3[Model 3: Logistic Regression]
+
+    M1 --&gt; P1[Predictions 1]
+    M2 --&gt; P2[Predictions 2]
+    M3 --&gt; P3[Predictions 3]
+
+    P1 --&gt; META[Meta-Learner]
+    P2 --&gt; META
+    P3 --&gt; META
+
+    META --&gt; F[Final Prediction]</div></div></div></details><p>メタ学習者は、どの入力に対してどのベースモデルを信頼すべきかを学習します。ランダムフォレストが特定の領域で、SVMが他の領域でより優れている場合、メタ学習者はそれに応じてルーティングを学習します。</p><p>データ漏れを避けるため、ベースモデルの予測は訓練セットでのクロスバリデーションを通じて生成する必要があります。ベースモデルを訓練し、同じデータでメタ特徴を生成することは決してありません。</p><h3 id="voting">投票</h3><p>最も簡単なアンサンブル。予測を直接組み合わせるだけです。</p><ul><li><strong>難易度高 -- 多数決:</strong> クラスラベルに対する多数決。</li><li><strong>ソフト投票:</strong> 予測確率を平均し、平均確率が最も高いクラスを選びます。通常はより良いです。信頼度情報を使うためです。</li></ul><div class="lesson-figure" data-figure="f3-ensemble-average"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">f3-ensemble-average</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-decision-stump-base-learner">ステップ 1: 決定スタンプ（ベース学習器）（Decision Stump (Base Learner)）</h3><p><code>code/ensembles.py</code> のコードはすべてをゼロから実装します。決定 stump（単一の分割を持つ木）から始めます。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='class DecisionStump:
+    def __init__(self):
+        self.feature_idx = None
+        self.threshold = None
+        self.polarity = 1
+        self.alpha = None
+
+    def fit(self, X, y, weights):
+        n_samples, n_features = X.shape
+        best_error = float("inf")
+
+        for f in range(n_features):
+            thresholds = np.unique(X[:, f])
+            for thresh in thresholds:
+                for polarity in [1, -1]:
+                    pred = np.ones(n_samples)
+                    pred[polarity * X[:, f] &lt; polarity * thresh] = -1
+                    error = np.sum(weights[pred != y])
+                    if error &lt; best_error:
+                        best_error = error
+                        self.feature_idx = f
+                        self.threshold = thresh
+                        self.polarity = polarity
+
+    def predict(self, X):
+        n = X.shape[0]
+        pred = np.ones(n)
+        idx = self.polarity * X[:, self.feature_idx] &lt; self.polarity * self.threshold
+        pred[idx] = -1
+        return pred'>Copy</button><code><span class="syn-keyword">class</span> DecisionStump:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">self</span>.feature_idx = <span class="syn-keyword">None</span>
+        <span class="syn-keyword">self</span>.threshold = <span class="syn-keyword">None</span>
+        <span class="syn-keyword">self</span>.polarity = <span class="syn-number">1</span>
+        <span class="syn-keyword">self</span>.alpha = <span class="syn-keyword">None</span>
+
+    <span class="syn-keyword">def</span> fit(<span class="syn-keyword">self</span>, X, y, weights):
+        n_samples, n_features = X.shape
+        best_error = float(<span class="syn-string">"inf"</span>)
+
+        <span class="syn-keyword">for</span> f <span class="syn-keyword">in</span> range(n_features):
+            thresholds = np.unique(X[:, f])
+            <span class="syn-keyword">for</span> thresh <span class="syn-keyword">in</span> thresholds:
+                <span class="syn-keyword">for</span> polarity <span class="syn-keyword">in</span> [<span class="syn-number">1</span>, -<span class="syn-number">1</span>]:
+                    pred = np.ones(n_samples)
+                    pred[polarity * X[:, f] &lt; polarity * thresh] = -<span class="syn-number">1</span>
+                    error = np.sum(weights[pred != y])
+                    <span class="syn-keyword">if</span> error &lt; best_error:
+                        best_error = error
+                        <span class="syn-keyword">self</span>.feature_idx = f
+                        <span class="syn-keyword">self</span>.threshold = thresh
+                        <span class="syn-keyword">self</span>.polarity = polarity
+
+    <span class="syn-keyword">def</span> predict(<span class="syn-keyword">self</span>, X):
+        n = X.shape[<span class="syn-number">0</span>]
+        pred = np.ones(n)
+        idx = <span class="syn-keyword">self</span>.polarity * X[:, <span class="syn-keyword">self</span>.feature_idx] &lt; <span class="syn-keyword">self</span>.polarity * <span class="syn-keyword">self</span>.threshold
+        pred[idx] = -<span class="syn-number">1</span>
+        <span class="syn-keyword">return</span> pred</code></pre><h3 id="step-2-adaboost-from-scratch">ステップ2：AdaBoostをゼロから実装する</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="class AdaBoostScratch:
+    def __init__(self, n_estimators=50):
+        self.n_estimators = n_estimators
+        self.stumps = []
+        self.alphas = []
+
+    def fit(self, X, y):
+        n = X.shape[0]
+        weights = np.full(n, 1 / n)
+
+        for _ in range(self.n_estimators):
+            stump = DecisionStump()
+            stump.fit(X, y, weights)
+            pred = stump.predict(X)
+
+            err = np.sum(weights[pred != y])
+            err = np.clip(err, 1e-10, 1 - 1e-10)
+
+            alpha = 0.5 * np.log((1 - err) / err)
+            weights *= np.exp(-alpha * y * pred)
+            weights /= weights.sum()
+
+            stump.alpha = alpha
+            self.stumps.append(stump)
+            self.alphas.append(alpha)
+
+    def predict(self, X):
+        total = sum(a * s.predict(X) for a, s in zip(self.alphas, self.stumps))
+        return np.sign(total)">Copy</button><code><span class="syn-keyword">class</span> AdaBoostScratch:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, n_estimators=<span class="syn-number">50</span>):
+        <span class="syn-keyword">self</span>.n_estimators = n_estimators
+        <span class="syn-keyword">self</span>.stumps = []
+        <span class="syn-keyword">self</span>.alphas = []
+
+    <span class="syn-keyword">def</span> fit(<span class="syn-keyword">self</span>, X, y):
+        n = X.shape[<span class="syn-number">0</span>]
+        weights = np.full(n, <span class="syn-number">1</span> / n)
+
+        <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.n_estimators):
+            stump = DecisionStump()
+            stump.fit(X, y, weights)
+            pred = stump.predict(X)
+
+            err = np.sum(weights[pred != y])
+            err = np.clip(err, 1e-<span class="syn-number">10</span>, <span class="syn-number">1</span> - 1e-<span class="syn-number">10</span>)
+
+            alpha = <span class="syn-number">0.5</span> * np.log((<span class="syn-number">1</span> - err) / err)
+            weights *= np.exp(-alpha * y * pred)
+            weights /= weights.sum()
+
+            stump.alpha = alpha
+            <span class="syn-keyword">self</span>.stumps.append(stump)
+            <span class="syn-keyword">self</span>.alphas.append(alpha)
+
+    <span class="syn-keyword">def</span> predict(<span class="syn-keyword">self</span>, X):
+        total = sum(a * s.predict(X) <span class="syn-keyword">for</span> a, s <span class="syn-keyword">in</span> zip(<span class="syn-keyword">self</span>.alphas, <span class="syn-keyword">self</span>.stumps))
+        <span class="syn-keyword">return</span> np.sign(total)</code></pre><h3 id="step-3-gradient-boosting-from-scratch">ステップ3：勾配ブースティングを自作する</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="class GradientBoostingScratch:
+    def __init__(self, n_estimators=100, learning_rate=0.1, max_depth=3):
+        self.n_estimators = n_estimators
+        self.lr = learning_rate
+        self.max_depth = max_depth
+        self.trees = []
+        self.initial_pred = None
+
+    def fit(self, X, y):
+        self.initial_pred = np.mean(y)
+        current_pred = np.full(len(y), self.initial_pred)
+
+        for _ in range(self.n_estimators):
+            residuals = y - current_pred
+            tree = SimpleRegressionTree(max_depth=self.max_depth)
+            tree.fit(X, residuals)
+            update = tree.predict(X)
+            current_pred += self.lr * update
+            self.trees.append(tree)
+
+    def predict(self, X):
+        pred = np.full(X.shape[0], self.initial_pred)
+        for tree in self.trees:
+            pred += self.lr * tree.predict(X)
+        return pred">Copy</button><code><span class="syn-keyword">class</span> GradientBoostingScratch:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, n_estimators=<span class="syn-number">100</span>, learning_rate=<span class="syn-number">0.1</span>, max_depth=<span class="syn-number">3</span>):
+        <span class="syn-keyword">self</span>.n_estimators = n_estimators
+        <span class="syn-keyword">self</span>.lr = learning_rate
+        <span class="syn-keyword">self</span>.max_depth = max_depth
+        <span class="syn-keyword">self</span>.trees = []
+        <span class="syn-keyword">self</span>.initial_pred = <span class="syn-keyword">None</span>
+
+    <span class="syn-keyword">def</span> fit(<span class="syn-keyword">self</span>, X, y):
+        <span class="syn-keyword">self</span>.initial_pred = np.mean(y)
+        current_pred = np.full(len(y), <span class="syn-keyword">self</span>.initial_pred)
+
+        <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.n_estimators):
+            residuals = y - current_pred
+            tree = SimpleRegressionTree(max_depth=<span class="syn-keyword">self</span>.max_depth)
+            tree.fit(X, residuals)
+            update = tree.predict(X)
+            current_pred += <span class="syn-keyword">self</span>.lr * update
+            <span class="syn-keyword">self</span>.trees.append(tree)
+
+    <span class="syn-keyword">def</span> predict(<span class="syn-keyword">self</span>, X):
+        pred = np.full(X.shape[<span class="syn-number">0</span>], <span class="syn-keyword">self</span>.initial_pred)
+        <span class="syn-keyword">for</span> tree <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.trees:
+            pred += <span class="syn-keyword">self</span>.lr * tree.predict(X)
+        <span class="syn-keyword">return</span> pred</code></pre><h3 id="step-4-compare-against-sklearn">ステップ 4: sklearn と比較する</h3><p>コードは、ゼロから実装したものがsklearnの <code>AdaBoostClassifier</code> と <code>GradientBoostingClassifier</code> に近い精度を生み出すことを検証し、すべてのメソッドを横並びで比較します。</p><h2 id="use-it" class=" section-use">It を使う</h2><h3 id="when-to-use-each-method">各方法を使うとき</h3><div class="table-wrap"><table><thead><tr><th>方法</th><th>削減する（Reduces）</th><th>最適な用途</th><th>注意すること</th></tr></thead><tbody><tr><td>バギング / Random Forest</td><td>分散</td><td>ノイズの多いデータ、多数の特徴量</td><td>バイアスには役立たない</td></tr><tr><td>AdaBoost</td><td>バイアス</td><td>クリーンなデータ、単純なベース学習器</td><td>外れ値やノイズに敏感</td></tr><tr><td>勾配ブースティング</td><td>バイアス</td><td>表形式データ、コンペティション</td><td>学習に時間がかかり、チューニングなしでは過学習しやすい</td></tr><tr><td>XGBoost / LightGBM</td><td>両方</td><td>生産表形式機械学習</td><td>多くのハイパーパラメータ</td></tr><tr><td>積み上げ</td><td>両方</td><td>最後の1〜2%の精度を出す</td><td>複雑さ、メタランナーの過学習リスク</td></tr><tr><td>投票</td><td>分散</td><td>多様なモデルのクイックな組み合わせ</td><td>モデルが多様な場合にのみ役立つ</td></tr></tbody></table></div><h3 id="the-production-stack-for-tabular-data">表形式データの本番スタック</h3><p>ほとんどの中間予測問題では、試す順序は次のとおりです：</p><ol><li><strong>LightGBMまたはXGBoost</strong>（デフォルトパラメータ）</li><li>n_estimators、learning_rate、max_depth、min_child_weightを調整する</li><li>最後の 0.5% が必要な場合、3〜5 の多様なモデルを用いたスタッキングアンサンブルを構築します</li><li>クロスバリデーションを全体的に使う</li></ol><p>表形式データ上のニューラルネットワークは、研究の試みが続いているにもかかわらず、ほぼ常に勾配ブースティングより劣る。TabNet、NODE、類似のアーキテクチャは時々匹敵するが、よく調整されたXGBoostに勝つことはめったにない。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンは <code>outputs/prompt-ensemble-selector.md</code> を生成します。与えられたデータセットに適したアンサンブル手法を選ぶのを助けるプロンプトです。データ（サイズ、特徴量のタイプ、ノイズレベル、クラスバランス）と解く問題を記述してください。プロンプトは意思決定チェックリストをたどり、手法を推奨し、開始用のハイパーパラメータを提案し、その手法の一般的な落とし穴に警告します。併せて、完全な選択ガイドを含む <code>outputs/skill-ensemble-builder.md</code> も生成します。</p><h2 id="exercises" class="">演習</h2><ol><li>AdaBoost 実装を変更し、各ラウンド後の学習精度を追跡します。推定器の数に対する精度をプロットします。いつ収束しますか？</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li>回帰ツリーにランダムな特徴サブサンプリングを加えることで、ランダムフォレストをゼロから実装する。100 本のツリーを <code>max_features=sqrt(n_features)</code> で訓練し、予測を平均する。単一のツリーと比較した分散低減を示す。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li>勾配ブースティングの実装では、早期停止を追加します。各ラウンド後に検証損失を追跡し、10連続ラウンド改善しなければ停止します。実際に必要なツリー数はどれくらいですか？</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li>3つのベースモデル（ロジスティック回帰、決定木、k近傍法）とロジスティック回帰のメタ学習器を持つスタッキングアンサンブルを作成します。メタ特徴を生成するために5分割交差検証を使用します。各ベースモデル単体と比較します。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li>同じデータセットにデフォルトパラメータで XGBoost を実行します。その精度を自作の勾配ブースティングと比較します。両方の時間を計測します。速度差はどのくらいですか。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>バギング</td><td class="col-says">「ランダムなサブセットで学習」</td><td>ブートストラップ集約：ブートストラップサンプルでモデルを学習し、予測を平均して分散を減らす</td></tr><tr><td>ブースティング</td><td class="col-says">「難しい例に焦点を当てる」</td><td>モデルを順に訓練し、それぞれがこれまでのアンサンブルの誤りを修正してバイアスを減らす</td></tr><tr><td>AdaBoost</td><td class="col-says">「データの重み付け」</td><td>サンプル重みの更新によるブースティング。誤分類された点は次の学習器でより高い重みを得ます</td></tr><tr><td>勾配ブースティング</td><td class="col-says">「残差をフィットする」</td><td>損失関数の負の勾配に各新しいモデルをフィットさせることによるブースティング</td></tr><tr><td>XGBoost</td><td class="col-says">「Kaggleの武器」</td><td>正則化付きの勾配ブースティング、2次最適化、システムレベルの速度の工夫</td></tr><tr><td>積み上げ</td><td class="col-says">「Models on top of models（モデルの上にモデルを重ねる）」</td><td>ベースモデルの予測をメタルーラーの入力特徴として使用する</td></tr><tr><td>Random forest</td><td class="col-says">「多数のランダム化された決定木（Many randomized trees）」</td><td>決定木を用いたバギング、各分割でランダムな特徴サブサンプリングを追加して多様性を確保する</td></tr><tr><td>アンサンブルの多様性</td><td class="col-says">「異なる間違いをさせる（Make different mistakes）」</td><td>アンサンブルが個々のモデルを上回るには、モデルの誤差が互いに相関していない必要があります</td></tr><tr><td>バギング外誤差（Out-of-bag error）</td><td class="col-says">「無料の検証」</td><td>ブートストラップ抽出に含まれないサンプル（約36.8%）は、ホールドアウトを必要とせずに検証セットとして機能する</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://mitpress.mit.edu/9780262526036/" target="_blank" rel="noopener">Schapire &amp; Freund: ブースティング（Boosting）：基礎とアルゴリズム</a> — AdaBoostの作成者による書籍</li><li><a href="https://doi.org/10.1214/aos/1013203451" target="_blank" rel="noopener">Friedman: Greedy Function Approximation: A Gradient Boosting Machine (2001)</a> -- 元の勾配ブースティング論文</li><li><a href="https://arxiv.org/abs/1603.02754" target="_blank" rel="noopener">Chen &amp; Guestrin: XGBoost (2016)</a> -- XGBoostの論文</li><li><a href="https://www.sciencedirect.com/science/article/abs/pii/S0893608005800231" target="_blank" rel="noopener">Wolpert: Stacked Generalization（1992）</a> — スタックリング（積み上げ）の原論文</li><li><a href="https://scikit-learn.org/stable/modules/ensemble.html" target="_blank" rel="noopener">scikit-learn アンサンブル手法</a> -- 実践的なリファレンス</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜ複数の弱い分類器をアンサンブルに組み合わせると精度が向上するのですか？</div><button type="button" class="quiz-opt">弱い分類器は常に強い分類器より高速である</button><button type="button" class="quiz-opt">各弱い分類器はテストセットの異なる部分を記憶します</button><button type="button" class="quiz-opt">アンサンブルは常に、単一モデルよりも多くの学習データを使用する</button><button type="button" class="quiz-opt">分類器が異なるエラーを犯す場合、多数決投票は個々のミスを打ち消します</button><div class="quiz-exp">鍵は多様性です。分類器が独立した誤りをする場合、多数決では誤った答えがモデルの半分より多くを欺く必要があります。誤差は相殺され、アンサンブルの精度は個々のモデルを上回ります。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">バギングとブースティングの主な違いは何ですか？</div><button type="button" class="quiz-opt">バギングはラベル付きデータを必要とし、ブースティングは教師なしで動作する</button><button type="button" class="quiz-opt">バギングはランダムなサブセット上でモデルを並列に訓練し、ブースティングはモデルを順次に訓練し、以前の誤りに焦点を当てる</button><button type="button" class="quiz-opt">バギングはバイアスを減らし、ブースティングはバリアンスを減らす</button><button type="button" class="quiz-opt">バギングは深層ニューラルネットワークを使用し、ブースティングは決定木を使用する</button><div class="quiz-exp">バギングはブートストラップサンプル上でモデルを独立に訓練する（並列、バリアンスを減らす）。ブースティングはモデルを順次に訓練し、新しい各モデルがこれまでのアンサンブルの誤りに焦点を当てる（バイアスを減らす）。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">AdaBoostでは、誤分類された学習サンプルのサンプル重みは各ラウンド後にどうなりますか？</div><button type="button" class="quiz-opt">増加するため、次の弱学習器（weak learner）はこの難しい例により多く注目します</button><button type="button" class="quiz-opt">減少するため、次の学習者はそれを無視します</button><button type="button" class="quiz-opt">同じままである</button><button type="button" class="quiz-opt">学習データセットから削除されます</button><div class="quiz-exp">AdaBoost は各ラウンド後に誤分類されたサンプルの重みを増加させる。これにより、次の弱学習器は、現在のアンサンブルが誤っている例にさらに注意を払う必要がある。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">100本の決定木を持つランダムフォレストは200本と同じテスト精度を持つ。500本に増やしても改善は見られない。なぜか？</div><button type="button" class="quiz-opt">十分な数の木を追加した後、分散低減は頭打ちになり、木を増やしても過学習を増やさずに収益は逓減する</button><button type="button" class="quiz-opt">500ツリーが許可される最大値</button><button type="button" class="quiz-opt">ツリーはすべて同一なので、追加しても効果がありません</button><button type="button" class="quiz-opt">ランダムフォレストが未学習であり、別のアルゴリズムが必要です</button><div class="quiz-exp">ランダムフォレストは、ブースティングと異なり、木を増やしても過学習しません。ただし、多様な十分な数の木を平均すると分散低減は頭打ちになります。木を増やしても精度は向上せず、計算コストが増えるだけです。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">勾配ブースティングは、各新しい木を何にフィットさせるか？</div><button type="button" class="quiz-opt">前のツリーの予測</button><button type="button" class="quiz-opt">元のターゲット値</button><button type="button" class="quiz-opt">特徴のランダムなサブセット</button><button type="button" class="quiz-opt">現行のアンサンブル予測の残差（誤差）</button><div class="quiz-exp">勾配ブースティングでは、新しい各ツリーは現在のアンサンブルの残差（損失の負の勾配）を予測するよう学習されます。これにより、残る誤差が順次減少します。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/02-ml-fundamentals/10-bias-variance/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">バイアス・分散トレードオフ</div></a><a class="pg-next" href="../../../phases/02-ml-fundamentals/12-hyperparameter-tuning/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">ハイパーパラメータのチューニング</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ハイパーパラメータのチューニング｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/12-hyperparameter-tuning/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="ハイパーパラメータのチューニング｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/12-hyperparameter-tuning/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ハイパーパラメータのチューニング｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ02 機械学習の基礎", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/"}, {"@type": "ListItem", "position": 3, "name": "ハイパーパラメータのチューニング", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/12-hyperparameter-tuning/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "ハイパーパラメータのチューニング", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/12-hyperparameter-tuning/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item active" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><div class="nav-lessons"><a href="../../../phases/02-ml-fundamentals/01-what-is-machine-learning/index.html">01 What Is Machine Learning</a><a href="../../../phases/02-ml-fundamentals/02-linear-regression/index.html">02 線形回帰</a><a href="../../../phases/02-ml-fundamentals/03-logistic-regression/index.html">03 ロジスティック回帰（Logistic Regression）</a><a href="../../../phases/02-ml-fundamentals/04-decision-trees/index.html">04 決定木とランダムフォレスト</a><a href="../../../phases/02-ml-fundamentals/05-support-vector-machines/index.html">05 サポートベクターマシン</a><a href="../../../phases/02-ml-fundamentals/06-knn-and-distances/index.html">06 K近傍法と距離</a><a href="../../../phases/02-ml-fundamentals/07-unsupervised-learning/index.html">07 教師なし学習</a><a href="../../../phases/02-ml-fundamentals/08-feature-engineering/index.html">08 特徴エンジニアリングと選択</a><a href="../../../phases/02-ml-fundamentals/09-model-evaluation/index.html">09 モデル評価</a><a href="../../../phases/02-ml-fundamentals/10-bias-variance/index.html">10 バイアス・分散トレードオフ</a><a href="../../../phases/02-ml-fundamentals/11-ensemble-methods/index.html">11 アンサンブル手法</a><a class="active" href="../../../phases/02-ml-fundamentals/12-hyperparameter-tuning/index.html">12 ハイパーパラメータのチューニング</a><a href="../../../phases/02-ml-fundamentals/13-ml-pipelines/index.html">13 ML Pipelines</a><a href="../../../phases/02-ml-fundamentals/14-naive-bayes/index.html">14 ナイーブベイズ</a><a href="../../../phases/02-ml-fundamentals/15-time-series/index.html">15 時系列の基礎</a><a href="../../../phases/02-ml-fundamentals/16-anomaly-detection/index.html">16 異常検出</a><a href="../../../phases/02-ml-fundamentals/17-imbalanced-data/index.html">17 不均衡データの処理</a><a href="../../../phases/02-ml-fundamentals/18-feature-selection/index.html">18 特徴選択</a><a href="../../../phases/02-ml-fundamentals/19-ml-system-design/index.html">19 ML System Design — From Problem to Deployed Model</a><a href="../../../phases/02-ml-fundamentals/20-model-monitoring-and-drift/index.html">20 生産環境でのモデルの監視 — データドリフトとコンセプトドリフト</a><a href="../../../phases/02-ml-fundamentals/21-feature-stores-and-training-serving-skew/index.html">21 機能ストアと学習・サービングのずれ</a></div><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/02-ml-fundamentals/index.html">02 機械学習の基礎</a><span>/</span><span>ハイパーパラメータのチューニング</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">ハイパーパラメータのチューニング</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 2, レッスン 11 (アンサンブル手法)</span></div>
+</header>
+<article class="content">
+<div class="motto">ハイパーパラメータは学習開始前に回すノブだ。うまく回すかが、凡庸なモデルと優れたモデルの差になる。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>グリッドサーチ、ランダムサーチ、ベイズ最適化をゼロから実装し、サンプル効率を比較する</li><li>なぜ多くのハイパーパラメータが有効次元が低いとき、random search が grid search を上回るのか</li><li>サロゲートモデルと獲得関数を使用して探索を導くベイズ最適化ループを構築する</li><li>適切なクロスバリデーションを通じて検証セットへの過学習を避けるハイパーパラメータ調整戦略を設計する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">あなたの勾配ブースティングモデルには、学習率、木の数、最大深さ、リーフあたりの最小サンプル数、subsample 比率、列サンプル比率があります。それは 6 つのハイパーパラメータです。それぞれに 5 つの妥当な値があれば、グリッドは <span class="math-inline" data-math="inline">5^6 = 15{,}625</span> の組み合わせになります。1 つあたり 10 秒かかります。すべて試すには 43 時間の計算が必要です。</p><p>グリッドサーチは明らかなアプローチであり、規模が大きくなると最悪です。ランダムサーチはより少ない計算でより良い結果を出します。ベイズ最適化は過去の評価から学習するためさらに優れます。どの戦略を使うか、どのハイパーパラメータが実際に重要かを知れば、無駄なGPU時間を数日節約できます。</p><h2 id="the-concept" class="">概念</h2><h3 id="parameters-vs-hyperparameters">パラメータとハイパーパラメータ</h3><p>パラメータは学習中に学習される（重み、バイアス、分割閾値）。ハイパーパラメータは学習開始前に設定され、学習の進み方を制御する。</p><div class="table-wrap"><table><thead><tr><th>ハイパーパラメータ</th><th>何を制御するか</th><th>典型的な範囲</th></tr></thead><tbody><tr><td>学習率</td><td>ステップごとの更新サイズ</td><td>0.001から1.0</td></tr><tr><td>Number of trees/epochs</td><td>訓練にどれくらい時間がかかるか</td><td>10から10,000</td></tr><tr><td>最大深さ</td><td>モデルの複雑さ</td><td>1から30</td></tr><tr><td>正則化 (<span class="math-inline" data-math="inline">\lambda</span>)</td><td>過剰適合の防止</td><td>0.0001から100</td></tr><tr><td>Batch size</td><td>勾配推定のノイズ</td><td>16から512</td></tr><tr><td>ドロップアウト率</td><td>ドロップされたニューロンの割合</td><td>0.0から0.5</td></tr></tbody></table></div><h3 id="grid-search">グリッドサーチ（Grid Search）</h3><p>グリッドサーチは指定した値のすべての組み合わせを評価します。網羅的で理解しやすい一方、ハイパーパラメータの数に対して指数的にスケールします。</p><pre><button class="code-copy" data-code="Grid for 2 hyperparameters:
+
+  learning_rate: [0.01, 0.1, 1.0]
+  max_depth:     [3, 5, 7]
+
+  Evaluations: 3 x 3 = 9 combinations
+
+  (0.01, 3)  (0.01, 5)  (0.01, 7)
+  (0.1,  3)  (0.1,  5)  (0.1,  7)
+  (1.0,  3)  (1.0,  5)  (1.0,  7)">Copy</button><code>Grid <span class="syn-keyword">for</span> <span class="syn-number">2</span> hyperparameters:
+
+  learning_rate: [<span class="syn-number">0.01</span>, <span class="syn-number">0.1</span>, <span class="syn-number">1.0</span>]
+  max_depth:     [<span class="syn-number">3</span>, <span class="syn-number">5</span>, <span class="syn-number">7</span>]
+
+  Evaluations: <span class="syn-number">3</span> x <span class="syn-number">3</span> = <span class="syn-number">9</span> combinations
+
+  (<span class="syn-number">0.01</span>, <span class="syn-number">3</span>)  (<span class="syn-number">0.01</span>, <span class="syn-number">5</span>)  (<span class="syn-number">0.01</span>, <span class="syn-number">7</span>)
+  (<span class="syn-number">0.1</span>,  <span class="syn-number">3</span>)  (<span class="syn-number">0.1</span>,  <span class="syn-number">5</span>)  (<span class="syn-number">0.1</span>,  <span class="syn-number">7</span>)
+  (<span class="syn-number">1.0</span>,  <span class="syn-number">3</span>)  (<span class="syn-number">1.0</span>,  <span class="syn-number">5</span>)  (<span class="syn-number">1.0</span>,  <span class="syn-number">7</span>)</code></pre><p>グリッドサーチには根本的な欠点があります。あるハイパーパラメータが重要で他が重要でない場合、評価の大部分が無駄になります。9回の評価から重要なパラメータの固有値は3つしか得られません。</p><h3 id="random-search">Random Search</h3><p>Random search はグリッドの代わりに分布からハイパーパラメータをサンプリングします。同じ 9 回の評価予算で、各ハイパーパラメータについて 9 つの異なる値が得られます。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
+    subgraph Grid Search
+        G1[3 unique learning rates]
+        G2[3 unique max depths]
+        G3[9 total evaluations]
+    end
+
+    subgraph Random Search
+        R1[9 unique learning rates]
+        R2[9 unique max depths]
+        R3[9 total evaluations]
+    end</div></div></div></details><p>なぜランダムがグリッドに勝つのか（Bergstra &amp; Bengio, 2012）:</p><ul><li>ほとんどのハイパーパラメータは有効次元の低い空間を持ちます。6個のハイパーパラメータのうち、通常1〜2個だけが特定の問題に効きます。</li><li>グリッドサーチは重要でない次元に評価を無駄にします。</li><li>Random search は同じ予算でより重要な次元をより密にカバーします。</li><li>60回のランダム試行では、探索空間に最適解が存在する場合、最適解から5%以内の点を見つける確率が95%になる。</li></ul><h3 id="bayesian-optimization">Bayesian Optimization</h3><p>Random search は結果を無視します。学習率が高いと発散することや、深さ 3 が一貫して深さ 10 を上回ることを学習しません。ベイズ最適化は過去の評価結果を使って次にどこを探索するかを決めます。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">flowchart TD
+    A[Define search space] --&gt; B[Evaluate initial random points]
+    B --&gt; C[Fit surrogate model to results]
+    C --&gt; D[Use acquisition function to pick next point]
+    D --&gt; E[Evaluate the model at that point]
+    E --&gt; F{Budget exhausted?}
+    F --&gt;|No| C
+    F --&gt;|Yes| G[Return best hyperparameters found]</div></div></div></details><p>2つの主要コンポーネント:</p><p><strong>サロゲートモデル:</strong> 評価が安価なモデル (通常はガウス過程) で、高価な目的関数を近似する。検索空間の任意の点で予測と不確実性推定の両方を与える。</p><p><strong>獲得関数:</strong> 活用（既知の良質な点の近くを探索）と探索（不確実性が高い場所を探索）のバランスを取ることで、次にどこを評価するかを決めます。一般的な選択肢：</p><ul><li><strong>Expected Improvement (EI):</strong> この時点で現在の最良値に対してどれだけの改善が期待できるか。</li><li><strong>Upper Confidence Bound（UCB）：</strong>予測値に不確実性の倍数を加えたもの。UCBが高いほど、 promising か未探索か。</li><li><strong>Probability of Improvement (PI):</strong> この点が現在の最良値を上回る確率はどれか。</li></ul><p>ベイズ最適化は通常、ランダム探索よりも2〜5倍少ない評価でより良いハイパーパラメータを見つけます。代理モデルをフィットするオーバーヘッドは、実際のモデルを学習するのに比べて無視できるほど小さいです。</p><h3 id="early-stopping">Early Stopping</h3><p>すべてのトレーニング実行が完了する必要があるわけではない。10エポック後にある構成が明らかに悪いなら、それを止めて次へ進む。これはハイパーパラメータ探索の文脈における早期停止である。</p><p>戦略：</p><ul><li><strong>忍耐ベース:</strong> 検証損失が N 連続エポック改善しない場合に停止する</li><li><strong>中央値プルーニング</strong>: 試行の途中結果が、同じステップでの完了した試行の中央値より悪ければ停止する</li><li><strong>Hyperband:</strong> 多くの構成に小さな予算を割り当て、最良のものの予算を段階的に増やす</li></ul><p>Hyperband は特に効果的だ。81 の構成を各1エポックで開始し、上位3分の1を残して3エポックを与え、再び上位3分の1を残し、以下同様に続ける。これは全構成をフル予算で評価するより、良い構成を 10〜50 倍速く見つける。</p><h3 id="learning-rate-schedulers">学習率スケジューラ</h3><p>学習率はほぼ常に最も重要なハイパーパラメータです。固定するのではなく、スケジューラが学習中に調整します。</p><div class="table-wrap"><table><thead><tr><th>スケジューラ</th><th>数式（Formula）</th><th>使うとき</th></tr></thead><tbody><tr><td>ステップ減衰</td><td>Nエポックごとに0.1を掛ける</td><td>古典的なCNN訓練</td></tr><tr><td>コサインアニーリング</td><td><span class="math-inline" data-math="inline">\text{lr} \cdot 0.5 \cdot (1 + \cos(\pi t / T))</span></td><td>現代のデフォルト</td></tr><tr><td>ウォームアップ＋減衰</td><td>線形増加の後にコサイン減衰</td><td>Transformer</td></tr><tr><td>1サイクル</td><td>1サイクルで増加してから減少する</td><td>速い収束</td></tr><tr><td>プラトーで減らす（Reduce on plateau）</td><td>メトリクスが停滞したら係数で減らす（Reduce by factor when metric stalls）</td><td>安全なデフォルト</td></tr></tbody></table></div><h3 id="hyperparameter-importance">ハイパーパラメータの重要性</h3><p>すべてのハイパーパラメータが同じくらい重要というわけではない。ランダムフォレスト（Probst et al., 2019）と勾配ブースティングに関する研究は一貫したパターンを示している：</p><p><strong>重要度: 高い:</strong></p><ul><li>学習率（常に最初に調整する）</li><li>Number of estimators / epochs (use early stopping instead of tuning)</li><li>正則化の強さ</li></ul><p><strong>中程度の重要度:</strong></p><ul><li>最大深さ / レイヤー数</li><li>リーフあたりの最小サンプル数／ウェイトデケイ</li><li>サブサンプリング比率</li></ul><p><strong>重要度が低い:</strong></p><ul><li>最大特徴量（ランダムフォレストの場合）</li><li>特定の活性化関数の選択</li><li>Batch size (within reasonable range)</li></ul><p>重要なものから先に調整し、残りはデフォルトのままにしておきます。</p><h3 id="practical-strategy">実用的な戦略</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">flowchart TD
+    A[Start with defaults] --&gt; B[Coarse random search: 20-50 trials]
+    B --&gt; C[Identify important hyperparameters]
+    C --&gt; D[Fine random or Bayesian search: 50-100 trials in narrowed space]
+    D --&gt; E[Final model with best hyperparameters]
+    E --&gt; F[Retrain on full training data]</div></div></div></details><p>具体的なワークフロー:</p><ol><li><strong>ライブラリのデフォルトから始める.</strong> それらは経験豊富な実践者によって選ばれており、しばしば 80% まで到達しています。</li><li><strong>粗いランダム サーチ。</strong> 広い範囲で 20〜50 回の試行。早期停止を使用して悪い実行を素早く打ち切る。</li><li><strong>結果を分析する。</strong> どのハイパーパラメータが性能と相関するか。探索空間を狭める。</li><li><strong>ファインドサーチ。</strong> 絞り込んだ空間でのベイズ最適化または focused random search。50〜100回の試行。</li><li><strong>すべての学習データで再学習する</strong> 見つけた最高のハイパーパラメータで。</li></ol><h3 id="cross-validation-integration">クロスバリデーション統合（Cross-Validation Integration）</h3><p>単一の検証分割でハイパーパラメータを調整するのはリスクがあります。最良のハイパーパラメータが特定の検証フォールドに過適合する可能性があります。ネストされた交差検証は、2つのループを使うことでこれを解決します：</p><ul><li><strong>外側ループ</strong>（評価）：データを train+val と test に分割する。偏りのない性能を報告する。</li><li><strong>内側ループ</strong>（チューニング）：train+val を train と val に分割する。最良のハイパーパラメータを見つける。</li></ul><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="4"><div class="mermaid mermaid-source" id="mermaid-4">flowchart TD
+    D[Full Dataset] --&gt; O1[Outer Fold 1: Test]
+    D --&gt; O2[Outer Fold 2: Test]
+    D --&gt; O3[Outer Fold 3: Test]
+    D --&gt; O4[Outer Fold 4: Test]
+    D --&gt; O5[Outer Fold 5: Test]
+
+    O1 --&gt; I1[Inner 5-fold CV on remaining data]
+    I1 --&gt; T1[Best hyperparams for fold 1]
+    T1 --&gt; E1[Evaluate on outer test fold 1]
+
+    O2 --&gt; I2[Inner 5-fold CV on remaining data]
+    I2 --&gt; T2[Best hyperparams for fold 2]
+    T2 --&gt; E2[Evaluate on outer test fold 2]</div></div></div></details><p>各外側フォールドは、独自の最良ハイパーパラメーターを独立に見つけます。外側のスコアは、汎化性能の不偏推定量です。</p><p>sklearn を使う場合:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from sklearn.model_selection import cross_val_score, GridSearchCV
+from sklearn.ensemble import GradientBoostingRegressor
+
+inner_cv = GridSearchCV(
+    GradientBoostingRegressor(),
+    param_grid={
+        "learning_rate": [0.01, 0.05, 0.1],
+        "max_depth": [2, 3, 5],
+        "n_estimators": [50, 100, 200],
+    },
+    cv=5,
+    scoring="neg_mean_squared_error",
+)
+
+outer_scores = cross_val_score(
+    inner_cv, X, y, cv=5, scoring="neg_mean_squared_error"
+)
+
+print(f"Nested CV MSE: {-outer_scores.mean():.4f} +/- {outer_scores.std():.4f}")'>Copy</button><code><span class="syn-keyword">from</span> sklearn.model_selection <span class="syn-keyword">import</span> cross_val_score, GridSearchCV
+<span class="syn-keyword">from</span> sklearn.ensemble <span class="syn-keyword">import</span> GradientBoostingRegressor
+
+inner_cv = GridSearchCV(
+    GradientBoostingRegressor(),
+    param_grid={
+        <span class="syn-string">"learning_rate"</span>: [<span class="syn-number">0.01</span>, <span class="syn-number">0.05</span>, <span class="syn-number">0.1</span>],
+        <span class="syn-string">"max_depth"</span>: [<span class="syn-number">2</span>, <span class="syn-number">3</span>, <span class="syn-number">5</span>],
+        <span class="syn-string">"n_estimators"</span>: [<span class="syn-number">50</span>, <span class="syn-number">100</span>, <span class="syn-number">200</span>],
+    },
+    cv=<span class="syn-number">5</span>,
+    scoring=<span class="syn-string">"neg_mean_squared_error"</span>,
+)
+
+outer_scores = cross_val_score(
+    inner_cv, X, y, cv=<span class="syn-number">5</span>, scoring=<span class="syn-string">"neg_mean_squared_error"</span>
+)
+
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Nested CV MSE: {-outer_scores.mean():.4f} +/- {outer_scores.std():.4f}"</span>)</code></pre><p>これはコストがかかります（5 つの外側フォールド x 5 つの内側フォールド x 27 個のグリッドポイント = 675 回のモデルフィット）が、信頼できる性能推定が得られます。論文で最終結果を報告するときや、意思決定の利害が大きいときに使います。</p><h3 id="practical-tips">実用的なヒント</h3><p><strong>学習率から始める.</strong> 勾配ベースのメソッドにおいて、常に最も重要なハイパーパラメータです。悪い学習率は他のすべてを無関係にします。他のハイパーパラメータをデフォルトに固定し、最初に学習率をスイープします。</p><p><strong>学習率と正則化には対数一様分布を使う。</strong>0.001と0.01の差は0.1と1.0の差と同じくらい重要。線形に探索すると、大きい側に予算を浪費する。</p><p><strong>n_estimatorsのチューニングの代わりに早期停止を使う。</strong>ブースティングやニューラルネットワークでは、n_estimatorsやエポックを高く設定し、停止タイミングは早期停止に決めさせる。これにより探索から1つのハイパーパラメータが除かれる。</p><p><strong>予算配分.</strong> チューニング予算の60%を最も重要な2つのハイパーパラメータに使う。残り40%をすべてに使う。上位2つが性能の変動の大半を占める。</p><p><strong>スケールは重要。</strong> バッチサイズを対数スケールで探索しない（16、32、64 で十分）。学習率は常に対数スケールで探索する。探索分布を、ハイパーパラメータがモデルに与える影響に合わせる。</p><div class="table-wrap"><table><thead><tr><th>モデルタイプ</th><th>主要ハイパーパラメータ</th><th>推奨検索</th><th>予算</th></tr></thead><tbody><tr><td>Random Forest</td><td>n_estimators、max_depth、min_samples_leaf</td><td>Random search、50 回の試行</td><td>低（高速な訓練）</td></tr><tr><td>勾配ブースティング</td><td>learning_rate、n_estimators、max_depth</td><td>Bayesian, 100 trials + early stopping</td><td>中程度</td></tr><tr><td>Neural Network</td><td>learning_rate、weight_decay、batch_size</td><td>Bayesian or random, 100+ trials</td><td>高（学習が遅い）</td></tr><tr><td>SVM</td><td>C、gamma（RBFカーネル）</td><td>対数スケール上のグリッド、25〜50回の試行</td><td>低（2 パラメータ）</td></tr><tr><td>Lasso/Ridge</td><td>alpha</td><td>対数スケールでの1D検索、20試行</td><td>非常に低い</td></tr><tr><td>XGBoost</td><td>learning_rate、max_depth、subsample、colsample</td><td>Bayesian, 100-200 trials + early stopping</td><td>中程度</td></tr></tbody></table></div><p><strong>When in doubt:</strong> ハイパーパラメータの数の 2 倍の試行数でランダム検索（例：6 つのハイパーパラメータなら最小 12 以上の試行）。50 試行のランダム検索が慎重に設計したグリッド検索を上回る頻度に驚くことになる。</p><div class="lesson-figure" data-figure="k-fold-cv"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">k-fold-cv</span><span class="figure-note">静的ビルドでは省略されたインタラクティブな図</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-grid-search-from-scratch">ステップ 1: グリッドサーチをゼロから実装（Grid Search from Scratch）</h3><p><code>code/tuning.py</code> のコードは、グリッドサーチ、ランダムサーチ、単純なベイズ最適化をゼロから実装します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def grid_search(model_fn, param_grid, X_train, y_train, X_val, y_val):
+    keys = list(param_grid.keys())
+    values = list(param_grid.values())
+    best_score = -float("inf")
+    best_params = None
+    n_evals = 0
+
+    for combo in itertools.product(*values):
+        params = dict(zip(keys, combo))
+        model = model_fn(**params)
+        model.fit(X_train, y_train)
+        score = evaluate(model, X_val, y_val)
+        n_evals += 1
+
+        if score &gt; best_score:
+            best_score = score
+            best_params = params
+
+    return best_params, best_score, n_evals'>Copy</button><code><span class="syn-keyword">def</span> grid_search(model_fn, param_grid, X_train, y_train, X_val, y_val):
+    keys = list(param_grid.keys())
+    values = list(param_grid.values())
+    best_score = -float(<span class="syn-string">"inf"</span>)
+    best_params = <span class="syn-keyword">None</span>
+    n_evals = <span class="syn-number">0</span>
+
+    <span class="syn-keyword">for</span> combo <span class="syn-keyword">in</span> itertools.product(*values):
+        params = dict(zip(keys, combo))
+        model = model_fn(**params)
+        model.fit(X_train, y_train)
+        score = evaluate(model, X_val, y_val)
+        n_evals += <span class="syn-number">1</span>
+
+        <span class="syn-keyword">if</span> score &gt; best_score:
+            best_score = score
+            best_params = params
+
+    <span class="syn-keyword">return</span> best_params, best_score, n_evals</code></pre><h3 id="step-2-random-search-from-scratch">ステップ2: ランダムサーチのゼロからの実装</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def random_search(model_fn, param_distributions, X_train, y_train,
+                  X_val, y_val, n_iter=50, seed=42):
+    rng = np.random.RandomState(seed)
+    best_score = -float("inf")
+    best_params = None
+
+    for _ in range(n_iter):
+        params = {k: sample(v, rng) for k, v in param_distributions.items()}
+        model = model_fn(**params)
+        model.fit(X_train, y_train)
+        score = evaluate(model, X_val, y_val)
+
+        if score &gt; best_score:
+            best_score = score
+            best_params = params
+
+    return best_params, best_score, n_iter'>Copy</button><code><span class="syn-keyword">def</span> random_search(model_fn, param_distributions, X_train, y_train,
+                  X_val, y_val, n_iter=<span class="syn-number">50</span>, seed=<span class="syn-number">42</span>):
+    rng = np.random.RandomState(seed)
+    best_score = -float(<span class="syn-string">"inf"</span>)
+    best_params = <span class="syn-keyword">None</span>
+
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n_iter):
+        params = {k: sample(v, rng) <span class="syn-keyword">for</span> k, v <span class="syn-keyword">in</span> param_distributions.items()}
+        model = model_fn(**params)
+        model.fit(X_train, y_train)
+        score = evaluate(model, X_val, y_val)
+
+        <span class="syn-keyword">if</span> score &gt; best_score:
+            best_score = score
+            best_params = params
+
+    <span class="syn-keyword">return</span> best_params, best_score, n_iter</code></pre><h3 id="step-3-bayesian-optimization-simplified">ステップ3：ベイズ最適化（簡易版）</h3><p>コアアイデア: 観測された (ハイパーパラメータ, スコア) のペアにガウス過程を当てはめ、次に獲得関数を使って次にどこを見るかを決めます。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class SimpleBayesianOptimizer:
+    def __init__(self, search_space, n_initial=5):
+        self.search_space = search_space
+        self.n_initial = n_initial
+        self.X_observed = []
+        self.y_observed = []
+
+    def _kernel(self, x1, x2, length_scale=1.0):
+        dists = np.sum((x1[:, None, :] - x2[None, :, :]) ** 2, axis=2)
+        return np.exp(-0.5 * dists / length_scale ** 2)
+
+    def _fit_gp(self, X_new):
+        X_obs = np.array(self.X_observed)
+        y_obs = np.array(self.y_observed)
+        y_mean = y_obs.mean()
+        y_centered = y_obs - y_mean
+
+        K = self._kernel(X_obs, X_obs) + 1e-4 * np.eye(len(X_obs))
+        K_star = self._kernel(X_new, X_obs)
+
+        L = np.linalg.cholesky(K)
+        alpha = np.linalg.solve(L.T, np.linalg.solve(L, y_centered))
+        mu = K_star @ alpha + y_mean
+
+        v = np.linalg.solve(L, K_star.T)
+        var = 1.0 - np.sum(v ** 2, axis=0)
+        var = np.maximum(var, 1e-6)
+
+        return mu, var
+
+    def _expected_improvement(self, mu, var, best_y):
+        sigma = np.sqrt(var)
+        z = (mu - best_y) / (sigma + 1e-10)
+        ei = sigma * (z * norm_cdf(z) + norm_pdf(z))
+        return ei
+
+    def suggest(self):
+        if len(self.X_observed) &lt; self.n_initial:
+            return sample_random(self.search_space)
+
+        candidates = [sample_random(self.search_space) for _ in range(500)]
+        X_cand = np.array([to_vector(c) for c in candidates])
+        mu, var = self._fit_gp(X_cand)
+        ei = self._expected_improvement(mu, var, max(self.y_observed))
+        return candidates[np.argmax(ei)]
+
+    def observe(self, params, score):
+        self.X_observed.append(to_vector(params))
+        self.y_observed.append(score)">Copy</button><code><span class="syn-keyword">class</span> SimpleBayesianOptimizer:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, search_space, n_initial=<span class="syn-number">5</span>):
+        <span class="syn-keyword">self</span>.search_space = search_space
+        <span class="syn-keyword">self</span>.n_initial = n_initial
+        <span class="syn-keyword">self</span>.X_observed = []
+        <span class="syn-keyword">self</span>.y_observed = []
+
+    <span class="syn-keyword">def</span> _kernel(<span class="syn-keyword">self</span>, x1, x2, length_scale=<span class="syn-number">1.0</span>):
+        dists = np.sum((x1[:, <span class="syn-keyword">None</span>, :] - x2[<span class="syn-keyword">None</span>, :, :]) ** <span class="syn-number">2</span>, axis=<span class="syn-number">2</span>)
+        <span class="syn-keyword">return</span> np.exp(-<span class="syn-number">0.5</span> * dists / length_scale ** <span class="syn-number">2</span>)
+
+    <span class="syn-keyword">def</span> _fit_gp(<span class="syn-keyword">self</span>, X_new):
+        X_obs = np.array(<span class="syn-keyword">self</span>.X_observed)
+        y_obs = np.array(<span class="syn-keyword">self</span>.y_observed)
+        y_mean = y_obs.mean()
+        y_centered = y_obs - y_mean
+
+        K = <span class="syn-keyword">self</span>._kernel(X_obs, X_obs) + 1e-<span class="syn-number">4</span> * np.eye(len(X_obs))
+        K_star = <span class="syn-keyword">self</span>._kernel(X_new, X_obs)
+
+        L = np.linalg.cholesky(K)
+        alpha = np.linalg.solve(L.T, np.linalg.solve(L, y_centered))
+        mu = K_star @ alpha + y_mean
+
+        v = np.linalg.solve(L, K_star.T)
+        var = <span class="syn-number">1.0</span> - np.sum(v ** <span class="syn-number">2</span>, axis=<span class="syn-number">0</span>)
+        var = np.maximum(var, 1e-<span class="syn-number">6</span>)
+
+        <span class="syn-keyword">return</span> mu, var
+
+    <span class="syn-keyword">def</span> _expected_improvement(<span class="syn-keyword">self</span>, mu, var, best_y):
+        sigma = np.sqrt(var)
+        z = (mu - best_y) / (sigma + 1e-<span class="syn-number">10</span>)
+        ei = sigma * (z * norm_cdf(z) + norm_pdf(z))
+        <span class="syn-keyword">return</span> ei
+
+    <span class="syn-keyword">def</span> suggest(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">if</span> len(<span class="syn-keyword">self</span>.X_observed) &lt; <span class="syn-keyword">self</span>.n_initial:
+            <span class="syn-keyword">return</span> sample_random(<span class="syn-keyword">self</span>.search_space)
+
+        candidates = [sample_random(<span class="syn-keyword">self</span>.search_space) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(<span class="syn-number">500</span>)]
+        X_cand = np.array([to_vector(c) <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> candidates])
+        mu, var = <span class="syn-keyword">self</span>._fit_gp(X_cand)
+        ei = <span class="syn-keyword">self</span>._expected_improvement(mu, var, max(<span class="syn-keyword">self</span>.y_observed))
+        <span class="syn-keyword">return</span> candidates[np.argmax(ei)]
+
+    <span class="syn-keyword">def</span> observe(<span class="syn-keyword">self</span>, params, score):
+        <span class="syn-keyword">self</span>.X_observed.append(to_vector(params))
+        <span class="syn-keyword">self</span>.y_observed.append(score)</code></pre><p>GPサーロゲートは各候補点に対して2つを与えます: 予測スコア（mu）と不確実性（var）。期待改善（Expected Improvement）はこれらをバランスさせます: モデルが高スコアを予測する点 OR 不確実性が高い点を優先します。初期はほとんどの点が高不確実性なので、オプティマイザは探索します。後になって最も有望な領域に焦点を絞ります。</p><h3 id="step-4-compare-all-methods">ステップ 4: すべての手法を比較する</h3><p>3 つすべての手法を同じ合成目的関数で実行して比較します。この比較では、各オプティマイザーを直接の目的関数で呼ぶ簡略化されたラッパーを使用します (モデル学習なし)。そのため、API は上記のモデルベースの実装と異なります:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def synthetic_objective(params):
+    lr = params[&quot;learning_rate&quot;]
+    depth = params[&quot;max_depth&quot;]
+    return -(np.log10(lr) + 2) ** 2 - (depth - 4) ** 2 + 10
+
+param_grid = {
+    &quot;learning_rate&quot;: [0.001, 0.01, 0.1, 1.0],
+    &quot;max_depth&quot;: [2, 3, 4, 5, 6, 7, 8],
+}
+
+grid_best = None
+grid_score = -float(&quot;inf&quot;)
+grid_history = []
+for combo in itertools.product(*param_grid.values()):
+    params = dict(zip(param_grid.keys(), combo))
+    score = synthetic_objective(params)
+    grid_history.append((params, score))
+    if score &gt; grid_score:
+        grid_score = score
+        grid_best = params
+
+param_dist = {
+    &quot;learning_rate&quot;: (&quot;log_float&quot;, 0.001, 1.0),
+    &quot;max_depth&quot;: (&quot;int&quot;, 2, 8),
+}
+
+rand_best = None
+rand_score = -float(&quot;inf&quot;)
+rand_history = []
+rng = np.random.RandomState(42)
+for _ in range(28):
+    params = {k: sample(v, rng) for k, v in param_dist.items()}
+    score = synthetic_objective(params)
+    rand_history.append((params, score))
+    if score &gt; rand_score:
+        rand_score = score
+        rand_best = params
+
+optimizer = SimpleBayesianOptimizer(param_dist, n_initial=5)
+bayes_history = []
+for _ in range(28):
+    params = optimizer.suggest()
+    score = synthetic_objective(params)
+    optimizer.observe(params, score)
+    bayes_history.append((params, score))
+bayes_score = max(s for _, s in bayes_history)
+
+print(f&quot;{'Method':&lt;20} {'Best Score':&gt;12} {'Evaluations':&gt;12}&quot;)
+print(&quot;-&quot; * 50)
+print(f&quot;{'Grid Search':&lt;20} {grid_score:&gt;12.4f} {len(grid_history):&gt;12}&quot;)
+print(f&quot;{'Random Search':&lt;20} {rand_score:&gt;12.4f} {len(rand_history):&gt;12}&quot;)
+print(f&quot;{'Bayesian Opt':&lt;20} {bayes_score:&gt;12.4f} {len(bayes_history):&gt;12}&quot;)">Copy</button><code><span class="syn-keyword">def</span> synthetic_objective(params):
+    lr = params[<span class="syn-string">"learning_rate"</span>]
+    depth = params[<span class="syn-string">"max_depth"</span>]
+    <span class="syn-keyword">return</span> -(np.log10(lr) + <span class="syn-number">2</span>) ** <span class="syn-number">2</span> - (depth - <span class="syn-number">4</span>) ** <span class="syn-number">2</span> + <span class="syn-number">10</span>
+
+param_grid = {
+    <span class="syn-string">"learning_rate"</span>: [<span class="syn-number">0.001</span>, <span class="syn-number">0.01</span>, <span class="syn-number">0.1</span>, <span class="syn-number">1.0</span>],
+    <span class="syn-string">"max_depth"</span>: [<span class="syn-number">2</span>, <span class="syn-number">3</span>, <span class="syn-number">4</span>, <span class="syn-number">5</span>, <span class="syn-number">6</span>, <span class="syn-number">7</span>, <span class="syn-number">8</span>],
+}
+
+grid_best = <span class="syn-keyword">None</span>
+grid_score = -float(<span class="syn-string">"inf"</span>)
+grid_history = []
+<span class="syn-keyword">for</span> combo <span class="syn-keyword">in</span> itertools.product(*param_grid.values()):
+    params = dict(zip(param_grid.keys(), combo))
+    score = synthetic_objective(params)
+    grid_history.append((params, score))
+    <span class="syn-keyword">if</span> score &gt; grid_score:
+        grid_score = score
+        grid_best = params
+
+param_dist = {
+    <span class="syn-string">"learning_rate"</span>: (<span class="syn-string">"log_float"</span>, <span class="syn-number">0.001</span>, <span class="syn-number">1.0</span>),
+    <span class="syn-string">"max_depth"</span>: (<span class="syn-string">"int"</span>, <span class="syn-number">2</span>, <span class="syn-number">8</span>),
+}
+
+rand_best = <span class="syn-keyword">None</span>
+rand_score = -float(<span class="syn-string">"inf"</span>)
+rand_history = []
+rng = np.random.RandomState(<span class="syn-number">42</span>)
+<span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(<span class="syn-number">28</span>):
+    params = {k: sample(v, rng) <span class="syn-keyword">for</span> k, v <span class="syn-keyword">in</span> param_dist.items()}
+    score = synthetic_objective(params)
+    rand_history.append((params, score))
+    <span class="syn-keyword">if</span> score &gt; rand_score:
+        rand_score = score
+        rand_best = params
+
+optimizer = SimpleBayesianOptimizer(param_dist, n_initial=<span class="syn-number">5</span>)
+bayes_history = []
+<span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(<span class="syn-number">28</span>):
+    params = optimizer.suggest()
+    score = synthetic_objective(params)
+    optimizer.observe(params, score)
+    bayes_history.append((params, score))
+bayes_score = max(s <span class="syn-keyword">for</span> _, s <span class="syn-keyword">in</span> bayes_history)
+
+<span class="syn-keyword">print</span>(f<span class="syn-string">"{'Method':&lt;20} {'Best Score':&gt;12} {'Evaluations':&gt;12}"</span>)
+<span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">50</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"{'Grid Search':&lt;20} {grid_score:&gt;12.4f} {len(grid_history):&gt;12}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"{'Random Search':&lt;20} {rand_score:&gt;12.4f} {len(rand_history):&gt;12}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"{'Bayesian Opt':&lt;20} {bayes_score:&gt;12.4f} {len(bayes_history):&gt;12}"</span>)</code></pre><p>同じ予算の場合、ベイズ最適化は、明らかに悪い領域で評価を無駄にしないため、通常は最も速く最良のスコアを見つけます。ランダム探索はグリッド探索より広い範囲をカバーします。グリッド探索が勝つのは、ハイパーパラメータが非常に少なく、網羅的に試す余裕がある場合だけです。</p><h2 id="use-it" class=" section-use">It を使う</h2><h3 id="optuna-in-practice">Optuna の実践</h3><p>Optuna は本格的なハイパーパラメータ調整に推奨されるライブラリ。プルーニング、分散探索、可視化が標準で備わっている。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import optuna
+
+def objective(trial):
+    lr = trial.suggest_float("learning_rate", 1e-4, 1e-1, log=True)
+    n_est = trial.suggest_int("n_estimators", 50, 500)
+    max_depth = trial.suggest_int("max_depth", 2, 10)
+
+    model = GradientBoostingRegressor(
+        learning_rate=lr,
+        n_estimators=n_est,
+        max_depth=max_depth,
+    )
+    model.fit(X_train, y_train)
+    return mean_squared_error(y_val, model.predict(X_val))
+
+study = optuna.create_study(direction="minimize")
+study.optimize(objective, n_trials=100)
+
+print(f"Best params: {study.best_params}")
+print(f"Best MSE: {study.best_value:.4f}")'>Copy</button><code><span class="syn-keyword">import</span> optuna
+
+<span class="syn-keyword">def</span> objective(trial):
+    lr = trial.suggest_float(<span class="syn-string">"learning_rate"</span>, 1e-<span class="syn-number">4</span>, 1e-<span class="syn-number">1</span>, log=<span class="syn-keyword">True</span>)
+    n_est = trial.suggest_int(<span class="syn-string">"n_estimators"</span>, <span class="syn-number">50</span>, <span class="syn-number">500</span>)
+    max_depth = trial.suggest_int(<span class="syn-string">"max_depth"</span>, <span class="syn-number">2</span>, <span class="syn-number">10</span>)
+
+    model = GradientBoostingRegressor(
+        learning_rate=lr,
+        n_estimators=n_est,
+        max_depth=max_depth,
+    )
+    model.fit(X_train, y_train)
+    <span class="syn-keyword">return</span> mean_squared_error(y_val, model.predict(X_val))
+
+study = optuna.create_study(direction=<span class="syn-string">"minimize"</span>)
+study.optimize(objective, n_trials=<span class="syn-number">100</span>)
+
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Best params: {study.best_params}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Best MSE: {study.best_value:.4f}"</span>)</code></pre><p>Optuna（ハイパーパラメータ探索フレームワーク）の主要機能：</p><ul><li>対数スケールで探索するのが最適なパラメーター（学習率、正則化など）には <code>suggest_float(..., log=True)</code></li><li>整数パラメーターには <code>suggest_int</code></li><li>離散的な選択肢には <code>suggest_categorical</code></li><li>悪いトライアルの早期停止のための組み込みMedianPruner</li><li>分析には <code>study.trials_dataframe()</code></li></ul><h3 id="optuna-with-pruning">プルーニング付きの Optuna</h3><p>剪定は有望でない試行を早期に終了し、大量の計算を節約する。パターンは次のとおり:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import optuna
+from sklearn.model_selection import cross_val_score
+
+def objective(trial):
+    params = {
+        "learning_rate": trial.suggest_float("lr", 1e-4, 0.5, log=True),
+        "max_depth": trial.suggest_int("max_depth", 2, 10),
+        "n_estimators": trial.suggest_int("n_estimators", 50, 500),
+        "subsample": trial.suggest_float("subsample", 0.5, 1.0),
+    }
+
+    model = GradientBoostingRegressor(**params)
+    scores = cross_val_score(model, X_train, y_train, cv=3,
+                             scoring="neg_mean_squared_error")
+    mean_score = -scores.mean()
+
+    trial.report(mean_score, step=0)
+    if trial.should_prune():
+        raise optuna.TrialPruned()
+
+    return mean_score
+
+pruner = optuna.pruners.MedianPruner(n_startup_trials=10, n_warmup_steps=5)
+study = optuna.create_study(direction="minimize", pruner=pruner)
+study.optimize(objective, n_trials=200)'>Copy</button><code><span class="syn-keyword">import</span> optuna
+<span class="syn-keyword">from</span> sklearn.model_selection <span class="syn-keyword">import</span> cross_val_score
+
+<span class="syn-keyword">def</span> objective(trial):
+    params = {
+        <span class="syn-string">"learning_rate"</span>: trial.suggest_float(<span class="syn-string">"lr"</span>, 1e-<span class="syn-number">4</span>, <span class="syn-number">0.5</span>, log=<span class="syn-keyword">True</span>),
+        <span class="syn-string">"max_depth"</span>: trial.suggest_int(<span class="syn-string">"max_depth"</span>, <span class="syn-number">2</span>, <span class="syn-number">10</span>),
+        <span class="syn-string">"n_estimators"</span>: trial.suggest_int(<span class="syn-string">"n_estimators"</span>, <span class="syn-number">50</span>, <span class="syn-number">500</span>),
+        <span class="syn-string">"subsample"</span>: trial.suggest_float(<span class="syn-string">"subsample"</span>, <span class="syn-number">0.5</span>, <span class="syn-number">1.0</span>),
+    }
+
+    model = GradientBoostingRegressor(**params)
+    scores = cross_val_score(model, X_train, y_train, cv=<span class="syn-number">3</span>,
+                             scoring=<span class="syn-string">"neg_mean_squared_error"</span>)
+    mean_score = -scores.mean()
+
+    trial.report(mean_score, step=<span class="syn-number">0</span>)
+    <span class="syn-keyword">if</span> trial.should_prune():
+        <span class="syn-keyword">raise</span> optuna.TrialPruned()
+
+    <span class="syn-keyword">return</span> mean_score
+
+pruner = optuna.pruners.MedianPruner(n_startup_trials=<span class="syn-number">10</span>, n_warmup_steps=<span class="syn-number">5</span>)
+study = optuna.create_study(direction=<span class="syn-string">"minimize"</span>, pruner=pruner)
+study.optimize(objective, n_trials=<span class="syn-number">200</span>)</code></pre><p><code>MedianPruner</code> は、トライアルの中間値が同じステップのすべての完了済みトライアルの中央値より悪い場合にトライアルを停止します。プルーニングには、<code>trial.report()</code> を呼び出して中間メトリクスを報告し、<code>trial.should_prune()</code> でトライアルを停止すべきか確認する必要があります。<code>n_startup_trials=10</code> は、プルーニングが働く前に少なくとも10トライアルが完全に完了することを保証します。これは通常、総計算量の40〜60%を節約します</p><h3 id="sklearn-s-built-in-tuners">sklearn の組み込みチューナー</h3><p>簡単な実験では、sklearn が <code>GridSearchCV</code>、<code>RandomizedSearchCV</code>、<code>HalvingRandomSearchCV</code> を提供します：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from sklearn.model_selection import RandomizedSearchCV
+from scipy.stats import loguniform, randint
+
+param_dist = {
+    "learning_rate": loguniform(1e-4, 0.5),
+    "max_depth": randint(2, 10),
+    "n_estimators": randint(50, 500),
+}
+
+search = RandomizedSearchCV(
+    GradientBoostingRegressor(),
+    param_dist,
+    n_iter=100,
+    cv=5,
+    scoring="neg_mean_squared_error",
+    random_state=42,
+    n_jobs=-1,
+)
+search.fit(X_train, y_train)
+print(f"Best params: {search.best_params_}")
+print(f"Best CV MSE: {-search.best_score_:.4f}")'>Copy</button><code><span class="syn-keyword">from</span> sklearn.model_selection <span class="syn-keyword">import</span> RandomizedSearchCV
+<span class="syn-keyword">from</span> scipy.stats <span class="syn-keyword">import</span> loguniform, randint
+
+param_dist = {
+    <span class="syn-string">"learning_rate"</span>: loguniform(1e-<span class="syn-number">4</span>, <span class="syn-number">0.5</span>),
+    <span class="syn-string">"max_depth"</span>: randint(<span class="syn-number">2</span>, <span class="syn-number">10</span>),
+    <span class="syn-string">"n_estimators"</span>: randint(<span class="syn-number">50</span>, <span class="syn-number">500</span>),
+}
+
+search = RandomizedSearchCV(
+    GradientBoostingRegressor(),
+    param_dist,
+    n_iter=<span class="syn-number">100</span>,
+    cv=<span class="syn-number">5</span>,
+    scoring=<span class="syn-string">"neg_mean_squared_error"</span>,
+    random_state=<span class="syn-number">42</span>,
+    n_jobs=-<span class="syn-number">1</span>,
+)
+search.fit(X_train, y_train)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Best params: {search.best_params_}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Best CV MSE: {-search.best_score_:.4f}"</span>)</code></pre><p>学習率と正則化には <code>loguniform</code> を scipy から、整数ハイパーパラメータには <code>randint</code> を使う。<code>n_jobs=-1</code> フラグはすべての CPU コアで並列化する。</p><h3 id="common-mistakes-in-hyperparameter-tuning">Common Mistakes in Hyperparameter Tuning</h3><p><strong>前処理を通じたデータリーク。</strong> 交差検証の前に全データセットでスケーラーを fit すると、検証フォールドの情報が学習に漏れます。常に前処理を <code>Pipeline</code> 内に置き、学習フォールドのみで fit してください。</p><p><strong>検証セットへの過学習。</strong> 数千回の試行を実行すると、事実上検証セットで訓練していることになる。最終性能推定にはネストした交差検証を使うか、チューニング中は決して触らない別個のテストセットを保留する。</p><p><strong>検索範囲を狭くしすぎる。</strong> 最良の値が検索空間の境界にあるなら、十分に広く検索していない。最適な値は範囲の外にあるかもしれない。最良のパラメータが端にあるか常に確認する。</p><p><strong>Ignoring interaction effects.</strong> 学習率と推定器の数はブースティングで強く相互作用する。低い学習率にはより多くの推定器が必要。独立に調整すると、一緒に調整するより結果が悪くなる。</p><p><strong>反復モデルに早期停止を使っていない。</strong> 勾配ブースティングやニューラルネットワークでは、n_estimators または epochs を大きな値に設定して早期停止を使用します。これは反復回数をハイパーパラメータとして調整するより厳密に優れています。</p><h2 id="exercises" class="">演習</h2><ol><li>同じ総予算 (例: 50 回の評価) でグリッドサーチとランダムサーチを実行します。見つかった最良のスコアを比較します。異なるシードで 10 回の試行を実行します。ランダムサーチが勝つのはどのくらいの頻度ですか。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li>Hyperband をゼロから実装します。81個の構成から始め、それぞれ1エポック学習します。各ラウンドで上位1/3を保持し、その予算を3倍にします。総計算量（全構成のエポック数の合計）を、81個の構成をフル予算で実行した場合と比較します。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li>レッスン 11 の勾配ブースティング実装に学習率スケジューラ（コサインアニーリング）を追加する。固定学習率と比べて効果があるか？</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li>Optuna を使って実際のデータセット (例: sklearn の breast cancer dataset) で RandomForestClassifier を調整する。<code>optuna.visualization.plot_param_importances(study)</code> を使って、どのハイパーパラメータが最も重要かを確認する。これはこのレッスンの重要度ランキングと一致するか?</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li>簡易な獲得関数（Expected Improvement）を実装し、探索対活用のデモを行う。サロゲートモデルの平均と不確実性をプロットし、EI が次にどこで評価するかを示す。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>ハイパーパラメータ</td><td class="col-says">"ユーザーが選ぶ設定"</td><td>訓練前に設定され、データから学習されるのではなく学習プロセスを制御する値</td></tr><tr><td>グリッドサーチ（grid search）</td><td class="col-says">「すべての組み合わせを試す」</td><td>指定されたパラメータグリッドに対する網羅的探索。計算量は指数関数的。</td></tr><tr><td>Random search</td><td class="col-says">「ランダムにサンプリングするだけ」</td><td>ハイパーパラメータを分布からサンプリングする。グリッドサーチより重要な次元をよくカバーする。</td></tr><tr><td>Bayesian optimization</td><td class="col-says">「スマート検索」</td><td>目的の代理モデルを使用して、次にどこを評価するかを決め、探索と活用のバランスを取る</td></tr><tr><td>サロゲートモデル</td><td class="col-says">"安価な近似"</td><td>(通常はガウス過程) 観測された評価から高価な目的関数を近似するモデル</td></tr><tr><td>獲得関数</td><td class="col-says">「次にどこを見ればよいか」</td><td>期待改善と不確実性のバランスを取りながら候補点をスコア化する。EIとUCBが一般的な選択肢である。</td></tr><tr><td>Early stopping</td><td class="col-says">「時間の無駄を止める」</td><td>検証性能が改善しなくなったら学習を早期終了する</td></tr><tr><td>Hyperband</td><td class="col-says">「設定用のトーナメント表」</td><td>適応的なリソース割り当て: 多数の構成を小さな予算で開始し、最良のものを保持して予算を増やします</td></tr><tr><td>学習率スケジューラ</td><td class="col-says">「訓練中にlrを変更する」</td><td>訓練の過程で学習率を調整し、より良い収束を図る関数</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://jmlr.org/papers/v13/bergstra12a.html" target="_blank" rel="noopener">Bergstra &amp; Bengio: Random Search for Hyper-Parameter Optimization (2012)</a> -- ランダムサーチがグリッドサーチを上回ることを示した論文</li><li><a href="https://arxiv.org/abs/1206.2944" target="_blank" rel="noopener">Snoek et al., Practical Bayesian Optimization of Machine Learning Algorithms (2012)</a> -- 機械学習のためのベイズ最適化</li><li><a href="https://jmlr.org/papers/v18/16-558.html" target="_blank" rel="noopener">Li et al., Hyperband: A Novel Bandit-Based Approach (2018)</a> — Hyperbandの論文</li><li><a href="https://arxiv.org/abs/1907.10902" target="_blank" rel="noopener">Optuna: A Next-generation Hyperparameter Optimization Framework</a> -- Optunaの論文</li><li><a href="https://jmlr.org/papers/v20/18-444.html" target="_blank" rel="noopener">Probst et al., Tunability: Importance of Hyperparameters (2019)</a> -- どのハイパーパラメータが重要か</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">パラメータとハイパーパラメータの違いとは何か。</div><button type="button" class="quiz-opt">差はなく、これらは同義語である</button><button type="button" class="quiz-opt">パラメータは訓練中に学習される（重み、バイアス）。ハイパーパラメータは訓練開始前に設定される（学習率、最大深さ）</button><button type="button" class="quiz-opt">パラメータはニューラルネットワークにのみ適用され、ハイパーパラメータはツリーモデルに適用される</button><button type="button" class="quiz-opt">パラメータはユーザーが設定するもの、ハイパーパラメータは訓練中に学習されるもの</button><div class="quiz-exp">パラメータは訓練中に最適化アルゴリズムによって学習される（例：重み）。ハイパーパラメータは訓練前に設定され、学習の進み方を制御する（例：学習率、正則化の強さ）。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">4つのハイパーパラメータをそれぞれ5つの値でグリッドサーチする場合、評価は何回必要か？</div><button type="button" class="quiz-opt">625</button><button type="button" class="quiz-opt">20</button><button type="button" class="quiz-opt">4</button><button type="button" class="quiz-opt">25</button><div class="quiz-exp">グリッドサーチはすべての組み合わせを評価する：5^4 = 625。この指数的なスケーリングが、ハイパーパラメータが多いときにグリッドサーチが非現実的になる理由である。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜ同じ評価予算なら、ランダム探索はグリッド探索より優れることが多いのか？</div><button type="button" class="quiz-opt">ランダムサーチは常に大域最適解を見つけます</button><button type="button" class="quiz-opt">ほとんどのハイパーパラメータは有効次数が低いため、ランダム検索は重要なものをより密にカバーする</button><button type="button" class="quiz-opt">グリッドサーチは連続的なハイパーパラメータを扱えない</button><button type="button" class="quiz-opt">ランダムサーチはより良い最適化アルゴリズムを使用します</button><div class="quiz-exp">通常は特定の問題に対して1〜2個のハイパーパラメータだけが重要である。グリッドサーチは重要でないパラメータを変えるために評価を無駄にする。ランダムサーチは試行ごとにすべてのパラメータに固有の値を与え、重要な次元をより密にカバーする。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">ベイズ最適化において、獲得関数は何をバランスさせますか？</div><button type="button" class="quiz-opt">代理モデルのバイアスと分散</button><button type="button" class="quiz-opt">訓練速度とモデル精度</button><button type="button" class="quiz-opt">特徴数とサンプル数</button><button type="button" class="quiz-opt">搾取（既知の良好な点の近くを探索）と探索（不確実な領域を探索）</button><div class="quiz-exp">獲得関数は、 exploitation（既知の良い結果に近い）と探索（サロゲートモデルが不確実な場所）をバランスさせることで、次にどこを評価するかを決めます。これにより、ランダムより効率的に探索を導きます。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">テストセットを使ってハイパーパラメータを調整し、最高のテスト性能を報告します。このアプローチの何が問題ですか？</div><button type="button" class="quiz-opt">なし——これは標準的なプラクティスです</button><button type="button" class="quiz-opt">テストセットはチューニングではなくトレーニングに使うべきです</button><button type="button" class="quiz-opt">ハイパーパラメータは整数のみであるべきです</button><button type="button" class="quiz-opt">テストセットに過適合しています。報告された性能は楽観的で、一般化するとは限りません</button><div class="quiz-exp">テストセットでチューニングすることは、それらの特定のサンプルでよく機能するハイパーパラメータを選んだことになります。これはテストセットへの過学習です。チューニングには検証セットを使い、テストセットは最終評価のために取っておいてください。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/02-ml-fundamentals/11-ensemble-methods/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">アンサンブル手法</div></a><a class="pg-next" href="../../../phases/02-ml-fundamentals/13-ml-pipelines/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">ML Pipelines</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

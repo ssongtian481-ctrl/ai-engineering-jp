@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>関数呼び出しとツール使用｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/09-function-calling/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="関数呼び出しとツール使用｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/09-function-calling/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="関数呼び出しとツール使用｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ11 LLMエンジニアリング", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/"}, {"@type": "ListItem", "position": 3, "name": "関数呼び出しとツール使用", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/09-function-calling/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "関数呼び出しとツール使用", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/09-function-calling/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item active" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><div class="nav-lessons"><a href="../../../phases/11-llm-engineering/01-prompt-engineering/index.html">01 プロンプトエンジニアリング：テクニックとパターン</a><a href="../../../phases/11-llm-engineering/02-few-shot-cot/index.html">02 フューショット、思考の連鎖、思考のツリー</a><a href="../../../phases/11-llm-engineering/03-structured-outputs/index.html">03 構造化出力：JSON、スキーマ検証、制約付きデコーディング</a><a href="../../../phases/11-llm-engineering/04-embeddings/index.html">04 埋め込みとベクトル表現</a><a href="../../../phases/11-llm-engineering/05-context-engineering/index.html">05 コンテキストエンジニアリング: ウィンドウ、予算、メモリ、検索</a><a href="../../../phases/11-llm-engineering/06-rag/index.html">06 RAG (Retrieval-Augmented Generation)</a><a href="../../../phases/11-llm-engineering/07-advanced-rag/index.html">07 高度なRAG（チャンキング、リランキング、ハイブリッド検索）</a><a href="../../../phases/11-llm-engineering/08-fine-tuning-lora/index.html">08 LoRA &amp; QLoRAによるファインチューニング</a><a class="active" href="../../../phases/11-llm-engineering/09-function-calling/index.html">09 関数呼び出しとツール使用</a><a href="../../../phases/11-llm-engineering/10-evaluation/index.html">10 LLM アプリケーションの評価とテスト</a><a href="../../../phases/11-llm-engineering/11-caching-cost/index.html">11 キャッシュ、レート制限、コスト最適化</a><a href="../../../phases/11-llm-engineering/12-guardrails/index.html">12 ガードレール、安全性・コンテンツ・フィルタリング（Guardrails, Safety &amp; Content Filtering）</a><a href="../../../phases/11-llm-engineering/13-production-app/index.html">13 プロダクション向けLLMアプリケーションの構築</a><a href="../../../phases/11-llm-engineering/14-model-context-protocol/index.html">14 モデルコンテキストプロトコル（MCP）</a><a href="../../../phases/11-llm-engineering/15-prompt-caching/index.html">15 プロンプトキャッシングとコンテキストキャッシング</a><a href="../../../phases/11-llm-engineering/16-langgraph-state-machines/index.html">16 エージェントステートマシン — グラフ、ノード、チェックポイント</a><a href="../../../phases/11-llm-engineering/17-agent-framework-tradeoffs/index.html">17 エージェントフレームワークのトレードオフ — グラフ、ロール、アクターのオーケストレーション</a></div><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/11-llm-engineering/index.html">11 LLMエンジニアリング</a><span>/</span><span>関数呼び出しとツール使用</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">関数呼び出しとツール使用</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: フェーズ11 レッスン03（構造化出力）</span></div>
+</header>
+<article class="content">
+<div class="motto">LLMは何もできない。テキストを生成するだけだ。それが能力のすべてである。天気を確認したり、データベースを問い合わせたり、メールを送ったり、コードを実行したり、ファイルを読んだりすることはできない。かつて見たすべての「AIエージェント」は、どの関数を呼ぶかを示すJSONを生成するLLMであり、その後であなたのコードが実際にそれを呼んでいる。モデルが脳であり、ツールが手であり、関数呼び出しがそれらをつなぐ神経系である。</div><p class="drop-cap"><strong>関連：</strong> Phase 11 · 14（Model Context Protocol）— ツールがホスト間で共有される場合、インラインの関数呼び出しからMCPサーバーへ移行する。このレッスンはインラインの場合を扱い、MCPはプロトコルの場合を扱う。</p><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>関数呼び出しループを実装する：ツールスキーマを定義し、モデルのツール呼び出し JSON を解析し、関数を実行し、結果を返す</li><li>モデルが確実に呼び出せる、明確な説明と型付きパラメータを備えたツールスキーマを設計する</li><li>複数の関数呼び出しを連結して複雑なクエリに答えるマルチターンのエージェントループを作成します。</li><li>関数呼び出しのエッジケースを処理する：並列ツール呼び出し、エラー伝播、無限のツールループの防止</li></ul></div><h2 id="the-problem" class="">問題</h2><p>チャットボットを構築します。ユーザーが「今の東京の天気は？」と尋ねます。</p><p>モデルは応答します：「リアルタイムの天気データにはアクセスできませんが、季節から判断すると、東京はおそらく摂氏15度くらいです…」</p><p>それは免責事項をまとったハルシネーションだ。モデルは天気を知らない。知ることは決してない。天気は毎時間変わる。モデルの学習データは数か月前のものだ。</p><p>正しい答えは OpenWeatherMap API を呼び出し、現在の温度を取得し、実際の数値を返すことを必要とします。モデルは API を呼び出せません。コードは呼び出せます。欠けているもの: モデルに「これらの引数で天気APIを呼び出す必要がある」と述べさせ、コードがそれを実行して結果をフィードバックできるようにする構造化されたプロトコル。</p><p>これは関数呼び出しです。モデルは、どの関数をどのような引数で呼び出すかを記述した構造化 JSON を出力します。アプリケーションがその関数を実行します。結果は会話に戻ります。モデルはその結果を使って最終回答を生成します。</p><p>関数呼び出しがないと、LLMは百科事典です。これがあると、エージェントになります。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-function-calling-loop">関数呼び出しループ</h3><p>すべてのツール使用インタラクションは同じ 5 ステップのループに従います。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">sequenceDiagram
+    participant U as User
+    participant A as Application
+    participant M as Model
+    participant T as Tool
+
+    U-&gt;&gt;A: "What's the weather in Tokyo?"
+    A-&gt;&gt;M: messages + tool definitions
+    M-&gt;&gt;A: tool_call: get_weather(city="Tokyo")
+    A-&gt;&gt;T: Execute get_weather("Tokyo")
+    T-&gt;&gt;A: {"temp": 18, "condition": "cloudy"}
+    A-&gt;&gt;M: tool_result + conversation
+    M-&gt;&gt;A: "It's 18C and cloudy in Tokyo."
+    A-&gt;&gt;U: Final response</div></div></div></details><p>ステップ1：ユーザーがメッセージを送信します。ステップ2：モデルはメッセージとツール定義（利用可能な関数を記述するJSON Schema）を受け取ります。ステップ3：テキストで応答する代わりに、モデルはツール呼び出し—関数名と引数を含む構造化JSONオブジェクト—を出力します。ステップ4：あなたのコードが関数を実行し、結果を捕捉します。ステップ5：結果がモデルに戻り、モデルは実データを得て最終回答を生成できるようになります。</p><p>モデルは何も実行しません。何をどの引数で呼ぶかだけを決めます。実行するのはあなたのコードです。</p><h3 id="tool-definitions-the-json-schema-contract">ツール定義: JSONスキーマ契約</h3><p>各ツールはJSON Schemaで定義され、モデルにその関数が何をするか、どのような引数を取るか、その引数がどのような型であるべきかを示す。</p><pre><span class="code-lang">json</span><button class="code-copy" data-code="{
+  &quot;type&quot;: &quot;function&quot;,
+  &quot;function&quot;: {
+    &quot;name&quot;: &quot;get_weather&quot;,
+    &quot;description&quot;: &quot;Get current weather for a city. Returns temperature in Celsius and conditions.&quot;,
+    &quot;parameters&quot;: {
+      &quot;type&quot;: &quot;object&quot;,
+      &quot;properties&quot;: {
+        &quot;city&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;description&quot;: &quot;City name, e.g. 'Tokyo' or 'San Francisco'&quot;
+        },
+        &quot;units&quot;: {
+          &quot;type&quot;: &quot;string&quot;,
+          &quot;enum&quot;: [&quot;celsius&quot;, &quot;fahrenheit&quot;],
+          &quot;description&quot;: &quot;Temperature units&quot;
+        }
+      },
+      &quot;required&quot;: [&quot;city&quot;]
+    }
+  }
+}">Copy</button><code>{
+  <span class="syn-string">"type"</span>: <span class="syn-string">"function"</span>,
+  <span class="syn-string">"function"</span>: {
+    <span class="syn-string">"name"</span>: <span class="syn-string">"get_weather"</span>,
+    <span class="syn-string">"description"</span>: <span class="syn-string">"Get current weather for a city. Returns temperature in Celsius and conditions."</span>,
+    <span class="syn-string">"parameters"</span>: {
+      <span class="syn-string">"type"</span>: <span class="syn-string">"object"</span>,
+      <span class="syn-string">"properties"</span>: {
+        <span class="syn-string">"city"</span>: {
+          <span class="syn-string">"type"</span>: <span class="syn-string">"string"</span>,
+          <span class="syn-string">"description"</span>: <span class="syn-string">"City name, e.g. 'Tokyo' or 'San Francisco'"</span>
+        },
+        <span class="syn-string">"units"</span>: {
+          <span class="syn-string">"type"</span>: <span class="syn-string">"string"</span>,
+          <span class="syn-string">"enum"</span>: [<span class="syn-string">"celsius"</span>, <span class="syn-string">"fahrenheit"</span>],
+          <span class="syn-string">"description"</span>: <span class="syn-string">"Temperature units"</span>
+        }
+      },
+      <span class="syn-string">"required"</span>: [<span class="syn-string">"city"</span>]
+    }
+  }
+}</code></pre><p><code>description</code> フィールドは重要です。モデルはそれらを読んで、ツールをいつどのように使うかを判断します。「gets weather」のような漠然とした説明は、「Get current weather for a city. Returns temperature in Celsius and conditions.」よりも悪いツール選択を招きます。説明はツール選択のためのプロンプトです</p><h3 id="provider-comparison">プロバイダ比較</h3><p>すべての主要プロバイダーは関数呼び出しをサポートしますが、API表面は異なります。</p><div class="table-wrap"><table><thead><tr><th>プロバイダ</th><th>APIパラメーター</th><th>ツール呼び出し形式</th><th>並列呼び出し</th><th>強制呼び出し（Forced Calling）</th></tr></thead><tbody><tr><td>OpenAI（GPT-5、o4）</td><td><code>tools</code></td><td><code>tool_calls[].function</code></td><td>はい（1ターンあたり複数）</td><td><code>tool_choice="required"</code></td></tr><tr><td>Anthropic（Claude 4.6/4.7）</td><td><code>tools</code></td><td><code>content[].type="tool_use"</code></td><td>はい（複数のブロック）</td><td><code>tool_choice={"type":"any"}</code></td></tr><tr><td>Google（Gemini 3）</td><td><code>function_declarations</code></td><td><code>functionCall</code></td><td>はい</td><td><code>function_calling_config</code></td></tr><tr><td>オープンウェイト（Llama 4、Qwen3、DeepSeek-V3）</td><td>Llama 4ではネイティブ<code>tools</code>、それ以外ではHermesまたはChatML</td><td>混合</td><td>モデル依存</td><td>プロンプトベース、または対応していれば<code>tool_choice</code></td></tr></tbody></table></div><p>2026年までに、3つのクローズドプロバイダーはほぼ同一のJSONスキーマベースのフォーマットに収束した。Llama 4はOpenAIの形式に一致するネイティブな<code>tools</code>フィールドを搭載している。オープンウェイトのファインチューンは依然としてばらつきがあるが、サードパーティのファインチューンではHermes形式（NousResearch）が最も一般的。ホストをまたいでツールを共有する場合は、インラインの関数呼び出しよりもMCP（Phase 11 · 14）を優先する——サーバーはどの方式でも同じだ。</p><h3 id="tool-choice-auto-required-specific">ツール選択: Auto、Required、Specific</h3><p>モデルがツールを使うタイミングを制御できます。</p><p><strong>自動</strong>（デフォルト）：モデルがツールを呼ぶか直接応答するかを決定します。「2+2は？」-- 直接応答します。「天気は？」-- ツールを呼びます。</p><p><strong>必須</strong>: モデルは少なくとも1つのツールを呼ぶ必要がある。ユーザーの意図がツールを必要とすると分かっているときにこれを使う。モデルが実際のデータを調べる代わりに推測するのを防ぐ。</p><p><strong>特定の関数</strong>: モデルに特定の関数を呼び出させます。<code>tool_choice={"type":"function", "function": {"name": "get_weather"}}</code> は、クエリに関係なく天気ツールが呼ばれることを保証します。これはルーティングに使います。上流ロジックがすでに必要なツールを決定している場合です。</p><h3 id="parallel-function-calling">並列関数呼び出し</h3><p>GPT-4oとClaudeは1回のターンで複数の関数を呼び出せます。ユーザーが尋ねます：「東京とニューヨークの天気は？」モデルは同時に2つのツール呼び出しを出力します：</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='[
+  {"name": "get_weather", "arguments": {"city": "Tokyo"}},
+  {"name": "get_weather", "arguments": {"city": "New York"}}
+]'>Copy</button><code>[
+  {<span class="syn-string">"name"</span>: <span class="syn-string">"get_weather"</span>, <span class="syn-string">"arguments"</span>: {<span class="syn-string">"city"</span>: <span class="syn-string">"Tokyo"</span>}},
+  {<span class="syn-string">"name"</span>: <span class="syn-string">"get_weather"</span>, <span class="syn-string">"arguments"</span>: {<span class="syn-string">"city"</span>: <span class="syn-string">"New York"</span>}}
+]</code></pre><p>あなたのコードが両方（理想的には並行して）を実行し、両方の結果を返し、モデルが単一の応答に統合します。これにより、ラウンドトリップが 2 回から 1 回に減ります。1 クエリあたり 5〜10 回のツール呼び出しを持つエージェントでは、並行呼び出しによりレイテンシが 60〜80% 削減されます。</p><h3 id="structured-outputs-vs-function-calling">構造化出力と関数呼び出し</h3><p>レッスン 03 は構造化出力を扱った。関数呼び出しは同じ JSON Schema の仕組みを使うが、目的が異なる。</p><p><strong>構造化出力</strong>: モデルに特定の形状でデータを生成させる。出力が最終製品である。例: テキストから製品情報を <code>{name, price, in_stock}</code> として抽出する。</p><p><strong>関数呼び出し</strong>: モデルがアクションを実行する意図を宣言します。出力は中間ステップです。例：<code>get_weather(city="Tokyo")</code> -- モデルはアクションを要求しているのであって、最終回答を生成しているのではありません。</p><p>データ抽出したい場合は構造化出力を使用する。モデルに外部システムと相互作用させたい場合は関数呼び出しを使用する。</p><h3 id="security-the-non-negotiable-rules">セキュリティ：交渉の余地のないルール（The Non-Negotiable Rules）</h3><p>関数呼び出しはLLMに与えられる最も危険な能力だ。モデルは何を実行するかを選ぶ。ツールセットにデータベースクエリが含まれていれば、モデルがクエリを構築する。シェルコマンドが含まれていれば、モデルがそれらを書く。</p><p><strong>Rule 1: Never pass model-generated SQL directly to a database.</strong> モデルはDROP TABLEやUNIONインジェクション、すべての行を返すクエリを生成するし、実際に生成する。必ずパラメータ化する。必ず検証する。必ず操作の許可リストを使う。</p><p><strong>Rule 2: Allowlist functions.</strong> モデルは、明示的に定義した関数だけを呼び出せる。「名前で任意の関数を実行する」汎用ツールを決して作らない。内部関数が50あるなら、ユーザーに必要な5つだけ公開する。</p><p><strong>Rule 3: Validate arguments.</strong> モデルが <code>"; DROP TABLE users; --"</code> という都市名を渡す可能性がある。実行前に、すべての引数を期待される型・範囲・形式に対して検証する。</p><p><strong>Rule 4: Sanitize tool results.</strong> ツールが機密データ（APIキー、PII、内部エラー）を返す場合、モデルに返す前にそれをフィルタする。モデルはツール結果を応答にそのまま含める。</p><p><strong>Rule 5: Rate limit tool calls.</strong> ループ中のモデルはツールを何百回も呼び得る。上限を設定する（1会話あたり10〜20回程度が妥当）。無限ループを断つ。</p><h3 id="error-handling">エラー処理</h3><p>ツールは失敗する。APIはタイムアウトする。データベースはダウンする。ファイルは存在しない。モデルはツールがなぜ失敗したのかを把握できる必要がある。</p><p>例外ではなく、構造化されたツール結果としてエラーを返す:</p><pre><span class="code-lang">json</span><button class="code-copy" data-code="{
+  &quot;error&quot;: true,
+  &quot;message&quot;: &quot;City 'Toky' not found. Did you mean 'Tokyo'?&quot;,
+  &quot;code&quot;: &quot;CITY_NOT_FOUND&quot;
+}">Copy</button><code>{
+  <span class="syn-string">"error"</span>: <span class="syn-keyword">true</span>,
+  <span class="syn-string">"message"</span>: <span class="syn-string">"City 'Toky' not found. Did you mean 'Tokyo'?"</span>,
+  <span class="syn-string">"code"</span>: <span class="syn-string">"CITY_NOT_FOUND"</span>
+}</code></pre><p>モデルはこれを読み、引数を調整して再試行します。モデルは構造化されたエラーメッセージから自己修正するのが得意です。空のレスポンスや一般的な「何か問題が発生しました」というエラーからの回復は苦手です。</p><h3 id="mcp-model-context-protocol">MCP: Model Context Protocol</h3><p>MCP はツール相互運用性のための Anthropic のオープン標準である。各アプリケーションが独自のツールを定義する代わりに、MCP はユニバーサルなプロトコルを提供する。ツールは MCP サーバーが提供し、MCP クライアント（Claude Code、Cursor、またはあなたの application など）が消費する。</p><p>1つのMCPサーバーは、互換性のあるクライアントにツールを公開できます。Postgres MCPサーバーは、MCP互換のエージェントにデータベースへのアクセスを提供します。GitHub MCPサーバーは、どのエージェントにもリポジトリへのアクセスを提供します。ツールは一度だけ定義され、どこでも使われます。</p><p>MCP は、関数呼び出しに対して HTTP がネットワークに対してあるのと同じ関係にある。トランスポート層を標準化することで、ツールをポータブルにする。</p><div class="lesson-figure" data-figure="mx-tool-call-loop"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">mx-tool-call-loop</span><span class="figure-note">静的ビルドでは省略されたインタラクティブな図</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-define-the-tool-registry">ステップ 1: ツールレジストリの定義（Define the Tool Registry）</h3><p>ツール定義とその実装を保存するレジストリを作成します。各ツールにはJSON Schema定義（モデルが見るもの）とPython関数（コードが実行するもの）があります。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import ast
+import json
+import math
+import time
+import hashlib
+
+
+TOOL_REGISTRY = {}
+
+
+def register_tool(name, description, parameters, function):
+    TOOL_REGISTRY[name] = {
+        "definition": {
+            "type": "function",
+            "function": {
+                "name": name,
+                "description": description,
+                "parameters": parameters,
+            },
+        },
+        "function": function,
+    }'>Copy</button><code><span class="syn-keyword">import</span> ast
+<span class="syn-keyword">import</span> json
+<span class="syn-keyword">import</span> math
+<span class="syn-keyword">import</span> time
+<span class="syn-keyword">import</span> hashlib
+
+
+TOOL_REGISTRY = {}
+
+
+<span class="syn-keyword">def</span> register_tool(name, description, parameters, function):
+    TOOL_REGISTRY[name] = {
+        <span class="syn-string">"definition"</span>: {
+            <span class="syn-string">"type"</span>: <span class="syn-string">"function"</span>,
+            <span class="syn-string">"function"</span>: {
+                <span class="syn-string">"name"</span>: name,
+                <span class="syn-string">"description"</span>: description,
+                <span class="syn-string">"parameters"</span>: parameters,
+            },
+        },
+        <span class="syn-string">"function"</span>: function,
+    }</code></pre><h3 id="step-2-implement-5-tools">ステップ2：5つのツールを実装する</h3><p>計算機、天気検索、ウェブ検索シミュレータ、ファイルリーダー、コードランナーを作成します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def calculator(expression, precision=2):
+    allowed = set(&quot;0123456789+-*/.() &quot;)
+    if not all(c in allowed for c in expression):
+        return {&quot;error&quot;: True, &quot;message&quot;: f&quot;Invalid characters in expression: {expression}&quot;}
+    try:
+        result = eval(expression, {&quot;__builtins__&quot;: {}}, {&quot;math&quot;: math})
+        return {&quot;result&quot;: round(float(result), precision), &quot;expression&quot;: expression}
+    except Exception as e:
+        return {&quot;error&quot;: True, &quot;message&quot;: str(e)}
+
+
+WEATHER_DB = {
+    &quot;tokyo&quot;: {&quot;temp_c&quot;: 18, &quot;condition&quot;: &quot;cloudy&quot;, &quot;humidity&quot;: 72, &quot;wind_kph&quot;: 14},
+    &quot;new york&quot;: {&quot;temp_c&quot;: 22, &quot;condition&quot;: &quot;sunny&quot;, &quot;humidity&quot;: 45, &quot;wind_kph&quot;: 8},
+    &quot;london&quot;: {&quot;temp_c&quot;: 12, &quot;condition&quot;: &quot;rainy&quot;, &quot;humidity&quot;: 88, &quot;wind_kph&quot;: 22},
+    &quot;san francisco&quot;: {&quot;temp_c&quot;: 16, &quot;condition&quot;: &quot;foggy&quot;, &quot;humidity&quot;: 80, &quot;wind_kph&quot;: 18},
+    &quot;sydney&quot;: {&quot;temp_c&quot;: 25, &quot;condition&quot;: &quot;sunny&quot;, &quot;humidity&quot;: 55, &quot;wind_kph&quot;: 10},
+}
+
+
+def get_weather(city, units=&quot;celsius&quot;):
+    key = city.lower().strip()
+    if key not in WEATHER_DB:
+        suggestions = [c for c in WEATHER_DB if c.startswith(key[:3])]
+        return {
+            &quot;error&quot;: True,
+            &quot;message&quot;: f&quot;City '{city}' not found.&quot;,
+            &quot;suggestions&quot;: suggestions,
+            &quot;code&quot;: &quot;CITY_NOT_FOUND&quot;,
+        }
+    data = WEATHER_DB[key].copy()
+    if units == &quot;fahrenheit&quot;:
+        data[&quot;temp_f&quot;] = round(data[&quot;temp_c&quot;] * 9 / 5 + 32, 1)
+        del data[&quot;temp_c&quot;]
+    data[&quot;city&quot;] = city
+    return data
+
+
+SEARCH_DB = {
+    &quot;python function calling&quot;: [
+        {&quot;title&quot;: &quot;OpenAI Function Calling Guide&quot;, &quot;url&quot;: &quot;https://platform.openai.com/docs/guides/function-calling&quot;, &quot;snippet&quot;: &quot;Learn how to connect LLMs to external tools.&quot;},
+        {&quot;title&quot;: &quot;Anthropic Tool Use&quot;, &quot;url&quot;: &quot;https://docs.anthropic.com/en/docs/tool-use&quot;, &quot;snippet&quot;: &quot;Claude can interact with external tools and APIs.&quot;},
+    ],
+    &quot;MCP protocol&quot;: [
+        {&quot;title&quot;: &quot;Model Context Protocol&quot;, &quot;url&quot;: &quot;https://modelcontextprotocol.io&quot;, &quot;snippet&quot;: &quot;An open standard for connecting AI models to data sources.&quot;},
+    ],
+    &quot;weather API&quot;: [
+        {&quot;title&quot;: &quot;OpenWeatherMap API&quot;, &quot;url&quot;: &quot;https://openweathermap.org/api&quot;, &quot;snippet&quot;: &quot;Free weather API with current, forecast, and historical data.&quot;},
+    ],
+}
+
+
+def web_search(query, max_results=3):
+    key = query.lower().strip()
+    for db_key, results in SEARCH_DB.items():
+        if db_key in key or key in db_key:
+            return {&quot;query&quot;: query, &quot;results&quot;: results[:max_results], &quot;total&quot;: len(results)}
+    return {&quot;query&quot;: query, &quot;results&quot;: [], &quot;total&quot;: 0}
+
+
+FILE_SYSTEM = {
+    &quot;data/config.json&quot;: '{&quot;model&quot;: &quot;gpt-4o&quot;, &quot;temperature&quot;: 0.7, &quot;max_tokens&quot;: 4096}',
+    &quot;data/users.csv&quot;: &quot;name,email,role\nAlice,alice@example.com,admin\nBob,bob@example.com,user&quot;,
+    &quot;README.md&quot;: &quot;# My Project\nA tool-use agent built from scratch.&quot;,
+}
+
+
+def read_file(path):
+    if &quot;..&quot; in path or path.startswith(&quot;/&quot;):
+        return {&quot;error&quot;: True, &quot;message&quot;: &quot;Path traversal not allowed.&quot;, &quot;code&quot;: &quot;FORBIDDEN&quot;}
+    if path not in FILE_SYSTEM:
+        available = list(FILE_SYSTEM.keys())
+        return {&quot;error&quot;: True, &quot;message&quot;: f&quot;File '{path}' not found.&quot;, &quot;available_files&quot;: available, &quot;code&quot;: &quot;NOT_FOUND&quot;}
+    content = FILE_SYSTEM[path]
+    return {&quot;path&quot;: path, &quot;content&quot;: content, &quot;size_bytes&quot;: len(content), &quot;lines&quot;: content.count(&quot;\n&quot;) + 1}
+
+
+def run_code(code, language=&quot;python&quot;):
+    if language != &quot;python&quot;:
+        return {&quot;error&quot;: True, &quot;message&quot;: f&quot;Language '{language}' not supported. Only 'python' is available.&quot;}
+    try:
+        tree = ast.parse(code)
+    except SyntaxError as e:
+        return {&quot;error&quot;: True, &quot;message&quot;: f&quot;SyntaxError: {e}&quot;, &quot;code&quot;: &quot;SYNTAX_ERROR&quot;}
+    unsafe_names = {&quot;exec&quot;, &quot;eval&quot;, &quot;compile&quot;, &quot;__import__&quot;, &quot;open&quot;, &quot;globals&quot;, &quot;locals&quot;, &quot;vars&quot;, &quot;getattr&quot;, &quot;setattr&quot;, &quot;delattr&quot;}
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            return {&quot;error&quot;: True, &quot;message&quot;: &quot;Forbidden operation: import is not allowed&quot;, &quot;code&quot;: &quot;SECURITY_VIOLATION&quot;}
+        if isinstance(node, ast.Attribute) and node.attr.startswith(&quot;__&quot;) and node.attr.endswith(&quot;__&quot;):
+            return {&quot;error&quot;: True, &quot;message&quot;: &quot;Forbidden operation: dunder attribute access is not allowed&quot;, &quot;code&quot;: &quot;SECURITY_VIOLATION&quot;}
+        if isinstance(node, ast.Name) and node.id in unsafe_names:
+            return {&quot;error&quot;: True, &quot;message&quot;: f&quot;Forbidden operation: {node.id} is not allowed&quot;, &quot;code&quot;: &quot;SECURITY_VIOLATION&quot;}
+    try:
+        local_vars = {}
+        exec(code, {&quot;__builtins__&quot;: {&quot;print&quot;: print, &quot;range&quot;: range, &quot;len&quot;: len, &quot;str&quot;: str, &quot;int&quot;: int, &quot;float&quot;: float, &quot;list&quot;: list, &quot;dict&quot;: dict, &quot;sum&quot;: sum, &quot;min&quot;: min, &quot;max&quot;: max, &quot;abs&quot;: abs, &quot;round&quot;: round, &quot;sorted&quot;: sorted, &quot;enumerate&quot;: enumerate, &quot;zip&quot;: zip, &quot;map&quot;: map, &quot;filter&quot;: filter, &quot;math&quot;: math}}, local_vars)
+        result = local_vars.get(&quot;result&quot;, None)
+        return {&quot;success&quot;: True, &quot;result&quot;: result, &quot;variables&quot;: {k: str(v) for k, v in local_vars.items() if not k.startswith(&quot;_&quot;)}}
+    except Exception as e:
+        return {&quot;error&quot;: True, &quot;message&quot;: f&quot;{type(e).__name__}: {e}&quot;}">Copy</button><code><span class="syn-keyword">def</span> calculator(expression, precision=<span class="syn-number">2</span>):
+    allowed = set(<span class="syn-string">"0123456789+-*/.() "</span>)
+    <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> all(c <span class="syn-keyword">in</span> allowed <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> expression):
+        <span class="syn-keyword">return</span> {<span class="syn-string">"error"</span>: <span class="syn-keyword">True</span>, <span class="syn-string">"message"</span>: f<span class="syn-string">"Invalid characters in expression: {expression}"</span>}
+    <span class="syn-keyword">try</span>:
+        result = eval(expression, {<span class="syn-string">"__builtins__"</span>: {}}, {<span class="syn-string">"math"</span>: math})
+        <span class="syn-keyword">return</span> {<span class="syn-string">"result"</span>: round(float(result), precision), <span class="syn-string">"expression"</span>: expression}
+    <span class="syn-keyword">except</span> Exception <span class="syn-keyword">as</span> e:
+        <span class="syn-keyword">return</span> {<span class="syn-string">"error"</span>: <span class="syn-keyword">True</span>, <span class="syn-string">"message"</span>: str(e)}
+
+
+WEATHER_DB = {
+    <span class="syn-string">"tokyo"</span>: {<span class="syn-string">"temp_c"</span>: <span class="syn-number">18</span>, <span class="syn-string">"condition"</span>: <span class="syn-string">"cloudy"</span>, <span class="syn-string">"humidity"</span>: <span class="syn-number">72</span>, <span class="syn-string">"wind_kph"</span>: <span class="syn-number">14</span>},
+    <span class="syn-string">"new york"</span>: {<span class="syn-string">"temp_c"</span>: <span class="syn-number">22</span>, <span class="syn-string">"condition"</span>: <span class="syn-string">"sunny"</span>, <span class="syn-string">"humidity"</span>: <span class="syn-number">45</span>, <span class="syn-string">"wind_kph"</span>: <span class="syn-number">8</span>},
+    <span class="syn-string">"london"</span>: {<span class="syn-string">"temp_c"</span>: <span class="syn-number">12</span>, <span class="syn-string">"condition"</span>: <span class="syn-string">"rainy"</span>, <span class="syn-string">"humidity"</span>: <span class="syn-number">88</span>, <span class="syn-string">"wind_kph"</span>: <span class="syn-number">22</span>},
+    <span class="syn-string">"san francisco"</span>: {<span class="syn-string">"temp_c"</span>: <span class="syn-number">16</span>, <span class="syn-string">"condition"</span>: <span class="syn-string">"foggy"</span>, <span class="syn-string">"humidity"</span>: <span class="syn-number">80</span>, <span class="syn-string">"wind_kph"</span>: <span class="syn-number">18</span>},
+    <span class="syn-string">"sydney"</span>: {<span class="syn-string">"temp_c"</span>: <span class="syn-number">25</span>, <span class="syn-string">"condition"</span>: <span class="syn-string">"sunny"</span>, <span class="syn-string">"humidity"</span>: <span class="syn-number">55</span>, <span class="syn-string">"wind_kph"</span>: <span class="syn-number">10</span>},
+}
+
+
+<span class="syn-keyword">def</span> get_weather(city, units=<span class="syn-string">"celsius"</span>):
+    key = city.lower().strip()
+    <span class="syn-keyword">if</span> key <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> WEATHER_DB:
+        suggestions = [c <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> WEATHER_DB <span class="syn-keyword">if</span> c.startswith(key[:<span class="syn-number">3</span>])]
+        <span class="syn-keyword">return</span> {
+            <span class="syn-string">"error"</span>: <span class="syn-keyword">True</span>,
+            <span class="syn-string">"message"</span>: f<span class="syn-string">"City '{city}' not found."</span>,
+            <span class="syn-string">"suggestions"</span>: suggestions,
+            <span class="syn-string">"code"</span>: <span class="syn-string">"CITY_NOT_FOUND"</span>,
+        }
+    data = WEATHER_DB[key].copy()
+    <span class="syn-keyword">if</span> units == <span class="syn-string">"fahrenheit"</span>:
+        data[<span class="syn-string">"temp_f"</span>] = round(data[<span class="syn-string">"temp_c"</span>] * <span class="syn-number">9</span> / <span class="syn-number">5</span> + <span class="syn-number">32</span>, <span class="syn-number">1</span>)
+        del data[<span class="syn-string">"temp_c"</span>]
+    data[<span class="syn-string">"city"</span>] = city
+    <span class="syn-keyword">return</span> data
+
+
+SEARCH_DB = {
+    <span class="syn-string">"python function calling"</span>: [
+        {<span class="syn-string">"title"</span>: <span class="syn-string">"OpenAI Function Calling Guide"</span>, <span class="syn-string">"url"</span>: <span class="syn-string">"https://platform.openai.com/docs/guides/function-calling"</span>, <span class="syn-string">"snippet"</span>: <span class="syn-string">"Learn how to connect LLMs to external tools."</span>},
+        {<span class="syn-string">"title"</span>: <span class="syn-string">"Anthropic Tool Use"</span>, <span class="syn-string">"url"</span>: <span class="syn-string">"https://docs.anthropic.com/en/docs/tool-use"</span>, <span class="syn-string">"snippet"</span>: <span class="syn-string">"Claude can interact with external tools and APIs."</span>},
+    ],
+    <span class="syn-string">"MCP protocol"</span>: [
+        {<span class="syn-string">"title"</span>: <span class="syn-string">"Model Context Protocol"</span>, <span class="syn-string">"url"</span>: <span class="syn-string">"https://modelcontextprotocol.io"</span>, <span class="syn-string">"snippet"</span>: <span class="syn-string">"An open standard for connecting AI models to data sources."</span>},
+    ],
+    <span class="syn-string">"weather API"</span>: [
+        {<span class="syn-string">"title"</span>: <span class="syn-string">"OpenWeatherMap API"</span>, <span class="syn-string">"url"</span>: <span class="syn-string">"https://openweathermap.org/api"</span>, <span class="syn-string">"snippet"</span>: <span class="syn-string">"Free weather API with current, forecast, and historical data."</span>},
+    ],
+}
+
+
+<span class="syn-keyword">def</span> web_search(query, max_results=<span class="syn-number">3</span>):
+    key = query.lower().strip()
+    <span class="syn-keyword">for</span> db_key, results <span class="syn-keyword">in</span> SEARCH_DB.items():
+        <span class="syn-keyword">if</span> db_key <span class="syn-keyword">in</span> key <span class="syn-keyword">or</span> key <span class="syn-keyword">in</span> db_key:
+            <span class="syn-keyword">return</span> {<span class="syn-string">"query"</span>: query, <span class="syn-string">"results"</span>: results[:max_results], <span class="syn-string">"total"</span>: len(results)}
+    <span class="syn-keyword">return</span> {<span class="syn-string">"query"</span>: query, <span class="syn-string">"results"</span>: [], <span class="syn-string">"total"</span>: <span class="syn-number">0</span>}
+
+
+FILE_SYSTEM = {
+    <span class="syn-string">"data/config.json"</span>: '{<span class="syn-string">"model"</span>: <span class="syn-string">"gpt-4o"</span>, <span class="syn-string">"temperature"</span>: <span class="syn-number">0.7</span>, <span class="syn-string">"max_tokens"</span>: <span class="syn-number">4096</span>}',
+    <span class="syn-string">"data/users.csv"</span>: <span class="syn-string">"name,email,role\nAlice,alice@example.com,admin\nBob,bob@example.com,user"</span>,
+    <span class="syn-string">"README.md"</span>: <span class="syn-string">" TOK0 
+}
+
+
+def read_file(path):
+    if "</span>..<span class="syn-string">" in path or path.startswith("</span>/<span class="syn-string">"):
+        return {"</span>error<span class="syn-string">": True, "</span>message<span class="syn-string">": "</span>Path traversal <span class="syn-keyword">not</span> allowed.<span class="syn-string">", "</span>code<span class="syn-string">": "</span>FORBIDDEN<span class="syn-string">"}
+    if path not in FILE_SYSTEM:
+        available = list(FILE_SYSTEM.keys())
+        return {"</span>error<span class="syn-string">": True, "</span>message<span class="syn-string">": f"</span>File '{path}' <span class="syn-keyword">not</span> found.<span class="syn-string">", "</span>available_files<span class="syn-string">": available, "</span>code<span class="syn-string">": "</span>NOT_FOUND<span class="syn-string">"}
+    content = FILE_SYSTEM[path]
+    return {"</span>path<span class="syn-string">": path, "</span>content<span class="syn-string">": content, "</span>size_bytes<span class="syn-string">": len(content), "</span>lines<span class="syn-string">": content.count("</span>\n<span class="syn-string">") + 1}
+
+
+def run_code(code, language="</span>python<span class="syn-string">"):
+    if language != "</span>python<span class="syn-string">":
+        return {"</span>error<span class="syn-string">": True, "</span>message<span class="syn-string">": f"</span>Language '{language}' <span class="syn-keyword">not</span> supported. Only 'python' <span class="syn-keyword">is</span> available.<span class="syn-string">"}
+    try:
+        tree = ast.parse(code)
+    except SyntaxError as e:
+        return {"</span>error<span class="syn-string">": True, "</span>message<span class="syn-string">": f"</span>SyntaxError: {e}<span class="syn-string">", "</span>code<span class="syn-string">": "</span>SYNTAX_ERROR<span class="syn-string">"}
+    unsafe_names = {"</span>exec<span class="syn-string">", "</span>eval<span class="syn-string">", "</span>compile<span class="syn-string">", "</span>__import__<span class="syn-string">", "</span>open<span class="syn-string">", "</span>globals<span class="syn-string">", "</span>locals<span class="syn-string">", "</span>vars<span class="syn-string">", "</span>getattr<span class="syn-string">", "</span>setattr<span class="syn-string">", "</span>delattr<span class="syn-string">"}
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Import, ast.ImportFrom)):
+            return {"</span>error<span class="syn-string">": True, "</span>message<span class="syn-string">": "</span>Forbidden operation: <span class="syn-keyword">import</span> <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> allowed<span class="syn-string">", "</span>code<span class="syn-string">": "</span>SECURITY_VIOLATION<span class="syn-string">"}
+        if isinstance(node, ast.Attribute) and node.attr.startswith("</span>__<span class="syn-string">") and node.attr.endswith("</span>__<span class="syn-string">"):
+            return {"</span>error<span class="syn-string">": True, "</span>message<span class="syn-string">": "</span>Forbidden operation: dunder attribute access <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> allowed<span class="syn-string">", "</span>code<span class="syn-string">": "</span>SECURITY_VIOLATION<span class="syn-string">"}
+        if isinstance(node, ast.Name) and node.id in unsafe_names:
+            return {"</span>error<span class="syn-string">": True, "</span>message<span class="syn-string">": f"</span>Forbidden operation: {node.id} <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> allowed<span class="syn-string">", "</span>code<span class="syn-string">": "</span>SECURITY_VIOLATION<span class="syn-string">"}
+    try:
+        local_vars = {}
+        exec(code, {"</span>__builtins__<span class="syn-string">": {"</span><span class="syn-keyword">print</span><span class="syn-string">": print, "</span>range<span class="syn-string">": range, "</span>len<span class="syn-string">": len, "</span>str<span class="syn-string">": str, "</span>int<span class="syn-string">": int, "</span>float<span class="syn-string">": float, "</span>list<span class="syn-string">": list, "</span>dict<span class="syn-string">": dict, "</span>sum<span class="syn-string">": sum, "</span>min<span class="syn-string">": min, "</span>max<span class="syn-string">": max, "</span>abs<span class="syn-string">": abs, "</span>round<span class="syn-string">": round, "</span>sorted<span class="syn-string">": sorted, "</span>enumerate<span class="syn-string">": enumerate, "</span>zip<span class="syn-string">": zip, "</span>map<span class="syn-string">": map, "</span>filter<span class="syn-string">": filter, "</span>math<span class="syn-string">": math}}, local_vars)
+        result = local_vars.get("</span>result<span class="syn-string">", None)
+        return {"</span>success<span class="syn-string">": True, "</span>result<span class="syn-string">": result, "</span>variables<span class="syn-string">": {k: str(v) for k, v in local_vars.items() if not k.startswith("</span>_<span class="syn-string">")}}
+    except Exception as e:
+        return {"</span>error<span class="syn-string">": True, "</span>message<span class="syn-string">": f"</span>{type(e).__name__}: {e}"}</code></pre><p>部分文字列のブロックリストはコードをテキストとして読むため、文字列一致が文字通り綴らないものを見逃す。コードを構文木にパースしてたどることで、ガードは<code>import</code>文、ダンダー属性アクセス（<code>__class__</code>や<code>__globals__</code>のチェーンで本物のインタプリタに到達するもの）、および安全でない組み込み名を、綴りではなく構造で拒否できる。それでもこれを教学用フィルタとして扱い、実際の境界とは考えないこと。プロセス内ガードは実行するコードとインタプリタを共有し、意図的な呼び出し元は依然として到達可能なオブジェクトを見つけられる。本番システムは、信頼できないコードを別プロセスまたはコンテナ（権限を落としたサブプロセス、gVisor、Firecracker、またはホスト型コードランナー）で実行し、脱出が攻撃者をサービスではなく使い捨ての箱に入れるようにする。</p><h3 id="step-3-register-all-tools">ステップ3：すべてのツールの登録</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def register_all_tools():
+    register_tool(
+        &quot;calculator&quot;, &quot;Evaluate a mathematical expression. Supports +, -, *, /, parentheses, and decimals. Returns the numeric result.&quot;,
+        {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {&quot;expression&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Math expression, e.g. '(10 + 5) * 3'&quot;}, &quot;precision&quot;: {&quot;type&quot;: &quot;integer&quot;, &quot;description&quot;: &quot;Decimal places in result&quot;, &quot;default&quot;: 2}}, &quot;required&quot;: [&quot;expression&quot;]},
+        calculator,
+    )
+    register_tool(
+        &quot;get_weather&quot;, &quot;Get current weather for a city. Returns temperature, condition, humidity, and wind speed.&quot;,
+        {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {&quot;city&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;City name, e.g. 'Tokyo' or 'San Francisco'&quot;}, &quot;units&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;celsius&quot;, &quot;fahrenheit&quot;], &quot;description&quot;: &quot;Temperature units, defaults to celsius&quot;}}, &quot;required&quot;: [&quot;city&quot;]},
+        get_weather,
+    )
+    register_tool(
+        &quot;web_search&quot;, &quot;Search the web for information. Returns a list of results with title, URL, and snippet.&quot;,
+        {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {&quot;query&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Search query&quot;}, &quot;max_results&quot;: {&quot;type&quot;: &quot;integer&quot;, &quot;description&quot;: &quot;Maximum results to return&quot;, &quot;default&quot;: 3}}, &quot;required&quot;: [&quot;query&quot;]},
+        web_search,
+    )
+    register_tool(
+        &quot;read_file&quot;, &quot;Read the contents of a file. Returns the file content, size, and line count.&quot;,
+        {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {&quot;path&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Relative file path, e.g. 'data/config.json'&quot;}}, &quot;required&quot;: [&quot;path&quot;]},
+        read_file,
+    )
+    register_tool(
+        &quot;run_code&quot;, &quot;Run a small Python snippet behind a static-analysis guard and a restricted interpreter. This is a teaching filter, not real isolation. Set a 'result' variable to return output.&quot;,
+        {&quot;type&quot;: &quot;object&quot;, &quot;properties&quot;: {&quot;code&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;description&quot;: &quot;Python code to execute&quot;}, &quot;language&quot;: {&quot;type&quot;: &quot;string&quot;, &quot;enum&quot;: [&quot;python&quot;], &quot;description&quot;: &quot;Programming language&quot;}}, &quot;required&quot;: [&quot;code&quot;]},
+        run_code,
+    )">Copy</button><code><span class="syn-keyword">def</span> register_all_tools():
+    register_tool(
+        <span class="syn-string">"calculator"</span>, <span class="syn-string">"Evaluate a mathematical expression. Supports +, -, *, /, parentheses, and decimals. Returns the numeric result."</span>,
+        {<span class="syn-string">"type"</span>: <span class="syn-string">"object"</span>, <span class="syn-string">"properties"</span>: {<span class="syn-string">"expression"</span>: {<span class="syn-string">"type"</span>: <span class="syn-string">"string"</span>, <span class="syn-string">"description"</span>: <span class="syn-string">"Math expression, e.g. '(10 + 5) * 3'"</span>}, <span class="syn-string">"precision"</span>: {<span class="syn-string">"type"</span>: <span class="syn-string">"integer"</span>, <span class="syn-string">"description"</span>: <span class="syn-string">"Decimal places in result"</span>, <span class="syn-string">"default"</span>: <span class="syn-number">2</span>}}, <span class="syn-string">"required"</span>: [<span class="syn-string">"expression"</span>]},
+        calculator,
+    )
+    register_tool(
+        <span class="syn-string">"get_weather"</span>, <span class="syn-string">"Get current weather for a city. Returns temperature, condition, humidity, and wind speed."</span>,
+        {<span class="syn-string">"type"</span>: <span class="syn-string">"object"</span>, <span class="syn-string">"properties"</span>: {<span class="syn-string">"city"</span>: {<span class="syn-string">"type"</span>: <span class="syn-string">"string"</span>, <span class="syn-string">"description"</span>: <span class="syn-string">"City name, e.g. 'Tokyo' or 'San Francisco'"</span>}, <span class="syn-string">"units"</span>: {<span class="syn-string">"type"</span>: <span class="syn-string">"string"</span>, <span class="syn-string">"enum"</span>: [<span class="syn-string">"celsius"</span>, <span class="syn-string">"fahrenheit"</span>], <span class="syn-string">"description"</span>: <span class="syn-string">"Temperature units, defaults to celsius"</span>}}, <span class="syn-string">"required"</span>: [<span class="syn-string">"city"</span>]},
+        get_weather,
+    )
+    register_tool(
+        <span class="syn-string">"web_search"</span>, <span class="syn-string">"Search the web for information. Returns a list of results with title, URL, and snippet."</span>,
+        {<span class="syn-string">"type"</span>: <span class="syn-string">"object"</span>, <span class="syn-string">"properties"</span>: {<span class="syn-string">"query"</span>: {<span class="syn-string">"type"</span>: <span class="syn-string">"string"</span>, <span class="syn-string">"description"</span>: <span class="syn-string">"Search query"</span>}, <span class="syn-string">"max_results"</span>: {<span class="syn-string">"type"</span>: <span class="syn-string">"integer"</span>, <span class="syn-string">"description"</span>: <span class="syn-string">"Maximum results to return"</span>, <span class="syn-string">"default"</span>: <span class="syn-number">3</span>}}, <span class="syn-string">"required"</span>: [<span class="syn-string">"query"</span>]},
+        web_search,
+    )
+    register_tool(
+        <span class="syn-string">"read_file"</span>, <span class="syn-string">"Read the contents of a file. Returns the file content, size, and line count."</span>,
+        {<span class="syn-string">"type"</span>: <span class="syn-string">"object"</span>, <span class="syn-string">"properties"</span>: {<span class="syn-string">"path"</span>: {<span class="syn-string">"type"</span>: <span class="syn-string">"string"</span>, <span class="syn-string">"description"</span>: <span class="syn-string">"Relative file path, e.g. 'data/config.json'"</span>}}, <span class="syn-string">"required"</span>: [<span class="syn-string">"path"</span>]},
+        read_file,
+    )
+    register_tool(
+        <span class="syn-string">"run_code"</span>, <span class="syn-string">"Run a small Python snippet behind a static-analysis guard and a restricted interpreter. This is a teaching filter, not real isolation. Set a 'result' variable to return output."</span>,
+        {<span class="syn-string">"type"</span>: <span class="syn-string">"object"</span>, <span class="syn-string">"properties"</span>: {<span class="syn-string">"code"</span>: {<span class="syn-string">"type"</span>: <span class="syn-string">"string"</span>, <span class="syn-string">"description"</span>: <span class="syn-string">"Python code to execute"</span>}, <span class="syn-string">"language"</span>: {<span class="syn-string">"type"</span>: <span class="syn-string">"string"</span>, <span class="syn-string">"enum"</span>: [<span class="syn-string">"python"</span>], <span class="syn-string">"description"</span>: <span class="syn-string">"Programming language"</span>}}, <span class="syn-string">"required"</span>: [<span class="syn-string">"code"</span>]},
+        run_code,
+    )</code></pre><h3 id="step-4-build-the-function-calling-loop">ステップ 4: 関数呼び出しループを構築する</h3><p>これはコアエンジンです。モデルがどのツールを呼ぶかを決定し、ツールを実行し、結果をフィードバックすることをシミュレートします。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def simulate_model_decision(user_message, tools, conversation_history):
+    msg = user_message.lower()
+
+    if any(word in msg for word in [&quot;weather&quot;, &quot;temperature&quot;, &quot;forecast&quot;]):
+        cities = []
+        for city in WEATHER_DB:
+            if city in msg:
+                cities.append(city)
+        if not cities:
+            for word in msg.split():
+                if word.capitalize() in [c.title() for c in WEATHER_DB]:
+                    cities.append(word)
+        if not cities:
+            cities = [&quot;tokyo&quot;]
+        calls = []
+        for city in cities:
+            calls.append({&quot;name&quot;: &quot;get_weather&quot;, &quot;arguments&quot;: {&quot;city&quot;: city.title()}})
+        return calls
+
+    if any(word in msg for word in [&quot;calculate&quot;, &quot;compute&quot;, &quot;math&quot;, &quot;what is&quot;, &quot;how much&quot;]):
+        for token in msg.split():
+            if any(c in token for c in &quot;+-*/&quot;):
+                return [{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: token}}]
+        if &quot;+&quot; in msg or &quot;-&quot; in msg or &quot;*&quot; in msg or &quot;/&quot; in msg:
+            expr = &quot;&quot;.join(c for c in msg if c in &quot;0123456789+-*/.() &quot;)
+            if expr.strip():
+                return [{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: expr.strip()}}]
+        return [{&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;0&quot;}}]
+
+    if any(word in msg for word in [&quot;search&quot;, &quot;find&quot;, &quot;look up&quot;, &quot;google&quot;]):
+        query = msg.replace(&quot;search for&quot;, &quot;&quot;).replace(&quot;look up&quot;, &quot;&quot;).replace(&quot;find&quot;, &quot;&quot;).strip()
+        return [{&quot;name&quot;: &quot;web_search&quot;, &quot;arguments&quot;: {&quot;query&quot;: query}}]
+
+    if any(word in msg for word in [&quot;read&quot;, &quot;file&quot;, &quot;open&quot;, &quot;cat&quot;, &quot;show&quot;]):
+        for path in FILE_SYSTEM:
+            if path.split(&quot;/&quot;)[-1].split(&quot;.&quot;)[0] in msg:
+                return [{&quot;name&quot;: &quot;read_file&quot;, &quot;arguments&quot;: {&quot;path&quot;: path}}]
+        return [{&quot;name&quot;: &quot;read_file&quot;, &quot;arguments&quot;: {&quot;path&quot;: &quot;README.md&quot;}}]
+
+    if any(word in msg for word in [&quot;run&quot;, &quot;execute&quot;, &quot;code&quot;, &quot;python&quot;]):
+        return [{&quot;name&quot;: &quot;run_code&quot;, &quot;arguments&quot;: {&quot;code&quot;: &quot;result = 'Hello from the sandbox!'&quot;, &quot;language&quot;: &quot;python&quot;}}]
+
+    return []
+
+
+def execute_tool_call(tool_call):
+    name = tool_call[&quot;name&quot;]
+    args = tool_call[&quot;arguments&quot;]
+
+    if name not in TOOL_REGISTRY:
+        return {&quot;error&quot;: True, &quot;message&quot;: f&quot;Unknown tool: {name}&quot;, &quot;code&quot;: &quot;UNKNOWN_TOOL&quot;}
+
+    tool = TOOL_REGISTRY[name]
+    func = tool[&quot;function&quot;]
+    start = time.time()
+
+    try:
+        result = func(**args)
+    except TypeError as e:
+        result = {&quot;error&quot;: True, &quot;message&quot;: f&quot;Invalid arguments: {e}&quot;}
+
+    elapsed_ms = round((time.time() - start) * 1000, 2)
+    return {&quot;tool&quot;: name, &quot;result&quot;: result, &quot;execution_time_ms&quot;: elapsed_ms}
+
+
+def run_function_calling_loop(user_message, max_iterations=5):
+    conversation = [{&quot;role&quot;: &quot;user&quot;, &quot;content&quot;: user_message}]
+    tool_definitions = [t[&quot;definition&quot;] for t in TOOL_REGISTRY.values()]
+    all_tool_results = []
+
+    for iteration in range(max_iterations):
+        tool_calls = simulate_model_decision(user_message, tool_definitions, conversation)
+
+        if not tool_calls:
+            break
+
+        results = []
+        for call in tool_calls:
+            result = execute_tool_call(call)
+            results.append(result)
+
+        conversation.append({&quot;role&quot;: &quot;assistant&quot;, &quot;content&quot;: None, &quot;tool_calls&quot;: tool_calls})
+
+        for result in results:
+            conversation.append({&quot;role&quot;: &quot;tool&quot;, &quot;content&quot;: json.dumps(result[&quot;result&quot;]), &quot;tool_name&quot;: result[&quot;tool&quot;]})
+
+        all_tool_results.extend(results)
+        break
+
+    return {&quot;conversation&quot;: conversation, &quot;tool_results&quot;: all_tool_results, &quot;iterations&quot;: iteration + 1 if tool_calls else 0}">Copy</button><code><span class="syn-keyword">def</span> simulate_model_decision(user_message, tools, conversation_history):
+    msg = user_message.lower()
+
+    <span class="syn-keyword">if</span> any(word <span class="syn-keyword">in</span> msg <span class="syn-keyword">for</span> word <span class="syn-keyword">in</span> [<span class="syn-string">"weather"</span>, <span class="syn-string">"temperature"</span>, <span class="syn-string">"forecast"</span>]):
+        cities = []
+        <span class="syn-keyword">for</span> city <span class="syn-keyword">in</span> WEATHER_DB:
+            <span class="syn-keyword">if</span> city <span class="syn-keyword">in</span> msg:
+                cities.append(city)
+        <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> cities:
+            <span class="syn-keyword">for</span> word <span class="syn-keyword">in</span> msg.split():
+                <span class="syn-keyword">if</span> word.capitalize() <span class="syn-keyword">in</span> [c.title() <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> WEATHER_DB]:
+                    cities.append(word)
+        <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> cities:
+            cities = [<span class="syn-string">"tokyo"</span>]
+        calls = []
+        <span class="syn-keyword">for</span> city <span class="syn-keyword">in</span> cities:
+            calls.append({<span class="syn-string">"name"</span>: <span class="syn-string">"get_weather"</span>, <span class="syn-string">"arguments"</span>: {<span class="syn-string">"city"</span>: city.title()}})
+        <span class="syn-keyword">return</span> calls
+
+    <span class="syn-keyword">if</span> any(word <span class="syn-keyword">in</span> msg <span class="syn-keyword">for</span> word <span class="syn-keyword">in</span> [<span class="syn-string">"calculate"</span>, <span class="syn-string">"compute"</span>, <span class="syn-string">"math"</span>, <span class="syn-string">"what is"</span>, <span class="syn-string">"how much"</span>]):
+        <span class="syn-keyword">for</span> token <span class="syn-keyword">in</span> msg.split():
+            <span class="syn-keyword">if</span> any(c <span class="syn-keyword">in</span> token <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> <span class="syn-string">"+-*/"</span>):
+                <span class="syn-keyword">return</span> [{<span class="syn-string">"name"</span>: <span class="syn-string">"calculator"</span>, <span class="syn-string">"arguments"</span>: {<span class="syn-string">"expression"</span>: token}}]
+        <span class="syn-keyword">if</span> <span class="syn-string">"+"</span> <span class="syn-keyword">in</span> msg <span class="syn-keyword">or</span> <span class="syn-string">"-"</span> <span class="syn-keyword">in</span> msg <span class="syn-keyword">or</span> <span class="syn-string">"*"</span> <span class="syn-keyword">in</span> msg <span class="syn-keyword">or</span> <span class="syn-string">"/"</span> <span class="syn-keyword">in</span> msg:
+            expr = <span class="syn-string">""</span>.join(c <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> msg <span class="syn-keyword">if</span> c <span class="syn-keyword">in</span> <span class="syn-string">"0123456789+-*/.() "</span>)
+            <span class="syn-keyword">if</span> expr.strip():
+                <span class="syn-keyword">return</span> [{<span class="syn-string">"name"</span>: <span class="syn-string">"calculator"</span>, <span class="syn-string">"arguments"</span>: {<span class="syn-string">"expression"</span>: expr.strip()}}]
+        <span class="syn-keyword">return</span> [{<span class="syn-string">"name"</span>: <span class="syn-string">"calculator"</span>, <span class="syn-string">"arguments"</span>: {<span class="syn-string">"expression"</span>: <span class="syn-string">"0"</span>}}]
+
+    <span class="syn-keyword">if</span> any(word <span class="syn-keyword">in</span> msg <span class="syn-keyword">for</span> word <span class="syn-keyword">in</span> [<span class="syn-string">"search"</span>, <span class="syn-string">"find"</span>, <span class="syn-string">"look up"</span>, <span class="syn-string">"google"</span>]):
+        query = msg.replace(<span class="syn-string">"search for"</span>, <span class="syn-string">""</span>).replace(<span class="syn-string">"look up"</span>, <span class="syn-string">""</span>).replace(<span class="syn-string">"find"</span>, <span class="syn-string">""</span>).strip()
+        <span class="syn-keyword">return</span> [{<span class="syn-string">"name"</span>: <span class="syn-string">"web_search"</span>, <span class="syn-string">"arguments"</span>: {<span class="syn-string">"query"</span>: query}}]
+
+    <span class="syn-keyword">if</span> any(word <span class="syn-keyword">in</span> msg <span class="syn-keyword">for</span> word <span class="syn-keyword">in</span> [<span class="syn-string">"read"</span>, <span class="syn-string">"file"</span>, <span class="syn-string">"open"</span>, <span class="syn-string">"cat"</span>, <span class="syn-string">"show"</span>]):
+        <span class="syn-keyword">for</span> path <span class="syn-keyword">in</span> FILE_SYSTEM:
+            <span class="syn-keyword">if</span> path.split(<span class="syn-string">"/"</span>)[-<span class="syn-number">1</span>].split(<span class="syn-string">"."</span>)[<span class="syn-number">0</span>] <span class="syn-keyword">in</span> msg:
+                <span class="syn-keyword">return</span> [{<span class="syn-string">"name"</span>: <span class="syn-string">"read_file"</span>, <span class="syn-string">"arguments"</span>: {<span class="syn-string">"path"</span>: path}}]
+        <span class="syn-keyword">return</span> [{<span class="syn-string">"name"</span>: <span class="syn-string">"read_file"</span>, <span class="syn-string">"arguments"</span>: {<span class="syn-string">"path"</span>: <span class="syn-string">"README.md"</span>}}]
+
+    <span class="syn-keyword">if</span> any(word <span class="syn-keyword">in</span> msg <span class="syn-keyword">for</span> word <span class="syn-keyword">in</span> [<span class="syn-string">"run"</span>, <span class="syn-string">"execute"</span>, <span class="syn-string">"code"</span>, <span class="syn-string">"python"</span>]):
+        <span class="syn-keyword">return</span> [{<span class="syn-string">"name"</span>: <span class="syn-string">"run_code"</span>, <span class="syn-string">"arguments"</span>: {<span class="syn-string">"code"</span>: <span class="syn-string">"result = 'Hello from the sandbox!'"</span>, <span class="syn-string">"language"</span>: <span class="syn-string">"python"</span>}}]
+
+    <span class="syn-keyword">return</span> []
+
+
+<span class="syn-keyword">def</span> execute_tool_call(tool_call):
+    name = tool_call[<span class="syn-string">"name"</span>]
+    args = tool_call[<span class="syn-string">"arguments"</span>]
+
+    <span class="syn-keyword">if</span> name <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> TOOL_REGISTRY:
+        <span class="syn-keyword">return</span> {<span class="syn-string">"error"</span>: <span class="syn-keyword">True</span>, <span class="syn-string">"message"</span>: f<span class="syn-string">"Unknown tool: {name}"</span>, <span class="syn-string">"code"</span>: <span class="syn-string">"UNKNOWN_TOOL"</span>}
+
+    tool = TOOL_REGISTRY[name]
+    func = tool[<span class="syn-string">"function"</span>]
+    start = time.time()
+
+    <span class="syn-keyword">try</span>:
+        result = func(**args)
+    <span class="syn-keyword">except</span> TypeError <span class="syn-keyword">as</span> e:
+        result = {<span class="syn-string">"error"</span>: <span class="syn-keyword">True</span>, <span class="syn-string">"message"</span>: f<span class="syn-string">"Invalid arguments: {e}"</span>}
+
+    elapsed_ms = round((time.time() - start) * <span class="syn-number">1000</span>, <span class="syn-number">2</span>)
+    <span class="syn-keyword">return</span> {<span class="syn-string">"tool"</span>: name, <span class="syn-string">"result"</span>: result, <span class="syn-string">"execution_time_ms"</span>: elapsed_ms}
+
+
+<span class="syn-keyword">def</span> run_function_calling_loop(user_message, max_iterations=<span class="syn-number">5</span>):
+    conversation = [{<span class="syn-string">"role"</span>: <span class="syn-string">"user"</span>, <span class="syn-string">"content"</span>: user_message}]
+    tool_definitions = [t[<span class="syn-string">"definition"</span>] <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> TOOL_REGISTRY.values()]
+    all_tool_results = []
+
+    <span class="syn-keyword">for</span> iteration <span class="syn-keyword">in</span> range(max_iterations):
+        tool_calls = simulate_model_decision(user_message, tool_definitions, conversation)
+
+        <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> tool_calls:
+            <span class="syn-keyword">break</span>
+
+        results = []
+        <span class="syn-keyword">for</span> call <span class="syn-keyword">in</span> tool_calls:
+            result = execute_tool_call(call)
+            results.append(result)
+
+        conversation.append({<span class="syn-string">"role"</span>: <span class="syn-string">"assistant"</span>, <span class="syn-string">"content"</span>: <span class="syn-keyword">None</span>, <span class="syn-string">"tool_calls"</span>: tool_calls})
+
+        <span class="syn-keyword">for</span> result <span class="syn-keyword">in</span> results:
+            conversation.append({<span class="syn-string">"role"</span>: <span class="syn-string">"tool"</span>, <span class="syn-string">"content"</span>: json.dumps(result[<span class="syn-string">"result"</span>]), <span class="syn-string">"tool_name"</span>: result[<span class="syn-string">"tool"</span>]})
+
+        all_tool_results.extend(results)
+        <span class="syn-keyword">break</span>
+
+    <span class="syn-keyword">return</span> {<span class="syn-string">"conversation"</span>: conversation, <span class="syn-string">"tool_results"</span>: all_tool_results, <span class="syn-string">"iterations"</span>: iteration + <span class="syn-number">1</span> <span class="syn-keyword">if</span> tool_calls <span class="syn-keyword">else</span> <span class="syn-number">0</span>}</code></pre><h3 id="step-5-argument-validation">ステップ5：引数の検証</h3><p>実行前にJSON Schemaに対してツール呼び出しの引数をチェックするバリデータを構築する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def validate_tool_arguments(tool_name, arguments):
+    if tool_name not in TOOL_REGISTRY:
+        return [f&quot;Unknown tool: {tool_name}&quot;]
+
+    schema = TOOL_REGISTRY[tool_name][&quot;definition&quot;][&quot;function&quot;][&quot;parameters&quot;]
+    errors = []
+
+    if not isinstance(arguments, dict):
+        return [f&quot;Arguments must be an object, got {type(arguments).__name__}&quot;]
+
+    for required_field in schema.get(&quot;required&quot;, []):
+        if required_field not in arguments:
+            errors.append(f&quot;Missing required argument: {required_field}&quot;)
+
+    properties = schema.get(&quot;properties&quot;, {})
+    for arg_name, arg_value in arguments.items():
+        if arg_name not in properties:
+            errors.append(f&quot;Unknown argument: {arg_name}&quot;)
+            continue
+
+        prop_schema = properties[arg_name]
+        expected_type = prop_schema.get(&quot;type&quot;)
+
+        type_checks = {&quot;string&quot;: str, &quot;integer&quot;: int, &quot;number&quot;: (int, float), &quot;boolean&quot;: bool, &quot;array&quot;: list, &quot;object&quot;: dict}
+        if expected_type in type_checks:
+            if not isinstance(arg_value, type_checks[expected_type]):
+                errors.append(f&quot;Argument '{arg_name}': expected {expected_type}, got {type(arg_value).__name__}&quot;)
+
+        if &quot;enum&quot; in prop_schema and arg_value not in prop_schema[&quot;enum&quot;]:
+            errors.append(f&quot;Argument '{arg_name}': '{arg_value}' not in {prop_schema['enum']}&quot;)
+
+    return errors">Copy</button><code><span class="syn-keyword">def</span> validate_tool_arguments(tool_name, arguments):
+    <span class="syn-keyword">if</span> tool_name <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> TOOL_REGISTRY:
+        <span class="syn-keyword">return</span> [f<span class="syn-string">"Unknown tool: {tool_name}"</span>]
+
+    schema = TOOL_REGISTRY[tool_name][<span class="syn-string">"definition"</span>][<span class="syn-string">"function"</span>][<span class="syn-string">"parameters"</span>]
+    errors = []
+
+    <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> isinstance(arguments, dict):
+        <span class="syn-keyword">return</span> [f<span class="syn-string">"Arguments must be an object, got {type(arguments).__name__}"</span>]
+
+    <span class="syn-keyword">for</span> required_field <span class="syn-keyword">in</span> schema.get(<span class="syn-string">"required"</span>, []):
+        <span class="syn-keyword">if</span> required_field <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> arguments:
+            errors.append(f<span class="syn-string">"Missing required argument: {required_field}"</span>)
+
+    properties = schema.get(<span class="syn-string">"properties"</span>, {})
+    <span class="syn-keyword">for</span> arg_name, arg_value <span class="syn-keyword">in</span> arguments.items():
+        <span class="syn-keyword">if</span> arg_name <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> properties:
+            errors.append(f<span class="syn-string">"Unknown argument: {arg_name}"</span>)
+            <span class="syn-keyword">continue</span>
+
+        prop_schema = properties[arg_name]
+        expected_type = prop_schema.get(<span class="syn-string">"type"</span>)
+
+        type_checks = {<span class="syn-string">"string"</span>: str, <span class="syn-string">"integer"</span>: int, <span class="syn-string">"number"</span>: (int, float), <span class="syn-string">"boolean"</span>: bool, <span class="syn-string">"array"</span>: list, <span class="syn-string">"object"</span>: dict}
+        <span class="syn-keyword">if</span> expected_type <span class="syn-keyword">in</span> type_checks:
+            <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> isinstance(arg_value, type_checks[expected_type]):
+                errors.append(f<span class="syn-string">"Argument '{arg_name}': expected {expected_type}, got {type(arg_value).__name__}"</span>)
+
+        <span class="syn-keyword">if</span> <span class="syn-string">"enum"</span> <span class="syn-keyword">in</span> prop_schema <span class="syn-keyword">and</span> arg_value <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> prop_schema[<span class="syn-string">"enum"</span>]:
+            errors.append(f<span class="syn-string">"Argument '{arg_name}': '{arg_value}' not in {prop_schema['enum']}"</span>)
+
+    <span class="syn-keyword">return</span> errors</code></pre><h3 id="step-6-run-the-demo">ステップ6：デモを実行</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def run_demo():
+    register_all_tools()
+
+    print(&quot;=&quot; * 60)
+    print(&quot;  Function Calling &amp; Tool Use Demo&quot;)
+    print(&quot;=&quot; * 60)
+
+    print(&quot;\n--- Registered Tools ---&quot;)
+    for name, tool in TOOL_REGISTRY.items():
+        desc = tool[&quot;definition&quot;][&quot;function&quot;][&quot;description&quot;][:60]
+        params = list(tool[&quot;definition&quot;][&quot;function&quot;][&quot;parameters&quot;].get(&quot;properties&quot;, {}).keys())
+        print(f&quot;  {name}: {desc}...&quot;)
+        print(f&quot;    params: {params}&quot;)
+
+    print(f&quot;\n--- Argument Validation ---&quot;)
+    validation_tests = [
+        (&quot;get_weather&quot;, {&quot;city&quot;: &quot;Tokyo&quot;}, &quot;Valid call&quot;),
+        (&quot;get_weather&quot;, {}, &quot;Missing required arg&quot;),
+        (&quot;get_weather&quot;, {&quot;city&quot;: &quot;Tokyo&quot;, &quot;units&quot;: &quot;kelvin&quot;}, &quot;Invalid enum value&quot;),
+        (&quot;calculator&quot;, {&quot;expression&quot;: 123}, &quot;Wrong type (int for string)&quot;),
+        (&quot;unknown_tool&quot;, {&quot;x&quot;: 1}, &quot;Unknown tool&quot;),
+    ]
+    for tool_name, args, label in validation_tests:
+        errors = validate_tool_arguments(tool_name, args)
+        status = &quot;VALID&quot; if not errors else f&quot;ERRORS: {errors}&quot;
+        print(f&quot;  {label}: {status}&quot;)
+
+    print(f&quot;\n--- Tool Execution ---&quot;)
+    direct_tests = [
+        {&quot;name&quot;: &quot;calculator&quot;, &quot;arguments&quot;: {&quot;expression&quot;: &quot;(10 + 5) * 3 / 2&quot;}},
+        {&quot;name&quot;: &quot;get_weather&quot;, &quot;arguments&quot;: {&quot;city&quot;: &quot;Tokyo&quot;}},
+        {&quot;name&quot;: &quot;get_weather&quot;, &quot;arguments&quot;: {&quot;city&quot;: &quot;Mars&quot;}},
+        {&quot;name&quot;: &quot;web_search&quot;, &quot;arguments&quot;: {&quot;query&quot;: &quot;python function calling&quot;}},
+        {&quot;name&quot;: &quot;read_file&quot;, &quot;arguments&quot;: {&quot;path&quot;: &quot;data/config.json&quot;}},
+        {&quot;name&quot;: &quot;read_file&quot;, &quot;arguments&quot;: {&quot;path&quot;: &quot;../etc/passwd&quot;}},
+        {&quot;name&quot;: &quot;run_code&quot;, &quot;arguments&quot;: {&quot;code&quot;: &quot;result = sum(range(1, 101))&quot;}},
+        {&quot;name&quot;: &quot;run_code&quot;, &quot;arguments&quot;: {&quot;code&quot;: &quot;import os; os.system('rm -rf /')&quot;}},
+    ]
+    for call in direct_tests:
+        result = execute_tool_call(call)
+        print(f&quot;\n  {call['name']}({json.dumps(call['arguments'])})&quot;)
+        print(f&quot;    -&gt; {json.dumps(result['result'], indent=None)[:100]}&quot;)
+        print(f&quot;    time: {result['execution_time_ms']}ms&quot;)
+
+    print(f&quot;\n--- Full Function Calling Loop ---&quot;)
+    test_queries = [
+        &quot;What's the weather in Tokyo?&quot;,
+        &quot;Calculate (100 + 250) * 0.15&quot;,
+        &quot;Search for MCP protocol&quot;,
+        &quot;Read the config file&quot;,
+        &quot;Run some Python code&quot;,
+        &quot;Tell me a joke&quot;,
+    ]
+    for query in test_queries:
+        print(f&quot;\n  User: {query}&quot;)
+        result = run_function_calling_loop(query)
+        if result[&quot;tool_results&quot;]:
+            for tr in result[&quot;tool_results&quot;]:
+                print(f&quot;    Tool: {tr['tool']} ({tr['execution_time_ms']}ms)&quot;)
+                print(f&quot;    Result: {json.dumps(tr['result'], indent=None)[:90]}&quot;)
+        else:
+            print(f&quot;    [No tool called -- direct response]&quot;)
+        print(f&quot;    Iterations: {result['iterations']}&quot;)
+
+    print(f&quot;\n--- Parallel Tool Calls ---&quot;)
+    multi_city_query = &quot;What's the weather in tokyo and london?&quot;
+    print(f&quot;  User: {multi_city_query}&quot;)
+    result = run_function_calling_loop(multi_city_query)
+    print(f&quot;  Tool calls made: {len(result['tool_results'])}&quot;)
+    for tr in result[&quot;tool_results&quot;]:
+        city = tr[&quot;result&quot;].get(&quot;city&quot;, &quot;unknown&quot;)
+        temp = tr[&quot;result&quot;].get(&quot;temp_c&quot;, &quot;N/A&quot;)
+        print(f&quot;    {city}: {temp}C, {tr['result'].get('condition', 'N/A')}&quot;)
+
+    print(f&quot;\n--- Security Checks ---&quot;)
+    security_tests = [
+        (&quot;read_file&quot;, {&quot;path&quot;: &quot;../../etc/passwd&quot;}),
+        (&quot;run_code&quot;, {&quot;code&quot;: &quot;import subprocess; subprocess.run(['ls'])&quot;}),
+        (&quot;calculator&quot;, {&quot;expression&quot;: &quot;__import__('os').system('ls')&quot;}),
+    ]
+    for tool_name, args in security_tests:
+        result = execute_tool_call({&quot;name&quot;: tool_name, &quot;arguments&quot;: args})
+        blocked = result[&quot;result&quot;].get(&quot;error&quot;, False)
+        print(f&quot;  {tool_name}({list(args.values())[0][:40]}): {'BLOCKED' if blocked else 'ALLOWED'}&quot;)">Copy</button><code><span class="syn-keyword">def</span> run_demo():
+    register_all_tools()
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">60</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"  Function Calling &amp; Tool Use Demo"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">60</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n--- Registered Tools ---"</span>)
+    <span class="syn-keyword">for</span> name, tool <span class="syn-keyword">in</span> TOOL_REGISTRY.items():
+        desc = tool[<span class="syn-string">"definition"</span>][<span class="syn-string">"function"</span>][<span class="syn-string">"description"</span>][:<span class="syn-number">60</span>]
+        params = list(tool[<span class="syn-string">"definition"</span>][<span class="syn-string">"function"</span>][<span class="syn-string">"parameters"</span>].get(<span class="syn-string">"properties"</span>, {}).keys())
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  {name}: {desc}..."</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"    params: {params}"</span>)
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n--- Argument Validation ---"</span>)
+    validation_tests = [
+        (<span class="syn-string">"get_weather"</span>, {<span class="syn-string">"city"</span>: <span class="syn-string">"Tokyo"</span>}, <span class="syn-string">"Valid call"</span>),
+        (<span class="syn-string">"get_weather"</span>, {}, <span class="syn-string">"Missing required arg"</span>),
+        (<span class="syn-string">"get_weather"</span>, {<span class="syn-string">"city"</span>: <span class="syn-string">"Tokyo"</span>, <span class="syn-string">"units"</span>: <span class="syn-string">"kelvin"</span>}, <span class="syn-string">"Invalid enum value"</span>),
+        (<span class="syn-string">"calculator"</span>, {<span class="syn-string">"expression"</span>: <span class="syn-number">123</span>}, <span class="syn-string">"Wrong type (int for string)"</span>),
+        (<span class="syn-string">"unknown_tool"</span>, {<span class="syn-string">"x"</span>: <span class="syn-number">1</span>}, <span class="syn-string">"Unknown tool"</span>),
+    ]
+    <span class="syn-keyword">for</span> tool_name, args, label <span class="syn-keyword">in</span> validation_tests:
+        errors = validate_tool_arguments(tool_name, args)
+        status = <span class="syn-string">"VALID"</span> <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> errors <span class="syn-keyword">else</span> f<span class="syn-string">"ERRORS: {errors}"</span>
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  {label}: {status}"</span>)
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n--- Tool Execution ---"</span>)
+    direct_tests = [
+        {<span class="syn-string">"name"</span>: <span class="syn-string">"calculator"</span>, <span class="syn-string">"arguments"</span>: {<span class="syn-string">"expression"</span>: <span class="syn-string">"(10 + 5) * 3 / 2"</span>}},
+        {<span class="syn-string">"name"</span>: <span class="syn-string">"get_weather"</span>, <span class="syn-string">"arguments"</span>: {<span class="syn-string">"city"</span>: <span class="syn-string">"Tokyo"</span>}},
+        {<span class="syn-string">"name"</span>: <span class="syn-string">"get_weather"</span>, <span class="syn-string">"arguments"</span>: {<span class="syn-string">"city"</span>: <span class="syn-string">"Mars"</span>}},
+        {<span class="syn-string">"name"</span>: <span class="syn-string">"web_search"</span>, <span class="syn-string">"arguments"</span>: {<span class="syn-string">"query"</span>: <span class="syn-string">"python function calling"</span>}},
+        {<span class="syn-string">"name"</span>: <span class="syn-string">"read_file"</span>, <span class="syn-string">"arguments"</span>: {<span class="syn-string">"path"</span>: <span class="syn-string">"data/config.json"</span>}},
+        {<span class="syn-string">"name"</span>: <span class="syn-string">"read_file"</span>, <span class="syn-string">"arguments"</span>: {<span class="syn-string">"path"</span>: <span class="syn-string">"../etc/passwd"</span>}},
+        {<span class="syn-string">"name"</span>: <span class="syn-string">"run_code"</span>, <span class="syn-string">"arguments"</span>: {<span class="syn-string">"code"</span>: <span class="syn-string">"result = sum(range(1, 101))"</span>}},
+        {<span class="syn-string">"name"</span>: <span class="syn-string">"run_code"</span>, <span class="syn-string">"arguments"</span>: {<span class="syn-string">"code"</span>: <span class="syn-string">"import os; os.system('rm -rf /')"</span>}},
+    ]
+    <span class="syn-keyword">for</span> call <span class="syn-keyword">in</span> direct_tests:
+        result = execute_tool_call(call)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"\n  {call['name']}({json.dumps(call['arguments'])})"</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"    -&gt; {json.dumps(result['result'], indent=None)[:100]}"</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"    time: {result['execution_time_ms']}ms"</span>)
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n--- Full Function Calling Loop ---"</span>)
+    test_queries = [
+        <span class="syn-string">"What's the weather in Tokyo?"</span>,
+        <span class="syn-string">"Calculate (100 + 250) * 0.15"</span>,
+        <span class="syn-string">"Search for MCP protocol"</span>,
+        <span class="syn-string">"Read the config file"</span>,
+        <span class="syn-string">"Run some Python code"</span>,
+        <span class="syn-string">"Tell me a joke"</span>,
+    ]
+    <span class="syn-keyword">for</span> query <span class="syn-keyword">in</span> test_queries:
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"\n  User: {query}"</span>)
+        result = run_function_calling_loop(query)
+        <span class="syn-keyword">if</span> result[<span class="syn-string">"tool_results"</span>]:
+            <span class="syn-keyword">for</span> tr <span class="syn-keyword">in</span> result[<span class="syn-string">"tool_results"</span>]:
+                <span class="syn-keyword">print</span>(f<span class="syn-string">"    Tool: {tr['tool']} ({tr['execution_time_ms']}ms)"</span>)
+                <span class="syn-keyword">print</span>(f<span class="syn-string">"    Result: {json.dumps(tr['result'], indent=None)[:90]}"</span>)
+        <span class="syn-keyword">else</span>:
+            <span class="syn-keyword">print</span>(f<span class="syn-string">"    [No tool called -- direct response]"</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"    Iterations: {result['iterations']}"</span>)
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n--- Parallel Tool Calls ---"</span>)
+    multi_city_query = <span class="syn-string">"What's the weather in tokyo and london?"</span>
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  User: {multi_city_query}"</span>)
+    result = run_function_calling_loop(multi_city_query)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Tool calls made: {len(result['tool_results'])}"</span>)
+    <span class="syn-keyword">for</span> tr <span class="syn-keyword">in</span> result[<span class="syn-string">"tool_results"</span>]:
+        city = tr[<span class="syn-string">"result"</span>].get(<span class="syn-string">"city"</span>, <span class="syn-string">"unknown"</span>)
+        temp = tr[<span class="syn-string">"result"</span>].get(<span class="syn-string">"temp_c"</span>, <span class="syn-string">"N/A"</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"    {city}: {temp}C, {tr['result'].get('condition', 'N/A')}"</span>)
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n--- Security Checks ---"</span>)
+    security_tests = [
+        (<span class="syn-string">"read_file"</span>, {<span class="syn-string">"path"</span>: <span class="syn-string">"../../etc/passwd"</span>}),
+        (<span class="syn-string">"run_code"</span>, {<span class="syn-string">"code"</span>: <span class="syn-string">"import subprocess; subprocess.run(['ls'])"</span>}),
+        (<span class="syn-string">"calculator"</span>, {<span class="syn-string">"expression"</span>: <span class="syn-string">"__import__('os').system('ls')"</span>}),
+    ]
+    <span class="syn-keyword">for</span> tool_name, args <span class="syn-keyword">in</span> security_tests:
+        result = execute_tool_call({<span class="syn-string">"name"</span>: tool_name, <span class="syn-string">"arguments"</span>: args})
+        blocked = result[<span class="syn-string">"result"</span>].get(<span class="syn-string">"error"</span>, <span class="syn-keyword">False</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  {tool_name}({list(args.values())[0][:40]}): {'BLOCKED' if blocked else 'ALLOWED'}"</span>)</code></pre><h2 id="use-it" class=" section-use">It を使う</h2><h3 id="openai-function-calling">OpenAI Function Calling</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='# from openai import OpenAI
+#
+# client = OpenAI()
+#
+# tools = [{
+#     "type": "function",
+#     "function": {
+#         "name": "get_weather",
+#         "description": "Get current weather for a city",
+#         "parameters": {
+#             "type": "object",
+#             "properties": {
+#                 "city": {"type": "string"},
+#                 "units": {"type": "string", "enum": ["celsius", "fahrenheit"]}
+#             },
+#             "required": ["city"]
+#         }
+#     }
+# }]
+#
+# response = client.chat.completions.create(
+#     model="gpt-4o",
+#     messages=[{"role": "user", "content": "Weather in Tokyo?"}],
+#     tools=tools,
+#     tool_choice="auto",
+# )
+#
+# tool_call = response.choices[0].message.tool_calls[0]
+# args = json.loads(tool_call.function.arguments)
+# result = get_weather(**args)
+#
+# final = client.chat.completions.create(
+#     model="gpt-4o",
+#     messages=[
+#         {"role": "user", "content": "Weather in Tokyo?"},
+#         response.choices[0].message,
+#         {"role": "tool", "tool_call_id": tool_call.id, "content": json.dumps(result)},
+#     ],
+# )
+# print(final.choices[0].message.content)'>Copy</button><code><span class="syn-comment"># from openai import OpenAI</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># client = OpenAI()</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># tools = [{</span>
+<span class="syn-comment">#     "type": "function",</span>
+<span class="syn-comment">#     "function": {</span>
+<span class="syn-comment">#         "name": "get_weather",</span>
+<span class="syn-comment">#         "description": "Get current weather for a city",</span>
+<span class="syn-comment">#         "parameters": {</span>
+<span class="syn-comment">#             "type": "object",</span>
+<span class="syn-comment">#             "properties": {</span>
+<span class="syn-comment">#                 "city": {"type": "string"},</span>
+<span class="syn-comment">#                 "units": {"type": "string", "enum": ["celsius", "fahrenheit"]}</span>
+<span class="syn-comment">#             },</span>
+<span class="syn-comment">#             "required": ["city"]</span>
+<span class="syn-comment">#         }</span>
+<span class="syn-comment">#     }</span>
+<span class="syn-comment"># }]</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># response = client.chat.completions.create(</span>
+<span class="syn-comment">#     model="gpt-4o",</span>
+<span class="syn-comment">#     messages=[{"role": "user", "content": "Weather in Tokyo?"}],</span>
+<span class="syn-comment">#     tools=tools,</span>
+<span class="syn-comment">#     tool_choice="auto",</span>
+<span class="syn-comment"># )</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># tool_call = response.choices[0].message.tool_calls[0]</span>
+<span class="syn-comment"># args = json.loads(tool_call.function.arguments)</span>
+<span class="syn-comment"># result = get_weather(**args)</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># final = client.chat.completions.create(</span>
+<span class="syn-comment">#     model="gpt-4o",</span>
+<span class="syn-comment">#     messages=[</span>
+<span class="syn-comment">#         {"role": "user", "content": "Weather in Tokyo?"},</span>
+<span class="syn-comment">#         response.choices[0].message,</span>
+<span class="syn-comment">#         {"role": "tool", "tool_call_id": tool_call.id, "content": json.dumps(result)},</span>
+<span class="syn-comment">#     ],</span>
+<span class="syn-comment"># )</span>
+<span class="syn-comment"># print(final.choices[0].message.content)</span></code></pre><p>OpenAI はツール呼び出しを <code>response.choices[0].message.tool_calls</code> として返します。各呼び出しには、結果を返すときに含める必要がある <code>id</code> があります。モデルはこの ID を使用して、結果を呼び出しに一致させます。GPT-4o は 1 つのレスポンスで複数のツール呼び出しを返すことができます。すべてを反復して実行してください。</p><h3 id="anthropic-tool-use">Anthropicのツール使用</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='# import anthropic
+#
+# client = anthropic.Anthropic()
+#
+# response = client.messages.create(
+#     model="claude-sonnet-5",
+#     max_tokens=1024,
+#     tools=[{
+#         "name": "get_weather",
+#         "description": "Get current weather for a city",
+#         "input_schema": {
+#             "type": "object",
+#             "properties": {
+#                 "city": {"type": "string"},
+#                 "units": {"type": "string", "enum": ["celsius", "fahrenheit"]}
+#             },
+#             "required": ["city"]
+#         }
+#     }],
+#     messages=[{"role": "user", "content": "Weather in Tokyo?"}],
+# )
+#
+# tool_block = next(b for b in response.content if b.type == "tool_use")
+# result = get_weather(**tool_block.input)
+#
+# final = client.messages.create(
+#     model="claude-sonnet-5",
+#     max_tokens=1024,
+#     tools=[...],
+#     messages=[
+#         {"role": "user", "content": "Weather in Tokyo?"},
+#         {"role": "assistant", "content": response.content},
+#         {"role": "user", "content": [{"type": "tool_result", "tool_use_id": tool_block.id, "content": json.dumps(result)}]},
+#     ],
+# )'>Copy</button><code><span class="syn-comment"># import anthropic</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># client = anthropic.Anthropic()</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># response = client.messages.create(</span>
+<span class="syn-comment">#     model="claude-sonnet-5",</span>
+<span class="syn-comment">#     max_tokens=1024,</span>
+<span class="syn-comment">#     tools=[{</span>
+<span class="syn-comment">#         "name": "get_weather",</span>
+<span class="syn-comment">#         "description": "Get current weather for a city",</span>
+<span class="syn-comment">#         "input_schema": {</span>
+<span class="syn-comment">#             "type": "object",</span>
+<span class="syn-comment">#             "properties": {</span>
+<span class="syn-comment">#                 "city": {"type": "string"},</span>
+<span class="syn-comment">#                 "units": {"type": "string", "enum": ["celsius", "fahrenheit"]}</span>
+<span class="syn-comment">#             },</span>
+<span class="syn-comment">#             "required": ["city"]</span>
+<span class="syn-comment">#         }</span>
+<span class="syn-comment">#     }],</span>
+<span class="syn-comment">#     messages=[{"role": "user", "content": "Weather in Tokyo?"}],</span>
+<span class="syn-comment"># )</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># tool_block = next(b for b in response.content if b.type == "tool_use")</span>
+<span class="syn-comment"># result = get_weather(**tool_block.input)</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># final = client.messages.create(</span>
+<span class="syn-comment">#     model="claude-sonnet-5",</span>
+<span class="syn-comment">#     max_tokens=1024,</span>
+<span class="syn-comment">#     tools=[...],</span>
+<span class="syn-comment">#     messages=[</span>
+<span class="syn-comment">#         {"role": "user", "content": "Weather in Tokyo?"},</span>
+<span class="syn-comment">#         {"role": "assistant", "content": response.content},</span>
+<span class="syn-comment">#         {"role": "user", "content": [{"type": "tool_result", "tool_use_id": tool_block.id, "content": json.dumps(result)}]},</span>
+<span class="syn-comment">#     ],</span>
+<span class="syn-comment"># )</span></code></pre><p>Anthropicはツール呼び出しを<code>type: "tool_use"</code>のコンテンツブロックとして返す。ツール結果は<code>type: "tool_result"</code>のユーザーメッセージに入る。重要な違い：Anthropicはツールパラメータ定義に<code>input_schema</code>を使用する一方、OpenAIは<code>parameters</code>を使用する。</p><h3 id="mcp-integration">MCP 統合</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='# MCP servers expose tools over a standardized protocol.
+# Any MCP-compatible client can discover and call these tools.
+#
+# Example: connecting to a Postgres MCP server
+#
+# from mcp import ClientSession, StdioServerParameters
+# from mcp.client.stdio import stdio_client
+#
+# server_params = StdioServerParameters(
+#     command="npx",
+#     args=["-y", "@modelcontextprotocol/server-postgres", "postgresql://localhost/mydb"],
+# )
+#
+# async with stdio_client(server_params) as (read, write):
+#     async with ClientSession(read, write) as session:
+#         await session.initialize()
+#         tools = await session.list_tools()
+#         result = await session.call_tool("query", {"sql": "SELECT count(*) FROM users"})'>Copy</button><code><span class="syn-comment"># MCP servers expose tools over a standardized protocol.</span>
+<span class="syn-comment"># Any MCP-compatible client can discover and call these tools.</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># Example: connecting to a Postgres MCP server</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># from mcp import ClientSession, StdioServerParameters</span>
+<span class="syn-comment"># from mcp.client.stdio import stdio_client</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># server_params = StdioServerParameters(</span>
+<span class="syn-comment">#     command="npx",</span>
+<span class="syn-comment">#     args=["-y", "@modelcontextprotocol/server-postgres", "postgresql://localhost/mydb"],</span>
+<span class="syn-comment"># )</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># async with stdio_client(server_params) as (read, write):</span>
+<span class="syn-comment">#     async with ClientSession(read, write) as session:</span>
+<span class="syn-comment">#         await session.initialize()</span>
+<span class="syn-comment">#         tools = await session.list_tools()</span>
+<span class="syn-comment">#         result = await session.call_tool("query", {"sql": "SELECT count(*) FROM users"})</span></code></pre><p>MCP はツール実装をツール消費から分離する。Postgres サーバーは SQL を知り、GitHub サーバーは API を知る。エージェントはツールを発見して呼び出すだけで、各統合にプロバイダー固有のコードは必要ない。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンは <code>outputs/prompt-tool-designer.md</code> を生成します。ツール定義を設計するための再利用可能なプロンプトテンプレートです。ツールに何をさせたいかの説明を与えると、説明、型、制約を含む完全な JSON Schema 定義を生成します。</p><p>また、<code>outputs/skill-function-calling-patterns.md</code>を出力します。これは、本番での関数呼び出しを実装するための意思決定フレームワークで、ツール設計、エラー処理、セキュリティ、プロバイダー固有のパターンを扱います。</p><h2 id="exercises" class="">演習</h2><ol><li><strong>6 番目のツール：データベースクエリを追加する。</strong> インメモリのテーブルを用いたシミュレーション SQL ツールを実装する。ツールはテーブル名とフィルタ条件を受け取る（生の SQL は受け取らない）。テーブル名が許可リストにあり、フィルタ演算子が <code>=</code>、<code>&gt;</code>、<code>&lt;</code>、<code>&gt;=</code>、<code>&lt;=</code> に限定されていることを検証する。一致した行を JSON で返す。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>Implement retry with error feedback.</strong> ツール呼び出しが失敗した場合（例：都市が見つからない）、エラーメッセージをモデルの決定関数にフィードバックし、引数を修正させる。各呼び出しが何回再試行されたかを追跡する。ツール呼び出しあたり最大 3 回の再試行に設定する。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>マルチステップエージェントを構築する。</strong> 一部のクエリはツール呼び出しの連鎖を必要とします："設定ファイルを読んで、どのモデルが設定されているか教えて、次にそのモデルの価格をウェブで検索して"。モデルがもうツールは不要と判断するまで実行するループを実装し、蓄積した結果を各判断ステップに渡します。無限ループを防ぐため10イテレーションに制限します。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li><strong>ツール選択の正確性を測定する</strong>。期待されるツール名を含む 30 個のテストクエリを作成する。意思決定関数を 30 個すべてで実行し、正しいツールを選択する時間の割合を測定する。どのクエリがツール間の混乱を最も引き起こすかを特定する。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li><strong>ツール呼び出しのキャッシュを実装する。</strong> 同じツールが 60 秒以内に同一の引数で呼ばれた場合、再実行せずにキャッシュされた結果を返す。<code>(tool_name, frozenset(args.items()))</code> をキーとする辞書を使う。20 個のクエリを含む会話でキャッシュヒット率を測定する。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>関数呼び出し</td><td class="col-says">「ツール使用」</td><td>モデルは、特定の引数で呼び出す関数を記述した構造化JSONを出力します。実行するのはモデルではなく、あなたのコードです。</td></tr><tr><td>ツール定義</td><td class="col-says">「関数スキーマ」</td><td>ツールの名前、目的、パラメーター、型を記述するJSONスキーマオブジェクト -- モデルはこれを使用して、ツールをいつどのように使うかを判断します。</td></tr><tr><td>ツール選択</td><td class="col-says">「呼び出しモード」</td><td>モデルがツールを呼び出す必要があるか（required）、呼び出してもよいか（auto）、特定のツールを呼び出す必要があるか（named）を制御する</td></tr><tr><td>並列呼び出し</td><td class="col-says">「Multi-tool（マルチツール）」</td><td>モデルは1ターンで複数のツール呼び出しを出力し、往復を減らします。GPT-4oとClaudeはどちらもこれをサポートしています</td></tr><tr><td>ツール結果</td><td class="col-says">「関数出力」</td><td>ツール実行の戻り値。モデルにメッセージとして返され、モデルが実データを応答に使えるようにします。</td></tr><tr><td>引数検証</td><td class="col-says">「入力チェック」</td><td>ツールを実行する前に、モデルが生成した引数が期待される型、範囲、制約に一致することを検証する</td></tr><tr><td>MCP</td><td class="col-says">「ツールプロトコル」</td><td>モデルコンテキストプロトコル — Anthropic のオープン標準で、任意の互換クライアントが発見して呼び出せるサーバー経由でツールを公開するもの</td></tr><tr><td>エージェントループ</td><td class="col-says">「ReAct ループ」</td><td>モデルがツールを決定し、コードがツールを実行し、結果がフィードバックされる反復サイクル。モデルが応答するのに十分な情報を得るまで続きます。</td></tr><tr><td>ツールポイズニング</td><td class="col-says">「ツール経由のプロンプトインジェクション」</td><td>ツール結果にモデルの動作を操作する指示が含まれる攻撃。すべてのツール出力をサニタイズする。</td></tr><tr><td>レート制限</td><td class="col-says">「呼び出し予算」</td><td>無限ループと暴走する API コストを防ぐため、会話ごとのツール呼び出しの最大数を設定する</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://platform.openai.com/docs/guides/function-calling" target="_blank" rel="noopener">OpenAI Function Calling Guide</a> -- GPT-4o でのツール使用に関する決定版のリファレンス。並列呼び出し、強制呼び出し、構造化引数を含む</li><li><a href="https://docs.anthropic.com/en/docs/tool-use" target="_blank" rel="noopener">Anthropic ツール使用ガイド</a> -- <code>input_schema</code>、複数ツールの応答、<code>tool_choice</code> の設定を含む Claude のツール使用の実装</li><li><a href="https://modelcontextprotocol.io" target="_blank" rel="noopener">Model Context Protocol仕様</a> -- AIアプリケーション全体でツール相互運用性を実現するオープン標準で、サーバー/クライアントアーキテクチャを伴う</li><li><a href="https://arxiv.org/abs/2302.04761" target="_blank" rel="noopener">Schick et al., 2023 -- "Toolformer: Language Models Can Teach Themselves to Use Tools"</a> -- LLMが外部ツールをいつ、どのように呼び出すかを決めるよう学習させる基盤となる論文</li><li><a href="https://arxiv.org/abs/2305.15334" target="_blank" rel="noopener">Patil et al., 2023 -- "Gorilla: Large Language Model Connected with Massive APIs"</a> -- 1,645のAPIにわたる正確なAPI呼び出しのためのLLMのファインチューニングと幻覚の低減</li><li><a href="https://gorilla.cs.berkeley.edu/leaderboard.html" target="_blank" rel="noopener">Berkeley Function Calling Leaderboard</a> -- GPT-4o、Claude、Gemini、およびオープンソースモデルの関数呼び出し精度を比較するリアルタイム benchmark</li><li><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">Yao et al., "ReAct: Synergizing Reasoning and Acting in Language Models" (ICLR 2023)</a> -- すべてのツール呼び出しの外側にあるエージェントループであるThought-Action-Observationのループ；このレッスンが終わる場所、Phase 14が引き継ぐ</li><li><a href="https://www.anthropic.com/research/building-effective-agents" target="_blank" rel="noopener">Anthropic — 効果的なエージェントの構築（2024年12月）</a> -- 単一のツール使用プリミティブから構築された5つの合成可能なパターン（プロンプトチェーン、ルーティング、並列化、オーケストレーター-ワーカー、評価者-最適化）。</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">LLMは実際に関数を実行したり、外部システムにアクセスしたりできるのでしょうか？</div><button type="button" class="quiz-opt">いいえ — LLM はテキスト（通常は JSON）のみを生成し、どの関数を呼ぶかを記述する。実行するのはあなたのコードでなければならない</button><button type="button" class="quiz-opt">LLMは埋め込みを通じて関数を実行します</button><button type="button" class="quiz-opt">関数を実行できるのはGPT-4だけ</button><button type="button" class="quiz-opt">はい、LLMはAPIを直接呼び出せます</button><div class="quiz-exp">LLMはトークンを生成します。「関数を呼び出す」とき、モデルは関数名と引数を指定するJSONを出力します。アプリケーションコードがこのJSONを解析し、実際の関数を実行して、結果をモデルに返します。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">関数呼び出しの文脈におけるツールスキーマとは何か？</div><button type="button" class="quiz-opt">API エンドポイント URL</button><button type="button" class="quiz-opt">データベーススキーマ</button><button type="button" class="quiz-opt">モデルのアーキテクチャ図</button><button type="button" class="quiz-opt">関数の名前、パラメータ、型、目的のJSON記述であり、モデルに利用可能なツールを知らせる</button><div class="quiz-exp">ツールスキーマは、利用可能な関数（関数名、パラメータ名と型、各パラメータの説明、関数の返り値）をモデルに記述します。モデルはこれを使って、いつ、どのようにツールを呼ぶかを決めます。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">マルチターンの関数呼び出しループの標準的なパターンは何ですか？</div><button type="button" class="quiz-opt">すべての関数を同時に呼び出す</button><button type="button" class="quiz-opt">モデルは関数を内部で実行します</button><button type="button" class="quiz-opt">messageを送る -&gt; モデルがツール呼び出しを要求 -&gt; 関数を実行 -&gt; 結果を返す -&gt; モデルが最終応答を生成する（必要なら繰り返す）</button><button type="button" class="quiz-opt">会話全体をバッチとして解析する</button><div class="quiz-exp">ループ：(1) ユーザーメッセージとツールスキーマを送信、(2) モデルがツール呼び出し要求を返す、(3) 関数を実行、(4) 結果をツール応答として返す、(5) モデルが次の応答または別のツール呼び出しを生成する。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">無限のツール呼び出しループをどう防ぐか？</div><button type="button" class="quiz-opt">より高速なモデルを使います</button><button type="button" class="quiz-opt">ツール呼び出しの反復回数の最大数を設定し、タイムアウトを実装して、制限に達したらループを中断する</button><button type="button" class="quiz-opt">最初の呼び出し後にすべてのツールスキーマを削除する</button><button type="button" class="quiz-opt">関数呼び出しでは無限ループは起こり得ません</button><div class="quiz-exp">制限（limits）がなければ、モデルはツールを繰り返し呼び出す可能性があります（例：決して見つからない情報の検索）。最大反復回数（例：10ラウンド）と全体タイムアウトが、本番環境での暴走ループを防ぎます。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">ツールスキーマで明確で説明的なパラメータ名と説明が重要な理由は？</div><button type="button" class="quiz-opt">モデルは説明を使ってどのツールを呼び、パラメータをどう埋めるかを決めます。曖昧な説明は誤ったツール選択と誤った引数につながります</button><button type="button" class="quiz-opt">これらは応答時間を改善する</button><button type="button" class="quiz-opt">これらは API で要求されている</button><button type="button" class="quiz-opt">これらはコードをより読みやすくする</button><div class="quiz-exp">モデルはツール説明を読んで、何を呼び、どのように埋めるかを決めます。パラメータが &#x27;q&#x27; と記述されているか &#x27;search_query: 知識ベースで検索するユーザーの検索語&#x27; と記述されているかで、結果は大きく異なります。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/11-llm-engineering/08-fine-tuning-lora/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">LoRA &amp; QLoRAによるファインチューニング</div></a><a class="pg-next" href="../../../phases/11-llm-engineering/10-evaluation/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">LLM アプリケーションの評価とテスト</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

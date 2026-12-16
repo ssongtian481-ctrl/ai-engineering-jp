@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>モデルデモインターフェース｜フェーズ17 インフラと本番運用｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/17-infrastructure-and-production/29-model-demo-interfaces/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="モデルデモインターフェース｜フェーズ17 インフラと本番運用｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/17-infrastructure-and-production/29-model-demo-interfaces/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="モデルデモインターフェース｜フェーズ17 インフラと本番運用｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ17 インフラと本番運用", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/17-infrastructure-and-production/"}, {"@type": "ListItem", "position": 3, "name": "モデルデモインターフェース", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/17-infrastructure-and-production/29-model-demo-interfaces/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "モデルデモインターフェース", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/17-infrastructure-and-production/29-model-demo-interfaces/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item active" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><div class="nav-lessons"><a href="../../../phases/17-infrastructure-and-production/01-managed-llm-platforms/index.html">01 Managed LLM Platforms — Bedrock、Vertex AI、Azure OpenAI</a><a href="../../../phases/17-infrastructure-and-production/02-inference-platform-economics/index.html">02 推論プラットフォームの経済性 — Fireworks、Together、Baseten、Modal、Replicate、Anyscale</a><a href="../../../phases/17-infrastructure-and-production/03-gpu-autoscaling-kubernetes/index.html">03 KubernetesでのGPUオートスケーリング — Karpenter、KAI Scheduler、Gang Scheduling</a><a href="../../../phases/17-infrastructure-and-production/04-vllm-serving-internals/index.html">04 サービングのエンジニア内部 — PagedAttention、Continuous Batching、Chunked Prefill</a><a href="../../../phases/17-infrastructure-and-production/05-eagle3-speculative-decoding/index.html">05 EAGLE-3 の推論における投機的デコード</a><a href="../../../phases/17-infrastructure-and-production/06-sglang-radixattention/index.html">06 プレフィックスキャッシュ配信 — RadixAttentionとKV再利用</a><a href="../../../phases/17-infrastructure-and-production/07-tensorrt-llm-blackwell/index.html">07 ハードウェア特化型推論コンパイル — Blackwell上のFP8とNVFP4</a><a href="../../../phases/17-infrastructure-and-production/08-inference-metrics-goodput/index.html">08 推論メトリクス — TTFT、TPOT、ITL、Goodput、P99</a><a href="../../../phases/17-infrastructure-and-production/09-production-quantization/index.html">09 生産量子化 — AWQ、GPTQ、GGUF K-quants、FP8、MXFP4/NVFP4</a><a href="../../../phases/17-infrastructure-and-production/10-cold-start-mitigation/index.html">10 サーバーレスLLMのCold Start Mitigation（コールドスタート緩和）</a><a href="../../../phases/17-infrastructure-and-production/11-multi-region-kv-locality/index.html">11 マルチリージョンLLMサービングとKVキャッシュの局所性</a><a href="../../../phases/17-infrastructure-and-production/12-edge-inference/index.html">12 Edge Inference — Apple Neural Engine, Qualcomm Hexagon, WebGPU/WebLLM, Jetson</a><a href="../../../phases/17-infrastructure-and-production/13-llm-observability/index.html">13 LLM可観測性スタックの選択</a><a href="../../../phases/17-infrastructure-and-production/14-prompt-semantic-caching/index.html">14 プロンプトキャッシングとセマンティックキャッシングの経済性</a><a href="../../../phases/17-infrastructure-and-production/15-batch-apis/index.html">15 Batch APIs — 50%割引を業界標準として</a><a href="../../../phases/17-infrastructure-and-production/16-model-routing/index.html">16 コスト削減の基本要素としてのモデルルーティング</a><a href="../../../phases/17-infrastructure-and-production/17-disaggregated-prefill-decode/index.html">17 分離型プリフィル／デコード — NVIDIA Dynamoとllm-d</a><a href="../../../phases/17-infrastructure-and-production/18-vllm-production-stack-lmcache/index.html">18 生産サービス提供スタック — KVオフローディングとキャッシュ認識ルーティング</a><a href="../../../phases/17-infrastructure-and-production/19-ai-gateways/index.html">19 AIゲートウェイ — LiteLLM、Portkey、Kong AI Gateway、Bifrost</a><a href="../../../phases/17-infrastructure-and-production/20-shadow-canary-progressive/index.html">20 LLM に対するシャドウトラフィック、カナリアロールアウト、段階的デプロイ</a><a href="../../../phases/17-infrastructure-and-production/21-ab-testing-llm-features/index.html">21 A/B Testing LLM Features — GrowthBook, Statsig, and the Vibes Problem</a><a href="../../../phases/17-infrastructure-and-production/22-load-testing-llm-apis/index.html">22 LLM API のロードテスト — なぜ k6 と Locust は誤解を招くのか</a><a href="../../../phases/17-infrastructure-and-production/23-sre-for-ai/index.html">23 AI向けSRE — マルチエージェントインシデント対応、ランブック、予測的検知</a><a href="../../../phases/17-infrastructure-and-production/24-chaos-engineering-llm/index.html">24 生産環境における LLM のカオスエンジニアリング</a><a href="../../../phases/17-infrastructure-and-production/25-security-secrets-audit/index.html">25 セキュリティ — シークレット、API キー・ローテーション、監査ログ、ガードレール</a><a href="../../../phases/17-infrastructure-and-production/26-compliance-frameworks/index.html">26 コンプライアンス — SOC 2、HIPAA、GDPR、PCI-DSS、EU AI Act、ISO 42001</a><a href="../../../phases/17-infrastructure-and-production/27-finops-llms/index.html">27 LLMのFinOps — ユニットエコノミクスとマルチテナントの帰属</a><a href="../../../phases/17-infrastructure-and-production/28-self-hosted-serving-selection/index.html">28 セルフホスト型サーブの選択 — ハードウェアとスケールにマッチするエンジン</a><a class="active" href="../../../phases/17-infrastructure-and-production/29-model-demo-interfaces/index.html">29 モデルデモインターフェース — 関数から共有可能なアプリまで</a><a href="../../../phases/17-infrastructure-and-production/30-gpu-architecture-execution-model/index.html">30 GPUアーキテクチャと実行モデル</a><a href="../../../phases/17-infrastructure-and-production/31-kernel-fusion-and-profiling/index.html">31 カーネル融合（Kernel Fusion）、Triton、プロファイリングワークフロー（Profiling Workflow）</a><a href="../../../phases/17-infrastructure-and-production/32-flashattention-2-from-scratch/index.html">32 FlashAttention-2をゼロから：タイル化されたオンラインsoftmax</a></div><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/17-infrastructure-and-production/index.html">17 インフラと本番運用</a><span>/</span><span>モデルデモインターフェース — 関数から共有可能なアプリまで</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">モデルデモインターフェース — 関数から共有可能なアプリまで</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: フェーズ11 · 13（本番LLMアプリケーションの構築）、フェーズ17 · 08（推論メトリクス）、フェーズ17 · 19（AIゲートウェイ）</span></div>
+</header>
+<article class="content">
+<div class="motto">モデルデモの契約は1つだけ: 入力、モデル呼び出し、出力。リンクを共有する前に、それぞれに制限を設ける。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>デモの入力、モデル呼び出し、出力契約を書き、それぞれに上限を設ける。</li><li>1つのHTMLページ、JSONエンドポイント、Server-Sent Eventsエンドポイントを備えた標準ライブラリのHTTPアプリを作成します。</li><li>コストの順に入力を検証し、ユーザーに次のアクションを伝えるJSONエラーを返す。</li><li>公開デモを、クライアントごとのトークンバケット、1日あたりの使用上限、任意のアクセストークンで保護する。</li><li>入力テキストもクライアントアドレスも保持しないリクエストログを書く。</li><li>標準ライブラリのデモを2つのフレームワークバージョンと比較し、デモが製品になるために必要なシグナルを名付ける。</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">あなたのモデルはノートブックで動きます。今、レビュアーは 10 個の入力を試したがり、顧客は電話で 1 つの結果を見たがっています。どちらもあなたのノートブックを開くことはありません。</p><p>ノートブックのセルには入力制限も進捗表示もありません。そのエラーは、あなただけが読めるスタックトレースです。また、あなたの認証情報と予算で実行されます。変更なしでセルを公開 URL の背後に置くと、次のような失敗が起きることを期待してください：</p><ul><li>ユーザーが40,000文字の文書を貼り付けます。モデル呼び出しは1分間実行され、その後スタックトレースで失敗します。</li><li>1つのスクリプトが1分間に500件のリクエストを送る。各リクエストは有料のモデル呼び出しである。</li><li>ページは8秒間何も表示しないため、ユーザーはボタンをもう4回クリックします。</li><li>サーバーログは、顧客アカウント番号を含む入力を含む、すべての入力を保持します。</li></ul><p>デモインターフェースは、少量のコードでこれらの失敗を防ぎます。このレッスンでは Python 標準ライブラリでそれを構築するので、すべての部分が見えます。次に、同じデモを2つの人気のあるフレームワークで構築し、それぞれがデフォルトで何をするかを比較します。</p><h2 id="the-concept" class="">概念</h2><h3 id="a-demo-is-a-contract">デモは契約です</h3><p>すべてのデモには3つの部分があります。入力はユーザーが送れるものです。モデル呼び出しは入力を出力に変換します。出力はユーザーが見るもので、エラーも含まれます。</p><p>ページを書く前に契約を書き留める：</p><div class="table-wrap"><table><thead><tr><th>パート</th><th>回答する質問</th><th>このレッスンでの回答</th></tr></thead><tbody><tr><td>入力</td><td>タイプは何か、サイズはどれか、どの文字か？</td><td>1〜500文字の文字列で、制御文字を含まないもの</td></tr><tr><td>モデル呼び出し</td><td>1 回の呼び出しにどれくらい時間がかかり、コストはいくらか？</td><td>1ミリ秒未満で、コストなしで動く小さなキーワードモデル</td></tr><tr><td>出力（Output）</td><td>ユーザーは成功時と失敗時にそれぞれ何を見るか</td><td>ラベル、スコープ、返信、またはヒント付きのJSONエラー</td></tr></tbody></table></div><p>ノートブックは 3 つの部分のいずれにも制限がありません。デモは各部分に制限を設定し、サーバーがその制限をすべてのクライアントに適用します。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
+  Page[HTML form] --&gt; Size[Body size check]
+  Size --&gt; Token[Access token check]
+  Token --&gt; Bucket[Token bucket per client]
+  Bucket --&gt; Valid[Input validation]
+  Valid --&gt; Cap[Daily usage cap]
+  Cap --&gt; Model[Model call]
+  Model --&gt; Reply[JSON reply or token events]
+  Size -.-&gt;|413| Err[JSON error with a hint]
+  Token -.-&gt;|401| Err
+  Bucket -.-&gt;|429| Err
+  Valid -.-&gt;|422| Err
+  Cap -.-&gt;|503| Err</div></div></div></details><p>チェックはコストの順に実行されます。不正なリクエストは、失敗する最初のチェックで止まるため、サーバーにはほぼコストがかかりません。モデル呼び出しが最後なのは、コストがかかる唯一のステップだからです。</p><h3 id="validate-before-the-model-runs">モデルが実行する前に検証する</h3><p>ブラウザは送信する前に入力をチェックできる。テキストエリアの <code>maxlength</code> と <code>required</code> 属性は、ネットワーク呼び出しなしでユーザーにフィードバックを与える。これらのチェックは正直なユーザーにしか役立たない。どのクライアントもページなしでリクエストを送れるので、サーバーはすべてのチェックを繰り返す。</p><p>サーバーのチェックをコストの順に並べます:</p><ol><li><code>Content-Length</code> ヘッダーを読みます。上限を超えるボディは、それを読み込む前に拒否します。</li><li>JSON本文をパースする。JSONオブジェクトでない本文は拒否する。</li><li>フィールドを確認する。空のテキスト、制限を超えたテキスト、制御文字を拒否する。</li><li>すべてのチェックを通った要求にのみ、モデルの呼び出しを行ってください。</li></ol><div class="table-wrap"><table><thead><tr><th>失敗したチェック</th><th>HTTPステータス</th><th>エラーコード</th></tr></thead><tbody><tr><td>4,096 バイトを超えるボディ</td><td>413 Content Too Large</td><td><code>body_too_large</code></td></tr><tr><td>ボディは <code>Content-Length</code> バイトが到着する前に停止します</td><td>408 Request Timeout</td><td><code>request_timeout</code></td></tr><tr><td>内容の種類はJSONではない</td><td>415 Unsupported Media Type</td><td><code>unsupported_media_type</code></td></tr><tr><td>ボディは JSON オブジェクトではありません</td><td>400 Bad Request</td><td><code>bad_json</code></td></tr><tr><td>テキストが欠落している、空、すぎる、または制御文字を含む</td><td>422 Unprocessable Content</td><td><code>missing_text</code>、<code>empty_text</code>、<code>text_too_long</code>、<code>control_characters</code></td></tr></tbody></table></div><p>RFC 9110 はこれらのステータスコードとその名前を定義します。</p><p>例は入力設計の一部だ。例はユーザーに良い入力がどう見えるかを示す。また、レビュアーに1クリックのテストを与える。各出力クラスに1つずつ例を選ぶ。このデモには正例、負例、中立例がある。</p><h3 id="show-that-the-model-is-working">モデルが動作していることを示す</h3><p>モデル呼び出しには数秒かかることがある。フィードバックがなければ、ユーザーは遅いモデルと壊れたページを区別できない。変化が見えないユーザーはもう一度クリックし、サーバーには2回目の有料リクエストが届く。</p><p>このレッスンのページは4種類のフィードバックを示します：</p><ul><li>リクエストの実行中は送信ボタンを無効にします。</li><li>経過時間を表示し、100ミリ秒ごとに更新します。</li><li>最初のトークンが到着したときに、最初のトークンまでの時間を示します。</li><li>リクエストが終了したときの総時間を示します。</li></ul><p><a href="https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/17-infrastructure-and-production/08-inference-metrics-goodput/" target="_blank" rel="noopener">inference metrics（推論メトリクス）</a>を学んだとき、time to first token (TTFT) はサーバー側のメトリクスでした。デモページでは同じ数値をブラウザで測定してユーザーに表示しています。</p><h3 id="send-the-output-as-a-stream">出力をストリームとして送信する</h3><p>言語モデルは応答を1トークンずつ生成します。サーバーが最後のトークンまで待つと、ユーザーは生成全体を待ちます。サーバーが準備でき次第各トークンを送れば、ユーザーは最初のトークン後から読み始められます。</p><p>サーバー送信イベント（SSE）はこれの標準形式である。レスポンスのコンテンツタイプは <code>text/event-stream</code> である。各イベントは <code>event:</code> 行と <code>data:</code> 行のグループで、空行がイベントを終える。WHATWG HTML標準がこの形式を定義している。</p><pre><span class="code-lang">text</span><button class="code-copy" data-code='event: token
+data: {"index":0,"text":"Label:"}
+
+event: token
+data: {"index":1,"text":" positive."}
+
+event: done
+data: {"label":"positive","score":1.0,"tokens":11}'>Copy</button><code>event: token
+data: {<span class="syn-string">"index"</span>:<span class="syn-number">0</span>,<span class="syn-string">"text"</span>:<span class="syn-string">"Label:"</span>}
+
+event: token
+data: {<span class="syn-string">"index"</span>:<span class="syn-number">1</span>,<span class="syn-string">"text"</span>:<span class="syn-string">" positive."</span>}
+
+event: done
+data: {<span class="syn-string">"label"</span>:<span class="syn-string">"positive"</span>,<span class="syn-string">"score"</span>:<span class="syn-number">1.0</span>,<span class="syn-string">"tokens"</span>:<span class="syn-number">11</span>}</code></pre><p>ブラウザには SSE 用の <code>EventSource</code> インターフェースがあるが、GET リクエストしか送らない。GET リクエストは入力を URL に置き、Web サーバーやプロキシは URL をアクセスログに書き込む。このデモは代わりに JSON ボディ付きの POST リクエストを送る。ページは <code>fetch()</code> と <code>response.body.getReader()</code> でレスポンスを読み、イベント形式を自前で解析する。</p><p>ストリームには、単一のJSON応答にはない1つの問題がある。サーバーは最初のトークンより前にステータス200を送る。その後にモデルが失敗しても、サーバーはステータスを変更できない。そのためサーバーはストリーム内に<code>error</code>イベントを送り、ページはそのイベントをエラーとして表示する。</p><p><a href="https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/11-llm-engineering/13-production-app/" target="_blank" rel="noopener">本番LLMアプリケーション</a>を構築したとき、フレームワークがトークンをSSE経由で送ってくれました。このレッスンでは同じプロトコルを手書きで書くので、サーバーが送る各行を確認できます。</p><h3 id="write-errors-that-a-user-can-act-on">ユーザーが行動できるエラーを書く</h3><p>エラーメッセージには2つの役割があります。ユーザーに何が起きたかを伝え、次に何をすべきかを伝えます。スタックトレースは、他人に対してそのどちらの役割も果たしません。</p><p>このデモのすべてのエラーは同じJSON形式です：</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "error": {
+    "code": "text_too_long",
+    "message": "The text has 812 characters. The limit is 500.",
+    "hint": "Shorten the text to 500 characters or fewer.",
+    "request_id": "a8f3c2b435e3"
+  }
+}'>Copy</button><code>{
+  <span class="syn-string">"error"</span>: {
+    <span class="syn-string">"code"</span>: <span class="syn-string">"text_too_long"</span>,
+    <span class="syn-string">"message"</span>: <span class="syn-string">"The text has 812 characters. The limit is 500."</span>,
+    <span class="syn-string">"hint"</span>: <span class="syn-string">"Shorten the text to 500 characters or fewer."</span>,
+    <span class="syn-string">"request_id"</span>: <span class="syn-string">"a8f3c2b435e3"</span>
+  }
+}</code></pre><ul><li><code>code</code> は安定した名前です。クライアントコードとテストはこれに照らして比較します。</li><li><code>message</code> は、ユーザーに必要な数値を含む事実を述べます。</li><li><code>hint</code>はユーザーに1つのアクションを示します。</li><li><code>request_id</code> はユーザーのレポートを1つのログレコードに結び付けます。</li></ul><p>RFC 9457 は HTTP API 用の標準的なエラー形式で、problem details（問題の詳細）と呼ばれます。このデモは同じ目的のために、より小さい形式を用いています。他のチームがあなたの API を呼ぶときは RFC 9457 を使ってください。</p><h3 id="share-a-public-demo-safely">公開デモを安全に共有する</h3><p>公開リンクは、誰がリクエストを送れるかを変えます。リスクごとに1つの制御を計画してください：</p><div class="table-wrap"><table><thead><tr><th>リスク</th><th>このデモでの制御</th><th>より広い聴衆向けの制御</th></tr></thead><tbody><tr><td>1つのクライアントがリクエストを多すぎる送信します</td><td>クライアントごとのトークンバケット、429と<code>Retry-After</code></td><td>サインイン後のユーザーごとの制限</td></tr><tr><td>見知らぬ人がリンクを見つける</td><td><code>Authorization</code> ヘッダー内の任意のアクセストークン</td><td>アイデンティティプロバイダーによるシングルサインオン</td></tr><tr><td>合計コストは無制限に増加する</td><td>1日の使用量上限と、503 および <code>Retry-After</code></td><td>モデルプロバイダでの支出上限とアラート</td></tr><tr><td>非常に大規模または珍しい入力</td><td>ボディサイズ上限、テキスト長上限、制御文字チェック</td><td>入力と出力のコンテンツモデレーション</td></tr><tr><td>ログは入力のプライバシーを保持する（Logs keep private input）</td><td>入力長とクライアントのキー付きハッシュを持つ記録</td><td>ログの保持期間とアクセス制御</td></tr></tbody></table></div><p>トークンバケットは2つの数値を使う。容量は、1人のクライアントが送れる最大のバーストである。補充レートは長期的なリクエスト率。各リクエストはトークンを1つ消費し、バケットは容量まで連続的に補充される。</p><pre><span class="code-lang">text</span><button class="code-copy" data-code="tokens = min(capacity, tokens + refill_rate * seconds_since_last_request)
+accept the request if tokens &gt;= 1, then subtract 1">Copy</button><code>tokens = min(capacity, tokens + refill_rate * seconds_since_last_request)
+accept the request <span class="syn-keyword">if</span> tokens &gt;= <span class="syn-number">1</span>, then subtract <span class="syn-number">1</span></code></pre><p>バケットが空のとき、サーバーは <code>429 Too Many Requests</code> を返します。RFC 6585がステータス429を定義しており、サーバーが <code>Retry-After</code> ヘッダーを追加できるようにします。このデモは常にヘッダーを追加し、次のトークンまでの秒数を入れます。ページはそのヘッダーを読み、その時間ボタンを無効にします。</p><p>デモはクライアントIPアドレスをバケットキーとして使用します。リバースプロキシの背後では、すべてのリクエストがプロキシアドレスから来るため、すべてのユーザーが1つのバケットを共有します。その場合、クライアントアドレスは自分のプロキシが設定するヘッダーから読み取ってください。クライアントは任意の値を書き込めるため、他のソースからのそのヘッダーを信頼してはいけません。</p><p><a href="https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/17-infrastructure-and-production/19-ai-gateways/" target="_blank" rel="noopener">AI gateways（AI ゲートウェイ）</a>を学んだとき、ゲートウェイはテナントごとにレート制限を適用しました。デモでもより小規模な規模で同じ制御が必要です。レート制限は各クライアントを制御しますが、全体は制御しません。それぞれが制限内に収まっている 100 クライアントでも、予算をフルに使えてしまいます。使用量上限は 1 日のすべてのモデル呼び出しを数え、固定回数を超えると呼び出しを拒否します。</p><p>ログは入力と同じ注意を払う必要がある。デフォルトの<code>http.server</code>ハンドラはクライアントのIPアドレスとリクエスト行を標準エラーに書き込む。入力がURLにある場合、入力はログに入る。このデモは、そのログ行を置き換える。各リクエストは、ルート、ステータス、エラーコード、レイテンシ、入力長を持つ1つのレコードを書き込む。クライアントアドレスは鍵付きハッシュになるため、アドレスを保存せずにクライアントごとのリクエスト数を数えられる。</p><p>ユーザーに何を保持するかを伝える。デモページでは、サーバーがテキストの長さを保持し、テキスト自体は決して保持しないと述べている。</p><h3 id="when-a-demo-becomes-a-product">デモが製品になるとき</h3><p>デモは、1つのプロセスで、短いセッションの既知の人にサービスを提供します。これらのシグナルは、デモが今や製品であることを示します：</p><ul><li>チーム外の人々が毎週それを使っている。</li><li>誰かがアップタイム目標を尋ねるか、障害を報告します。</li><li>ユーザーはサインイン、結果の保存、履歴の表示を頼む。</li><li>週次のモデルコストは予算の一項目です。</li><li>入力には、契約や法律が対象とするデータが含まれます。</li></ul><div class="table-wrap"><table><thead><tr><th>プロパティ</th><th>デモ</th><th>製品</th></tr></thead><tbody><tr><td>ユーザー</td><td>既知の人物、短いセッション（Known people, short sessions）</td><td>未知の人々、日常的な使用</td></tr><tr><td>状態</td><td>なし</td><td>履歴、保存済み結果を考慮する</td></tr><tr><td>可用性</td><td>最良の努力、1プロセス</td><td>書面の目標、レプリカ、オンコール責任者</td></tr><tr><td>コスト管理</td><td>1つの1日の使用量上限</td><td>ユーザーごとのクォータと課金</td></tr><tr><td>Observability</td><td>1つのリクエストごとのログレコード</td><td>トレース、メトリクス、アラート</td></tr></tbody></table></div><p>これらのシグナルを見たら、プロダクションの LLM アプリケーションのレッスンにある本番スタックへデモを移してください。そのスタックでは、実際の認証、フォールバックモデル、トレーシング、ユーザーごとのコスト追跡が追加されます。</p><div class="lesson-figure" data-figure="demo-token-bucket"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">demo-token-bucket</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><p>コードは1ファイル <code>code/main.py</code> で、標準ライブラリ以外の依存関係はありません。まずセルフテストを実行します:</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="python3 code/main.py">Copy</button><code>python3 code/main.py</code></pre><p>セルフテストは、バリデータ、トークンバケット、ストリーム形式、および実際のHTTPラウンドトリップ1回をチェックします。空きポートでサーバーを開始し、3つのリクエストを送り、サーバーを停止して終了します。ブラウザで必要なときにだけサーバーを開始してください：</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="python3 code/main.py --serve">Copy</button><code>python3 code/main.py --serve</code></pre><p>ブラウザで <code>http://127.0.0.1:8000</code> を開く。サーバーを停止するにはCtrl+Cを押す。</p><h3 id="step-1-the-model-call">ステップ 1: モデル呼び出し（The model call）</h3><p>モデルはおもちゃのキーワードカウンター（toy keyword counter）です。テキストをポジティブ、ネガティブ、またはニュートラルとラベル付けします。また、短い返答も1トークンずつ生成します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def classify(text):
+    words = WORD_RE.findall(text.lower())
+    positive = sum(1 for word in words if word in POSITIVE)
+    negative = sum(1 for word in words if word in NEGATIVE)
+    score = (positive - negative) / max(1, positive + negative)
+    if score &gt; 0:
+        label = &quot;positive&quot;
+    elif score &lt; 0:
+        label = &quot;negative&quot;
+    else:
+        label = &quot;neutral&quot;
+    return {&quot;label&quot;: label, &quot;score&quot;: round(score, 3), &quot;positive_cues&quot;: positive,
+            &quot;negative_cues&quot;: negative, &quot;words&quot;: len(words)}
+
+
+def generate(text):
+    result = classify(text)
+    reply = (
+        f&quot;Label: {result['label']}. Positive cues: {result['positive_cues']}. &quot;
+        f&quot;Negative cues: {result['negative_cues']}. Words read: {result['words']}.&quot;
+    )
+    parts = reply.split(&quot; &quot;)
+    yield parts[0]
+    for part in parts[1:]:
+        yield &quot; &quot; + part">Copy</button><code><span class="syn-keyword">def</span> classify(text):
+    words = WORD_RE.findall(text.lower())
+    positive = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> word <span class="syn-keyword">in</span> words <span class="syn-keyword">if</span> word <span class="syn-keyword">in</span> POSITIVE)
+    negative = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> word <span class="syn-keyword">in</span> words <span class="syn-keyword">if</span> word <span class="syn-keyword">in</span> NEGATIVE)
+    score = (positive - negative) / max(<span class="syn-number">1</span>, positive + negative)
+    <span class="syn-keyword">if</span> score &gt; <span class="syn-number">0</span>:
+        label = <span class="syn-string">"positive"</span>
+    <span class="syn-keyword">elif</span> score &lt; <span class="syn-number">0</span>:
+        label = <span class="syn-string">"negative"</span>
+    <span class="syn-keyword">else</span>:
+        label = <span class="syn-string">"neutral"</span>
+    <span class="syn-keyword">return</span> {<span class="syn-string">"label"</span>: label, <span class="syn-string">"score"</span>: round(score, <span class="syn-number">3</span>), <span class="syn-string">"positive_cues"</span>: positive,
+            <span class="syn-string">"negative_cues"</span>: negative, <span class="syn-string">"words"</span>: len(words)}
+
+
+<span class="syn-keyword">def</span> generate(text):
+    result = classify(text)
+    reply = (
+        f<span class="syn-string">"Label: {result['label']}. Positive cues: {result['positive_cues']}. "</span>
+        f<span class="syn-string">"Negative cues: {result['negative_cues']}. Words read: {result['words']}."</span>
+    )
+    parts = reply.split(<span class="syn-string">" "</span>)
+    <span class="syn-keyword">yield</span> parts[<span class="syn-number">0</span>]
+    <span class="syn-keyword">for</span> part <span class="syn-keyword">in</span> parts[<span class="syn-number">1</span>:]:
+        <span class="syn-keyword">yield</span> <span class="syn-string">" "</span> + part</code></pre><p>本物のモデルは<code>generate</code>を置き換えるだけで、それ以外は何も変えません。その中にAPI呼び出しまたはローカルモデルを入れます。シグネチャは維持してください。文字列が入って、トークンが出ます。バリデーター、制限、ページは同じままです。</p><h3 id="step-2-validation-and-error-responses">ステップ2: 検証とエラー応答</h3><p>1つの例外クラスがすべてのエラーを運びます。それはHTTPステータス、安定したコード、メッセージ、ヒント、およびオプションのレスポンスヘッダーを保持します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class DemoError(Exception):
+    def __init__(self, status, code, message, hint, headers=None):
+        super().__init__(message)
+        self.status = status
+        self.code = code
+        self.message = message
+        self.hint = hint
+        self.headers = dict(headers or {})
+
+
+def validate_text(payload, max_chars=MAX_CHARS):
+    if &quot;text&quot; not in payload:
+        raise DemoError(422, &quot;missing_text&quot;, 'The field &quot;text&quot; is missing.', 'Add a &quot;text&quot; field with your input.')
+    text = payload[&quot;text&quot;]
+    if not isinstance(text, str):
+        raise DemoError(422, &quot;text_not_string&quot;, 'The field &quot;text&quot; is not a string.', &quot;Send the input as a string.&quot;)
+    text = text.strip()
+    if not text:
+        raise DemoError(422, &quot;empty_text&quot;, &quot;The text is empty.&quot;, &quot;Type a sentence or pick an example.&quot;)
+    if len(text) &gt; max_chars:
+        raise DemoError(422, &quot;text_too_long&quot;, f&quot;The text has {len(text)} characters. The limit is {max_chars}.&quot;,
+                        f&quot;Shorten the text to {max_chars} characters or fewer.&quot;)
+    if CONTROL_RE.search(text):
+        raise DemoError(422, &quot;control_characters&quot;, &quot;The text contains control characters.&quot;,
+                        &quot;Remove the hidden characters, then send the text again.&quot;)
+    return text">Copy</button><code><span class="syn-keyword">class</span> DemoError(Exception):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, status, code, message, hint, headers=<span class="syn-keyword">None</span>):
+        super().__init__(message)
+        <span class="syn-keyword">self</span>.status = status
+        <span class="syn-keyword">self</span>.code = code
+        <span class="syn-keyword">self</span>.message = message
+        <span class="syn-keyword">self</span>.hint = hint
+        <span class="syn-keyword">self</span>.headers = dict(headers <span class="syn-keyword">or</span> {})
+
+
+<span class="syn-keyword">def</span> validate_text(payload, max_chars=MAX_CHARS):
+    <span class="syn-keyword">if</span> <span class="syn-string">"text"</span> <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> payload:
+        <span class="syn-keyword">raise</span> DemoError(<span class="syn-number">422</span>, <span class="syn-string">"missing_text"</span>, 'The field <span class="syn-string">"text"</span> <span class="syn-keyword">is</span> missing.', 'Add a <span class="syn-string">"text"</span> field <span class="syn-keyword">with</span> your input.')
+    text = payload[<span class="syn-string">"text"</span>]
+    <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> isinstance(text, str):
+        <span class="syn-keyword">raise</span> DemoError(<span class="syn-number">422</span>, <span class="syn-string">"text_not_string"</span>, 'The field <span class="syn-string">"text"</span> <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> a string.', <span class="syn-string">"Send the input as a string."</span>)
+    text = text.strip()
+    <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> text:
+        <span class="syn-keyword">raise</span> DemoError(<span class="syn-number">422</span>, <span class="syn-string">"empty_text"</span>, <span class="syn-string">"The text is empty."</span>, <span class="syn-string">"Type a sentence or pick an example."</span>)
+    <span class="syn-keyword">if</span> len(text) &gt; max_chars:
+        <span class="syn-keyword">raise</span> DemoError(<span class="syn-number">422</span>, <span class="syn-string">"text_too_long"</span>, f<span class="syn-string">"The text has {len(text)} characters. The limit is {max_chars}."</span>,
+                        f<span class="syn-string">"Shorten the text to {max_chars} characters or fewer."</span>)
+    <span class="syn-keyword">if</span> CONTROL_RE.search(text):
+        <span class="syn-keyword">raise</span> DemoError(<span class="syn-number">422</span>, <span class="syn-string">"control_characters"</span>, <span class="syn-string">"The text contains control characters."</span>,
+                        <span class="syn-string">"Remove the hidden characters, then send the text again."</span>)
+    <span class="syn-keyword">return</span> text</code></pre><p>検証器はまず前後の空白を除去する。空白だけのテキストは空として失敗し、ヒントがユーザーに入力すべき内容を伝える。<code>check_body_size</code> と <code>parse_json_body</code> は411、413、415、400のケースに同じパターンを用いる。<code>error_body</code> は任意の <code>DemoError</code> をコンセプト節のJSON形状に変換する。</p><h3 id="step-3-the-token-bucket">ステップ 3: トークンバケット</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='class TokenBucket:
+    def __init__(self, capacity, refill_per_second, now):
+        if capacity &lt; 1:
+            raise ValueError("capacity must be at least 1")
+        if refill_per_second &lt;= 0:
+            raise ValueError("refill_per_second must be positive")
+        self.capacity = float(capacity)
+        self.refill_per_second = float(refill_per_second)
+        self.tokens = float(capacity)
+        self.updated = now
+
+    def take(self, now, cost=1.0):
+        elapsed = max(0.0, now - self.updated)
+        self.tokens = min(self.capacity, self.tokens + elapsed * self.refill_per_second)
+        self.updated = now
+        if self.tokens &gt;= cost:
+            self.tokens -= cost
+            return 0.0
+        return (cost - self.tokens) / self.refill_per_second'>Copy</button><code><span class="syn-keyword">class</span> TokenBucket:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, capacity, refill_per_second, now):
+        <span class="syn-keyword">if</span> capacity &lt; <span class="syn-number">1</span>:
+            <span class="syn-keyword">raise</span> ValueError(<span class="syn-string">"capacity must be at least 1"</span>)
+        <span class="syn-keyword">if</span> refill_per_second &lt;= <span class="syn-number">0</span>:
+            <span class="syn-keyword">raise</span> ValueError(<span class="syn-string">"refill_per_second must be positive"</span>)
+        <span class="syn-keyword">self</span>.capacity = float(capacity)
+        <span class="syn-keyword">self</span>.refill_per_second = float(refill_per_second)
+        <span class="syn-keyword">self</span>.tokens = float(capacity)
+        <span class="syn-keyword">self</span>.updated = now
+
+    <span class="syn-keyword">def</span> take(<span class="syn-keyword">self</span>, now, cost=<span class="syn-number">1.0</span>):
+        elapsed = max(<span class="syn-number">0.0</span>, now - <span class="syn-keyword">self</span>.updated)
+        <span class="syn-keyword">self</span>.tokens = min(<span class="syn-keyword">self</span>.capacity, <span class="syn-keyword">self</span>.tokens + elapsed * <span class="syn-keyword">self</span>.refill_per_second)
+        <span class="syn-keyword">self</span>.updated = now
+        <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.tokens &gt;= cost:
+            <span class="syn-keyword">self</span>.tokens -= cost
+            <span class="syn-keyword">return</span> <span class="syn-number">0.0</span>
+        <span class="syn-keyword">return</span> (cost - <span class="syn-keyword">self</span>.tokens) / <span class="syn-keyword">self</span>.refill_per_second</code></pre><p><code>take</code> はリクエストを受け入れたとき 0.0 を返します。それ以外は、バケットに十分なトークンができるまでの秒数を返します。サーバーはその値を切り上げて <code>Retry-After</code> に送ります。</p><p><code>RateLimiter</code> は <code>OrderedDict</code> 内でクライアントごとに 1 つのバケットを保持します。<code>ThreadingHTTPServer</code> は各リクエストを別々のスレッドで処理するため、辞書にはロックが保護をかけます。辞書のエントリが <code>max_clients</code> を超えると、リミッターは最も古いリクエストを持つクライアントを削除します。削除されたクライアントは次のリクエストでフルバケットを得ます。<code>max_clients</code> は、期待するアクティブなクライアント数より大きく設定してください。</p><p>ライミターは <code>clock</code> 引数を取ります。テストは <code>FakeClock</code> を渡すため、テストでは待機なしで時間を 10 秒進められます。<code>UsageCap</code> は日次合計に同じ時計パターンを使用します。86,400 秒の固定ウィンドウで呼び出しをカウントし、カウントが上限に達したときは次のウィンドウまでの秒数を返します。</p><h3 id="step-4-the-stream">ステップ4: ストリーム</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def sse_event(event, data):
+    payload = json.dumps(data, separators=(",", ":"), ensure_ascii=False)
+    return f"event: {event}\ndata: {payload}\n\n".encode("utf-8")
+
+
+def stream_events(text, generate_fn=generate, delay=0.0, sleep=time.sleep):
+    count = 0
+    try:
+        for token in generate_fn(text):
+            yield sse_event("token", {"index": count, "text": token})
+            count += 1
+            if delay:
+                sleep(delay)
+    except Exception:
+        yield sse_event("error", MODEL_ERROR)
+        return
+    result = classify(text)
+    yield sse_event("done", {"label": result["label"], "score": result["score"], "tokens": count})'>Copy</button><code><span class="syn-keyword">def</span> sse_event(event, data):
+    payload = json.dumps(data, separators=(<span class="syn-string">","</span>, <span class="syn-string">":"</span>), ensure_ascii=<span class="syn-keyword">False</span>)
+    <span class="syn-keyword">return</span> f<span class="syn-string">"event: {event}\ndata: {payload}\n\n"</span>.encode(<span class="syn-string">"utf-8"</span>)
+
+
+<span class="syn-keyword">def</span> stream_events(text, generate_fn=generate, delay=<span class="syn-number">0.0</span>, sleep=time.sleep):
+    count = <span class="syn-number">0</span>
+    <span class="syn-keyword">try</span>:
+        <span class="syn-keyword">for</span> token <span class="syn-keyword">in</span> generate_fn(text):
+            <span class="syn-keyword">yield</span> sse_event(<span class="syn-string">"token"</span>, {<span class="syn-string">"index"</span>: count, <span class="syn-string">"text"</span>: token})
+            count += <span class="syn-number">1</span>
+            <span class="syn-keyword">if</span> delay:
+                sleep(delay)
+    <span class="syn-keyword">except</span> Exception:
+        <span class="syn-keyword">yield</span> sse_event(<span class="syn-string">"error"</span>, MODEL_ERROR)
+        <span class="syn-keyword">return</span>
+    result = classify(text)
+    <span class="syn-keyword">yield</span> sse_event(<span class="syn-string">"done"</span>, {<span class="syn-string">"label"</span>: result[<span class="syn-string">"label"</span>], <span class="syn-string">"score"</span>: result[<span class="syn-string">"score"</span>], <span class="syn-string">"tokens"</span>: count})</code></pre><p><code>json.dumps</code> は文字列内の改行を <code>\n</code> の2文字として書き出します。したがって各イベントは、生の改行を含まないデータ行を1つ持ちます。データ内に生の改行があると、イベント形式が壊れます。</p><p>ジェネレーターはモデルの失敗を捕捉し、<code>error</code>イベントを送ります。サーバーはすでにステータスラインを送信しているためです。<code>delay</code>と<code>sleep</code>引数は、ブラウザに対してストリームを遅くし、テストを高速に保ちます。</p><h3 id="step-5-the-request-handler">ステップ5：リクエストハンドラー</h3><p><code>DemoHandler</code> は <code>BaseHTTPRequestHandler</code> を継承する。POST ハンドラーはコンセプト節の順序でチェックを実行する:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def do_POST(self):
+    app = self.server.app
+    request_id = uuid.uuid4().hex[:12]
+    client_id = self.client_address[0]
+    started = time.perf_counter()
+    route = self.path if self.path in self.routes else "other"
+    status, code, chars = 200, None, 0
+    try:
+        declared = self.headers.get("Content-Length")
+        try:
+            if route == "other":
+                raise DemoError(404, "not_found", "This endpoint does not exist.",
+                                "Send requests to /api/predict or /api/stream.")
+            size = check_body_size(declared, app.config.max_body_bytes)
+        except DemoError:
+            self.drain(int(declared) if declared and declared.isdigit() else 0)
+            raise
+        try:
+            body = self.rfile.read(size)
+        except TimeoutError:
+            self.close_connection = True
+            raise DemoError(408, "request_timeout", "The request body did not arrive in time.",
+                            "Send the request again with the full body.") from None
+        app.admit(client_id, self.headers.get("Authorization"))
+        text = app.read_text(self.headers.get("Content-Type"), body)
+        chars = len(text)
+        app.charge()
+        if route == "/api/predict":
+            self.send_json(200, predict(text), request_id)
+        else:
+            code = self.send_stream(text, request_id)
+    except DemoError as err:
+        status, code = err.status, err.code
+        self.send_error_json(err, request_id)
+    except TimeoutError:
+        status, code = 408, "request_timeout"
+        self.close_connection = True
+    except Exception:
+        status, code = 500, "internal_error"
+        self.send_error_json(DemoError(500, "internal_error", "The server failed on this request.",
+                                       "Try again. Quote the request id if you report the problem."), request_id)
+    finally:
+        latency_ms = (time.perf_counter() - started) * 1000
+        app.log.record(request_id, route, client_id, status, chars, latency_ms, code)'>Copy</button><code><span class="syn-keyword">def</span> do_POST(<span class="syn-keyword">self</span>):
+    app = <span class="syn-keyword">self</span>.server.app
+    request_id = uuid.uuid4().hex[:<span class="syn-number">12</span>]
+    client_id = <span class="syn-keyword">self</span>.client_address[<span class="syn-number">0</span>]
+    started = time.perf_counter()
+    route = <span class="syn-keyword">self</span>.path <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.path <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.routes <span class="syn-keyword">else</span> <span class="syn-string">"other"</span>
+    status, code, chars = <span class="syn-number">200</span>, <span class="syn-keyword">None</span>, <span class="syn-number">0</span>
+    <span class="syn-keyword">try</span>:
+        declared = <span class="syn-keyword">self</span>.headers.get(<span class="syn-string">"Content-Length"</span>)
+        <span class="syn-keyword">try</span>:
+            <span class="syn-keyword">if</span> route == <span class="syn-string">"other"</span>:
+                <span class="syn-keyword">raise</span> DemoError(<span class="syn-number">404</span>, <span class="syn-string">"not_found"</span>, <span class="syn-string">"This endpoint does not exist."</span>,
+                                <span class="syn-string">"Send requests to /api/predict or /api/stream."</span>)
+            size = check_body_size(declared, app.config.max_body_bytes)
+        <span class="syn-keyword">except</span> DemoError:
+            <span class="syn-keyword">self</span>.drain(int(declared) <span class="syn-keyword">if</span> declared <span class="syn-keyword">and</span> declared.isdigit() <span class="syn-keyword">else</span> <span class="syn-number">0</span>)
+            <span class="syn-keyword">raise</span>
+        <span class="syn-keyword">try</span>:
+            body = <span class="syn-keyword">self</span>.rfile.read(size)
+        <span class="syn-keyword">except</span> TimeoutError:
+            <span class="syn-keyword">self</span>.close_connection = <span class="syn-keyword">True</span>
+            <span class="syn-keyword">raise</span> DemoError(<span class="syn-number">408</span>, <span class="syn-string">"request_timeout"</span>, <span class="syn-string">"The request body did not arrive in time."</span>,
+                            <span class="syn-string">"Send the request again with the full body."</span>) <span class="syn-keyword">from</span> <span class="syn-keyword">None</span>
+        app.admit(client_id, <span class="syn-keyword">self</span>.headers.get(<span class="syn-string">"Authorization"</span>))
+        text = app.read_text(<span class="syn-keyword">self</span>.headers.get(<span class="syn-string">"Content-Type"</span>), body)
+        chars = len(text)
+        app.charge()
+        <span class="syn-keyword">if</span> route == <span class="syn-string">"/api/predict"</span>:
+            <span class="syn-keyword">self</span>.send_json(<span class="syn-number">200</span>, predict(text), request_id)
+        <span class="syn-keyword">else</span>:
+            code = <span class="syn-keyword">self</span>.send_stream(text, request_id)
+    <span class="syn-keyword">except</span> DemoError <span class="syn-keyword">as</span> err:
+        status, code = err.status, err.code
+        <span class="syn-keyword">self</span>.send_error_json(err, request_id)
+    <span class="syn-keyword">except</span> TimeoutError:
+        status, code = <span class="syn-number">408</span>, <span class="syn-string">"request_timeout"</span>
+        <span class="syn-keyword">self</span>.close_connection = <span class="syn-keyword">True</span>
+    <span class="syn-keyword">except</span> Exception:
+        status, code = <span class="syn-number">500</span>, <span class="syn-string">"internal_error"</span>
+        <span class="syn-keyword">self</span>.send_error_json(DemoError(<span class="syn-number">500</span>, <span class="syn-string">"internal_error"</span>, <span class="syn-string">"The server failed on this request."</span>,
+                                       <span class="syn-string">"Try again. Quote the request id if you report the problem."</span>), request_id)
+    <span class="syn-keyword">finally</span>:
+        latency_ms = (time.perf_counter() - started) * <span class="syn-number">1000</span>
+        app.log.record(request_id, route, client_id, status, chars, latency_ms, code)</code></pre><p><code>admit</code> はアクセストークンとトークンバケットをチェックします。<code>charge</code> は 1 日あたりの上限をチェックします。これが最後に実行されるため、有効なリクエストだけが上限を消費します。すべてのリクエストは <code>finally</code> ブロックで 1 つのログレコードを書き込み、これには拒否されたリクエストも含まれます。レコードは <code>route</code> を保持し、生のパスではありません。パスにはユーザーテクストを含むクエリ文字列が付きうるためです。</p><p>4つの詳細が、見落としやすい失敗を防ぐ：</p><ul><li>ハンドラクラスの <code>timeout = 10</code> は、クライアントが送信を止めたときに接続を閉じる。これがないと、100 バイトと宣言して 10 バイトしか送信しないクライアントがサーバースレッドを占有し続ける。ハンドラはリクエスト ID 付きの 408 JSON エラーを送信して接続を閉じる。ストリーム開始後のタイムアウトは、ステータス行がすでに送信されているため、接続を閉じるだけになる。</li><li><code>log_message</code> は出力なしで戻ります。これにより、クライアントアドレスとリクエスト行を含むデフォルトのログ行が削除されます。</li><li><code>drain</code> は拒否されたボディの最大 64 KiB を読み、破棄します。RFC 1122 では、ホストが未読データのある接続を閉じると TCP がリセットを送るとされています。その後クライアントは 413 の応答を失う可能性があります。</li><li><code>send_stream</code> は <code>BrokenPipeError</code> を捕捉してジェネレータを閉じる。ユーザーがタブを閉じるとモデルは停止し、リクエストに追加のコストはかからない。</li></ul><p><code>BaseHTTPRequestHandler</code> はデフォルトで HTTP/1.0 を使う。この場合、ストリーミングされたボディの終端は、サーバーが接続を閉じる時点となる。HTTP/1.1 を使うサーバーは、同じ目的でボディをチャンク転送コーディングで送信する。</p><h3 id="step-6-the-page">ステップ6：ページ</h3><p><code>render_page</code> はインラインスタイルとインラインスクリプトを含む1つの HTML ドキュメントを返します。ページは外部スクリプト、フォント、画像を読み込みません。スクリプトは次のようにストリームを読みます。</p><pre><span class="code-lang">javascript</span><button class="code-copy" data-code='const reader = response.body.getReader();
+const decoder = new TextDecoder();
+let buffer = "";
+while (true) {
+  const chunk = await reader.read();
+  if (chunk.done) { break; }
+  buffer += decoder.decode(chunk.value, { stream: true });
+  let cut = buffer.indexOf("\n\n");
+  while (cut &gt;= 0) {
+    const frame = parseFrame(buffer.slice(0, cut));
+    buffer = buffer.slice(cut + 2);
+    cut = buffer.indexOf("\n\n");
+    if (frame.event === "token") { output.textContent += frame.data.text; }
+  }
+}'>Copy</button><code><span class="syn-keyword">const</span> reader = response.body.getReader();
+<span class="syn-keyword">const</span> decoder = <span class="syn-keyword">new</span> TextDecoder();
+<span class="syn-keyword">let</span> buffer = <span class="syn-string">""</span>;
+<span class="syn-keyword">while</span> (<span class="syn-keyword">true</span>) {
+  <span class="syn-keyword">const</span> chunk = <span class="syn-keyword">await</span> reader.read();
+  <span class="syn-keyword">if</span> (chunk.done) { break; }
+  buffer += decoder.decode(chunk.value, { stream: <span class="syn-keyword">true</span> });
+  <span class="syn-keyword">let</span> cut = buffer.indexOf(<span class="syn-string">"\n\n"</span>);
+  <span class="syn-keyword">while</span> (cut &gt;= <span class="syn-number">0</span>) {
+    <span class="syn-keyword">const</span> frame = parseFrame(buffer.slice(<span class="syn-number">0</span>, cut));
+    buffer = buffer.slice(cut + <span class="syn-number">2</span>);
+    cut = buffer.indexOf(<span class="syn-string">"\n\n"</span>);
+    <span class="syn-keyword">if</span> (frame.event === <span class="syn-string">"token"</span>) { output.textContent += frame.data.text; }
+  }
+}</code></pre><p>ネットワークのチャンクはイベントの途中で終わることがあります。リーダーは、空行が到着するまで不完全な部分を<code>buffer</code>に保持します。</p><p>ページはモデル出力を<code>textContent</code>で書き込み、<code>innerHTML</code>では決して書き込みません。モデル出力は信頼できないテキストです。ページが返答をHTMLとして挿入し、その返答に<code>onerror</code>属性を持つ要素が含まれると仮定します。その属性はそれからユーザーのブラウザーでコードを実行できます。</p><p>サーバーはさらに、 <code>default-src 'none'</code> を伴う <code>Content-Security-Policy</code> ヘッダーを送信します。ポリシーはSHA-256ハッシュで識別されるインラインスクリプト1つとインラインスタイル1つを許可します。ブラウザは攻撃者がページに注入したスクリプトを含む、それ以外のすべてのスクリプトを拒否します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def csp_hash(source):
+    digest = hashlib.sha256(source.encode(&quot;utf-8&quot;)).digest()
+    return &quot;'sha256-&quot; + base64.b64encode(digest).decode(&quot;ascii&quot;) + &quot;'&quot;">Copy</button><code><span class="syn-keyword">def</span> csp_hash(source):
+    digest = hashlib.sha256(source.encode(<span class="syn-string">"utf-8"</span>)).digest()
+    <span class="syn-keyword">return</span> <span class="syn-string">"'sha256-"</span> + base64.b64encode(digest).decode(<span class="syn-string">"ascii"</span>) + <span class="syn-string">"'"</span></code></pre><h3 id="step-7-run-it-and-try-to-break-it">ステップ7：実行して壊してみる</h3><p>サーバーを開始し、2つ目のターミナルから <code>curl</code> を使います。新しいサーバーに対して7リクエストを連続で送ります。バケットは5トークンを保持し、2秒ごとに1つの新しいトークンを得ます:</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="for i in 1 2 3 4 5 6 7; do
+  curl -s -o /dev/null -w '%{http_code} ' -X POST http://127.0.0.1:8000/api/predict \
+    -H 'Content-Type: application/json' -d '{&quot;text&quot;: &quot;ok&quot;}'
+done">Copy</button><code><span class="syn-keyword">for</span> i in <span class="syn-number">1</span> <span class="syn-number">2</span> <span class="syn-number">3</span> <span class="syn-number">4</span> <span class="syn-number">5</span> <span class="syn-number">6</span> <span class="syn-number">7</span>; do
+  curl -s -o /dev/<span class="syn-keyword">null</span> -w '%{http_code} ' -X POST http:<span class="syn-comment">//127.0.0.1:8000/api/predict \</span>
+    -H 'Content-Type: application/json' -d '{<span class="syn-string">"text"</span>: <span class="syn-string">"ok"</span>}'
+done</code></pre><pre><span class="code-lang">text</span><button class="code-copy" data-code="200 200 200 200 200 429 429">Copy</button><code><span class="syn-number">200</span> <span class="syn-number">200</span> <span class="syn-number">200</span> <span class="syn-number">200</span> <span class="syn-number">200</span> <span class="syn-number">429</span> <span class="syn-number">429</span></code></pre><p>10秒待ってから、空のテキストを送る：</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="curl -s -X POST http://127.0.0.1:8000/api/predict \
+  -H 'Content-Type: application/json' -d '{&quot;text&quot;: &quot;&quot;}'">Copy</button><code>curl -s -X POST http:<span class="syn-comment">//127.0.0.1:8000/api/predict \</span>
+  -H 'Content-Type: application/json' -d '{<span class="syn-string">"text"</span>: <span class="syn-string">""</span>}'</code></pre><pre><span class="code-lang">json</span><button class="code-copy" data-code='{"error": {"code": "empty_text", "message": "The text is empty.", "hint": "Type a sentence or pick an example.", "request_id": "e3e3599feaea"}}'>Copy</button><code>{<span class="syn-string">"error"</span>: {<span class="syn-string">"code"</span>: <span class="syn-string">"empty_text"</span>, <span class="syn-string">"message"</span>: <span class="syn-string">"The text is empty."</span>, <span class="syn-string">"hint"</span>: <span class="syn-string">"Type a sentence or pick an example."</span>, <span class="syn-string">"request_id"</span>: <span class="syn-string">"e3e3599feaea"</span>}}</code></pre><p><code>curl -N</code>でイベントストリームを監視する。これは出力バッファリングを無効にする：</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="curl -N -X POST http://127.0.0.1:8000/api/stream \
+  -H 'Content-Type: application/json' -d '{&quot;text&quot;: &quot;The screen is bright.&quot;}'">Copy</button><code>curl -N -X POST http:<span class="syn-comment">//127.0.0.1:8000/api/stream \</span>
+  -H 'Content-Type: application/json' -d '{<span class="syn-string">"text"</span>: <span class="syn-string">"The screen is bright."</span>}'</code></pre><p>アクセストークンを要求するには、サーバー起動前に<code>DEMO_ACCESS_TOKEN</code>を設定します。その後、ページにトークンのフィールドが表示されます。</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="export DEMO_ACCESS_TOKEN=&quot;$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')&quot;
+echo &quot;$DEMO_ACCESS_TOKEN&quot;
+python3 code/main.py --serve">Copy</button><code>export DEMO_ACCESS_TOKEN=<span class="syn-string">"$(python3 -c 'import secrets; print(secrets.token_urlsafe(24))')"</span>
+echo <span class="syn-string">"$DEMO_ACCESS_TOKEN"</span>
+python3 code/main.py --serve</code></pre><p>テストを実行する:</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="python3 -m unittest discover -s code/tests -v">Copy</button><code>python3 -m unittest discover -s code/tests -v</code></pre><p>HTTPテストはサーバーをポート0で起動するため、オペレーティングシステムが空きポートを割り当てます。<code>tearDown</code>はサーバーを停止し、そのスレッドが終了したこと確認します。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>2つのPythonフレームワークがより少ないコードで同じ種類のデモを構築します：GradioとStreamlit。以下の両方の例は<code>main.py</code>からcontractをインポートするので、バリデータとモデルは同じままです。<code>main.py</code>やテストを実行するためにどちらかのフレームワークは必要ありません。</p><h3 id="components-around-one-function">1つの関数周辺のコンポーネント</h3><p>Gradioは1つのPython関数の周りにWebインターフェースを置く。入力と出力のコンポーネントが契約を記述し、ジェネレータ関数が部分的な出力を送る。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import os
+
+import gradio as gr
+
+from main import EXAMPLES, MAX_CHARS, DemoError, classify, generate, validate_text
+
+
+def label_text(text):
+    try:
+        clean = validate_text({"text": text})
+    except DemoError as err:
+        raise gr.Error(f"{err.message} {err.hint}")
+    label = classify(clean)["label"]
+    reply = ""
+    for token in generate(clean):
+        reply += token
+        yield reply, label
+
+
+demo = gr.Interface(
+    fn=label_text,
+    inputs=gr.Textbox(label="Text to label", lines=5, max_length=MAX_CHARS),
+    outputs=[gr.Textbox(label="Reply"), gr.Textbox(label="Label")],
+    examples=list(EXAMPLES),
+    flagging_mode="never",
+)
+
+if __name__ == "__main__":
+    demo.queue(max_size=20).launch(auth=("demo", os.environ["DEMO_PASSWORD"]))'>Copy</button><code><span class="syn-keyword">import</span> os
+
+<span class="syn-keyword">import</span> gradio <span class="syn-keyword">as</span> gr
+
+<span class="syn-keyword">from</span> main <span class="syn-keyword">import</span> EXAMPLES, MAX_CHARS, DemoError, classify, generate, validate_text
+
+
+<span class="syn-keyword">def</span> label_text(text):
+    <span class="syn-keyword">try</span>:
+        clean = validate_text({<span class="syn-string">"text"</span>: text})
+    <span class="syn-keyword">except</span> DemoError <span class="syn-keyword">as</span> err:
+        <span class="syn-keyword">raise</span> gr.Error(f<span class="syn-string">"{err.message} {err.hint}"</span>)
+    label = classify(clean)[<span class="syn-string">"label"</span>]
+    reply = <span class="syn-string">""</span>
+    <span class="syn-keyword">for</span> token <span class="syn-keyword">in</span> generate(clean):
+        reply += token
+        <span class="syn-keyword">yield</span> reply, label
+
+
+demo = gr.Interface(
+    fn=label_text,
+    inputs=gr.Textbox(label=<span class="syn-string">"Text to label"</span>, lines=<span class="syn-number">5</span>, max_length=MAX_CHARS),
+    outputs=[gr.Textbox(label=<span class="syn-string">"Reply"</span>), gr.Textbox(label=<span class="syn-string">"Label"</span>)],
+    examples=list(EXAMPLES),
+    flagging_mode=<span class="syn-string">"never"</span>,
+)
+
+<span class="syn-keyword">if</span> __name__ == <span class="syn-string">"__main__"</span>:
+    demo.queue(max_size=<span class="syn-number">20</span>).launch(auth=(<span class="syn-string">"demo"</span>, os.environ[<span class="syn-string">"DEMO_PASSWORD"</span>]))</code></pre><p>各 <code>yield</code> は出力値全体を置き換える。したがって関数は各ステップでこれまでの完全な返答を yield する。</p><p>リンクを共有する前に <code>flagging_mode</code> を意図的に設定する。デフォルトのモードではフラグボタンが表示される。ユーザーがそれを押すと、Gradio は入力と出力をサーバー上の CSV ファイルに書き込む。値 <code>"never"</code> によりボタンが削除される。</p><p><code>queue(max_size=20)</code> は待機中のリクエスト数を制限します。デフォルトの同時実行制限はイベントごとに1つの実行中呼び出しです。モデルの応答が遅いと、制限を上げるまで1人ずつしか処理できません。Gradio はアプリ起動時に API エンドポイントも作成するため、スクリプトはページを介さずにデモを呼べます。あなたのレート制限はこれらのエンドポイントにも適用される必要があります。</p><h3 id="a-script-that-reruns-on-every-input">すべての入力に対して再実行されるスクリプト</h3><p>Streamlitは、ユーザーがウィジェットを変更するたびにスクリプト全体を上から順に実行する。フォームはウィジェットの値を収集し、ユーザーが送信ボタンを押すとまとめて1回で送信する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import streamlit as st
+
+from main import EXAMPLES, MAX_CHARS, DemoError, classify, generate, validate_text
+
+st.title(&quot;Toy sentiment demo&quot;)
+st.caption(&quot;Do not paste private data.&quot;)
+
+example = st.selectbox(&quot;Start from an example&quot;, [&quot;&quot;, *EXAMPLES])
+with st.form(&quot;demo&quot;):
+    text = st.text_area(&quot;Text to label&quot;, value=example, max_chars=MAX_CHARS)
+    submitted = st.form_submit_button(&quot;Run model&quot;)
+
+if submitted:
+    try:
+        clean = validate_text({&quot;text&quot;: text})
+    except DemoError as err:
+        st.error(f&quot;{err.message} {err.hint}&quot;)
+    else:
+        st.write_stream(generate(clean))
+        st.write(f&quot;Label: {classify(clean)['label']}&quot;)">Copy</button><code><span class="syn-keyword">import</span> streamlit <span class="syn-keyword">as</span> st
+
+<span class="syn-keyword">from</span> main <span class="syn-keyword">import</span> EXAMPLES, MAX_CHARS, DemoError, classify, generate, validate_text
+
+st.title(<span class="syn-string">"Toy sentiment demo"</span>)
+st.caption(<span class="syn-string">"Do not paste private data."</span>)
+
+example = st.selectbox(<span class="syn-string">"Start from an example"</span>, [<span class="syn-string">""</span>, *EXAMPLES])
+<span class="syn-keyword">with</span> st.form(<span class="syn-string">"demo"</span>):
+    text = st.text_area(<span class="syn-string">"Text to label"</span>, value=example, max_chars=MAX_CHARS)
+    submitted = st.form_submit_button(<span class="syn-string">"Run model"</span>)
+
+<span class="syn-keyword">if</span> submitted:
+    <span class="syn-keyword">try</span>:
+        clean = validate_text({<span class="syn-string">"text"</span>: text})
+    <span class="syn-keyword">except</span> DemoError <span class="syn-keyword">as</span> err:
+        st.error(f<span class="syn-string">"{err.message} {err.hint}"</span>)
+    <span class="syn-keyword">else</span>:
+        st.write_stream(generate(clean))
+        st.write(f<span class="syn-string">"Label: {classify(clean)['label']}"</span>)</code></pre><p><code>st.write_stream</code> はジェネレーターを直接受け取り、到着するたびに各チャンクを書き込みます。実際のモデルは <code>@st.cache_resource</code> で読み込んでください。スクリプトは送信のたびに再実行されるためです。デコレーターはモデルのコピーをすべてのセッションで 1 つだけ保持します。</p><h3 id="what-each-option-does-by-default">各オプションのデフォルト動作</h3><div class="table-wrap"><table><thead><tr><th>必要</th><th>標準的なライブラリ（このレッスン）</th><th>Gradio</th><th>Streamlit</th></tr></thead><tbody><tr><td>フォーム、例、結果領域（Form, examples, result area）</td><td>HTMLを書きます</td><td><code>Interface</code> がコンポーネントと <code>examples</code> からそれらを構築する</td><td><code>st.text_area</code>や<code>st.selectbox</code>などのウィジェット</td></tr><tr><td>入力長の上限</td><td>ページ上の <code>maxlength</code> とサーバー側のチェック</td><td><code>Textbox</code> に対する <code>max_length</code></td><td><code>max_chars</code> を <code>st.text_area</code> に適用</td></tr><tr><td>部分的な出力</td><td>SSEとストリームリーダーを書きます</td><td>各 <code>yield</code> が出力を置き換えるジェネレータ関数</td><td>チャンクのジェネレーターを使う <code>st.write_stream</code></td></tr><tr><td>進捗の表示</td><td>タイマーを書きます</td><td>出力エリアの進捗表示。<code>show_progress</code> で設定します。</td><td><code>st.write_stream</code> は到着するたびに各チャンクを表示します</td></tr><tr><td>ユーザー向けのエラー</td><td><code>code</code>、<code>message</code>、<code>hint</code>、<code>request_id</code> を含む JSON</td><td><code>raise gr.Error(...)</code> でメッセージを表示します</td><td><code>st.error(...)</code> がメッセージを表示します</td></tr><tr><td>並行性</td><td>リクエストごとに1つのスレッド、上限なし</td><td>キュー。デフォルトではイベントごとに1つの実行中呼び出し</td><td>各インタラクションは、そのセッションのためにスクリプトを再度実行します</td></tr><tr><td>公開リンク</td><td>サーバーとドメインを実行します</td><td><code>launch(share=True)</code> は1週間後に期限切れになるリンクを生成します</td><td>アプリをサーバーにデプロイします</td></tr><tr><td>サインイン</td><td>Bearerトークンのチェック</td><td>ユーザー名とパスワード付きの <code>launch(auth=...)</code></td><td>OpenID Connect プロバイダーを使う <code>st.login()</code></td></tr><tr><td>レート制限とコスト上限</td><td>トークンバケットと1日あたりの上限</td><td>あなたのコード、リクエストのクライアントアドレス付きで</td><td>あなたのコード</td></tr><tr><td>ツールがディスクに書き込む入力</td><td>入力長のみ、対数の中で</td><td><code>flagging_mode="never"</code>の場合を除き、フラグ付きサンプルをCSVファイルに出力</td><td>あなたのコードが決める</td></tr></tbody></table></div><p>フレームワークがページ上で最も多く作業を節約するのは、フォーム、例、進捗表示、および部分出力である。公開リンクのリスクでは節約量が少ない。3つのバージョンすべてで、レート制限、コスト上限、ログのプライバシーは利用者の責任である。標準ライブラリのバージョンはこれらの各部分を表示するので、フレームワークで何を確認すべきかがわかる。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは <code>outputs/skill-demo-interface-checklist.md</code> が生成されます。モデルデモの説明またはそのコードを渡してください。公開リンクについて、契約、フィードバック、エラー、コントロールの合否レビューを返します。各失敗には1つの修正が付きます。</p><h2 id="exercises" class="">演習</h2><ol><li><code>BUCKET_CAPACITY</code> を 2、<code>REFILL_PER_SECOND</code> を 1 に設定する。7 回のリクエストが続くループの出力を予測する。それから実行して比較する。</li><li>リクエストボディに <code>language</code> フィールドを追加する。<code>"en"</code> のみを受け付ける。それ以外の値にはヒント付きの 422 エラーを返し、テストを 2 つ追加する。</li><li>トイモデルが誤ってラベル付けする文、たとえば「The screen is not good.」を見つけてください。それを4つ目の例として追加し、その限界を説明する注記をページに付けます。</li><li>デモをマシン上のリバースプロキシの背後に置きます。プロキシアドレスからのみ <code>X-Forwarded-For</code> を読む <code>trust_proxy</code> オプションを追加します。クライアントが自分でバケットキーを選べないことを証明するテストを書き込みます。</li><li><code>generate</code>を、トークンをストリームとして返すモデルAPIの呼び出しに置き換えます。バリデータ、制限、イベント形式を維持します。ページの最初のトークンまでの時間を、サーバーログのレイテンシと比較します。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>デモ契約</td><td class="col-says">「UI」</td><td>入力の制限、モデル呼び出し、出力形状（エラーを含む）</td></tr><tr><td>トークンバケット</td><td class="col-says">"レートリミッター"</td><td>固定レートで容量まで補充される、クライアントごとのカウンター。各リクエストは 1 つのトークンを使用します。</td></tr><tr><td>Retry-After</td><td class="col-says">「後で試す」</td><td>秒数、またはクライアントが再試行してよい日付を示すレスポンスヘッダー</td></tr><tr><td>サーバー送信イベント</td><td class="col-says">「ストリーミング」</td><td><code>event:</code> と <code>data:</code> 行、および各イベント後の空行を持つ <code>text/event-stream</code> レスポンス</td></tr><tr><td>最初のトークンまでの時間</td><td class="col-says">「レイテンシ（Latency）」</td><td>リクエストからユーザーの画面に最初のトークンが表示されるまでの時間</td></tr><tr><td>利用上限</td><td class="col-says">「予算」</td><td>時間ウィンドウ内で、全クライアント合計のモデル呼び出し回数に課される上限</td></tr><tr><td>キー付きハッシュ（Keyed hash）</td><td class="col-says">「匿名ID」</td><td>クライアントアドレスを秘密のソルトでハッシュ化したHMAC。これは仮名であり、ソルトを持つ者は既知のアドレスを検査できる。</td></tr><tr><td>コンテンツセキュリティポリシー</td><td class="col-says">「CSP」</td><td>ブラウザに、ページが使用できるスクリプト、スタイル、接続を通知するレスポンスヘッダー</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://docs.python.org/3/library/http.server.html" target="_blank" rel="noopener">Python <code>http.server</code> ドキュメント</a>: サーバークラス、HTTP/1.0 のデフォルト、デフォルトのログ行、そしてこのモジュールは本番向けではないという警告。</li><li><a href="https://html.spec.whatwg.org/multipage/server-sent-events.html" target="_blank" rel="noopener">WHATWG HTML Standard、server-sent events</a>: イベントストリーム形式と <code>EventSource</code> インターフェース。</li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events" target="_blank" rel="noopener">MDN、server-sent events の使用方法</a>: イベント形式とブラウザー API の例。</li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Streams_API/Using_readable_streams" target="_blank" rel="noopener">MDN、読み取り可能なストリームの使用方法</a>: <code>fetch()</code> のレスポンスボディをチャンク単位で読み取る方法。</li><li><a href="https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch" target="_blank" rel="noopener">MDN、Fetch API の使用方法</a>: JSON ボディ付きのリクエストとレスポンスの処理。</li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/429" target="_blank" rel="noopener">MDN、429 Too Many Requests</a> と <a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Retry-After" target="_blank" rel="noopener">MDN、Retry-After</a>: レート制限のステータスとヘッダー。</li><li><a href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP" target="_blank" rel="noopener">MDN、コンテンツセキュリティポリシー（Content Security Policy）</a>: インラインスクリプトのハッシュと <code>default-src</code> ディレクティブ。</li><li><a href="https://www.rfc-editor.org/rfc/rfc6585.html" target="_blank" rel="noopener">RFC 6585</a>: 追加の HTTP ステータスコード、429 を含む。</li><li><a href="https://www.rfc-editor.org/rfc/rfc9110.html" target="_blank" rel="noopener">RFC 9110</a>: HTTP セマンティクス、413、415、422 を含む。</li><li><a href="https://www.rfc-editor.org/rfc/rfc9457.html" target="_blank" rel="noopener">RFC 9457</a>: プロブレム詳細（problem details）— HTTP API 向けの標準 JSON エラーフォーマット。</li><li><a href="https://www.rfc-editor.org/rfc/rfc1122.html" target="_blank" rel="noopener">RFC 1122</a>: ホスト要件、未読データを伴うクローズ時の TCP リセット（4.2.2.13 節）を含む。</li><li><a href="https://gradio.app/guides/sharing-your-app" target="_blank" rel="noopener">Gradio, Sharing your app</a>: share links、認証、API ページ、レート制限。</li><li><a href="https://gradio.app/guides/streaming-outputs" target="_blank" rel="noopener">Gradio, Streaming outputs</a>: 部分的な出力としての generator 関数。</li><li><a href="https://gradio.app/docs/gradio/interface" target="_blank" rel="noopener">Gradio, Interface</a>: <code>examples</code>、<code>flagging_mode</code>、<code>concurrency_limit</code>。</li><li><a href="https://gradio.app/guides/using-flagging" target="_blank" rel="noopener">Gradio, Using flagging</a>: フラグ付きサンプルがディスク上に保存される場所。</li><li><a href="https://docs.streamlit.io/get-started/fundamentals/main-concepts" target="_blank" rel="noopener">Streamlit、基本概念</a>: 再実行のデータフロー。</li><li><a href="https://docs.streamlit.io/develop/api-reference/write-magic/st.write_stream" target="_blank" rel="noopener">Streamlit、st.write_stream</a> および <a href="https://docs.streamlit.io/develop/concepts/architecture/caching" target="_blank" rel="noopener">Streamlit、Caching</a>: 部分的な出力と、一度だけ読み込むモデル。</li><li><a href="https://docs.streamlit.io/develop/api-reference/user/st.login" target="_blank" rel="noopener">Streamlit、st.login</a>: OpenID Connect プロバイダーによるサインイン。</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">ページはすでに maxlength でテキストエリアの長さを制限しています。なぜサーバー側でも再度長さをチェックするのでしょうか？</div><button type="button" class="quiz-opt">ブラウザは、JavaScriptが無効でない限りテキストエリアでmaxlengthを無視する</button><button type="button" class="quiz-opt">任意のクライアントはページなしでリクエストを送信できる</button><button type="button" class="quiz-opt">ブラウザはモデル呼び出しが終わってからmaxlengthを適用します</button><button type="button" class="quiz-opt">maxlength 属性はバイト数を数えるため、文字数が多すぎることを許可します</button><div class="quiz-exp">ブラウザチェックは正直なユーザーにしか役立ちません。スクリプトやcurlは任意のボディを送信できるため、サーバーはすべてのチェックを繰り返します。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">check</span><div class="quiz-question">このレッスンのデモ契約の3つの部分は何か？</div><button type="button" class="quiz-opt">プロンプト、モデル重み、GPU サーバー</button><button type="button" class="quiz-opt">入力、モデル呼び出し、出力</button><button type="button" class="quiz-opt">フロントエンド、バックエンド、データベース層</button><button type="button" class="quiz-opt">サインインページ、支払いページ、結果ページ</button><div class="quiz-exp">契約には入力、モデル呼び出し、出力があります。デモは各部分に制限を設け、エラーは出力の一部です。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">check</span><div class="quiz-question">なぜデモページはEventSourceを使う代わりにPOSTリクエストを送り、fetch()でストリームを読むのか？</div><button type="button" class="quiz-opt">EventSourceは、サーバーが返すtext/event-stream形式を解析できない</button><button type="button" class="quiz-opt">fetch() はレスポンスヘッダーをスキップするため、最初のトークンまでの時間を下げる</button><button type="button" class="quiz-opt">Pythonのhttp.serverハンドラーは、POSTリクエストへの応答としてのみストリームを送信できる</button><button type="button" class="quiz-opt">EventSourceはGETリクエストのみを送信するため、インプットはURLに入る</button><div class="quiz-exp">EventSourceはGETのみを送信する。GETリクエストはURLにインプットを運び、サーバーやプロキシはURLをアクセスログに書き込む。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">check</span><div class="quiz-question">デモはリクエストログに何を書くか？</div><button type="button" class="quiz-opt">クエリ文字列と生のクライアントIPアドレスを含む完全なリクエスト行</button><button type="button" class="quiz-opt">ルート、ステータス、レイテンシ、入力長、およびクライアントのキー付きハッシュ</button><button type="button" class="quiz-opt">各リクエストのスタックトレース、ファイルパスと行番号を含む</button><button type="button" class="quiz-opt">入力テキストとモデルの応答を含め、レビュアーが各リクエストを再生できるようにします</button><div class="quiz-exp">ログは入力テキストもクライアントアドレスも保持しません。キー付きハッシュは、アドレスを保存せずにクライアントごとのリクエスト数をカウントします。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">モデルは、サーバーがステータス 200 と3つのトークンイベントを送信した後に失敗します。デモはどうしますか？</div><button type="button" class="quiz-opt">ステータス行を 500 に変更し、レスポンスヘッダーを再度送信する</button><button type="button" class="quiz-opt">モデルをバックグラウンドで再度実行し、通知なしで新しいトークンを送信する</button><button type="button" class="quiz-opt">ストリームにエラーイベントを送り、ページにそれを表示する</button><button type="button" class="quiz-opt">メッセージなしで接続を閉じ、後でブラウザがタイムアウトするのを待つ</button><div class="quiz-exp">ステータス行はすでに送信されているため、サーバーはそれを変更できません。ストリームにはコード、メッセージ、ヒントを持つエラーイベントが運ばれます。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">100のクライアントはそれぞれクライアントごとのレート制限の下に留まる。フルモデル予算を使用するのを止めるのはどの制御か。</div><button type="button" class="quiz-opt">ページの HTML フォームのテキストエリアで、より小さい maxlength 値</button><button type="button" class="quiz-opt">クライアントごとに、より大きな容量とより速いリフレッシュを持つトークンバケット</button><button type="button" class="quiz-opt">ハッシュ化されたインラインスクリプトを1つだけ許可するContent-Security-Policyヘッダー</button><button type="button" class="quiz-opt">すべてのクライアントからの呼び出しを数える1日の利用上限</button><div class="quiz-exp">レート制限は各クライアントを制御するが、合計は制御しない。使用量上限は1日のすべてのモデル呼び出しを数え、固定回数を超えると呼び出しを拒否する。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/17-infrastructure-and-production/28-self-hosted-serving-selection/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">セルフホスト型サーブの選択 — ハードウェアとスケールにマッチするエンジン</div></a><a class="pg-next" href="../../../phases/17-infrastructure-and-production/30-gpu-architecture-execution-model/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">GPUアーキテクチャと実行モデル</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

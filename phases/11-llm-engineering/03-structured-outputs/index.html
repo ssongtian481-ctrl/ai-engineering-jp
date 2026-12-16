@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>構造化出力：JSON、スキーマ検証、制約付きデコーディング｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/03-structured-outputs/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="構造化出力：JSON、スキーマ検証、制約付きデコーディング｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/03-structured-outputs/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="構造化出力：JSON、スキーマ検証、制約付きデコーディング｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ11 LLMエンジニアリング", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/"}, {"@type": "ListItem", "position": 3, "name": "構造化出力：JSON、スキーマ検証、制約付きデコーディング", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/03-structured-outputs/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "構造化出力：JSON、スキーマ検証、制約付きデコーディング", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/03-structured-outputs/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item active" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><div class="nav-lessons"><a href="../../../phases/11-llm-engineering/01-prompt-engineering/index.html">01 プロンプトエンジニアリング：テクニックとパターン</a><a href="../../../phases/11-llm-engineering/02-few-shot-cot/index.html">02 フューショット、思考の連鎖、思考のツリー</a><a class="active" href="../../../phases/11-llm-engineering/03-structured-outputs/index.html">03 構造化出力：JSON、スキーマ検証、制約付きデコーディング</a><a href="../../../phases/11-llm-engineering/04-embeddings/index.html">04 埋め込みとベクトル表現</a><a href="../../../phases/11-llm-engineering/05-context-engineering/index.html">05 コンテキストエンジニアリング: ウィンドウ、予算、メモリ、検索</a><a href="../../../phases/11-llm-engineering/06-rag/index.html">06 RAG (Retrieval-Augmented Generation)</a><a href="../../../phases/11-llm-engineering/07-advanced-rag/index.html">07 高度なRAG（チャンキング、リランキング、ハイブリッド検索）</a><a href="../../../phases/11-llm-engineering/08-fine-tuning-lora/index.html">08 LoRA &amp; QLoRAによるファインチューニング</a><a href="../../../phases/11-llm-engineering/09-function-calling/index.html">09 関数呼び出しとツール使用</a><a href="../../../phases/11-llm-engineering/10-evaluation/index.html">10 LLM アプリケーションの評価とテスト</a><a href="../../../phases/11-llm-engineering/11-caching-cost/index.html">11 キャッシュ、レート制限、コスト最適化</a><a href="../../../phases/11-llm-engineering/12-guardrails/index.html">12 ガードレール、安全性・コンテンツ・フィルタリング（Guardrails, Safety &amp; Content Filtering）</a><a href="../../../phases/11-llm-engineering/13-production-app/index.html">13 プロダクション向けLLMアプリケーションの構築</a><a href="../../../phases/11-llm-engineering/14-model-context-protocol/index.html">14 モデルコンテキストプロトコル（MCP）</a><a href="../../../phases/11-llm-engineering/15-prompt-caching/index.html">15 プロンプトキャッシングとコンテキストキャッシング</a><a href="../../../phases/11-llm-engineering/16-langgraph-state-machines/index.html">16 エージェントステートマシン — グラフ、ノード、チェックポイント</a><a href="../../../phases/11-llm-engineering/17-agent-framework-tradeoffs/index.html">17 エージェントフレームワークのトレードオフ — グラフ、ロール、アクターのオーケストレーション</a></div><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/11-llm-engineering/index.html">11 LLMエンジニアリング</a><span>/</span><span>構造化出力：JSON、スキーマ検証、制約付きデコーディング</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">構造化出力：JSON、スキーマ検証、制約付きデコーディング</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 10, Lessons 01-05 (LLMs from Scratch)</span></div>
+</header>
+<article class="content">
+<div class="motto">あなたの LLM は文字列を返します。あなたのアプリケーションは JSON を必要とします。この隔たりは、モデルの幻覚よりも多くの本番システムをクラッシュさせてきました。構造化出力は、自然言語と型付きデータの間の橋です。正しく実装すれば、あなたの LLM は信頼できる API になります。間違っていれば、午前 3 時に正規表現で自由文を解析することになります。</div><p class="drop-cap"><strong>関連：</strong> Phase 5 · 20（Structured Outputs &amp; Constrained Decoding）はデコーダー層の理論（FSM/CFGのロジットプロセッサ、Outlines、XGrammar）を扱う。このレッスンは本番のSDK表面（OpenAIの <code>response_format</code>、Anthropicのツール使用、Instructor）に焦点を当てる。APIの裏で何が起きているかを理解したい場合はPhase 5 · 20を先に読む。</p><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>OpenAI および Anthropic API のパラメータを使って JSON モードとスキーマ制約付き出力を実装する</li><li>不正なLLM出力を拒否し、エラーフィードバックで再試行するPydantic検証レイヤーを構築する</li><li>制約付きデコードが、後処理なしでトークンレベルで有効なJSONをどう強制するのかを説明してください</li><li>非構造化テキストを信頼性の高い形で型付きデータ構造に変換する、堅牢な抽出プロンプトを設計する</li></ul></div><h2 id="the-problem" class="">問題</h2><p>LLM に尋ねます。「このテキストから製品名、価格、可用性を抽出してください。」応答：</p><pre><button class="code-copy" data-code="The product is the Sony WH-1000XM5 headphones, which cost $348.00 and are currently in stock.">Copy</button><code>The product is the Sony WH-1000XM5 headphones, which cost $<span class="syn-number">348.00</span> and are currently in stock.</code></pre><p>それは完全に正しい答えだ。だが、あなたのアプリケーションには完全に役に立たない。あなたの在庫システムには <code>{"product": "Sony WH-1000XM5", "price": 348.00, "in_stock": true}</code> が必要だ。特定のキー、特定の型、特定の値制約を持つ JSON オブジェクトが必要だ。文章は必要ない。</p><p>素朴な解決策：プロンプトに「JSONで応答してください」を追加します。これは90%の時間で機能します。残りの10%では、モデルがJSONをマークダウンコードフェンスで囲んだり、「Here's the JSON:」のような前置きを追加したり、括弧を早く閉じたために構文的に無効なJSONを生成したりします。JSONパーサーがクラッシュします。パイプラインが壊れます。try/exceptとリトライループを追加します。リトライで別のデータが生成されることがあります。すると、パース問題の上に整合性問題が生じます。</p><p>これはプロンプトエンジニアリングの問題ではありません。デコードの問題です。モデルはトークンを左から右へ生成します。各位置で、100K 以上の選択肢からなる語彙から最も確からしい次のトークンを選びます。それらの選択肢の多くは、どの位置でも無効な JSON を生成します。モデルが <code>{"price":</code> をそのまま出力したなら、次のトークンは数字、引用符（文字列の場合）、<code>null</code>、<code>true</code>、<code>false</code>、またはマイナス記号でなければなりません。それ以外は無効な JSON を生成します。制約がなければ、モデルは構文上は破滅的に誤りである、完全に妥当な英単語を選ぶかもしれません。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-structured-output-spectrum">構造化出力のスペクトル</h3><p>構造化出力の制御には4つのレベルがあり、後になるほど信頼性が高くなります。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph LR
+    subgraph Spectrum["Structured Output Spectrum"]
+        direction LR
+        A["Prompt-based\n'Return JSON'\n~90% valid"] --&gt; B["JSON Mode\nGuaranteed valid JSON\nNo schema guarantee"]
+        B --&gt; C["Schema Mode\nJSON + matches schema\nGuaranteed compliance"]
+        C --&gt; D["Constrained Decoding\nToken-level enforcement\n100% compliance"]
+    end
+
+    style A fill:#1a1a2e,stroke:#ff6b6b,color:#fff
+    style B fill:#1a1a2e,stroke:#ffa500,color:#fff
+    style C fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style D fill:#1a1a2e,stroke:#0f3460,color:#fff</div></div></div></details><p><strong>Prompt-based（「Respond in valid JSON」）</strong>: 強制力はない。モデルは通常従うが、従わないこともある。信頼性: 約90%。失敗の形: マークダウンのフェンス、導入テキスト、出力の切り詰め、誤った構造。</p><p><strong>JSON mode</strong>: APIは出力が有効なJSONであることを保証する。OpenAIの <code>response_format: { type: "json_object" }</code> を有効にするとこれが使える。出力はエラーなく解析できる。ただし、想定したスキーマと一致しない場合がある（余分なキー、誤った型、欠落フィールド）。</p><p><strong>スキーマモード</strong>：API が JSON Schema を受け取り、出力がそれに一致することを保証する。2026年には、主要なすべてのプロバイダーがこれをネイティブにサポートしている：OpenAI の <code>response_format: { type: "json_schema", json_schema: {...} }</code>（<code>tool_choice="required"</code> としても）、Anthropic の <code>input_schema</code> を使うツール使用、Gemini の <code>response_schema</code> + <code>response_mime_type: "application/json"</code>。出力には、指定した正確なキー、型、制約が含まれる。</p><p><strong>制約付きデコーディング</strong>: 生成中の各トークン位置で、デコーダーは無効な出力を生成するすべてのトークンをマスクする。スキーマが数値を要求し、モデルが文字を出力しようとしている場合、そのトークンは確率ゼロに設定される。モデルは有効な出力につながるトークンしか生成できない。これが OpenAI の構造化出力モードや Outlines や Guidance などのライブラリが内部で実装していることだ。</p><h3 id="json-schema-the-contract-language">JSON Schema：契約言語</h3><p>JSON Schema は、モデル（または検証層）に出力がどのような形状でなければならないかを伝える方法です。主要な構造化出力システムはすべてこれを使用します。</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "type": "object",
+  "properties": {
+    "product": { "type": "string" },
+    "price": { "type": "number", "minimum": 0 },
+    "in_stock": { "type": "boolean" },
+    "categories": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "required": ["product", "price", "in_stock"]
+}'>Copy</button><code>{
+  <span class="syn-string">"type"</span>: <span class="syn-string">"object"</span>,
+  <span class="syn-string">"properties"</span>: {
+    <span class="syn-string">"product"</span>: { <span class="syn-string">"type"</span>: <span class="syn-string">"string"</span> },
+    <span class="syn-string">"price"</span>: { <span class="syn-string">"type"</span>: <span class="syn-string">"number"</span>, <span class="syn-string">"minimum"</span>: <span class="syn-number">0</span> },
+    <span class="syn-string">"in_stock"</span>: { <span class="syn-string">"type"</span>: <span class="syn-string">"boolean"</span> },
+    <span class="syn-string">"categories"</span>: {
+      <span class="syn-string">"type"</span>: <span class="syn-string">"array"</span>,
+      <span class="syn-string">"items"</span>: { <span class="syn-string">"type"</span>: <span class="syn-string">"string"</span> }
+    }
+  },
+  <span class="syn-string">"required"</span>: [<span class="syn-string">"product"</span>, <span class="syn-string">"price"</span>, <span class="syn-string">"in_stock"</span>]
+}</code></pre><p>このスキーマは次のことを示します。出力は、文字列 <code>product</code>、非負の数値 <code>price</code>、真偽値 <code>in_stock</code>、任意の文字列の配列 <code>categories</code> を持つオブジェクトでなければなりません。一致しない出力は拒否されます。</p><p>スキーマは難しいケースを扱う。ネストしたオブジェクト、型付きアイテムを持つ配列、列挙（文字列を特定の値に制約する）、パターンマッチ（文字列に対する正規表現）、そしてコンビネータ（多態的出力のためのoneOf、anyOf、allOf）。</p><h3 id="the-pydantic-pattern">Pydantic パターン</h3><p>Pythonでは、JSON Schemaを手書きする必要はない。Pydanticモデルを定義すれば、スキーマは自動生成される。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="from pydantic import BaseModel
+
+class Product(BaseModel):
+    product: str
+    price: float
+    in_stock: bool
+    categories: list[str] = []">Copy</button><code><span class="syn-keyword">from</span> pydantic <span class="syn-keyword">import</span> BaseModel
+
+<span class="syn-keyword">class</span> Product(BaseModel):
+    product: str
+    price: float
+    in_stock: bool
+    categories: list[str] = []</code></pre><p>これにより、上記と同じ JSON Schema が得られます。Instructor ライブラリ（および OpenAI の SDK）は Pydantic モデルを直接受け付けます。モデルクラスを渡すと、検証済みのインスタンスが返ります。LLM の出力が一致しない場合、Instructor は自動的に再試行します。</p><h3 id="function-calling-tool-use">関数呼び出し / ツール使用</h3><p>同じ問題に対する代替インターフェースです。モデルにJSONを直接生成させる代わりに、型付きパラメータを持つ「ツール」（関数）を定義します。モデルは構造化された引数付きの関数呼び出しを出力します。OpenAIはこれを「function calling」と呼びます。Anthropicは「tool use」と呼びます。結果は同じです。構造化データです。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph TD
+    subgraph ToolUse["Tool Use Flow"]
+        U["User: Extract product info\nfrom this review text"] --&gt; M["Model processes input"]
+        M --&gt; TC["Tool Call:\nextract_product(\n  product='Sony WH-1000XM5',\n  price=348.00,\n  in_stock=true\n)"]
+        TC --&gt; V["Validate against\nfunction schema"]
+        V --&gt; R["Structured Result:\n{product, price, in_stock}"]
+    end
+
+    style U fill:#1a1a2e,stroke:#0f3460,color:#fff
+    style TC fill:#1a1a2e,stroke:#e94560,color:#fff
+    style V fill:#1a1a2e,stroke:#ffa500,color:#fff
+    style R fill:#1a1a2e,stroke:#51cf66,color:#fff</div></div></div></details><p>ツール使用は、モデルがパラメータを埋めるだけでなく、どの関数を呼ぶかを選ぶ必要がある場合に優先される。10種類の異なる抽出スキーマがあり、モデルが入力を基に正しいものを選ぶ必要がある場合、ツール使用はスキーマ選択と構造化出力の両方を得る。</p><h3 id="common-failure-modes">Common Failure Modes</h3><p>スキーマ強制があっても、構造化出力は微妙な方法で失敗し得る。</p><p><strong>幻覚値</strong>: 出力はスキーマに一致するが、捏造されたデータを含む。テキストが $348 と述べているのに、モデルは <code>{"price": 299.99}</code> を生成する。スキーマ検証ではこれを検出できない -- 型は正しく、値が誤っているため。</p><p><strong>Enum confusion</strong>: フィールドを<code>["in_stock", "out_of_stock", "preorder"]</code>に制約します。モデルは<code>"available"</code>を出力します -- 意味的には正しいですが、許可されたセットにありません。適切な制約付きデコーディングはこれを防ぎます。プロンプトベースのアプローチは防ぎません。</p><p><strong>Nested object depth</strong>: 深くネストしたスキーマ（4段階以上）はエラーを増やす。ネストの階層ごとに、モデルが構造を見失う可能性のある箇所が1つ増える。</p><p><strong>配列の長さ</strong>：モデルが配列に項目を多すぎるか少なすぎる場合に生成する可能性がある。スキーマは <code>minItems</code> と <code>maxItems</code> をサポートするが、すべてのプロバイダがデコード時にそれらを強制するわけではない。</p><p><strong>任意フィールドの省略</strong>: モデルは技術的には任意だが、あなたのユースケースでは意味的に重要なフィールドを省略します。データが欠けていることがある場合でも、スキーマで必須に設定し、モデルに<code>null</code>を明示的に出力させてください。</p><div class="lesson-figure" data-figure="mx-schema-funnel"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">mx-schema-funnel</span><span class="figure-note">静的ビルドでは省略されたインタラクティブな図</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-json-schema-validator">ステップ 1: JSON スキーマバリデータ（JSON Schema Validator）</h3><p>PythonオブジェクトがJSON Schemaに一致するかをチェックする、バリデータをゼロから構築する。これが出力側で実行され、準拠性を検証する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import json
+
+def validate_schema(data, schema):
+    errors = []
+    _validate(data, schema, &quot;&quot;, errors)
+    return errors
+
+def _validate(data, schema, path, errors):
+    schema_type = schema.get(&quot;type&quot;)
+
+    if schema_type == &quot;object&quot;:
+        if not isinstance(data, dict):
+            errors.append(f&quot;{path}: expected object, got {type(data).__name__}&quot;)
+            return
+        for key in schema.get(&quot;required&quot;, []):
+            if key not in data:
+                errors.append(f&quot;{path}.{key}: required field missing&quot;)
+        properties = schema.get(&quot;properties&quot;, {})
+        for key, value in data.items():
+            if key in properties:
+                _validate(value, properties[key], f&quot;{path}.{key}&quot;, errors)
+
+    elif schema_type == &quot;array&quot;:
+        if not isinstance(data, list):
+            errors.append(f&quot;{path}: expected array, got {type(data).__name__}&quot;)
+            return
+        min_items = schema.get(&quot;minItems&quot;, 0)
+        max_items = schema.get(&quot;maxItems&quot;, float(&quot;inf&quot;))
+        if len(data) &lt; min_items:
+            errors.append(f&quot;{path}: array has {len(data)} items, minimum is {min_items}&quot;)
+        if len(data) &gt; max_items:
+            errors.append(f&quot;{path}: array has {len(data)} items, maximum is {max_items}&quot;)
+        items_schema = schema.get(&quot;items&quot;, {})
+        for i, item in enumerate(data):
+            _validate(item, items_schema, f&quot;{path}[{i}]&quot;, errors)
+
+    elif schema_type == &quot;string&quot;:
+        if not isinstance(data, str):
+            errors.append(f&quot;{path}: expected string, got {type(data).__name__}&quot;)
+            return
+        enum_values = schema.get(&quot;enum&quot;)
+        if enum_values and data not in enum_values:
+            errors.append(f&quot;{path}: '{data}' not in allowed values {enum_values}&quot;)
+
+    elif schema_type == &quot;number&quot;:
+        if not isinstance(data, (int, float)):
+            errors.append(f&quot;{path}: expected number, got {type(data).__name__}&quot;)
+            return
+        minimum = schema.get(&quot;minimum&quot;)
+        maximum = schema.get(&quot;maximum&quot;)
+        if minimum is not None and data &lt; minimum:
+            errors.append(f&quot;{path}: {data} is less than minimum {minimum}&quot;)
+        if maximum is not None and data &gt; maximum:
+            errors.append(f&quot;{path}: {data} is greater than maximum {maximum}&quot;)
+
+    elif schema_type == &quot;boolean&quot;:
+        if not isinstance(data, bool):
+            errors.append(f&quot;{path}: expected boolean, got {type(data).__name__}&quot;)
+
+    elif schema_type == &quot;integer&quot;:
+        if not isinstance(data, int) or isinstance(data, bool):
+            errors.append(f&quot;{path}: expected integer, got {type(data).__name__}&quot;)">Copy</button><code><span class="syn-keyword">import</span> json
+
+<span class="syn-keyword">def</span> validate_schema(data, schema):
+    errors = []
+    _validate(data, schema, <span class="syn-string">""</span>, errors)
+    <span class="syn-keyword">return</span> errors
+
+<span class="syn-keyword">def</span> _validate(data, schema, path, errors):
+    schema_type = schema.get(<span class="syn-string">"type"</span>)
+
+    <span class="syn-keyword">if</span> schema_type == <span class="syn-string">"object"</span>:
+        <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> isinstance(data, dict):
+            errors.append(f<span class="syn-string">"{path}: expected object, got {type(data).__name__}"</span>)
+            <span class="syn-keyword">return</span>
+        <span class="syn-keyword">for</span> key <span class="syn-keyword">in</span> schema.get(<span class="syn-string">"required"</span>, []):
+            <span class="syn-keyword">if</span> key <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> data:
+                errors.append(f<span class="syn-string">"{path}.{key}: required field missing"</span>)
+        properties = schema.get(<span class="syn-string">"properties"</span>, {})
+        <span class="syn-keyword">for</span> key, value <span class="syn-keyword">in</span> data.items():
+            <span class="syn-keyword">if</span> key <span class="syn-keyword">in</span> properties:
+                _validate(value, properties[key], f<span class="syn-string">"{path}.{key}"</span>, errors)
+
+    <span class="syn-keyword">elif</span> schema_type == <span class="syn-string">"array"</span>:
+        <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> isinstance(data, list):
+            errors.append(f<span class="syn-string">"{path}: expected array, got {type(data).__name__}"</span>)
+            <span class="syn-keyword">return</span>
+        min_items = schema.get(<span class="syn-string">"minItems"</span>, <span class="syn-number">0</span>)
+        max_items = schema.get(<span class="syn-string">"maxItems"</span>, float(<span class="syn-string">"inf"</span>))
+        <span class="syn-keyword">if</span> len(data) &lt; min_items:
+            errors.append(f<span class="syn-string">"{path}: array has {len(data)} items, minimum is {min_items}"</span>)
+        <span class="syn-keyword">if</span> len(data) &gt; max_items:
+            errors.append(f<span class="syn-string">"{path}: array has {len(data)} items, maximum is {max_items}"</span>)
+        items_schema = schema.get(<span class="syn-string">"items"</span>, {})
+        <span class="syn-keyword">for</span> i, item <span class="syn-keyword">in</span> enumerate(data):
+            _validate(item, items_schema, f<span class="syn-string">"{path}[{i}]"</span>, errors)
+
+    <span class="syn-keyword">elif</span> schema_type == <span class="syn-string">"string"</span>:
+        <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> isinstance(data, str):
+            errors.append(f<span class="syn-string">"{path}: expected string, got {type(data).__name__}"</span>)
+            <span class="syn-keyword">return</span>
+        enum_values = schema.get(<span class="syn-string">"enum"</span>)
+        <span class="syn-keyword">if</span> enum_values <span class="syn-keyword">and</span> data <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> enum_values:
+            errors.append(f<span class="syn-string">"{path}: '{data}' not in allowed values {enum_values}"</span>)
+
+    <span class="syn-keyword">elif</span> schema_type == <span class="syn-string">"number"</span>:
+        <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> isinstance(data, (int, float)):
+            errors.append(f<span class="syn-string">"{path}: expected number, got {type(data).__name__}"</span>)
+            <span class="syn-keyword">return</span>
+        minimum = schema.get(<span class="syn-string">"minimum"</span>)
+        maximum = schema.get(<span class="syn-string">"maximum"</span>)
+        <span class="syn-keyword">if</span> minimum <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span> <span class="syn-keyword">and</span> data &lt; minimum:
+            errors.append(f<span class="syn-string">"{path}: {data} is less than minimum {minimum}"</span>)
+        <span class="syn-keyword">if</span> maximum <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span> <span class="syn-keyword">and</span> data &gt; maximum:
+            errors.append(f<span class="syn-string">"{path}: {data} is greater than maximum {maximum}"</span>)
+
+    <span class="syn-keyword">elif</span> schema_type == <span class="syn-string">"boolean"</span>:
+        <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> isinstance(data, bool):
+            errors.append(f<span class="syn-string">"{path}: expected boolean, got {type(data).__name__}"</span>)
+
+    <span class="syn-keyword">elif</span> schema_type == <span class="syn-string">"integer"</span>:
+        <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> isinstance(data, int) <span class="syn-keyword">or</span> isinstance(data, bool):
+            errors.append(f<span class="syn-string">"{path}: expected integer, got {type(data).__name__}"</span>)</code></pre><h3 id="step-2-pydantic-style-model-to-schema">ステップ2: Pydantic風モデルからスキーマへ</h3><p>最小限のクラス-スキーマ変換器を作成します。Pythonクラスを定義し、そのJSON Schemaを自動生成します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='class SchemaField:
+    def __init__(self, field_type, required=True, default=None, enum=None, minimum=None, maximum=None):
+        self.field_type = field_type
+        self.required = required
+        self.default = default
+        self.enum = enum
+        self.minimum = minimum
+        self.maximum = maximum
+
+def python_type_to_schema(field):
+    type_map = {
+        str: "string",
+        int: "integer",
+        float: "number",
+        bool: "boolean",
+    }
+
+    schema = {}
+
+    if field.field_type in type_map:
+        schema["type"] = type_map[field.field_type]
+    elif field.field_type == list:
+        schema["type"] = "array"
+        schema["items"] = {"type": "string"}
+    elif isinstance(field.field_type, dict):
+        schema = field.field_type
+
+    if field.enum:
+        schema["enum"] = field.enum
+    if field.minimum is not None:
+        schema["minimum"] = field.minimum
+    if field.maximum is not None:
+        schema["maximum"] = field.maximum
+
+    return schema
+
+def model_to_schema(name, fields):
+    properties = {}
+    required = []
+
+    for field_name, field in fields.items():
+        properties[field_name] = python_type_to_schema(field)
+        if field.required:
+            required.append(field_name)
+
+    return {
+        "type": "object",
+        "properties": properties,
+        "required": required,
+    }'>Copy</button><code><span class="syn-keyword">class</span> SchemaField:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, field_type, required=<span class="syn-keyword">True</span>, default=<span class="syn-keyword">None</span>, enum=<span class="syn-keyword">None</span>, minimum=<span class="syn-keyword">None</span>, maximum=<span class="syn-keyword">None</span>):
+        <span class="syn-keyword">self</span>.field_type = field_type
+        <span class="syn-keyword">self</span>.required = required
+        <span class="syn-keyword">self</span>.default = default
+        <span class="syn-keyword">self</span>.enum = enum
+        <span class="syn-keyword">self</span>.minimum = minimum
+        <span class="syn-keyword">self</span>.maximum = maximum
+
+<span class="syn-keyword">def</span> python_type_to_schema(field):
+    type_map = {
+        str: <span class="syn-string">"string"</span>,
+        int: <span class="syn-string">"integer"</span>,
+        float: <span class="syn-string">"number"</span>,
+        bool: <span class="syn-string">"boolean"</span>,
+    }
+
+    schema = {}
+
+    <span class="syn-keyword">if</span> field.field_type <span class="syn-keyword">in</span> type_map:
+        schema[<span class="syn-string">"type"</span>] = type_map[field.field_type]
+    <span class="syn-keyword">elif</span> field.field_type == list:
+        schema[<span class="syn-string">"type"</span>] = <span class="syn-string">"array"</span>
+        schema[<span class="syn-string">"items"</span>] = {<span class="syn-string">"type"</span>: <span class="syn-string">"string"</span>}
+    <span class="syn-keyword">elif</span> isinstance(field.field_type, dict):
+        schema = field.field_type
+
+    <span class="syn-keyword">if</span> field.enum:
+        schema[<span class="syn-string">"enum"</span>] = field.enum
+    <span class="syn-keyword">if</span> field.minimum <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span>:
+        schema[<span class="syn-string">"minimum"</span>] = field.minimum
+    <span class="syn-keyword">if</span> field.maximum <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span>:
+        schema[<span class="syn-string">"maximum"</span>] = field.maximum
+
+    <span class="syn-keyword">return</span> schema
+
+<span class="syn-keyword">def</span> model_to_schema(name, fields):
+    properties = {}
+    required = []
+
+    <span class="syn-keyword">for</span> field_name, field <span class="syn-keyword">in</span> fields.items():
+        properties[field_name] = python_type_to_schema(field)
+        <span class="syn-keyword">if</span> field.required:
+            required.append(field_name)
+
+    <span class="syn-keyword">return</span> {
+        <span class="syn-string">"type"</span>: <span class="syn-string">"object"</span>,
+        <span class="syn-string">"properties"</span>: properties,
+        <span class="syn-string">"required"</span>: required,
+    }</code></pre><h3 id="step-3-constrained-token-filter">ステップ3：制約付きトークンフィルタ</h3><p>制約付きデコーディングをシミュレートします。部分的な JSON 文字列とスキーマが与えられたとき、現在の位置で有効なトークンカテゴリを判定します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def next_valid_tokens(partial_json, schema):
+    stripped = partial_json.strip()
+
+    if not stripped:
+        return [&quot;{&quot;]
+
+    try:
+        json.loads(stripped)
+        return [&quot;&lt;EOS&gt;&quot;]
+    except json.JSONDecodeError:
+        pass
+
+    last_char = stripped[-1] if stripped else &quot;&quot;
+
+    if last_char == &quot;{&quot;:
+        return ['&quot;', &quot;}&quot;]
+    elif last_char == '&quot;':
+        if stripped.endswith('&quot;:'):
+            return ['&quot;', &quot;0-9&quot;, &quot;true&quot;, &quot;false&quot;, &quot;null&quot;, &quot;[&quot;, &quot;{&quot;]
+        return [&quot;a-z&quot;, '&quot;']
+    elif last_char == &quot;:&quot;:
+        return [&quot; &quot;, '&quot;', &quot;0-9&quot;, &quot;true&quot;, &quot;false&quot;, &quot;null&quot;, &quot;[&quot;, &quot;{&quot;]
+    elif last_char == &quot;,&quot;:
+        return [&quot; &quot;, '&quot;', &quot;{&quot;, &quot;[&quot;]
+    elif last_char in &quot;0123456789&quot;:
+        return [&quot;0-9&quot;, &quot;.&quot;, &quot;,&quot;, &quot;}&quot;, &quot;]&quot;]
+    elif last_char == &quot;}&quot;:
+        return [&quot;,&quot;, &quot;}&quot;, &quot;]&quot;, &quot;&lt;EOS&gt;&quot;]
+    elif last_char == &quot;]&quot;:
+        return [&quot;,&quot;, &quot;}&quot;, &quot;&lt;EOS&gt;&quot;]
+    elif last_char == &quot;[&quot;:
+        return ['&quot;', &quot;0-9&quot;, &quot;true&quot;, &quot;false&quot;, &quot;null&quot;, &quot;{&quot;, &quot;[&quot;, &quot;]&quot;]
+    else:
+        return [&quot;any&quot;]
+
+def demonstrate_constrained_decoding():
+    partial_states = [
+        '',
+        '{',
+        '{&quot;product&quot;',
+        '{&quot;product&quot;:',
+        '{&quot;product&quot;: &quot;Sony&quot;',
+        '{&quot;product&quot;: &quot;Sony&quot;,',
+        '{&quot;product&quot;: &quot;Sony&quot;, &quot;price&quot;:',
+        '{&quot;product&quot;: &quot;Sony&quot;, &quot;price&quot;: 348',
+        '{&quot;product&quot;: &quot;Sony&quot;, &quot;price&quot;: 348}',
+    ]
+
+    print(f&quot;{'Partial JSON':&lt;45} {'Valid Next Tokens'}&quot;)
+    print(&quot;-&quot; * 80)
+    for state in partial_states:
+        valid = next_valid_tokens(state, {})
+        display = state if state else &quot;(empty)&quot;
+        print(f&quot;{display:&lt;45} {valid}&quot;)">Copy</button><code><span class="syn-keyword">def</span> next_valid_tokens(partial_json, schema):
+    stripped = partial_json.strip()
+
+    <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> stripped:
+        <span class="syn-keyword">return</span> [<span class="syn-string">"{"</span>]
+
+    <span class="syn-keyword">try</span>:
+        json.loads(stripped)
+        <span class="syn-keyword">return</span> [<span class="syn-string">"&lt;EOS&gt;"</span>]
+    <span class="syn-keyword">except</span> json.JSONDecodeError:
+        <span class="syn-keyword">pass</span>
+
+    last_char = stripped[-<span class="syn-number">1</span>] <span class="syn-keyword">if</span> stripped <span class="syn-keyword">else</span> <span class="syn-string">""</span>
+
+    <span class="syn-keyword">if</span> last_char == <span class="syn-string">"{"</span>:
+        <span class="syn-keyword">return</span> ['<span class="syn-string">"', "</span>}<span class="syn-string">"]
+    elif last_char == '"</span>':
+        <span class="syn-keyword">if</span> stripped.endswith('<span class="syn-string">":'):
+            return ['"</span>', <span class="syn-string">"0-9"</span>, <span class="syn-string">"true"</span>, <span class="syn-string">"false"</span>, <span class="syn-string">"null"</span>, <span class="syn-string">"["</span>, <span class="syn-string">"{"</span>]
+        <span class="syn-keyword">return</span> [<span class="syn-string">"a-z"</span>, '<span class="syn-string">"']
+    elif last_char == "</span>:<span class="syn-string">":
+        return ["</span> <span class="syn-string">", '"</span>', <span class="syn-string">"0-9"</span>, <span class="syn-string">"true"</span>, <span class="syn-string">"false"</span>, <span class="syn-string">"null"</span>, <span class="syn-string">"["</span>, <span class="syn-string">"{"</span>]
+    <span class="syn-keyword">elif</span> last_char == <span class="syn-string">","</span>:
+        <span class="syn-keyword">return</span> [<span class="syn-string">" "</span>, '<span class="syn-string">"', "</span>{<span class="syn-string">", "</span>[<span class="syn-string">"]
+    elif last_char in "</span><span class="syn-number">0123456789</span><span class="syn-string">":
+        return ["</span><span class="syn-number">0</span>-<span class="syn-number">9</span><span class="syn-string">", "</span>.<span class="syn-string">", "</span>,<span class="syn-string">", "</span>}<span class="syn-string">", "</span>]<span class="syn-string">"]
+    elif last_char == "</span>}<span class="syn-string">":
+        return ["</span>,<span class="syn-string">", "</span>}<span class="syn-string">", "</span>]<span class="syn-string">", "</span>&lt;EOS&gt;<span class="syn-string">"]
+    elif last_char == "</span>]<span class="syn-string">":
+        return ["</span>,<span class="syn-string">", "</span>}<span class="syn-string">", "</span>&lt;EOS&gt;<span class="syn-string">"]
+    elif last_char == "</span>[<span class="syn-string">":
+        return ['"</span>', <span class="syn-string">"0-9"</span>, <span class="syn-string">"true"</span>, <span class="syn-string">"false"</span>, <span class="syn-string">"null"</span>, <span class="syn-string">"{"</span>, <span class="syn-string">"["</span>, <span class="syn-string">"]"</span>]
+    <span class="syn-keyword">else</span>:
+        <span class="syn-keyword">return</span> [<span class="syn-string">"any"</span>]
+
+<span class="syn-keyword">def</span> demonstrate_constrained_decoding():
+    partial_states = [
+        '',
+        '{',
+        '{<span class="syn-string">"product"</span>',
+        '{<span class="syn-string">"product"</span>:',
+        '{<span class="syn-string">"product"</span>: <span class="syn-string">"Sony"</span>',
+        '{<span class="syn-string">"product"</span>: <span class="syn-string">"Sony"</span>,',
+        '{<span class="syn-string">"product"</span>: <span class="syn-string">"Sony"</span>, <span class="syn-string">"price"</span>:',
+        '{<span class="syn-string">"product"</span>: <span class="syn-string">"Sony"</span>, <span class="syn-string">"price"</span>: <span class="syn-number">348</span>',
+        '{<span class="syn-string">"product"</span>: <span class="syn-string">"Sony"</span>, <span class="syn-string">"price"</span>: <span class="syn-number">348</span>}',
+    ]
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"{'Partial JSON':&lt;45} {'Valid Next Tokens'}"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"-"</span> * <span class="syn-number">80</span>)
+    <span class="syn-keyword">for</span> state <span class="syn-keyword">in</span> partial_states:
+        valid = next_valid_tokens(state, {})
+        display = state <span class="syn-keyword">if</span> state <span class="syn-keyword">else</span> <span class="syn-string">"(empty)"</span>
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"{display:&lt;45} {valid}"</span>)</code></pre><h3 id="step-4-extraction-pipeline">ステップ 4: 抽出パイプライン</h3><p>すべてを1つの抽出パイプラインに統合する：スキーマを定義し、構造化出力を生成するLLMをシミュレートし、出力を検証し、リトライを処理します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def simulate_llm_extraction(text, schema, attempt=0):
+    if &quot;headphones&quot; in text.lower() or &quot;sony&quot; in text.lower():
+        if attempt == 0:
+            return '{&quot;product&quot;: &quot;Sony WH-1000XM5&quot;, &quot;price&quot;: 348.00, &quot;in_stock&quot;: true, &quot;categories&quot;: [&quot;audio&quot;, &quot;headphones&quot;]}'
+        return '{&quot;product&quot;: &quot;Sony WH-1000XM5&quot;, &quot;price&quot;: 348.00, &quot;in_stock&quot;: true}'
+
+    if &quot;laptop&quot; in text.lower():
+        return '{&quot;product&quot;: &quot;MacBook Pro 16&quot;, &quot;price&quot;: 2499.00, &quot;in_stock&quot;: false, &quot;categories&quot;: [&quot;computers&quot;]}'
+
+    return '{&quot;product&quot;: &quot;Unknown&quot;, &quot;price&quot;: 0, &quot;in_stock&quot;: false}'
+
+def extract_with_retry(text, schema, max_retries=3):
+    for attempt in range(max_retries):
+        raw = simulate_llm_extraction(text, schema, attempt)
+
+        try:
+            data = json.loads(raw)
+        except json.JSONDecodeError as e:
+            print(f&quot;  Attempt {attempt + 1}: JSON parse error -- {e}&quot;)
+            continue
+
+        errors = validate_schema(data, schema)
+        if not errors:
+            return data
+
+        print(f&quot;  Attempt {attempt + 1}: Schema validation errors -- {errors}&quot;)
+
+    return None
+
+product_schema = {
+    &quot;type&quot;: &quot;object&quot;,
+    &quot;properties&quot;: {
+        &quot;product&quot;: {&quot;type&quot;: &quot;string&quot;},
+        &quot;price&quot;: {&quot;type&quot;: &quot;number&quot;, &quot;minimum&quot;: 0},
+        &quot;in_stock&quot;: {&quot;type&quot;: &quot;boolean&quot;},
+        &quot;categories&quot;: {&quot;type&quot;: &quot;array&quot;, &quot;items&quot;: {&quot;type&quot;: &quot;string&quot;}},
+    },
+    &quot;required&quot;: [&quot;product&quot;, &quot;price&quot;, &quot;in_stock&quot;],
+}">Copy</button><code><span class="syn-keyword">def</span> simulate_llm_extraction(text, schema, attempt=<span class="syn-number">0</span>):
+    <span class="syn-keyword">if</span> <span class="syn-string">"headphones"</span> <span class="syn-keyword">in</span> text.lower() <span class="syn-keyword">or</span> <span class="syn-string">"sony"</span> <span class="syn-keyword">in</span> text.lower():
+        <span class="syn-keyword">if</span> attempt == <span class="syn-number">0</span>:
+            <span class="syn-keyword">return</span> '{<span class="syn-string">"product"</span>: <span class="syn-string">"Sony WH-1000XM5"</span>, <span class="syn-string">"price"</span>: <span class="syn-number">348.00</span>, <span class="syn-string">"in_stock"</span>: true, <span class="syn-string">"categories"</span>: [<span class="syn-string">"audio"</span>, <span class="syn-string">"headphones"</span>]}'
+        <span class="syn-keyword">return</span> '{<span class="syn-string">"product"</span>: <span class="syn-string">"Sony WH-1000XM5"</span>, <span class="syn-string">"price"</span>: <span class="syn-number">348.00</span>, <span class="syn-string">"in_stock"</span>: true}'
+
+    <span class="syn-keyword">if</span> <span class="syn-string">"laptop"</span> <span class="syn-keyword">in</span> text.lower():
+        <span class="syn-keyword">return</span> '{<span class="syn-string">"product"</span>: <span class="syn-string">"MacBook Pro 16"</span>, <span class="syn-string">"price"</span>: <span class="syn-number">2499.00</span>, <span class="syn-string">"in_stock"</span>: false, <span class="syn-string">"categories"</span>: [<span class="syn-string">"computers"</span>]}'
+
+    <span class="syn-keyword">return</span> '{<span class="syn-string">"product"</span>: <span class="syn-string">"Unknown"</span>, <span class="syn-string">"price"</span>: <span class="syn-number">0</span>, <span class="syn-string">"in_stock"</span>: false}'
+
+<span class="syn-keyword">def</span> extract_with_retry(text, schema, max_retries=<span class="syn-number">3</span>):
+    <span class="syn-keyword">for</span> attempt <span class="syn-keyword">in</span> range(max_retries):
+        raw = simulate_llm_extraction(text, schema, attempt)
+
+        <span class="syn-keyword">try</span>:
+            data = json.loads(raw)
+        <span class="syn-keyword">except</span> json.JSONDecodeError <span class="syn-keyword">as</span> e:
+            <span class="syn-keyword">print</span>(f<span class="syn-string">"  Attempt {attempt + 1}: JSON parse error -- {e}"</span>)
+            <span class="syn-keyword">continue</span>
+
+        errors = validate_schema(data, schema)
+        <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> errors:
+            <span class="syn-keyword">return</span> data
+
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  Attempt {attempt + 1}: Schema validation errors -- {errors}"</span>)
+
+    <span class="syn-keyword">return</span> <span class="syn-keyword">None</span>
+
+product_schema = {
+    <span class="syn-string">"type"</span>: <span class="syn-string">"object"</span>,
+    <span class="syn-string">"properties"</span>: {
+        <span class="syn-string">"product"</span>: {<span class="syn-string">"type"</span>: <span class="syn-string">"string"</span>},
+        <span class="syn-string">"price"</span>: {<span class="syn-string">"type"</span>: <span class="syn-string">"number"</span>, <span class="syn-string">"minimum"</span>: <span class="syn-number">0</span>},
+        <span class="syn-string">"in_stock"</span>: {<span class="syn-string">"type"</span>: <span class="syn-string">"boolean"</span>},
+        <span class="syn-string">"categories"</span>: {<span class="syn-string">"type"</span>: <span class="syn-string">"array"</span>, <span class="syn-string">"items"</span>: {<span class="syn-string">"type"</span>: <span class="syn-string">"string"</span>}},
+    },
+    <span class="syn-string">"required"</span>: [<span class="syn-string">"product"</span>, <span class="syn-string">"price"</span>, <span class="syn-string">"in_stock"</span>],
+}</code></pre><h3 id="step-5-run-the-full-pipeline">ステップ5：完全なパイプラインを実行</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def run_demo():
+    print("=" * 60)
+    print("  Structured Output Pipeline Demo")
+    print("=" * 60)
+
+    print("\n--- Schema Definition ---")
+    product_fields = {
+        "product": SchemaField(str),
+        "price": SchemaField(float, minimum=0),
+        "in_stock": SchemaField(bool),
+        "categories": SchemaField(list, required=False),
+    }
+    generated_schema = model_to_schema("Product", product_fields)
+    print(json.dumps(generated_schema, indent=2))
+
+    print("\n--- Schema Validation ---")
+    test_cases = [
+        ({"product": "Test", "price": 10.0, "in_stock": True}, "Valid object"),
+        ({"product": "Test", "price": -5.0, "in_stock": True}, "Negative price"),
+        ({"product": "Test", "in_stock": True}, "Missing price"),
+        ({"product": "Test", "price": "ten", "in_stock": True}, "String as price"),
+        ("not an object", "String instead of object"),
+    ]
+
+    for data, label in test_cases:
+        errors = validate_schema(data, product_schema)
+        status = "PASS" if not errors else f"FAIL: {errors}"
+        print(f"  {label}: {status}")
+
+    print("\n--- Constrained Decoding Simulation ---")
+    demonstrate_constrained_decoding()
+
+    print("\n--- Extraction Pipeline ---")
+    texts = [
+        "The Sony WH-1000XM5 headphones are priced at $348 and currently available.",
+        "The new MacBook Pro 16-inch laptop costs $2499 but is sold out.",
+        "This is a random sentence with no product info.",
+    ]
+
+    for text in texts:
+        print(f"\n  Input: {text[:60]}...")
+        result = extract_with_retry(text, product_schema)
+        if result:
+            print(f"  Output: {json.dumps(result)}")
+        else:
+            print(f"  Output: FAILED after retries")'>Copy</button><code><span class="syn-keyword">def</span> run_demo():
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">60</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"  Structured Output Pipeline Demo"</span>)
+    <span class="syn-keyword">print</span>(<span class="syn-string">"="</span> * <span class="syn-number">60</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n--- Schema Definition ---"</span>)
+    product_fields = {
+        <span class="syn-string">"product"</span>: SchemaField(str),
+        <span class="syn-string">"price"</span>: SchemaField(float, minimum=<span class="syn-number">0</span>),
+        <span class="syn-string">"in_stock"</span>: SchemaField(bool),
+        <span class="syn-string">"categories"</span>: SchemaField(list, required=<span class="syn-keyword">False</span>),
+    }
+    generated_schema = model_to_schema(<span class="syn-string">"Product"</span>, product_fields)
+    <span class="syn-keyword">print</span>(json.dumps(generated_schema, indent=<span class="syn-number">2</span>))
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n--- Schema Validation ---"</span>)
+    test_cases = [
+        ({<span class="syn-string">"product"</span>: <span class="syn-string">"Test"</span>, <span class="syn-string">"price"</span>: <span class="syn-number">10.0</span>, <span class="syn-string">"in_stock"</span>: <span class="syn-keyword">True</span>}, <span class="syn-string">"Valid object"</span>),
+        ({<span class="syn-string">"product"</span>: <span class="syn-string">"Test"</span>, <span class="syn-string">"price"</span>: -<span class="syn-number">5.0</span>, <span class="syn-string">"in_stock"</span>: <span class="syn-keyword">True</span>}, <span class="syn-string">"Negative price"</span>),
+        ({<span class="syn-string">"product"</span>: <span class="syn-string">"Test"</span>, <span class="syn-string">"in_stock"</span>: <span class="syn-keyword">True</span>}, <span class="syn-string">"Missing price"</span>),
+        ({<span class="syn-string">"product"</span>: <span class="syn-string">"Test"</span>, <span class="syn-string">"price"</span>: <span class="syn-string">"ten"</span>, <span class="syn-string">"in_stock"</span>: <span class="syn-keyword">True</span>}, <span class="syn-string">"String as price"</span>),
+        (<span class="syn-string">"not an object"</span>, <span class="syn-string">"String instead of object"</span>),
+    ]
+
+    <span class="syn-keyword">for</span> data, label <span class="syn-keyword">in</span> test_cases:
+        errors = validate_schema(data, product_schema)
+        status = <span class="syn-string">"PASS"</span> <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> errors <span class="syn-keyword">else</span> f<span class="syn-string">"FAIL: {errors}"</span>
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  {label}: {status}"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n--- Constrained Decoding Simulation ---"</span>)
+    demonstrate_constrained_decoding()
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n--- Extraction Pipeline ---"</span>)
+    texts = [
+        <span class="syn-string">"The Sony WH-1000XM5 headphones are priced at $348 and currently available."</span>,
+        <span class="syn-string">"The new MacBook Pro 16-inch laptop costs $2499 but is sold out."</span>,
+        <span class="syn-string">"This is a random sentence with no product info."</span>,
+    ]
+
+    <span class="syn-keyword">for</span> text <span class="syn-keyword">in</span> texts:
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"\n  Input: {text[:60]}..."</span>)
+        result = extract_with_retry(text, product_schema)
+        <span class="syn-keyword">if</span> result:
+            <span class="syn-keyword">print</span>(f<span class="syn-string">"  Output: {json.dumps(result)}"</span>)
+        <span class="syn-keyword">else</span>:
+            <span class="syn-keyword">print</span>(f<span class="syn-string">"  Output: FAILED after retries"</span>)</code></pre><h2 id="use-it" class=" section-use">It を使う</h2><h3 id="openai-structured-outputs">OpenAI Structured Outputs</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='# from openai import OpenAI
+# from pydantic import BaseModel
+#
+# client = OpenAI()
+#
+# class Product(BaseModel):
+#     product: str
+#     price: float
+#     in_stock: bool
+#
+# response = client.beta.chat.completions.parse(
+#     model="gpt-5-mini",
+#     messages=[
+#         {"role": "system", "content": "Extract product information."},
+#         {"role": "user", "content": "Sony WH-1000XM5, $348, in stock"},
+#     ],
+#     response_format=Product,
+# )
+#
+# product = response.choices[0].message.parsed
+# print(product.product, product.price, product.in_stock)'>Copy</button><code><span class="syn-comment"># from openai import OpenAI</span>
+<span class="syn-comment"># from pydantic import BaseModel</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># client = OpenAI()</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># class Product(BaseModel):</span>
+<span class="syn-comment">#     product: str</span>
+<span class="syn-comment">#     price: float</span>
+<span class="syn-comment">#     in_stock: bool</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># response = client.beta.chat.completions.parse(</span>
+<span class="syn-comment">#     model="gpt-5-mini",</span>
+<span class="syn-comment">#     messages=[</span>
+<span class="syn-comment">#         {"role": "system", "content": "Extract product information."},</span>
+<span class="syn-comment">#         {"role": "user", "content": "Sony WH-1000XM5, $348, in stock"},</span>
+<span class="syn-comment">#     ],</span>
+<span class="syn-comment">#     response_format=Product,</span>
+<span class="syn-comment"># )</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># product = response.choices[0].message.parsed</span>
+<span class="syn-comment"># print(product.product, product.price, product.in_stock)</span></code></pre><p>OpenAI の構造化出力モードは、内部で制約付きデコーディングを使用します。モデルが生成するすべてのトークンは、Pydantic スキーマに一致する出力を生成することが保証されます。再試行は不要。検証も不要。制約はデコーディングプロセスに組み込まれています。</p><h3 id="anthropic-tool-use">Anthropicのツール使用</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='# import anthropic
+#
+# client = anthropic.Anthropic()
+#
+# response = client.messages.create(
+#     model="claude-opus-4-7",
+#     max_tokens=1024,
+#     tools=[{
+#         "name": "extract_product",
+#         "description": "Extract product information from text",
+#         "input_schema": {
+#             "type": "object",
+#             "properties": {
+#                 "product": {"type": "string"},
+#                 "price": {"type": "number"},
+#                 "in_stock": {"type": "boolean"},
+#             },
+#             "required": ["product", "price", "in_stock"],
+#         },
+#     }],
+#     messages=[{"role": "user", "content": "Extract: Sony WH-1000XM5, $348, in stock"}],
+# )'>Copy</button><code><span class="syn-comment"># import anthropic</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># client = anthropic.Anthropic()</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># response = client.messages.create(</span>
+<span class="syn-comment">#     model="claude-opus-4-7",</span>
+<span class="syn-comment">#     max_tokens=1024,</span>
+<span class="syn-comment">#     tools=[{</span>
+<span class="syn-comment">#         "name": "extract_product",</span>
+<span class="syn-comment">#         "description": "Extract product information from text",</span>
+<span class="syn-comment">#         "input_schema": {</span>
+<span class="syn-comment">#             "type": "object",</span>
+<span class="syn-comment">#             "properties": {</span>
+<span class="syn-comment">#                 "product": {"type": "string"},</span>
+<span class="syn-comment">#                 "price": {"type": "number"},</span>
+<span class="syn-comment">#                 "in_stock": {"type": "boolean"},</span>
+<span class="syn-comment">#             },</span>
+<span class="syn-comment">#             "required": ["product", "price", "in_stock"],</span>
+<span class="syn-comment">#         },</span>
+<span class="syn-comment">#     }],</span>
+<span class="syn-comment">#     messages=[{"role": "user", "content": "Extract: Sony WH-1000XM5, $348, in stock"}],</span>
+<span class="syn-comment"># )</span></code></pre><p>Anthropicはツール使用を通じて構造化出力を実現する。モデルは、input_schemaに一致する構造化引数を持つツール呼び出しを出力する。同じ結果で、APIの表面だけが異なる。</p><h3 id="instructor-library">Instructorライブラリ</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='# pip install instructor
+# import instructor
+# from openai import OpenAI
+# from pydantic import BaseModel
+#
+# client = instructor.from_openai(OpenAI())
+#
+# class Product(BaseModel):
+#     product: str
+#     price: float
+#     in_stock: bool
+#
+# product = client.chat.completions.create(
+#     model="gpt-5-mini",
+#     response_model=Product,
+#     messages=[{"role": "user", "content": "Sony WH-1000XM5, $348, in stock"}],
+# )'>Copy</button><code><span class="syn-comment"># pip install instructor</span>
+<span class="syn-comment"># import instructor</span>
+<span class="syn-comment"># from openai import OpenAI</span>
+<span class="syn-comment"># from pydantic import BaseModel</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># client = instructor.from_openai(OpenAI())</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># class Product(BaseModel):</span>
+<span class="syn-comment">#     product: str</span>
+<span class="syn-comment">#     price: float</span>
+<span class="syn-comment">#     in_stock: bool</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># product = client.chat.completions.create(</span>
+<span class="syn-comment">#     model="gpt-5-mini",</span>
+<span class="syn-comment">#     response_model=Product,</span>
+<span class="syn-comment">#     messages=[{"role": "user", "content": "Sony WH-1000XM5, $348, in stock"}],</span>
+<span class="syn-comment"># )</span></code></pre><p>Instructorは任意のLLMクライアントをラップし、検証付きの自動リトライを追加します。最初の試行が検証に失敗すると、エラーをコンテキストとしてモデルに返し、出力を修正するよう求めます。これはOpenAIだけでなく、任意のプロバイダーで動作します。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンは <code>outputs/prompt-structured-extractor.md</code> を生成します。スキーマ定義が与えられたとき、任意のテキストから構造化データを抽出する再利用可能なプロンプトテンプレートです。JSON Schema と非構造化テキストを入力すると、検証済みの JSON を返します。</p><p>また、<code>outputs/skill-structured-outputs.md</code>を出力します。これは、プロバイダー、信頼性要件、スキーマの複雑さに基づいて適切な構造化出力戦略を選ぶための意思決定フレームワークです。</p><h2 id="exercises" class="">演習</h2><ol><li>スキーマバリデータを拡張して <code>oneOf</code> をサポートする（データは複数のスキーマのうち正確に1つに一致する必要がある）。これは多出力（ポリモーフィックな出力）を扱うのに役立つ。たとえば、フィールドが <code>Product</code> または <code>Service</code> オブジェクトのいずれかで、形状が異なる場合など。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li>2つのスキーマを比較し、破壊的変更（必須フィールドの削除、型の変更）と非破壊的変更（オプションのフィールドの追加、制約の緩和）を識別する「スキーマdiff」ツールを構築する。本番で抽出スキーマをバージョン管理するために不可欠である。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li>より現実的な制約付きデコーディングシミュレーターを実装する。JSON スキーマと 100 トークンの語彙（英字、数字、句読点、キーワード）が与えられたとき、生成をステップごとに進め、各位置で無効なトークンをマスクする。各ステップで語彙のうち何パーセントが有効かを測る。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li>抽出評価スイートを構築する。手作業でラベル付けしたJSON出力付きの50の製品説明を作成する。抽出パイプラインを50件すべてに実行し、完全一致、フィールドレベル精度、タイプ準拠を測定する。どのフィールドが正しく抽出するのが最も難しいかを特定する。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li>抽出パイプラインに「信頼度スコア」を追加します。各抽出フィールドについて、モデルの確信度を推定します（トークン確率に基づく、または抽出を 3 回実行して一貫性を測定する）。低信頼度のフィールドは人間によるレビュー用にフラグします。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>JSON モード</td><td class="col-says">「JSON を返す」</td><td>構文的に有効なJSON出力を保証するが、特定のスキーマは強制しないAPIフラグ</td></tr><tr><td>構造化出力</td><td class="col-says">「型付きJSON」</td><td>正しいキー・型・制約を持つ特定の JSON スキーマに一致する出力</td></tr><tr><td>制約付きデコード</td><td class="col-says">「誘導生成」</td><td>各トークン位置で、無効な出力を生成するトークンをマスクします--100% のスキーマ準拠を保証します</td></tr><tr><td>JSON Schema</td><td class="col-says">"A JSON テンプレート"</td><td>JSON データの構造、型、制約を記述するための宣言的言語（OpenAPI、JSON Forms などで使用されます）</td></tr><tr><td>Pydantic</td><td class="col-says">「Pythonのdataclasses+」</td><td>型検証付きでデータモデルを定義し、FastAPIとInstructorがJSON Schemaを生成するために使うPythonライブラリ</td></tr><tr><td>関数呼び出し</td><td class="col-says">「ツール使用」</td><td>LLMは自由テキストの代わりに、構造化された関数呼び出し（名前 + 型付き引数）を出力する -- OpenAIとAnthropicの両方がこれをサポートしている</td></tr><tr><td>Instructor</td><td class="col-says">「LLM向けのPydantic」</td><td>LLMクライアントをラップし、検証失敗時に自動リトライを行い、検証済みのPydanticインスタンスを返すPythonライブラリ</td></tr><tr><td>トークンマスキング</td><td class="col-says">「語彙のフィルタリング」</td><td>生成中に特定のトークン確率をゼロに設定して、モデルがそれらを生成できないようにする</td></tr><tr><td>スキーマ準拠</td><td class="col-says">「形状に一致する（Matches the shape）」</td><td>出力はすべての必須フィールドを持ち、型が正しく、値が制約内で、余分な禁止フィールドがありません</td></tr><tr><td>再試行ループ</td><td class="col-says">「うまくいくまで再試行」</td><td>検証エラーをモデルに返し、出力を修正するよう依頼する -- Instructorはこれを自動で行い、最大回数は設定可能</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://platform.openai.com/docs/guides/structured-outputs" target="_blank" rel="noopener">OpenAI Structured Outputs Guide</a> -- OpenAI API における JSON Schema ベースの制約付きデコードの公式ドキュメント</li><li><a href="https://arxiv.org/abs/2307.09702" target="_blank" rel="noopener">Willard &amp; Louf, 2023 -- "Efficient Guided Generation for Large Language Models"</a> — Outlines 論文で、JSON スキーマをトークンレベルの制約のための有限状態マシンにコンパイルする方法を記述</li><li><a href="https://python.useinstructor.com/" target="_blank" rel="noopener">Instructor documentation</a> -- Pydantic 検証とリトライで任意の LLM から構造化出力を得るための標準ライブラリ</li><li><a href="https://docs.anthropic.com/en/docs/tool-use" target="_blank" rel="noopener">Anthropic ツール使用ガイド</a> -- JSON Schema の <code>input_schema</code> を用いたツールによる構造化出力の Claude の実装方法</li><li><a href="https://json-schema.org/" target="_blank" rel="noopener">JSON Schema specification</a> — 主要な構造化出力システムのすべてが使うスキーマ言語の完全な仕様</li><li><a href="https://github.com/outlines-dev/outlines" target="_blank" rel="noopener">Outlines library</a> -- 正規表現と JSON Schema を有限状態マシンにコンパイルするオープンソースの制約付き生成</li><li><a href="https://arxiv.org/abs/2411.15100" target="_blank" rel="noopener">Dong et al., "XGrammar: Flexible and Efficient Structured Generation Engine for Large Language Models" (MLSys 2025)</a> — 現在の SOTA 文法エンジン; 約 100 ns/トークンでトークンをマスクするプッシュダウンオートマトンのコンパイル。</li><li><a href="https://arxiv.org/abs/2212.06094" target="_blank" rel="noopener">Beurer-Kellner et al., "Prompting Is Programming: A Query Language for Large Language Models" (LMQL)</a> -- 制約付きデコーディングを型と値の制約を持つクエリ言語として位置づけるLMQLの論文。</li><li><a href="https://github.com/guidance-ai/guidance" target="_blank" rel="noopener">Microsoft Guidance（フレームワークドキュメント）</a> -- テンプレート駆動の制約付き生成。Outlines と XGrammar に対するベンダー非依存の補完。</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜLLMから構造化されたJSON出力を得るのは難しいのか？</div><button type="button" class="quiz-opt">JSONはLLM（LLMs）には複雑すぎる（too complex）</button><button type="button" class="quiz-opt">LLMはプレーンテキストのみを出力します</button><button type="button" class="quiz-opt">LLMはJSONを生成できません</button><button type="button" class="quiz-opt">LLMは自由形式のテキストをトークンごとに生成し、その途中で不正なJSON（括弧の欠落、型の誤り、余分なテキスト）を生成する可能性があります</button><div class="quiz-exp">LLMはトークンを自己回帰的に生成します。末尾のカンマを追加したり、閉じる括弧を忘れたり、JSONの周りにマークダウン形式を含めたり、余分なフィールドを幻覚したりする可能性があります。各トークンは独立しているため、構造的な有効性は保証されません。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">制約付きデコーディングとは何か？</div><button type="button" class="quiz-opt">モデルの語彙サイズを制限する</button><button type="button" class="quiz-opt">より小さなモデルを使用します</button><button type="button" class="quiz-opt">出力の圧縮</button><button type="button" class="quiz-opt">各ステップでモデルが生成できるトークンを制限し、出力が文法またはスキーマに適合するようにする</button><div class="quiz-exp">制約付きデコーディングは、各生成ステップで無効なトークンをマスクする。開き波括弧の後は、有効なJSONキーのみが許可される。コロンの後は、有効な値トークンのみが許可される。これにより、トークンレベルで構造的な妥当性が保証される。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">LLM 出力の検証に Pydantic モデルを使うことの利点とは何か。</div><button type="button" class="quiz-opt">これらは型付きスキーマを定義し、LLM 出力を自動的に検証、解析し、明確なエラーメッセージで不正なものを拒否する</button><button type="button" class="quiz-opt">これらは API 呼び出しを高速化する</button><button type="button" class="quiz-opt">これらはトークン使用量を減らす</button><button type="button" class="quiz-opt">これらはモデルの精度を向上させる</button><div class="quiz-exp">Pydanticは型、必須フィールド、値の制約、ネストした構造を強制します。LLMが不正な出力を生成した場合、Pydanticは具体的なエラーメッセージを返し、それをモデルにフィードバックして自己修正させることができます。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">LLM が指示にもかかわらず不正な JSON を返すとき、どうすべきか？</div><button type="button" class="quiz-opt">別のモデルに切り替える</button><button type="button" class="quiz-opt">JSON を手動で修正する</button><button type="button" class="quiz-opt">検証エラーをコンテキストとしてモデルに返し、修正した試行を行うリトライループを実装する</button><button type="button" class="quiz-opt">温度を上げる</button><div class="quiz-exp">エラーフィードバック付きのリトライループはよく機能する。出力を解析し、検証エラーを捕捉し、エラーメッセージをコンテキストとして戻す（&#x27;Your output had this error: ... Please fix it&#x27;）。ほとんどのモデルは2回目の試行で自己修正する。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">APIのネイティブJSONモードとプロンプトベースのJSON抽出のどちらを使うべきか？</div><button type="button" class="quiz-opt">常にプロンプトベースの抽出を使う</button><button type="button" class="quiz-opt">常にネイティブ JSON モードを使う</button><button type="button" class="quiz-opt">構造を保証するにはネイティブモードを使い、モデルに何を抽出するかを推論させる必要がある複雑な抽出にはプロンプトベースを使います</button><button type="button" class="quiz-opt">これらは同一の結果を生成する</button><div class="quiz-exp">ネイティブ JSON モード（OpenAI の response_format、Anthropic の tool_use）は有効な JSON 構造を保証する。プロンプトベースの抽出は、どのフィールドを埋めるかについての複雑な推論により柔軟である。構造が最も重要な場合はネイティブモードを使う。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/11-llm-engineering/02-few-shot-cot/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">フューショット、思考の連鎖、思考のツリー</div></a><a class="pg-next" href="../../../phases/11-llm-engineering/04-embeddings/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">埋め込みとベクトル表現</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

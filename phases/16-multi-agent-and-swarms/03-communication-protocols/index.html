@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Communication Protocols｜フェーズ16 マルチエージェントとスウォーム｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/16-multi-agent-and-swarms/03-communication-protocols/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="Communication Protocols｜フェーズ16 マルチエージェントとスウォーム｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/16-multi-agent-and-swarms/03-communication-protocols/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Communication Protocols｜フェーズ16 マルチエージェントとスウォーム｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ16 マルチエージェントとスウォーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/16-multi-agent-and-swarms/"}, {"@type": "ListItem", "position": 3, "name": "Communication Protocols", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/16-multi-agent-and-swarms/03-communication-protocols/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "Communication Protocols", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/16-multi-agent-and-swarms/03-communication-protocols/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item active" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><div class="nav-lessons"><a href="../../../phases/16-multi-agent-and-swarms/01-why-multi-agent/index.html">01 なぜマルチエージェントなのか？</a><a href="../../../phases/16-multi-agent-and-swarms/02-fipa-acl-heritage/index.html">02 FIPA-ACLとSpeech Actsの遺産</a><a class="active" href="../../../phases/16-multi-agent-and-swarms/03-communication-protocols/index.html">03 Communication Protocols</a><a href="../../../phases/16-multi-agent-and-swarms/04-primitive-model/index.html">04 マルチエージェントプリミティブモデル</a><a href="../../../phases/16-multi-agent-and-swarms/05-supervisor-orchestrator-pattern/index.html">05 監督者 / オーケストレーター・ワーカー パターン</a><a href="../../../phases/16-multi-agent-and-swarms/06-hierarchical-architecture/index.html">06 階層型アーキテクチャとその失敗モード</a><a href="../../../phases/16-multi-agent-and-swarms/07-society-of-mind-debate/index.html">07 Mind の社会とマルチエージェント討論</a><a href="../../../phases/16-multi-agent-and-swarms/08-role-specialization/index.html">08 役割の特化 — プランナー、クリティカル、実行者、検証者</a><a href="../../../phases/16-multi-agent-and-swarms/09-parallel-swarm-networks/index.html">09 並列 / スウォーム / ネットワーク型アーキテクチャ</a><a href="../../../phases/16-multi-agent-and-swarms/10-group-chat-speaker-selection/index.html">10 グループチャットと話者選択（Group Chat and Speaker Selection）</a><a href="../../../phases/16-multi-agent-and-swarms/11-handoffs-and-routines/index.html">11 ハンドオフとルーチン — ステートレスなオーケストレーション</a><a href="../../../phases/16-multi-agent-and-swarms/12-a2a-protocol/index.html">12 A2A — エージェント間プロトコル</a><a href="../../../phases/16-multi-agent-and-swarms/13-shared-memory-blackboard/index.html">13 共有メモリとブラックボードパターン</a><a href="../../../phases/16-multi-agent-and-swarms/14-consensus-and-bft/index.html">14 エージェントのコンセンサスとビザンチン障害耐性</a><a href="../../../phases/16-multi-agent-and-swarms/15-voting-debate-topology/index.html">15 投票、Self-Consistency、Debate Topology（投票、自己一貫性、討論トポロジー）</a><a href="../../../phases/16-multi-agent-and-swarms/16-negotiation-bargaining/index.html">16 交渉と入札</a><a href="../../../phases/16-multi-agent-and-swarms/17-generative-agents-simulation/index.html">17 生成エージェントと創発的シミュレーション</a><a href="../../../phases/16-multi-agent-and-swarms/18-theory-of-mind-coordination/index.html">18 心の理論と創発的協調</a><a href="../../../phases/16-multi-agent-and-swarms/19-swarm-optimization-pso-aco/index.html">19 LLM向けのスウォーム最適化（PSO、ACO）</a><a href="../../../phases/16-multi-agent-and-swarms/20-marl-maddpg-qmix-mappo/index.html">20 MARL — MADDPG、QMIX、MAPPO</a><a href="../../../phases/16-multi-agent-and-swarms/21-agent-economies/index.html">21 エージェント経済、トークンインセンティブ、レピュテーション</a><a href="../../../phases/16-multi-agent-and-swarms/22-production-scaling-queues-checkpoints/index.html">22 生産スケーリング — キュー、チェックポイント、耐久性</a><a href="../../../phases/16-multi-agent-and-swarms/23-failure-modes-mast-groupthink/index.html">23 失敗モード — MAST、集団思考、単一文化、カスケーディングエラー</a><a href="../../../phases/16-multi-agent-and-swarms/24-evaluation-coordination-benchmarks/index.html">24 評価と調整のベンチマーク</a><a href="../../../phases/16-multi-agent-and-swarms/25-case-studies-2026-sota/index.html">25 ケーススタディと2026年の最先端</a></div><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/16-multi-agent-and-swarms/index.html">16 マルチエージェントとスウォーム</a><span>/</span><span>Communication Protocols</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">Communication Protocols</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約 120 分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>TypeScript</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 14 (Agent Engineering)、Lesson 16.01 (マルチエージェントとは)</span></div>
+</header>
+<article class="content">
+<div class="motto">Agents that can't speak the same language aren't a team. They're strangers shouting into the void.</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>MCP のツールディスカバリと呼び出しを実装し、エージェントが外部サーバーで公開されているツールを使えるようにする</li><li>A2Aエージェントカードとタスクエンドポイントを構築し、1つのエージェントがHTTP経由で別のエージェントに作業を委任できるようにする</li><li>MCP（ツールアクセス）、A2A（エージェント間）、ACP（エンタープライズ監査）、ANP（分散型信頼）を比較し、どのプロトコルがどの問題を解決するかを説明する</li><li>エージェントがMCPを介してツールを発見し、A2Aを介してタスクを委任する単一システムで、複数のプロトコルを配線します</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">システムを複数のエージェントに分割しました。研究者、コーダー、レビュアーです。それぞれ個別の仕事は得意です。しかし今度は、それらが実際に互いに通信できる必要があります。</p><p>あなたの最初の試みは明らかです: 文字列をやり取りする。研究者はテキストの塊を返し、コーダーはできるだけそれを解析します。コーダーが研究サマリーを誤解するまで、あるいは 2 つのエージェントが互いを待ってデッドロックするまで、あるいは異なるチームが作ったエージェントが協力する必要があるまではうまく機能します。突然「単に文字列を渡すだけ」は破綻します。</p><p>これは通信プロトコルの問題です。エージェントが情報を交換する方法に関する共通の契約がなければ、マルチエージェントシステムは脆く、監査不可能で、自分が書いた数個のエージェントを超えてスケールすることはできません。</p><p>AI エコシステムは4つのプロトコルで応答しており、それぞれが問題の異なる部分を解決します：</p><ul><li><strong>MCP</strong>ツールアクセス用</li><li><strong>A2A</strong>（エージェント間エージェント collaboration）のための技術</li><li><strong>ACP</strong>（エンタープライズ向け監査可能性）</li><li><strong>ANP</strong>（分散型アイデンティティと信頼のための技術）</li></ul><p>このレッスンでは深く掘り下げます。各仕様から実際のワイヤ形式を読み、動作する実装を構築し、4つすべてを統合システムに接続します。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-protocol-landscape">プロトコル周辺のランドスケープ</h3><p>この 4 つのプロトコルを層として考えてください。それぞれが異なる問いに対処します：</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart TD
+  ANP["ANP — How do agents trust strangers?&lt;br/&gt;Decentralized identity (DID), E2EE, meta-protocol"]
+  A2A["A2A — How do agents collaborate on goals?&lt;br/&gt;Agent Cards, task lifecycle, streaming, negotiation"]
+  ACP["ACP — How do agents talk in auditable systems?&lt;br/&gt;Runs, trajectory metadata, session continuity"]
+  MCP["MCP — How does an agent use a tool?&lt;br/&gt;Tool discovery, execution, context sharing"]
+
+  style ANP fill:#f3e8ff,stroke:#7c3aed
+  style A2A fill:#dbeafe,stroke:#2563eb
+  style ACP fill:#fef3c7,stroke:#d97706
+  style MCP fill:#d1fae5,stroke:#059669</div></div></div></details><p>彼らは競合ではありません。彼らは異なるレベルで異なる問題を解決します。</p><h3 id="mcp-recap">MCP（まとめ）</h3><p>MCP は Phase 13 で深く扱う。簡単な復習：MCP は、LLM が外部ツールやデータソースに接続する方法を標準化する。エージェント（クライアント）が、サーバーが公開するツールを発見し呼び出す <strong>client-server</strong>（クライアント-サーバー）プロトコルである。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">sequenceDiagram
+    participant Agent as Agent (client)
+    participant MCP1 as MCP Server&lt;br/&gt;(database, API, files)
+
+    Agent-&gt;&gt;MCP1: list tools
+    MCP1--&gt;&gt;Agent: tool definitions
+    Agent-&gt;&gt;MCP1: call tool X
+    MCP1--&gt;&gt;Agent: result</div></div></div></details><p>MCP は <strong>agent-to-tool</strong>（エージェントからツールへの）通信である。エージェント同士が会話することを助けるものではない。</p><h3 id="a2a-agent2agent-protocol">A2A（Agent2Agent Protocol）</h3><p><strong>作成者：</strong> Google（現在はLinux Foundation配下で<code>lf.a2a.v1</code>）</p><p><strong>仕様バージョン:</strong> 1.0.1</p><p><strong>Problem:</strong> 自律エージェントはどう協調し、交渉し、タスクを相互に委任するか？</p><p>A2Aは<strong>エージェント間のピアツーピア協調</strong>のプロトコルだ。MCPがエージェントとツールを接続するのに対し、A2Aはエージェントと他のエージェントを接続する。各エージェントはよく知られたURLに<strong>Agent Card</strong>を公開し、他のエージェントがそれを見つけ、交渉し、タスクを委譲する。</p><h4 id="how-a2a-works">A2A の動作原理</h4><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">sequenceDiagram
+    participant Client as Client Agent
+    participant Remote as Remote Agent
+
+    Client-&gt;&gt;Remote: GET /.well-known/agent-card.json
+    Remote--&gt;&gt;Client: Agent Card (skills, modes, security)
+
+    Client-&gt;&gt;Remote: POST /message:send (returnImmediately)
+    Remote--&gt;&gt;Client: Task (TASK_STATE_SUBMITTED or TASK_STATE_WORKING)
+
+    alt Polling
+        Client-&gt;&gt;Remote: GET /tasks/{id}
+        Remote--&gt;&gt;Client: Task status + artifacts
+    else Streaming
+        Client-&gt;&gt;Remote: POST /message:stream
+        Remote--&gt;&gt;Client: SSE: statusUpdate
+        Remote--&gt;&gt;Client: SSE: artifactUpdate
+        Remote--&gt;&gt;Client: SSE: statusUpdate TASK_STATE_COMPLETED, stream closes
+    end</div></div></div></details><h4 id="the-real-agent-card">実在のエージェントカード</h4><p>これが A2A の Agent Card が実際の世界でどう見えるかです。<code>GET /.well-known/agent-card.json</code> で提供されています：</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "name": "Research Agent",
+  "description": "Searches documentation and summarizes findings",
+  "version": "1.0.0",
+  "supportedInterfaces": [
+    {
+      "url": "https://research-agent.example.com/a2a/v1",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    },
+    {
+      "url": "https://research-agent.example.com/a2a/rest",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "provider": {
+    "organization": "Your Company",
+    "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp"
+  },
+  "capabilities": {
+    "streaming": true,
+    "pushNotifications": false
+  },
+  "defaultInputModes": ["text/plain", "application/json"],
+  "defaultOutputModes": ["text/plain", "application/json"],
+  "skills": [
+    {
+      "id": "web-research",
+      "name": "Web Research",
+      "description": "Searches the web and synthesizes findings",
+      "tags": ["research", "search", "summarization"],
+      "examples": ["Research the latest changes in React 19"]
+    },
+    {
+      "id": "doc-analysis",
+      "name": "Documentation Analysis",
+      "description": "Reads and analyzes technical documentation",
+      "tags": ["docs", "analysis"],
+      "inputModes": ["text/plain", "application/pdf"],
+      "outputModes": ["application/json"]
+    }
+  ],
+  "securitySchemes": {
+    "bearer": {
+      "httpAuthSecurityScheme": {
+        "scheme": "Bearer",
+        "bearerFormat": "JWT"
+      }
+    }
+  },
+  "securityRequirements": [{ "schemes": { "bearer": { "list": [] } } }]
+}'>Copy</button><code>{
+  <span class="syn-string">"name"</span>: <span class="syn-string">"Research Agent"</span>,
+  <span class="syn-string">"description"</span>: <span class="syn-string">"Searches documentation and summarizes findings"</span>,
+  <span class="syn-string">"version"</span>: <span class="syn-string">"1.0.0"</span>,
+  <span class="syn-string">"supportedInterfaces"</span>: [
+    {
+      <span class="syn-string">"url"</span>: <span class="syn-string">"https: TOK0 
+      "</span>protocolBinding<span class="syn-string">": "</span>JSONRPC<span class="syn-string">",
+      "</span>protocolVersion<span class="syn-string">": "</span><span class="syn-number">1.0</span><span class="syn-string">"
+    },
+    {
+      "</span>url<span class="syn-string">": "</span>https:<span class="syn-comment">//research-agent.example.com/a2a/rest",</span>
+      <span class="syn-string">"protocolBinding"</span>: <span class="syn-string">"HTTP+JSON"</span>,
+      <span class="syn-string">"protocolVersion"</span>: <span class="syn-string">"1.0"</span>
+    }
+  ],
+  <span class="syn-string">"provider"</span>: {
+    <span class="syn-string">"organization"</span>: <span class="syn-string">"Your Company"</span>,
+    <span class="syn-string">"url"</span>: <span class="syn-string">"https: TOK2 
+  },
+  "</span>capabilities<span class="syn-string">": {
+    "</span>streaming<span class="syn-string">": true,
+    "</span>pushNotifications<span class="syn-string">": false
+  },
+  "</span>defaultInputModes<span class="syn-string">": ["</span>text/plain<span class="syn-string">", "</span>application/json<span class="syn-string">"],
+  "</span>defaultOutputModes<span class="syn-string">": ["</span>text/plain<span class="syn-string">", "</span>application/json<span class="syn-string">"],
+  "</span>skills<span class="syn-string">": [
+    {
+      "</span>id<span class="syn-string">": "</span>web-research<span class="syn-string">",
+      "</span>name<span class="syn-string">": "</span>Web Research<span class="syn-string">",
+      "</span>description<span class="syn-string">": "</span>Searches the web and synthesizes findings<span class="syn-string">",
+      "</span>tags<span class="syn-string">": ["</span>research<span class="syn-string">", "</span>search<span class="syn-string">", "</span>summarization<span class="syn-string">"],
+      "</span>examples<span class="syn-string">": ["</span>Research the latest changes in React <span class="syn-number">19</span><span class="syn-string">"]
+    },
+    {
+      "</span>id<span class="syn-string">": "</span>doc-analysis<span class="syn-string">",
+      "</span>name<span class="syn-string">": "</span>Documentation Analysis<span class="syn-string">",
+      "</span>description<span class="syn-string">": "</span>Reads and analyzes technical documentation<span class="syn-string">",
+      "</span>tags<span class="syn-string">": ["</span>docs<span class="syn-string">", "</span>analysis<span class="syn-string">"],
+      "</span>inputModes<span class="syn-string">": ["</span>text/plain<span class="syn-string">", "</span>application/pdf<span class="syn-string">"],
+      "</span>outputModes<span class="syn-string">": ["</span>application/json<span class="syn-string">"]
+    }
+  ],
+  "</span>securitySchemes<span class="syn-string">": {
+    "</span>bearer<span class="syn-string">": {
+      "</span>httpAuthSecurityScheme<span class="syn-string">": {
+        "</span>scheme<span class="syn-string">": "</span>Bearer<span class="syn-string">",
+        "</span>bearerFormat<span class="syn-string">": "</span>JWT<span class="syn-string">"
+      }
+    }
+  },
+  "</span>securityRequirements<span class="syn-string">": [{ "</span>schemes<span class="syn-string">": { "</span>bearer<span class="syn-string">": { "</span>list": [] } } }]
+}</code></pre><p>気づくべき主要な事項（Key things to notice）：</p><ul><li><strong>スキル</strong> はエージェントができることです。それぞれには ID、タグ、サポートされる入力/出力 MIME タイプがあります。これがクライアント エージェントがこのリモート エージェントが自分のリクエストを処理できるかを判断する方法です。</li><li><strong>supportedInterfaces</strong> は複数のプロトコルバインディングを一覧表示します。単一のエージェントが同時に JSON-RPC、REST、gRPC を話せます。</li><li><strong>セキュリティ</strong>はカードに組み込まれています：<code>securitySchemes</code>は各スキームを名指しし、<code>securityRequirements</code>はどれが適用されるかを述べます。クライアントは単一のリクエストを行う前に必要な認証を知っています。</li></ul><h4 id="task-lifecycle">タスクライフサイクル</h4><p>A2Aにおける作業のコア単位がタスクである。タスクは定義された状態をたどる(図では、ワイヤー上ですべての状態が持つ<code>TASK_STATE_</code>プレフィックスが省略されている):</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="4"><div class="mermaid mermaid-source" id="mermaid-4">stateDiagram-v2
+    [*] --&gt; SUBMITTED
+    SUBMITTED --&gt; WORKING
+    WORKING --&gt; INPUT_REQUIRED: needs more info
+    INPUT_REQUIRED --&gt; WORKING: client sends data
+    WORKING --&gt; COMPLETED: success
+    WORKING --&gt; FAILED: error
+    WORKING --&gt; CANCELED: client cancels
+    SUBMITTED --&gt; REJECTED: agent declines
+
+    COMPLETED --&gt; [*]
+    FAILED --&gt; [*]
+    CANCELED --&gt; [*]
+    REJECTED --&gt; [*]
+
+    note right of COMPLETED
+        Terminal states are immutable.
+        Follow-ups create new tasks
+        within the same contextId.
+    end note</div></div></div></details><p>All 8 states (the spec also defines <code>UNSPECIFIED</code> as a sentinel, omitted here):</p><div class="table-wrap"><table><thead><tr><th>状態</th><th>端末？</th><th>意味</th></tr></thead><tbody><tr><td><code>TASK_STATE_SUBMITTED</code></td><td>いいえ</td><td>確認済み、まだ処理中ではない</td></tr><tr><td><code>TASK_STATE_WORKING</code></td><td>いいえ</td><td>積極的に処理中</td></tr><tr><td><code>TASK_STATE_INPUT_REQUIRED</code></td><td>いいえ</td><td>エージェントがクライアントからより多くの情報を必要とする</td></tr><tr><td><code>TASK_STATE_AUTH_REQUIRED</code></td><td>いいえ</td><td>認証が必要</td></tr><tr><td><code>TASK_STATE_COMPLETED</code></td><td>はい</td><td>成功して完了</td></tr><tr><td><code>TASK_STATE_FAILED</code></td><td>はい</td><td>エラーで完了</td></tr><tr><td><code>TASK_STATE_CANCELED</code></td><td>はい</td><td>完了前にキャンセルされた</td></tr><tr><td><code>TASK_STATE_REJECTED</code></td><td>はい</td><td>エージェントがタスクを断った</td></tr></tbody></table></div><p>タスクが終端状態に到達したら、それは不変です。さらなるメッセージはありません。フォローアップは同じ <code>contextId</code> 内で新しいタスクを作成します。</p><h4 id="wire-format">配線形式</h4><p>A2AはJSON-RPC 2.0を使用する。実際のメッセージ交換は次のとおり：</p><p><strong>クライアントがメッセージを送信:</strong></p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "SendMessage",
+  "params": {
+    "message": {
+      "messageId": "msg-001",
+      "role": "ROLE_USER",
+      "parts": [{ "text": "Research React 19 compiler features" }]
+    },
+    "configuration": {
+      "acceptedOutputModes": ["text/plain", "application/json"],
+      "historyLength": 10
+    }
+  }
+}'>Copy</button><code>{
+  <span class="syn-string">"jsonrpc"</span>: <span class="syn-string">"2.0"</span>,
+  <span class="syn-string">"id"</span>: <span class="syn-number">1</span>,
+  <span class="syn-string">"method"</span>: <span class="syn-string">"SendMessage"</span>,
+  <span class="syn-string">"params"</span>: {
+    <span class="syn-string">"message"</span>: {
+      <span class="syn-string">"messageId"</span>: <span class="syn-string">"msg-001"</span>,
+      <span class="syn-string">"role"</span>: <span class="syn-string">"ROLE_USER"</span>,
+      <span class="syn-string">"parts"</span>: [{ <span class="syn-string">"text"</span>: <span class="syn-string">"Research React 19 compiler features"</span> }]
+    },
+    <span class="syn-string">"configuration"</span>: {
+      <span class="syn-string">"acceptedOutputModes"</span>: [<span class="syn-string">"text/plain"</span>, <span class="syn-string">"application/json"</span>],
+      <span class="syn-string">"historyLength"</span>: <span class="syn-number">10</span>
+    }
+  }
+}</code></pre><p><strong>エージェントがタスクを返す：</strong></p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "result": {
+    "task": {
+      "id": "task-abc-123",
+      "contextId": "ctx-xyz-789",
+      "status": {
+        "state": "TASK_STATE_COMPLETED",
+        "timestamp": "2026-03-27T10:30:00Z"
+      },
+      "artifacts": [
+        {
+          "artifactId": "art-001",
+          "name": "research-results",
+          "parts": [{
+            "data": {
+              "findings": [
+                "React 19 compiler auto-memoizes components",
+                "No more manual useMemo/useCallback needed",
+                "Compiler runs at build time, not runtime"
+              ]
+            },
+            "mediaType": "application/json"
+          }]
+        }
+      ]
+    }
+  }
+}'>Copy</button><code>{
+  <span class="syn-string">"jsonrpc"</span>: <span class="syn-string">"2.0"</span>,
+  <span class="syn-string">"id"</span>: <span class="syn-number">1</span>,
+  <span class="syn-string">"result"</span>: {
+    <span class="syn-string">"task"</span>: {
+      <span class="syn-string">"id"</span>: <span class="syn-string">"task-abc-123"</span>,
+      <span class="syn-string">"contextId"</span>: <span class="syn-string">"ctx-xyz-789"</span>,
+      <span class="syn-string">"status"</span>: {
+        <span class="syn-string">"state"</span>: <span class="syn-string">"TASK_STATE_COMPLETED"</span>,
+        <span class="syn-string">"timestamp"</span>: <span class="syn-string">"2026-03-27T10:30:00Z"</span>
+      },
+      <span class="syn-string">"artifacts"</span>: [
+        {
+          <span class="syn-string">"artifactId"</span>: <span class="syn-string">"art-001"</span>,
+          <span class="syn-string">"name"</span>: <span class="syn-string">"research-results"</span>,
+          <span class="syn-string">"parts"</span>: [{
+            <span class="syn-string">"data"</span>: {
+              <span class="syn-string">"findings"</span>: [
+                <span class="syn-string">"React 19 compiler auto-memoizes components"</span>,
+                <span class="syn-string">"No more manual useMemo/useCallback needed"</span>,
+                <span class="syn-string">"Compiler runs at build time, not runtime"</span>
+              ]
+            },
+            <span class="syn-string">"mediaType"</span>: <span class="syn-string">"application/json"</span>
+          }]
+        }
+      ]
+    }
+  }
+}</code></pre><p><strong>SSE 経由のストリーミング:</strong></p><pre><span class="code-lang">text</span><button class="code-copy" data-code='POST /message:stream HTTP/1.1
+Content-Type: application/a2a+json
+A2A-Version: 1.0
+
+data: {"task":{"id":"task-123","contextId":"ctx-123","status":{"state":"TASK_STATE_WORKING"}}}
+
+data: {"statusUpdate":{"taskId":"task-123","contextId":"ctx-123","status":{"state":"TASK_STATE_WORKING","message":{"messageId":"msg-002","role":"ROLE_AGENT","parts":[{"text":"Searching documentation..."}]}}}}
+
+data: {"artifactUpdate":{"taskId":"task-123","contextId":"ctx-123","artifact":{"artifactId":"art-1","parts":[{"text":"partial findings..."}]},"append":true,"lastChunk":false}}
+
+data: {"statusUpdate":{"taskId":"task-123","contextId":"ctx-123","status":{"state":"TASK_STATE_COMPLETED"}}}'>Copy</button><code>POST /message:stream HTTP/<span class="syn-number">1.1</span>
+Content-Type: application/a2a+json
+A2A-Version: <span class="syn-number">1.0</span>
+
+data: {<span class="syn-string">"task"</span>:{<span class="syn-string">"id"</span>:<span class="syn-string">"task-123"</span>,<span class="syn-string">"contextId"</span>:<span class="syn-string">"ctx-123"</span>,<span class="syn-string">"status"</span>:{<span class="syn-string">"state"</span>:<span class="syn-string">"TASK_STATE_WORKING"</span>}}}
+
+data: {<span class="syn-string">"statusUpdate"</span>:{<span class="syn-string">"taskId"</span>:<span class="syn-string">"task-123"</span>,<span class="syn-string">"contextId"</span>:<span class="syn-string">"ctx-123"</span>,<span class="syn-string">"status"</span>:{<span class="syn-string">"state"</span>:<span class="syn-string">"TASK_STATE_WORKING"</span>,<span class="syn-string">"message"</span>:{<span class="syn-string">"messageId"</span>:<span class="syn-string">"msg-002"</span>,<span class="syn-string">"role"</span>:<span class="syn-string">"ROLE_AGENT"</span>,<span class="syn-string">"parts"</span>:[{<span class="syn-string">"text"</span>:<span class="syn-string">"Searching documentation..."</span>}]}}}}
+
+data: {<span class="syn-string">"artifactUpdate"</span>:{<span class="syn-string">"taskId"</span>:<span class="syn-string">"task-123"</span>,<span class="syn-string">"contextId"</span>:<span class="syn-string">"ctx-123"</span>,<span class="syn-string">"artifact"</span>:{<span class="syn-string">"artifactId"</span>:<span class="syn-string">"art-1"</span>,<span class="syn-string">"parts"</span>:[{<span class="syn-string">"text"</span>:<span class="syn-string">"partial findings..."</span>}]},<span class="syn-string">"append"</span>:<span class="syn-keyword">true</span>,<span class="syn-string">"lastChunk"</span>:<span class="syn-keyword">false</span>}}
+
+data: {<span class="syn-string">"statusUpdate"</span>:{<span class="syn-string">"taskId"</span>:<span class="syn-string">"task-123"</span>,<span class="syn-string">"contextId"</span>:<span class="syn-string">"ctx-123"</span>,<span class="syn-string">"status"</span>:{<span class="syn-string">"state"</span>:<span class="syn-string">"TASK_STATE_COMPLETED"</span>}}}</code></pre><h3 id="acp-agent-communication-protocol">ACP（Agent Communication Protocol）</h3><p><strong>作成者：</strong> IBM / BeeAI</p><p><strong>仕様バージョン:</strong> 0.2.0（OpenAPI 3.1.1）</p><p><strong>Status:</strong> Linux Foundation 傘下の A2A へ統合中</p><p><strong>Problem:</strong> エージェントは完全な監査可能性、セッションの継続性、軌跡の追跡を伴ってどう通信するか？</p><p>ACPは<strong>エンタープライズプロトコル</strong>である。多くの要約が主張するのとは異なり、ACPは<strong>JSON-LDを使用しない</strong>。OpenAPIで定義された素直なREST/JSON APIである。特別なのは<strong>TrajectoryMetadata</strong>である：すべてのエージェント応答に、その生成につながった推論ステップとツール呼び出しの詳細なログを載せられる。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="5"><div class="mermaid mermaid-source" id="mermaid-5">sequenceDiagram
+    participant Client
+    participant ACP as ACP Agent
+    participant Audit as Audit Log
+
+    Client-&gt;&gt;ACP: POST /runs (mode: sync)
+    ACP-&gt;&gt;ACP: Process request...
+    ACP-&gt;&gt;Audit: Log trajectory:&lt;br/&gt;reasoning + tool calls
+    ACP--&gt;&gt;Client: Response + TrajectoryMetadata
+    Note over Audit: Every step recorded:&lt;br/&gt;tool_name, tool_input,&lt;br/&gt;tool_output, reasoning</div></div></div></details><h4 id="agent-discovery-in-acp">ACP におけるエージェント発見</h4><p>ACPは4つのディスカバリメソッドを定義する：</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="6"><div class="mermaid mermaid-source" id="mermaid-6">graph LR
+    A[Agent Discovery] --&gt; B["Runtime&lt;br/&gt;GET /agents"]
+    A --&gt; C["Open&lt;br/&gt;.well-known/agent.yml"]
+    A --&gt; D["Registry&lt;br/&gt;Centralized catalog"]
+    A --&gt; E["Embedded&lt;br/&gt;Container labels"]
+
+    style B fill:#dbeafe,stroke:#2563eb
+    style C fill:#d1fae5,stroke:#059669
+    style D fill:#fef3c7,stroke:#d97706
+    style E fill:#f3e8ff,stroke:#7c3aed</div></div></div></details><p><strong>AgentManifest</strong> は A2A の Agent Card より単純です：</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "name": "summarizer",
+  "description": "Summarizes documents with source citations",
+  "input_content_types": ["text/plain", "application/pdf"],
+  "output_content_types": ["text/plain", "application/json"],
+  "metadata": {
+    "tags": ["summarization", "RAG"],
+    "framework": "BeeAI",
+    "capabilities": [
+      {
+        "name": "Document Summarization",
+        "description": "Condenses long documents into key points"
+      }
+    ],
+    "recommended_models": ["llama3.3:70b-instruct-fp16"],
+    "license": "Apache-2.0",
+    "programming_language": "Python"
+  }
+}'>Copy</button><code>{
+  <span class="syn-string">"name"</span>: <span class="syn-string">"summarizer"</span>,
+  <span class="syn-string">"description"</span>: <span class="syn-string">"Summarizes documents with source citations"</span>,
+  <span class="syn-string">"input_content_types"</span>: [<span class="syn-string">"text/plain"</span>, <span class="syn-string">"application/pdf"</span>],
+  <span class="syn-string">"output_content_types"</span>: [<span class="syn-string">"text/plain"</span>, <span class="syn-string">"application/json"</span>],
+  <span class="syn-string">"metadata"</span>: {
+    <span class="syn-string">"tags"</span>: [<span class="syn-string">"summarization"</span>, <span class="syn-string">"RAG"</span>],
+    <span class="syn-string">"framework"</span>: <span class="syn-string">"BeeAI"</span>,
+    <span class="syn-string">"capabilities"</span>: [
+      {
+        <span class="syn-string">"name"</span>: <span class="syn-string">"Document Summarization"</span>,
+        <span class="syn-string">"description"</span>: <span class="syn-string">"Condenses long documents into key points"</span>
+      }
+    ],
+    <span class="syn-string">"recommended_models"</span>: [<span class="syn-string">"llama3.3:70b-instruct-fp16"</span>],
+    <span class="syn-string">"license"</span>: <span class="syn-string">"Apache-2.0"</span>,
+    <span class="syn-string">"programming_language"</span>: <span class="syn-string">"Python"</span>
+  }
+}</code></pre><h4 id="run-lifecycle">ライフサイクルを実行します</h4><p>ACPは「Tasks」ではなく「Runs」を使用する。Runは3つのモードを持つエージェント実行である：</p><div class="table-wrap"><table><thead><tr><th>モード</th><th>挙動</th></tr></thead><tbody><tr><td><code>sync</code></td><td>ブロッキング。レスポンスには完全な結果が含まれます。</td></tr><tr><td><code>async</code></td><td>202 をすぐ返す。状態は <code>GET /runs/{id}</code> をポーリングして取得する。</td></tr><tr><td><code>stream</code></td><td>SSE ストリーム。エージェントが作業するにつれてイベントが発火します。</td></tr></tbody></table></div><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="7"><div class="mermaid mermaid-source" id="mermaid-7">stateDiagram-v2
+    [*] --&gt; created
+    created --&gt; in_progress
+    in_progress --&gt; completed: success
+    in_progress --&gt; failed: error
+    in_progress --&gt; awaiting: needs input
+    awaiting --&gt; in_progress: client resumes
+    in_progress --&gt; cancelling: cancel request
+    cancelling --&gt; cancelled
+
+    completed --&gt; [*]
+    failed --&gt; [*]
+    cancelled --&gt; [*]</div></div></div></details><h4 id="trajectorymetadata-the-audit-trail">TrajectoryMetadata（監査証跡）</h4><p>これは ACP の主要な差別化点だ。すべてのメッセージパートに、エージェントが正確に何をしたかを示すメタデータを含められる：</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "role": "agent/researcher",
+  "parts": [
+    {
+      "content_type": "text/plain",
+      "content": "The weather in San Francisco is 72F and sunny.",
+      "metadata": {
+        "kind": "trajectory",
+        "message": "I need to check the weather for this location",
+        "tool_name": "weather_api",
+        "tool_input": { "location": "San Francisco, CA" },
+        "tool_output": { "temperature": 72, "condition": "sunny" }
+      }
+    }
+  ]
+}'>Copy</button><code>{
+  <span class="syn-string">"role"</span>: <span class="syn-string">"agent/researcher"</span>,
+  <span class="syn-string">"parts"</span>: [
+    {
+      <span class="syn-string">"content_type"</span>: <span class="syn-string">"text/plain"</span>,
+      <span class="syn-string">"content"</span>: <span class="syn-string">"The weather in San Francisco is 72F and sunny."</span>,
+      <span class="syn-string">"metadata"</span>: {
+        <span class="syn-string">"kind"</span>: <span class="syn-string">"trajectory"</span>,
+        <span class="syn-string">"message"</span>: <span class="syn-string">"I need to check the weather for this location"</span>,
+        <span class="syn-string">"tool_name"</span>: <span class="syn-string">"weather_api"</span>,
+        <span class="syn-string">"tool_input"</span>: { <span class="syn-string">"location"</span>: <span class="syn-string">"San Francisco, CA"</span> },
+        <span class="syn-string">"tool_output"</span>: { <span class="syn-string">"temperature"</span>: <span class="syn-number">72</span>, <span class="syn-string">"condition"</span>: <span class="syn-string">"sunny"</span> }
+      }
+    }
+  ]
+}</code></pre><p>規制産業ではこれは宝の山です。すべての回答に、証明可能な推論の連鎖が付きます。どのツールが呼ばれたか、どの入力が使われたか、どの出力が受け取られたか。ブラックボックスはありません。</p><p>ACPはソース帰属のために<strong>CitationMetadata</strong>もサポートする：</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "kind": "citation",
+  "start_index": 0,
+  "end_index": 47,
+  "url": "https://weather.gov/sf",
+  "title": "NWS San Francisco Forecast"
+}'>Copy</button><code>{
+  <span class="syn-string">"kind"</span>: <span class="syn-string">"citation"</span>,
+  <span class="syn-string">"start_index"</span>: <span class="syn-number">0</span>,
+  <span class="syn-string">"end_index"</span>: <span class="syn-number">47</span>,
+  <span class="syn-string">"url"</span>: <span class="syn-string">"https: TOK0 
+  "</span>title<span class="syn-string">": "</span>NWS San Francisco Forecast"
+}</code></pre><h3 id="anp-agent-network-protocol">ANP（Agent Network Protocol）</h3><p><strong>作成者：</strong> オープンソースコミュニティ（GaoWei Changが設立）</p><p><strong>リポジトリ：</strong> <a href="https://github.com/agent-network-protocol/AgentNetworkProtocol" target="_blank" rel="noopener">github.com/agent-network-protocol/AgentNetworkProtocol</a></p><p><strong>Problem:</strong> 異なる組織のエージェントは、中央権限なしにどう互いを信頼するか？</p><p>ANPは <strong>分散型IDプロトコル</strong> です。W3Cの分散型ID（DID）とエンドツーエンド暗号化を用いて信頼を構築します。既知のエンドポイントを通じてエージェントを発見するA2Aとは異なり、ANPはエージェントが暗号学的に自分のIDを証明できるようにします。</p><p>ANPには3つの層があります：</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="8"><div class="mermaid mermaid-source" id="mermaid-8">graph TB
+    subgraph Layer3["Layer 3: Application Protocol"]
+        AD[Agent Description Documents]
+        DISC[Discovery endpoints]
+    end
+    subgraph Layer2["Layer 2: Meta-Protocol"]
+        NEG[AI-powered protocol negotiation]
+        CODE[Dynamic code generation]
+    end
+    subgraph Layer1["Layer 1: Identity &amp; Secure Communication"]
+        DID["did:wba (W3C DID)"]
+        HPKE[HPKE E2EE - RFC 9180]
+        SIG[Signature verification]
+    end
+
+    Layer3 --&gt; Layer2
+    Layer2 --&gt; Layer1
+
+    style Layer1 fill:#d1fae5,stroke:#059669
+    style Layer2 fill:#dbeafe,stroke:#2563eb
+    style Layer3 fill:#f3e8ff,stroke:#7c3aed</div></div></div></details><h4 id="did-documents-real-structure">DID ドキュメント（実構造）</h4><p>ANPは <code>did:wba</code>（Web-Based Agent）というカスタムDIDメソッドを使用します。DID <code>did:wba:example.com:user:alice</code> は <code>https://example.com/user/alice/did.json</code> に解決されます：</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "@context": [
+    "https://www.w3.org/ns/did/v1",
+    "https://w3id.org/security/suites/jws-2020/v1",
+    "https://w3id.org/security/suites/secp256k1-2019/v1"
+  ],
+  "id": "did:wba:example.com:user:alice",
+  "verificationMethod": [
+    {
+      "id": "did:wba:example.com:user:alice#key-1",
+      "type": "EcdsaSecp256k1VerificationKey2019",
+      "controller": "did:wba:example.com:user:alice",
+      "publicKeyJwk": {
+        "crv": "secp256k1",
+        "x": "NtngWpJUr-rlNNbs0u-Aa8e16OwSJu6UiFf0Rdo1oJ4",
+        "y": "qN1jKupJlFsPFc1UkWinqljv4YE0mq_Ickwnjgasvmo",
+        "kty": "EC"
+      }
+    },
+    {
+      "id": "did:wba:example.com:user:alice#key-x25519-1",
+      "type": "X25519KeyAgreementKey2019",
+      "controller": "did:wba:example.com:user:alice",
+      "publicKeyMultibase": "z9hFgmPVfmBZwRvFEyniQDBkz9LmV7gDEqytWyGZLmDXE"
+    }
+  ],
+  "authentication": [
+    "did:wba:example.com:user:alice#key-1"
+  ],
+  "keyAgreement": [
+    "did:wba:example.com:user:alice#key-x25519-1"
+  ],
+  "humanAuthorization": [
+    "did:wba:example.com:user:alice#key-1"
+  ],
+  "service": [
+    {
+      "id": "did:wba:example.com:user:alice#agent-description",
+      "type": "AgentDescription",
+      "serviceEndpoint": "https://example.com/agents/alice/ad.json"
+    }
+  ]
+}'>Copy</button><code>{
+  <span class="syn-string">"@context"</span>: [
+    <span class="syn-string">"https: TOK0 
+    "</span>https:<span class="syn-comment">//w3id.org/security/suites/jws-2020/v1",</span>
+    <span class="syn-string">"https: TOK2 
+  ],
+  "</span>id<span class="syn-string">": "</span>did:wba:example.com:user:alice<span class="syn-string">",
+  "</span>verificationMethod<span class="syn-string">": [
+    {
+      "</span>id<span class="syn-string">": "</span>did:wba:example.com:user:alice<span class="syn-comment">#key-1",</span>
+      <span class="syn-string">"type"</span>: <span class="syn-string">"EcdsaSecp256k1VerificationKey2019"</span>,
+      <span class="syn-string">"controller"</span>: <span class="syn-string">"did:wba:example.com:user:alice"</span>,
+      <span class="syn-string">"publicKeyJwk"</span>: {
+        <span class="syn-string">"crv"</span>: <span class="syn-string">"secp256k1"</span>,
+        <span class="syn-string">"x"</span>: <span class="syn-string">"NtngWpJUr-rlNNbs0u-Aa8e16OwSJu6UiFf0Rdo1oJ4"</span>,
+        <span class="syn-string">"y"</span>: <span class="syn-string">"qN1jKupJlFsPFc1UkWinqljv4YE0mq_Ickwnjgasvmo"</span>,
+        <span class="syn-string">"kty"</span>: <span class="syn-string">"EC"</span>
+      }
+    },
+    {
+      <span class="syn-string">"id"</span>: <span class="syn-string">"did:wba:example.com:user:alice TOK4 
+      "</span>type<span class="syn-string">": "</span>X25519KeyAgreementKey2019<span class="syn-string">",
+      "</span>controller<span class="syn-string">": "</span>did:wba:example.com:user:alice<span class="syn-string">",
+      "</span>publicKeyMultibase<span class="syn-string">": "</span>z9hFgmPVfmBZwRvFEyniQDBkz9LmV7gDEqytWyGZLmDXE<span class="syn-string">"
+    }
+  ],
+  "</span>authentication<span class="syn-string">": [
+    "</span>did:wba:example.com:user:alice<span class="syn-comment">#key-1"</span>
+  ],
+  <span class="syn-string">"keyAgreement"</span>: [
+    <span class="syn-string">"did:wba:example.com:user:alice TOK6 
+  ],
+  "</span>humanAuthorization<span class="syn-string">": [
+    "</span>did:wba:example.com:user:alice<span class="syn-comment">#key-1"</span>
+  ],
+  <span class="syn-string">"service"</span>: [
+    {
+      <span class="syn-string">"id"</span>: <span class="syn-string">"did:wba:example.com:user:alice TOK8 
+      "</span>type<span class="syn-string">": "</span>AgentDescription<span class="syn-string">",
+      "</span>serviceEndpoint<span class="syn-string">": "</span>https:<span class="syn-comment">//example.com/agents/alice/ad.json"</span>
+    }
+  ]
+}</code></pre><p>気づくべき主要な事項（Key things to notice）：</p><ul><li><strong>Key separation</strong> は強制される。署名キー（secp256k1）は暗号化キー（X25519）から分離される。</li><li><strong><code>humanAuthorization</code></strong>はANP固有である。これらのキーは使用前に明示的な人間の承認（生体認証、パスワード、HSM）を必要とする。送金などの高リスク操作はこの経路を通る。</li><li><strong><code>keyAgreement</code></strong>キーはHPKEのエンドツーエンド暗号化（RFC 9180）に使われる。</li><li><strong>service</strong> セクションは Agent Description 文書へのリンクです。</li></ul><h4 id="how-trust-works-in-anp">ANP で信頼が機能する方法</h4><p>ANPは <strong>web-of-trust</strong> やエンドースメント・グラフを使用しません。信頼は双方向で、相互作用ごとに検証されます：</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="9"><div class="mermaid mermaid-source" id="mermaid-9">sequenceDiagram
+    participant A as Agent A
+    participant Domain as Agent A's Domain
+    participant B as Agent B
+
+    A-&gt;&gt;B: HTTP request + DID + signature
+    B-&gt;&gt;Domain: Fetch DID document (HTTPS)
+    Domain--&gt;&gt;B: DID document + public key
+    B-&gt;&gt;B: Verify signature with public key
+    B--&gt;&gt;A: Issue access token
+    A-&gt;&gt;B: Subsequent requests use token
+    Note over A,B: Trust = TLS domain verification&lt;br/&gt;+ DID signature verification&lt;br/&gt;+ Principle of least trust</div></div></div></details><p>信頼は3つの源泉から得られます：</p><ol><li><strong>ドメインレベルの TLS</strong> は DID ドキュメントのホストを検証します</li><li><strong>DID cryptographic signatures</strong>はエージェントの身元を検証する</li><li><strong>Principle of least trust（最小信頼の原則）</strong> は最小限の権限のみを付与する</li></ol><p>ゴシップベースの信頼伝播や PageRank スコアリングはありません。各エージェントはその DID を通じて直接検証します。</p><h4 id="meta-protocol-negotiation">Metaプロトコル交渉</h4><p>これは ANP の最も新しい特徴だ。異なるエコシステムの 2 つのエージェントが出会っても、事前に合意したデータ形式は不要だ。彼らは自然言語で交渉する：</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+  "action": "protocolNegotiation",
+  "sequenceId": 0,
+  "candidateProtocols": "I can communicate using:\n1. JSON-RPC with hotel booking schema\n2. REST with OpenAPI 3.1 spec\n3. Natural language over HTTP",
+  "modificationSummary": "Initial proposal",
+  "status": "negotiating"
+}'>Copy</button><code>{
+  <span class="syn-string">"action"</span>: <span class="syn-string">"protocolNegotiation"</span>,
+  <span class="syn-string">"sequenceId"</span>: <span class="syn-number">0</span>,
+  <span class="syn-string">"candidateProtocols"</span>: <span class="syn-string">"I can communicate using:\n1. JSON-RPC with hotel booking schema\n2. REST with OpenAPI 3.1 spec\n3. Natural language over HTTP"</span>,
+  <span class="syn-string">"modificationSummary"</span>: <span class="syn-string">"Initial proposal"</span>,
+  <span class="syn-string">"status"</span>: <span class="syn-string">"negotiating"</span>
+}</code></pre><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="10"><div class="mermaid mermaid-source" id="mermaid-10">sequenceDiagram
+    participant A as Agent A
+    participant B as Agent B
+
+    A-&gt;&gt;B: protocolNegotiation (candidateProtocols)
+    B-&gt;&gt;A: protocolNegotiation (counter-proposal)
+    A-&gt;&gt;B: protocolNegotiation (accepted)
+    Note over A,B: Agents dynamically generate code&lt;br/&gt;to handle the agreed format.&lt;br/&gt;Max 10 rounds, then timeout.</div></div></div></details><p>エージェント同士が行き来します（最大10ラウンド）。フォーマットで合意するまで、その後、動的にコードを生成してそれを処理します。ステータス値：<code>negotiating</code>、<code>rejected</code>、<code>accepted</code>、<code>timeout</code>。</p><p>つまり、以前互いを見たことのない 2 つのエージェントでも、誰も共有スキーマを事前に定義しなくても、どう通信するかを把握できます。</p><h3 id="comparison-corrected">比較（修正済み）</h3><div class="table-wrap"><table><thead><tr><th></th><th>MCP</th><th>A2A</th><th>ACP</th><th>ANP</th></tr></thead><tbody><tr><td><strong>作成者</strong></td><td>Anthropic</td><td>Google / Linux Foundation</td><td>IBM / BeeAI</td><td>コミュニティ</td></tr><tr><td><strong>仕様フォーマット</strong></td><td>JSON-RPC</td><td>JSON-RPC / REST / gRPC</td><td>OpenAPI 3.1（REST）</td><td>JSON-RPC</td></tr><tr><td><strong>Primary use（主な用途）</strong></td><td>エージェントからツールへ</td><td>エージェントからエージェントへ</td><td>エージェントからエージェントへ</td><td>エージェントからエージェントへ</td></tr><tr><td><strong>ディスカバリー</strong></td><td>ツール一覧</td><td><code>/.well-known/agent-card.json</code></td><td><code>GET /agents</code>、<code>/.well-known/agent.yml</code></td><td><code>/.well-known/agent-descriptions</code>、DID サービスエンドポイント</td></tr><tr><td><strong>Identity</strong></td><td>暗黙的（ローカル）</td><td>セキュリティスキーム（Security schemes）（OAuth、mTLS）</td><td>サーバーレベル</td><td>W3C DID（<code>did:wba</code>）とE2EE</td></tr><tr><td><strong>監査トレイル</strong></td><td>N/A</td><td>基本（タスク履歴）</td><td>TrajectoryMetadata（ツール呼び出し、推論）</td><td>Not formally specified</td></tr><tr><td><strong>状態機械</strong></td><td>N/A</td><td>9 つのタスク状態</td><td>7 つの実行状態</td><td>N/A</td></tr><tr><td><strong>ストリーミング</strong></td><td>N/A</td><td>SSE</td><td>SSE</td><td>トランスポート非依存</td></tr><tr><td><strong>固有の特徴</strong></td><td>ツールスキーマ</td><td>エージェントカード + スキル</td><td>軌道の監査証跡</td><td>メタプロトコル交渉</td></tr><tr><td><strong>最適な用途</strong></td><td>ツールとデータ</td><td>動的コラボレーション</td><td>規制産業</td><td>クロス組織の信頼（Cross-org trust）</td></tr><tr><td><strong>Status</strong></td><td>Stable</td><td>Stable (v1.0)</td><td>A2Aへの統合</td><td>アクティブ開発</td></tr></tbody></table></div><h3 id="how-they-work-together">これらがどのように一緒に機能するか</h3><p>これらのプロトコルは相互に排他的ではありません。現実のエンタープライズシステムは複数を使用します。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="11"><div class="mermaid mermaid-source" id="mermaid-11">graph TB
+    subgraph org["Your Organization"]
+        RA[Research Agent] &lt;--&gt;|A2A| CA[Coding Agent]
+        RA --&gt;|MCP| SS[Search Server]
+        CA --&gt;|MCP| GS[GitHub Server]
+        AUDIT["All agent responses carry&lt;br/&gt;ACP TrajectoryMetadata"]
+    end
+
+    subgraph ext["External (DID verified via ANP)"]
+        EA[External Agent]
+        PA[Partner Agent]
+    end
+
+    RA &lt;--&gt;|ANP + A2A| EA
+    CA &lt;--&gt;|ANP + A2A| PA
+
+    style org fill:#f8fafc,stroke:#334155
+    style ext fill:#fef2f2,stroke:#991b1b
+    style AUDIT fill:#fef3c7,stroke:#d97706</div></div></div></details><ul><li><strong>MCP</strong>は各エージェントをツールに接続する</li><li><strong>A2A</strong>はエージェント間（社内および社外）の協調を扱います</li><li><strong>ACP</strong>は監査可能性のために trajectory metadata でレスポンスを包みます</li><li><strong>ANP</strong>は、自分が制御しないエージェントのアイデンティティ検証を提供します</li></ul><div class="lesson-figure" data-figure="swarm-message-bus"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">swarm-message-bus</span><span class="figure-note">静的ビルドではインタラクティブな図は省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-core-message-types">ステップ 1: コアメッセージ型（Core Message Types）</h3><p>すべてのマルチエージェントシステムはメッセージフォーマットから始まります。実際のプロトコルに対応した型を定義します：</p><pre><span class="code-lang">typescript</span><button class="code-copy" data-code='import crypto from "node:crypto";
+
+type MessageRole = "ROLE_USER" | "ROLE_AGENT";
+
+type MessagePart =
+  | { text: string }
+  | { data: unknown; mediaType: string }
+  | { url: string; filename: string; mediaType: string };
+
+type TrajectoryEntry = {
+  reasoning: string;
+  toolName?: string;
+  toolInput?: unknown;
+  toolOutput?: unknown;
+  timestamp: number;
+};
+
+type AgentMessage = {
+  id: string;
+  role: MessageRole;
+  parts: MessagePart[];
+  trajectory?: TrajectoryEntry[];
+  replyTo?: string;
+  timestamp: number;
+};
+
+function createMessage(
+  role: MessageRole,
+  parts: MessagePart[],
+  replyTo?: string
+): AgentMessage {
+  return {
+    id: crypto.randomUUID(),
+    role,
+    parts,
+    replyTo,
+    timestamp: Date.now(),
+  };
+}
+
+function textMessage(role: MessageRole, text: string): AgentMessage {
+  return createMessage(role, [{ text }]);
+}'>Copy</button><code><span class="syn-keyword">import</span> crypto <span class="syn-keyword">from</span> <span class="syn-string">"node:crypto"</span>;
+
+type MessageRole = <span class="syn-string">"ROLE_USER"</span> | <span class="syn-string">"ROLE_AGENT"</span>;
+
+type MessagePart =
+  | { text: string }
+  | { data: unknown; mediaType: string }
+  | { url: string; filename: string; mediaType: string };
+
+type TrajectoryEntry = {
+  reasoning: string;
+  toolName?: string;
+  toolInput?: unknown;
+  toolOutput?: unknown;
+  timestamp: number;
+};
+
+type AgentMessage = {
+  id: string;
+  role: MessageRole;
+  parts: MessagePart[];
+  trajectory?: TrajectoryEntry[];
+  replyTo?: string;
+  timestamp: number;
+};
+
+<span class="syn-keyword">function</span> createMessage(
+  role: MessageRole,
+  parts: MessagePart[],
+  replyTo?: string
+): AgentMessage {
+  <span class="syn-keyword">return</span> {
+    id: crypto.randomUUID(),
+    role,
+    parts,
+    replyTo,
+    timestamp: Date.now(),
+  };
+}
+
+<span class="syn-keyword">function</span> textMessage(role: MessageRole, text: string): AgentMessage {
+  <span class="syn-keyword">return</span> createMessage(role, [{ text }]);
+}</code></pre><p><code>MessagePart</code>は、A2AとACPの実際の仕様に同様に限定モード（マルチモーダル）である（テキスト、構造化データ、ファイル）。A2A 1.0と同様に、存在するフィールド（<code>text</code>、<code>data</code>、<code>url</code>）がそのパートの種類を述べ、<code>kind</code>タグはない。<code>TrajectoryEntry</code>は推論チェーンを捉え、ACPのTrajectoryMetadataに対応している。</p><h3 id="step-2-a2a-agent-card-and-registry">ステップ2：A2Aエージェントカードとレジストリ</h3><p>実際のA2A仕様に一致するエージェントディスカバリを構築する：</p><pre><span class="code-lang">typescript</span><button class="code-copy" data-code="type Skill = {
+  id: string;
+  name: string;
+  description: string;
+  tags: string[];
+  inputModes: string[];
+  outputModes: string[];
+};
+
+type AgentInterface = {
+  url: string;
+  protocolBinding: string;
+  protocolVersion: string;
+};
+
+type AgentCard = {
+  name: string;
+  description: string;
+  version: string;
+  supportedInterfaces: AgentInterface[];
+  capabilities: {
+    streaming: boolean;
+    pushNotifications: boolean;
+  };
+  defaultInputModes: string[];
+  defaultOutputModes: string[];
+  skills: Skill[];
+};
+
+class AgentRegistry {
+  private cards: Map&lt;string, AgentCard&gt; = new Map();
+
+  register(card: AgentCard) {
+    this.cards.set(card.name, card);
+  }
+
+  discoverBySkillTag(tag: string): AgentCard[] {
+    return [...this.cards.values()].filter((card) =&gt;
+      card.skills.some((skill) =&gt; skill.tags.includes(tag))
+    );
+  }
+
+  discoverByInputMode(mimeType: string): AgentCard[] {
+    return [...this.cards.values()].filter(
+      (card) =&gt;
+        card.defaultInputModes.includes(mimeType) ||
+        card.skills.some((skill) =&gt; skill.inputModes.includes(mimeType))
+    );
+  }
+
+  resolve(name: string): AgentCard | undefined {
+    return this.cards.get(name);
+  }
+
+  listAll(): AgentCard[] {
+    return [...this.cards.values()];
+  }
+}">Copy</button><code>type Skill = {
+  id: string;
+  name: string;
+  description: string;
+  tags: string[];
+  inputModes: string[];
+  outputModes: string[];
+};
+
+type AgentInterface = {
+  url: string;
+  protocolBinding: string;
+  protocolVersion: string;
+};
+
+type AgentCard = {
+  name: string;
+  description: string;
+  version: string;
+  supportedInterfaces: AgentInterface[];
+  capabilities: {
+    streaming: boolean;
+    pushNotifications: boolean;
+  };
+  defaultInputModes: string[];
+  defaultOutputModes: string[];
+  skills: Skill[];
+};
+
+<span class="syn-keyword">class</span> AgentRegistry {
+  private cards: Map&lt;string, AgentCard&gt; = <span class="syn-keyword">new</span> Map();
+
+  register(card: AgentCard) {
+    <span class="syn-keyword">this</span>.cards.set(card.name, card);
+  }
+
+  discoverBySkillTag(tag: string): AgentCard[] {
+    <span class="syn-keyword">return</span> [...<span class="syn-keyword">this</span>.cards.values()].filter((card) =&gt;
+      card.skills.some((skill) =&gt; skill.tags.includes(tag))
+    );
+  }
+
+  discoverByInputMode(mimeType: string): AgentCard[] {
+    <span class="syn-keyword">return</span> [...<span class="syn-keyword">this</span>.cards.values()].filter(
+      (card) =&gt;
+        card.defaultInputModes.includes(mimeType) ||
+        card.skills.some((skill) =&gt; skill.inputModes.includes(mimeType))
+    );
+  }
+
+  resolve(name: string): AgentCard | <span class="syn-keyword">undefined</span> {
+    <span class="syn-keyword">return</span> <span class="syn-keyword">this</span>.cards.get(name);
+  }
+
+  listAll(): AgentCard[] {
+    <span class="syn-keyword">return</span> [...<span class="syn-keyword">this</span>.cards.values()];
+  }
+}</code></pre><p>これは単純な名前から能力へのマップよりもはるかに豊かです。実際のA2A仕様がサポートするのと同様に、スキルタグ、入力MIMEタイプ、または名前でエージェントを発見できます。</p><h3 id="step-3-a2a-task-lifecycle">ステップ3：A2Aタスクのライフサイクル</h3><p>完全なタスク状態機械を構築する:</p><pre><span class="code-lang">typescript</span><button class="code-copy" data-code='type TaskState =
+  | "TASK_STATE_SUBMITTED"
+  | "TASK_STATE_WORKING"
+  | "TASK_STATE_INPUT_REQUIRED"
+  | "TASK_STATE_AUTH_REQUIRED"
+  | "TASK_STATE_COMPLETED"
+  | "TASK_STATE_FAILED"
+  | "TASK_STATE_CANCELED"
+  | "TASK_STATE_REJECTED";
+
+const TERMINAL_STATES: TaskState[] = [
+  "TASK_STATE_COMPLETED",
+  "TASK_STATE_FAILED",
+  "TASK_STATE_CANCELED",
+  "TASK_STATE_REJECTED",
+];
+
+type TaskStatus = {
+  state: TaskState;
+  message?: AgentMessage;
+  timestamp: number;
+};
+
+type Artifact = {
+  id: string;
+  name: string;
+  parts: MessagePart[];
+};
+
+type Task = {
+  id: string;
+  contextId: string;
+  status: TaskStatus;
+  artifacts: Artifact[];
+  history: AgentMessage[];
+};
+
+type TaskEvent =
+  | { statusUpdate: { taskId: string; status: TaskStatus } }
+  | {
+      artifactUpdate: {
+        taskId: string;
+        artifact: Artifact;
+        append: boolean;
+        lastChunk: boolean;
+      };
+    };
+
+type TaskHandler = (
+  task: Task,
+  message: AgentMessage
+) =&gt; AsyncGenerator&lt;TaskEvent&gt;;
+
+class TaskManager {
+  private tasks: Map&lt;string, Task&gt; = new Map();
+  private handlers: Map&lt;string, TaskHandler&gt; = new Map();
+  private listeners: Map&lt;string, ((event: TaskEvent) =&gt; void)[]&gt; = new Map();
+
+  registerHandler(agentName: string, handler: TaskHandler) {
+    this.handlers.set(agentName, handler);
+  }
+
+  subscribe(taskId: string, listener: (event: TaskEvent) =&gt; void) {
+    const existing = this.listeners.get(taskId) ?? [];
+    existing.push(listener);
+    this.listeners.set(taskId, existing);
+  }
+
+  async sendMessage(
+    agentName: string,
+    message: AgentMessage,
+    contextId?: string
+  ): Promise&lt;Task&gt; {
+    const handler = this.handlers.get(agentName);
+    if (!handler) {
+      const task = this.createTask(contextId);
+      task.status = {
+        state: "TASK_STATE_REJECTED",
+        timestamp: Date.now(),
+        message: textMessage("ROLE_AGENT", `No handler for ${agentName}`),
+      };
+      return task;
+    }
+
+    const task = this.createTask(contextId);
+    task.history.push(message);
+    task.status = { state: "TASK_STATE_SUBMITTED", timestamp: Date.now() };
+
+    this.processTask(task, handler, message).catch((err) =&gt; {
+      task.status = {
+        state: "TASK_STATE_FAILED",
+        timestamp: Date.now(),
+        message: textMessage("ROLE_AGENT", String(err)),
+      };
+    });
+    return task;
+  }
+
+  getTask(taskId: string): Task | undefined {
+    return this.tasks.get(taskId);
+  }
+
+  cancelTask(taskId: string): boolean {
+    const task = this.tasks.get(taskId);
+    if (!task || TERMINAL_STATES.includes(task.status.state)) return false;
+    task.status = { state: "TASK_STATE_CANCELED", timestamp: Date.now() };
+    this.emit(taskId, {
+      statusUpdate: { taskId, status: task.status },
+    });
+    return true;
+  }
+
+  private createTask(contextId?: string): Task {
+    const task: Task = {
+      id: crypto.randomUUID(),
+      contextId: contextId ?? crypto.randomUUID(),
+      status: { state: "TASK_STATE_SUBMITTED", timestamp: Date.now() },
+      artifacts: [],
+      history: [],
+    };
+    this.tasks.set(task.id, task);
+    return task;
+  }
+
+  private async processTask(
+    task: Task,
+    handler: TaskHandler,
+    message: AgentMessage
+  ) {
+    task.status = { state: "TASK_STATE_WORKING", timestamp: Date.now() };
+    this.emit(task.id, {
+      statusUpdate: { taskId: task.id, status: task.status },
+    });
+
+    try {
+      for await (const event of handler(task, message)) {
+        if (TERMINAL_STATES.includes(task.status.state)) break;
+
+        if ("statusUpdate" in event) {
+          task.status = event.statusUpdate.status;
+        }
+        if ("artifactUpdate" in event) {
+          const update = event.artifactUpdate;
+          const existing = task.artifacts.find(
+            (a) =&gt; a.id === update.artifact.id
+          );
+          if (existing &amp;&amp; update.append) {
+            existing.parts.push(...update.artifact.parts);
+          } else {
+            task.artifacts.push(update.artifact);
+          }
+        }
+        this.emit(task.id, event);
+      }
+    } catch (err) {
+      task.status = {
+        state: "TASK_STATE_FAILED",
+        timestamp: Date.now(),
+        message: textMessage("ROLE_AGENT", String(err)),
+      };
+      this.emit(task.id, {
+        statusUpdate: { taskId: task.id, status: task.status },
+      });
+    }
+  }
+
+  private emit(taskId: string, event: TaskEvent) {
+    for (const listener of this.listeners.get(taskId) ?? []) {
+      listener(event);
+    }
+  }
+}'>Copy</button><code>type TaskState =
+  | <span class="syn-string">"TASK_STATE_SUBMITTED"</span>
+  | <span class="syn-string">"TASK_STATE_WORKING"</span>
+  | <span class="syn-string">"TASK_STATE_INPUT_REQUIRED"</span>
+  | <span class="syn-string">"TASK_STATE_AUTH_REQUIRED"</span>
+  | <span class="syn-string">"TASK_STATE_COMPLETED"</span>
+  | <span class="syn-string">"TASK_STATE_FAILED"</span>
+  | <span class="syn-string">"TASK_STATE_CANCELED"</span>
+  | <span class="syn-string">"TASK_STATE_REJECTED"</span>;
+
+<span class="syn-keyword">const</span> TERMINAL_STATES: TaskState[] = [
+  <span class="syn-string">"TASK_STATE_COMPLETED"</span>,
+  <span class="syn-string">"TASK_STATE_FAILED"</span>,
+  <span class="syn-string">"TASK_STATE_CANCELED"</span>,
+  <span class="syn-string">"TASK_STATE_REJECTED"</span>,
+];
+
+type TaskStatus = {
+  state: TaskState;
+  message?: AgentMessage;
+  timestamp: number;
+};
+
+type Artifact = {
+  id: string;
+  name: string;
+  parts: MessagePart[];
+};
+
+type Task = {
+  id: string;
+  contextId: string;
+  status: TaskStatus;
+  artifacts: Artifact[];
+  history: AgentMessage[];
+};
+
+type TaskEvent =
+  | { statusUpdate: { taskId: string; status: TaskStatus } }
+  | {
+      artifactUpdate: {
+        taskId: string;
+        artifact: Artifact;
+        append: boolean;
+        lastChunk: boolean;
+      };
+    };
+
+type TaskHandler = (
+  task: Task,
+  message: AgentMessage
+) =&gt; AsyncGenerator&lt;TaskEvent&gt;;
+
+<span class="syn-keyword">class</span> TaskManager {
+  private tasks: Map&lt;string, Task&gt; = <span class="syn-keyword">new</span> Map();
+  private handlers: Map&lt;string, TaskHandler&gt; = <span class="syn-keyword">new</span> Map();
+  private listeners: Map&lt;string, ((event: TaskEvent) =&gt; void)[]&gt; = <span class="syn-keyword">new</span> Map();
+
+  registerHandler(agentName: string, handler: TaskHandler) {
+    <span class="syn-keyword">this</span>.handlers.set(agentName, handler);
+  }
+
+  subscribe(taskId: string, listener: (event: TaskEvent) =&gt; void) {
+    <span class="syn-keyword">const</span> existing = <span class="syn-keyword">this</span>.listeners.get(taskId) ?? [];
+    existing.push(listener);
+    <span class="syn-keyword">this</span>.listeners.set(taskId, existing);
+  }
+
+  <span class="syn-keyword">async</span> sendMessage(
+    agentName: string,
+    message: AgentMessage,
+    contextId?: string
+  ): Promise&lt;Task&gt; {
+    <span class="syn-keyword">const</span> handler = <span class="syn-keyword">this</span>.handlers.get(agentName);
+    <span class="syn-keyword">if</span> (!handler) {
+      <span class="syn-keyword">const</span> task = <span class="syn-keyword">this</span>.createTask(contextId);
+      task.status = {
+        state: <span class="syn-string">"TASK_STATE_REJECTED"</span>,
+        timestamp: Date.now(),
+        message: textMessage(<span class="syn-string">"ROLE_AGENT"</span>, `No handler <span class="syn-keyword">for</span> ${agentName}`),
+      };
+      <span class="syn-keyword">return</span> task;
+    }
+
+    <span class="syn-keyword">const</span> task = <span class="syn-keyword">this</span>.createTask(contextId);
+    task.history.push(message);
+    task.status = { state: <span class="syn-string">"TASK_STATE_SUBMITTED"</span>, timestamp: Date.now() };
+
+    <span class="syn-keyword">this</span>.processTask(task, handler, message).<span class="syn-keyword">catch</span>((err) =&gt; {
+      task.status = {
+        state: <span class="syn-string">"TASK_STATE_FAILED"</span>,
+        timestamp: Date.now(),
+        message: textMessage(<span class="syn-string">"ROLE_AGENT"</span>, String(err)),
+      };
+    });
+    <span class="syn-keyword">return</span> task;
+  }
+
+  getTask(taskId: string): Task | <span class="syn-keyword">undefined</span> {
+    <span class="syn-keyword">return</span> <span class="syn-keyword">this</span>.tasks.get(taskId);
+  }
+
+  cancelTask(taskId: string): boolean {
+    <span class="syn-keyword">const</span> task = <span class="syn-keyword">this</span>.tasks.get(taskId);
+    <span class="syn-keyword">if</span> (!task || TERMINAL_STATES.includes(task.status.state)) <span class="syn-keyword">return</span> <span class="syn-keyword">false</span>;
+    task.status = { state: <span class="syn-string">"TASK_STATE_CANCELED"</span>, timestamp: Date.now() };
+    <span class="syn-keyword">this</span>.emit(taskId, {
+      statusUpdate: { taskId, status: task.status },
+    });
+    <span class="syn-keyword">return</span> <span class="syn-keyword">true</span>;
+  }
+
+  private createTask(contextId?: string): Task {
+    <span class="syn-keyword">const</span> task: Task = {
+      id: crypto.randomUUID(),
+      contextId: contextId ?? crypto.randomUUID(),
+      status: { state: <span class="syn-string">"TASK_STATE_SUBMITTED"</span>, timestamp: Date.now() },
+      artifacts: [],
+      history: [],
+    };
+    <span class="syn-keyword">this</span>.tasks.set(task.id, task);
+    <span class="syn-keyword">return</span> task;
+  }
+
+  private <span class="syn-keyword">async</span> processTask(
+    task: Task,
+    handler: TaskHandler,
+    message: AgentMessage
+  ) {
+    task.status = { state: <span class="syn-string">"TASK_STATE_WORKING"</span>, timestamp: Date.now() };
+    <span class="syn-keyword">this</span>.emit(task.id, {
+      statusUpdate: { taskId: task.id, status: task.status },
+    });
+
+    <span class="syn-keyword">try</span> {
+      <span class="syn-keyword">for</span> <span class="syn-keyword">await</span> (<span class="syn-keyword">const</span> event of handler(task, message)) {
+        <span class="syn-keyword">if</span> (TERMINAL_STATES.includes(task.status.state)) break;
+
+        <span class="syn-keyword">if</span> (<span class="syn-string">"statusUpdate"</span> in event) {
+          task.status = event.statusUpdate.status;
+        }
+        <span class="syn-keyword">if</span> (<span class="syn-string">"artifactUpdate"</span> in event) {
+          <span class="syn-keyword">const</span> update = event.artifactUpdate;
+          <span class="syn-keyword">const</span> existing = task.artifacts.find(
+            (a) =&gt; a.id === update.artifact.id
+          );
+          <span class="syn-keyword">if</span> (existing &amp;&amp; update.append) {
+            existing.parts.push(...update.artifact.parts);
+          } <span class="syn-keyword">else</span> {
+            task.artifacts.push(update.artifact);
+          }
+        }
+        <span class="syn-keyword">this</span>.emit(task.id, event);
+      }
+    } <span class="syn-keyword">catch</span> (err) {
+      task.status = {
+        state: <span class="syn-string">"TASK_STATE_FAILED"</span>,
+        timestamp: Date.now(),
+        message: textMessage(<span class="syn-string">"ROLE_AGENT"</span>, String(err)),
+      };
+      <span class="syn-keyword">this</span>.emit(task.id, {
+        statusUpdate: { taskId: task.id, status: task.status },
+      });
+    }
+  }
+
+  private emit(taskId: string, event: TaskEvent) {
+    <span class="syn-keyword">for</span> (<span class="syn-keyword">const</span> listener of <span class="syn-keyword">this</span>.listeners.get(taskId) ?? []) {
+      listener(event);
+    }
+  }
+}</code></pre><p>これは実際の A2A のタスクライフサイクルを実装する：<code>TASK_STATE_SUBMITTED</code>、<code>TASK_STATE_WORKING</code>、<code>TASK_STATE_INPUT_REQUIRED</code>、次に終端状態。ハンドラーは非同期ジェネレーターで、<code>statusUpdate</code> と <code>artifactUpdate</code> イベントを yield し、SSE ストリームが運ぶのと同じラッパーだ。</p><h3 id="step-4-acp-style-audit-trail">ステップ 4: ACP スタイルの監査トレイル</h3><p>トラジェクトリ追跡付きで通信をラップする：</p><pre><span class="code-lang">typescript</span><button class="code-copy" data-code='type AuditEntry = {
+  runId: string;
+  agentName: string;
+  input: AgentMessage[];
+  output: AgentMessage[];
+  trajectory: TrajectoryEntry[];
+  status: "created" | "in-progress" | "completed" | "failed" | "awaiting";
+  startedAt: number;
+  completedAt?: number;
+  sessionId?: string;
+};
+
+class AuditableRunner {
+  private log: AuditEntry[] = [];
+  private handlers: Map&lt;
+    string,
+    (input: AgentMessage[]) =&gt; Promise&lt;{
+      output: AgentMessage[];
+      trajectory: TrajectoryEntry[];
+    }&gt;
+  &gt; = new Map();
+
+  registerAgent(
+    name: string,
+    handler: (input: AgentMessage[]) =&gt; Promise&lt;{
+      output: AgentMessage[];
+      trajectory: TrajectoryEntry[];
+    }&gt;
+  ) {
+    this.handlers.set(name, handler);
+  }
+
+  async run(
+    agentName: string,
+    input: AgentMessage[],
+    sessionId?: string
+  ): Promise&lt;AuditEntry&gt; {
+    const entry: AuditEntry = {
+      runId: crypto.randomUUID(),
+      agentName,
+      input: structuredClone(input),
+      output: [],
+      trajectory: [],
+      status: "created",
+      startedAt: Date.now(),
+      sessionId,
+    };
+    this.log.push(entry);
+
+    const handler = this.handlers.get(agentName);
+    if (!handler) {
+      entry.status = "failed";
+      return entry;
+    }
+
+    entry.status = "in-progress";
+    try {
+      const result = await handler(input);
+      entry.output = structuredClone(result.output);
+      entry.trajectory = structuredClone(result.trajectory);
+      entry.status = "completed";
+      entry.completedAt = Date.now();
+    } catch (err) {
+      entry.status = "failed";
+      entry.trajectory.push({
+        reasoning: `Error: ${String(err)}`,
+        timestamp: Date.now(),
+      });
+      entry.completedAt = Date.now();
+    }
+    return entry;
+  }
+
+  getFullAuditLog(): AuditEntry[] {
+    return structuredClone(this.log);
+  }
+
+  getAuditLogForAgent(agentName: string): AuditEntry[] {
+    return structuredClone(
+      this.log.filter((e) =&gt; e.agentName === agentName)
+    );
+  }
+
+  getAuditLogForSession(sessionId: string): AuditEntry[] {
+    return structuredClone(
+      this.log.filter((e) =&gt; e.sessionId === sessionId)
+    );
+  }
+
+  getTrajectoryForRun(runId: string): TrajectoryEntry[] {
+    const entry = this.log.find((e) =&gt; e.runId === runId);
+    return entry ? structuredClone(entry.trajectory) : [];
+  }
+}'>Copy</button><code>type AuditEntry = {
+  runId: string;
+  agentName: string;
+  input: AgentMessage[];
+  output: AgentMessage[];
+  trajectory: TrajectoryEntry[];
+  status: <span class="syn-string">"created"</span> | <span class="syn-string">"in-progress"</span> | <span class="syn-string">"completed"</span> | <span class="syn-string">"failed"</span> | <span class="syn-string">"awaiting"</span>;
+  startedAt: number;
+  completedAt?: number;
+  sessionId?: string;
+};
+
+<span class="syn-keyword">class</span> AuditableRunner {
+  private log: AuditEntry[] = [];
+  private handlers: Map&lt;
+    string,
+    (input: AgentMessage[]) =&gt; Promise&lt;{
+      output: AgentMessage[];
+      trajectory: TrajectoryEntry[];
+    }&gt;
+  &gt; = <span class="syn-keyword">new</span> Map();
+
+  registerAgent(
+    name: string,
+    handler: (input: AgentMessage[]) =&gt; Promise&lt;{
+      output: AgentMessage[];
+      trajectory: TrajectoryEntry[];
+    }&gt;
+  ) {
+    <span class="syn-keyword">this</span>.handlers.set(name, handler);
+  }
+
+  <span class="syn-keyword">async</span> run(
+    agentName: string,
+    input: AgentMessage[],
+    sessionId?: string
+  ): Promise&lt;AuditEntry&gt; {
+    <span class="syn-keyword">const</span> entry: AuditEntry = {
+      runId: crypto.randomUUID(),
+      agentName,
+      input: structuredClone(input),
+      output: [],
+      trajectory: [],
+      status: <span class="syn-string">"created"</span>,
+      startedAt: Date.now(),
+      sessionId,
+    };
+    <span class="syn-keyword">this</span>.log.push(entry);
+
+    <span class="syn-keyword">const</span> handler = <span class="syn-keyword">this</span>.handlers.get(agentName);
+    <span class="syn-keyword">if</span> (!handler) {
+      entry.status = <span class="syn-string">"failed"</span>;
+      <span class="syn-keyword">return</span> entry;
+    }
+
+    entry.status = <span class="syn-string">"in-progress"</span>;
+    <span class="syn-keyword">try</span> {
+      <span class="syn-keyword">const</span> result = <span class="syn-keyword">await</span> handler(input);
+      entry.output = structuredClone(result.output);
+      entry.trajectory = structuredClone(result.trajectory);
+      entry.status = <span class="syn-string">"completed"</span>;
+      entry.completedAt = Date.now();
+    } <span class="syn-keyword">catch</span> (err) {
+      entry.status = <span class="syn-string">"failed"</span>;
+      entry.trajectory.push({
+        reasoning: `Error: ${String(err)}`,
+        timestamp: Date.now(),
+      });
+      entry.completedAt = Date.now();
+    }
+    <span class="syn-keyword">return</span> entry;
+  }
+
+  getFullAuditLog(): AuditEntry[] {
+    <span class="syn-keyword">return</span> structuredClone(<span class="syn-keyword">this</span>.log);
+  }
+
+  getAuditLogForAgent(agentName: string): AuditEntry[] {
+    <span class="syn-keyword">return</span> structuredClone(
+      <span class="syn-keyword">this</span>.log.filter((e) =&gt; e.agentName === agentName)
+    );
+  }
+
+  getAuditLogForSession(sessionId: string): AuditEntry[] {
+    <span class="syn-keyword">return</span> structuredClone(
+      <span class="syn-keyword">this</span>.log.filter((e) =&gt; e.sessionId === sessionId)
+    );
+  }
+
+  getTrajectoryForRun(runId: string): TrajectoryEntry[] {
+    <span class="syn-keyword">const</span> entry = <span class="syn-keyword">this</span>.log.find((e) =&gt; e.runId === runId);
+    <span class="syn-keyword">return</span> entry ? structuredClone(entry.trajectory) : [];
+  }
+}</code></pre><p>すべてのエージェント実行は完全な監査エントリを生成します。何が入力され、何が出力され、その間のツール呼び出しと推論ステップの完全な軌跡です。エージェント、セッション、または個々の実行でクエリできます。</p><h3 id="step-5-anp-style-identity-verification">ステップ5：ANPスタイルの身元検証</h3><p>DIDベースの身元と検証を構築する：</p><pre><span class="code-lang">typescript</span><button class="code-copy" data-code='type VerificationMethod = {
+  id: string;
+  type: string;
+  controller: string;
+  publicKeyDer: string;
+};
+
+type DIDDocument = {
+  id: string;
+  verificationMethod: VerificationMethod[];
+  authentication: string[];
+  keyAgreement: string[];
+  humanAuthorization: string[];
+  service: { id: string; type: string; serviceEndpoint: string }[];
+};
+
+type AgentIdentity = {
+  did: string;
+  document: DIDDocument;
+  privateKey: crypto.KeyObject;
+  publicKey: crypto.KeyObject;
+};
+
+class IdentityRegistry {
+  private documents: Map&lt;string, DIDDocument&gt; = new Map();
+
+  publish(doc: DIDDocument) {
+    this.documents.set(doc.id, doc);
+  }
+
+  resolve(did: string): DIDDocument | undefined {
+    return this.documents.get(did);
+  }
+
+  verify(did: string, signature: string, payload: string): boolean {
+    const doc = this.documents.get(did);
+    if (!doc) return false;
+
+    const authKeyIds = doc.authentication;
+    const authKeys = doc.verificationMethod.filter((vm) =&gt;
+      authKeyIds.includes(vm.id)
+    );
+
+    for (const key of authKeys) {
+      const publicKey = crypto.createPublicKey({
+        key: Buffer.from(key.publicKeyDer, "base64"),
+        format: "der",
+        type: "spki",
+      });
+      const isValid = crypto.verify(
+        null,
+        Buffer.from(payload),
+        publicKey,
+        Buffer.from(signature, "hex")
+      );
+      if (isValid) return true;
+    }
+    return false;
+  }
+
+  requiresHumanAuth(did: string, operationKeyId: string): boolean {
+    const doc = this.documents.get(did);
+    if (!doc) return false;
+    return doc.humanAuthorization.includes(operationKeyId);
+  }
+}
+
+function createIdentity(domain: string, agentName: string): AgentIdentity {
+  const did = `did:wba:${domain}:agent:${agentName}`;
+  const { publicKey, privateKey } = crypto.generateKeyPairSync("ed25519");
+
+  const publicKeyDer = publicKey
+    .export({ format: "der", type: "spki" })
+    .toString("base64");
+
+  const keyId = `${did}#key-1`;
+  const encKeyId = `${did}#key-x25519-1`;
+
+  const document: DIDDocument = {
+    id: did,
+    verificationMethod: [
+      {
+        id: keyId,
+        type: "Ed25519VerificationKey2020",
+        controller: did,
+        publicKeyDer,
+      },
+      {
+        id: encKeyId,
+        type: "X25519KeyAgreementKey2019",
+        controller: did,
+        publicKeyDer,
+      },
+    ],
+    authentication: [keyId],
+    keyAgreement: [encKeyId],
+    humanAuthorization: [],
+    service: [
+      {
+        id: `${did}#agent-description`,
+        type: "AgentDescription",
+        serviceEndpoint: `https://${domain}/agents/${agentName}/ad.json`,
+      },
+    ],
+  };
+
+  return { did, document, privateKey, publicKey };
+}
+
+function signPayload(identity: AgentIdentity, payload: string): string {
+  return crypto
+    .sign(null, Buffer.from(payload), identity.privateKey)
+    .toString("hex");
+}'>Copy</button><code>type VerificationMethod = {
+  id: string;
+  type: string;
+  controller: string;
+  publicKeyDer: string;
+};
+
+type DIDDocument = {
+  id: string;
+  verificationMethod: VerificationMethod[];
+  authentication: string[];
+  keyAgreement: string[];
+  humanAuthorization: string[];
+  service: { id: string; type: string; serviceEndpoint: string }[];
+};
+
+type AgentIdentity = {
+  did: string;
+  document: DIDDocument;
+  privateKey: crypto.KeyObject;
+  publicKey: crypto.KeyObject;
+};
+
+<span class="syn-keyword">class</span> IdentityRegistry {
+  private documents: Map&lt;string, DIDDocument&gt; = <span class="syn-keyword">new</span> Map();
+
+  publish(doc: DIDDocument) {
+    <span class="syn-keyword">this</span>.documents.set(doc.id, doc);
+  }
+
+  resolve(did: string): DIDDocument | <span class="syn-keyword">undefined</span> {
+    <span class="syn-keyword">return</span> <span class="syn-keyword">this</span>.documents.get(did);
+  }
+
+  verify(did: string, signature: string, payload: string): boolean {
+    <span class="syn-keyword">const</span> doc = <span class="syn-keyword">this</span>.documents.get(did);
+    <span class="syn-keyword">if</span> (!doc) <span class="syn-keyword">return</span> <span class="syn-keyword">false</span>;
+
+    <span class="syn-keyword">const</span> authKeyIds = doc.authentication;
+    <span class="syn-keyword">const</span> authKeys = doc.verificationMethod.filter((vm) =&gt;
+      authKeyIds.includes(vm.id)
+    );
+
+    <span class="syn-keyword">for</span> (<span class="syn-keyword">const</span> key of authKeys) {
+      <span class="syn-keyword">const</span> publicKey = crypto.createPublicKey({
+        key: Buffer.<span class="syn-keyword">from</span>(key.publicKeyDer, <span class="syn-string">"base64"</span>),
+        format: <span class="syn-string">"der"</span>,
+        type: <span class="syn-string">"spki"</span>,
+      });
+      <span class="syn-keyword">const</span> isValid = crypto.verify(
+        <span class="syn-keyword">null</span>,
+        Buffer.<span class="syn-keyword">from</span>(payload),
+        publicKey,
+        Buffer.<span class="syn-keyword">from</span>(signature, <span class="syn-string">"hex"</span>)
+      );
+      <span class="syn-keyword">if</span> (isValid) <span class="syn-keyword">return</span> <span class="syn-keyword">true</span>;
+    }
+    <span class="syn-keyword">return</span> <span class="syn-keyword">false</span>;
+  }
+
+  requiresHumanAuth(did: string, operationKeyId: string): boolean {
+    <span class="syn-keyword">const</span> doc = <span class="syn-keyword">this</span>.documents.get(did);
+    <span class="syn-keyword">if</span> (!doc) <span class="syn-keyword">return</span> <span class="syn-keyword">false</span>;
+    <span class="syn-keyword">return</span> doc.humanAuthorization.includes(operationKeyId);
+  }
+}
+
+<span class="syn-keyword">function</span> createIdentity(domain: string, agentName: string): AgentIdentity {
+  <span class="syn-keyword">const</span> did = `did:wba:${domain}:agent:${agentName}`;
+  <span class="syn-keyword">const</span> { publicKey, privateKey } = crypto.generateKeyPairSync(<span class="syn-string">"ed25519"</span>);
+
+  <span class="syn-keyword">const</span> publicKeyDer = publicKey
+    .<span class="syn-keyword">export</span>({ format: <span class="syn-string">"der"</span>, type: <span class="syn-string">"spki"</span> })
+    .toString(<span class="syn-string">"base64"</span>);
+
+  <span class="syn-keyword">const</span> keyId = `${did}#key-<span class="syn-number">1</span>`;
+  <span class="syn-keyword">const</span> encKeyId = `${did}#key-x25519-<span class="syn-number">1</span>`;
+
+  <span class="syn-keyword">const</span> document: DIDDocument = {
+    id: did,
+    verificationMethod: [
+      {
+        id: keyId,
+        type: <span class="syn-string">"Ed25519VerificationKey2020"</span>,
+        controller: did,
+        publicKeyDer,
+      },
+      {
+        id: encKeyId,
+        type: <span class="syn-string">"X25519KeyAgreementKey2019"</span>,
+        controller: did,
+        publicKeyDer,
+      },
+    ],
+    authentication: [keyId],
+    keyAgreement: [encKeyId],
+    humanAuthorization: [],
+    service: [
+      {
+        id: `${did}#agent-description`,
+        type: <span class="syn-string">"AgentDescription"</span>,
+        serviceEndpoint: `https:<span class="syn-comment">//${domain}/agents/${agentName}/ad.json`,</span>
+      },
+    ],
+  };
+
+  <span class="syn-keyword">return</span> { did, document, privateKey, publicKey };
+}
+
+<span class="syn-keyword">function</span> signPayload(identity: AgentIdentity, payload: string): string {
+  <span class="syn-keyword">return</span> crypto
+    .sign(<span class="syn-keyword">null</span>, Buffer.<span class="syn-keyword">from</span>(payload), identity.privateKey)
+    .toString(<span class="syn-string">"hex"</span>);
+}</code></pre><p>これは実際の ANP の ID モデルを反映しています。エージェントは、認証、鍵合意、人間による承認キーをそれぞれ持つ DID ドキュメントを持ちます。<code>IdentityRegistry</code> は DID 解決をシミュレートします（本番ではエージェントのドメインへの HTTP 取得になります）。</p><h3 id="step-6-protocol-gateway">ステップ6：プロトコルゲートウェイ</h3><p>4つのプロトコルをすべて統合システムに接続します：</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="12"><div class="mermaid mermaid-source" id="mermaid-12">graph LR
+    REQ[Incoming Request] --&gt; ANP_V{ANP: Verify DID}
+    ANP_V --&gt;|Valid| A2A_D{A2A: Discover Agent}
+    ANP_V --&gt;|Invalid| REJECT[Reject]
+    A2A_D --&gt;|Found| ACP_A[ACP: Audit Run]
+    A2A_D --&gt;|Not Found| REJECT
+    ACP_A --&gt; A2A_T[A2A: Create Task]
+    A2A_T --&gt; RESULT[Task + Audit Entry]
+
+    style ANP_V fill:#d1fae5,stroke:#059669
+    style A2A_D fill:#dbeafe,stroke:#2563eb
+    style ACP_A fill:#fef3c7,stroke:#d97706
+    style A2A_T fill:#dbeafe,stroke:#2563eb</div></div></div></details><pre><span class="code-lang">typescript</span><button class="code-copy" data-code='class ProtocolGateway {
+  private registry: AgentRegistry;
+  private taskManager: TaskManager;
+  private auditRunner: AuditableRunner;
+  private identityRegistry: IdentityRegistry;
+
+  constructor(
+    registry: AgentRegistry,
+    taskManager: TaskManager,
+    auditRunner: AuditableRunner,
+    identityRegistry: IdentityRegistry
+  ) {
+    this.registry = registry;
+    this.taskManager = taskManager;
+    this.auditRunner = auditRunner;
+    this.identityRegistry = identityRegistry;
+  }
+
+  async delegateTask(
+    fromDid: string,
+    signature: string,
+    targetAgent: string,
+    message: AgentMessage,
+    sessionId?: string
+  ): Promise&lt;{ task: Task; audit: AuditEntry } | { error: string }&gt; {
+    if (!this.identityRegistry.verify(fromDid, signature, message.id)) {
+      return { error: "Identity verification failed" };
+    }
+
+    const card = this.registry.resolve(targetAgent);
+    if (!card) {
+      return { error: `Agent ${targetAgent} not found in registry` };
+    }
+
+    const audit = await this.auditRunner.run(
+      targetAgent,
+      [message],
+      sessionId
+    );
+    const task = await this.taskManager.sendMessage(targetAgent, message);
+
+    return { task, audit };
+  }
+
+  discoverAndDelegate(
+    fromDid: string,
+    signature: string,
+    skillTag: string,
+    message: AgentMessage
+  ): Promise&lt;{ task: Task; audit: AuditEntry } | { error: string }&gt; {
+    const candidates = this.registry.discoverBySkillTag(skillTag);
+    if (candidates.length === 0) {
+      return Promise.resolve({
+        error: `No agents found with skill tag: ${skillTag}`,
+      });
+    }
+    return this.delegateTask(
+      fromDid,
+      signature,
+      candidates[0].name,
+      message
+    );
+  }
+}'>Copy</button><code><span class="syn-keyword">class</span> ProtocolGateway {
+  private registry: AgentRegistry;
+  private taskManager: TaskManager;
+  private auditRunner: AuditableRunner;
+  private identityRegistry: IdentityRegistry;
+
+  constructor(
+    registry: AgentRegistry,
+    taskManager: TaskManager,
+    auditRunner: AuditableRunner,
+    identityRegistry: IdentityRegistry
+  ) {
+    <span class="syn-keyword">this</span>.registry = registry;
+    <span class="syn-keyword">this</span>.taskManager = taskManager;
+    <span class="syn-keyword">this</span>.auditRunner = auditRunner;
+    <span class="syn-keyword">this</span>.identityRegistry = identityRegistry;
+  }
+
+  <span class="syn-keyword">async</span> delegateTask(
+    fromDid: string,
+    signature: string,
+    targetAgent: string,
+    message: AgentMessage,
+    sessionId?: string
+  ): Promise&lt;{ task: Task; audit: AuditEntry } | { error: string }&gt; {
+    <span class="syn-keyword">if</span> (!<span class="syn-keyword">this</span>.identityRegistry.verify(fromDid, signature, message.id)) {
+      <span class="syn-keyword">return</span> { error: <span class="syn-string">"Identity verification failed"</span> };
+    }
+
+    <span class="syn-keyword">const</span> card = <span class="syn-keyword">this</span>.registry.resolve(targetAgent);
+    <span class="syn-keyword">if</span> (!card) {
+      <span class="syn-keyword">return</span> { error: `Agent ${targetAgent} not found in registry` };
+    }
+
+    <span class="syn-keyword">const</span> audit = <span class="syn-keyword">await</span> <span class="syn-keyword">this</span>.auditRunner.run(
+      targetAgent,
+      [message],
+      sessionId
+    );
+    <span class="syn-keyword">const</span> task = <span class="syn-keyword">await</span> <span class="syn-keyword">this</span>.taskManager.sendMessage(targetAgent, message);
+
+    <span class="syn-keyword">return</span> { task, audit };
+  }
+
+  discoverAndDelegate(
+    fromDid: string,
+    signature: string,
+    skillTag: string,
+    message: AgentMessage
+  ): Promise&lt;{ task: Task; audit: AuditEntry } | { error: string }&gt; {
+    <span class="syn-keyword">const</span> candidates = <span class="syn-keyword">this</span>.registry.discoverBySkillTag(skillTag);
+    <span class="syn-keyword">if</span> (candidates.length === <span class="syn-number">0</span>) {
+      <span class="syn-keyword">return</span> Promise.resolve({
+        error: `No agents found with skill tag: ${skillTag}`,
+      });
+    }
+    <span class="syn-keyword">return</span> <span class="syn-keyword">this</span>.delegateTask(
+      fromDid,
+      signature,
+      candidates[<span class="syn-number">0</span>].name,
+      message
+    );
+  }
+}</code></pre><p>ゲートウェイは1回の呼び出しで4つのことを行います:</p><ol><li><strong>ANP</strong>: DID 署名によって呼び出し元の身元を検証します</li><li><strong>A2A</strong>: 対象エージェントをディスカバリし、能力を確認する</li><li><strong>ACP</strong>: trajectory を含む監査証跡として実行を包みます</li><li><strong>A2A</strong>: ライフサイクル全体の追跡付きタスクを作成する</li></ol><h3 id="step-7-wire-it-all-together">ステップ7：すべてを繋ぐ</h3><pre><span class="code-lang">typescript</span><button class="code-copy" data-code='async function protocolDemo() {
+  const registry = new AgentRegistry();
+  registry.register({
+    name: "researcher",
+    description: "Searches and summarizes findings",
+    version: "1.0.0",
+    supportedInterfaces: [
+      {
+        url: "https://researcher.local/a2a/v1",
+        protocolBinding: "JSONRPC",
+        protocolVersion: "1.0",
+      },
+    ],
+    capabilities: { streaming: true, pushNotifications: false },
+    defaultInputModes: ["text/plain"],
+    defaultOutputModes: ["text/plain", "application/json"],
+    skills: [
+      {
+        id: "web-research",
+        name: "Web Research",
+        description: "Searches the web",
+        tags: ["research", "search", "summarization"],
+        inputModes: ["text/plain"],
+        outputModes: ["application/json"],
+      },
+    ],
+  });
+  registry.register({
+    name: "coder",
+    description: "Writes code from specs",
+    version: "1.0.0",
+    supportedInterfaces: [
+      {
+        url: "https://coder.local/a2a/v1",
+        protocolBinding: "JSONRPC",
+        protocolVersion: "1.0",
+      },
+    ],
+    capabilities: { streaming: false, pushNotifications: false },
+    defaultInputModes: ["text/plain", "application/json"],
+    defaultOutputModes: ["text/plain"],
+    skills: [
+      {
+        id: "code-gen",
+        name: "Code Generation",
+        description: "Generates code",
+        tags: ["coding", "generation"],
+        inputModes: ["text/plain", "application/json"],
+        outputModes: ["text/plain"],
+      },
+    ],
+  });
+
+  const taskManager = new TaskManager();
+  const auditRunner = new AuditableRunner();
+
+  const researchTrajectory: TrajectoryEntry[] = [];
+
+  taskManager.registerHandler(
+    "researcher",
+    async function* (task, message) {
+      yield {
+        statusUpdate: {
+          taskId: task.id,
+          status: {
+            state: "TASK_STATE_WORKING" as const,
+            timestamp: Date.now(),
+          },
+        },
+      };
+
+      researchTrajectory.push({
+        reasoning: "Searching for React 19 documentation",
+        toolName: "web_search",
+        toolInput: { query: "React 19 compiler features" },
+        toolOutput: {
+          results: ["react.dev/blog/react-19", "github.com/react/react"],
+        },
+        timestamp: Date.now(),
+      });
+
+      researchTrajectory.push({
+        reasoning: "Extracting key findings from search results",
+        toolName: "doc_analysis",
+        toolInput: { url: "react.dev/blog/react-19" },
+        toolOutput: {
+          summary:
+            "React 19 compiler auto-memoizes, no manual useMemo needed",
+        },
+        timestamp: Date.now(),
+      });
+
+      yield {
+        artifactUpdate: {
+          taskId: task.id,
+          artifact: {
+            id: crypto.randomUUID(),
+            name: "research-results",
+            parts: [
+              {
+                data: {
+                  findings: [
+                    "React 19 compiler auto-memoizes components",
+                    "No more manual useMemo/useCallback needed",
+                    "Compiler runs at build time, not runtime",
+                  ],
+                  sources: ["react.dev/blog/react-19"],
+                },
+                mediaType: "application/json",
+              },
+            ],
+          },
+          append: false,
+          lastChunk: true,
+        },
+      };
+
+      yield {
+        statusUpdate: {
+          taskId: task.id,
+          status: {
+            state: "TASK_STATE_COMPLETED" as const,
+            timestamp: Date.now(),
+          },
+        },
+      };
+    }
+  );
+
+  auditRunner.registerAgent("researcher", async () =&gt; ({
+    output: [
+      textMessage("ROLE_AGENT", "React 19 compiler auto-memoizes components"),
+    ],
+    trajectory: researchTrajectory,
+  }));
+
+  const identityRegistry = new IdentityRegistry();
+
+  const coderIdentity = createIdentity("coder.local", "coder");
+  const researcherIdentity = createIdentity("researcher.local", "researcher");
+
+  identityRegistry.publish(coderIdentity.document);
+  identityRegistry.publish(researcherIdentity.document);
+
+  const gateway = new ProtocolGateway(
+    registry,
+    taskManager,
+    auditRunner,
+    identityRegistry
+  );
+
+  console.log("=== Protocol Demo ===\n");
+
+  console.log("1. Agent Discovery (A2A)");
+  const researchAgents = registry.discoverBySkillTag("research");
+  console.log(
+    `   Found ${researchAgents.length} agent(s):`,
+    researchAgents.map((a) =&gt; a.name)
+  );
+
+  console.log("\n2. Identity Verification (ANP)");
+  const message = textMessage("ROLE_USER", "Research React 19 compiler features");
+  const signature = signPayload(coderIdentity, message.id);
+  const verified = identityRegistry.verify(
+    coderIdentity.did,
+    signature,
+    message.id
+  );
+  console.log(`   Coder DID: ${coderIdentity.did}`);
+  console.log(`   Signature verified: ${verified}`);
+
+  console.log("\n3. Task Delegation (A2A + ACP + ANP)");
+  const result = await gateway.delegateTask(
+    coderIdentity.did,
+    signature,
+    "researcher",
+    message,
+    "session-001"
+  );
+
+  if ("error" in result) {
+    console.log(`   Error: ${result.error}`);
+    return;
+  }
+
+  console.log(`   Task ID: ${result.task.id}`);
+  console.log(`   Task state: ${result.task.status.state}`);
+  console.log(`   Artifacts: ${result.task.artifacts.length}`);
+
+  console.log("\n4. Audit Trail (ACP)");
+  console.log(`   Run ID: ${result.audit.runId}`);
+  console.log(`   Status: ${result.audit.status}`);
+  console.log(`   Trajectory steps: ${result.audit.trajectory.length}`);
+  for (const step of result.audit.trajectory) {
+    console.log(`     - ${step.reasoning}`);
+    if (step.toolName) {
+      console.log(`       Tool: ${step.toolName}`);
+    }
+  }
+
+  console.log("\n5. Full Audit Log");
+  const fullLog = auditRunner.getFullAuditLog();
+  console.log(`   Total runs: ${fullLog.length}`);
+  for (const entry of fullLog) {
+    const duration = entry.completedAt
+      ? `${entry.completedAt - entry.startedAt}ms`
+      : "in-progress";
+    console.log(`   ${entry.agentName}: ${entry.status} (${duration})`);
+  }
+}
+
+protocolDemo().catch((err) =&gt; {
+  console.error("Protocol demo failed:", err);
+  process.exitCode = 1;
+});'>Copy</button><code><span class="syn-keyword">async</span> <span class="syn-keyword">function</span> protocolDemo() {
+  <span class="syn-keyword">const</span> registry = <span class="syn-keyword">new</span> AgentRegistry();
+  registry.register({
+    name: <span class="syn-string">"researcher"</span>,
+    description: <span class="syn-string">"Searches and summarizes findings"</span>,
+    version: <span class="syn-string">"1.0.0"</span>,
+    supportedInterfaces: [
+      {
+        url: <span class="syn-string">"https: TOK0 
+        protocolBinding: "</span>JSONRPC<span class="syn-string">",
+        protocolVersion: "</span><span class="syn-number">1.0</span><span class="syn-string">",
+      },
+    ],
+    capabilities: { streaming: true, pushNotifications: false },
+    defaultInputModes: ["</span>text/plain<span class="syn-string">"],
+    defaultOutputModes: ["</span>text/plain<span class="syn-string">", "</span>application/json<span class="syn-string">"],
+    skills: [
+      {
+        id: "</span>web-research<span class="syn-string">",
+        name: "</span>Web Research<span class="syn-string">",
+        description: "</span>Searches the web<span class="syn-string">",
+        tags: ["</span>research<span class="syn-string">", "</span>search<span class="syn-string">", "</span>summarization<span class="syn-string">"],
+        inputModes: ["</span>text/plain<span class="syn-string">"],
+        outputModes: ["</span>application/json<span class="syn-string">"],
+      },
+    ],
+  });
+  registry.register({
+    name: "</span>coder<span class="syn-string">",
+    description: "</span>Writes code <span class="syn-keyword">from</span> specs<span class="syn-string">",
+    version: "</span><span class="syn-number">1.0</span>.<span class="syn-number">0</span><span class="syn-string">",
+    supportedInterfaces: [
+      {
+        url: "</span>https:<span class="syn-comment">//coder.local/a2a/v1",</span>
+        protocolBinding: <span class="syn-string">"JSONRPC"</span>,
+        protocolVersion: <span class="syn-string">"1.0"</span>,
+      },
+    ],
+    capabilities: { streaming: <span class="syn-keyword">false</span>, pushNotifications: <span class="syn-keyword">false</span> },
+    defaultInputModes: [<span class="syn-string">"text/plain"</span>, <span class="syn-string">"application/json"</span>],
+    defaultOutputModes: [<span class="syn-string">"text/plain"</span>],
+    skills: [
+      {
+        id: <span class="syn-string">"code-gen"</span>,
+        name: <span class="syn-string">"Code Generation"</span>,
+        description: <span class="syn-string">"Generates code"</span>,
+        tags: [<span class="syn-string">"coding"</span>, <span class="syn-string">"generation"</span>],
+        inputModes: [<span class="syn-string">"text/plain"</span>, <span class="syn-string">"application/json"</span>],
+        outputModes: [<span class="syn-string">"text/plain"</span>],
+      },
+    ],
+  });
+
+  <span class="syn-keyword">const</span> taskManager = <span class="syn-keyword">new</span> TaskManager();
+  <span class="syn-keyword">const</span> auditRunner = <span class="syn-keyword">new</span> AuditableRunner();
+
+  <span class="syn-keyword">const</span> researchTrajectory: TrajectoryEntry[] = [];
+
+  taskManager.registerHandler(
+    <span class="syn-string">"researcher"</span>,
+    <span class="syn-keyword">async</span> <span class="syn-keyword">function</span>* (task, message) {
+      yield {
+        statusUpdate: {
+          taskId: task.id,
+          status: {
+            state: <span class="syn-string">"TASK_STATE_WORKING"</span> as <span class="syn-keyword">const</span>,
+            timestamp: Date.now(),
+          },
+        },
+      };
+
+      researchTrajectory.push({
+        reasoning: <span class="syn-string">"Searching for React 19 documentation"</span>,
+        toolName: <span class="syn-string">"web_search"</span>,
+        toolInput: { query: <span class="syn-string">"React 19 compiler features"</span> },
+        toolOutput: {
+          results: [<span class="syn-string">"react.dev/blog/react-19"</span>, <span class="syn-string">"github.com/react/react"</span>],
+        },
+        timestamp: Date.now(),
+      });
+
+      researchTrajectory.push({
+        reasoning: <span class="syn-string">"Extracting key findings from search results"</span>,
+        toolName: <span class="syn-string">"doc_analysis"</span>,
+        toolInput: { url: <span class="syn-string">"react.dev/blog/react-19"</span> },
+        toolOutput: {
+          summary:
+            <span class="syn-string">"React 19 compiler auto-memoizes, no manual useMemo needed"</span>,
+        },
+        timestamp: Date.now(),
+      });
+
+      yield {
+        artifactUpdate: {
+          taskId: task.id,
+          artifact: {
+            id: crypto.randomUUID(),
+            name: <span class="syn-string">"research-results"</span>,
+            parts: [
+              {
+                data: {
+                  findings: [
+                    <span class="syn-string">"React 19 compiler auto-memoizes components"</span>,
+                    <span class="syn-string">"No more manual useMemo/useCallback needed"</span>,
+                    <span class="syn-string">"Compiler runs at build time, not runtime"</span>,
+                  ],
+                  sources: [<span class="syn-string">"react.dev/blog/react-19"</span>],
+                },
+                mediaType: <span class="syn-string">"application/json"</span>,
+              },
+            ],
+          },
+          append: <span class="syn-keyword">false</span>,
+          lastChunk: <span class="syn-keyword">true</span>,
+        },
+      };
+
+      yield {
+        statusUpdate: {
+          taskId: task.id,
+          status: {
+            state: <span class="syn-string">"TASK_STATE_COMPLETED"</span> as <span class="syn-keyword">const</span>,
+            timestamp: Date.now(),
+          },
+        },
+      };
+    }
+  );
+
+  auditRunner.registerAgent(<span class="syn-string">"researcher"</span>, <span class="syn-keyword">async</span> () =&gt; ({
+    output: [
+      textMessage(<span class="syn-string">"ROLE_AGENT"</span>, <span class="syn-string">"React 19 compiler auto-memoizes components"</span>),
+    ],
+    trajectory: researchTrajectory,
+  }));
+
+  <span class="syn-keyword">const</span> identityRegistry = <span class="syn-keyword">new</span> IdentityRegistry();
+
+  <span class="syn-keyword">const</span> coderIdentity = createIdentity(<span class="syn-string">"coder.local"</span>, <span class="syn-string">"coder"</span>);
+  <span class="syn-keyword">const</span> researcherIdentity = createIdentity(<span class="syn-string">"researcher.local"</span>, <span class="syn-string">"researcher"</span>);
+
+  identityRegistry.publish(coderIdentity.document);
+  identityRegistry.publish(researcherIdentity.document);
+
+  <span class="syn-keyword">const</span> gateway = <span class="syn-keyword">new</span> ProtocolGateway(
+    registry,
+    taskManager,
+    auditRunner,
+    identityRegistry
+  );
+
+  <span class="syn-keyword">console</span>.log(<span class="syn-string">"=== Protocol Demo ===\n"</span>);
+
+  <span class="syn-keyword">console</span>.log(<span class="syn-string">"1. Agent Discovery (A2A)"</span>);
+  <span class="syn-keyword">const</span> researchAgents = registry.discoverBySkillTag(<span class="syn-string">"research"</span>);
+  <span class="syn-keyword">console</span>.log(
+    `   Found ${researchAgents.length} agent(s):`,
+    researchAgents.map((a) =&gt; a.name)
+  );
+
+  <span class="syn-keyword">console</span>.log(<span class="syn-string">"\n2. Identity Verification (ANP)"</span>);
+  <span class="syn-keyword">const</span> message = textMessage(<span class="syn-string">"ROLE_USER"</span>, <span class="syn-string">"Research React 19 compiler features"</span>);
+  <span class="syn-keyword">const</span> signature = signPayload(coderIdentity, message.id);
+  <span class="syn-keyword">const</span> verified = identityRegistry.verify(
+    coderIdentity.did,
+    signature,
+    message.id
+  );
+  <span class="syn-keyword">console</span>.log(`   Coder DID: ${coderIdentity.did}`);
+  <span class="syn-keyword">console</span>.log(`   Signature verified: ${verified}`);
+
+  <span class="syn-keyword">console</span>.log(<span class="syn-string">"\n3. Task Delegation (A2A + ACP + ANP)"</span>);
+  <span class="syn-keyword">const</span> result = <span class="syn-keyword">await</span> gateway.delegateTask(
+    coderIdentity.did,
+    signature,
+    <span class="syn-string">"researcher"</span>,
+    message,
+    <span class="syn-string">"session-001"</span>
+  );
+
+  <span class="syn-keyword">if</span> (<span class="syn-string">"error"</span> in result) {
+    <span class="syn-keyword">console</span>.log(`   Error: ${result.error}`);
+    <span class="syn-keyword">return</span>;
+  }
+
+  <span class="syn-keyword">console</span>.log(`   Task ID: ${result.task.id}`);
+  <span class="syn-keyword">console</span>.log(`   Task state: ${result.task.status.state}`);
+  <span class="syn-keyword">console</span>.log(`   Artifacts: ${result.task.artifacts.length}`);
+
+  <span class="syn-keyword">console</span>.log(<span class="syn-string">"\n4. Audit Trail (ACP)"</span>);
+  <span class="syn-keyword">console</span>.log(`   Run ID: ${result.audit.runId}`);
+  <span class="syn-keyword">console</span>.log(`   Status: ${result.audit.status}`);
+  <span class="syn-keyword">console</span>.log(`   Trajectory steps: ${result.audit.trajectory.length}`);
+  <span class="syn-keyword">for</span> (<span class="syn-keyword">const</span> step of result.audit.trajectory) {
+    <span class="syn-keyword">console</span>.log(`     - ${step.reasoning}`);
+    <span class="syn-keyword">if</span> (step.toolName) {
+      <span class="syn-keyword">console</span>.log(`       Tool: ${step.toolName}`);
+    }
+  }
+
+  <span class="syn-keyword">console</span>.log(<span class="syn-string">"\n5. Full Audit Log"</span>);
+  <span class="syn-keyword">const</span> fullLog = auditRunner.getFullAuditLog();
+  <span class="syn-keyword">console</span>.log(`   Total runs: ${fullLog.length}`);
+  <span class="syn-keyword">for</span> (<span class="syn-keyword">const</span> entry of fullLog) {
+    <span class="syn-keyword">const</span> duration = entry.completedAt
+      ? `${entry.completedAt - entry.startedAt}ms`
+      : <span class="syn-string">"in-progress"</span>;
+    <span class="syn-keyword">console</span>.log(`   ${entry.agentName}: ${entry.status} (${duration})`);
+  }
+}
+
+protocolDemo().<span class="syn-keyword">catch</span>((err) =&gt; {
+  <span class="syn-keyword">console</span>.error(<span class="syn-string">"Protocol demo failed:"</span>, err);
+  process.exitCode = <span class="syn-number">1</span>;
+});</code></pre><h2 id="what-goes-wrong" class="">What Goes Wrong</h2><p>プロトコルはハッピーパスを解決する。本番で壊れるのは次のとおり:</p><p><strong>スキーマドリフト。</strong> エージェント A は <code>application/json</code> 出力を広告する Agent Card を公開する。しかし JSON スキーマはバージョン間で変わる。エージェント B は古い形式をパースしてゴミを得る。修正：スキルと出力スキーマにバージョンを付ける。A2A 仕様はこれのために Agent Card の <code>version</code> をサポートしている。</p><p><strong>状態機械の違反.</strong> エージェントハンドラが <code>TASK_STATE_COMPLETED</code> ステータス更新を yield し、その後、さらにアーティファクトを yield しようとします。タスクはイミュータブルです。コードは更新を黙って破棄するか、例外を投げます。修正: yield する前に終端状態を確認します。上記の <code>TaskManager</code> は、終端状態後の <code>break</code> でこれを強制します。</p><p><strong>信頼解決の失敗。</strong>エージェントAがエージェントBのDIDを検証しようとするが、エージェントBのドメインがダウンしている。DIDドキュメントを取得できない。fail open（検証されていないエージェントを受け入れる）かfail closed（すべてを拒否する）か。ANPは信頼の最小原則とともにfail closedを推奨する。</p><p><strong>トレースの肥大化。</strong> ACPのトレースログは強力だが高価だ。1回の実行で200回のツール呼び出しを行う複雑なエージェントは、大量の監査エントリを生成する。修正: トレースを設定可能な詳細度でログする。コンプライアンスのためにツール名とIOを記録し、規制対象外のワークロードでは推論ステップをスキップする。</p><p><strong>ディスカバリーのサンダリングハード（thundering herd）。</strong> 50 個のエージェントが起動時に同時に <code>GET /agents</code> をクエリします。修正: Agent Cards を TTL 付きでキャッシュする、ディスカバリー間隔をずらす、またはポーリングの代わりにプッシュベースの登録を使います。</p><h2 id="use-it" class=" section-use">It を使う</h2><h3 id="real-implementations">本物の実装</h3><p><strong>A2A</strong>は最も成熟しています。Google の <a href="https://github.com/google/A2A" target="_blank" rel="noopener">公式仕様</a>は Linux Foundation のもとでオープンソースです。Python と TypeScript 向けの SDK があります。エージェントに動的なディスカバリと協調が必要な場合は、ここから始めてください。</p><p><strong>ACP</strong>は A2A へ統合されています。IBM の <a href="https://github.com/i-am-bee/acp" target="_blank" rel="noopener">BeeAI プロジェクト</a>が ACP を REST 優先の代替として作りましたが、trajectory metadata の概念は A2A エコシステムに取り込まれつつあります。A2A をトランスポートとして使う場合でも、ACP のパターン（trajectory ロギング、実行ライフサイクル）を使ってください。</p><p><strong>ANP</strong>は最も実験的です。<a href="https://github.com/agent-network-protocol/AgentNetworkProtocol" target="_blank" rel="noopener">コミュニティのリポジトリ</a>には Python SDK（AgentConnect）があります。メタプロトコル交渉の概念は本当に新規です。組織横断のエージェントデプロイに向けて注視する価値があります。</p><p><strong>MCP</strong>はPhase 13で既に扱っています。エージェントにツールを使わせたいなら、MCPが標準です。</p><h3 id="picking-the-right-protocol">正しいプロトコルを選ぶ</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="13"><div class="mermaid mermaid-source" id="mermaid-13">graph TD
+    START{Do agents need&lt;br/&gt;to use tools?}
+    START --&gt;|Yes| MCP_R[Use MCP]
+    START --&gt;|No| TALK{Do agents need to&lt;br/&gt;talk to each other?}
+    TALK --&gt;|No| NONE[You don't need&lt;br/&gt;a protocol]
+    TALK --&gt;|Yes| AUDIT{Need audit trails&lt;br/&gt;for compliance?}
+    AUDIT --&gt;|Yes| ACP_R[A2A + ACP&lt;br/&gt;trajectory patterns]
+    AUDIT --&gt;|No| ORG{All agents&lt;br/&gt;within your org?}
+    ORG --&gt;|Yes| A2A_R[A2A&lt;br/&gt;Agent Cards + Tasks]
+    ORG --&gt;|No| INFRA{Shared&lt;br/&gt;infrastructure?}
+    INFRA --&gt;|Yes| BROKER[A2A + message broker]
+    INFRA --&gt;|No| ANP_R[ANP + A2A&lt;br/&gt;DID verification]
+
+    style MCP_R fill:#d1fae5,stroke:#059669
+    style A2A_R fill:#dbeafe,stroke:#2563eb
+    style ACP_R fill:#fef3c7,stroke:#d97706
+    style ANP_R fill:#f3e8ff,stroke:#7c3aed
+    style BROKER fill:#e0e7ff,stroke:#4338ca</div></div></div></details><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>code/main.ts</code> -- 4つのプロトコルパターンの完全な実装</li><li><code>outputs/prompt-protocol-selector.md</code> -- システムに適したプロトコルを選ぶのを助けるプロンプト</li></ul><h2 id="exercises" class="">演習</h2><ol><li><strong>マルチホップのタスク委任。</strong> <code>TaskManager</code> を拡張し、エージェントハンドラが他のエージェントにサブタスクを委任できるようにする。研究者はタスクを受け取り、「検索」と「要約」のサブタスクを2つの専門エージェントに委任し、両方の完了を待ってから、結果を自分のアーティファクトに統合する。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>ストリーミング監査証跡。</strong> <code>AuditableRunner</code> を変更してストリーミングモードをサポートする。完全な結果を待つ代わりに、軌跡エントリが追加されるたびに <code>AuditEntry</code> の更新をリアルタイムで yield する。監査スナップショットを生成する非同期ジェネレーターを使う。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>DID rotation.</strong> <code>IdentityRegistry</code>にキー更新を追加する。エージェントは<code>previousDid</code>参照を維持しながら、更新されたキーで新しいDIDドキュメントを公開できるべきである。検証者は猶予期間中、現在のキーと以前のキーの両方による署名を受け入れるべきである。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li><strong>プロトコル交渉。</strong> ANPのメタプロトコル概念を実装してください。2つのエージェントは候補フォーマットを含む<code>protocolNegotiation</code>メッセージを交換します（例:「JSON-RPCで話せます」対「RESTを好みます」）。最大3ラウンドの後、フォーマットで合意するかタイムアウトします。合意されたフォーマットは、使用する<code>TaskManager</code>または<code>AuditableRunner</code>を決定します。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li><strong>レート制限付きのディスカバリ.</strong> <code>RateLimitedRegistry</code>ラッパーを追加し、Agent Cardのルックアップを設定可能なTTLでキャッシュし、エージェントごとの1秒あたりのディスカバリクエリを制限します。100エージェントが起動時に互いを発見するサンダリングハードをシミュレートし、差を測定します。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>MCP</td><td class="col-says">「AI ツール向けのプロトコル」</td><td>エージェントがツールを発見し使用するためのクライアントサーバープロトコル。エージェント間ではなく、エージェントからツールへのもの。</td></tr><tr><td>A2A</td><td class="col-says">「Googleのエージェント・プロトコル」</td><td>Linux Foundation におけるエージェント協働のためのピアツーピアプロトコル。Agent Card による発見、9 状態のタスクライフサイクル、SSE によるストリーミング。JSON-RPC、REST、gRPC のバインディングをサポートします。</td></tr><tr><td>ACP</td><td class="col-says">「企業向けエージェントメッセージング」</td><td>IBM/BeeAI のエージェント実行用 REST API には TrajectoryMetadata が付く。各応答が推論の全体連鎖とツール呼び出しを運ぶ。A2A への統合。</td></tr><tr><td>ANP</td><td class="col-says">「分散型エージェントの身元」</td><td><code>did:wba</code>（DID）を暗号的アイデンティティに、HPKEをE2EEに、互いを見たことのないエージェントのためのAI駆動メタプロトコル交渉に用いるコミュニティプロトコル。</td></tr><tr><td>エージェントカード</td><td class="col-says">「エージェントのビジネスカード」</td><td>スキル、対応するMIMEタイプ、セキュリティスキーム、プロトコルバインディングを記述する<code>/.well-known/agent-card.json</code>のJSONドキュメント。</td></tr><tr><td>DID</td><td class="col-says">「分散型ID」</td><td>エージェント自身のドメインでホストされる、暗号学的に検証可能なアイデンティティのW3C標準。ANPは<code>did:wba</code>メソッドを使用する。</td></tr><tr><td>TrajectoryMetadata</td><td class="col-says">「監査レシート」</td><td>推論ステップ、ツール呼び出し、その入出力をすべてのエージェント応答に付加するACPのメカニズム。</td></tr><tr><td>メタプロトコル</td><td class="col-says">「どう話すかを交渉するエージェント」</td><td>エージェントが自然言語を使ってデータ形式を動的に合意し、それらを処理するコードを生成するANPのアプローチ。</td></tr><tr><td>タスク</td><td class="col-says">"作業の単位"</td><td>A2Aの状態付きオブジェクト追跡は、提出から完了まで行う。終了後は不変。</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://github.com/google/A2A" target="_blank" rel="noopener">Google A2A 仕様</a> -- 公式仕様と SDK（v1.0.1、Linux Foundation）</li><li><a href="https://github.com/i-am-bee/acp" target="_blank" rel="noopener">IBM/BeeAI ACP 仕様</a> -- エージェント実行とトレジェクトリメタデータのための OpenAPI 3.1 仕様</li><li><a href="https://github.com/agent-network-protocol/AgentNetworkProtocol" target="_blank" rel="noopener">Agent Network Protocol</a> -- DID ベースの身元、E2EE、メタプロトコル交渉</li><li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocolドキュメント</a> -- AnthropicのMCP仕様（Phase 13で扱う）</li><li><a href="https://www.w3.org/TR/did-core/" target="_blank" rel="noopener">W3C Decentralized Identifiers</a> — ANP を支える身元標準</li><li><a href="https://www.rfc-editor.org/rfc/rfc9180" target="_blank" rel="noopener">RFC 9180 (HPKE)</a> -- ANP が E2EE に使用する暗号スキーム</li><li><a href="http://www.fipa.org/specs/fipa00061/SC00061G.html" target="_blank" rel="noopener">FIPA Agent Communication Language</a> -- 現代のエージェントプロトコルの学術的先駆け</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">MCP（Model Context Protocol）はAIエージェントに対してどの問題を解決しますか？</div><button type="button" class="quiz-opt">エージェント間の通信を暗号化します</button><button type="button" class="quiz-opt">大きなコンテキストウィンドウを、より小さなモデルに収まるよう圧縮する</button><button type="button" class="quiz-opt">エージェントに、ツール実装をハードコードせずに外部サーバーが公開するツールを発見して使用する標準的な方法を与えます</button><button type="button" class="quiz-opt">トレーニングデータの標準フォーマットを提供します</button><div class="quiz-exp">MCP はツールアクセスを標準化する。サーバーは JSON スキーマでツールを公開し、MCP 互換のエージェントはそれらを発見して呼び出せる。これによりツール実装がエージェントコードから切り離される。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">MCP と A2A の違いとは何か。</div><button type="button" class="quiz-opt">MCP は Python エージェント用で、A2A は JavaScript エージェント用である</button><button type="button" class="quiz-opt">MCP はオープンソースで、A2A はプロプライエタリである</button><button type="button" class="quiz-opt">MCP はエージェントとツールをつなぐ（agent-to-tool）、一方 A2A はエージェントと他のエージェントをつなぐ（agent-to-agent）タスク委任のためにある。</button><button type="button" class="quiz-opt">MCP は同期的で、A2A は非同期である</button><div class="quiz-exp">MCP はツールアクセス（エージェントがツールを呼び出す）のプロトコルである。A2A はエージェント間協調（エージェントが別のエージェントにタスクを委任する）のプロトコルである。両者は通信問題の異なる層を解く。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">A2Aにおいて「エージェントカード」とは何で、なぜ重要なのですか？</div><button type="button" class="quiz-opt">エージェントの身元を認証するセキュリティ資格情報</button><button type="button" class="quiz-opt">エージェントのシステムプロンプトを設定する設定ファイル</button><button type="button" class="quiz-opt">エージェントのパフォーマンス指標を示す視覚的ダッシュボード</button><button type="button" class="quiz-opt">エージェントの能力、スキル、エンドポイントを記述する、よく知られたURL上のJSONドキュメント。他のエージェントがそれを発見し、タスクを委任できるようにする</button><div class="quiz-exp">エージェントカード（/.well-known/agent-card.jsonでホストされます）は、エージェントが自分を広告する方法です。スキル、対応する入力/出力形式、タスクエンドポイントをリストします。他のエージェントはこのカードを読んで、作業を委任するかどうか、またどう委任するかを判断します。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜマルチエージェントシステムは、エージェント間で単に文字列を渡すだけではなく、構造化された通信プロトコルを必要とするのですか？</div><button type="button" class="quiz-opt">文字列解析はLLMにとって計算コストが高い</button><button type="button" class="quiz-opt">構造化プロトコルは、型安全性、発見可能性、エラー処理、そして異なるフレームワークで異なるチームが構築したエージェント間の相互運用性を提供する</button><button type="button" class="quiz-opt">文字列はHTTPで送信するには大きすぎる</button><button type="button" class="quiz-opt">構造化プロトコルはすべてのクラウドプロバイダーに要求される</button><div class="quiz-exp">構造化された契約（structured contracts）がなければ、異なるチームのエージェントは互いの出力を誤解し、エラー処理は場当たり的になり、他のエージェントが何ができるかを発見する方法がありません。プロトコルは、マルチエージェントシステムを信頼できるものにする共通言語を提供します。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">ACP（Agent Communication Protocol）は、設計目標の面でA2Aとどう異なるか？</div><button type="button" class="quiz-opt">ACPはWebSocketsを使用し、A2AはHTTPを使用します</button><button type="button" class="quiz-opt">ACPはリアルタイムアプリケーションでA2Aより高速です</button><button type="button" class="quiz-opt">ACPは単一の組織内でのみ動作し、A2Aは組織をまたいで動作します</button><button type="button" class="quiz-opt">ACPは完全なメッセージ履歴とコンプライアンス追跡を備えた企業向け監査性に焦点を当てるのに対し、A2Aは軽量なタスク委任に焦点を当てます</button><div class="quiz-exp">ACPは、すべてのエージェント間相互作用が監査可能で、追跡可能で、コンプライアンス準拠である必要がある企業環境のために設計されました。A2Aはよりシンプルで、タスクを完了することに焦点を当てます。ACPは、規制産業に必要なガバナンス層を追加します。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/16-multi-agent-and-swarms/02-fipa-acl-heritage/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">FIPA-ACLとSpeech Actsの遺産</div></a><a class="pg-next" href="../../../phases/16-multi-agent-and-swarms/04-primitive-model/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">マルチエージェントプリミティブモデル</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

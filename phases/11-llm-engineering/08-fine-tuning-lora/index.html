@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LoRA &amp;amp; QLoRAによるファインチューニング｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/08-fine-tuning-lora/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="LoRA &amp;amp; QLoRAによるファインチューニング｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/08-fine-tuning-lora/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LoRA &amp;amp; QLoRAによるファインチューニング｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ11 LLMエンジニアリング", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/"}, {"@type": "ListItem", "position": 3, "name": "LoRA &amp; QLoRAによるファインチューニング", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/08-fine-tuning-lora/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "LoRA &amp; QLoRAによるファインチューニング", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/08-fine-tuning-lora/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item active" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><div class="nav-lessons"><a href="../../../phases/11-llm-engineering/01-prompt-engineering/index.html">01 プロンプトエンジニアリング：テクニックとパターン</a><a href="../../../phases/11-llm-engineering/02-few-shot-cot/index.html">02 フューショット、思考の連鎖、思考のツリー</a><a href="../../../phases/11-llm-engineering/03-structured-outputs/index.html">03 構造化出力：JSON、スキーマ検証、制約付きデコーディング</a><a href="../../../phases/11-llm-engineering/04-embeddings/index.html">04 埋め込みとベクトル表現</a><a href="../../../phases/11-llm-engineering/05-context-engineering/index.html">05 コンテキストエンジニアリング: ウィンドウ、予算、メモリ、検索</a><a href="../../../phases/11-llm-engineering/06-rag/index.html">06 RAG (Retrieval-Augmented Generation)</a><a href="../../../phases/11-llm-engineering/07-advanced-rag/index.html">07 高度なRAG（チャンキング、リランキング、ハイブリッド検索）</a><a class="active" href="../../../phases/11-llm-engineering/08-fine-tuning-lora/index.html">08 LoRA &amp; QLoRAによるファインチューニング</a><a href="../../../phases/11-llm-engineering/09-function-calling/index.html">09 関数呼び出しとツール使用</a><a href="../../../phases/11-llm-engineering/10-evaluation/index.html">10 LLM アプリケーションの評価とテスト</a><a href="../../../phases/11-llm-engineering/11-caching-cost/index.html">11 キャッシュ、レート制限、コスト最適化</a><a href="../../../phases/11-llm-engineering/12-guardrails/index.html">12 ガードレール、安全性・コンテンツ・フィルタリング（Guardrails, Safety &amp; Content Filtering）</a><a href="../../../phases/11-llm-engineering/13-production-app/index.html">13 プロダクション向けLLMアプリケーションの構築</a><a href="../../../phases/11-llm-engineering/14-model-context-protocol/index.html">14 モデルコンテキストプロトコル（MCP）</a><a href="../../../phases/11-llm-engineering/15-prompt-caching/index.html">15 プロンプトキャッシングとコンテキストキャッシング</a><a href="../../../phases/11-llm-engineering/16-langgraph-state-machines/index.html">16 エージェントステートマシン — グラフ、ノード、チェックポイント</a><a href="../../../phases/11-llm-engineering/17-agent-framework-tradeoffs/index.html">17 エージェントフレームワークのトレードオフ — グラフ、ロール、アクターのオーケストレーション</a></div><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/11-llm-engineering/index.html">11 LLMエンジニアリング</a><span>/</span><span>LoRA &amp; QLoRAによるファインチューニング</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">LoRA &amp; QLoRAによるファインチューニング</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 10, Lesson 06 (Instruction Tuning / SFT)</span></div>
+</header>
+<article class="content">
+<div class="motto">7Bモデルのフルファインチューニングには56GBのVRAMが必要だ。それはない。大半の企業にもない。LoRAはパラメータの1%未満だけを学習することで、同じモデルを6GBでファインチューニングできる。これは妥協ではない——ほとんどのタスクでフルファインチューニングの品質に匹敵する。オープンソースのファインチューニングエコシステム全体は、この一つの工夫で動いている。</div><p class="drop-cap"><strong>関連：</strong> Phase 10ではSFT/DPOループをゼロから扱う。このレッスンはそれらを2026年のPEFTツールキット（PEFT、TRL、Unsloth、Axolotl、LLaMA-Factory）に組み込む。</p><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>事前学習済みモデルの注意層に低ランクのアダプタ行列（A と B）を注入することで LoRA を実装する</li><li>LoRA のパラメータ節約をフル ファインチューニングと比較する：ランク <span class="math-inline" data-math="inline">r</span>、<span class="math-inline" data-math="inline">d_{\text{model}}</span> 次元で、<span class="math-inline" data-math="inline">d^2</span> の代わりに <span class="math-inline" data-math="inline">2 \cdot r \cdot d</span> パラメータを学習する</li><li>QLoRA（4bit量子化されたベース＋LoRAアダプター）を使ってモデルをファインチューニングし、コンシューマ向けGPUメモリに収める</li><li>デプロイ用にLoRAの重みをベースモデルへマージし、アダプターの有無で推論速度を比較する</li></ul></div><h2 id="the-problem" class="">問題</h2><p>ベースモデルがあります。Llama 3 8Bです。会社の声で顧客サポートチケットに回答させたいです。SFTが答えです。しかしSFTにはコスト問題があります。</p><p>フルファインチューニングはモデルのすべてのパラメータを更新する。Llama 3 8Bは80億のパラメータを持つ。fp16では各パラメータは2バイトを占める。つまり重みを読み込むだけで16GBだ。訓練中は勾配（16GB）、Adamの最適化状態（モーメンタムと分散で32GB）、活性化も必要になる。合計すると、8Bモデル1つでおよそ56GBのVRAMになる。</p><p>A100 80GBでは、ちょうど収まるかどうかというところである。A100 2台では、クラウドプロバイダーで$3-4/時間かかる。50,000例で3エポックの学習には6-10時間かかる。実験1回あたり$30-40である。ハイパーパラメータを正しくするために10回の実験を実行すると、何かデプロイする前に$400を使ったことになる。</p><p>Llama 3 70B にこの考え方をスケールすると、数値は非現実的になる。重みだけで 140GB 必要になる。クラスタが要る。1 実験あたり $100 以上かかる。</p><p>より深い問題もあります。フルファインチューニングはモデルのすべての重みを変更します。カスタマーサポートデータでファインチューニングすると、モデルの汎用能力が低下する可能性があります。これは破滅的忘却と呼ばれます。モデルはあなたのタスクには上手くなりますが、それ以外のすべてには下手になります。</p><p>より少ないパラメータを学習し、より少ないメモリを使用し、モデルの既存の知識を破壊しない方法が必要です。</p><h2 id="the-concept" class="">概念</h2><h3 id="lora-low-rank-adaptation">LoRA: Low-Rank Adaptation（低ランク適応）</h3><p>MicrosoftのEdward Huらと同僚は2021年6月にLoRAを発表しました。論文の洞察は、微調整中の重み更新は本質的なランクが低いということです。4096x4096の重み行列にある1670万個のパラメータをすべて更新する必要はありません。更新中の有用な情報は、ランク16または32の行列で捉えられます。</p><p>ここに数学があります。標準的な線形レイヤーは次を計算します:</p><div class="math-display" data-math="display">y = Wx</div><p>ここで <span class="math-inline" data-math="inline">W</span> は <span class="math-inline" data-math="inline">d_{\text{out}} \times d_{\text{in}}</span> の行列です。4096x4096 の attention 射影なら、16,777,216 個のパラメータになります。</p><p>LoRA は <span class="math-inline" data-math="inline">W</span> を凍結し、低ランク分解を追加します:</p><div class="math-display" data-math="display">y = Wx + BAx</div><p>ここで <span class="math-inline" data-math="inline">B</span> は <span class="math-inline" data-math="inline">(d_{\text{out}} \times r)</span>、<span class="math-inline" data-math="inline">A</span> は <span class="math-inline" data-math="inline">(r \times d_{\text{in}})</span> です。ランク <span class="math-inline" data-math="inline">r</span> は <span class="math-inline" data-math="inline">d</span> よりはるかに小さく、通常は 8、16、32 です。</p><p>4096x4096 のレイヤーに対する <span class="math-inline" data-math="inline">r=16</span> の場合：</p><ul><li>オリジナルのパラメータ: 4096 x 4096 = 16,777,216</li><li>LoRA のパラメータ: (4096 x 16) + (16 x 4096) = 65,536 + 65,536 = 131,072</li><li>削減：131,072 / 16,777,216 = 0.78%（Reduction: 131,072 / 16,777,216 = 0.78%）</li></ul><p>パラメータの 0.78% だけを訓練して、品質の 95〜100% を得ています。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph LR
+    X["Input x"] --&gt; W["Frozen W (d x d)"]
+    X --&gt; A["A (r x d)"]
+    A --&gt; B["B (d x r)"]
+    W --&gt; Plus["+ (merge)"]
+    B --&gt; Plus
+    Plus --&gt; Y["Output y"]
+
+    style W fill:#1a1a2e,stroke:#e94560,color:#fff
+    style A fill:#0f3460,stroke:#16213e,color:#fff
+    style B fill:#0f3460,stroke:#16213e,color:#fff</div></div></div></details><p>Aはランダムガウスで初期化されます。Bはゼロで初期化されます。これはLoRAの寄与がゼロから始まることを意味します。モデルは元の動作から学習を開始し、徐々に適応を学びます。</p><h3 id="the-scaling-factor-alpha">スケーリング係数: Alpha</h3><p>LoRA は、低ランクの更新が出力にどれだけ影響するかを制御するスケーリング係数 <span class="math-inline" data-math="inline">\alpha</span> を導入します:</p><div class="math-display" data-math="display">y = Wx + \frac{\alpha}{r} \cdot BAx</div><p><span class="math-inline" data-math="inline">\alpha = r</span>のとき、スケーリングは1倍である。<span class="math-inline" data-math="inline">\alpha = 2r</span>（一般的なデフォルト）のとき、スケーリングは2倍である。このハイパーパラメータは、ベース学習率とは独立にLoRA経路の学習率を制御する。</p><p>実用的な指針：</p><ul><li><span class="math-inline" data-math="inline">\alpha = 2 \cdot \text{rank}</span> は一般的なコミュニティの慣習（元の論文はほとんどの実験で <span class="math-inline" data-math="inline">\alpha = \text{rank}</span> を使用）</li><li><span class="math-inline" data-math="inline">\alpha = \text{rank}</span> は 1 倍のスケーリングを与え、保守的だが安定</li><li><span class="math-inline" data-math="inline">\alpha</span> が高いほど1ステップあたりの更新が大きくなり、収束が速くなるか、不安定になる可能性がある</li></ul><h3 id="where-to-apply-lora">LoRA を適用する場所</h3><p>トランスフォーマーは多数の線形層を持っています。すべてにLoRAを追加する必要はありません。元の論文ではさまざまな組み合わせが検証されました:</p><div class="table-wrap"><table><thead><tr><th>ターゲットレイヤー</th><th>学習可能なパラメータ（7B）</th><th>品質</th></tr></thead><tbody><tr><td>q_proj のみ</td><td>4.7M</td><td>良い</td></tr><tr><td>q_proj + v_proj</td><td>9.4M</td><td>より良い</td></tr><tr><td>q_proj + k_proj + v_proj + o_proj</td><td>18.9M</td><td>注意に最適</td></tr><tr><td>すべて線形（attention + MLP）</td><td>37.7M</td><td>周辺利得、パラメータ2倍</td></tr></tbody></table></div><p>ほとんどのタスクにとっての最適な範囲：q_proj + v_proj。これは自己注意のクエリ投影とバリュー投影を対象とし、モデルが何に注目するか、何の情報を抽出するかを制御します。MLP レイヤーを追加すると、コード生成のような複雑なタスクには役立ちますが、より単純なタスクではリターンが逓減しながらパラメータ数が 2 倍になります。</p><h3 id="rank-selection">Rank Selection</h3><p>ランク <span class="math-inline" data-math="inline">r</span> は適応の表現力を制御する：</p><div class="table-wrap"><table><thead><tr><th>Rank</th><th>学習可能なパラメータ（層ごと）</th><th>最適な用途</th></tr></thead><tbody><tr><td>4</td><td>32,768</td><td>単純な分類、感情</td></tr><tr><td>8</td><td>65,536</td><td>単一ドメインの Q&amp;A、要約</td></tr><tr><td>16</td><td>131,072</td><td>マルチドメインのタスク、指示追従</td></tr><tr><td>32</td><td>262,144</td><td>複雑な推論、コード生成</td></tr><tr><td>64</td><td>524,288</td><td>ほとんどのタスクでは逓減効果</td></tr><tr><td>128</td><td>1,048,576</td><td>正当化されることはほとんどない</td></tr></tbody></table></div><p>Hu らによれば、単純なタスクへの適応の大部分は <span class="math-inline" data-math="inline">r=4</span> ですでに捉えられる。実践では <span class="math-inline" data-math="inline">r=8</span> と <span class="math-inline" data-math="inline">r=16</span> が最も一般的な選択だ。<span class="math-inline" data-math="inline">r=64</span> を超えても品質はほとんど改善せず、LoRA のメリットであるメモリ効率を失い始める。</p><h3 id="qlora-4-bit-quantization-lora">QLoRA: 4ビット量子化 + LoRA</h3><p>Tim Dettmersとワシントン大学の同僚が2023年5月にQLoRAを発表しました。アイデアは、凍結されたベースモデルを4ビット精度に量子化し、その上にLoRAアダプターをfp16で添付することです。</p><p>これによりメモリの式が劇的に変わります：</p><div class="table-wrap"><table><thead><tr><th>方法</th><th>Weight Memory (7B)</th><th>学習メモリ（7B）</th><th>GPU必須</th></tr></thead><tbody><tr><td>フルファインチューニング（fp16）</td><td>14GB</td><td>約56GB</td><td>1x A100 80GB</td></tr><tr><td>LoRA（fp16 ベース）</td><td>14GB</td><td>約 18GB</td><td>1x A100 40GB</td></tr><tr><td>QLoRA（4ビットベース）</td><td>3.5GB</td><td>約6GB</td><td>RTX 3090 24GB 1基</td></tr></tbody></table></div><p>QLoRAは3つの技術的貢献をもたらす:</p><p><strong>NF4（Normal Float 4-bit）</strong>：ニューラルネットワークの重みのために特に設計された新しいデータ型。ニューラルネットワークの重みはおおよそ正規分布に従う。NF4は16の量子化レベルを標準正規分布の分位点に配置する。これは正規分布するデータに対して情報理論的に最適である。一様な4-bit量子化（INT4）や標準のFloat4よりも少ない情報を失う。</p><p><strong>二重量子化</strong>: 量子化定数自体がメモリを消費します。64 重みの各ブロックには fp32 スケールファクター（4 バイト）が必要です。7B モデルの場合、追加で 0.4GB です。二重量子化はこれらの定数を fp8 に量子化し、オーバーヘッドを 0.1GB に減らします。小さいですが積み重なります。</p><p><strong>ページング・オプティマイザ</strong>：訓練中、オプティマイザの状態（Adamのモーメンタムと分散）は長いシーケンスでGPUメモリを超えうる。ページング・オプティマイザはNVIDIAのユニファイドメモリを使い、GPUメモリが尽きたときにオプティマイザの状態をCPU RAMへ自動的にページアウトし、必要になったらページインする。これによりスループットを一部犠牲にする代わりにOOMクラッシュを防ぐ。</p><h3 id="the-quality-question">品質の問い</h3><p>パラメータを減らすかベースを量子化すると品質は損なわれますか? 複数の論文の結果:</p><div class="table-wrap"><table><thead><tr><th>方法</th><th>MMLU (5-shot)</th><th>MT-Bench</th><th>HumanEval</th></tr></thead><tbody><tr><td>フルファインチューニング（Llama 2 7B）</td><td>48.3</td><td>6.72</td><td>14.6</td></tr><tr><td>LoRA r=16</td><td>47.9</td><td>6.68</td><td>14.0</td></tr><tr><td>QLoRA r=16（NF4）</td><td>47.5</td><td>6.61</td><td>13.4</td></tr><tr><td>QLoRA r=64（NF4）</td><td>48.1</td><td>6.70</td><td>14.2</td></tr></tbody></table></div><p><span class="math-inline" data-math="inline">r=16</span> の LoRA は、ほとんどのベンチマークでフルファインチューニングの 1% 以内です。<span class="math-inline" data-math="inline">r=16</span> の QLoRA はさらに 0.1 数% の精度低下を伴います。<span class="math-inline" data-math="inline">r=64</span> の QLoRA はメモリを 90% 削減しながら、ほぼフルファインチューニングに匹敵します。</p><h3 id="real-world-costs">実際のコスト</h3><p>50,000例（3エポック）で Llama 3 8B をファインチューニング：</p><div class="table-wrap"><table><thead><tr><th>方法</th><th>GPU</th><th>時間</th><th>コスト</th></tr></thead><tbody><tr><td>フルファインチューニング</td><td>A100 80GB×2</td><td>8 時間</td><td>~$32</td></tr><tr><td>LoRA r=16</td><td>1x A100 40GB</td><td>4時間</td><td>~$8</td></tr><tr><td>QLoRA r=16</td><td>RTX 4090 24GB 1基</td><td>6時間</td><td>~$5</td></tr><tr><td>QLoRA r=16（Unsloth）</td><td>RTX 4090 24GB 1基</td><td>2.5時間</td><td>~$2</td></tr><tr><td>QLoRA r=16</td><td>T4 16GB 1基</td><td>12時間</td><td>~$4</td></tr></tbody></table></div><p>単一のコンシューマGPUでのQLoRAはランチ代より安い。これが2023年にオープンウェイトのファインチューニングコミュニティが爆発的に拡大した理由であり、2026年に以下のすべてのトレーニングフレームワークがQLoRAをデフォルトで搭載する理由である。</p><h3 id="the-2026-peft-stack">2026年のPEFTスタック</h3><div class="table-wrap"><table><thead><tr><th>フレームワーク</th><th>それは何か</th><th>いつ選ぶか</th></tr></thead><tbody><tr><td><strong>Hugging Face PEFT</strong></td><td>LoRA/QLoRA/DoRA/IA3 の正式なライブラリ</td><td>完全な制御を望み、訓練ループがすでに<code>transformers.Trainer</code>上にある</td></tr><tr><td><strong>TRL</strong></td><td>HFのフィードバックからの強化学習トレーナー（SFT、DPO、GRPO、PPO、ORPO）</td><td>SFT の後に DPO/GRPO が必要です。PEFT 上に構築されます。</td></tr><tr><td><strong>Unsloth</strong></td><td>順伝播 / 逆伝播の Triton カーネル書き換え</td><td>精度低下なしで2〜5倍の高速化とVRAM半減を望んでいます。Llama/Mistral/Qwenファミリー</td></tr><tr><td><strong>Axolotl</strong></td><td>PEFT + TRL + DeepSpeed + Unsloth 上の YAML 設定ラッパー</td><td>再現可能でバージョン管理された訓練実行</td></tr><tr><td><strong>LLaMA-Factory</strong></td><td>PEFT + TRL 上の GUI/CLI/API</td><td>コードなしのファインチューニングを望み、100以上のモデルファミリーに対応</td></tr><tr><td><strong>torchtune</strong></td><td>ネイティブPyTorchレシピ、<code>transformers</code>依存なし</td><td>依存関係を最小限にし、組織がすでにPyTorchを標準化している</td></tr></tbody></table></div><p>経験則：研究用途や単発の実験 → PEFT。反復可能な本番パイプライン → Unslothカーネルを有効にしたAxolotl。使い捨てのプロトタイピング → LLaMA-Factory。</p><h3 id="merging-adapters">アダプターのマージ</h3><p>トレーニング後、2 つのものがあります: 凍結されたベースモデルと、小さな LoRA アダプター（通常 10-100MB）。どちらでも構いません:</p><ol><li><strong>Keep them separate</strong>: ベースモデルを読み込み、その上にアダプターを読み込む。タスクごとにアダプターを入れ替える。これが、1つのベースモデルから複数のファインチューニング済みバリエーションを配信する方法である。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>恒久的にマージする</strong>：<span class="math-inline" data-math="inline">W' = W + (\alpha/r) \cdot BA</span> を計算し、その結果を新しいフルモデルとして保存する。マージ後のモデルは元のモデルと同じサイズ。推論オーバーヘッドなし。管理するアダプタもなし。</li></ol><p>複数のタスク（カスタマーサポート用アダプター、コード用アダプター、翻訳用アダプター）を配信する場合は、別々に保ちます。単一の特化モデルを配信する場合は、統合します。</p><p>複数のアダプターを組み合わせるための高度なマージ手法：</p><ul><li><strong>TIES-Merging</strong>（Yadav et al. 2023）：小さい大きさのパラメータをトリムし、符号の競合を解決してからマージします。アダプター間の干渉を減らします。</li><li><strong>DARE</strong>（Yu et al. 2023）：マージ前にアダプタパラメータをランダムに落とし、残りを再スケーリングする。能力の組み合わせに驚くほど効果的。</li><li><strong>タスク演算</strong>：アダプター ウェイトを単純に足し算または引き算します。「コード」アダプターと「数学」アダプターを足すと、両方に強いモデルになることが多いです。</li></ul><h3 id="when-not-to-fine-tune">ファインチューニングすべきでないとき</h3><p>ファインチューニングは3つ目の選択肢であり、最初の選択肢ではありません。</p><p><strong>まず: プロンプトエンジニアリング。</strong> より良いシステムプロンプトを書く。フューショット例を追加する。Chain-of-thoughtを使う。これはコストがかからず、数分で済む。プロンプトで80%まで行けるなら、微調整はおそらく不要。</p><p><strong>第二：RAG。</strong>モデルが特定のデータ（ドキュメント、ナレッジベース、製品カタログ）について知る必要がある場合、重みに埋め込むよりも検索の方が安価で保守しやすいです。レッスン06を参照してください。</p><p><strong>第三に、ファインチューニング。</strong> プロンプトだけでは実現できない特定のスタイル、形式、または推論パターンをモデルに身につけさせたいときに使います。一貫した構造化出力が必要なとき。大規模モデルを小規模なモデルに蒸留したいとき。レイテンシが重要で、少数事例のプロンプトによる追加トークンを負担できないとき。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph TD
+    Start["Need better model behavior?"] --&gt; PE["Try prompt engineering"]
+    PE --&gt;|"Works"| Done["Ship it"]
+    PE --&gt;|"Not enough"| RAG["Need external knowledge?"]
+    RAG --&gt;|"Yes"| RAGBuild["Build RAG pipeline"]
+    RAG --&gt;|"No, need style/format change"| FT["Fine-tune with LoRA/QLoRA"]
+    RAGBuild --&gt;|"Works"| Done
+    RAGBuild --&gt;|"Also need style change"| FT
+    FT --&gt; Done
+
+    style Start fill:#1a1a2e,stroke:#e94560,color:#fff
+    style Done fill:#0f3460,stroke:#16213e,color:#fff</div></div></div></details><div class="lesson-figure" data-figure="lora-params"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">lora-params</span><span class="figure-note">静的ビルドでは省略されたインタラクティブな図</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><p>私たちは純粋なPyTorchでLoRAをゼロから実装する。ライブラリなし。魔法なし。あなたはLoRAレイヤーを構築し、モデルに注入し、学習し、重みを再びマージする。</p><h3 id="step-1-the-lora-layer">ステップ 1: LoRA 層（The LoRA Layer）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch
+import torch.nn as nn
+import math
+
+class LoRALayer(nn.Module):
+    def __init__(self, in_features, out_features, rank=8, alpha=16):
+        super().__init__()
+        self.rank = rank
+        self.alpha = alpha
+        self.scaling = alpha / rank
+
+        self.A = nn.Parameter(torch.randn(in_features, rank) * (1 / math.sqrt(rank)))
+        self.B = nn.Parameter(torch.zeros(rank, out_features))
+
+    def forward(self, x):
+        return (x @ self.A @ self.B) * self.scaling">Copy</button><code><span class="syn-keyword">import</span> torch
+<span class="syn-keyword">import</span> torch.nn <span class="syn-keyword">as</span> nn
+<span class="syn-keyword">import</span> math
+
+<span class="syn-keyword">class</span> LoRALayer(nn.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, in_features, out_features, rank=<span class="syn-number">8</span>, alpha=<span class="syn-number">16</span>):
+        super().__init__()
+        <span class="syn-keyword">self</span>.rank = rank
+        <span class="syn-keyword">self</span>.alpha = alpha
+        <span class="syn-keyword">self</span>.scaling = alpha / rank
+
+        <span class="syn-keyword">self</span>.A = nn.Parameter(torch.randn(in_features, rank) * (<span class="syn-number">1</span> / math.sqrt(rank)))
+        <span class="syn-keyword">self</span>.B = nn.Parameter(torch.zeros(rank, out_features))
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        <span class="syn-keyword">return</span> (x @ <span class="syn-keyword">self</span>.A @ <span class="syn-keyword">self</span>.B) * <span class="syn-keyword">self</span>.scaling</code></pre><p>Aはスケーリングされたランダム値で初期化されます。Bはゼロで初期化されます。積BAはゼロから始まるため、モデルは元の動作で始まります。</p><h3 id="step-2-lora-wrapped-linear-layer">ステップ2: LoRAでラップした線形レイヤー</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="class LinearWithLoRA(nn.Module):
+    def __init__(self, linear, rank=8, alpha=16):
+        super().__init__()
+        self.linear = linear
+        self.lora = LoRALayer(
+            linear.in_features, linear.out_features, rank, alpha
+        )
+
+        for param in self.linear.parameters():
+            param.requires_grad = False
+
+    def forward(self, x):
+        return self.linear(x) + self.lora(x)">Copy</button><code><span class="syn-keyword">class</span> LinearWithLoRA(nn.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, linear, rank=<span class="syn-number">8</span>, alpha=<span class="syn-number">16</span>):
+        super().__init__()
+        <span class="syn-keyword">self</span>.linear = linear
+        <span class="syn-keyword">self</span>.lora = LoRALayer(
+            linear.in_features, linear.out_features, rank, alpha
+        )
+
+        <span class="syn-keyword">for</span> param <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.linear.parameters():
+            param.requires_grad = <span class="syn-keyword">False</span>
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.linear(x) + <span class="syn-keyword">self</span>.lora(x)</code></pre><p>元の線形層は凍結されています。LoRAパラメータ（AとB）のみがトレーニング可能です。</p><h3 id="step-3-inject-lora-into-a-model">ステップ3：モデルへのLoRAの注入</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def inject_lora(model, target_modules, rank=8, alpha=16):
+    for param in model.parameters():
+        param.requires_grad = False
+
+    lora_layers = {}
+    for name, module in model.named_modules():
+        if isinstance(module, nn.Linear):
+            if any(t in name for t in target_modules):
+                parent_name = ".".join(name.split(".")[:-1])
+                child_name = name.split(".")[-1]
+                parent = dict(model.named_modules())[parent_name]
+                lora_linear = LinearWithLoRA(module, rank, alpha)
+                setattr(parent, child_name, lora_linear)
+                lora_layers[name] = lora_linear
+    return lora_layers'>Copy</button><code><span class="syn-keyword">def</span> inject_lora(model, target_modules, rank=<span class="syn-number">8</span>, alpha=<span class="syn-number">16</span>):
+    <span class="syn-keyword">for</span> param <span class="syn-keyword">in</span> model.parameters():
+        param.requires_grad = <span class="syn-keyword">False</span>
+
+    lora_layers = {}
+    <span class="syn-keyword">for</span> name, module <span class="syn-keyword">in</span> model.named_modules():
+        <span class="syn-keyword">if</span> isinstance(module, nn.Linear):
+            <span class="syn-keyword">if</span> any(t <span class="syn-keyword">in</span> name <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> target_modules):
+                parent_name = <span class="syn-string">"."</span>.join(name.split(<span class="syn-string">"."</span>)[:-<span class="syn-number">1</span>])
+                child_name = name.split(<span class="syn-string">"."</span>)[-<span class="syn-number">1</span>]
+                parent = dict(model.named_modules())[parent_name]
+                lora_linear = LinearWithLoRA(module, rank, alpha)
+                setattr(parent, child_name, lora_linear)
+                lora_layers[name] = lora_linear
+    <span class="syn-keyword">return</span> lora_layers</code></pre><p>まず、モデルのすべてのパラメータを凍結します。次にモデルのツリーを辿り、ターゲット名に一致する線形層を見つけ、それらをLoRAラップされたバージョンに置き換えます。LoRAのA行列とB行列が、モデル全体で唯一の学習対象パラメータです。</p><h3 id="step-4-count-parameters">ステップ 4: パラメータを数える</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def count_parameters(model):
+    total = sum(p.numel() for p in model.parameters())
+    trainable = sum(p.numel() for p in model.parameters() if p.requires_grad)
+    frozen = total - trainable
+    return {
+        "total": total,
+        "trainable": trainable,
+        "frozen": frozen,
+        "trainable_pct": 100 * trainable / total if total &gt; 0 else 0
+    }'>Copy</button><code><span class="syn-keyword">def</span> count_parameters(model):
+    total = sum(p.numel() <span class="syn-keyword">for</span> p <span class="syn-keyword">in</span> model.parameters())
+    trainable = sum(p.numel() <span class="syn-keyword">for</span> p <span class="syn-keyword">in</span> model.parameters() <span class="syn-keyword">if</span> p.requires_grad)
+    frozen = total - trainable
+    <span class="syn-keyword">return</span> {
+        <span class="syn-string">"total"</span>: total,
+        <span class="syn-string">"trainable"</span>: trainable,
+        <span class="syn-string">"frozen"</span>: frozen,
+        <span class="syn-string">"trainable_pct"</span>: <span class="syn-number">100</span> * trainable / total <span class="syn-keyword">if</span> total &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0</span>
+    }</code></pre><h3 id="step-5-merge-weights-back">ステップ5：重みをマージして戻す</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def merge_lora_weights(model):
+    for name, module in model.named_modules():
+        if isinstance(module, LinearWithLoRA):
+            with torch.no_grad():
+                merged = (
+                    module.lora.A @ module.lora.B
+                ) * module.lora.scaling
+                module.linear.weight.data += merged.T
+            parent_name = ".".join(name.split(".")[:-1])
+            child_name = name.split(".")[-1]
+            if parent_name:
+                parent = dict(model.named_modules())[parent_name]
+            else:
+                parent = model
+            setattr(parent, child_name, module.linear)'>Copy</button><code><span class="syn-keyword">def</span> merge_lora_weights(model):
+    <span class="syn-keyword">for</span> name, module <span class="syn-keyword">in</span> model.named_modules():
+        <span class="syn-keyword">if</span> isinstance(module, LinearWithLoRA):
+            <span class="syn-keyword">with</span> torch.no_grad():
+                merged = (
+                    module.lora.A @ module.lora.B
+                ) * module.lora.scaling
+                module.linear.weight.data += merged.T
+            parent_name = <span class="syn-string">"."</span>.join(name.split(<span class="syn-string">"."</span>)[:-<span class="syn-number">1</span>])
+            child_name = name.split(<span class="syn-string">"."</span>)[-<span class="syn-number">1</span>]
+            <span class="syn-keyword">if</span> parent_name:
+                parent = dict(model.named_modules())[parent_name]
+            <span class="syn-keyword">else</span>:
+                parent = model
+            setattr(parent, child_name, module.linear)</code></pre><p>マージ後、LoRA レイヤーは存在しません。モデルは元のモデルと同じサイズで、適応が重みに焼き込まれています。推論のオーバーヘッドはありません。</p><h3 id="step-6-simulated-qlora-quantization">ステップ6：QLoRA 量子化のシミュレーション</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def quantize_to_nf4(tensor, block_size=64):
+    blocks = tensor.reshape(-1, block_size)
+    scales = blocks.abs().max(dim=1, keepdim=True).values / 7.0
+    scales = torch.clamp(scales, min=1e-8)
+    quantized = torch.round(blocks / scales).clamp(-8, 7).to(torch.int8)
+    return quantized, scales
+
+def dequantize_from_nf4(quantized, scales, original_shape):
+    dequantized = quantized.float() * scales
+    return dequantized.reshape(original_shape)">Copy</button><code><span class="syn-keyword">def</span> quantize_to_nf4(tensor, block_size=<span class="syn-number">64</span>):
+    blocks = tensor.reshape(-<span class="syn-number">1</span>, block_size)
+    scales = blocks.abs().max(dim=<span class="syn-number">1</span>, keepdim=<span class="syn-keyword">True</span>).values / <span class="syn-number">7.0</span>
+    scales = torch.clamp(scales, min=1e-<span class="syn-number">8</span>)
+    quantized = torch.round(blocks / scales).clamp(-<span class="syn-number">8</span>, <span class="syn-number">7</span>).to(torch.int8)
+    <span class="syn-keyword">return</span> quantized, scales
+
+<span class="syn-keyword">def</span> dequantize_from_nf4(quantized, scales, original_shape):
+    dequantized = quantized.float() * scales
+    <span class="syn-keyword">return</span> dequantized.reshape(original_shape)</code></pre><p>これは、重みを 64 のブロック内で 16 の離散レベルにマッピングすることで 4 量子化をシミュレートします。本番の QLoRA は、GPU での真の NF4 には bitsandbytes ライブラリを使用します。</p><h3 id="step-7-training-loop">ステップ7：トレーニングループ</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def train_lora(model, data, epochs=5, lr=1e-3, batch_size=4):
+    optimizer = torch.optim.AdamW(
+        [p for p in model.parameters() if p.requires_grad], lr=lr
+    )
+    criterion = nn.MSELoss()
+
+    losses = []
+    for epoch in range(epochs):
+        epoch_loss = 0.0
+        n_batches = 0
+        indices = torch.randperm(len(data["inputs"]))
+
+        for i in range(0, len(indices), batch_size):
+            batch_idx = indices[i:i + batch_size]
+            x = data["inputs"][batch_idx]
+            y = data["targets"][batch_idx]
+
+            output = model(x)
+            loss = criterion(output, y)
+
+            optimizer.zero_grad()
+            loss.backward()
+            optimizer.step()
+
+            epoch_loss += loss.item()
+            n_batches += 1
+
+        avg_loss = epoch_loss / n_batches
+        losses.append(avg_loss)
+
+    return losses'>Copy</button><code><span class="syn-keyword">def</span> train_lora(model, data, epochs=<span class="syn-number">5</span>, lr=1e-<span class="syn-number">3</span>, batch_size=<span class="syn-number">4</span>):
+    optimizer = torch.optim.AdamW(
+        [p <span class="syn-keyword">for</span> p <span class="syn-keyword">in</span> model.parameters() <span class="syn-keyword">if</span> p.requires_grad], lr=lr
+    )
+    criterion = nn.MSELoss()
+
+    losses = []
+    <span class="syn-keyword">for</span> epoch <span class="syn-keyword">in</span> range(epochs):
+        epoch_loss = <span class="syn-number">0.0</span>
+        n_batches = <span class="syn-number">0</span>
+        indices = torch.randperm(len(data[<span class="syn-string">"inputs"</span>]))
+
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-number">0</span>, len(indices), batch_size):
+            batch_idx = indices[i:i + batch_size]
+            x = data[<span class="syn-string">"inputs"</span>][batch_idx]
+            y = data[<span class="syn-string">"targets"</span>][batch_idx]
+
+            output = model(x)
+            loss = criterion(output, y)
+
+            optimizer.zero_grad()
+            loss.backward()
+            optimizer.step()
+
+            epoch_loss += loss.item()
+            n_batches += <span class="syn-number">1</span>
+
+        avg_loss = epoch_loss / n_batches
+        losses.append(avg_loss)
+
+    <span class="syn-keyword">return</span> losses</code></pre><h3 id="step-8-full-demo">ステップ8：フルデモ</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def demo():
+    torch.manual_seed(42)
+    d_model = 256
+    n_classes = 10
+
+    model = nn.Sequential(
+        nn.Linear(d_model, 512),
+        nn.ReLU(),
+        nn.Linear(512, 512),
+        nn.ReLU(),
+        nn.Linear(512, n_classes),
+    )
+
+    n_samples = 500
+    x = torch.randn(n_samples, d_model)
+    y = torch.randint(0, n_classes, (n_samples,))
+    y_onehot = torch.zeros(n_samples, n_classes).scatter_(1, y.unsqueeze(1), 1.0)
+
+    data = {"inputs": x, "targets": y_onehot}
+
+    params_before = count_parameters(model)
+
+    lora_layers = inject_lora(
+        model, target_modules=["0", "2"], rank=8, alpha=16
+    )
+
+    params_after = count_parameters(model)
+
+    losses = train_lora(model, data, epochs=20, lr=1e-3)
+
+    merge_lora_weights(model)
+    params_merged = count_parameters(model)
+
+    return {
+        "params_before": params_before,
+        "params_after": params_after,
+        "params_merged": params_merged,
+        "losses": losses,
+    }'>Copy</button><code><span class="syn-keyword">def</span> demo():
+    torch.manual_seed(<span class="syn-number">42</span>)
+    d_model = <span class="syn-number">256</span>
+    n_classes = <span class="syn-number">10</span>
+
+    model = nn.Sequential(
+        nn.Linear(d_model, <span class="syn-number">512</span>),
+        nn.ReLU(),
+        nn.Linear(<span class="syn-number">512</span>, <span class="syn-number">512</span>),
+        nn.ReLU(),
+        nn.Linear(<span class="syn-number">512</span>, n_classes),
+    )
+
+    n_samples = <span class="syn-number">500</span>
+    x = torch.randn(n_samples, d_model)
+    y = torch.randint(<span class="syn-number">0</span>, n_classes, (n_samples,))
+    y_onehot = torch.zeros(n_samples, n_classes).scatter_(<span class="syn-number">1</span>, y.unsqueeze(<span class="syn-number">1</span>), <span class="syn-number">1.0</span>)
+
+    data = {<span class="syn-string">"inputs"</span>: x, <span class="syn-string">"targets"</span>: y_onehot}
+
+    params_before = count_parameters(model)
+
+    lora_layers = inject_lora(
+        model, target_modules=[<span class="syn-string">"0"</span>, <span class="syn-string">"2"</span>], rank=<span class="syn-number">8</span>, alpha=<span class="syn-number">16</span>
+    )
+
+    params_after = count_parameters(model)
+
+    losses = train_lora(model, data, epochs=<span class="syn-number">20</span>, lr=1e-<span class="syn-number">3</span>)
+
+    merge_lora_weights(model)
+    params_merged = count_parameters(model)
+
+    <span class="syn-keyword">return</span> {
+        <span class="syn-string">"params_before"</span>: params_before,
+        <span class="syn-string">"params_after"</span>: params_after,
+        <span class="syn-string">"params_merged"</span>: params_merged,
+        <span class="syn-string">"losses"</span>: losses,
+    }</code></pre><p>デモは小さなモデルを作成し、2つのレイヤーに LoRA を注入して学習し、重みをマージして元に戻します。パラメータ数は、フル学習時から LoRA 学習中は約1%の学習対象に減り、マージ後に元のアーキテクチャに戻ります。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>Hugging Face エコシステムを使えば、実モデルへの LoRA は約20行です:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from transformers import AutoModelForCausalLM, AutoTokenizer
+from peft import LoraConfig, get_peft_model, TaskType
+
+model = AutoModelForCausalLM.from_pretrained("meta-llama/Llama-3.1-8B")
+tokenizer = AutoTokenizer.from_pretrained("meta-llama/Llama-3.1-8B")
+
+lora_config = LoraConfig(
+    task_type=TaskType.CAUSAL_LM,
+    r=16,
+    lora_alpha=32,
+    lora_dropout=0.05,
+    target_modules=["q_proj", "v_proj"],
+)
+
+model = get_peft_model(model, lora_config)
+model.print_trainable_parameters()'>Copy</button><code><span class="syn-keyword">from</span> transformers <span class="syn-keyword">import</span> AutoModelForCausalLM, AutoTokenizer
+<span class="syn-keyword">from</span> peft <span class="syn-keyword">import</span> LoraConfig, get_peft_model, TaskType
+
+model = AutoModelForCausalLM.from_pretrained(<span class="syn-string">"meta-llama/Llama-3.1-8B"</span>)
+tokenizer = AutoTokenizer.from_pretrained(<span class="syn-string">"meta-llama/Llama-3.1-8B"</span>)
+
+lora_config = LoraConfig(
+    task_type=TaskType.CAUSAL_LM,
+    r=<span class="syn-number">16</span>,
+    lora_alpha=<span class="syn-number">32</span>,
+    lora_dropout=<span class="syn-number">0.05</span>,
+    target_modules=[<span class="syn-string">"q_proj"</span>, <span class="syn-string">"v_proj"</span>],
+)
+
+model = get_peft_model(model, lora_config)
+model.print_trainable_parameters()</code></pre><p>QLoRA の場合、bitsandbytes の量子化を追加します：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from transformers import BitsAndBytesConfig
+
+bnb_config = BitsAndBytesConfig(
+    load_in_4bit=True,
+    bnb_4bit_quant_type="nf4",
+    bnb_4bit_compute_dtype=torch.bfloat16,
+    bnb_4bit_use_double_quant=True,
+)
+
+model = AutoModelForCausalLM.from_pretrained(
+    "meta-llama/Llama-3.1-8B",
+    quantization_config=bnb_config,
+    device_map="auto",
+)
+
+model = get_peft_model(model, lora_config)'>Copy</button><code><span class="syn-keyword">from</span> transformers <span class="syn-keyword">import</span> BitsAndBytesConfig
+
+bnb_config = BitsAndBytesConfig(
+    load_in_4bit=<span class="syn-keyword">True</span>,
+    bnb_4bit_quant_type=<span class="syn-string">"nf4"</span>,
+    bnb_4bit_compute_dtype=torch.bfloat16,
+    bnb_4bit_use_double_quant=<span class="syn-keyword">True</span>,
+)
+
+model = AutoModelForCausalLM.from_pretrained(
+    <span class="syn-string">"meta-llama/Llama-3.1-8B"</span>,
+    quantization_config=bnb_config,
+    device_map=<span class="syn-string">"auto"</span>,
+)
+
+model = get_peft_model(model, lora_config)</code></pre><p>以上です。同じ学習ループ。同じデータパイプライン。ベースモデルは4-bitで、LoRAアダプタはfp16で学習し、全体は6GBに収まります。</p><p>Hugging Face Trainer（Hugging Face Trainer）での学習の場合：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from transformers import TrainingArguments, Trainer
+from datasets import load_dataset
+
+dataset = load_dataset("tatsu-lab/alpaca", split="train[:5000]")
+
+training_args = TrainingArguments(
+    output_dir="./lora-llama",
+    num_train_epochs=3,
+    per_device_train_batch_size=4,
+    gradient_accumulation_steps=4,
+    learning_rate=2e-4,
+    fp16=True,
+    logging_steps=10,
+    save_strategy="epoch",
+    optim="paged_adamw_8bit",
+)
+
+trainer = Trainer(
+    model=model,
+    args=training_args,
+    train_dataset=dataset,
+)
+
+trainer.train()
+
+model.save_pretrained("./lora-adapter")'>Copy</button><code><span class="syn-keyword">from</span> transformers <span class="syn-keyword">import</span> TrainingArguments, Trainer
+<span class="syn-keyword">from</span> datasets <span class="syn-keyword">import</span> load_dataset
+
+dataset = load_dataset(<span class="syn-string">"tatsu-lab/alpaca"</span>, split=<span class="syn-string">"train[:5000]"</span>)
+
+training_args = TrainingArguments(
+    output_dir=<span class="syn-string">"./lora-llama"</span>,
+    num_train_epochs=<span class="syn-number">3</span>,
+    per_device_train_batch_size=<span class="syn-number">4</span>,
+    gradient_accumulation_steps=<span class="syn-number">4</span>,
+    learning_rate=2e-<span class="syn-number">4</span>,
+    fp16=<span class="syn-keyword">True</span>,
+    logging_steps=<span class="syn-number">10</span>,
+    save_strategy=<span class="syn-string">"epoch"</span>,
+    optim=<span class="syn-string">"paged_adamw_8bit"</span>,
+)
+
+trainer = Trainer(
+    model=model,
+    args=training_args,
+    train_dataset=dataset,
+)
+
+trainer.train()
+
+model.save_pretrained(<span class="syn-string">"./lora-adapter"</span>)</code></pre><p>保存されたアダプタは10〜100MBです。ベースモデルは変更されません。フルモデルを再配布せずに、Hugging Face Hubでアダプタを共有できます。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/prompt-lora-advisor.md</code> -- 特定のタスクに合わせて LoRA のランク、ターゲットモジュール、ハイパーパラメータを決めるのを助けるプロンプト</li><li><code>outputs/skill-fine-tuning-guide.md</code> -- エージェントに、いつ・どのようにファインチューニングするかについての決定木を教えるスキル</li></ul><h2 id="exercises" class="">演習</h2><ol><li><strong>ランキングの ablation study.</strong> ランク2、4、8、16、32、64でデモを実行します。最終損失対ランクをプロットします。ランクを2倍にしても損失が半分でなくなる、収益逓減の点を見つけます。256次元特徴の単純な分類タスクでは、これはおそらくr=8〜16あたりです。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>ターゲットモジュール比較。</strong> inject_lora を変更し、レイヤー「0」のみ、「2」のみ、「4」のみ、および 3 つすべてを対象にします。各バリアントを 20 エポック トレーニングします。収束速度と最終損失を比較します。これは q_proj、v_proj、すべての線形層のいずれをターゲットにするかという実際の決定を模倣します。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>量子化誤差の分析。</strong> 訓練済みモデルの重み行列をquantize_to_nf4 / dequantize_from_nf4の前後で取ります。平均二乗誤差、最大絶対誤差、元の重みと再構築された重みの間の相関を計算します。block_sizeの値32、64、128、256で実験してください。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li><strong>マルチアダプタの提供。</strong> データの異なるサブセット（偶数インデックスと奇数インデックスなど）で2つのLoRAアダプタをトレーニングします。両方のアダプタを保存します。ベースモデルを1回だけ読み込み、その後アダプタを切り替えて、同じ入力でそれぞれ異なる出力を生成することを検証します。これが、本番システムが1つのベースから複数のファインチューニング済みモデルを提供する方法です。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li><strong>マージ vs. マージなしの推論。</strong> 同じ 100 個の入力で、LoRA モデルの merge_lora_weights 前後の出力を比較する。出力が一致することを検証する（浮動小数点誤差 1e-5 の範囲内）。次に両方の推論速度をベンチマークする。マージした方が単一の行列積になるため、2 回よりやや速いはず。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>LoRA</td><td class="col-says">「効率的なファインチューニング」</td><td>Low-Rank Adaptation: ベース重みを凍結し、フル重み更新を近似する 2 つの小さな行列 A と B を訓練する</td></tr><tr><td>QLoRA</td><td class="col-says">「ラップトップでファインチューニングする」</td><td>量子化LoRA: ベースモデルを4ビットNF4で読み込み、その上でLoRAアダプターをfp16で学習し、6GBのVRAMで7Bのファインチューニングを可能にする</td></tr><tr><td>Rank（r）</td><td class="col-says">「モデルがどれだけ学習できるか」</td><td>A 行列と B 行列の内次元。表現力とパラメータ数のトレードオフを制御します。</td></tr><tr><td>Alpha</td><td class="col-says">「LoRAの学習率（LoRA learning rate）」</td><td>LoRA 出力に適用されるスケール係数。<span class="math-inline" data-math="inline">\alpha/r</span> が最終出力への適応の寄与をスケールする</td></tr><tr><td>NF4</td><td class="col-says">"4-bit 量子化"</td><td>Normal Float 4：正規分布の分位点に量子化レベルを持つ4ビットデータ型で、ニューラルネットワークの重みに最適</td></tr><tr><td>Adapter</td><td class="col-says">「訓練された小さな部分」</td><td>LoRAのA行列とB行列を別ファイル（10〜100MB）として保存し、ベースモデルのどのコピーにも上に読み込める</td></tr><tr><td>ターゲットモジュール</td><td class="col-says">「LoRAにどの層を使うか」</td><td>LoRA アダプターが注入される特定の線形層（q_proj、v_proj など）</td></tr><tr><td>マージ</td><td class="col-says">「組み込む」</td><td><span class="math-inline" data-math="inline">W + (\alpha/r) \cdot BA</span> を計算し、元の重みを置き換えることで、推論時のアダプターのオーバーヘッドをなくします</td></tr><tr><td>ページングオプティマイザー</td><td class="col-says">「学習中にOOMを起こさない」</td><td>GPU メモリが不足したとき、オプティマイザ状態（Adam のモメンタム、分散）を CPU へオフロードする</td></tr><tr><td>壊滅的な忘却</td><td class="col-says">「ファインチューニングが他のすべてを壊した」</td><td>すべての重みを更新すると、モデルが以前学習した能力を失うとき</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li>Hu ら、"LoRA: Low-Rank Adaptation of Large Language Models"（2021）— 低ランク分解法を導入した原論文で、GPT-3 175B で、ランク 4 まで低い設定で検証された</li><li>Dettmers et al., "QLoRA: Efficient Finetuning of Quantized Language Models" (2023) -- NF4、double quantization、paged optimizers を導入し、48GB の単一 GPU で 65B のファインチューニングを可能にする</li><li>PEFT ライブラリのドキュメント（huggingface.co/docs/peft）-- Hugging Face エコシステムにおける LoRA、QLoRA、その他のパラメータ効率の良い手法の標準ライブラリ</li><li>Yadav ら、「TIES-Merging: Resolving Interference When Merging Models」（2023）-- 品質劣化なしに複数の LoRA アダプターを組み合わせるための手法</li><li><a href="https://arxiv.org/abs/2305.18290" target="_blank" rel="noopener">Rafailov et al., "Direct Preference Optimization: Your Language Model is Secretly a Reward Model" (NeurIPS 2023)</a> -- DPOの導出。SFTの後にある選好チューニング段階で、報酬モデルは不要。</li><li><a href="https://huggingface.co/docs/trl/" target="_blank" rel="noopener">TRL documentation</a> -- <code>SFTTrainer</code>、<code>DPOTrainer</code>、<code>KTOTrainer</code>、および PEFT/bitsandbytes/Unsloth との統合面に関する公式リファレンス。</li><li><a href="https://docs.unsloth.ai/" target="_blank" rel="noopener">Unsloth ドキュメント</a> -- ファインチューニングのスループットを2倍にし、メモリを半減させる融合カーネル（fused kernels）。TRL の下に立つ性能レイヤー。</li><li><a href="https://axolotl-ai-cloud.github.io/axolotl/" target="_blank" rel="noopener">Axolotl ドキュメント</a> -- YAML 構成によるマルチ GPU SFT/DPO/QLoRA トレーナー; 手書きスクリプトの代替となる構成即コード。</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">LoRA（Low-Rank Adaptation、低ランク適応）の核心的な洞察とは何か。</div><button type="button" class="quiz-opt">小型モデルのほうが常に優れています</button><button type="button" class="quiz-opt">ファインチューニング中の重み更新は内在的なランクが低いため、フル重み行列を更新する代わりに 2 つの小さな行列で近似できる</button><button type="button" class="quiz-opt">ほとんどのウェイトは重要でない</button><button type="button" class="quiz-opt">ファインチューニング（Fine-tuning）には最終層だけが必要です</button><div class="quiz-exp">Aghajanyan らは、ファインチューニングによる更新が低次元の部分空間を占めることを示した。LoRA は、更新を W + BA として表現し、B（d x r）と A（r x d）が小さなランク r（通常 8〜64）であることを利用する。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">LoRAは8Bモデルのフルファインチューニングと比較してどれくらいのメモリを節約しますか？</div><button type="button" class="quiz-opt">ディスク容量を節約するのみ</button><button type="button" class="quiz-opt">節約なし</button><button type="button" class="quiz-opt">約56GBから約6GBへ、ベース重みを凍結したまま1%未満のパラメータのみを訓練する</button><button type="button" class="quiz-opt">50%削減</button><div class="quiz-exp">フルファインチューニングには80億パラメータすべて（約56GB）の勾配とオプティマイザ状態が必要である。LoRAはベース重みを凍結し、アダプタ行列のみ（ランク16で約8000万パラメータ）を訓練するため、合計約6GBで済む。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">QLoRAとは何か？</div><button type="button" class="quiz-opt">異なる微調整アルゴリズム</button><button type="button" class="quiz-opt">量子化されたアクティベーションへのLoRA適用</button><button type="button" class="quiz-opt">量子化LoRA：ベースモデルは4ビット精度で読み込まれ、LoRAアダプターは16ビットで訓練され、両手法のメモリ節約を組み合わせます</button><button type="button" class="quiz-opt">LoRAのより高速なバージョン</button><div class="quiz-exp">QLoRA（Dettmersら）は、凍結されたベースモデルを4ビット（NF4量子化）で読み込み、LoRAアダプターをFP16/BF16で訓練します。これにより、6GBのVRAMを持つ単一のコンシューマGPUで7Bモデルのファインチューニングが可能になります。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">LoRAの&#x27;rank&#x27;パラメータ（r）は何を制御しますか？</div><button type="button" class="quiz-opt">学習率</button><button type="button" class="quiz-opt">トレーニングエポック数</button><button type="button" class="quiz-opt">アダプタの容量：ランクが高いほど複雑な適応を捉えられますが、より多くのパラメータとメモリを使います</button><button type="button" class="quiz-opt">ファインチューニングする層の数</button><div class="quiz-exp">ランク r はアダプタ行列 A（r x d）と B（d x r）のサイズを決める。ランク 4 は非常に少ないパラメータを学習する（高速・低コスト）。ランク 64 はより多くのパラメータを学習する（より表現力が高い）。ほとんどのタスクはランク 8〜32 でうまく機能する。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">LoRAの重みを作中モデルに統合すると、どうなるのか？</div><button type="button" class="quiz-opt">マージは不可能</button><button type="button" class="quiz-opt">モデルは大きくなります</button><button type="button" class="quiz-opt">モデルは再トレーニングする必要があります</button><button type="button" class="quiz-opt">アダプタ行列はベース重みに追加され（W_merged = W_base + B*A）、推論オーバーヘッドのない標準モデルを生成します</button><div class="quiz-exp">LoRA は W_base + B*A を追加するため、B*A を一度計算して W_base に恒久的に追加できます。マージされたモデルは元のモデルと同じアーキテクチャと推論速度を持ち、アダプターのオーバーヘッドはありません。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/11-llm-engineering/07-advanced-rag/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">高度なRAG（チャンキング、リランキング、ハイブリッド検索）</div></a><a class="pg-next" href="../../../phases/11-llm-engineering/09-function-calling/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">関数呼び出しとツール使用</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

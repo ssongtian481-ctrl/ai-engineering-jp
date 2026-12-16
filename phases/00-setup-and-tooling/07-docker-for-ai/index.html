@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 向け Docker｜フェーズ00 セットアップとツール｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 開発環境 02 Gitとコラボレーション 03 GPUセットアップとクラウド 04 APIとキー 05 Jupyter Noteb…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/00-setup-and-tooling/07-docker-for-ai/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="AI 向け Docker｜フェーズ00 セットアップとツール｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 開発環境 02 Gitとコラボレーション 03 GPUセットアップとクラウド 04 APIとキー 05 Jupyter Noteb…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/00-setup-and-tooling/07-docker-for-ai/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AI 向け Docker｜フェーズ00 セットアップとツール｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 開発環境 02 Gitとコラボレーション 03 GPUセットアップとクラウド 04 APIとキー 05 Jupyter Noteb…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ00 セットアップとツール", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/00-setup-and-tooling/"}, {"@type": "ListItem", "position": 3, "name": "AI 向け Docker", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/00-setup-and-tooling/07-docker-for-ai/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "AI 向け Docker", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 開発環境 02 Gitとコラボレーション 03 GPUセットアップとクラウド 04 APIとキー 05 Jupyter Noteb…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/00-setup-and-tooling/07-docker-for-ai/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item active" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><div class="nav-lessons"><a href="../../../phases/00-setup-and-tooling/01-dev-environment/index.html">01 開発環境</a><a href="../../../phases/00-setup-and-tooling/02-git-and-collaboration/index.html">02 Gitとコラボレーション</a><a href="../../../phases/00-setup-and-tooling/03-gpu-setup-and-cloud/index.html">03 GPUセットアップとクラウド</a><a href="../../../phases/00-setup-and-tooling/04-apis-and-keys/index.html">04 APIとキー</a><a href="../../../phases/00-setup-and-tooling/05-jupyter-notebooks/index.html">05 Jupyter Notebook</a><a href="../../../phases/00-setup-and-tooling/06-python-environments/index.html">06 Python環境</a><a class="active" href="../../../phases/00-setup-and-tooling/07-docker-for-ai/index.html">07 AI 向け Docker</a><a href="../../../phases/00-setup-and-tooling/08-editor-setup/index.html">08 エディターの設定</a><a href="../../../phases/00-setup-and-tooling/09-data-management/index.html">09 データ管理</a><a href="../../../phases/00-setup-and-tooling/10-terminal-and-shell/index.html">10 端末とシェル</a><a href="../../../phases/00-setup-and-tooling/11-linux-for-ai/index.html">11 AI 向け Linux</a><a href="../../../phases/00-setup-and-tooling/12-debugging-and-profiling/index.html">12 デバッグとプロファイリング</a><a href="../../../phases/00-setup-and-tooling/13-python-for-ai-engineering/index.html">13 AIエンジニアリングのためのPython</a><a href="../../../phases/00-setup-and-tooling/14-domestic-gpu-ecosystems/index.html">14 国内GPUエコシステム: Ascend、Cambricon、およびハードウェア選択</a></div><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/00-setup-and-tooling/index.html">00 セットアップとツール</a><span>/</span><span>AI 向け Docker</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">AI 向け Docker</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約60分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Docker</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: フェーズ 0、レッスン 01 と 03</span></div>
+</header>
+<article class="content">
+<div class="motto">コンテナにより「自分の環境では動く」は過去の話になる。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>DockerfileからCUDA、PyTorch、AIライブラリを含むGPU対応Dockerイメージを構築する</li><li>コンテナの再構築をまたいでモデル、データセット、コードを永続化するために、ホストのディレクトリをボリュームとしてマウントする</li><li>NVIDIA Container Toolkitを設定して、コンテナ内でGPUを公開します</li><li>Docker Compose を使ったマルチサービス AI アプリケーション（推論サーバー + ベクトルデータベース）のオーケストレーション</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">ノートPCでPyTorch 2.3、CUDA 12.4、Python 3.12を使ってモデルを訓練しました。同僚の環境はPyTorch 2.1、CUDA 11.8、Python 3.10です。彼らのマシンではモデルがクラッシュしますが、Dockerfileはどちらでも動作します。</p><p>AIプロジェクトは依存関係の悪夢です。典型的なスタックにはPython、PyTorch、CUDAドライバ、cuDNN、システムレベルのCライブラリ、そしてflash-attnのような正確なコンパイラー・バージョンを必要とする特殊なパッケージが含まれます。Dockerはこのすべてを1つのイメージにまとめて、どこでも同一に動作します。</p><h2 id="the-concept" class="">概念</h2><p>Docker はコード、ランタイム、ライブラリ、システムツールをコンテナと呼ばれる隔離された単位にまとめる。軽量な仮想マシンだと考えてよいが、独自のカーネルを動かすのではなくホスト OS のカーネルを共有するため、分単位ではなく秒単位で起動する。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph TD
+    subgraph without["Without Docker"]
+        A1["Your machine&lt;br/&gt;Python 3.12&lt;br/&gt;CUDA 12.4&lt;br/&gt;PyTorch 2.3"] --&gt;|crashes| X1["???"]
+        A2["Their machine&lt;br/&gt;Python 3.10&lt;br/&gt;CUDA 11.8&lt;br/&gt;PyTorch 2.1"] --&gt;|crashes| X2["???"]
+        A3["Server&lt;br/&gt;Python 3.11&lt;br/&gt;CUDA 12.1&lt;br/&gt;PyTorch 2.2"] --&gt;|crashes| X3["???"]
+    end
+
+    subgraph with_docker["With Docker — Same image everywhere"]
+        B1["Your machine&lt;br/&gt;Python 3.12 | CUDA 12.4&lt;br/&gt;PyTorch 2.3 | Your code"]
+        B2["Their machine&lt;br/&gt;Python 3.12 | CUDA 12.4&lt;br/&gt;PyTorch 2.3 | Your code"]
+        B3["Server&lt;br/&gt;Python 3.12 | CUDA 12.4&lt;br/&gt;PyTorch 2.3 | Your code"]
+    end</div></div></div></details><h3 id="why-ai-projects-need-docker-more-than-most">なぜAIプロジェクトはほとんどの場合よりもDockerを必要とするのか</h3><ol><li><strong>GPU ドライバーは脆い.</strong> CUDA 12.4 のコードは CUDA 11.8 では動きません。Docker は NVIDIA Container Toolkit 経由でホストの GPU ドライバーを共有しながら、CUDA ツールキットをコンテナ内に隔離します。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>モデル重みは大きい。</strong> 7Bパラメータのモデルはfp16で14 GBです。再構築のたびに再ダウンロードしたくはありません。Dockerボリュームを使えば、ホストからmodelsディレクトリをマウントできます。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>マルチサービスアーキテクチャは一般的。</strong> 実際のAIアプリは単なるPythonスクリプトではない。推論サーバ、RAG用のベクトルデータベース、場合によってはWebフロントエンドがある。Docker Composeがこれらすべてを1コマンドでオーケストレーションする。</li></ol><h3 id="key-vocabulary">主要な語彙（Key vocabulary）</h3><div class="table-wrap"><table><thead><tr><th>用語</th><th>何を意味するか</th></tr></thead><tbody><tr><td>画像</td><td>読み取り専用のテンプレート。あなたのレシピ。Dockerfileから構築します。</td></tr><tr><td>コンテナ</td><td>イメージの実行中のインスタンス。あなたのキッチン。</td></tr><tr><td>Dockerfile</td><td>画像を構築する指示。レイヤーごとに。</td></tr><tr><td>音量</td><td>コンテナの再起動をまたいで存続する永続ストレージ。</td></tr><tr><td>docker-compose</td><td>YAMLでマルチコンテナアプリケーションを定義するためのツール。</td></tr></tbody></table></div><h3 id="common-container-patterns-in-ai">AIにおける一般的なコンテナパターン</h3><pre><button class="code-copy" data-code="Dev Container
+  Full toolkit. Editor support. Jupyter. Debugging tools.
+  Used during development and experimentation.
+
+Training Container
+  Minimal. Just the training script and dependencies.
+  Runs on GPU clusters. No editor, no Jupyter.
+
+Inference Container
+  Optimized for serving. Small image. Fast cold start.
+  Runs behind a load balancer in production.">Copy</button><code>Dev Container
+  Full toolkit. Editor support. Jupyter. Debugging tools.
+  Used during development and experimentation.
+
+Training Container
+  Minimal. Just the training script and dependencies.
+  Runs on GPU clusters. No editor, no Jupyter.
+
+Inference Container
+  Optimized <span class="syn-keyword">for</span> serving. Small image. Fast cold start.
+  Runs behind a load balancer in production.</code></pre><div class="lesson-figure" data-figure="s0-image-layers"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">s0-image-layers</span><span class="figure-note">静的ビルドでは対話型フィギュアは省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-install-docker">ステップ 1: Docker のインストール（Install Docker）</h3><pre><span class="code-lang">bash</span><button class="code-copy" data-code="# macOS
+brew install --cask docker
+open /Applications/Docker.app
+
+# Ubuntu
+curl -fsSL https://get.docker.com | sh
+sudo usermod -aG docker $USER
+# Log out and back in for group change to take effect">Copy</button><code><span class="syn-comment"># macOS</span>
+brew install --cask docker
+open /Applications/Docker.app
+
+<span class="syn-comment"># Ubuntu</span>
+curl -fsSL https:<span class="syn-comment">//get.docker.com | sh</span>
+sudo usermod -aG docker $USER
+<span class="syn-comment"># Log out and back in for group change to take effect</span></code></pre><p>検証:</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="docker --version
+docker run hello-world">Copy</button><code>docker --version
+docker run hello-world</code></pre><h3 id="step-2-install-nvidia-container-toolkit-linux-with-nvidia-gpu">ステップ2：NVIDIA Container Toolkitをインストールする（NVIDIA GPU搭載のLinux）</h3><p>これにより Docker コンテナが GPU にアクセスできるようになります。macOS と Windows（WSL2）のユーザーはこれを省略できます。これらのプラットフォームでは Docker Desktop が GPU パススルーを異なる方法で処理するためです。</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
+curl -fsSL https://nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg
+curl -s -L https://nvidia.github.io/libnvidia-container/$distribution/libnvidia-container.list | \
+    sed 's#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \
+    sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
+
+sudo apt-get update
+sudo apt-get install -y nvidia-container-toolkit
+sudo nvidia-ctk runtime configure --runtime=docker
+sudo systemctl restart docker">Copy</button><code>distribution=$(. /etc/os-release;echo $ID$VERSION_ID)
+curl -fsSL https:<span class="syn-comment">//nvidia.github.io/libnvidia-container/gpgkey | sudo gpg --dearmor -o /usr/share/keyrings/nvidia-container-toolkit-keyring.gpg</span>
+curl -s -L https:<span class="syn-comment">//nvidia.github.io/libnvidia-container/$distribution/libnvidia-container.list | \</span>
+    sed 's<span class="syn-comment">#deb https://#deb [signed-by=/usr/share/keyrings/nvidia-container-toolkit-keyring.gpg] https://#g' | \</span>
+    sudo tee /etc/apt/sources.list.d/nvidia-container-toolkit.list
+
+sudo apt-get update
+sudo apt-get install -y nvidia-container-toolkit
+sudo nvidia-ctk runtime configure --runtime=docker
+sudo systemctl restart docker</code></pre><p>コンテナ内でGPUアクセスをテスト：</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="docker run --rm --gpus all nvidia/cuda:12.4.1-base-ubuntu22.04 nvidia-smi">Copy</button><code>docker run --rm --gpus all nvidia/cuda:<span class="syn-number">12.4</span>.<span class="syn-number">1</span>-base-ubuntu22.<span class="syn-number">04</span> nvidia-smi</code></pre><p>GPU の情報が表示される場合、ツールキットは動作しています。</p><h3 id="step-3-understand-base-images">ステップ 3: ベース画像を理解する</h3><p>正しいベースイメージを選ぶと、デバッグに何時間も節約できる。</p><pre><button class="code-copy" data-code="nvidia/cuda:12.4.1-devel-ubuntu22.04
+  Full CUDA toolkit. Compilers included.
+  Use for: building packages that need nvcc (flash-attn, bitsandbytes)
+  Size: ~4 GB
+
+nvidia/cuda:12.4.1-runtime-ubuntu22.04
+  CUDA runtime only. No compilers.
+  Use for: running pre-built code
+  Size: ~1.5 GB
+
+pytorch/pytorch:2.6.0-cuda12.4-cudnn9-runtime
+  PyTorch pre-installed on top of CUDA.
+  Use for: skipping the PyTorch install step
+  Size: ~6 GB
+
+python:3.12-slim
+  No CUDA. CPU only.
+  Use for: inference on CPU, lightweight tools
+  Size: ~150 MB">Copy</button><code>nvidia/cuda:<span class="syn-number">12.4</span>.<span class="syn-number">1</span>-devel-ubuntu22.<span class="syn-number">04</span>
+  Full CUDA toolkit. Compilers included.
+  Use <span class="syn-keyword">for</span>: building packages that need nvcc (flash-attn, bitsandbytes)
+  Size: ~<span class="syn-number">4</span> GB
+
+nvidia/cuda:<span class="syn-number">12.4</span>.<span class="syn-number">1</span>-runtime-ubuntu22.<span class="syn-number">04</span>
+  CUDA runtime only. No compilers.
+  Use <span class="syn-keyword">for</span>: running pre-built code
+  Size: ~<span class="syn-number">1.5</span> GB
+
+pytorch/pytorch:<span class="syn-number">2.6</span>.<span class="syn-number">0</span>-cuda12.<span class="syn-number">4</span>-cudnn9-runtime
+  PyTorch pre-installed on top of CUDA.
+  Use <span class="syn-keyword">for</span>: skipping the PyTorch install step
+  Size: ~<span class="syn-number">6</span> GB
+
+python:<span class="syn-number">3.12</span>-slim
+  No CUDA. CPU only.
+  Use <span class="syn-keyword">for</span>: inference on CPU, lightweight tools
+  Size: ~<span class="syn-number">150</span> MB</code></pre><h3 id="step-4-write-a-dockerfile-for-ai-development">ステップ4: AI 開発用 Dockerfile を書く</h3><p><code>code/Dockerfile</code>のDockerfileはこちらです。順に説明します:</p><pre><span class="code-lang">dockerfile</span><button class="code-copy" data-code='FROM --platform=linux/amd64 nvidia/cuda:12.4.1-devel-ubuntu22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PYTHONUNBUFFERED=1
+
+RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends \
+    software-properties-common \
+    git \
+    curl \
+    build-essential \
+    &amp;&amp; add-apt-repository -y ppa:deadsnakes/ppa \
+    &amp;&amp; apt-get update &amp;&amp; apt-get install -y --no-install-recommends \
+    python3.12 \
+    python3.12-venv \
+    python3.12-dev \
+    &amp;&amp; rm -rf /var/lib/apt/lists/*
+
+RUN update-alternatives --install /usr/bin/python python /usr/bin/python3.12 1
+
+RUN curl -sSL https://raw.githubusercontent.com/pypa/get-pip/3b73145063be545b649ad9ca83ea8da5fc915a4f/public/get-pip.py -o /tmp/get-pip.py \
+    &amp;&amp; echo "a341e1a43e38001c551a1508a73ff23636a11970b61d901d9a1cad2a18f57055  /tmp/get-pip.py" | sha256sum -c - \
+    &amp;&amp; python /tmp/get-pip.py \
+    &amp;&amp; rm /tmp/get-pip.py \
+    &amp;&amp; update-alternatives --install /usr/bin/pip pip /usr/local/bin/pip3.12 1
+
+RUN python -m pip install --no-cache-dir --upgrade pip setuptools wheel
+
+RUN python -m pip install --no-cache-dir \
+    torch==2.6.0+cu124 \
+    torchvision==0.21.0+cu124 \
+    torchaudio==2.6.0+cu124 \
+    --index-url https://download.pytorch.org/whl/cu124
+
+RUN python -m pip install --no-cache-dir \
+    numpy \
+    pandas \
+    scikit-learn \
+    matplotlib \
+    jupyter \
+    transformers \
+    datasets \
+    accelerate \
+    safetensors
+
+WORKDIR /workspace
+
+VOLUME ["/workspace", "/models"]
+
+EXPOSE 8888
+
+CMD ["python"]'>Copy</button><code>FROM --platform=linux/amd64 nvidia/cuda:<span class="syn-number">12.4</span>.<span class="syn-number">1</span>-devel-ubuntu22.<span class="syn-number">04</span>
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PYTHONUNBUFFERED=<span class="syn-number">1</span>
+
+RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends \
+    software-properties-common \
+    git \
+    curl \
+    build-essential \
+    &amp;&amp; add-apt-repository -y ppa:deadsnakes/ppa \
+    &amp;&amp; apt-get update &amp;&amp; apt-get install -y --no-install-recommends \
+    python3.<span class="syn-number">12</span> \
+    python3.<span class="syn-number">12</span>-venv \
+    python3.<span class="syn-number">12</span>-dev \
+    &amp;&amp; rm -rf /<span class="syn-keyword">var</span>/lib/apt/lists/*
+
+RUN update-alternatives --install /usr/bin/python python /usr/bin/python3.<span class="syn-number">12</span> <span class="syn-number">1</span>
+
+RUN curl -sSL https:<span class="syn-comment">//raw.githubusercontent.com/pypa/get-pip/3b73145063be545b649ad9ca83ea8da5fc915a4f/public/get-pip.py -o /tmp/get-pip.py \</span>
+    &amp;&amp; echo <span class="syn-string">"a341e1a43e38001c551a1508a73ff23636a11970b61d901d9a1cad2a18f57055  /tmp/get-pip.py"</span> | sha256sum -c - \
+    &amp;&amp; python /tmp/get-pip.py \
+    &amp;&amp; rm /tmp/get-pip.py \
+    &amp;&amp; update-alternatives --install /usr/bin/pip pip /usr/local/bin/pip3.<span class="syn-number">12</span> <span class="syn-number">1</span>
+
+RUN python -m pip install --no-cache-dir --upgrade pip setuptools wheel
+
+RUN python -m pip install --no-cache-dir \
+    torch==<span class="syn-number">2.6</span>.<span class="syn-number">0</span>+cu124 \
+    torchvision==<span class="syn-number">0.21</span>.<span class="syn-number">0</span>+cu124 \
+    torchaudio==<span class="syn-number">2.6</span>.<span class="syn-number">0</span>+cu124 \
+    --index-url https:<span class="syn-comment">//download.pytorch.org/whl/cu124</span>
+
+RUN python -m pip install --no-cache-dir \
+    numpy \
+    pandas \
+    scikit-learn \
+    matplotlib \
+    jupyter \
+    transformers \
+    datasets \
+    accelerate \
+    safetensors
+
+WORKDIR /workspace
+
+VOLUME [<span class="syn-string">"/workspace"</span>, <span class="syn-string">"/models"</span>]
+
+EXPOSE <span class="syn-number">8888</span>
+
+CMD [<span class="syn-string">"python"</span>]</code></pre><p>これを構築する：</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="docker build -t ai-dev -f phases/00-setup-and-tooling/07-docker-for-ai/code/Dockerfile .">Copy</button><code>docker build -t ai-dev -f phases/<span class="syn-number">00</span>-setup-and-tooling/<span class="syn-number">07</span>-docker-<span class="syn-keyword">for</span>-ai/code/Dockerfile .</code></pre><p>初回は時間がかかります（CUDAベースイメージとPyTorchのダウンロード）。以降のビルドはキャッシュされたレイヤーを使用します。</p><p><strong>macOS / Apple Silicon (M1/M2/M3/M4):</strong> <code>FROM</code> 行の <code>--platform=linux/amd64</code> が、Mac 上でこのビルドを成功させる要素です。CUDA のベースイメージには arm64 バリアントも同梱されており、Apple Silicon では Docker Desktop がそれを自動的に選択しますが、PyTorch が <code>cu124</code> の wheel を x86_64 用にのみ公開しているため、<code>pip install torch==2.6.0+cu124</code> レイヤーは <code>No matching distribution found for torch==2.6.0+cu124</code> で失敗します。プラットフォームを固定すると x86_64 イメージが取得され、エミュレーション上で実行されます。ビルドは遅くなり、GPU は使えません（いずれにせよ Mac には CUDA がありません）。Mac では以下の <code>docker run</code> コマンドから <code>--gpus all</code> を外してください。Apple Silicon での GPU 作業には、Lesson 01 の MPS ビルドでレッスンをネイティブに実行し、このイメージは NVIDIA GPU を搭載した x86_64 Linux ホスト用に残します。</p><p>実行します:</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="docker run --rm -it --gpus all \
+    -v $(pwd):/workspace \
+    -v ~/models:/models \
+    ai-dev python -c &quot;import torch; print(f'PyTorch {torch.__version__}, CUDA: {torch.cuda.is_available()}')&quot;">Copy</button><code>docker run --rm -it --gpus all \
+    -v $(pwd):/workspace \
+    -v ~/models:/models \
+    ai-dev python -c <span class="syn-string">"import torch; print(f'PyTorch {torch.__version__}, CUDA: {torch.cuda.is_available()}')"</span></code></pre><p>コンテナ内で Jupyter を実行します:</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="docker run --rm -it --gpus all \
+    -v $(pwd):/workspace \
+    -v ~/models:/models \
+    -p 8888:8888 \
+    ai-dev jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root">Copy</button><code>docker run --rm -it --gpus all \
+    -v $(pwd):/workspace \
+    -v ~/models:/models \
+    -p <span class="syn-number">8888</span>:<span class="syn-number">8888</span> \
+    ai-dev jupyter notebook --ip=<span class="syn-number">0.0</span>.<span class="syn-number">0.0</span> --port=<span class="syn-number">8888</span> --no-browser --allow-root</code></pre><h3 id="step-5-volume-mounts-for-data-and-models">ステップ5：データとモデル用のボリュームマウント</h3><p>ボリュームマウントはAI作業に不可欠です。これがないと、14 GBのモデルのダウンロードがコンテナ停止時に消えます。</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="# Mount your code
+-v $(pwd):/workspace
+
+# Mount a shared models directory
+-v ~/models:/models
+
+# Mount datasets
+-v ~/datasets:/data">Copy</button><code><span class="syn-comment"># Mount your code</span>
+-v $(pwd):/workspace
+
+<span class="syn-comment"># Mount a shared models directory</span>
+-v ~/models:/models
+
+<span class="syn-comment"># Mount datasets</span>
+-v ~/datasets:/data</code></pre><p>トレーニングスクリプト内では、マウントされたパスから読み込む:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from transformers import AutoModel
+
+model = AutoModel.from_pretrained("/models/llama-7b")'>Copy</button><code><span class="syn-keyword">from</span> transformers <span class="syn-keyword">import</span> AutoModel
+
+model = AutoModel.from_pretrained(<span class="syn-string">"/models/llama-7b"</span>)</code></pre><p>モデルはホストのファイルシステム上にあります。再ダウンロードなしで、気になる頻度でコンテナを再構築できます。</p><h3 id="step-6-docker-compose-for-multi-service-ai-apps">ステップ6：マルチサービス AI アプリ用の Docker Compose</h3><p>本物のRAGアプリケーションには推論サーバーとベクトルデータベースが必要です。Docker Composeは両方を1つのコマンドで実行します。</p><p><code>code/docker-compose.yml</code>：</p><pre><span class="code-lang">yaml</span><button class="code-copy" data-code='services:
+  ai-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - ../../../:/workspace
+      - ~/models:/models
+      - ~/datasets:/data
+    ports:
+      - "8888:8888"
+    stdin_open: true
+    tty: true
+    command: jupyter notebook --ip=0.0.0.0 --port=8888 --no-browser --allow-root
+
+  qdrant:
+    image: qdrant/qdrant:v1.12.5
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+volumes:
+  qdrant_data:'>Copy</button><code>services:
+  ai-dev:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    volumes:
+      - ../../../:/workspace
+      - ~/models:/models
+      - ~/datasets:/data
+    ports:
+      - <span class="syn-string">"8888:8888"</span>
+    stdin_open: <span class="syn-keyword">true</span>
+    tty: <span class="syn-keyword">true</span>
+    command: jupyter notebook --ip=<span class="syn-number">0.0</span>.<span class="syn-number">0.0</span> --port=<span class="syn-number">8888</span> --no-browser --allow-root
+
+  qdrant:
+    image: qdrant/qdrant:v1.<span class="syn-number">12.5</span>
+    ports:
+      - <span class="syn-string">"6333:6333"</span>
+      - <span class="syn-string">"6334:6334"</span>
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+volumes:
+  qdrant_data:</code></pre><p>すべてを開始:</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="cd phases/00-setup-and-tooling/07-docker-for-ai/code
+docker compose up -d">Copy</button><code>cd phases/<span class="syn-number">00</span>-setup-and-tooling/<span class="syn-number">07</span>-docker-<span class="syn-keyword">for</span>-ai/code
+docker compose up -d</code></pre><p>次にAI開発コンテナは、サービス名で<code>http://qdrant:6333</code>のベクトルデータベースに到達できます。Docker Composeが共有ネットワークを自動的に作成します。</p><p>AIコンテナ内部から接続をテスト：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from qdrant_client import QdrantClient
+
+client = QdrantClient(host="qdrant", port=6333)
+print(client.get_collections())'>Copy</button><code><span class="syn-keyword">from</span> qdrant_client <span class="syn-keyword">import</span> QdrantClient
+
+client = QdrantClient(host=<span class="syn-string">"qdrant"</span>, port=<span class="syn-number">6333</span>)
+<span class="syn-keyword">print</span>(client.get_collections())</code></pre><p>すべてを停止する：</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="docker compose down">Copy</button><code>docker compose down</code></pre><p>qdrant のボリュームも削除するには <code>-v</code> を追加します:</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="docker compose down -v">Copy</button><code>docker compose down -v</code></pre><h3 id="step-7-useful-docker-commands-for-ai-work">ステップ7：AI 作業に便利な Docker コマンド</h3><pre><span class="code-lang">bash</span><button class="code-copy" data-code="# List running containers
+docker ps
+
+# List all images and their sizes
+docker images
+
+# Remove unused images (reclaim disk space)
+docker system prune -a
+
+# Check GPU usage inside a running container
+docker exec -it &lt;container_id&gt; nvidia-smi
+
+# Copy a file from container to host
+docker cp &lt;container_id&gt;:/workspace/results.csv ./results.csv
+
+# View container logs
+docker logs -f &lt;container_id&gt;">Copy</button><code><span class="syn-comment"># List running containers</span>
+docker ps
+
+<span class="syn-comment"># List all images and their sizes</span>
+docker images
+
+<span class="syn-comment"># Remove unused images (reclaim disk space)</span>
+docker system prune -a
+
+<span class="syn-comment"># Check GPU usage inside a running container</span>
+docker exec -it &lt;container_id&gt; nvidia-smi
+
+<span class="syn-comment"># Copy a file from container to host</span>
+docker cp &lt;container_id&gt;:/workspace/results.csv ./results.csv
+
+<span class="syn-comment"># View container logs</span>
+docker logs -f &lt;container_id&gt;</code></pre><h2 id="use-it" class=" section-use">It を使う</h2><p>これで再現可能な AI 開発環境ができました。このコースの残りでは：</p><ul><li><code>docker compose up</code> で開発環境とベクターデータベースを一緒に起動する</li><li>コード、モデル、データをボリュームとしてマウントし、再構築の間で何も失われないようにする</li><li>レッスンで新しいPythonパッケージが必要な場合は、Dockerfileに追加して再ビルドする</li><li>Dockerfileをチームメイトと共有してください。彼らはまったく同じ環境を得ます。</li></ul><h3 id="no-gpu">GPUなし？</h3><p><code>--gpus all</code>フラグとNVIDIAのデプロイブロックを削除します。コンテナはCPUベースのレッスンでは引き続き動作します。PyTorchはCUDAの不在を検出して自動的にCPUにフォールバックします。</p><h2 id="exercises" class="">演習</h2><ol><li>Dockerfileを構築し、コンテナ内で<code>python -c "import torch; print(torch.__version__)"</code>を実行する</li><li>docker-composeスタックを開始し、AIコンテナから <code>http://qdrant:6333/collections</code> でQdrantにアクセスできることを確認します</li><li><code>flask</code> を Dockerfile に追加し、再ビルドして、ポート 5000 で単純な API サーバーを実行します。ポートは <code>-p 5000:5000</code> でマップします</li><li><code>docker images</code> で画像サイズを測定する。ベースイメージを <code>devel</code> から <code>runtime</code> に切り替えてサイズを比較する</li></ol><h3 id="hints">ヒント</h3><p><strong>演習1.</strong> レッスンの <code>docker build -t ai-dev -f phases/00-setup-and-tooling/07-docker-for-ai/code/Dockerfile .</code> コマンドでビルドし、<code>docker run --rm ai-dev</code> 内でインポートを実行する。Mac では、レッスンの説明どおり、<code>--gpus all</code> を省く。コンテナは <code>2.6.0</code> で始まるバージョンを出力しなければならない。</p><p><strong>演習2.</strong> <code>code/</code> フォルダで <code>docker compose up -d</code> を実行し、<code>docker compose exec ai-dev bash</code> で <code>ai-dev</code> サービスのシェルを開きます。その中で <code>curl http://qdrant:6333/collections</code> を実行します。JSONの応答が返れば、compose ネットワーク上でサービス名が解決されています。</p><p><strong>Exercise 3.</strong> Dockerfileに <code>RUN pip install flask</code> 行を追加し、再ビルドして、<code>host="0.0.0.0"</code> でサーバーを起動する。コンテナ内のlocalhostにバインドされたサーバーは外部から到達できないからだ。ポートの対応が正しいか確認するため、自分のマシンで <code>http://localhost:5000</code> を開く。</p><p><strong>Exercise 4.</strong> <code>docker images ai-dev</code> を実行して SIZE 列を書き取ります。<code>FROM</code> 行の <code>devel</code> を <code>runtime</code> に変更し、新しいタグでビルドして2つのサイズを比較します。ランタイムイメージにはコンパイラとヘッダーが含まれません。</p><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>コンテナ</td><td class="col-says">「軽量VM（Lightweight VM）」</td><td>ホストのカーネルを使い、独自のファイルシステムとネットワークを持つ隔離プロセス</td></tr><tr><td>画像レイヤー</td><td class="col-says">「キャッシュ済みステップ」</td><td>各 Dockerfile 命令はレイヤーを作成する。変更されていないレイヤーはキャッシュされるため、再ビルドは高速である。</td></tr><tr><td>NVIDIA Container Toolkit</td><td class="col-says">「Docker内のGPU」</td><td><code>--gpus</code>フラグを介してホストGPUをコンテナに公開するランタイムフック</td></tr><tr><td>ボリュームマウント</td><td class="col-says">「共有フォルダ」</td><td>ホスト上のディレクトリをコンテナにマウントしたもの。コンテナが停止した後でも変更は永続する。</td></tr><tr><td>ベースイメージ</td><td class="col-says">「出発点」</td><td>あなたの Dockerfile が上に構築する <code>FROM</code> イメージ。何が事前にインストールされているかを決定します</td></tr></tbody></table></div>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">Dockerコンテナと仮想マシンの主な違いは何ですか？</div><button type="button" class="quiz-opt">実用的な差はない</button><button type="button" class="quiz-opt">コンテナはVMより遅いが、より安全である</button><button type="button" class="quiz-opt">コンテナはホストOSのカーネルを共有し、VMは独自のフルOSを実行する</button><button type="button" class="quiz-opt">コンテナはLinuxでのみ実行できるが、VMは任意のOSをサポートする</button><div class="quiz-exp">コンテナはホストのカーネルを共有し、プロセスレベルで分離するため、起動は秒単位で済む。VMは独自のカーネルを持つ完全なゲストOSを実行するため、より多くのリソースを必要とし、起動も遅い。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">Dockerfileとは何か？</div><button type="button" class="quiz-opt">Dockerデーモン用の設定ファイル</button><button type="button" class="quiz-opt">Dockerイメージのレイヤーを順に構築するための命令のセット</button><button type="button" class="quiz-opt">実行中のコンテナを列挙するファイル</button><button type="button" class="quiz-opt">コンテナの活動を記録するログファイル</button><div class="quiz-exp">Dockerfileは、Dockerがイメージをビルドするために実行する順次的な指示（FROM、RUN、COPYなど）を含みます。各指示はキャッシュされたレイヤーを作成します。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">Dockerを用いたAI開発において、ボリュームマウント（volume mount）が重要なのはなぜですか？</div><button type="button" class="quiz-opt">ボリュームにより、複数のコンテナが同じGPUを共有できる</button><button type="button" class="quiz-opt">ボリュームはホストディスクの速度を使用してコンテナをより高速に実行させる</button><button type="button" class="quiz-opt">ボリュームはPythonパッケージが正しくインストールされるために必要である</button><button type="button" class="quiz-opt">ボリュームはデータ（モデル、データセット、コード）をコンテナの再構築をまたいで永続化するため、毎回ギガバイト単位の再ダウンロードが必要にならない</button><div class="quiz-exp">ボリューム（volumes）がなければ、コンテナ内のすべては停止時に失われます。ボリュームマウントはホストのディレクトリをコンテナにマップし、モデルの重み（14GB以上）とデータセットは再構築をまたいで存続します。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">NVIDIA Container Toolkitは何を可能にするか？</div><button type="button" class="quiz-opt">コンテナ内にCUDAドライバーをインストールすること</button><button type="button" class="quiz-opt">AMDハードウェア上でのNVIDIA GPUコンテナの実行</button><button type="button" class="quiz-opt">--gpusフラグ経由でホストGPUをDockerコンテナに公開すること</button><button type="button" class="quiz-opt">Dockerビルドプロセス中にCUDAコードをコンパイルすること</button><div class="quiz-exp">NVIDIA Container Toolkit は、ホスト GPU をコンテナに公開するランタイムフックである。CUDA toolkit はコンテナ内に存在するが、GPU ドライバはホストから共有される。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">AI用のDocker Composeファイルでは、&#x27;ai-dev&#x27;サービスは &#x27;qdrant&#x27; ベクトルデータベースにどのように到達しますか？</div><button type="button" class="quiz-opt">2つのコンテナ間で共有ボリュームをマウントすることで</button><button type="button" class="quiz-opt">Composeが共有ネットワークを作成するため、ホスト名としてサービス名 &#x27;qdrant&#x27; を使うことで</button><button type="button" class="quiz-opt">コンテナ間にVPNを設定することで</button><button type="button" class="quiz-opt">ホストマシンのIPアドレスとポートを使うことで</button><div class="quiz-exp">Docker Compose は、サービスが名前で互いに到達できる共有ネットワークを自動的に作成する。ai-dev コンテナはサービス名をホスト名として &#x27;http://qdrant:6333&#x27; に接続する。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/00-setup-and-tooling/06-python-environments/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">Python環境</div></a><a class="pg-next" href="../../../phases/00-setup-and-tooling/08-editor-setup/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">エディターの設定</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

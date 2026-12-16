@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>オープンボキャブラリ（Open-vocabulary）視覚｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/18-open-vocab-clip/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="オープンボキャブラリ（Open-vocabulary）視覚｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/18-open-vocab-clip/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="オープンボキャブラリ（Open-vocabulary）視覚｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ04 コンピュータビジョン", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/"}, {"@type": "ListItem", "position": 3, "name": "オープンボキャブラリ（Open-vocabulary）視覚", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/18-open-vocab-clip/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "オープンボキャブラリ（Open-vocabulary）視覚", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/18-open-vocab-clip/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item active" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><div class="nav-lessons"><a href="../../../phases/04-computer-vision/01-image-fundamentals/index.html">01 画像の基礎 — ピクセル、チャンネル、色空間</a><a href="../../../phases/04-computer-vision/02-convolutions-from-scratch/index.html">02 畳み込みを自分で実装する</a><a href="../../../phases/04-computer-vision/03-cnns-lenet-to-resnet/index.html">03 CNN — LeNetからResNetまで</a><a href="../../../phases/04-computer-vision/04-image-classification/index.html">04 画像分類</a><a href="../../../phases/04-computer-vision/05-transfer-learning/index.html">05 転移学習とファインチューニング</a><a href="../../../phases/04-computer-vision/06-object-detection-yolo/index.html">06 Object Detection — YOLO from Scratch</a><a href="../../../phases/04-computer-vision/07-semantic-segmentation-unet/index.html">07 セマンティックセグメンテーション — U-Net</a><a href="../../../phases/04-computer-vision/08-instance-segmentation-mask-rcnn/index.html">08 インスタンスセグメンテーション — Mask R-CNN</a><a href="../../../phases/04-computer-vision/09-image-generation-gans/index.html">09 画像生成 — GAN（敵対的生成ネットワーク）</a><a href="../../../phases/04-computer-vision/10-image-generation-diffusion/index.html">10 画像生成 — 拡散モデル</a><a href="../../../phases/04-computer-vision/11-stable-diffusion/index.html">11 Stable Diffusion — アーキテクチャとファインチューニング</a><a href="../../../phases/04-computer-vision/12-video-understanding/index.html">12 ビデオ理解 — 時間的モデリング</a><a href="../../../phases/04-computer-vision/13-3d-vision-nerf/index.html">13 3D Vision — Point Clouds &amp; NeRFs</a><a href="../../../phases/04-computer-vision/14-vision-transformers/index.html">14 Vision Transformers（ViT）</a><a href="../../../phases/04-computer-vision/15-real-time-edge/index.html">15 リアルタイムビジョン — エッジデプロイ</a><a href="../../../phases/04-computer-vision/16-vision-pipeline-capstone/index.html">16 完全なビジョン基盤を構築する — キャプストーン</a><a href="../../../phases/04-computer-vision/17-self-supervised-vision/index.html">17 自己教師あり vision — SimCLR、DINO、MAE</a><a class="active" href="../../../phases/04-computer-vision/18-open-vocab-clip/index.html">18 オープンボキャブラリ（Open-vocabulary）視覚 — CLIP</a><a href="../../../phases/04-computer-vision/19-ocr-document-understanding/index.html">19 OCR &amp; Document Understanding</a><a href="../../../phases/04-computer-vision/20-image-retrieval-metric/index.html">20 画像検索とメトリック学習</a><a href="../../../phases/04-computer-vision/21-keypoint-pose/index.html">21 キーポイント検出とポーズ推定（Keypoint Detection &amp; Pose Estimation）</a><a href="../../../phases/04-computer-vision/22-3d-gaussian-splatting/index.html">22 3D Gaussian Splatting from Scratch</a><a href="../../../phases/04-computer-vision/23-diffusion-transformers-rectified-flow/index.html">23 Diffusion Transformerと整流フロー</a><a href="../../../phases/04-computer-vision/24-sam3-open-vocab-segmentation/index.html">24 SAM 3とオープンボキャブラリ分割</a><a href="../../../phases/04-computer-vision/25-vision-language-models/index.html">25 Vision-Language Models — The ViT-MLP-LLM Pattern（Vision-Language Models — ViT-MLP-LLMのパターン）</a><a href="../../../phases/04-computer-vision/26-monocular-depth/index.html">26 単眼深度・幾何推定</a><a href="../../../phases/04-computer-vision/27-multi-object-tracking/index.html">27 マルチオブジェクトトラッキングとビデオメモリ</a><a href="../../../phases/04-computer-vision/28-world-models-video-diffusion/index.html">28 World Models &amp; Video Diffusion（世界モデルとビデオ拡散）</a></div><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/04-computer-vision/index.html">04 コンピュータビジョン</a><span>/</span><span>オープンボキャブラリ（Open-vocabulary）視覚 — CLIP</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">オープンボキャブラリ（Open-vocabulary）視覚 — CLIP</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築＋活用</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約45分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 4 Lesson 14 (ViT)、Phase 4 Lesson 17 (Self-Supervised)</span></div>
+</header>
+<article class="content">
+<div class="motto">画像エンコーダとテキストエンコーダを一緒に訓練し、（画像、キャプション）のペアが共有空間の同じ点に落ちるようにする。それが仕組みのすべてです。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>CLIPのツワーアーキテクチャと対照学習の目的を説明してください</li><li>タスク固有のトレーニングなしのゼロショット分類には、事前学習済みの CLIP (または SigLIP) を使う</li><li>ゼロショット分類をゼロから実装する：クラスプロンプトをエンコードし、コサイン類似度を計算し、argmaxを取る</li><li>CLIP、SigLIP、OpenCLIP、LLaVA/LLaMA-vision モデルを区別する。2026年におけるそれぞれが何のためか</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">従来の分類器は閉語彙です。1000クラスのImageNetモデルは1000ラベルしか予測できません。新しいカテゴリごとにラベル付きデータと再訓練されたヘッドが必要です。</p><p>CLIP（Radfordら、OpenAI 2021）は、ウェブから収集した4億組の（画像、キャプション）ペアでの学習により、推論時に自然言語のみで記述された任意のカテゴリ集合に分類できるモデルを生み出せることを示した。新しいクラスは文を書くことで与えられる。</p><p>その能力 — ゼロショット転移 — が、なぜすべての現代のビジョンシステムが CLIP 系のチェックポイントから始まるのかだ。検出（Grounding DINO、OWL-ViT）、セグメンテーション（CLIPSeg、SAM）、検索、コンテンツモデレーション、VLM、テキスト→画像生成は、いずれも CLIP スタイルの結合埋め込みの上に成り立っている。</p><h2 id="the-concept" class="">概念</h2><h3 id="two-towers">2つのタワー</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
+    IMG["Image"] --&gt; IENC["Image encoder&lt;br/&gt;(ViT-L/14)"] --&gt; IEMB["Image embedding&lt;br/&gt;(1024,)"]
+    TXT["Caption"] --&gt; TENC["Text encoder&lt;br/&gt;(transformer)"] --&gt; TEMB["Text embedding&lt;br/&gt;(1024,)"]
+    IEMB --&gt; SIM["Cosine similarity"]
+    TEMB --&gt; SIM
+
+    style IENC fill:#dbeafe,stroke:#2563eb
+    style TENC fill:#fef3c7,stroke:#d97706
+    style SIM fill:#dcfce7,stroke:#16a34a</div></div></div></details><p>どちらのエンコーダも、同じ埋め込み次元（CLIP-B/32 では 512、CLIP-L/14 では 1024）への線形射影で終わります。L2 正規化してコサイン類似度を計算します。</p><h3 id="the-objective">目的関数</h3><p><span class="math-inline" data-math="inline">N</span>個の（画像、キャプション）ペアのバッチが与えられると、<span class="math-inline" data-math="inline">N \times N</span>の類似度行列を構築します。両方のエンコーダを訓練し、対角（一致するペア）の類似度を高く、非対角（一致しない）の類似度を低くします。</p><pre><button class="code-copy" data-code="sim_matrix = image_embeddings @ text_embeddings.T / tau
+
+loss_i2t = cross_entropy(sim_matrix,       targets=arange(N))
+loss_t2i = cross_entropy(sim_matrix.T,     targets=arange(N))
+loss = (loss_i2t + loss_t2i) / 2">Copy</button><code>sim_matrix = image_embeddings @ text_embeddings.T / tau
+
+loss_i2t = cross_entropy(sim_matrix,       targets=arange(N))
+loss_t2i = cross_entropy(sim_matrix.T,     targets=arange(N))
+loss = (loss_i2t + loss_t2i) / <span class="syn-number">2</span></code></pre><p>対称。画像→テキストとテキスト→画像の両方の検索が機能すべきだからです。<code>tau</code>（温度）は通常、スカラーパラメータとして学習され、0.07 に初期化されます。</p><h3 id="siglip-a-better-loss">SigLIP：より良い損失</h3><p>SigLIP（Zhai et al., 2023）はソフトマックスをペアごとのシグモイドに置き換えました：</p><div class="math-display" data-math="display">\begin{aligned}
+\text{loss} &amp;= \mathop{\mathrm{mean}}\limits_{\text{pairs}} \log\left(1 + \exp(-y_{ij} \cdot \text{sim}_{ij})\right) \\
+y_{ij} &amp;= \begin{cases} +1 &amp; \text{if matching} \\ -1 &amp; \text{otherwise} \end{cases}
+\end{aligned}</div><p>ペアごとの損失は、CLIPが必要とするバッチレベルの正規化を取り除く。SigLIPは小さなバッチサイズでよりよく学習し、等しいデータ量ではCLIPに匹敵するかそれを超える。</p><h3 id="zero-shot-classification">ゼロショット分類</h3><p>学習済みのCLIPが与えられたら：</p><ol><li>各クラスについて、プロンプトを構成します："a photo of a {class}"。</li><li>すべてのクラスプロンプトをテキストエンコーダーでエンコードする → <code>T</code>形状（C, d）。</li><li>テスト画像をエンコードする → <code>I</code>形状（1, d）。</li><li>類似度 = <code>I @ T.T</code> の形状 (1, C)。</li><li>Argmax -&gt; 予測クラス。</li></ol><p>プロンプトエンジニアリングは重要です。OpenAIはImageNet向けに80のプロンプトテンプレート（「a photo of a {}」「a blurry photo of a {}」「a sketch of a {}」など）を公開しました。クラスごとに全テンプレートの埋め込みを平均すると、top-1精度がさらに1-3%向上します。</p><h3 id="where-clip-style-models-are-used-in-2026">2026 年に CLIP スタイルのモデルが使われる場所</h3><ul><li><strong>ゼロショット分類</strong> — 直接利用。</li><li><strong>Image retrieval</strong> — すべての画像を一度エンコードし、推論時にクエリを埋め込む。</li><li><strong>テキスト条件付き検出</strong> — Grounding DINO、OWL-ViTはCLIPテキストタワーを検出器に巻き付ける。</li><li><strong>テキスト条件付きセグメンテーション</strong> — CLIPSeg; SAMはCLIP経由でテキストプロンプト入力を使う。</li><li><strong>VLM</strong> — LLaVA、Qwen-VL、InternVLは、CLIP系の視覚エンコーダーをLLMに組み込む。</li><li><strong>テキストから画像への生成</strong> — Stable Diffusion、DALL-E 3はCLIPテキスト埋め込みに条件付ける。</li></ul><p>共有埋め込み空間があれば、すべての vision+language タスクは距離計算になります。</p><div class="lesson-figure" data-figure="clip-contrastive"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">CLIP 対照学習 (clip-contrastive)</span><span class="figure-note">静的ビルドでは対話型図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-a-tiny-two-tower-model">ステップ 1: 小さなツータワー模型（A tiny two-tower model）</h3><p>本物の CLIP は ViT + トランスフォーマーだ。このレッスンでは、トレーニング信号が CPU 上で見えるように、2 つのタワーは事前抽出済み特徴上の小さな MLP とする。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+
+class TwoTower(nn.Module):
+    def __init__(self, img_in=128, txt_in=64, emb=64):
+        super().__init__()
+        self.image_proj = nn.Sequential(nn.Linear(img_in, 128), nn.ReLU(), nn.Linear(128, emb))
+        self.text_proj = nn.Sequential(nn.Linear(txt_in, 128), nn.ReLU(), nn.Linear(128, emb))
+        self.logit_scale = nn.Parameter(torch.ones([]) * 2.6592)  # ln(1/0.07)
+
+    def forward(self, img_feats, txt_feats):
+        i = F.normalize(self.image_proj(img_feats), dim=-1)
+        t = F.normalize(self.text_proj(txt_feats), dim=-1)
+        return i, t, self.logit_scale.exp()">Copy</button><code><span class="syn-keyword">import</span> torch
+<span class="syn-keyword">import</span> torch.nn <span class="syn-keyword">as</span> nn
+<span class="syn-keyword">import</span> torch.nn.functional <span class="syn-keyword">as</span> F
+
+
+<span class="syn-keyword">class</span> TwoTower(nn.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, img_in=<span class="syn-number">128</span>, txt_in=<span class="syn-number">64</span>, emb=<span class="syn-number">64</span>):
+        super().__init__()
+        <span class="syn-keyword">self</span>.image_proj = nn.Sequential(nn.Linear(img_in, <span class="syn-number">128</span>), nn.ReLU(), nn.Linear(<span class="syn-number">128</span>, emb))
+        <span class="syn-keyword">self</span>.text_proj = nn.Sequential(nn.Linear(txt_in, <span class="syn-number">128</span>), nn.ReLU(), nn.Linear(<span class="syn-number">128</span>, emb))
+        <span class="syn-keyword">self</span>.logit_scale = nn.Parameter(torch.ones([]) * <span class="syn-number">2.6592</span>)  <span class="syn-comment"># ln(1/0.07)</span>
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, img_feats, txt_feats):
+        i = F.normalize(<span class="syn-keyword">self</span>.image_proj(img_feats), dim=-<span class="syn-number">1</span>)
+        t = F.normalize(<span class="syn-keyword">self</span>.text_proj(txt_feats), dim=-<span class="syn-number">1</span>)
+        <span class="syn-keyword">return</span> i, t, <span class="syn-keyword">self</span>.logit_scale.exp()</code></pre><p>2つの射影、共有次元の出力、学習された温度。実際のCLIP APIと同じ形状です。</p><h3 id="step-2-contrastive-loss">ステップ2：コントラスティブ損失</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def clip_loss(image_emb, text_emb, logit_scale):
+    N = image_emb.size(0)
+    sim = logit_scale * image_emb @ text_emb.T
+    targets = torch.arange(N, device=sim.device)
+    l_i = F.cross_entropy(sim, targets)
+    l_t = F.cross_entropy(sim.T, targets)
+    return (l_i + l_t) / 2">Copy</button><code><span class="syn-keyword">def</span> clip_loss(image_emb, text_emb, logit_scale):
+    N = image_emb.size(<span class="syn-number">0</span>)
+    sim = logit_scale * image_emb @ text_emb.T
+    targets = torch.arange(N, device=sim.device)
+    l_i = F.cross_entropy(sim, targets)
+    l_t = F.cross_entropy(sim.T, targets)
+    <span class="syn-keyword">return</span> (l_i + l_t) / <span class="syn-number">2</span></code></pre><p>対称。logit_scale が高い = ソフトマックスが鋭い = より自信があるが、安定性のリスクがある。</p><h3 id="step-3-zero-shot-classifier">ステップ 3: ゼロショット分類器</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='@torch.no_grad()
+def zero_shot_classify(model, image_feats, class_text_feats, class_names):
+    """
+    image_feats:      (N, img_in)
+    class_text_feats: (C, txt_in)   one averaged embedding per class
+    """
+    i = F.normalize(model.image_proj(image_feats), dim=-1)
+    t = F.normalize(model.text_proj(class_text_feats), dim=-1)
+    sim = i @ t.T
+    pred = sim.argmax(dim=-1)
+    return [class_names[p] for p in pred.tolist()]'>Copy</button><code>@torch.no_grad()
+<span class="syn-keyword">def</span> zero_shot_classify(model, image_feats, class_text_feats, class_names):
+    <span class="syn-string">""</span><span class="syn-string">"
+    image_feats:      (N, img_in)
+    class_text_feats: (C, txt_in)   one averaged embedding per class
+    "</span><span class="syn-string">""</span>
+    i = F.normalize(model.image_proj(image_feats), dim=-<span class="syn-number">1</span>)
+    t = F.normalize(model.text_proj(class_text_feats), dim=-<span class="syn-number">1</span>)
+    sim = i @ t.T
+    pred = sim.argmax(dim=-<span class="syn-number">1</span>)
+    <span class="syn-keyword">return</span> [class_names[p] <span class="syn-keyword">for</span> p <span class="syn-keyword">in</span> pred.tolist()]</code></pre><p>1ステップあたり1行。これが本番のCLIPチェックポイントで使用される正確なゼロショット手順です。</p><h3 id="step-4-sanity-check">ステップ4: サニティチェック</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='torch.manual_seed(0)
+model = TwoTower()
+
+img = torch.randn(8, 128)
+txt = torch.randn(8, 64)
+i, t, scale = model(img, txt)
+loss = clip_loss(i, t, scale)
+print(f"batch size: {i.size(0)}   loss: {loss.item():.3f}")'>Copy</button><code>torch.manual_seed(<span class="syn-number">0</span>)
+model = TwoTower()
+
+img = torch.randn(<span class="syn-number">8</span>, <span class="syn-number">128</span>)
+txt = torch.randn(<span class="syn-number">8</span>, <span class="syn-number">64</span>)
+i, t, scale = model(img, txt)
+loss = clip_loss(i, t, scale)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"batch size: {i.size(0)}   loss: {loss.item():.3f}"</span>)</code></pre><p>ランダムに初期化されたモデルでは、損失は<code>log(N) = log(8) = 2.08</code>に近いのが正常である — まだ構造が学習されていないときの対称なクロスエントロピーの目標値。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>OpenCLIP は 2026 年のコミュニティのデフォルトです：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import open_clip
+import torch
+from PIL import Image
+
+model, _, preprocess = open_clip.create_model_and_transforms("ViT-B-32", pretrained="laion2b_s34b_b79k")
+tokenizer = open_clip.get_tokenizer("ViT-B-32")
+
+image = preprocess(Image.open("dog.jpg")).unsqueeze(0)
+text = tokenizer(["a photo of a dog", "a photo of a cat", "a photo of a car"])
+
+with torch.no_grad():
+    image_features = model.encode_image(image)
+    text_features = model.encode_text(text)
+    image_features = image_features / image_features.norm(dim=-1, keepdim=True)
+    text_features = text_features / text_features.norm(dim=-1, keepdim=True)
+    probs = (100.0 * image_features @ text_features.T).softmax(dim=-1)
+
+print(probs)'>Copy</button><code><span class="syn-keyword">import</span> open_clip
+<span class="syn-keyword">import</span> torch
+<span class="syn-keyword">from</span> PIL <span class="syn-keyword">import</span> Image
+
+model, _, preprocess = open_clip.create_model_and_transforms(<span class="syn-string">"ViT-B-32"</span>, pretrained=<span class="syn-string">"laion2b_s34b_b79k"</span>)
+tokenizer = open_clip.get_tokenizer(<span class="syn-string">"ViT-B-32"</span>)
+
+image = preprocess(Image.open(<span class="syn-string">"dog.jpg"</span>)).unsqueeze(<span class="syn-number">0</span>)
+text = tokenizer([<span class="syn-string">"a photo of a dog"</span>, <span class="syn-string">"a photo of a cat"</span>, <span class="syn-string">"a photo of a car"</span>])
+
+<span class="syn-keyword">with</span> torch.no_grad():
+    image_features = model.encode_image(image)
+    text_features = model.encode_text(text)
+    image_features = image_features / image_features.norm(dim=-<span class="syn-number">1</span>, keepdim=<span class="syn-keyword">True</span>)
+    text_features = text_features / text_features.norm(dim=-<span class="syn-number">1</span>, keepdim=<span class="syn-keyword">True</span>)
+    probs = (<span class="syn-number">100.0</span> * image_features @ text_features.T).softmax(dim=-<span class="syn-number">1</span>)
+
+<span class="syn-keyword">print</span>(probs)</code></pre><p>SigLIP は新しく、小規模でもより良く学習でき、新しい作業には好んで使われます：<code>google/siglip-base-patch16-224</code>。Hugging Face はどちらも提供しています。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/prompt-zero-shot-class-picker.md</code> — クラス一覧とドメインが与えられたとき、ゼロショット CLIP 用のクラステンプレートを設計するプロンプト。</li><li><code>outputs/skill-image-text-retriever.md</code> — 任意の CLIP チェックポイントでイメージ埋め込みインデックスを構築し、テキストによるクエリと画像によるクエリをサポートするスキルです。</li></ul><h2 id="exercises" class="">演習</h2><ol><li><strong>(Easy)</strong> 事前学習済み OpenCLIP ViT-B/32 を使い、80 テンプレートのプロンプト セットで CIFAR-10 のゼロショット分類を行う。top-1 精度を報告する。約 85〜90% になるはずである。</li><li><strong>(中)</strong> 単一テンプレート（「a photo of a {}」）と 80 テンプレートの平均埋め込みを、同じ CIFAR-10 タスクで比較する。ギャップを定量化し、なぜテンプレートが有効かを説明する。</li><li><strong>(難)</strong> ゼロショット画像検索インデックスを構築する：CLIP で 1,000 枚の画像を埋め込み（embed）、FAISS インデックスを構築し、自然言語の記述でクエリする。自分で手書きした 20 件のホールドアウト・クエリについて retrieval recall@5 を報告する。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>2タワー</td><td class="col-says">「デュアルエンコーダ」</td><td>共有次元への射影ヘッドで終わる画像エンコーダーとテキストエンコーダーを分離する</td></tr><tr><td>ゼロショット</td><td class="col-says">「タスク固有の学習なし」</td><td>推論時にテキストのみで記述されたクラスに分類します。ラベルには触れません。</td></tr><tr><td>温度 / logit_scale</td><td class="col-says">「tau」</td><td>ソフトマックスの前に類似度行列をスケールする学習済みスカラー</td></tr><tr><td>プロンプトテンプレート</td><td class="col-says">"A {} の写真"</td><td>クラス名に関する自然言語ラッパー；多くのテンプレートを平均するとゼロショット精度が向上する</td></tr><tr><td>CLIP</td><td class="col-says">「画像＋テキストモデル」</td><td>2021年の OpenAI モデル。2026年における分野の語彙</td></tr><tr><td>SigLIP</td><td class="col-says">「シグモイド CLIP」</td><td>softmax をペアごとのシグモイドに置き換えると、小さなバッチでより良く学習する</td></tr><tr><td>OpenCLIP</td><td class="col-says">「オープンな再現」</td><td>LAION上のコミュニティ学習CLIPバリアント；オープンソースパイプラインの生産デフォルト</td></tr><tr><td>VLM</td><td class="col-says">「視覚言語モデル」</td><td>画像に関する質問に回答するように学習された、CLIP系のエンコーダとLLMの組み合わせ</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/2103.00020" target="_blank" rel="noopener">CLIP: Learning Transferable Visual Models from Natural Language Supervision (Radford et al., 2021)</a></li><li><a href="https://arxiv.org/abs/2303.15343" target="_blank" rel="noopener">SigLIP: Sigmoid Loss for Language-Image Pre-Training (Zhai et al., 2023)</a></li><li><a href="https://github.com/mlfoundations/open_clip" target="_blank" rel="noopener">OpenCLIP</a> — コミュニティのコードベース</li><li><a href="https://arxiv.org/abs/2304.07193" target="_blank" rel="noopener">Oquab et al. (2023). DINOv2: Learning Robust Visual Features without Supervision</a> — CLIP風・MAE風モデルとの特徴量ベンチマークを含む論文</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">CLIPのコントラスティブ損失は対称的です（image-to-text + text-to-image）。なぜ両方向が必要なのですか？</div><button type="button" class="quiz-opt">数値安定性</button><button type="button" class="quiz-opt">対称性はPyTorchに要求される</button><button type="button" class="quiz-opt">損失はゼロに合計しなければならないから</button><button type="button" class="quiz-opt">推論時に両方のクエリを機能させたい：テキストから画像への検索と画像からテキストへの検索。片方向のみを訓練すると、もう片方向の精度が大きく低下します</button><div class="quiz-exp">埋め込み空間は、下流タスクが両方向でクエリするため、モダリティ間で対称である必要があります。ゼロショット分類はテキストから画像への変換（テキストプロンプトが与えられた画像を分類）です。検索はどちら向きにもなり得ます。i2t のみ、または t2i のみで学習すると、もう一方の方向が弱くなります。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">CLIPによるゼロショット分類は... どう機能しますか？</div><button type="button" class="quiz-opt">各候補クラスについて「a photo of a dog」のようなプロンプトをエンコードし、テスト画像をエンコードし、画像埋め込みとすべてのクラステキスト埋め込みとのコサイン類似度のargmaxを取ります</button><button type="button" class="quiz-opt">ラベル付き例のデータベースを検索する</button><button type="button" class="quiz-opt">クラス（class）に対する画像エンコーダー（image encoder）のファインチューニング</button><button type="button" class="quiz-opt">ImageNetで学習した分類ヘッドの実行</button><div class="quiz-exp">ゼロショットとは、タスク固有の訓練がないことです。モデルの表現がすでに画像を任意のテキスト記述と比較できるようにしています。クラスごとに1つのプロンプトを書き、すべてのプロンプトとテスト画像をエンコードし、コサイン類似度、argmaxを行います。唯一の「トリック」はプロンプトエンジニアリングです。クラスごとに複数のテンプレートを使い、その埋め込みを平均するとImageNetでtop-1が1-3%向上します。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">SigLIP は CLIP の softmax をペアごとの sigmoid 損失に置き換えます。それによりどのような利得がありますか？</div><button type="button" class="quiz-opt">COCOのみで精度が向上</button><button type="button" class="quiz-opt">より高速なGPUカーネル（GPU kernels）</button><button type="button" class="quiz-opt">メモリ使用量を下げる</button><button type="button" class="quiz-opt">シグモイド損失はペア単位のため、バッチを正規化の分母としません。SigLIPはCLIPのsoftmax損失がネガティブを十分に取れない小さなバッチサイズでもうまく訓練できます</button><div class="quiz-exp">CLIPの対称的なクロスエントロピーはバッチ全体に対するソフトマックスなので、実効的な負例数 = batch_size - 1です。バッチが小さいと学習が不足します。SigLIPはペア単位です。各(image, caption)ペアに二値の判定（一致または不一致）を与えます。バッチレベルの正規化がないため、SigLIPはbatch 128で動作しますが、CLIPには8192が必要です。同じスケールではSigLIPはCLIPに匹敵するか上回ります。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">実務者は CLIP ViT-B/32 で CIFAR-10 のゼロショット top-1 が 88%、同じモデルでクラスごとに 80 個のプロンプトテンプレートを使用すると 90% だと報告しています。テンプレートの平均が役立つのはなぜですか。</div><button type="button" class="quiz-opt">logit_scaleの分散を削減します</button><button type="button" class="quiz-opt">データセットを2倍にします</button><button type="button" class="quiz-opt">CLIPの魔法の数は80</button><button type="button" class="quiz-opt">異なるテンプレートはテキストエンコーダの学習済み分布の異なる側面を活性化します。平均化はクラス埋め込みを、クラスのもっともらしい自然言語記述の多様体全体で平滑化し、よりロバストな重心を生み出します</button><div class="quiz-exp">各テンプレートは異なる自然言語の手がかりです。「a photo of a dog」は一方の側面を強調し、「a blurry photo of a dog」は別の側面を、「a sketch of a dog」はさらに別の側面を強調します。テキスト埋め込みを平均すると、概念「dog」のより滑らかな表現が得られ、個別プロンプトの癖への感度が下がります。OpenAIのCLIP論文は80個のテンプレートを公開し、ImageNetのゼロショットを約2ポイント向上させました。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜ現代のVLM（LLaVA、Qwen-VL、InternVL）は、教師ありImageNet ResNetではなくCLIP系の視覚エンコーダを使うのですか？</div><button type="button" class="quiz-opt">ResNetは色を認識できない</button><button type="button" class="quiz-opt">CLIPの特徴は自然言語と整合しているため、LLMは適応をあまり必要とせずにそれらを推論できます。監督付きImageNetの特徴はキャプションに対して学習されたことがなく、テキストへの橋渡しには多数のプロジェクション層が必要です</button><button type="button" class="quiz-opt">ライセンス上の要件です</button><button type="button" class="quiz-opt">CLIPエンコーダはより高速です</button><div class="quiz-exp">VLMは視覚エンコーダを言語モデルに接続し、小さな射影層を訓練します。CLIP型エンコーダはテキストに対して訓練されているため、その出力はすでにLLMが数層の線形層で適応して消費できる空間にあります。一方、教師ありのImageNetエンコーダは自然言語の構造を捉えておらず、LLMと組み合わせるにははるかに大きなブリッジMLPが必要です。だからこそSOTAのVLMはすべてCLIP系のビジョン塔を使います。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/04-computer-vision/17-self-supervised-vision/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">自己教師あり vision — SimCLR、DINO、MAE</div></a><a class="pg-next" href="../../../phases/04-computer-vision/19-ocr-document-understanding/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">OCR &amp; Document Understanding</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

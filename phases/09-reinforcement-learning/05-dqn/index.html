@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ディープQネットワーク（DQN）｜フェーズ09 強化学習｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/09-reinforcement-learning/05-dqn/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="ディープQネットワーク（DQN）｜フェーズ09 強化学習｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/09-reinforcement-learning/05-dqn/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ディープQネットワーク（DQN）｜フェーズ09 強化学習｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ09 強化学習", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/09-reinforcement-learning/"}, {"@type": "ListItem", "position": 3, "name": "ディープQネットワーク（DQN）", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/09-reinforcement-learning/05-dqn/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "ディープQネットワーク（DQN）", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/09-reinforcement-learning/05-dqn/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item active" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><div class="nav-lessons"><a href="../../../phases/09-reinforcement-learning/01-mdps-states-actions-rewards/index.html">01 MDPs, States, Actions &amp; Rewards</a><a href="../../../phases/09-reinforcement-learning/02-dynamic-programming/index.html">02 動的計画法 — 政策反復と値反復</a><a href="../../../phases/09-reinforcement-learning/03-monte-carlo-methods/index.html">03 モンテカルロ法 — 完全なエピソードからの学習</a><a href="../../../phases/09-reinforcement-learning/04-q-learning-sarsa/index.html">04 時間的差分 — Q学習とSARSA</a><a class="active" href="../../../phases/09-reinforcement-learning/05-dqn/index.html">05 ディープQネットワーク（DQN）</a><a href="../../../phases/09-reinforcement-learning/06-policy-gradients-reinforce/index.html">06 ポリシー・グラディエント — REINFORCEをゼロから</a><a href="../../../phases/09-reinforcement-learning/07-actor-critic-a2c-a3c/index.html">07 アクター・クリティック — A2CとA3C</a><a href="../../../phases/09-reinforcement-learning/08-ppo/index.html">08 近傍方策最適化(PPO)</a><a href="../../../phases/09-reinforcement-learning/09-reward-modeling-rlhf/index.html">09 報酬モデリングと RLHF</a><a href="../../../phases/09-reinforcement-learning/10-multi-agent-rl/index.html">10 マルチエージェントRL</a><a href="../../../phases/09-reinforcement-learning/11-sim-to-real-transfer/index.html">11 Sim-to-Real 転移</a><a href="../../../phases/09-reinforcement-learning/12-rl-for-games/index.html">12 ゲームのための RL — AlphaZero、MuZero、LLM 推論の時代</a><a href="../../../phases/09-reinforcement-learning/13-grpo-rlvr-reasoning/index.html">13 GRPOと検証可能報酬からの強化学習</a></div><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/09-reinforcement-learning/index.html">09 強化学習</a><span>/</span><span>ディープQネットワーク（DQN）</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">ディープQネットワーク（DQN）</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 3 · 03 (Backpropagation)、Phase 9 · 04 (Q-learning, SARSA)</span></div>
+</header>
+<article class="content">
+<div class="motto">2013年: Mnihは生のピクセルに対して1つのQ学習ネットワークを訓練し、7つのAtariゲームですべての古典的RLエージェントを上回った。2015年: 49ゲームに拡張され、Natureに掲載され、深層RLの時代を切り開いた。DQNは、関数近似を安定にする3つの工学を追加したQ学習である。</div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">表形式Q学習では、全（状態、アクション）ペアに個別のQ値が必要だ。チェス盤には約10⁴³の状態がある。Atariフレームは210×160×3 = 100,800特徴量だ。表形式RLは数千状態で限界を迎え、数十億など到底無理だ。</p><p>修正は事後に見れば明らかである。Q テーブルをニューラルネットワーク、<span class="math-inline" data-math="inline">Q(s, a; \theta)</span> に置き換えることだ。しかし事後に明らかなものになるまでには数十年かかった。Q 学習による素朴な関数近似は「デッドリード・トライアド」— 関数近似＋ブートストラッピング＋オフポリシー学習 — の下で発散する。Mnih ら（2013、2015）は学習を安定させる 3 つの工学的な工夫を特定した：</p><ol><li><strong>Experience replay</strong> は遷移の相関を低減します。</li><li><strong>ターゲットネットワーク</strong> はブートストラップ ターゲットを固定します。</li><li><strong>報酬クリッピング</strong>は勾配の大きさを正規化する。</li></ol><p>Atari 上の DQN は、生のピクセルから数十の制御問題を、単一のアーキテクチャと単一のハイパーパラメータセットで解決した最初の事例だった。その後「深層強化学習」で構築されたすべて（DDQN、Rainbow、Dueling、Distributional、R2D2、Agent57）は、この 3 つのトリックの基盤の上に積み重ねられている。</p><h2 id="the-concept" class="">概念</h2><p><img src="../../../assets/img/static/phases/09-reinforcement-learning/05-dqn/assets/dqn.svg" alt="DQN training loop: env, replay buffer, online net, target net, Bellman TD loss" loading="lazy"></p><p><strong>目的関数。</strong> DQNはニューラルQ関数に対する1ステップのTD損失を最小化します：</p><div class="math-display" data-math="display">L(\theta) = \mathbb{E}_{(s,a,r,s') \sim D}[ (r + \gamma \max_{a'} Q(s', a'; \theta^-) - Q(s, a; \theta))^2 ]</div><p><span class="math-inline" data-math="inline">\theta</span> = オンラインネットワーク。ステップごとに勾配降下で更新される。<span class="math-inline" data-math="inline">\theta^-</span> = ターゲットネットワーク。<span class="math-inline" data-math="inline">\theta</span> から定期的にコピーされる（約 10,000 ステップごと）。<span class="math-inline" data-math="inline">D</span> = 過去の遷移のリプレイバッファ。</p><p><strong>3つのトリック、重要度の順：</strong></p><p><strong>Experience replay.</strong> <code>~10⁶</code> 遷移のリングバッファです。各学習ステップでミニバッチを一様ランダムにサンプリングします。これにより時間的な相関（連続するフレームはほぼ同一）が断たれ、ネットワークが稀な報酬遷移から何度も学習でき、連続する勾配更新の相関も低減します。これがない場合、Atari ではオンポリシー TD とニューラルネットワークの組み合わせが発散します。</p><p><strong>ターゲットネットワーク。</strong> ベルマン方程式の両側で同じネットワーク <span class="math-inline" data-math="inline">Q(\cdot; \theta)</span> を使うと、ターゲットが毎更新で動き、「自分の尻尾を追う」ことになります。解決策：重みを凍結した 2 番目のネットワーク <span class="math-inline" data-math="inline">Q(\cdot; \theta^-)</span> を保持することです。<span class="math-inline" data-math="inline">C</span> ステップごとに <span class="math-inline" data-math="inline">\theta \to \theta^-</span> をコピーします。これにより、数千の勾配ステップにわたり回帰ターゲットが安定します。ソフト更新 <span class="math-inline" data-math="inline">\theta^- \leftarrow \tau \theta + (1-\tau) \theta^-</span>（DDPG、SAC で使用）はより滑らかな変種です。</p><p><strong>報酬クリッピング。</strong> Atari の報酬の大きさは 1 から 1000+ まで変動する。<span class="math-inline" data-math="inline">\lbrace-1, 0, +1 \rbrace</span> にクリップすると、1 つのゲームが勾配を支配することを防げる。報酬の大きさが重要なら適切ではないが、符号のみが重要な Atari では問題ない。</p><p><strong>Double DQN.</strong> Hasselt（2016）は最大化バイアスを修正します: オンライン ネットで <em>アクションを選択</em>し、ターゲット ネットで <em>評価</em>します。</p><div class="math-display" data-math="display">\text{target} = r + \gamma Q(s', \arg\max_{a'} Q(s', a'; \theta); \theta^-)</div><p>そのまま置き換え可能で、一貫してより優れている。デフォルトではこれを使う。</p><p><strong>その他の改善（Rainbow, 2017）：</strong> 優先度付きリプレイ（TD誤差の高い遷移をより多くサンプリングする）、デュエリング・アーキテクチャ（<span class="math-inline" data-math="inline">V(s)</span>とアドバンテージのヘッドを分離する）、ノイジーネットワーク（探索を学習する）、n-ステップ・リターン、分布型Q（C51/QR-DQN）、マルチステップ・ブートストラップ。それぞれ数％の改善をもたらし、利得はほぼ加算的。</p><div class="lesson-figure" data-figure="f3-dqn-stability"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">f3-dqn-stability</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><p>このコードは標準ライブラリのみで、numpyを使いません。非常に小さな連続空間GridWorld上に手書きの単一隠れ層MLPを使うため、すべての訓練ステップがマイクロ秒で実行されます。アルゴリズムはスケールアップしたAtari DQNと同一です。</p><h3 id="step-1-replay-buffer">ステップ1：リプレイバッファ</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="class ReplayBuffer:
+    def __init__(self, capacity):
+        self.buf = []
+        self.capacity = capacity
+    def push(self, s, a, r, s_next, done):
+        if len(self.buf) == self.capacity:
+            self.buf.pop(0)
+        self.buf.append((s, a, r, s_next, done))
+    def sample(self, batch, rng):
+        return rng.sample(self.buf, batch)">Copy</button><code><span class="syn-keyword">class</span> ReplayBuffer:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, capacity):
+        <span class="syn-keyword">self</span>.buf = []
+        <span class="syn-keyword">self</span>.capacity = capacity
+    <span class="syn-keyword">def</span> push(<span class="syn-keyword">self</span>, s, a, r, s_next, done):
+        <span class="syn-keyword">if</span> len(<span class="syn-keyword">self</span>.buf) == <span class="syn-keyword">self</span>.capacity:
+            <span class="syn-keyword">self</span>.buf.pop(<span class="syn-number">0</span>)
+        <span class="syn-keyword">self</span>.buf.append((s, a, r, s_next, done))
+    <span class="syn-keyword">def</span> sample(<span class="syn-keyword">self</span>, batch, rng):
+        <span class="syn-keyword">return</span> rng.sample(<span class="syn-keyword">self</span>.buf, batch)</code></pre><p>Atari では約 50,000 の容量で、こちらの玩具環境では 5,000 で十分。</p><h3 id="step-2-a-tiny-q-network-manual-mlp">ステップ2: ミニQネットワーク（手動MLP）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="class QNet:
+    def __init__(self, n_in, n_hidden, n_actions, rng):
+        self.W1 = [[rng.gauss(0, 0.3) for _ in range(n_in)] for _ in range(n_hidden)]
+        self.b1 = [0.0] * n_hidden
+        self.W2 = [[rng.gauss(0, 0.3) for _ in range(n_hidden)] for _ in range(n_actions)]
+        self.b2 = [0.0] * n_actions
+    def forward(self, x):
+        h = [max(0.0, sum(w * xi for w, xi in zip(row, x)) + b) for row, b in zip(self.W1, self.b1)]
+        q = [sum(w * hi for w, hi in zip(row, h)) + b for row, b in zip(self.W2, self.b2)]
+        return q, h">Copy</button><code><span class="syn-keyword">class</span> QNet:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, n_in, n_hidden, n_actions, rng):
+        <span class="syn-keyword">self</span>.W1 = [[rng.gauss(<span class="syn-number">0</span>, <span class="syn-number">0.3</span>) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n_in)] <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n_hidden)]
+        <span class="syn-keyword">self</span>.b1 = [<span class="syn-number">0.0</span>] * n_hidden
+        <span class="syn-keyword">self</span>.W2 = [[rng.gauss(<span class="syn-number">0</span>, <span class="syn-number">0.3</span>) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n_hidden)] <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n_actions)]
+        <span class="syn-keyword">self</span>.b2 = [<span class="syn-number">0.0</span>] * n_actions
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        h = [max(<span class="syn-number">0.0</span>, sum(w * xi <span class="syn-keyword">for</span> w, xi <span class="syn-keyword">in</span> zip(row, x)) + b) <span class="syn-keyword">for</span> row, b <span class="syn-keyword">in</span> zip(<span class="syn-keyword">self</span>.W1, <span class="syn-keyword">self</span>.b1)]
+        q = [sum(w * hi <span class="syn-keyword">for</span> w, hi <span class="syn-keyword">in</span> zip(row, h)) + b <span class="syn-keyword">for</span> row, b <span class="syn-keyword">in</span> zip(<span class="syn-keyword">self</span>.W2, <span class="syn-keyword">self</span>.b2)]
+        <span class="syn-keyword">return</span> q, h</code></pre><p>フォワードパス：linear → ReLU → linear。それがネットワーク全体のすべて。</p><h3 id="step-3-the-dqn-update">ステップ 3: DQN の更新</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def train_step(online, target, batch, gamma, lr):
+    grads = zeros_like(online)
+    for s, a, r, s_next, done in batch:
+        q, h = online.forward(s)
+        if done:
+            y = r
+        else:
+            q_next, _ = target.forward(s_next)
+            y = r + gamma * max(q_next)
+        td_error = q[a] - y
+        accumulate_grads(grads, online, s, h, a, td_error)
+    apply_sgd(online, grads, lr / len(batch))">Copy</button><code><span class="syn-keyword">def</span> train_step(online, target, batch, gamma, lr):
+    grads = zeros_like(online)
+    <span class="syn-keyword">for</span> s, a, r, s_next, done <span class="syn-keyword">in</span> batch:
+        q, h = online.forward(s)
+        <span class="syn-keyword">if</span> done:
+            y = r
+        <span class="syn-keyword">else</span>:
+            q_next, _ = target.forward(s_next)
+            y = r + gamma * max(q_next)
+        td_error = q[a] - y
+        accumulate_grads(grads, online, s, h, a, td_error)
+    apply_sgd(online, grads, lr / len(batch))</code></pre><p>この形状はレッスン04のQ-learningと同じですが、2点異なります。(a) テーブルをインデックスする代わりに、微分可能な <span class="math-inline" data-math="inline">Q(\cdot; \theta)</span> を通じてバックプロパゲーションします。(b) ターゲットは <span class="math-inline" data-math="inline">Q(\cdot; \theta^-)</span> を使用します。</p><h3 id="step-4-the-outer-loop">ステップ4：外側のループ</h3><p>各エピソードについて、<span class="math-inline" data-math="inline">Q(\cdot; \theta)</span> に対して ε-greedy で行動し、遷移をバッファに押し込み、ミニバッチをサンプリングし、勾配ステップを1回取り、定期的に <span class="math-inline" data-math="inline">\theta^- \leftarrow \theta</span> を同期します。パターン：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="for episode in range(N):
+    s = env.reset()
+    while not done:
+        a = epsilon_greedy(online, s, epsilon)
+        s_next, r, done = env.step(s, a)
+        buffer.push(s, a, r, s_next, done)
+        if len(buffer) &gt;= batch:
+            train_step(online, target, buffer.sample(batch), gamma, lr)
+        if steps % sync_every == 0:
+            target = copy(online)
+        s = s_next">Copy</button><code><span class="syn-keyword">for</span> episode <span class="syn-keyword">in</span> range(N):
+    s = env.reset()
+    <span class="syn-keyword">while</span> <span class="syn-keyword">not</span> done:
+        a = epsilon_greedy(online, s, epsilon)
+        s_next, r, done = env.step(s, a)
+        buffer.push(s, a, r, s_next, done)
+        <span class="syn-keyword">if</span> len(buffer) &gt;= batch:
+            train_step(online, target, buffer.sample(batch), gamma, lr)
+        <span class="syn-keyword">if</span> steps % sync_every == <span class="syn-number">0</span>:
+            target = copy(online)
+        s = s_next</code></pre><p>16 次元の one-hot 状態を持つこちらの小さな GridWorld では、エージェントは約 500 エピソードでほぼ最適なポリシーを学習します。Atari では、これを 200M フレームにスケールし、CNN 特徴抽出器を追加します。</p><h2 id="pitfalls" class="">落とし穴</h2><ul><li><strong>致命的トライアド。</strong> 関数近似＋オフポリシー＋ブートストラップは発散する可能性があります。DQN はターゲットネット＋リプレイで緩和します。どちらも外さないでください。</li><li><strong>Exploration.</strong> ε は減衰する必要があり、通常は学習の最初の約 10% で 1.0 から 0.01 に下がります。初期の探索が不足すると、Q ネットは局所的な盆地に収束します。</li><li><strong>過大評価。</strong> ノイズの多いQに対する <code>max</code> は上方に偏る。本番では常にDouble DQNを使う。</li><li><strong>報酬スケール。</strong> 報酬をクリップまたは正規化する。勾配の大きさは報酬の大きさに比例する。</li><li><strong>リプレイバッファのコールドスタート。</strong> バッファに数千の遷移が入るまで学習しない。約20サンプルでの初期の勾配は過学習する。</li><li><strong>ターゲット同期頻度。</strong> 頻繁すぎる ≈ ターゲット ネットなし、稀すぎる ≈ 古いターゲット。Atari DQN は 10,000 環境ステップを使用します。経験則：トレーニング ホライズンの約 1/100 ごとに同期します。</li><li><strong>観測の前処理。</strong> Atari DQN は 4 フレームを積み重ねて状態をマルコフにします。速度情報のある環境では、フレームスタッキングまたは再帰的な状態が必要です。</li></ul><h2 id="use-it" class=" section-use">It を使う</h2><p>2026年、DQNはほとんど最先端ではありませんが、参照のオフポリシーアルゴリズムとして残ります：</p><div class="table-wrap"><table><thead><tr><th>タスク</th><th>選択したメソッド</th><th>なぜDQNではないのか？</th></tr></thead><tbody><tr><td>離散動作のアタリ風</td><td>Rainbow DQN または Muesli</td><td>同じフレームワークに、より多くのトリック。</td></tr><tr><td>連続制御</td><td>SAC / TD3（Phase 9 · 07）</td><td>DQN にポリシーネットワークはない。</td></tr><tr><td>オンポリシー / 高スループット</td><td>PPO（フェーズ 9 · 08）</td><td>リプレイバッファなし—スケールしやすい。</td></tr><tr><td>オフラインニューラル（オフラインポリシー最適化）</td><td>CQL / IQL / Decision Transformer</td><td>保守的なQターゲット。ブートストラップの爆発なし。</td></tr><tr><td>Large discrete action spaces (recommender)</td><td>アクション埋め込み付き DQN、または IMPALA</td><td>良好。装飾も重要。</td></tr><tr><td>LLM RL</td><td>PPO / GRPO</td><td>ステップ単位ではなくシーケンス単位であり、損失が異なる。</td></tr></tbody></table></div><p>レッスンは依然として旅をしています。Replay とターゲットネットワークは SAC、TD3、DDPG、SAC-X、AlphaZero の self-play バッファ、そしてすべてのオフライン RL 手法に登場します。報酬クリッピングは PPO におけるアドバンテージ正規化として残っています。アーキテクチャは青写真です。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p><code>outputs/skill-dqn-trainer.md</code> として保存する：</p><pre><span class="code-lang">markdown</span><button class="code-copy" data-code="---
+name: dqn-trainer
+description: Produce a DQN training config (buffer, target sync, ε schedule, reward clipping) for a discrete-action RL task.
+version: 1.0.0
+phase: 9
+lesson: 5
+tags: [rl, dqn, deep-rl]
+---
+
+Given a discrete-action environment (observation shape, action count, horizon, reward scale), output:
+
+1. Network. Architecture (MLP / CNN / Transformer), feature dim, depth.
+2. Replay buffer. Capacity, minibatch size, warmup size.
+3. Target network. Sync strategy (hard every C steps or soft τ).
+4. Exploration. ε start / end / schedule length.
+5. Loss. Huber vs MSE, gradient clip value, reward clipping rule.
+6. Double DQN. On by default unless explicit reason to disable.
+
+Refuse to ship a DQN with no target network, no replay buffer, or ε held at 1. Refuse continuous-action tasks (route to SAC / TD3). Flag any reward range &gt; 10× per-step mean as needing clipping or scale normalization.">Copy</button><code>---
+name: dqn-trainer
+description: Produce a DQN training config (buffer, target sync, ε schedule, reward clipping) <span class="syn-keyword">for</span> a discrete-action RL task.
+version: <span class="syn-number">1.0</span>.<span class="syn-number">0</span>
+phase: <span class="syn-number">9</span>
+lesson: <span class="syn-number">5</span>
+tags: [rl, dqn, deep-rl]
+---
+
+Given a discrete-action environment (observation shape, action count, horizon, reward scale), output:
+
+<span class="syn-number">1</span>. Network. Architecture (MLP / CNN / Transformer), feature dim, depth.
+<span class="syn-number">2</span>. Replay buffer. Capacity, minibatch size, warmup size.
+<span class="syn-number">3</span>. Target network. Sync strategy (hard every C steps or soft τ).
+<span class="syn-number">4</span>. Exploration. ε start / end / schedule length.
+<span class="syn-number">5</span>. Loss. Huber vs MSE, gradient clip value, reward clipping rule.
+<span class="syn-number">6</span>. Double DQN. On by default unless explicit reason to disable.
+
+Refuse to ship a DQN with no target network, no replay buffer, or ε held at <span class="syn-number">1</span>. Refuse continuous-action tasks (route to SAC / TD3). Flag any reward range &gt; <span class="syn-number">10</span>× per-step mean as needing clipping or scale normalization.</code></pre><h2 id="exercises" class="">演習</h2><ol><li><strong>簡単です。</strong> <code>code/main.py</code> を実行します。エピソードごとのリターン曲線をプロットします。移動平均が -10 を超えるまでに何エピソード必要ですか？</li><li><strong>中程度。</strong> ターゲットネットワークを無効化する（ベルマンターゲット両辺にオンライン ネットを使用する）。訓練の不安定性を測定する — リターンは振動するか、発散するか？</li><li><strong>難易度高。</strong> Double DQN を追加する: オンライン ネットで <code>argmax a'</code> を選び、ターゲット ネットで評価する。ノイズのある報酬の GridWorld で、1,000 エピソード、Double DQN あり／なしで <code>Q(s_0, best_a)</code> のバイアスを真の <span class="math-inline" data-math="inline">V^{\ast}(s_0)</span> と比較する。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>DQN</td><td class="col-says">「深層Q学習」</td><td>ニューラルQ関数、リプレイバッファ、ターゲットネットワークを備えたQ学習。</td></tr><tr><td>経験リプレイ</td><td class="col-says">「シャッフルされた遷移」</td><td>リング バッファは各勾配ステップで一様にサンプリングされ、データをデコリレートする。</td></tr><tr><td>ターゲットネットワーク</td><td class="col-says">「フリーズしたブートストラップ」</td><td>Bellmanターゲットで使用されるQの定期的なコピー；学習を安定させる。</td></tr><tr><td>致命的な三位一体</td><td class="col-says">「RLが発散する理由」</td><td>関数近似＋ブートストラッピング＋オフポリシー＝収束の保証なし。</td></tr><tr><td>Double DQN</td><td class="col-says">「最大化バイアスの修正」</td><td>オンラインのネットがアクションを選択し、ターゲットネットがそれを評価する。</td></tr><tr><td>デュエリング DQN</td><td class="col-says">「VとAのヘッド」</td><td>Q = V + A - mean(A)に分解する。出力は同じで、勾配の流れが良くなる</td></tr><tr><td>Rainbow</td><td class="col-says">「すべてのトリック」</td><td>DDQN + PER + dueling + n-step + noisy + 分布型を 1 つにまとめたもの。</td></tr><tr><td>PER</td><td class="col-says">「優先度付きリプレイ」</td><td>TD誤差の大きさに比例して遷移をサンプリングする。</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/1312.5602" target="_blank" rel="noopener">Mnih et al. (2013). Playing Atari with Deep Reinforcement Learning</a> — 深層 RL を始めた 2013 年の NeurIPS ワークショップ論文。</li><li><a href="https://www.nature.com/articles/nature14236" target="_blank" rel="noopener">Mnih et al. (2015). Human-level control through deep reinforcement learning</a> — Nature 論文、49 ゲームの DQN。</li><li><a href="https://arxiv.org/abs/1509.06461" target="_blank" rel="noopener">Hasselt, Guez, Silver (2016). Deep Reinforcement Learning with Double Q-learning</a> — DDQN。</li><li><a href="https://arxiv.org/abs/1511.06581" target="_blank" rel="noopener">Wang et al. (2016). Dueling Network Architectures</a> — デュリングDQN。</li><li><a href="https://arxiv.org/abs/1710.02298" target="_blank" rel="noopener">Hessel et al. (2018). Rainbow: Combining Improvements in Deep RL</a> — 複数の改良を積み重ねた論文。</li><li><a href="http://incompleteideas.net/book/RLbook2020.pdf" target="_blank" rel="noopener">Sutton &amp; Barto (2018). Ch. 9 — On-policy Prediction with Approximation</a> — 「デッドリートライアド」（関数近似＋ブートストラッピング＋オフポリシー）に関する教科書の解説。DQNのターゲットネットワークとリプレイバッファが制御するために設計した問題。</li><li><a href="https://docs.cleanrl.dev/rl-algorithms/dqn/" target="_blank" rel="noopener">CleanRL DQN 実装</a> — 削除研究で使われる参照用の単一ファイル DQN；このレッスンのゼロから実装したバージョンと併せて読むと良い。</li></ul><section class="lesson-diagrams"><h2 class="lesson-diagrams-head"><span>図</span><span class="lesson-diagrams-count">1 figure</span></h2><div class="lesson-diagrams-body"><figure><img src="../../../assets/img/static/phases/09-reinforcement-learning/05-dqn/assets/dqn.svg" alt="dqn diagram" loading="lazy"><figcaption>dqn</figcaption></figure></div></section>
+
+</article>
+
+<!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/09-reinforcement-learning/04-q-learning-sarsa/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">時間的差分 — Q学習とSARSA</div></a><a class="pg-next" href="../../../phases/09-reinforcement-learning/06-policy-gradients-reinforce/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">ポリシー・グラディエント — REINFORCEをゼロから</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

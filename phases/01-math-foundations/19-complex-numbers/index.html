@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIのための複素数｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/19-complex-numbers/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="AIのための複素数｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/19-complex-numbers/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIのための複素数｜フェーズ01 数学の基礎｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ01 数学の基礎", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/"}, {"@type": "ListItem", "position": 3, "name": "AIのための複素数", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/19-complex-numbers/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "AIのための複素数", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 01 線形代数の直観 02 ベクトル、行列、演算 03 行列の変換 04 機械学習のための微積分 05 連鎖律と…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/01-math-foundations/19-complex-numbers/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item active" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><div class="nav-lessons"><a href="../../../phases/01-math-foundations/01-linear-algebra-intuition/index.html">01 線形代数の直観</a><a href="../../../phases/01-math-foundations/02-vectors-matrices-operations/index.html">02 ベクトル、行列、演算</a><a href="../../../phases/01-math-foundations/03-matrix-transformations/index.html">03 行列の変換</a><a href="../../../phases/01-math-foundations/04-calculus-for-ml/index.html">04 機械学習のための微積分</a><a href="../../../phases/01-math-foundations/05-chain-rule-and-autodiff/index.html">05 連鎖律と自動微分</a><a href="../../../phases/01-math-foundations/06-probability-and-distributions/index.html">06 確率と分布</a><a href="../../../phases/01-math-foundations/07-bayes-theorem/index.html">07 Bayes&#x27; Theorem</a><a href="../../../phases/01-math-foundations/08-optimization/index.html">08 最適化</a><a href="../../../phases/01-math-foundations/09-information-theory/index.html">09 情報理論</a><a href="../../../phases/01-math-foundations/10-dimensionality-reduction/index.html">10 次元削減</a><a href="../../../phases/01-math-foundations/11-singular-value-decomposition/index.html">11 特異値分解</a><a href="../../../phases/01-math-foundations/12-tensor-operations/index.html">12 テンソル演算</a><a href="../../../phases/01-math-foundations/13-numerical-stability/index.html">13 Numerical Stability</a><a href="../../../phases/01-math-foundations/14-norms-and-distances/index.html">14 ノルムと距離</a><a href="../../../phases/01-math-foundations/15-statistics-for-ml/index.html">15 状態 機械学習のための統計学</a><a href="../../../phases/01-math-foundations/16-sampling-methods/index.html">16 サンプリング手法</a><a href="../../../phases/01-math-foundations/17-linear-systems/index.html">17 線形システム</a><a href="../../../phases/01-math-foundations/18-convex-optimization/index.html">18 凸最適化</a><a class="active" href="../../../phases/01-math-foundations/19-complex-numbers/index.html">19 AIのための複素数</a><a href="../../../phases/01-math-foundations/20-fourier-transform/index.html">20 フーリエ変換</a><a href="../../../phases/01-math-foundations/21-graph-theory/index.html">21 機械学習のためのグラフ理論（Graph Theory for Machine Learning）</a><a href="../../../phases/01-math-foundations/22-stochastic-processes/index.html">22 確率過程</a></div><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/01-math-foundations/index.html">01 数学の基礎</a><span>/</span><span>AIのための複素数</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">AIのための複素数</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>学ぶ</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約60分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 1、レッスン 01-04（線形代数、微積分）</span></div>
+</header>
+<article class="content">
+<div class="motto">-1の平方根は虚数ではありません。それは回転、周波数、信号処理の半分への鍵です。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>複素数の算術（加算、乗算、除算、共役）を、直交形式と極形式の両方で実行する</li><li>複素指数と三角関数の相互変換にオイラーの公式を適用する</li><li>1の複素数の根を用いた離散フーリエ変換を実装する</li><li>複雑な回転がTransformerにおけるRoPEと正弦波位置エンコーディングの基盤になっている仕組みを説明してください</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">フーリエ変換に関する論文を開くと、どこにでも <code>i</code> があります。トランスフォーマーの位置エンコーディングを見ると、異なる周波数で <code>sin</code> と <code>cos</code> を見ます--複素指数関数の実部と虚部です。量子コンピューティングについて読むと、すべてが複素ベクトル空間で表現されていることが分かります。</p><p>複素数とは抽象的に感じられるかもしれない。-1の平方根に基づく数体系は、数学的なトリックのように思える。しかしそれはトリックではない。それは回転と振動の自然言語である。何かが回転し、振動し、あるいは振動するたびに、複素数は正しいツールとなる。</p><p>複素数を理解しなければ、離散フーリエ変換（Discrete Fourier Transform）を理解できない。FFT（Fast Fourier Transform）も理解できない。現代の言語モデルで RoPE（Rotary Position Embedding、回転位置埋め込み）がどのように機能するかを理解できない。元の Transformer 論文で正弦波位置エンコーディングがなぜその周波数を使うのかも理解できない。</p><p>このレッスンでは、複素数演算をゼロから構築し、幾何学と結びつけ、機械学習で複素数が現れる箇所を正確に示します。</p><h2 id="the-concept" class="">概念</h2><h3 id="what-is-a-complex-number">複素数とは何か</h3><p>複素数は2つの部分を持つ。実部と虚部である。</p><pre><button class="code-copy" data-code="z = a + bi
+
+where:
+  a is the real part
+  b is the imaginary part
+  i is the imaginary unit, defined by i^2 = -1">Copy</button><code>z = a + bi
+
+where:
+  a is the real part
+  b is the imaginary part
+  i is the imaginary unit, defined by i^<span class="syn-number">2</span> = -<span class="syn-number">1</span></code></pre><p>それでおわりだ。数直線を平面へ広げる。実数は一方の軸にあり、虚数はもう一方の軸にある。あらゆる複素数はこの平面の点だ。</p><h3 id="complex-arithmetic">複素数演算</h3><p><strong>加算。</strong> 実数どうしを足し、虚数どうしを足す。</p><div class="math-display" data-math="display">\begin{aligned}
+(a + bi) + (c + di) &amp;= (a + c) + (b + d)i \\[4pt]
+\text{Example: } (3 + 2i) + (1 + 4i) &amp;= 4 + 6i
+\end{aligned}</div><p><strong>乗算。</strong> 分配法則を使い、<span class="math-inline" data-math="inline">i^2 = -1</span> を覚えておく。</p><div class="math-display" data-math="display">\begin{aligned}
+(a + bi)(c + di) &amp;= ac + adi + bci + bdi^2 \\
+&amp;= ac + adi + bci - bd \\
+&amp;= (ac - bd) + (ad + bc)i \\[8pt]
+\text{Example: } (3 + 2i)(1 + 4i) &amp;= 3 + 12i + 2i + 8i^2 \\
+&amp;= 3 + 14i - 8 \\
+&amp;= -5 + 14i
+\end{aligned}</div><p><strong>共役。</strong> 虚部の符号を反転する。</p><div class="math-display" data-math="display">\text{conjugate of } (a + bi) = a - bi</div><p>複素数とその共役の積は常に実数になる：</p><div class="math-display" data-math="display">(a + bi)(a - bi) = a^2 + b^2</div><p><strong>除算。</strong> 分子と分母を分母の共役で乗算します。</p><div class="math-display" data-math="display">\frac{a + bi}{c + di} = \frac{(a + bi)(c - di)}{c^2 + d^2}</div><p>これは分母から虚数部分を排除して、きれいな複素数を得る。</p><h3 id="the-complex-plane">複素平面</h3><p>複素平面は、すべての複素数を2D点に写します。水平軸は実軸、垂直軸は虚軸です。</p><pre><button class="code-copy" data-code="z = 3 + 2i  corresponds to the point (3, 2)
+z = -1 + 0i corresponds to the point (-1, 0) on the real axis
+z = 0 + 4i  corresponds to the point (0, 4) on the imaginary axis">Copy</button><code>z = <span class="syn-number">3</span> + 2i  corresponds to the point (<span class="syn-number">3</span>, <span class="syn-number">2</span>)
+z = -<span class="syn-number">1</span> + 0i corresponds to the point (-<span class="syn-number">1</span>, <span class="syn-number">0</span>) on the real axis
+z = <span class="syn-number">0</span> + 4i  corresponds to the point (<span class="syn-number">0</span>, <span class="syn-number">4</span>) on the imaginary axis</code></pre><p>複素数は同時に点であり、原点から出るベクトルでもある。この二重の解釈が、複素数を幾何学に有用にする理由である。</p><h3 id="polar-form">極形式</h3><p>任意の点は、原点からの距離と正の実軸からの角度で記述できる。</p><div class="math-display" data-math="display">\begin{aligned}
+z &amp;= r (\cos\theta + i \sin\theta) \\[4pt]
+\text{where: } r &amp;= |z| = \sqrt{a^2 + b^2} \quad \text{(magnitude, or modulus)} \\
+\theta &amp;= \mathop{\mathrm{atan2}}(b, a) \quad \text{(phase, or argument)}
+\end{aligned}</div><p>矩形形式 <span class="math-inline" data-math="inline">(a + bi)</span> は加算に適しています。極形式 <span class="math-inline" data-math="inline">(r, \theta)</span> は乗算に適しています。</p><p><strong>極形式での乗算。</strong> 大きさを掛け、角度を足す。</p><div class="math-display" data-math="display">\begin{aligned}
+z_1 &amp;= r_1 e^{i\theta_1} \\
+z_2 &amp;= r_2 e^{i\theta_2} \\[4pt]
+z_1 z_2 &amp;= (r_1 r_2) \, e^{i(\theta_1 + \theta_2)}
+\end{aligned}</div><p>これが複素数が回転に完璧な理由です。大きさ1の複素数を掛けるのは純粋な回転です。</p><h3 id="euler-s-formula">オイラーの公式</h3><p>複素指数関数と三角関数の橋渡し：</p><div class="math-display" data-math="display">e^{i\theta} = \cos\theta + i \sin\theta</div><p>これはこのレッスンで最も重要な式です。<span class="math-inline" data-math="inline">\theta = \pi</span> のとき：</p><div class="math-display" data-math="display">\begin{aligned}
+e^{i\pi} &amp;= \cos\pi + i \sin\pi = -1 + 0i = -1 \\[4pt]
+\text{Therefore: } e^{i\pi} + 1 &amp;= 0
+\end{aligned}</div><p>1つの方程式で結ばれた5つの基本定数（<span class="math-inline" data-math="inline">e</span>、<span class="math-inline" data-math="inline">i</span>、<span class="math-inline" data-math="inline">\pi</span>、1、0）。</p><h3 id="why-euler-s-formula-matters-for-ml">なぜオイラーの公式がMLに重要なのか</h3><p>オイラーの公式では、<span class="math-inline" data-math="inline">e^{i\theta}</span> は <span class="math-inline" data-math="inline">\theta</span> が変化するにつれて単位円を描く。<span class="math-inline" data-math="inline">\theta = 0</span> のとき、<span class="math-inline" data-math="inline">(1, 0)</span> にいる。<span class="math-inline" data-math="inline">\theta = \pi/2</span> のとき、<span class="math-inline" data-math="inline">(0, 1)</span> にいる。<span class="math-inline" data-math="inline">\theta = \pi</span> のとき、<span class="math-inline" data-math="inline">(-1, 0)</span> にいる。<span class="math-inline" data-math="inline">\theta = 3\pi/2</span> のとき、<span class="math-inline" data-math="inline">(0, -1)</span> にいる。1 回転は <span class="math-inline" data-math="inline">\theta = 2\pi</span> である。</p><p>つまり複素指数は回転です。そして回転は信号処理や ML のいたるところにあります。</p><h3 id="connection-to-2d-rotations">2次元の回転との関連</h3><p>複素数<span class="math-inline" data-math="inline">(x + yi)</span>に<span class="math-inline" data-math="inline">e^{i\theta}</span>を掛けると、点<span class="math-inline" data-math="inline">(x, y)</span>が原点を中心に角度<span class="math-inline" data-math="inline">\theta</span>だけ回転します。</p><div class="math-display" data-math="display">\begin{aligned}
+&amp;\text{Rotation via complex multiplication:} \\
+&amp;\quad (x + yi)(\cos\theta + i \sin\theta) = (x \cos\theta - y \sin\theta) + (x \sin\theta + y \cos\theta)i \\[8pt]
+&amp;\text{Rotation via matrix multiplication:} \\
+&amp;\quad \begin{bmatrix} \cos\theta &amp; -\sin\theta \\ \sin\theta &amp; \cos\theta \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} x \cos\theta - y \sin\theta \\ x \sin\theta + y \cos\theta \end{bmatrix}
+\end{aligned}</div><p>それらは同一の結果を生成します。複素数の乗算はまさに 2D 回転です。回転行列は、行列の記法で書かれた複素数の乗算にすぎません。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph TD
+    subgraph "Complex Multiplication = 2D Rotation"
+        A["z = x + yi&lt;br/&gt;Point (x, y)"] --&gt;|"multiply by e^(i*theta)"| B["z' = z * e^(i*theta)&lt;br/&gt;Point rotated by theta"]
+    end
+    subgraph "Equivalent Matrix Form"
+        C["vector [x, y]"] --&gt;|"multiply by rotation matrix"| D["[x cos theta - y sin theta,&lt;br/&gt; x sin theta + y cos theta]"]
+    end
+    B -.-&gt;|"same result"| D</div></div></div></details><h3 id="phasors-and-rotating-signals">Phasorsと回転信号（rotating signals）</h3><p>複素指数 <span class="math-inline" data-math="inline">e^{i\omega t}</span> は、角周波数 <span class="math-inline" data-math="inline">\omega</span> で単位円周上を回転する点である。<span class="math-inline" data-math="inline">t</span> が増えるにつれて、点は円を描く。</p><p>この回転するポイントの実際の部分は<span class="math-inline" data-math="inline">\cos(\omega t)</span>です。虚部は<span class="math-inline" data-math="inline">\sin(\omega t)</span>です。正弦波信号は、回転する複素数の影です。</p><div class="math-display" data-math="display">\begin{aligned}
+e^{i\omega t} &amp;= \cos(\omega t) + i \sin(\omega t) \\[4pt]
+\text{Real part: } &amp; \cos(\omega t) \quad \text{-- a cosine wave} \\
+\text{Imaginary part: } &amp; \sin(\omega t) \quad \text{-- a sine wave}
+\end{aligned}</div><p>これがフェーザ表現です。揺れる正弦波を追う代わりに、滑らかに回転する矢印を追います。位相のずれは角度のオフセットになります。振幅の変化は大きさの変化になります。信号の加算はベクトルの加算になります。</p><h3 id="roots-of-unity">1の根</h3><p><span class="math-inline" data-math="inline">N</span> 乗根（unity）は、単位円上に等間隔に並んだ <span class="math-inline" data-math="inline">N</span> 個の点です：</p><div class="math-display" data-math="display">w_k = e^{2\pi i k/N} \quad \text{for } k = 0, 1, 2, \ldots, N-1</div><p><span class="math-inline" data-math="inline">N = 4</span>のとき、根は：<span class="math-inline" data-math="inline">1, i, -1, -i</span>（4つの方位点）。</p><p><span class="math-inline" data-math="inline">N = 8</span> の場合、4 つの方位点と 4 つの対角線が得られます。</p><p>1の根は離散フーリエ変換の基礎である。DFTは信号を、これらの<span class="math-inline" data-math="inline">N</span>個の等間隔の周波数での成分に分解する。</p><h3 id="connection-to-the-dft">DFTとの関連</h3><p>信号 <span class="math-inline" data-math="inline">x[0], x[1], \ldots, x[N-1]</span> の離散フーリエ変換は次のとおりです：</p><div class="math-display" data-math="display">X[k] = \sum_{n=0}^{N-1} x[n] \, e^{-2\pi i k n/N}</div><p>各 <span class="math-inline" data-math="inline">X[k]</span> は、信号が 1 の根の <span class="math-inline" data-math="inline">k</span> 乗 — 周波数 <span class="math-inline" data-math="inline">k</span> の複素正弦波 — とどれだけ相関するかを測る。DFT は信号を <span class="math-inline" data-math="inline">N</span> 個の回転ファゾアに分解し、それぞれの振幅と位相を示す。</p><h3 id="why-i-is-not-imaginary">なぜiは虚数ではないのか</h3><p>「imaginary（虚数）」という語は歴史的な偶然です。デカルトはそれを軽蔑的に使いました。しかし <span class="math-inline" data-math="inline">i</span> は、負の数が最初に拒絶されたときより虚数ではありません。負の数は「3から5を引いて何になるか」に答えます。虚数単位は「何を2乗すると-1になるか」に答えます。</p><p>より有用に：<span class="math-inline" data-math="inline">i</span> は90度回転演算子である。実数に <span class="math-inline" data-math="inline">i</span> を1回掛けると、虚軸へ90度回転する。もう一度 <span class="math-inline" data-math="inline">i</span> を掛ける（<span class="math-inline" data-math="inline">i^2</span>）と、さらに90度回転し、今度は負の実方向を指している。それが <span class="math-inline" data-math="inline">i^2 = -1</span> である理由だ。謎ではない。それは4分の1回転2つからなる半回転だ。</p><p>これが複素数が工学でいたるところにある理由です。回転するもの—電磁波、量子状態、信号振動、位置エンコーディング—は自然に複素数で記述されます。</p><h3 id="complex-exponentials-vs-trigonometric-functions">複素指数関数と三角関数の比較</h3><p>オイラーの公式以前に、エンジニアは信号を <span class="math-inline" data-math="inline">A \cos(\omega t + \phi)</span> -- 振幅 <span class="math-inline" data-math="inline">A</span>、周波数 <span class="math-inline" data-math="inline">\omega</span>、位相 <span class="math-inline" data-math="inline">\phi</span> -- として書きました。これは機能しますが、算術を面倒にします。異なる位相の2つのコサインを追加するには、三角関数の恒等式が必要です。</p><p>複素指数を使うと、同じ信号は <span class="math-inline" data-math="inline">A e^{i(\omega t + \phi)}</span> になります。2つの信号を加えるのは、2つの複素数を加えるだけです。乗算（変調）は、大きさを乗算し、角度を加えるだけです。位相シフトは角度の加算になります。周波数シフトはフェーザによる乗算になります。</p><p>信号処理の分野全体が複素指数表記に切り替わったのは、計算がより簡単になるからです。「実信号」は常に複素表現の実部にすぎません。虚部は帳簿として持ち運ばれ、すべての代数が自然に成立するようになります。</p><h3 id="connection-to-transformers">Transformerとの関連</h3><p><strong>正弦波の位置エンコーディング</strong>（元の Transformer 論文）:</p><div class="math-display" data-math="display">\begin{aligned}
+PE(pos, 2i) &amp;= \sin\left(pos / 10000^{2i/d}\right) \\
+PE(pos, 2i+1) &amp;= \cos\left(pos / 10000^{2i/d}\right)
+\end{aligned}</div><p>sinとcosのペアは、異なる周波数における複素指数関数の実部と虚部です。各周波数は位置の符号化に異なる「分解能」を提供します。低周波はゆっくり変化します（粗い位置）。高周波は速く変化します（細かい位置）。合わせて、各位置に固有の周波数フィンガープリントを与えます。</p><p><strong>RoPE（RoPE: Rotary Position Embedding）</strong> はこれをさらに進める。クエリとキーのベクトルを複素回転行列で明示的に乗算する。2 つのトークン間の相対位置が回転角になる。回転したベクトルを使って注意を計算し、複素乗算を通じてモデルが相対位置に敏感になる。</p><div class="table-wrap"><table><thead><tr><th>操作</th><th>Algebraic Form（代数的形式）</th><th>幾何学的意味</th></tr></thead><tbody><tr><td>足し算</td><td><span class="math-inline" data-math="inline">(a+c) + (b+d)i</span></td><td>平面でのベクトル加算</td></tr><tr><td>乗算</td><td><span class="math-inline" data-math="inline">(ac-bd) + (ad+bc)i</span></td><td>回転とスケーリング</td></tr><tr><td>共役</td><td><span class="math-inline" data-math="inline">a - bi</span></td><td>実軸に関して反射</td></tr><tr><td>大きさ</td><td><span class="math-inline" data-math="inline">\sqrt{a^2 + b^2}</span></td><td>原点からの距離</td></tr><tr><td>フェーズ</td><td><span class="math-inline" data-math="inline">\mathop{\mathrm{atan2}}(b, a)</span></td><td>正の実軸からの角度</td></tr><tr><td>除算</td><td>共役を掛けます</td><td>逆回転と再スケーリング</td></tr><tr><td>電力</td><td><span class="math-inline" data-math="inline">r^n e^{in\theta}</span></td><td><span class="math-inline" data-math="inline">n</span>回回転させ、<span class="math-inline" data-math="inline">r^n</span>でスケールする</td></tr></tbody></table></div><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph LR
+    subgraph "Unit Circle"
+        direction TB
+        U1["e^(i*0) = 1"] -.-&gt; U2["e^(i*pi/2) = i"]
+        U2 -.-&gt; U3["e^(i*pi) = -1"]
+        U3 -.-&gt; U4["e^(i*3pi/2) = -i"]
+        U4 -.-&gt; U1
+    end
+    subgraph "Applications"
+        A1["Euler's formula:&lt;br/&gt;e^(i*theta) = cos + i*sin"]
+        A2["DFT uses roots of unity:&lt;br/&gt;e^(2*pi*i*k/N)"]
+        A3["RoPE uses rotation:&lt;br/&gt;q * e^(i*m*theta)"]
+    end
+    U1 --&gt; A1
+    U1 --&gt; A2
+    U1 --&gt; A3</div></div></div></details><div class="lesson-figure" data-figure="roots-of-unity"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">roots-of-unity</span><span class="figure-note">静的ビルドでは対話型フィギュアは省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-complex-class">ステップ 1: 複素クラス（Complex class）</h3><p>算術、大きさ、位相、および直交座標と極座標の変換をサポートする複素数クラスを構築する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import math
+
+class Complex:
+    def __init__(self, real, imag=0.0):
+        self.real = real
+        self.imag = imag
+
+    def __add__(self, other):
+        return Complex(self.real + other.real, self.imag + other.imag)
+
+    def __mul__(self, other):
+        r = self.real * other.real - self.imag * other.imag
+        i = self.real * other.imag + self.imag * other.real
+        return Complex(r, i)
+
+    def __truediv__(self, other):
+        denom = other.real ** 2 + other.imag ** 2
+        r = (self.real * other.real + self.imag * other.imag) / denom
+        i = (self.imag * other.real - self.real * other.imag) / denom
+        return Complex(r, i)
+
+    def magnitude(self):
+        return math.sqrt(self.real ** 2 + self.imag ** 2)
+
+    def phase(self):
+        return math.atan2(self.imag, self.real)
+
+    def conjugate(self):
+        return Complex(self.real, -self.imag)">Copy</button><code><span class="syn-keyword">import</span> math
+
+<span class="syn-keyword">class</span> Complex:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, real, imag=<span class="syn-number">0.0</span>):
+        <span class="syn-keyword">self</span>.real = real
+        <span class="syn-keyword">self</span>.imag = imag
+
+    <span class="syn-keyword">def</span> __add__(<span class="syn-keyword">self</span>, other):
+        <span class="syn-keyword">return</span> Complex(<span class="syn-keyword">self</span>.real + other.real, <span class="syn-keyword">self</span>.imag + other.imag)
+
+    <span class="syn-keyword">def</span> __mul__(<span class="syn-keyword">self</span>, other):
+        r = <span class="syn-keyword">self</span>.real * other.real - <span class="syn-keyword">self</span>.imag * other.imag
+        i = <span class="syn-keyword">self</span>.real * other.imag + <span class="syn-keyword">self</span>.imag * other.real
+        <span class="syn-keyword">return</span> Complex(r, i)
+
+    <span class="syn-keyword">def</span> __truediv__(<span class="syn-keyword">self</span>, other):
+        denom = other.real ** <span class="syn-number">2</span> + other.imag ** <span class="syn-number">2</span>
+        r = (<span class="syn-keyword">self</span>.real * other.real + <span class="syn-keyword">self</span>.imag * other.imag) / denom
+        i = (<span class="syn-keyword">self</span>.imag * other.real - <span class="syn-keyword">self</span>.real * other.imag) / denom
+        <span class="syn-keyword">return</span> Complex(r, i)
+
+    <span class="syn-keyword">def</span> magnitude(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">return</span> math.sqrt(<span class="syn-keyword">self</span>.real ** <span class="syn-number">2</span> + <span class="syn-keyword">self</span>.imag ** <span class="syn-number">2</span>)
+
+    <span class="syn-keyword">def</span> phase(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">return</span> math.atan2(<span class="syn-keyword">self</span>.imag, <span class="syn-keyword">self</span>.real)
+
+    <span class="syn-keyword">def</span> conjugate(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">return</span> Complex(<span class="syn-keyword">self</span>.real, -<span class="syn-keyword">self</span>.imag)</code></pre><h3 id="step-2-polar-conversion-and-euler-s-formula">ステップ2: 極座標変換とオイラーの公式</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def to_polar(z):
+    return z.magnitude(), z.phase()
+
+def from_polar(r, theta):
+    return Complex(r * math.cos(theta), r * math.sin(theta))
+
+def euler(theta):
+    return Complex(math.cos(theta), math.sin(theta))">Copy</button><code><span class="syn-keyword">def</span> to_polar(z):
+    <span class="syn-keyword">return</span> z.magnitude(), z.phase()
+
+<span class="syn-keyword">def</span> from_polar(r, theta):
+    <span class="syn-keyword">return</span> Complex(r * math.cos(theta), r * math.sin(theta))
+
+<span class="syn-keyword">def</span> euler(theta):
+    <span class="syn-keyword">return</span> Complex(math.cos(theta), math.sin(theta))</code></pre><p>検証: <code>euler(theta).magnitude()</code> は常に 1.0 であるべきです。<code>euler(0)</code> は (1, 0) を返すべきです。<code>euler(pi)</code> は (-1, 0) を返すべきです。</p><h3 id="step-3-rotation">ステップ3：回転</h3><p>点<span class="math-inline" data-math="inline">(x, y)</span>を角<span class="math-inline" data-math="inline">\theta</span>だけ回転させることは、1回の複素数乗算である：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="point = Complex(3, 4)
+rotated = point * euler(math.pi / 4)">Copy</button><code>point = Complex(<span class="syn-number">3</span>, <span class="syn-number">4</span>)
+rotated = point * euler(math.pi / <span class="syn-number">4</span>)</code></pre><p>大きさは同じままです。変わるのは角度だけです。</p><h3 id="step-4-dft-from-complex-arithmetic">ステップ 4: 複素演算からの DFT</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def dft(signal):
+    N = len(signal)
+    result = []
+    for k in range(N):
+        total = Complex(0, 0)
+        for n in range(N):
+            angle = -2 * math.pi * k * n / N
+            total = total + Complex(signal[n], 0) * euler(angle)
+        result.append(total)
+    return result">Copy</button><code><span class="syn-keyword">def</span> dft(signal):
+    N = len(signal)
+    result = []
+    <span class="syn-keyword">for</span> k <span class="syn-keyword">in</span> range(N):
+        total = Complex(<span class="syn-number">0</span>, <span class="syn-number">0</span>)
+        <span class="syn-keyword">for</span> n <span class="syn-keyword">in</span> range(N):
+            angle = -<span class="syn-number">2</span> * math.pi * k * n / N
+            total = total + Complex(signal[n], <span class="syn-number">0</span>) * euler(angle)
+        result.append(total)
+    <span class="syn-keyword">return</span> result</code></pre><p>これは <span class="math-inline" data-math="inline">O(N^2)</span> のDFTです。各出力 <span class="math-inline" data-math="inline">X[k]</span> は、信号サンプルと1の累乗根の積の和です。</p><h3 id="step-5-inverse-dft">ステップ5：逆DFT</h3><p>逆 DFT はスペクトルから元の信号を再構成します。順方向 DFT からの唯一の変更は、指数の符号を反転し、<span class="math-inline" data-math="inline">N</span> で割ることです。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def idft(spectrum):
+    N = len(spectrum)
+    result = []
+    for n in range(N):
+        total = Complex(0, 0)
+        for k in range(N):
+            angle = 2 * math.pi * k * n / N
+            total = total + spectrum[k] * euler(angle)
+        result.append(Complex(total.real / N, total.imag / N))
+    return result">Copy</button><code><span class="syn-keyword">def</span> idft(spectrum):
+    N = len(spectrum)
+    result = []
+    <span class="syn-keyword">for</span> n <span class="syn-keyword">in</span> range(N):
+        total = Complex(<span class="syn-number">0</span>, <span class="syn-number">0</span>)
+        <span class="syn-keyword">for</span> k <span class="syn-keyword">in</span> range(N):
+            angle = <span class="syn-number">2</span> * math.pi * k * n / N
+            total = total + spectrum[k] * euler(angle)
+        result.append(Complex(total.real / N, total.imag / N))
+    <span class="syn-keyword">return</span> result</code></pre><p>これは完全な再構成を与える。DFT を適用し、次に IDFT を適用すると、元の信号が機械精度で戻ってくる。情報は失われない。</p><h3 id="step-6-roots-of-unity">ステップ6：1の累乗根</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def roots_of_unity(N):
+    return [euler(2 * math.pi * k / N) for k in range(N)]">Copy</button><code><span class="syn-keyword">def</span> roots_of_unity(N):
+    <span class="syn-keyword">return</span> [euler(<span class="syn-number">2</span> * math.pi * k / N) <span class="syn-keyword">for</span> k <span class="syn-keyword">in</span> range(N)]</code></pre><p>2 つの性質を検証する:</p><ul><li>すべてのルートは大きさがちょうど 1 です。</li><li>すべての <span class="math-inline" data-math="inline">N</span> つの根の合計は 0 です（対称性により相殺されます）。</li></ul><p>これらはDFTを可逆にする性質です。1の根は周波数領域の直交基底を形成します。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>Pythonには組み込みの複素数サポートがある。リテラル <code>j</code> は虚数単位を表す。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="z = 3 + 2j
+w = 1 + 4j
+
+print(z + w)
+print(z * w)
+print(abs(z))
+
+import cmath
+print(cmath.phase(z))
+print(cmath.exp(1j * cmath.pi))">Copy</button><code>z = <span class="syn-number">3</span> + 2j
+w = <span class="syn-number">1</span> + 4j
+
+<span class="syn-keyword">print</span>(z + w)
+<span class="syn-keyword">print</span>(z * w)
+<span class="syn-keyword">print</span>(abs(z))
+
+<span class="syn-keyword">import</span> cmath
+<span class="syn-keyword">print</span>(cmath.phase(z))
+<span class="syn-keyword">print</span>(cmath.exp(1j * cmath.pi))</code></pre><p>配列については、numpyは複素数をネイティブに扱います：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import numpy as np
+
+z = np.array([1+2j, 3+4j, 5+6j])
+print(np.abs(z))
+print(np.angle(z))
+print(np.conj(z))
+print(np.real(z))
+print(np.imag(z))
+
+signal = np.sin(2 * np.pi * 5 * np.linspace(0, 1, 128))
+spectrum = np.fft.fft(signal)
+freqs = np.fft.fftfreq(128, d=1/128)">Copy</button><code><span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+
+z = np.array([<span class="syn-number">1</span>+2j, <span class="syn-number">3</span>+4j, <span class="syn-number">5</span>+6j])
+<span class="syn-keyword">print</span>(np.abs(z))
+<span class="syn-keyword">print</span>(np.angle(z))
+<span class="syn-keyword">print</span>(np.conj(z))
+<span class="syn-keyword">print</span>(np.real(z))
+<span class="syn-keyword">print</span>(np.imag(z))
+
+signal = np.sin(<span class="syn-number">2</span> * np.pi * <span class="syn-number">5</span> * np.linspace(<span class="syn-number">0</span>, <span class="syn-number">1</span>, <span class="syn-number">128</span>))
+spectrum = np.fft.fft(signal)
+freqs = np.fft.fftfreq(<span class="syn-number">128</span>, d=<span class="syn-number">1</span>/<span class="syn-number">128</span>)</code></pre><h2 id="ship-it" class=" section-ship">送り出す</h2><p><code>code/complex_numbers.py</code>を実行して<code>outputs/skill-complex-arithmetic.md</code>を生成する。</p><h2 id="exercises" class="">演習</h2><ol><li><strong>手計算による複雑な算術。</strong> <span class="math-inline" data-math="inline">(2 + 3i)(4 - i)</span> を計算し、コードで検証する。次に <span class="math-inline" data-math="inline">(5 + 2i) / (1 - 3i)</span> を計算する。両方の結果を複素平面上に描き、乗算が最初の数値を回転および拡大したことを確認する。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>回転シーケンス。</strong> 点 <span class="math-inline" data-math="inline">(1, 0)</span> から始める。<span class="math-inline" data-math="inline">e^{i\pi/6}</span> を 12 回掛ける。12 回の掛け算後に <span class="math-inline" data-math="inline">(1, 0)</span> に戻ることを確認する。各ステップの座標を出力し、正則な 12 角形を描くことを確認する。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>DFT of a known signal.</strong> <span class="math-inline" data-math="inline">\sin(2\pi \cdot 3t)</span>と<span class="math-inline" data-math="inline">0.5 \sin(2\pi \cdot 7t)</span>の和で、32点でサンプリングした信号を作る。DFTを実行する。振幅スペクトルが周波数3と7にピークを持ち、7のピークが3のピークの半分の高さであることを確認する。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li><strong>1 の累乗根の可視化。</strong> 8 つの 1 の累乗根を計算する。それらが合計してゼロになることを確認する。任意の根に原始根 <span class="math-inline" data-math="inline">e^{2\pi i/8}</span> を掛けると次の根になることを確認する。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li><strong>回転行列の等価性。</strong> 10 個のランダムな角度と 10 個のランダムな点で、複素乗算が 2x2 回転行列による行列ベクトル乗算と同じ結果になることを確認する。最大数値差を出力する。</li></ol><h3 id="hints">ヒント</h3><p><strong>演習1.</strong> <span class="math-inline" data-math="inline">i^2 = -1</span> を使って積を展開し、分子と分母の両方を共役 <span class="math-inline" data-math="inline">1 + 3i</span> で掛けて割る。<code>Complex(2, 3) * Complex(4, -1)</code> で積を確認する。その <code>magnitude()</code> は2つの大きさの積に等しく、<code>phase()</code> は2つの位相の和に等しくなければならない。</p><p><strong>演習2.</strong> <code>euler(math.pi / 6)</code> のステップを作り、12回掛けます。各ステップで、大きさが1のまま保たれ、角度が30度ずつ増えることを確認します。最終点は (1, 0) の約 1e-12 以内にある必要があります。</p><p><strong>Exercise 3.</strong> <span class="math-inline" data-math="inline">t = n/32</span> で時間点を作り、<code>dft</code> を呼ぶ。上の半分は鏡像なので、ビン0から15だけを見る。振幅 <span class="math-inline" data-math="inline">A</span> の正弦波のビン <span class="math-inline" data-math="inline">k</span> における振幅は <span class="math-inline" data-math="inline">AN/2</span> なので、ビン3では約16、ビン7では約8になるはずだ。</p><p><strong>Exercise 4.</strong> <code>roots_of_unity(8)</code> を呼び、根を足します。和の大きさは 0 に近い必要があります。各根を前の根で割り、すべての結果が <code>euler(2 * math.pi / 8)</code> と等しいことを確認します。</p><p><strong>Exercise 5.</strong> 回転行列は [[cos t, -sin t], [sin t, cos t]] です。各角度と各点について <code>euler(t) * Complex(x, y)</code> と行列積を計算し、絶対差の最大値を記録します。<span class="math-inline" data-math="inline">10^{-15}</span> 付近の値になることを期待します。</p><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap"><table><thead><tr><th>用語</th><th>何を意味するか</th></tr></thead><tbody><tr><td>複素数</td><td><span class="math-inline" data-math="inline">a + bi</span> という数。ここで <span class="math-inline" data-math="inline">a</span> は実部、<span class="math-inline" data-math="inline">b</span> は虚部、<span class="math-inline" data-math="inline">i^2 = -1</span> です。</td></tr><tr><td>虚数単位</td><td><span class="math-inline" data-math="inline">i</span> は <span class="math-inline" data-math="inline">i^2 = -1</span> で定義される。哲学的な意味で虚数なのではなく、回転演算子である</td></tr><tr><td>複素平面</td><td>x軸が実数、y軸が虚数である2D平面。アルガンド平面とも呼ばれます</td></tr><tr><td>大きさ（モジュラス）</td><td>原点からの距離: <span class="math-inline" data-math="inline">\sqrt{a^2 + b^2}</span>。<span class="math-inline" data-math="inline">\lvert z \rvert</span> と書く</td></tr><tr><td>フェーズ（引数）</td><td>正の実軸からの角度：<span class="math-inline" data-math="inline">\mathop{\mathrm{atan2}}(b, a)</span>。<span class="math-inline" data-math="inline">\arg(z)</span> として書きます</td></tr><tr><td>共役</td><td>実軸（real axis）に関する鏡像：<code>a + bi</code> の共役（conjugate）は <code>a - bi</code></td></tr><tr><td>極形式</td><td><span class="math-inline" data-math="inline">z</span> を <span class="math-inline" data-math="inline">a + bi</span> ではなく <span class="math-inline" data-math="inline">r e^{i\theta}</span> として表す。乗算が簡単になる</td></tr><tr><td>オイラーの公式</td><td><span class="math-inline" data-math="inline">e^{i\theta} = \cos\theta + i \sin\theta</span>。指数関数と三角関数を結びつける。</td></tr><tr><td>Phasor</td><td>正弦波信号を表す回転複素数 <span class="math-inline" data-math="inline">e^{i\omega t}</span></td></tr><tr><td>1の根</td><td><span class="math-inline" data-math="inline">N</span> 個の複素数 <span class="math-inline" data-math="inline">e^{2\pi i k/N}</span>（<span class="math-inline" data-math="inline">k = 0</span> から <span class="math-inline" data-math="inline">N-1</span> まで）。単位円上に等間隔に並んだ <span class="math-inline" data-math="inline">N</span> 個の点</td></tr><tr><td>DFT</td><td>離散フーリエ変換。信号を1の根を使って複素正弦波成分に分解する</td></tr><tr><td>RoPE</td><td>Rotary Position Embedding。複素数の乗算を使って、Transformerの注意機構に相対位置を符号化する</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://betterexplained.com/articles/intuitive-understanding-of-eulers-formula/" target="_blank" rel="noopener">オイラーの公式の直感的な入門</a> - 重い記法なしに幾何的直観を構築する</li><li><a href="https://arxiv.org/abs/2104.09864" target="_blank" rel="noopener">Su et al.: RoFormer (2021)</a> - 複素回転を用いてRoPE（Rotary Position Embedding）を導入した論文</li><li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Vaswani et al.: Attention Is All You Need (2017)</a> — 正弦波位置エンコーディングを備えた元のTransformerの論文</li><li><a href="https://www.youtube.com/watch?v=mvmuCPvRoWQ" target="_blank" rel="noopener">3Blue1Brown: 群論の入門とともに学ぶオイラーの公式</a> - <span class="math-inline" data-math="inline">e^{i\pi} = -1</span> となる理由の視覚的な解説</li><li><a href="https://global.oup.com/academic/product/visual-complex-analysis-9780198534464" target="_blank" rel="noopener">Needham: Visual Complex Analysis</a> - 複素数に対する最良の視覚的解説で、幾何学的洞察に満ちている</li><li><a href="https://math.mit.edu/~gs/linearalgebra/" target="_blank" rel="noopener">Strang: Introduction to Linear Algebra, 第10章</a> - 線形代数と固有値の文脈での複素数</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">虚数単位 i は何によって定義されるか。</div><button type="button" class="quiz-opt">i = -1</button><button type="button" class="quiz-opt">i^2 = -1</button><button type="button" class="quiz-opt">i^2 = 1</button><button type="button" class="quiz-opt">i = sqrt(2)</button><div class="quiz-exp">虚数単位 i は i^2 = -1 の性質で定義されます。これは実数直線を2次元平面に拡張します。幾何学的には、i を掛けることは90度の回転です。2回の乗算（i^2）は180度の回転、すなわち -1 になります。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">オイラーの公式e^(i*theta)は何に等しいですか？</div><button type="button" class="quiz-opt">cos(theta) + i*sin(theta)</button><button type="button" class="quiz-opt">sin(theta) + cos(theta)</button><button type="button" class="quiz-opt">i^theta</button><button type="button" class="quiz-opt">theta + i</button><div class="quiz-exp">Eulerの公式はe^(i*theta) = cos(theta) + i*sin(theta)を述べる。これは複素指数と三角法を結びつけ、thetaが変化するにつれてe^(i*theta)が単位円を描くことを示す。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">(3 + 2i)(1 + 4i) の結果は何ですか？</div><button type="button" class="quiz-opt">-5 + 14i</button><button type="button" class="quiz-opt">5 + 14i</button><button type="button" class="quiz-opt">3 + 8i</button><button type="button" class="quiz-opt">4 + 6i</button><div class="quiz-exp">FOILを使用：(3)(1) + (3)(4i) + (2i)(1) + (2i)(4i) = 3 + 12i + 2i + 8i^2 = 3 + 14i + 8(-1) = 3 + 14i - 8 = -5 + 14i。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">TransformerのRoPE（Rotary Position Embedding）で複素数が使われる理由は？</div><button type="button" class="quiz-opt">RoPEは負の位置を扱うために虚数を使う</button><button type="button" class="quiz-opt">複素数は位置エンコーディングを圧縮して、メモリを少なく使う</button><button type="button" class="quiz-opt">注意のsoftmax関数は複素数を必要とする</button><button type="button" class="quiz-opt">クエリ／キーベクトルを複素回転で掛けると、相対位置が回転角としてエンコードされる</button><div class="quiz-exp">RoPEは、mが位置であるとき、クエリとキーベクトルを複素回転行列 e^(i*m*theta) で乗算する。2つのトークン間の相対位置は回転角になり、注意は複素乗算を通じて相対（絶対ではなく）位置に自然に敏感になる。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">N 乗根は単位円上の N 個の等間隔な点である。その和はいくつか？</div><button type="button" class="quiz-opt">1</button><button type="button" class="quiz-opt">N</button><button type="button" class="quiz-opt">N/2</button><button type="button" class="quiz-opt">0</button><div class="quiz-exp">N 乗根の 1 つは、k = 0, ..., N-1 に対して e^(2*pi*i*k/N) である。それらは単位円の周りに対称に分布するため、ベクトル和は打ち消し合ってゼロになる。この対称性が DFT を可逆にする理由である。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/01-math-foundations/18-convex-optimization/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">凸最適化</div></a><a class="pg-next" href="../../../phases/01-math-foundations/20-fourier-transform/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">フーリエ変換</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

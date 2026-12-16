@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ダイアログ状態追跡｜フェーズ05 NLP：基礎から応用まで｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/29-dialogue-state-tracking/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="ダイアログ状態追跡｜フェーズ05 NLP：基礎から応用まで｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/29-dialogue-state-tracking/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ダイアログ状態追跡｜フェーズ05 NLP：基礎から応用まで｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ05 NLP：基礎から応用まで", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/"}, {"@type": "ListItem", "position": 3, "name": "ダイアログ状態追跡", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/29-dialogue-state-tracking/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "ダイアログ状態追跡", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/29-dialogue-state-tracking/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item active" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><div class="nav-lessons"><a href="../../../phases/05-nlp-foundations-to-advanced/01-text-processing/index.html">01 テキスト処理 — トークン化、ステミング、レンマ化</a><a href="../../../phases/05-nlp-foundations-to-advanced/02-bag-of-words-tfidf/index.html">02 Bag of Words、TF-IDF、テキスト表現</a><a href="../../../phases/05-nlp-foundations-to-advanced/03-word-embeddings-word2vec/index.html">03 Word Embeddings（単語埋め込み）— Word2Vec（単語埋め込み）をゼロから</a><a href="../../../phases/05-nlp-foundations-to-advanced/04-glove-fasttext-subword/index.html">04 GloVe、FastText、サブワード埋め込み</a><a href="../../../phases/05-nlp-foundations-to-advanced/05-sentiment-analysis/index.html">05 感情分析</a><a href="../../../phases/05-nlp-foundations-to-advanced/06-named-entity-recognition/index.html">06 名前付きエンティティ認識</a><a href="../../../phases/05-nlp-foundations-to-advanced/07-pos-tagging-parsing/index.html">07 POS タグ付けと構文解析</a><a href="../../../phases/05-nlp-foundations-to-advanced/08-cnns-rnns-for-text/index.html">08 テキスト向けのCNNとRNN</a><a href="../../../phases/05-nlp-foundations-to-advanced/09-sequence-to-sequence/index.html">09 シーケンス対シーケンスモデル</a><a href="../../../phases/05-nlp-foundations-to-advanced/10-attention-mechanism/index.html">10 Attention Mechanism — The Breakthrough</a><a href="../../../phases/05-nlp-foundations-to-advanced/11-machine-translation/index.html">11 機械翻訳</a><a href="../../../phases/05-nlp-foundations-to-advanced/12-text-summarization/index.html">12 テキスト要約</a><a href="../../../phases/05-nlp-foundations-to-advanced/13-question-answering/index.html">13 質問応答システム</a><a href="../../../phases/05-nlp-foundations-to-advanced/14-information-retrieval-search/index.html">14 情報検索と検索</a><a href="../../../phases/05-nlp-foundations-to-advanced/15-topic-modeling/index.html">15 トピックモデリング――LDAとBERTopic</a><a href="../../../phases/05-nlp-foundations-to-advanced/16-text-generation-pre-transformer/index.html">16 Transformers以前のテキスト生成 — N-gram言語モデル</a><a href="../../../phases/05-nlp-foundations-to-advanced/17-chatbots-rule-to-neural/index.html">17 チャットボット — ルールベースからニューラル、LLM エージェントへ</a><a href="../../../phases/05-nlp-foundations-to-advanced/18-multilingual-nlp/index.html">18 マルチリンガルNLP</a><a href="../../../phases/05-nlp-foundations-to-advanced/19-subword-tokenization/index.html">19 サブワードトークン化 — BPE、WordPiece、Unigram、SentencePiece</a><a href="../../../phases/05-nlp-foundations-to-advanced/20-structured-outputs-constrained-decoding/index.html">20 構造化出力と制約付きデコーディング</a><a href="../../../phases/05-nlp-foundations-to-advanced/21-nli-textual-entailment/index.html">21 自然言語推論 — テキスト含意</a><a href="../../../phases/05-nlp-foundations-to-advanced/22-embedding-models-deep-dive/index.html">22 埋め込みモデル — 2026年の深掘り</a><a href="../../../phases/05-nlp-foundations-to-advanced/23-chunking-strategies-rag/index.html">23 RAGのためのチャンキング戦略</a><a href="../../../phases/05-nlp-foundations-to-advanced/24-coreference-resolution/index.html">24 照応解決</a><a href="../../../phases/05-nlp-foundations-to-advanced/25-entity-linking/index.html">25 エンティティリンキングと曖昧性解消</a><a href="../../../phases/05-nlp-foundations-to-advanced/26-relation-extraction-kg/index.html">26 関係抽出と知識グラフ構築</a><a href="../../../phases/05-nlp-foundations-to-advanced/27-llm-evaluation-frameworks/index.html">27 LLM評価 — RAGAS、DeepEval、G-Eval</a><a href="../../../phases/05-nlp-foundations-to-advanced/28-long-context-evaluation/index.html">28 長いコンテキスト評価 — NIAH、RULER、LongBench、MRCR（Long-Context Evaluation — NIAH, RULER, LongBench, MRCR）</a><a class="active" href="../../../phases/05-nlp-foundations-to-advanced/29-dialogue-state-tracking/index.html">29 ダイアログ状態追跡</a></div><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/05-nlp-foundations-to-advanced/index.html">05 NLP：基礎から応用まで</a><span>/</span><span>ダイアログ状態追跡</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">ダイアログ状態追跡</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 5 · 17 (Chatbots)、Phase 5 · 20 (Structured Outputs)</span></div>
+</header>
+<article class="content">
+<div class="motto">「安いレストランを北のほうで... 実際はミディアムにして、イタリアンも追加してください。」3ターン、3回の状態更新。DSTはスロット値の辞書を同期し続けるので、予約がうまく機能する。</div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">タスク指向の対話システムでは、ユーザーの目標はスロット値ペアの集合として表される：<code>{cuisine: italian, area: north, price: moderate}</code>。各ユーザーターンはスロットを追加、変更、または削除できる。システムは対話全体を読み、現在の状態を正しく出力しなければならない。</p><p>スロットを1つでも誤ると、システムは間違ったレストランを予約し、間違ったフライトを予約し、または間違ったカードで課金する。DST（対話型状態追跡）は、ユーザーが言ったこととバックエンドが実行することの間の要（hinge）である。</p><p>なぜLLMがあっても2026年になお重要なのか:</p><ul><li>コンプライアンスが重要な領域（銀行、医療、航空券予約）では、自由形式の生成ではなく決定論的なスロット値が必要。</li><li>ツール使用エージェントでも、APIを呼ぶ前にスロット解決が必要。</li><li>マルチターンの修正は見た目より難しい：「いや、実際は木曜にして」</li></ul><p>現代のパイプライン：従来のDSTの概念＋LLM抽出器＋構造化出力のガードレール。</p><h2 id="the-concept" class="">概念</h2><p><img src="../../../assets/img/static/phases/05-nlp-foundations-to-advanced/29-dialogue-state-tracking/assets/dst.svg" alt="DST: dialog history → slot-value state" loading="lazy"></p><p><strong>タスク構造。</strong> スキーマがドメイン（restaurant、hotel、taxi）とそのスロット（cuisine、area、price、people）を定義します。各スロットは空でもよく、閉じた集合の値（price: {cheap, moderate, expensive}）で埋められるか、自由形式の値（name: "The Copper Kettle"）でもよいです。</p><p><strong>DSTの2つの定式化。</strong></p><ul><li><strong>分類。</strong> 各 (slot, candidate_value) ペアについて yes/no を予測する。閉じた語彙の slot に機能する。2020 年以前の標準。</li><li><strong>生成。</strong> 対話が与えられたら、スロット値を自由テキストとして生成する。オープン語彙のスロットに有効。現代のデフォルト。</li></ul><p><strong>メトリック。</strong> 総合ゴール精度（JGA）— すべてのスロットが正しいターンの割合。オール・オア・ナッシング。MultiWOZ 2.4 のリーダーボードは 2026 年に約 83% が上限。</p><p><strong>アーキテクチャ。</strong></p><ol><li><strong>Rule-based (slot regex + keyword).</strong> 狭いドメインに対する強いベースライン。デバッグしやすい。</li><li><strong>TripPy / BERT-DST。</strong>BERTエンコーディングを用いたコピー型生成。LLM以前の標準。</li><li><strong>LDST (LLaMA + LoRA).</strong> ドメインスロット・プロンプトを用いた指示チューニング済みLLM。MultiWOZ 2.4でChatGPT相当の品質に到達する。</li><li><strong>オントロジー不要（2024–26）。</strong> スキーマをスキップし、スロット名と値を直接生成します。オープンなドメインに対応できます。</li><li><strong>Prompt + structured output (2024–26)</strong>. Pydantic スキーマ付き LLM + 制約付きデコード。5行のコードで本番対応。</li></ol><h3 id="the-classic-failure-modes">古典的な失敗モード</h3><ul><li><strong>ターン間の共参照。</strong> 「最初のオプションのままにしましょう」。どのオプションかを解決する必要がある。</li><li><strong>上書きか追記か。</strong> ユーザーは「イタリアンを追加」と言った。料理を置き換えるのか、追記するのか？</li><li><strong>暗黙の確認。</strong> 「OK cool」— それは提示された予約を承諾したことになる？</li><li><strong>修正。</strong>「Actually make it 7 pm.」他のスロットをクリアせずに時刻を更新する必要があります。</li><li><strong>前のシステム発話への照応。</strong> 「Yes, that one.」どの「that」ですか？</li></ul><div class="lesson-figure" data-figure="n5-slot-tracker"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">n5-slot-tracker</span><span class="figure-note">静的ビルドでは省略されたインタラクティブな図</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-rule-based-slot-extractor">ステップ1：ルールベースのスロット抽出器</h3><p><code>code/main.py</code> を参照してください。正規表現とシノニム辞書で、狭いドメインの正規の発話の70%をカバーします：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='CUISINE_SYNONYMS = {
+    "italian": ["italian", "pasta", "pizza", "italy"],
+    "chinese": ["chinese", "chow mein", "noodles"],
+}
+
+
+def extract_cuisine(utterance):
+    for canonical, synonyms in CUISINE_SYNONYMS.items():
+        if any(syn in utterance.lower() for syn in synonyms):
+            return canonical
+    return None'>Copy</button><code>CUISINE_SYNONYMS = {
+    <span class="syn-string">"italian"</span>: [<span class="syn-string">"italian"</span>, <span class="syn-string">"pasta"</span>, <span class="syn-string">"pizza"</span>, <span class="syn-string">"italy"</span>],
+    <span class="syn-string">"chinese"</span>: [<span class="syn-string">"chinese"</span>, <span class="syn-string">"chow mein"</span>, <span class="syn-string">"noodles"</span>],
+}
+
+
+<span class="syn-keyword">def</span> extract_cuisine(utterance):
+    <span class="syn-keyword">for</span> canonical, synonyms <span class="syn-keyword">in</span> CUISINE_SYNONYMS.items():
+        <span class="syn-keyword">if</span> any(syn <span class="syn-keyword">in</span> utterance.lower() <span class="syn-keyword">for</span> syn <span class="syn-keyword">in</span> synonyms):
+            <span class="syn-keyword">return</span> canonical
+    <span class="syn-keyword">return</span> <span class="syn-keyword">None</span></code></pre><p>標準的な語彙の外では脆い。決定論的なスロット確認には機能する。</p><h3 id="step-2-state-update-loop">ステップ2：状態更新ループ</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def update_state(state, utterance):
+    new_state = dict(state)
+    for slot, extractor in SLOT_EXTRACTORS.items():
+        value = extractor(utterance)
+        if value is not None:
+            new_state[slot] = value
+    for slot in NEGATION_CLEARS:
+        if is_negated(utterance, slot):
+            new_state[slot] = None
+    return new_state">Copy</button><code><span class="syn-keyword">def</span> update_state(state, utterance):
+    new_state = dict(state)
+    <span class="syn-keyword">for</span> slot, extractor <span class="syn-keyword">in</span> SLOT_EXTRACTORS.items():
+        value = extractor(utterance)
+        <span class="syn-keyword">if</span> value <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span>:
+            new_state[slot] = value
+    <span class="syn-keyword">for</span> slot <span class="syn-keyword">in</span> NEGATION_CLEARS:
+        <span class="syn-keyword">if</span> is_negated(utterance, slot):
+            new_state[slot] = <span class="syn-keyword">None</span>
+    <span class="syn-keyword">return</span> new_state</code></pre><p>3つの不変条件：</p><ul><li>ユーザーが触っていないスロットをリセットしてはいけない。</li><li>明示的な否定（「料理は忘れて」など）はクリアされなければならない。</li><li>ユーザーの訂正（「実際は...」）は追加ではなく上書きしなければならない。</li></ul><h3 id="step-3-llm-driven-dst-with-structured-output">ステップ3：構造化出力を用いたLLM駆動のDST</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='from pydantic import BaseModel
+from typing import Literal, Optional
+import instructor
+
+class RestaurantState(BaseModel):
+    cuisine: Optional[Literal["italian", "chinese", "indian", "thai", "any"]] = None
+    area: Optional[Literal["north", "south", "east", "west", "center"]] = None
+    price: Optional[Literal["cheap", "moderate", "expensive"]] = None
+    people: Optional[int] = None
+    day: Optional[str] = None
+
+
+def llm_dst(history, llm):
+    prompt = f"""You track the slot values of a restaurant booking across turns.
+Dialogue so far:
+{render(history)}
+
+Update the state based on the latest user turn. Output only the JSON state."""
+    return llm(prompt, response_model=RestaurantState)'>Copy</button><code><span class="syn-keyword">from</span> pydantic <span class="syn-keyword">import</span> BaseModel
+<span class="syn-keyword">from</span> typing <span class="syn-keyword">import</span> Literal, Optional
+<span class="syn-keyword">import</span> instructor
+
+<span class="syn-keyword">class</span> RestaurantState(BaseModel):
+    cuisine: Optional[Literal[<span class="syn-string">"italian"</span>, <span class="syn-string">"chinese"</span>, <span class="syn-string">"indian"</span>, <span class="syn-string">"thai"</span>, <span class="syn-string">"any"</span>]] = <span class="syn-keyword">None</span>
+    area: Optional[Literal[<span class="syn-string">"north"</span>, <span class="syn-string">"south"</span>, <span class="syn-string">"east"</span>, <span class="syn-string">"west"</span>, <span class="syn-string">"center"</span>]] = <span class="syn-keyword">None</span>
+    price: Optional[Literal[<span class="syn-string">"cheap"</span>, <span class="syn-string">"moderate"</span>, <span class="syn-string">"expensive"</span>]] = <span class="syn-keyword">None</span>
+    people: Optional[int] = <span class="syn-keyword">None</span>
+    day: Optional[str] = <span class="syn-keyword">None</span>
+
+
+<span class="syn-keyword">def</span> llm_dst(history, llm):
+    prompt = f<span class="syn-string">""</span><span class="syn-string">"You track the slot values of a restaurant booking across turns.
+Dialogue so far:
+{render(history)}
+
+Update the state based on the latest user turn. Output only the JSON state."</span><span class="syn-string">""</span>
+    <span class="syn-keyword">return</span> llm(prompt, response_model=RestaurantState)</code></pre><p>Instructor + Pydanticは有効な状態オブジェクトを保証します。正規表現も、スキーマ不一致も、幻覚されたスロットもありません。</p><h3 id="step-4-jga-evaluation">ステップ4: JGA 評価</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def joint_goal_accuracy(predicted_states, gold_states):
+    correct = sum(1 for p, g in zip(predicted_states, gold_states) if p == g)
+    return correct / len(predicted_states)">Copy</button><code><span class="syn-keyword">def</span> joint_goal_accuracy(predicted_states, gold_states):
+    correct = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> p, g <span class="syn-keyword">in</span> zip(predicted_states, gold_states) <span class="syn-keyword">if</span> p == g)
+    <span class="syn-keyword">return</span> correct / len(predicted_states)</code></pre><p>キャリブレーション：システムがすべてのスロットを正しく答えるのはどの割合のターンか。MultiWOZ 2.4 では、2026年の上位システムは80-83%。あなたのドメイン内システムは、狭い語彙でこれを上回るべきで、そうでなければ LLM ベースラインに負ける。</p><h3 id="step-5-handling-correction">ステップ5：修正の処理</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='CORRECTION_CUES = {"actually", "no wait", "on second thought", "change that to"}
+
+
+def is_correction(utterance):
+    return any(cue in utterance.lower() for cue in CORRECTION_CUES)'>Copy</button><code>CORRECTION_CUES = {<span class="syn-string">"actually"</span>, <span class="syn-string">"no wait"</span>, <span class="syn-string">"on second thought"</span>, <span class="syn-string">"change that to"</span>}
+
+
+<span class="syn-keyword">def</span> is_correction(utterance):
+    <span class="syn-keyword">return</span> any(cue <span class="syn-keyword">in</span> utterance.lower() <span class="syn-keyword">for</span> cue <span class="syn-keyword">in</span> CORRECTION_CUES)</code></pre><p>検出された修正では、追記するのではなく最後に更新されたスロットを上書きします。LLM の助けなしでは正しく行うのは難しいです。現代のパターンは、履歴から LLM 全体で状態を再生成させることです。段階的に更新するのではなく — これにより修正が自然に扱われます。</p><h2 id="pitfalls" class="">落とし穴</h2><ul><li><strong>完全な履歴の再生成コスト.</strong> LLM に毎ターン状態を再生成させると、合計トークン数は <span class="math-inline" data-math="inline">O(n^2)</span> になります。履歴を制限するか、以前のターンを要約します。</li><li><strong>スキーマドリフト。</strong> 新しいスロットを後から追加すると、古い学習データが壊れる。スキーマにバージョンを付ける。</li><li><strong>Case sensitivity.</strong> 「Italian」と「italian」と「ITALIAN」——どこでも正規化する。</li><li><strong>暗黙の継承。</strong> ユーザーが以前に「4 人で」と指定していれば、別の時間帯についての新しいリクエストで人数がクリアされるべきではない。常に完全な履歴を渡す。</li><li><strong>自由形式か閉じた集合か.</strong> 名前、時刻、住所には自由形式のスロットが必要で、料理や地域は閉じています。スキーマでは両者を混在させます。</li></ul><h2 id="use-it" class=" section-use">It を使う</h2><p>2026年のスタック：</p><div class="table-wrap"><table><thead><tr><th>状況</th><th>アプローチ</th></tr></thead><tbody><tr><td>狭いドメイン（1つか2つのインテント）</td><td>ルールベース＋正規表現</td></tr><tr><td>広いドメイン、ラベル付きデータあり</td><td>LDST（LLaMA + MultiWOZスタイルデータ上のLoRA）</td></tr><tr><td>広いドメイン、ラベルなし、本番対応</td><td>LLM + Instructor + Pydanticスキーマ</td></tr><tr><td>音声／ボイス</td><td>ASR＋ノーマライザー＋LLM-DST</td></tr><tr><td>マルチドメインの予約フロー</td><td>ドメインごとのPydanticモデルを備えたスキーマ誘導型LLM</td></tr><tr><td>コンプライアンス関連</td><td>ルールベースを主とし、確認フロー付きのLLMフォールバック</td></tr></tbody></table></div><h2 id="ship-it" class=" section-ship">送り出す</h2><p><code>outputs/skill-dst-designer.md</code> として保存する：</p><pre><span class="code-lang">markdown</span><button class="code-copy" data-code="---
+name: dst-designer
+description: Design a dialogue state tracker — schema, extractor, update policy, evaluation.
+version: 1.0.0
+phase: 5
+lesson: 29
+tags: [nlp, dialogue, task-oriented]
+---
+
+Given a use case (domain, languages, vocab openness, compliance needs), output:
+
+1. Schema. Domain list, slots per domain, open vs closed vocabulary per slot.
+2. Extractor. Rule-based / seq2seq / LLM-with-Pydantic. Reason.
+3. Update policy. Regenerate-whole-state / incremental; correction handling; negation handling.
+4. Evaluation. Joint Goal Accuracy on a held-out dialogue set, slot-level precision/recall, confusion on the hardest slot.
+5. Confirmation flow. When to explicitly ask the user to confirm (destructive actions, low-confidence extractions).
+
+Refuse LLM-only DST for compliance-sensitive slots without a rule-based secondary check. Refuse any DST that cannot roll back a slot on user correction. Flag schemas without version tags.">Copy</button><code>---
+name: dst-designer
+description: Design a dialogue state tracker — schema, extractor, update policy, evaluation.
+version: <span class="syn-number">1.0</span>.<span class="syn-number">0</span>
+phase: <span class="syn-number">5</span>
+lesson: <span class="syn-number">29</span>
+tags: [nlp, dialogue, task-oriented]
+---
+
+Given a use case (domain, languages, vocab openness, compliance needs), output:
+
+<span class="syn-number">1</span>. Schema. Domain list, slots per domain, open vs closed vocabulary per slot.
+<span class="syn-number">2</span>. Extractor. Rule-based / seq2seq / LLM-with-Pydantic. Reason.
+<span class="syn-number">3</span>. Update policy. Regenerate-whole-state / incremental; correction handling; negation handling.
+<span class="syn-number">4</span>. Evaluation. Joint Goal Accuracy on a held-out dialogue set, slot-level precision/recall, confusion on the hardest slot.
+<span class="syn-number">5</span>. Confirmation flow. When to explicitly ask the user to confirm (destructive actions, low-confidence extractions).
+
+Refuse LLM-only DST <span class="syn-keyword">for</span> compliance-sensitive slots without a rule-based secondary check. Refuse any DST that cannot roll back a slot on user correction. Flag schemas without version tags.</code></pre><h2 id="exercises" class="">演習</h2><ol><li><strong>易しい.</strong> 3つのスロット（cuisine、area、price）について<code>code/main.py</code>にルールベースの状態トラッカーを実装する。10件の手作り対話でテストする。JGAを測定する。</li><li><strong>中程度。</strong> 同じデータセットで Instructor + Pydantic + 小型 LLM を使う。JGA を比較する。最も難しいターンを見る。</li><li><strong>難易度: 高.</strong> 両方を実装してルーティングしてください。ルールベースを主とし、ルールベースが信頼度付きで2スロット未満を出力したらLLMにフォールバックします。統合JGAと1ターンあたりの推論コストを測定してください。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>DST</td><td class="col-says">ダイアログ状態追跡</td><td>対話ターンをまたいでスロット値の辞書を維持する。</td></tr><tr><td>スロット</td><td class="col-says">ユーザー意図の単位</td><td>バックエンドが必要な名前付きパラメータ（cuisine、date）。</td></tr><tr><td>ドメイン</td><td class="col-says">タスク領域</td><td>レストラン、ホテル、タクシー — スロットの集合。</td></tr><tr><td>JGA</td><td class="col-says">結合ゴール精度</td><td>すべてのスロットが正しいターン（発話）の割合。オールオアナッシング。</td></tr><tr><td>MultiWOZ</td><td class="col-says">ベンチマーク</td><td>マルチドメインWOZデータセット。標準的なDST評価。</td></tr><tr><td>Ontology-free DST</td><td class="col-says">スキーマなし</td><td>スロット名と値を固定リストなしで直接生成する。</td></tr><tr><td>訂正</td><td class="col-says">「実際には…」</td><td>以前に埋められたスロットを上書きする。</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/1810.00278" target="_blank" rel="noopener">Budzianowski et al. (2018). MultiWOZ — A Large-Scale Multi-Domain Wizard-of-Oz</a> — 標準的なベンチマーク。</li><li><a href="https://arxiv.org/abs/2310.14970" target="_blank" rel="noopener">Feng et al. (2023). Towards LLM-driven Dialogue State Tracking (LDST)</a> — DST（対話状態追跡）向けの LLaMA + LoRA 指令チューニング。</li><li><a href="https://arxiv.org/abs/2005.02877" target="_blank" rel="noopener">Heck et al. (2020). TripPy — A Triple Copy Strategy for Value Independent Neural Dialog State Tracking</a> — コピーに基づくDSTの基盤的手法。</li><li><a href="https://arxiv.org/abs/2404.10753" target="_blank" rel="noopener">King, Flanigan (2024). Unsupervised End-to-End Task-Oriented Dialogue with LLMs</a> — EMベースの教師なしTOD（タスク指向対話）。</li><li><a href="https://github.com/budzianowski/multiwoz" target="_blank" rel="noopener">MultiWOZ リーダーボード</a> — 規範的な DST の結果。</li></ul><section class="lesson-diagrams"><h2 class="lesson-diagrams-head"><span>図</span><span class="lesson-diagrams-count">1 figure</span></h2><div class="lesson-diagrams-body"><figure><img src="../../../assets/img/static/phases/05-nlp-foundations-to-advanced/29-dialogue-state-tracking/assets/dst.svg" alt="dst diagram" loading="lazy"><figcaption>dst</figcaption></figure></div></section>
+
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">対話状態追跡はターン間で何を維持しますか？</div><button type="button" class="quiz-opt">自由形式の履歴のみ</button><button type="button" class="quiz-opt">POSタグ付きのトランスクリプト</button><button type="button" class="quiz-opt">会話の埋め込み</button><button type="button" class="quiz-opt">ユーザーの現在の目標を表すスロット値の辞書で、毎ターン後に更新される</button><div class="quiz-exp">DSTは、バックエンドがアクションできる構造化されたスロット値マップを保持します。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">Joint Goal Accuracy (JGA)は何を測定しますか？</div><button type="button" class="quiz-opt">すべてのスロットが完全に正しいターン（オール・オア・ナッシング）の割合</button><button type="button" class="quiz-opt">コサイン類似度</button><button type="button" class="quiz-opt">ターンあたりのレイテンシー</button><button type="button" class="quiz-opt">平均スロット精度</button><div class="quiz-exp">JGAはすべてのスロット（slots）にわたる厳密なターン単位の一致（strict per-turn match）であり、スロットごとの精度（per-slot accuracy）はより緩やかである。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">check</span><div class="quiz-question">なぜ毎ターン履歴から全体の状態を再生成すると、ユーザーの修正を自然に扱えるのか？</div><button type="button" class="quiz-opt">より少ないトークン（tokens）を使用する</button><button type="button" class="quiz-opt">GPUで実行する</button><button type="button" class="quiz-opt">埋め込みを避ける</button><button type="button" class="quiz-opt">全履歴を読むと、明示的なロールバックロジックなしでも「actually...」という修正を含む最終状態をモデルが再導出できる</button><div class="quiz-exp">フルヒストリ再生成は、会話全体から最終状態を再計算することで修正を吸収します。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">check</span><div class="quiz-question">5行のコードで有効性が保証されたslot dictを与える2026年のパターンはどれか。</div><button type="button" class="quiz-opt">手書きの正規表現</button><button type="button" class="quiz-opt">LLM + Instructor + Pydanticスキーマ（制約付きまたは検証済み出力）</button><button type="button" class="quiz-opt">TF-IDF 分類器</button><button type="button" class="quiz-opt">BM25検索</button><div class="quiz-exp">Pydanticスキーマ＋Instructorが、LLMの状態出力をスロットオントロジーに対して自動的に検証します。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">check</span><div class="quiz-question">なぜDSTのスキーマにバージョンを付けるのですか？</div><button type="button" class="quiz-opt">事後に新しいスロットを追加すると、古いトレーニングデータが無効になり、縦断的評価が壊れる</button><button type="button" class="quiz-opt">トークン数を減らす</button><button type="button" class="quiz-opt">JSONにより必須</button><button type="button" class="quiz-opt">速度向上</button><div class="quiz-exp">バージョンなしのスキーマ変更は、トレーニングデータの整合性と評価の比較可能性を黙って壊します。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜコンプライアンスに敏感な領域のDSTは、LLM抽出と並行してルールベースのチェックを含めなければならないのですか？</div><button type="button" class="quiz-opt">LLMはより遅いです</button><button type="button" class="quiz-opt">ルールは埋め込みを必要としない</button><button type="button" class="quiz-opt">LLMのみのDSTは、破壊的なパラメータ（金額、アカウント、日付）を誤抽出することがあります。ルール層が決定論的な制約を強制します</button><button type="button" class="quiz-opt">ルールは多言語対応</button><div class="quiz-exp">コンプライアンス領域は決定的な強制を必要とする。ルールはLLMが導入するスロットエラーを捕捉する。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">ターンごとに LLM で状態を再生成する場合のコスト面の懸念とは何か。</div><button type="button" class="quiz-opt">埋め込みのドリフト</button><button type="button" class="quiz-opt">より多くの埋め込み</button><button type="button" class="quiz-opt">毎ターン全履歴を再読み込みするとトークン使用量の総計が O(n^2) になる。古いターンは上限を設けるか要約する</button><button type="button" class="quiz-opt">コサインのコスト</button><div class="quiz-exp">フルヒストリ再生成はターン数に対して二次関数的にコストが増えるため、履歴を上限付きにするか、ローリングサマリーを使用します。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">破壊的なバックエンド操作の前に明示的な確認フローが必要な理由は？</div><button type="button" class="quiz-opt">確認によりJGAが増加する</button><button type="button" class="quiz-opt">良好なDSTでもスロットエラー率はゼロではない。決定論的な確認により、アカウントや金額の誤りを防ぐ</button><button type="button" class="quiz-opt">トークナイザーにより必須</button><button type="button" class="quiz-opt">レイテンシ</button><div class="quiz-exp">DST が決してエラーフリーではないため、破壊的な操作にはユーザーの確認が必要です。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/05-nlp-foundations-to-advanced/28-long-context-evaluation/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">長いコンテキスト評価 — NIAH、RULER、LongBench、MRCR（Long-Context Evaluation — NIAH, RULER, LongBench, MRCR）</div></a><a class="pg-next" href="../../../phases/06-speech-and-audio/01-audio-fundamentals/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">音声の基礎 — 波形、サンプリング、フーリエ変換</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

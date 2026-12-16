@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アクター・クリティック｜フェーズ09 強化学習｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/09-reinforcement-learning/07-actor-critic-a2c-a3c/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="アクター・クリティック｜フェーズ09 強化学習｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/09-reinforcement-learning/07-actor-critic-a2c-a3c/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="アクター・クリティック｜フェーズ09 強化学習｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ09 強化学習", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/09-reinforcement-learning/"}, {"@type": "ListItem", "position": 3, "name": "アクター・クリティック", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/09-reinforcement-learning/07-actor-critic-a2c-a3c/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "アクター・クリティック", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/09-reinforcement-learning/07-actor-critic-a2c-a3c/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item active" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><div class="nav-lessons"><a href="../../../phases/09-reinforcement-learning/01-mdps-states-actions-rewards/index.html">01 MDPs, States, Actions &amp; Rewards</a><a href="../../../phases/09-reinforcement-learning/02-dynamic-programming/index.html">02 動的計画法 — 政策反復と値反復</a><a href="../../../phases/09-reinforcement-learning/03-monte-carlo-methods/index.html">03 モンテカルロ法 — 完全なエピソードからの学習</a><a href="../../../phases/09-reinforcement-learning/04-q-learning-sarsa/index.html">04 時間的差分 — Q学習とSARSA</a><a href="../../../phases/09-reinforcement-learning/05-dqn/index.html">05 ディープQネットワーク（DQN）</a><a href="../../../phases/09-reinforcement-learning/06-policy-gradients-reinforce/index.html">06 ポリシー・グラディエント — REINFORCEをゼロから</a><a class="active" href="../../../phases/09-reinforcement-learning/07-actor-critic-a2c-a3c/index.html">07 アクター・クリティック — A2CとA3C</a><a href="../../../phases/09-reinforcement-learning/08-ppo/index.html">08 近傍方策最適化(PPO)</a><a href="../../../phases/09-reinforcement-learning/09-reward-modeling-rlhf/index.html">09 報酬モデリングと RLHF</a><a href="../../../phases/09-reinforcement-learning/10-multi-agent-rl/index.html">10 マルチエージェントRL</a><a href="../../../phases/09-reinforcement-learning/11-sim-to-real-transfer/index.html">11 Sim-to-Real 転移</a><a href="../../../phases/09-reinforcement-learning/12-rl-for-games/index.html">12 ゲームのための RL — AlphaZero、MuZero、LLM 推論の時代</a><a href="../../../phases/09-reinforcement-learning/13-grpo-rlvr-reasoning/index.html">13 GRPOと検証可能報酬からの強化学習</a></div><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/09-reinforcement-learning/index.html">09 強化学習</a><span>/</span><span>アクター・クリティック — A2CとA3C</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">アクター・クリティック — A2CとA3C</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 9 · 04 (TD Learning)、Phase 9 · 06 (REINFORCE)</span></div>
+</header>
+<article class="content">
+<div class="motto">REINFORCE はノイズが大きいです。<span class="math-inline" data-math="inline">\hat{V}(s)</span> を学習するクリティカルを追加し、それをリターンから差し引くと、同じ期待値を持ちながら分散がはるかに低いアドバンテージが得られます。それがアクター・クリティカルです。A2C は同期で実行し、A3C はスレッド間で実行します。どちらもすべての現代的な深層 RL 手法のメンタルモデルです。</div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">バニラ REINFORCE は機能するが、分散がひどい。モンテカルロのリターン <span class="math-inline" data-math="inline">G_t</span> はエピソード間で 10 倍振れることがある。そのノイズに <span class="math-inline" data-math="inline">\nabla \log \pi</span> を掛けて平均すると、はるかに少ない DQN 更新で動かせるのと同じ距離だけ方策を動かすのに数千エピソードかかる勾配推定器になる。</p><p>分散は生のリターンを用いることから来る。ベースライン <span class="math-inline" data-math="inline">b(s_t)</span> — 状態の任意の関数、学習された値を含む — を引くと、期待値は変わらず、分散は下がる。最も扱いやすいベースラインは <span class="math-inline" data-math="inline">\hat{V}(s_t)</span> である。これで <span class="math-inline" data-math="inline">\nabla \log \pi</span> に掛かる量は <em>advantage</em> になる:</p><div class="math-display" data-math="display">A(s, a) = G - \hat{V}(s)</div><p>行動が平均以上のリターンを生んだなら良い、未満なら悪いとします。学習済みのクリティカルを使ったREINFORCEは<em>actor-critic</em>です。クリティカルはアクターに低分散の教師を与えます。これは2015年以降のあらゆる深層ポリシーメソッド（A2C、A3C、PPO、SAC、IMPALA）です。</p><h2 id="the-concept" class="">概念</h2><p><img src="../../../assets/img/static/phases/09-reinforcement-learning/07-actor-critic-a2c-a3c/assets/actor-critic.svg" alt="Actor-critic: policy net plus value net, TD residual as advantage" loading="lazy"></p><p><strong>2つのネットワーク、1つの共有損失：</strong></p><ul><li><strong>アクター</strong> <span class="math-inline" data-math="inline">\pi_\theta(a \mid s)</span>: ポリシー。行動するためにサンプリングされます。ポリシー勾配で学習されます。</li><li><strong>Critic</strong> <span class="math-inline" data-math="inline">V_\phi(s)</span>：状態から期待リターンを推定する。<span class="math-inline" data-math="inline">(V_\phi(s) - \text{target})^2</span>を最小化するように学習する。</li></ul><p><strong>アドバンテージ。</strong> 2つの標準的な形式:</p><ul><li><em>MC advantage:</em> <span class="math-inline" data-math="inline">A_t = G_t - V_\phi(s_t)</span>. 不偏ですが、分散はより大きい。</li><li><em>TD advantage:</em> <span class="math-inline" data-math="inline">A_t = r_{t+1} + \gamma V_\phi(s_{t+1}) - V_\phi(s_t)</span>. バイアスあり（<span class="math-inline" data-math="inline">V_\phi</span> を使用）、分散ははるかに小さい。<em>TD residual</em> <span class="math-inline" data-math="inline">\delta_t</span> とも呼ばれます。</li></ul><p><strong>n-step advantage.</strong> 次の 2 つを補間します:</p><div class="math-display" data-math="display">A_t^{(n)} = r_{t+1} + \gamma r_{t+2} + \ldots + \gamma^{n-1} r_{t+n} + \gamma^n V_\phi(s_{t+n}) - V_\phi(s_t)</div><p><span class="math-inline" data-math="inline">n = 1</span> は純粋な TD。<span class="math-inline" data-math="inline">n = \infty</span> は MC。ほとんどの実装では Atari に対して <span class="math-inline" data-math="inline">n = 5</span>、MuJoCo 上の PPO に対して <span class="math-inline" data-math="inline">n = 2048</span> を用いる。</p><p><strong>一般化アドバンテージ推定（GAE）。</strong> Schulman et al.（2016）は、すべてのnステップのアドバンテージに対する指数加重平均を提案した：</p><div class="math-display" data-math="display">A_t^{\text{GAE}} = \sum_{l=0}^{\infty} (\gamma \lambda)^l \delta_{t+l}</div><p><span class="math-inline" data-math="inline">\lambda \in [0, 1]</span> のもとで。<span class="math-inline" data-math="inline">\lambda = 0</span> は TD（分散が小さくバイアスが大きい）。<span class="math-inline" data-math="inline">\lambda = 1</span> は MC（分散が大きく不偏）。<span class="math-inline" data-math="inline">\lambda = 0.95</span> は 2026 年のデフォルトであり、バイアス／バリアンスのつまみが望む位置になるまで調整する。</p><p><strong>A2C: 同期型アドバンテージ・アクター・クリティカル（synchronous advantage actor-critic）。</strong><span class="math-inline" data-math="inline">T</span> ステップを <span class="math-inline" data-math="inline">N</span> 本の並列環境にわたって収集します。各ステップの advantage を計算します。結合したバッチで actor と critic を更新します。繰り返します。A3C のより単純でスケールしやすい姉妹手法です。</p><p><strong>A3C: 非同期アドバンテージ・アクター・クリティカル（asynchronous advantage actor-critic）。</strong>Mnih et al. (2016)。<span class="math-inline" data-math="inline">N</span> 本のワーカースレッドを起動し、それぞれが env を実行します。各ワーカーは自分の rollout 上でローカルに勾配を計算し、それを非同期に共有パラメータサーバーへ適用します。リプレイバッファは不要です。ワーカーは異なる trajectory を実行することで相関を弱めます。A3C は CPU で大規模に学習できることを実証しました。2026 年には GPU ベースの A2C（バッチ化した並列 env）が支配的です。GPU は大きなバッチを好むためです。</p><p><strong>結合損失。</strong></p><div class="math-display" data-math="display">L(\theta, \phi) = -\mathbb{E}[ A_t \cdot \log \pi_\theta(a_t \mid s_t) ] + c_v \cdot \mathbb{E}[(V_\phi(s_t) - G_t)^2] - c_e \cdot \mathbb{E}[H(\pi_\theta(\cdot \mid s_t))]</div><p>3つの用語：ポリシーグラディエント損失、価値回帰、エントロピー・ボーナス。<code>c_v ~ 0.5</code>、<code>c_e ~ 0.01</code>は標準的な出発点です。</p><div class="lesson-figure" data-figure="actor-critic"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">actor-critic</span><span class="figure-note">Interactive figure omitted in the static build</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-a-critic">ステップ 1: クリティック（a critic）</h3><p>線形クリティーク <span class="math-inline" data-math="inline">V_\phi(s) = w \cdot \text{features}(s)</span> を MSE で更新：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def critic_update(w, x, target, lr):
+    v_hat = dot(w, x)
+    err = target - v_hat
+    for j in range(len(w)):
+        w[j] += lr * err * x[j]
+    return v_hat">Copy</button><code><span class="syn-keyword">def</span> critic_update(w, x, target, lr):
+    v_hat = dot(w, x)
+    err = target - v_hat
+    <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(len(w)):
+        w[j] += lr * err * x[j]
+    <span class="syn-keyword">return</span> v_hat</code></pre><p>表形式の環境では、クリティックは数百エピソードで収束します。Atari では、線形のクリティックを共有 CNN トランク + 値ヘッドに置き換えます。</p><h3 id="step-2-n-step-advantage">ステップ2: nステップの利点</h3><p><span class="math-inline" data-math="inline">T</span>の長さのロールアウトと、ブートストラップされた最終<span class="math-inline" data-math="inline">V(s_T)</span>が与えられたら：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def compute_advantages(rewards, values, gamma=0.99, lam=0.95, last_value=0.0):
+    advantages = [0.0] * len(rewards)
+    gae = 0.0
+    for t in reversed(range(len(rewards))):
+        next_v = values[t + 1] if t + 1 &lt; len(values) else last_value
+        delta = rewards[t] + gamma * next_v - values[t]
+        gae = delta + gamma * lam * gae
+        advantages[t] = gae
+    returns = [a + v for a, v in zip(advantages, values)]
+    return advantages, returns">Copy</button><code><span class="syn-keyword">def</span> compute_advantages(rewards, values, gamma=<span class="syn-number">0.99</span>, lam=<span class="syn-number">0.95</span>, last_value=<span class="syn-number">0.0</span>):
+    advantages = [<span class="syn-number">0.0</span>] * len(rewards)
+    gae = <span class="syn-number">0.0</span>
+    <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> reversed(range(len(rewards))):
+        next_v = values[t + <span class="syn-number">1</span>] <span class="syn-keyword">if</span> t + <span class="syn-number">1</span> &lt; len(values) <span class="syn-keyword">else</span> last_value
+        delta = rewards[t] + gamma * next_v - values[t]
+        gae = delta + gamma * lam * gae
+        advantages[t] = gae
+    returns = [a + v <span class="syn-keyword">for</span> a, v <span class="syn-keyword">in</span> zip(advantages, values)]
+    <span class="syn-keyword">return</span> advantages, returns</code></pre><p><code>returns</code> はクリティックのターゲットです。<code>advantages</code> は <span class="math-inline" data-math="inline">\nabla \log \pi</span> に掛けられるものです。</p><h3 id="step-3-combined-update">ステップ 3: 統合された更新</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="for step_i, (x, a, _r, probs) in enumerate(traj):
+    adv = advantages[step_i]
+    target_v = returns[step_i]
+
+    # critic
+    critic_update(w, x, target_v, lr_v)
+
+    # actor
+    for i in range(N_ACTIONS):
+        grad_logpi = (1.0 if i == a else 0.0) - probs[i]
+        for j in range(N_FEAT):
+            theta[i][j] += lr_a * adv * grad_logpi * x[j]">Copy</button><code><span class="syn-keyword">for</span> step_i, (x, a, _r, probs) <span class="syn-keyword">in</span> enumerate(traj):
+    adv = advantages[step_i]
+    target_v = returns[step_i]
+
+    <span class="syn-comment"># critic</span>
+    critic_update(w, x, target_v, lr_v)
+
+    <span class="syn-comment"># actor</span>
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(N_ACTIONS):
+        grad_logpi = (<span class="syn-number">1.0</span> <span class="syn-keyword">if</span> i == a <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>) - probs[i]
+        <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(N_FEAT):
+            theta[i][j] += lr_a * adv * grad_logpi * x[j]</code></pre><p>オンポリシー。1 回の更新あたり 1 つのロールアウト、アクターとクリティックには別々の学習率。</p><h3 id="step-4-parallelization-a3c-vs-a2c">ステップ4: 並列化(A3C と A2C)</h3><ul><li><strong>A3C:</strong> <span class="math-inline" data-math="inline">N</span> 本のスレッドを起動します。それぞれが自分の env と自分の forward パスを実行します。定期的に勾配更新を共有マスターへ push します。マスターにロックはありません。競合は問題ありません。ノイズが増えるだけです。</li><li><strong>A2C:</strong> <span class="math-inline" data-math="inline">N</span> 個の env インスタンスを単一プロセスで実行し、観測を <code>[N, obs_dim]</code> バッチに積み、バッチ化した forward パスとバッチ化した backward パスを行います。GPU 利用率が高く、決定論的で、推論しやすい。2026 年のデフォルトです。</li></ul><p>私たちの玩具コードは分かりやすさのためにシングルスレッドです。バッチ処理版の A2C に書き換えるのは numpy で3行です。</p><h2 id="pitfalls" class="">落とし穴</h2><ul><li><strong>Critic bias before actor gradient.</strong> クリティークがランダムならそのベースラインは情報を持たず、純粋なノイズで学習してしまうことになる。ポリシー勾配を有効にする前に数百ステップ程度クリティークを事前学習するか、アクターの学習率を低くする。</li><li><strong>アドバンテージの正規化。</strong> アドバンテージをバッチごとにゼロ平均／単位標準偏差に正規化する。ほぼコストなしで学習を大幅に安定させる。</li><li><strong>共有トランク。</strong> 画像入力ではアクターとクリティカルに共有特徴抽出器を使用します。ヘッドは分離します。共有特徴は両方の損失でフリーライドします。</li><li><strong>オンポリシー契約。</strong> A2Cはデータをちょうど1回の更新にしか再利用しません。それ以上にすると勾配がバイアスを受けます（重要度サンプリング補正こそがPPOが加えるものです）。</li><li><strong>Entropy collapse.</strong> <span class="math-inline" data-math="inline">c_e &gt; 0</span>がない場合、ポリシーは数百回の更新でほぼ決定論的になり、探索を停止します。</li><li><strong>報酬スケール。</strong> 利得の大きさは報酬スケールに依存する。報酬を正規化する（例：実行中標準偏差で割る）ことで、タスク間で一貫した勾配の大きさになる。</li></ul><h2 id="use-it" class=" section-use">It を使う</h2><p>A2C/A3Cは2026年の最終選択であることは稀だが、その後すべてが改良するアーキテクチャである：</p><div class="table-wrap"><table><thead><tr><th>方法</th><th>A2Cとの関係</th></tr></thead><tbody><tr><td>PPO</td><td>複数エポック更新のためのクリップ付き重要度比を伴うA2C</td></tr><tr><td>IMPALA</td><td>オフポリシー補正を伴うV-trace付きA3C</td></tr><tr><td>SAC（Phase 9 · 07）</td><td>ソフト値クリティック（次のレッスン）付きオフポリシー A2C</td></tr><tr><td>GRPO（Phase 9 · 12）</td><td>クリティックなしのA2C — グループ相対アドバンテージ</td></tr><tr><td>DPO</td><td>サンプリングなしのランキング損失に縮退したA2C</td></tr><tr><td>AlphaStar / OpenAI Five</td><td>リーグ学習＋模倣事前学習を伴うA2C</td></tr></tbody></table></div><p>2026 年の論文で「advantage」が見える場合、Actor-Critic を考えてください。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p><code>outputs/skill-actor-critic-trainer.md</code> として保存する：</p><pre><span class="code-lang">markdown</span><button class="code-copy" data-code="---
+name: actor-critic-trainer
+description: Produce an A2C / A3C / GAE configuration for a given environment, with advantage estimation and loss weights specified.
+version: 1.0.0
+phase: 9
+lesson: 7
+tags: [rl, actor-critic, gae]
+---
+
+Given an environment and compute budget, output:
+
+1. Parallelism. A2C (GPU batched) vs A3C (CPU async) and the number of workers.
+2. Rollout length T. Steps per env per update.
+3. Advantage estimator. n-step or GAE(λ); specify λ.
+4. Loss weights. `c_v` (value), `c_e` (entropy), gradient clip.
+5. Learning rates. Actor and critic (separate if using).
+
+Refuse single-worker A2C on environments with horizon &gt; 1000 (too on-policy, too slow). Refuse to ship without advantage normalization. Flag any run with `c_e = 0` and observed entropy &lt; 0.1 as entropy-collapsed.">Copy</button><code>---
+name: actor-critic-trainer
+description: Produce an A2C / A3C / GAE configuration <span class="syn-keyword">for</span> a given environment, with advantage estimation and loss weights specified.
+version: <span class="syn-number">1.0</span>.<span class="syn-number">0</span>
+phase: <span class="syn-number">9</span>
+lesson: <span class="syn-number">7</span>
+tags: [rl, actor-critic, gae]
+---
+
+Given an environment and compute budget, output:
+
+<span class="syn-number">1</span>. Parallelism. A2C (GPU batched) vs A3C (CPU async) and the number of workers.
+<span class="syn-number">2</span>. Rollout length T. Steps per env per update.
+<span class="syn-number">3</span>. Advantage estimator. n-step or GAE(λ); specify λ.
+<span class="syn-number">4</span>. Loss weights. `c_v` (value), `c_e` (entropy), gradient clip.
+<span class="syn-number">5</span>. Learning rates. Actor and critic (separate <span class="syn-keyword">if</span> using).
+
+Refuse single-worker A2C on environments with horizon &gt; <span class="syn-number">1000</span> (too on-policy, too slow). Refuse to ship without advantage normalization. Flag any run with `c_e = <span class="syn-number">0</span>` and observed entropy &lt; <span class="syn-number">0.1</span> as entropy-collapsed.</code></pre><h2 id="exercises" class="">演習</h2><ol><li><strong>簡単です。</strong> 4×4 GridWorld で MC アドバンテージ <span class="math-inline" data-math="inline">(G_t - V(s_t))</span> を使った actor-critic を学習します。Lesson 06 の REINFORCE＋移動平均ベースラインとのサンプル効率を比較します。</li><li><strong>中程度。</strong> TD残差アドバンテージ <span class="math-inline" data-math="inline">(r + \gamma V(s') - V(s))</span> に切り替える。アドバンテージバッチの分散を測定する。どれだけ減少するか。</li><li><strong>難易度: 高.</strong> GAE(λ)を実装してください。<span class="math-inline" data-math="inline">\lambda \in \lbrace 0, 0.5, 0.9, 0.95, 1.0 \rbrace</span> をスイープしてください。最終リターンとサンプル効率をプロットしてください。このタスクでバイアス/バリアンスのスイートスポットはどこですか？</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>アクター</td><td class="col-says">「ポリシーネット」</td><td><span class="math-inline" data-math="inline">\pi_\theta(a \mid s)</span>、ポリシー勾配によって更新される。</td></tr><tr><td>クリティック（Critic）</td><td class="col-says">「バリューネット」</td><td><span class="math-inline" data-math="inline">V_\phi(s)</span> は、リターン／TD ターゲットへの MSE 回帰によって更新される。</td></tr><tr><td>利得</td><td class="col-says">「平均よりどれくらい良いか」</td><td><span class="math-inline" data-math="inline">A(s, a) = Q(s, a) - V(s)</span> またはその推定量。<span class="math-inline" data-math="inline">\nabla \log \pi</span> の乗数です。</td></tr><tr><td>TD残差</td><td class="col-says">"δ"</td><td><span class="math-inline" data-math="inline">\delta_t = r + \gamma V(s') - V(s)</span>；1ステップの利得推定。</td></tr><tr><td>GAE</td><td class="col-says">「補間のつまみ」</td><td>n-stepアドバンテージの指数加重和、<span class="math-inline" data-math="inline">\lambda</span> によってパラメータ化される。</td></tr><tr><td>A2C</td><td class="col-says">「同期型アクター・クリティック」</td><td>Batched across envs; one gradient step per rollout.</td></tr><tr><td>A3C</td><td class="col-says">「非同期アクター・クリティック」</td><td>ワーカースレッドは共有パラメータサーバーに勾配を送る。元の論文のもの；2026年にはあまり一般的ではない。</td></tr><tr><td>ブートストラップ</td><td class="col-says">「ホライズンでVを使用」</td><td>rolloutを切り詰め、<span class="math-inline" data-math="inline">\gamma^n V(s_{t+n})</span> を加えて和を閉じます。</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/1602.01783" target="_blank" rel="noopener">Mnih et al. (2016). Asynchronous Methods for Deep Reinforcement Learning</a> — A3C。元の非同期アクター・クリティカル（async actor-critic）の論文。</li><li><a href="https://arxiv.org/abs/1506.02438" target="_blank" rel="noopener">Schulman et al. (2016). High-Dimensional Continuous Control Using Generalized Advantage Estimation</a> — GAE（一般化アドバンテージ推定）。</li><li><a href="http://incompleteideas.net/book/RLbook2020.pdf" target="_blank" rel="noopener">Sutton &amp; Barto (2018). 第13章 —  Actor-Critic 手法</a> — 基礎; クリティークがニューラルネットワークの場合は、第9章の関数近似と併用する。</li><li><a href="https://arxiv.org/abs/1802.01561" target="_blank" rel="noopener">Espeholt et al. (2018). IMPALA</a> — V-traceのオフポリシー補正を備えたスケーラブルな分散アクター・クリティック。</li><li><a href="https://stable-baselines3.readthedocs.io/" target="_blank" rel="noopener">OpenAI Baselines / Stable-Baselines3</a> — 参照する価値のある本番向けA2C/PPO実装。</li><li><a href="https://papers.nips.cc/paper/1786-actor-critic-algorithms" target="_blank" rel="noopener">Konda &amp; Tsitsiklis (2000). Actor-Critic Algorithms</a> — 2 タイムスケールのアクター・クリティカル分解の基礎となる収束結果。</li></ul><section class="lesson-diagrams"><h2 class="lesson-diagrams-head"><span>図</span><span class="lesson-diagrams-count">1 figure</span></h2><div class="lesson-diagrams-body"><figure><img src="../../../assets/img/static/phases/09-reinforcement-learning/07-actor-critic-a2c-a3c/assets/actor-critic.svg" alt="actor-critic diagram" loading="lazy"><figcaption>actor-critic</figcaption></figure></div></section>
+
+</article>
+
+<!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/09-reinforcement-learning/06-policy-gradients-reinforce/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">ポリシー・グラディエント — REINFORCEをゼロから</div></a><a class="pg-next" href="../../../phases/09-reinforcement-learning/08-ppo/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">近傍方策最適化(PPO)</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

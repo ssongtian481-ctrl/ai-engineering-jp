@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World Models &amp;amp; Video Diffusion（世界モデルとビデオ拡散）｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/28-world-models-video-diffusion/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="World Models &amp;amp; Video Diffusion（世界モデルとビデオ拡散）｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/28-world-models-video-diffusion/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="World Models &amp;amp; Video Diffusion（世界モデルとビデオ拡散）｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ04 コンピュータビジョン", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/"}, {"@type": "ListItem", "position": 3, "name": "World Models &amp; Video Diffusion（世界モデルとビデオ拡散）", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/28-world-models-video-diffusion/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "World Models &amp; Video Diffusion（世界モデルとビデオ拡散）", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/28-world-models-video-diffusion/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item active" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><div class="nav-lessons"><a href="../../../phases/04-computer-vision/01-image-fundamentals/index.html">01 画像の基礎 — ピクセル、チャンネル、色空間</a><a href="../../../phases/04-computer-vision/02-convolutions-from-scratch/index.html">02 畳み込みを自分で実装する</a><a href="../../../phases/04-computer-vision/03-cnns-lenet-to-resnet/index.html">03 CNN — LeNetからResNetまで</a><a href="../../../phases/04-computer-vision/04-image-classification/index.html">04 画像分類</a><a href="../../../phases/04-computer-vision/05-transfer-learning/index.html">05 転移学習とファインチューニング</a><a href="../../../phases/04-computer-vision/06-object-detection-yolo/index.html">06 Object Detection — YOLO from Scratch</a><a href="../../../phases/04-computer-vision/07-semantic-segmentation-unet/index.html">07 セマンティックセグメンテーション — U-Net</a><a href="../../../phases/04-computer-vision/08-instance-segmentation-mask-rcnn/index.html">08 インスタンスセグメンテーション — Mask R-CNN</a><a href="../../../phases/04-computer-vision/09-image-generation-gans/index.html">09 画像生成 — GAN（敵対的生成ネットワーク）</a><a href="../../../phases/04-computer-vision/10-image-generation-diffusion/index.html">10 画像生成 — 拡散モデル</a><a href="../../../phases/04-computer-vision/11-stable-diffusion/index.html">11 Stable Diffusion — アーキテクチャとファインチューニング</a><a href="../../../phases/04-computer-vision/12-video-understanding/index.html">12 ビデオ理解 — 時間的モデリング</a><a href="../../../phases/04-computer-vision/13-3d-vision-nerf/index.html">13 3D Vision — Point Clouds &amp; NeRFs</a><a href="../../../phases/04-computer-vision/14-vision-transformers/index.html">14 Vision Transformers（ViT）</a><a href="../../../phases/04-computer-vision/15-real-time-edge/index.html">15 リアルタイムビジョン — エッジデプロイ</a><a href="../../../phases/04-computer-vision/16-vision-pipeline-capstone/index.html">16 完全なビジョン基盤を構築する — キャプストーン</a><a href="../../../phases/04-computer-vision/17-self-supervised-vision/index.html">17 自己教師あり vision — SimCLR、DINO、MAE</a><a href="../../../phases/04-computer-vision/18-open-vocab-clip/index.html">18 オープンボキャブラリ（Open-vocabulary）視覚 — CLIP</a><a href="../../../phases/04-computer-vision/19-ocr-document-understanding/index.html">19 OCR &amp; Document Understanding</a><a href="../../../phases/04-computer-vision/20-image-retrieval-metric/index.html">20 画像検索とメトリック学習</a><a href="../../../phases/04-computer-vision/21-keypoint-pose/index.html">21 キーポイント検出とポーズ推定（Keypoint Detection &amp; Pose Estimation）</a><a href="../../../phases/04-computer-vision/22-3d-gaussian-splatting/index.html">22 3D Gaussian Splatting from Scratch</a><a href="../../../phases/04-computer-vision/23-diffusion-transformers-rectified-flow/index.html">23 Diffusion Transformerと整流フロー</a><a href="../../../phases/04-computer-vision/24-sam3-open-vocab-segmentation/index.html">24 SAM 3とオープンボキャブラリ分割</a><a href="../../../phases/04-computer-vision/25-vision-language-models/index.html">25 Vision-Language Models — The ViT-MLP-LLM Pattern（Vision-Language Models — ViT-MLP-LLMのパターン）</a><a href="../../../phases/04-computer-vision/26-monocular-depth/index.html">26 単眼深度・幾何推定</a><a href="../../../phases/04-computer-vision/27-multi-object-tracking/index.html">27 マルチオブジェクトトラッキングとビデオメモリ</a><a class="active" href="../../../phases/04-computer-vision/28-world-models-video-diffusion/index.html">28 World Models &amp; Video Diffusion（世界モデルとビデオ拡散）</a></div><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/04-computer-vision/index.html">04 コンピュータビジョン</a><span>/</span><span>World Models &amp; Video Diffusion（世界モデルとビデオ拡散）</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">World Models &amp; Video Diffusion（世界モデルとビデオ拡散）</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>学ぶ + 作る</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 4 Lesson 10 (Diffusion)、Phase 4 Lesson 12 (Video Understanding)、Phase 4 Lesson 23 (DiT + Rectified Flow)</span></div>
+</header>
+<article class="content">
+<div class="motto">シーンへの次の数秒を予測するビデオモデルは、世界のシミュレーターです。その予測をアクションで条件付ければ、学習されたゲームエンジンになります。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>純粋な動画生成モデル（Sora 2）と、アクション条件付き世界モデル（Genie 3、DreamerV3）の違いを説明する</li><li>ビデオ DiT を説明する: 時空間パッチ、3D 位置エンコーディング、(T, H, W) トークン間の joint attention</li><li>ワールドモデルがロボティクスにどう組み込まれるかをトレースする：VLMの計画 → ビデオモデルによるシミュレーション → 逆動力学によるアクション出力</li><li>特定のユースケース（クリエイティブ動画、インタラクティブシミュレーション、自動運転合成）に対して、Sora 2、Genie 3、Runway GWM-1 Worlds、Wan-Video、HunyuanVideoの中から選んでください</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">ビデオ生成とワールドモデリングは 2026 年に収束しました。1 分間のコヒーレントなビデオを生成できるモデルは、ある意味で世界がどう動くかを学習しています。物の永続性、重力、因果、スタイルです。この予測をアクション（左へ歩く、ドアを開く）に条件付けると、ビデオモデルは学習可能なシミュレーターとなり、ゲームエンジン、運転シミュレーター、またはロボティクス環境を置き換えられます。</p><p>利害は具体的です。Genie 3は単一の画像からプレイ可能な環境を生成します。Runway GWM-1 Worldsは無限に探索可能なシーンを合成します。Sora 2は同期された音声とモデル化された物理を備えた1分間の動画を生成します。NVIDIA Cosmos-Drive、Wayve Gaia-2、Tesla DrivingWorldは、自動運転車両のトレーニングデータ向けに現実的な運転動画を生成します。ワールドモデルのパラダイムは、ロボティクスのsim-to-realを静かに支配しつつあります。</p><p>このレッスンは Phase 4 の「big picture」レッスンです。画像生成、video understanding、agentic reasoning をつなぎ、研究が主流として向かっているアーキテクチャパターンに統合します。</p><h2 id="the-concept" class="">概念</h2><h3 id="three-families-of-world-modelling">3つのワールドモデリングのファミリ</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
+    subgraph GEN["Pure video generation"]
+        G1["Text / image prompt"] --&gt; G2["Video DiT"] --&gt; G3["Video frames"]
+    end
+    subgraph ACTION["Action-conditioned world model"]
+        A1["Past frames + action"] --&gt; A2["Latent-action video DiT"] --&gt; A3["Next frames"]
+        A3 --&gt; A1
+    end
+    subgraph RL["World models for RL (DreamerV3)"]
+        R1["State + action"] --&gt; R2["Latent transition model"] --&gt; R3["Next latent + reward"]
+        R3 --&gt; R1
+    end
+
+    style GEN fill:#dbeafe,stroke:#2563eb
+    style ACTION fill:#fef3c7,stroke:#d97706
+    style RL fill:#dcfce7,stroke:#16a34a</div></div></div></details><ul><li><strong>Sora 2</strong> はプロンプト条件付けられた純粋なビデオ生成です。アクションインターフェースはありません。ロールアウトの途中で「steer」することはできません。</li><li><strong>Genie 3</strong>、<strong>GWM-1 Worlds</strong>、<strong>Mirage / Magica</strong> は行動条件付き世界モデル。観測された動画から潜在行動を推論し、次に将来のフレーム予測を行動に条件付ける。インタラクティブ——キーを押したりカメラを動かすと、シーンが反応する。</li><li><strong>DreamerV3</strong> と古典的な RL ワールドモデル ファミリーは、明示的なアクション条件付けと報酬信号で訓練された潜在空間で予測します。視覚的ではなく、サンプル効率の良い RL により有用です。</li></ul><h3 id="video-dit-architecture">Video DiT アーキテクチャ</h3><pre><button class="code-copy" data-code="Video latent:          (C, T, H, W)
+Patchify (spatial):    grid of P_h x P_w patches per frame
+Patchify (temporal):   group P_t frames into a temporal patch
+Resulting tokens:      (T / P_t) * (H / P_h) * (W / P_w) tokens">Copy</button><code>Video latent:          (C, T, H, W)
+Patchify (spatial):    grid of P_h x P_w patches per frame
+Patchify (temporal):   group P_t frames into a temporal patch
+Resulting tokens:      (T / P_t) * (H / P_h) * (W / P_w) tokens</code></pre><p>位置エンコーディングは3Dである：(t, h, w) 座標ごとの回転または学習された埋め込み。注意は次のようにできる：</p><ul><li><strong>完全な結合</strong> -- すべてのトークンがすべてのトークンに注意します。<span class="math-inline" data-math="inline">O(N^2)</span> で、<span class="math-inline" data-math="inline">N</span> トークンです。長尺の動画には非現実的です。</li><li><strong>分割</strong> — 時間的アテンション（同じ空間位置、時間方向に: <code>(H*W) * T^2</code>）と空間的アテンション（同じタイムステップ、空間方向に: <code>T * (H*W)^2</code>）を交互に適用します。TimeSformer とほとんどの video DiT で使用されています。</li><li><strong>ウィンドウ</strong> — (t, h, w) におけるローカルウィンドウ。Video Swin が使用する。</li></ul><p>2026 のすべての動画拡散モデルは、これらの 3 つのパターンのいずれかと AdaLN 条件付け（Lesson 23）、rectified flow を用いる。</p><h3 id="conditioning-on-actions-latent-action-models">アクションに対する条件付け：潜在行動モデル</h3><p>Genie はフレームごとに <strong>潜在的アクション</strong>（latent action）を学習する。連続する2フレームの間のアクションを判別的に予測する。その後、モデルのデコーダは、明示的なキーボードキーではなく、推論された潜在的アクションに条件付けられる。推論時には、ユーザーが潜在的アクションを指定するか、新しい事前分布から1つサンプリングでき、モデルはそのアクションと整合する次のフレームを生成する。</p><p>Soraはアクションインターフェースを完全に省略します。そのデコーダーは、過去のスパースタイムスタームトークンから次のスパースタイムスタームトークンを予測します。プロンプトが開始条件を設定し、生成中には何もそれを導きません。</p><h3 id="physical-plausibility">物理的な妥当性（Physical plausibility）</h3><p>Sora 2の2026年のリリースは、<strong>physical plausibility</strong>（物理的なもっともらしさ）を明示的に売り込んでいました。重量、バランス、対象の永続性、因果関係です。チームが手作業による評価スコアで測定し、Sora 1と比べて、落下した物体、キャラクターの衝突、意図的な失敗（飛び越えの失敗）が目に見えて改善しています。</p><p>もっともらしさが依然として支配的な失敗モードである。2024〜2025年の、スパゲッティを食べたりグラスから飲んだりする人々の動画は、モデルに持続的なオブジェクト表現がないことを明らかにした。2026年のモデル（Sora 2、Runway Gen-5、HunyuanVideo）はこれらを減らすが、なくしはしない。</p><h3 id="autonomous-driving-world-models">自動運転の世界モデル</h3><p>ドライビングワールドモデルは、軌道、バウンディングボックス、ナビゲーションマップを条件として、現実的な道路シーンを生成します。使用例:</p><ul><li><strong>Cosmos-Drive-Dreams</strong>（NVIDIA）— RLトレーニング用の数分間の運転動画を生成します。</li><li><strong>Gaia-2</strong>（Wayve）— ポリシー評価のための、軌跡条件付きシーン合成。</li><li><strong>DrivingWorld</strong>（Tesla）— さまざまな天気、時刻、交通状況をシミュレートします。</li><li><strong>Vista</strong>（ByteDance）— 反応型の運転シーン合成。</li></ul><p>それらは、夜間の歩行者の横断、凍結した交差点、珍しい車両の種類といったコーナーケースについて、通常は何百万マイルもの走行を必要とする高価な実世界データ収集を置き換えます。</p><h3 id="robotics-stack-vlm-video-model-inverse-dynamics">ロボティクススタック：VLM＋ビデオモデル＋逆動力学</h3><p>登場しつつある3コンポーネントのロボティクスループ：</p><ol><li><strong>VLM</strong> がゴール（「赤いコップをつかむ」）を解析し、高レベルの行動列を計画する。</li><li><strong>動画生成モデル</strong>は、各アクションを実行した場合にどう見えるかをシミュレートする — Nフレーム先の観測を予測する。</li><li><strong>Inverse dynamics model</strong> は、それらの観測を生み出す具体的なモーターコマンドを抽出する。</li></ol><p>これは報酬整形とサンプル量の多い RL を置き換えます。ワールドモデルが想像を行い、逆動力学がアクチュエーションのループを閉じます。Genie Envisioner は一つの実装です。多くの研究グループがこの構造に収束しつつあります。</p><h3 id="evaluation">評価</h3><ul><li><strong>Visual quality</strong> — FVD（Fréchet Video Distance）、ユーザー調査。</li><li><strong>Prompt alignment（プロンプト整合）</strong> — フレームごとの CLIPScore、VQA 風の評価。</li><li><strong>物理的な妥当性</strong> — ベンチマーク テストスイート（Sora 2 の内部ベンチマーク、VBench）で手動評価。</li><li><strong>制御性</strong>（インタラクティブなワールドモデルの場合）— アクション → 観測の一貫性。以前の状態に戻れるか？</li></ul><h3 id="model-landscape-in-2026">2026 年のモデルのランドスケープ</h3><div class="table-wrap"><table><thead><tr><th>モデル</th><th>使用</th><th>パラメータ</th><th>出力（Output）</th><th>ライセンス</th></tr></thead><tbody><tr><td>Sora 2</td><td>text-to-video、音声</td><td>—</td><td>1分1080p + 音声</td><td>APIのみ</td></tr><tr><td>Runway Gen-5</td><td>text/image-to-video</td><td>—</td><td>10秒のクリップ</td><td>API</td></tr><tr><td>Runway GWM-1 Worlds</td><td>インタラクティブな世界</td><td>—</td><td>無限の 3D ロールアウト</td><td>API</td></tr><tr><td>Genie 3</td><td>画像からのインタラクティブな世界</td><td>11B+</td><td>再生可能なフレーム（playable frames）</td><td>研究プレビュー</td></tr><tr><td>Wan-Video 2.1</td><td>テキストから動画を開く（open text-to-video）</td><td>14B</td><td>高品質クリップ</td><td>非商用</td></tr><tr><td>HunyuanVideo</td><td>テキストから動画を開く（open text-to-video）</td><td>13B</td><td>10秒のクリップ</td><td>許容的（permissive）</td></tr><tr><td>Cosmos / Cosmos-Drive</td><td>自動運転シミュレータ</td><td>7-14B</td><td>運転シーン</td><td>NVIDIAオープン</td></tr><tr><td>Magica / Mirage 2</td><td>AIネイティブ・ゲームエンジン</td><td>—</td><td>変更可能なワールド</td><td>製品</td></tr></tbody></table></div><div class="lesson-figure" data-figure="v4-world-rollout"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">v4-world-rollout</span><span class="figure-note">静的ビルドではインタラクティブな図は省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-3d-patchify-for-video">ステップ 1: 動画向けの3D パッチ化（3D patchify）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch
+import torch.nn as nn
+
+
+class VideoPatch3D(nn.Module):
+    def __init__(self, in_channels=4, dim=64, patch_t=2, patch_h=2, patch_w=2):
+        super().__init__()
+        self.proj = nn.Conv3d(
+            in_channels, dim,
+            kernel_size=(patch_t, patch_h, patch_w),
+            stride=(patch_t, patch_h, patch_w),
+        )
+        self.patch_t = patch_t
+        self.patch_h = patch_h
+        self.patch_w = patch_w
+
+    def forward(self, x):
+        # x: (N, C, T, H, W)
+        x = self.proj(x)
+        n, c, t, h, w = x.shape
+        tokens = x.reshape(n, c, t * h * w).transpose(1, 2)
+        return tokens, (t, h, w)">Copy</button><code><span class="syn-keyword">import</span> torch
+<span class="syn-keyword">import</span> torch.nn <span class="syn-keyword">as</span> nn
+
+
+<span class="syn-keyword">class</span> VideoPatch3D(nn.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, in_channels=<span class="syn-number">4</span>, dim=<span class="syn-number">64</span>, patch_t=<span class="syn-number">2</span>, patch_h=<span class="syn-number">2</span>, patch_w=<span class="syn-number">2</span>):
+        super().__init__()
+        <span class="syn-keyword">self</span>.proj = nn.Conv3d(
+            in_channels, dim,
+            kernel_size=(patch_t, patch_h, patch_w),
+            stride=(patch_t, patch_h, patch_w),
+        )
+        <span class="syn-keyword">self</span>.patch_t = patch_t
+        <span class="syn-keyword">self</span>.patch_h = patch_h
+        <span class="syn-keyword">self</span>.patch_w = patch_w
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        <span class="syn-comment"># x: (N, C, T, H, W)</span>
+        x = <span class="syn-keyword">self</span>.proj(x)
+        n, c, t, h, w = x.shape
+        tokens = x.reshape(n, c, t * h * w).transpose(<span class="syn-number">1</span>, <span class="syn-number">2</span>)
+        <span class="syn-keyword">return</span> tokens, (t, h, w)</code></pre><p>カーネルと同じストライドの3D畳み込みが、時空間パッチファイアとして機能する。<code>(T, H, W) -&gt; (T/2, H/2, W/2)</code> のトークングリッド。</p><h3 id="step-2-3d-rotary-position-encoding">ステップ2：3D回転位置エンコーディング</h3><p>Rotary Position Embeddings（RoPE）を<code>t</code>、<code>h</code>、<code>w</code>の各軸に別々に適用する：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def rope_3d(tokens, t_dim, h_dim, w_dim, grid):
+    """
+    tokens: (N, T*H*W, D)
+    grid: (T, H, W) sizes
+    t_dim + h_dim + w_dim == D
+    """
+    T, H, W = grid
+    n, seq, d = tokens.shape
+    if t_dim + h_dim + w_dim != d:
+        raise ValueError(f"t_dim+h_dim+w_dim ({t_dim}+{h_dim}+{w_dim}) must equal D={d}")
+    assert seq == T * H * W
+    t_idx = torch.arange(T, device=tokens.device).repeat_interleave(H * W)
+    h_idx = torch.arange(H, device=tokens.device).repeat_interleave(W).repeat(T)
+    w_idx = torch.arange(W, device=tokens.device).repeat(T * H)
+    # Simplified: just scale channels by frequencies. Real RoPE rotates pairs.
+    freqs_t = torch.exp(-torch.log(torch.tensor(10000.0)) * torch.arange(t_dim // 2, device=tokens.device) / (t_dim // 2))
+    freqs_h = torch.exp(-torch.log(torch.tensor(10000.0)) * torch.arange(h_dim // 2, device=tokens.device) / (h_dim // 2))
+    freqs_w = torch.exp(-torch.log(torch.tensor(10000.0)) * torch.arange(w_dim // 2, device=tokens.device) / (w_dim // 2))
+    emb_t = torch.cat([torch.sin(t_idx[:, None] * freqs_t), torch.cos(t_idx[:, None] * freqs_t)], dim=-1)
+    emb_h = torch.cat([torch.sin(h_idx[:, None] * freqs_h), torch.cos(h_idx[:, None] * freqs_h)], dim=-1)
+    emb_w = torch.cat([torch.sin(w_idx[:, None] * freqs_w), torch.cos(w_idx[:, None] * freqs_w)], dim=-1)
+    return tokens + torch.cat([emb_t, emb_h, emb_w], dim=-1)'>Copy</button><code><span class="syn-keyword">def</span> rope_3d(tokens, t_dim, h_dim, w_dim, grid):
+    <span class="syn-string">""</span><span class="syn-string">"
+    tokens: (N, T*H*W, D)
+    grid: (T, H, W) sizes
+    t_dim + h_dim + w_dim == D
+    "</span><span class="syn-string">""</span>
+    T, H, W = grid
+    n, seq, d = tokens.shape
+    <span class="syn-keyword">if</span> t_dim + h_dim + w_dim != d:
+        <span class="syn-keyword">raise</span> ValueError(f<span class="syn-string">"t_dim+h_dim+w_dim ({t_dim}+{h_dim}+{w_dim}) must equal D={d}"</span>)
+    <span class="syn-keyword">assert</span> seq == T * H * W
+    t_idx = torch.arange(T, device=tokens.device).repeat_interleave(H * W)
+    h_idx = torch.arange(H, device=tokens.device).repeat_interleave(W).repeat(T)
+    w_idx = torch.arange(W, device=tokens.device).repeat(T * H)
+    <span class="syn-comment"># Simplified: just scale channels by frequencies. Real RoPE rotates pairs.</span>
+    freqs_t = torch.exp(-torch.log(torch.tensor(<span class="syn-number">10000.0</span>)) * torch.arange(t_dim // <span class="syn-number">2</span>, device=tokens.device) / (t_dim // <span class="syn-number">2</span>))
+    freqs_h = torch.exp(-torch.log(torch.tensor(<span class="syn-number">10000.0</span>)) * torch.arange(h_dim // <span class="syn-number">2</span>, device=tokens.device) / (h_dim // <span class="syn-number">2</span>))
+    freqs_w = torch.exp(-torch.log(torch.tensor(<span class="syn-number">10000.0</span>)) * torch.arange(w_dim // <span class="syn-number">2</span>, device=tokens.device) / (w_dim // <span class="syn-number">2</span>))
+    emb_t = torch.cat([torch.sin(t_idx[:, <span class="syn-keyword">None</span>] * freqs_t), torch.cos(t_idx[:, <span class="syn-keyword">None</span>] * freqs_t)], dim=-<span class="syn-number">1</span>)
+    emb_h = torch.cat([torch.sin(h_idx[:, <span class="syn-keyword">None</span>] * freqs_h), torch.cos(h_idx[:, <span class="syn-keyword">None</span>] * freqs_h)], dim=-<span class="syn-number">1</span>)
+    emb_w = torch.cat([torch.sin(w_idx[:, <span class="syn-keyword">None</span>] * freqs_w), torch.cos(w_idx[:, <span class="syn-keyword">None</span>] * freqs_w)], dim=-<span class="syn-number">1</span>)
+    <span class="syn-keyword">return</span> tokens + torch.cat([emb_t, emb_h, emb_w], dim=-<span class="syn-number">1</span>)</code></pre><p>簡略化された加法形式。実際の RoPE はチャネル対を周波数で回転させます。位置情報は同じです。</p><h3 id="step-3-divided-attention-block">ステップ3：分割注意ブロック</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="class DividedAttentionBlock(nn.Module):
+    def __init__(self, dim=64, heads=2):
+        super().__init__()
+        self.time_attn = nn.MultiheadAttention(dim, heads, batch_first=True)
+        self.space_attn = nn.MultiheadAttention(dim, heads, batch_first=True)
+        self.ln1 = nn.LayerNorm(dim)
+        self.ln2 = nn.LayerNorm(dim)
+        self.ln3 = nn.LayerNorm(dim)
+        self.mlp = nn.Sequential(nn.Linear(dim, 4 * dim), nn.GELU(), nn.Linear(4 * dim, dim))
+
+    def forward(self, x, grid):
+        T, H, W = grid
+        n, seq, d = x.shape
+        # time attention: same (h, w), across t
+        xt = x.view(n, T, H * W, d).permute(0, 2, 1, 3).reshape(n * H * W, T, d)
+        a, _ = self.time_attn(self.ln1(xt), self.ln1(xt), self.ln1(xt), need_weights=False)
+        xt = (xt + a).reshape(n, H * W, T, d).permute(0, 2, 1, 3).reshape(n, seq, d)
+        # space attention: same t, across (h, w)
+        xs = xt.view(n, T, H * W, d).reshape(n * T, H * W, d)
+        a, _ = self.space_attn(self.ln2(xs), self.ln2(xs), self.ln2(xs), need_weights=False)
+        xs = (xs + a).reshape(n, T, H * W, d).reshape(n, seq, d)
+        xs = xs + self.mlp(self.ln3(xs))
+        return xs">Copy</button><code><span class="syn-keyword">class</span> DividedAttentionBlock(nn.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, dim=<span class="syn-number">64</span>, heads=<span class="syn-number">2</span>):
+        super().__init__()
+        <span class="syn-keyword">self</span>.time_attn = nn.MultiheadAttention(dim, heads, batch_first=<span class="syn-keyword">True</span>)
+        <span class="syn-keyword">self</span>.space_attn = nn.MultiheadAttention(dim, heads, batch_first=<span class="syn-keyword">True</span>)
+        <span class="syn-keyword">self</span>.ln1 = nn.LayerNorm(dim)
+        <span class="syn-keyword">self</span>.ln2 = nn.LayerNorm(dim)
+        <span class="syn-keyword">self</span>.ln3 = nn.LayerNorm(dim)
+        <span class="syn-keyword">self</span>.mlp = nn.Sequential(nn.Linear(dim, <span class="syn-number">4</span> * dim), nn.GELU(), nn.Linear(<span class="syn-number">4</span> * dim, dim))
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x, grid):
+        T, H, W = grid
+        n, seq, d = x.shape
+        <span class="syn-comment"># time attention: same (h, w), across t</span>
+        xt = x.view(n, T, H * W, d).permute(<span class="syn-number">0</span>, <span class="syn-number">2</span>, <span class="syn-number">1</span>, <span class="syn-number">3</span>).reshape(n * H * W, T, d)
+        a, _ = <span class="syn-keyword">self</span>.time_attn(<span class="syn-keyword">self</span>.ln1(xt), <span class="syn-keyword">self</span>.ln1(xt), <span class="syn-keyword">self</span>.ln1(xt), need_weights=<span class="syn-keyword">False</span>)
+        xt = (xt + a).reshape(n, H * W, T, d).permute(<span class="syn-number">0</span>, <span class="syn-number">2</span>, <span class="syn-number">1</span>, <span class="syn-number">3</span>).reshape(n, seq, d)
+        <span class="syn-comment"># space attention: same t, across (h, w)</span>
+        xs = xt.view(n, T, H * W, d).reshape(n * T, H * W, d)
+        a, _ = <span class="syn-keyword">self</span>.space_attn(<span class="syn-keyword">self</span>.ln2(xs), <span class="syn-keyword">self</span>.ln2(xs), <span class="syn-keyword">self</span>.ln2(xs), need_weights=<span class="syn-keyword">False</span>)
+        xs = (xs + a).reshape(n, T, H * W, d).reshape(n, seq, d)
+        xs = xs + <span class="syn-keyword">self</span>.mlp(<span class="syn-keyword">self</span>.ln3(xs))
+        <span class="syn-keyword">return</span> xs</code></pre><p>時間 attention は各空間位置内で時間方向に注意を向け、空間 attention は各フレーム内で位置方向に注意を向けます。1つの<span class="math-inline" data-math="inline">O((THW)^2)</span>演算の代わりに、2つの<span class="math-inline" data-math="inline">O(T^2 + (HW)^2)</span>演算です。これがTimeSformerとあらゆる現代のビデオDiTの核心です。</p><h3 id="step-4-compose-a-tiny-video-dit">ステップ 4: 小さな動画 DiT を構成する</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="class TinyVideoDiT(nn.Module):
+    def __init__(self, in_channels=4, dim=64, depth=2, heads=2):
+        super().__init__()
+        self.patch = VideoPatch3D(in_channels=in_channels, dim=dim, patch_t=2, patch_h=2, patch_w=2)
+        self.blocks = nn.ModuleList([DividedAttentionBlock(dim, heads) for _ in range(depth)])
+        self.out = nn.Linear(dim, in_channels * 2 * 2 * 2)
+
+    def forward(self, x):
+        tokens, grid = self.patch(x)
+        for blk in self.blocks:
+            tokens = blk(tokens, grid)
+        return self.out(tokens), grid">Copy</button><code><span class="syn-keyword">class</span> TinyVideoDiT(nn.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, in_channels=<span class="syn-number">4</span>, dim=<span class="syn-number">64</span>, depth=<span class="syn-number">2</span>, heads=<span class="syn-number">2</span>):
+        super().__init__()
+        <span class="syn-keyword">self</span>.patch = VideoPatch3D(in_channels=in_channels, dim=dim, patch_t=<span class="syn-number">2</span>, patch_h=<span class="syn-number">2</span>, patch_w=<span class="syn-number">2</span>)
+        <span class="syn-keyword">self</span>.blocks = nn.ModuleList([DividedAttentionBlock(dim, heads) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(depth)])
+        <span class="syn-keyword">self</span>.out = nn.Linear(dim, in_channels * <span class="syn-number">2</span> * <span class="syn-number">2</span> * <span class="syn-number">2</span>)
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        tokens, grid = <span class="syn-keyword">self</span>.patch(x)
+        <span class="syn-keyword">for</span> blk <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.blocks:
+            tokens = blk(tokens, grid)
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.out(tokens), grid</code></pre><p>Not a working video generator; a structural demo that every piece shapes correctly.</p><h3 id="step-5-check-shapes">ステップ5：形状の確認</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='vid = torch.randn(1, 4, 8, 16, 16)  # (N, C, T, H, W)
+model = TinyVideoDiT()
+out, grid = model(vid)
+print(f"input  {tuple(vid.shape)}")
+print(f"tokens grid {grid}")
+print(f"output {tuple(out.shape)}")'>Copy</button><code>vid = torch.randn(<span class="syn-number">1</span>, <span class="syn-number">4</span>, <span class="syn-number">8</span>, <span class="syn-number">16</span>, <span class="syn-number">16</span>)  <span class="syn-comment"># (N, C, T, H, W)</span>
+model = TinyVideoDiT()
+out, grid = model(vid)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"input  {tuple(vid.shape)}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"tokens grid {grid}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"output {tuple(out.shape)}"</span>)</code></pre><p>パッチ適用後に <code>grid = (4, 8, 8)</code> と <code>out = (1, 256, 32)</code> を期待する。その後、ヘッドはトークンごとの時空間パッチに射影され、ビデオにun-patchifyされる準備ができる。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>2026年の生産アクセスポイント：</p><ul><li><strong>Sora 2 API</strong>（OpenAI）— テキストからビデオ、同期音声。プレミアム料金。</li><li><strong>Runway Gen-5 / GWM-1</strong> (Runway) — image-to-video, interactive worlds.</li><li><strong>Wan-Video 2.1 / HunyuanVideo</strong> — オープンソースのセルフホスト。</li><li><strong>Cosmos / Cosmos-Drive</strong>（NVIDIA）— 運転シミュレーションのオープンワイト。</li><li><strong>Genie 3</strong> — 研究プレビュー、利用にはリクエストが必要。</li></ul><p>インタラクティブなワールドモデルデモを構築するには、品質のためにWan-Videoから始め、インタラクティブ性のために潜在行動アダプターを追加します。自動運転シミュレーションでは、Cosmos-Driveが2026年のオープンな参照です。</p><p>ロボティクスの、実際のスタック：</p><ol><li>Language goal -&gt; VLM (Qwen3-VL) -&gt; high-level plan.</li><li>プラン → 潜在行動のビデオモデル → 想像されたロールアウト。</li><li>ローリングアウト → 逆動力学モデル → 低レベルアクション。</li><li>アクション実行 -&gt; 観測がステップ1にフィードバックされる。</li></ol><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/prompt-video-model-picker.md</code> — タスク、ライセンス、レイテンシーに基づいて Sora 2 / Runway / Wan / HunyuanVideo / Cosmos のどちらかを選ぶ。</li><li><code>outputs/skill-physical-plausibility-checks.md</code> — 公開前に、生成されたあらゆるビデオに対して自動チェック（物体永続性、重力、連続性）を実行するルールを定義するスキル。</li></ul><h2 id="exercises" class="">演習</h2><ol><li><strong>(Easy)</strong> 5 秒の 360p 動画のトークン数を、patch-t=2、patch-h=8、patch-w=8 で計算する。このサイズでの attention のメモリを考察する。</li><li><strong>(中級)</strong> 上記の分割アテンション（divided attention）ブロックを完全な結合アテンション（joint attention）ブロックに差し替え、形状とパラメータ数を測定する。実動画モデルにおいて分割アテンションがなぜ必要か説明する。</li><li><strong>(難)</strong> 最小限の潜在行動（latent action）動画モデルを構築する：(frame_t, action_t, frame_{t+1}) のトリプル（簡単な 2D ゲームでよい）のデータセットを入力し、行動埋め込み（action embedding）を条件付けた超小型ビデオ DiT（Diffusion Transformer）を学習し、異なる行動が異なる次のフレームを生成することを示す。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>世界モデル</td><td class="col-says">「学習済みシミュレータ（Learned simulator）」</td><td>状態と行動が与えられたときの将来の観測を予測するモデル</td></tr><tr><td>Video DiT</td><td class="col-says">「時空トランスフォーマー」</td><td>3Dパッチ化と分割アテンションを備えた拡散トランスフォーマー</td></tr><tr><td>潜在行動</td><td class="col-says">「推論された制御」</td><td>フレームペアから推論される離散または連続の動作潜在変数。次のフレーム生成の条件付けに使われる</td></tr><tr><td>分割注意</td><td class="col-says">「時間、次に空間」</td><td>ブロックあたり2つの注意操作——時間方向、次に空間方向——で<span class="math-inline" data-math="inline">O(N^2)</span>を管理可能に保つ</td></tr><tr><td>Object permanence</td><td class="col-says">「物事は現実のままです」</td><td>動画モデルが学習しなければならないシーンフィギュア；食品やガラス製器具でよくある古典的な失敗モード</td></tr><tr><td>FVD</td><td class="col-says">「フレシェ・ビデオ・ディスタンス（Fréchet Video Distance）」</td><td>FID のビデオ版。主要な視覚品質指標</td></tr><tr><td>逆ダイナミクスモデル</td><td class="col-says">「観測からアクションへ」</td><td>(状態、次の状態) が与えられたら、それらをつなぐアクションを出力する。ロボティクスのループを閉じる</td></tr><tr><td>Cosmos-Drive</td><td class="col-says">「NVIDIA driving sim（NVIDIAの運転シミュレーター）」</td><td>強化学習（RL）と評価のためのオープンウェイトの自律運転ワールドモデル</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://openai.com/index/video-generation-models-as-world-simulators/" target="_blank" rel="noopener">Sora 技術レポート（OpenAI）</a></li><li><a href="https://arxiv.org/abs/2402.15391" target="_blank" rel="noopener">Genie: Generative Interactive Environments (Bruce et al., 2024)</a> — 潜在行動のワールドモデル</li><li><a href="https://arxiv.org/abs/2102.05095" target="_blank" rel="noopener">TimeSformer (Bertasius et al., 2021)</a> — ビデオTransformer向けの分割アテンション</li><li><a href="https://arxiv.org/abs/2301.04104" target="_blank" rel="noopener">DreamerV3 (Hafner et al., 2023)</a> — 強化学習のためのワールドモデル</li><li><a href="https://research.nvidia.com/labs/toronto-ai/cosmos-drive-dreams/" target="_blank" rel="noopener">Cosmos-Drive-Dreams (NVIDIA, 2025)</a> — 運転用ワールドモデル</li><li><a href="https://www.datacamp.com/blog/top-video-generation-models" target="_blank" rel="noopener">Top 10 Video Generation Models 2026 (DataCamp)</a></li><li><a href="https://github.com/ziqihuangg/Awesome-From-Video-Generation-to-World-Model/" target="_blank" rel="noopener">From Video Generation to World Model — survey repo</a></li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">行動条件付き世界モデル（Genie 3）と純粋な動画生成モデル（Sora 2）を区別するアーキテクチャ上の違いは何か？</div><button type="button" class="quiz-opt">トレーニングデータセットが異なるのみ</button><button type="button" class="quiz-opt">ワールドモデル（world models）は3Dシーンでのみ機能します</button><button type="button" class="quiz-opt">純粋なビデオ生成器は t=0 でプロンプトに条件付けしてロールアウトします。行動条件付きワールドモデルは各フレームで潜在または明示的なアクションを取り、ユーザーが生成の途中でロールアウトを誘導できるようにします</button><button type="button" class="quiz-opt">アクション条件付きモデルはより小さい</button><div class="quiz-exp">Sora 2は時空トークンに対して自己回帰的であり、そのプロンプトはシーンを設定しますが、ロールアウトの途中で方向を変えることはできません。Genie 3は各ステップで潜在アクションを推論または取得し、次のフレーム予測をそれに条件付けることで、ユーザーがシミュレートされた世界と相互作用できるようにします。この相互作用が、モデルをビデオ生成器ではなく「ワールドシミュレーター」にするものです。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">ビデオ Transformer における分割された注意とは何か？</div><button type="button" class="quiz-opt">トークンの半分がマスクされる</button><button type="button" class="quiz-opt">アテンションが GPU 間で分割される</button><button type="button" class="quiz-opt">各ブロックは時間方向の注意（同じ空間位置、フレーム間）に続いて空間方向の注意（同じフレーム、位置間）を行う。これによりコストは O((T*H*W)^2) から O((H*W)*T^2) + O(T*(H*W)^2) に分解され、結合積算より大幅に安くなる。</button><button type="button" class="quiz-opt">層の半分だけがアテンションを実行</button><div class="quiz-exp">時空間トークン全体のフル結合アテンションは実行が困難である。T=150の時空間トークンと60×45の空間グリッド（空間トークン2700）では、結合した(T*H*W)^2 ≈ 1.6e11ペアになる。分割アテンションは各空間位置で時間方向アテンション（H*W * T^2 ≈ 6.1e7）を、各時刻で空間方向アテンション（T * (H*W)^2 ≈ 1.1e9）を実行し、何桁も少ない。TimeSformerはこのパターンを導入し、2026年のほぼすべてのビデオDiT（Sora、Wan、HunyuanVideo）は分割またはウィンドウ版を使用する。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">Sora 2の2026年のリリースは、より優れた物理的妥当性を宣伝しました。どの特定の故障モードがこれを対象にしていましたか？</div><button type="button" class="quiz-opt">重み、バランス、対象の恒常性、因果関係 — モデルは現在、落とされた物体、キャラクターの衝突、意図的な「失敗」（ジャンプの失敗など）を、Sora 1 より説得力をもって扱える</button><button type="button" class="quiz-opt">動画の長さ</button><button type="button" class="quiz-opt">画像内のテキストレンダリング</button><button type="button" class="quiz-opt">色バランスとコントラスト</button><div class="quiz-exp">従来の生成型ビデオモデルは、パスタを食べる、グラスから飲む、対象の持続的なシーンで有名に失敗した。手が物体を通り抜け、動作中に物体が消えるなど。Sora 2は、重量、バランス、対象の永続性、因果関係の改善を明示的に宣伝しており、内部および公開の妥当性ベンチマークに対して測定されている。これらは、分野が依然として取り組んでいる主要な品質上の失敗である。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">新興のロボティクススタック（VLM + 動画生成 + 逆動力学）では、逆動力学モデルは何をしますか？</div><button type="button" class="quiz-opt">(現在の観測、動画モデルから得た望ましい次の観測) のペアを受け取り、それらをつなぐ低レベルのモーターアクションを出力する。これにより、想像されたロールアウトと実際のアクチュエーションの間のループが閉じる</button><button type="button" class="quiz-opt">それが学習データにラベルを付けます</button><button type="button" class="quiz-opt">次のフレームを生成します</button><button type="button" class="quiz-opt">VLMを学習する</button><div class="quiz-exp">VLM が計画し、ビデオモデルが想像し、逆動力学モデルが想像をモーターコマンドに変換する。連続する 2 つの観測から、逆動力学は「どのアクションがこの遷移を生んだか」を問う。この 3 成分スタックにより、ロボットは学習済みシミュレータで主に訓練でき、ビデオモデルでデータを生成し、逆動力学モデルで実行できる。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">自動運転チームはワールドモデル（Cosmos-Drive、Gaia-2、DrivingWorld）を使い、代わりに何を賄うのか？</div><button type="button" class="quiz-opt">車両の減価償却</button><button type="button" class="quiz-opt">実際のフリート保険</button><button type="button" class="quiz-opt">まれな危険なコーナーケース（歩行者の横断、凍結した道路、珍しい車両など）の高価な実世界データ収集。合成された運転ビデオは、それらのシナリオの需要に応じた訓練と評価データを提供する</button><button type="button" class="quiz-opt">道路通行料</button><div class="quiz-exp">コーナーケースの運転データを集めるには何百万マイルもの実世界の走行距離が必要になる。Cosmos-Drive、Gaia-2、DrivingWorldは、軌道とマップを条件としてそれを生成する。チームはこのデータを使って学習セットを拡張し、再現可能な条件でプランナーを評価し、現実では倫理的に走らせられないシナリオのリスクを低減する。実世界の収集の一部を合成で置き換えることは、2026年のビデオワールドモデルにとって最も明快な生産上の成果のひとつである。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/04-computer-vision/27-multi-object-tracking/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">マルチオブジェクトトラッキングとビデオメモリ</div></a><a class="pg-next" href="../../../phases/05-nlp-foundations-to-advanced/01-text-processing/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">テキスト処理 — トークン化、ステミング、レンマ化</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

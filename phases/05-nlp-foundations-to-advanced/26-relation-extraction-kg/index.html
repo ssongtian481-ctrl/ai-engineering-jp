@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>関係抽出と知識グラフ構築｜フェーズ05 NLP：基礎から応用まで｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/26-relation-extraction-kg/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="関係抽出と知識グラフ構築｜フェーズ05 NLP：基礎から応用まで｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/26-relation-extraction-kg/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="関係抽出と知識グラフ構築｜フェーズ05 NLP：基礎から応用まで｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ05 NLP：基礎から応用まで", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/"}, {"@type": "ListItem", "position": 3, "name": "関係抽出と知識グラフ構築", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/26-relation-extraction-kg/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "関係抽出と知識グラフ構築", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/26-relation-extraction-kg/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item active" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><div class="nav-lessons"><a href="../../../phases/05-nlp-foundations-to-advanced/01-text-processing/index.html">01 テキスト処理 — トークン化、ステミング、レンマ化</a><a href="../../../phases/05-nlp-foundations-to-advanced/02-bag-of-words-tfidf/index.html">02 Bag of Words、TF-IDF、テキスト表現</a><a href="../../../phases/05-nlp-foundations-to-advanced/03-word-embeddings-word2vec/index.html">03 Word Embeddings（単語埋め込み）— Word2Vec（単語埋め込み）をゼロから</a><a href="../../../phases/05-nlp-foundations-to-advanced/04-glove-fasttext-subword/index.html">04 GloVe、FastText、サブワード埋め込み</a><a href="../../../phases/05-nlp-foundations-to-advanced/05-sentiment-analysis/index.html">05 感情分析</a><a href="../../../phases/05-nlp-foundations-to-advanced/06-named-entity-recognition/index.html">06 名前付きエンティティ認識</a><a href="../../../phases/05-nlp-foundations-to-advanced/07-pos-tagging-parsing/index.html">07 POS タグ付けと構文解析</a><a href="../../../phases/05-nlp-foundations-to-advanced/08-cnns-rnns-for-text/index.html">08 テキスト向けのCNNとRNN</a><a href="../../../phases/05-nlp-foundations-to-advanced/09-sequence-to-sequence/index.html">09 シーケンス対シーケンスモデル</a><a href="../../../phases/05-nlp-foundations-to-advanced/10-attention-mechanism/index.html">10 Attention Mechanism — The Breakthrough</a><a href="../../../phases/05-nlp-foundations-to-advanced/11-machine-translation/index.html">11 機械翻訳</a><a href="../../../phases/05-nlp-foundations-to-advanced/12-text-summarization/index.html">12 テキスト要約</a><a href="../../../phases/05-nlp-foundations-to-advanced/13-question-answering/index.html">13 質問応答システム</a><a href="../../../phases/05-nlp-foundations-to-advanced/14-information-retrieval-search/index.html">14 情報検索と検索</a><a href="../../../phases/05-nlp-foundations-to-advanced/15-topic-modeling/index.html">15 トピックモデリング――LDAとBERTopic</a><a href="../../../phases/05-nlp-foundations-to-advanced/16-text-generation-pre-transformer/index.html">16 Transformers以前のテキスト生成 — N-gram言語モデル</a><a href="../../../phases/05-nlp-foundations-to-advanced/17-chatbots-rule-to-neural/index.html">17 チャットボット — ルールベースからニューラル、LLM エージェントへ</a><a href="../../../phases/05-nlp-foundations-to-advanced/18-multilingual-nlp/index.html">18 マルチリンガルNLP</a><a href="../../../phases/05-nlp-foundations-to-advanced/19-subword-tokenization/index.html">19 サブワードトークン化 — BPE、WordPiece、Unigram、SentencePiece</a><a href="../../../phases/05-nlp-foundations-to-advanced/20-structured-outputs-constrained-decoding/index.html">20 構造化出力と制約付きデコーディング</a><a href="../../../phases/05-nlp-foundations-to-advanced/21-nli-textual-entailment/index.html">21 自然言語推論 — テキスト含意</a><a href="../../../phases/05-nlp-foundations-to-advanced/22-embedding-models-deep-dive/index.html">22 埋め込みモデル — 2026年の深掘り</a><a href="../../../phases/05-nlp-foundations-to-advanced/23-chunking-strategies-rag/index.html">23 RAGのためのチャンキング戦略</a><a href="../../../phases/05-nlp-foundations-to-advanced/24-coreference-resolution/index.html">24 照応解決</a><a href="../../../phases/05-nlp-foundations-to-advanced/25-entity-linking/index.html">25 エンティティリンキングと曖昧性解消</a><a class="active" href="../../../phases/05-nlp-foundations-to-advanced/26-relation-extraction-kg/index.html">26 関係抽出と知識グラフ構築</a><a href="../../../phases/05-nlp-foundations-to-advanced/27-llm-evaluation-frameworks/index.html">27 LLM評価 — RAGAS、DeepEval、G-Eval</a><a href="../../../phases/05-nlp-foundations-to-advanced/28-long-context-evaluation/index.html">28 長いコンテキスト評価 — NIAH、RULER、LongBench、MRCR（Long-Context Evaluation — NIAH, RULER, LongBench, MRCR）</a><a href="../../../phases/05-nlp-foundations-to-advanced/29-dialogue-state-tracking/index.html">29 ダイアログ状態追跡</a></div><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/05-nlp-foundations-to-advanced/index.html">05 NLP：基礎から応用まで</a><span>/</span><span>関係抽出と知識グラフ構築</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">関係抽出と知識グラフ構築</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約60分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 5 · 06 (NER)、Phase 5 · 25 (Entity Linking)</span></div>
+</header>
+<article class="content">
+<div class="motto">NERがエンティティを見つけました。Entity linkingがそれらを固定しました。Relation extraction（関係抽出）がそれら間のエッジを見つけます。知識グラフは、ノード、エッジ、およびそれらの出自の合計です。</div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">アナリストが「Tim Cookは2011年にAppleのCEOになった」と読みます。4つの事実：</p><ul><li><code>(Tim Cook, role, CEO)</code></li><li><code>(Tim Cook, employer, Apple)</code></li><li><code>(Tim Cook, start_date, 2011)</code></li><li><code>(Apple, type, Organization)</code></li></ul><p>関係抽出（RE）は自由テキストを構造化トリプル<code>(subject, relation, object)</code>に変換する。コーパス全体で集約すれば知識グラフになる。集約してクエリすれば、RAG、分析、コンプライアンス監査のための推論基盤になる。</p><p>2026年の問題：LLMは関係の抽出を熱心に行いすぎます。あまりに熱心すぎます。ソーステキストが支持していないトリプルを幻覚として生成します。来歴（provenance）がなければ、実在のトリプルともっともらしいフィクションを区別できません。2026年の解はAEVS形式のアンカーと検証のパイプラインです。</p><h2 id="the-concept" class="">概念</h2><p><img src="../../../assets/img/static/phases/05-nlp-foundations-to-advanced/26-relation-extraction-kg/assets/relation-extraction.svg" alt="Text → triples → knowledge graph" loading="lazy"></p><p><strong>三つ組形式。</strong> <code>(subject_entity, relation_type, object_entity)</code>。関係は閉じたオントロジー（Wikidataのプロパティ、FIBO、UMLS）または開いた集合（OpenIE方式、何でも可）から取得する。</p><p><strong>3 つの抽出アプローチ。</strong></p><ol><li><strong>Rule / pattern-based.</strong> Hearstパターン：「X such as Y」→ <code>(Y, isA, X)</code>。加えて手作業で書いた正規表現。脆いが精密で、説明可能。</li><li><strong>教師あり分類器。</strong> 文中の 2 つのエンティティ言及が与えられたとき、固定のセットから関係を予測する。TACRED、ACE、KBP で訓練される。標準的な 2015〜2022 年。</li><li><strong>生成LLM。</strong> モデルにトリプルを出力させるプロンプト。即座に動作する。来歴が必要で、そうでなければもっともらしい見た目のゴミを幻覚する。</li></ol><p><strong>AEVS（Anchor-Extraction-Verification-Supplement、2026年）。</strong>現在のハルシネーション緩和フレームワーク：</p><ul><li><strong>アンカー。</strong> すべてのエンティティのスパンと関係句のスパンを正確な位置で特定する。</li><li><strong>Extract.</strong> アンカースパンにリンクされたトリプルを生成します。</li><li><strong>検証する。</strong> 各トリプル要素をソーステキストに照らし合わせて戻し、支持されないものを拒否する。</li><li><strong>補足。</strong> カバレッジパスは、固定されたスパンが落ちないことを保証する。</li></ul><p>幻覚は急激に減少する。より多くの計算を必要とするが、監査可能である。</p><p><strong>オープン対クローズドのトレードオフ。</strong></p><ul><li><strong>閉じたオントロジー。</strong> 固定のプロパティ リスト（例: Wikidata の 11,000 以上のプロパティ）。予測可能。クエリ可能。発明するのは難しい。</li><li><strong>オープンIE。</strong> 任意の動詞句が関係になります。再現率は高い。精度は低い。クエリが面倒です。</li></ul><p>生産KGsは通常、発見のためのオープンIEと、主要なグラフに統合する前に閉じたオントロジーへ関係を正規化する処理を混在させます。</p><div class="lesson-figure" data-figure="relation-triples"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">relation-triples</span><span class="figure-note">静的ビルドでは対話型フィギュアは省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-pattern-based-extraction">ステップ1：パターンベースの抽出</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='PATTERNS = [
+    (r"(?P&lt;s&gt;[A-Z]\w+) (?:is|was) (?:a|an|the) (?P&lt;o&gt;[A-Z]?\w+)", "isA"),
+    (r"(?P&lt;s&gt;[A-Z]\w+) (?:is|was) born in (?P&lt;o&gt;\w+)", "bornIn"),
+    (r"(?P&lt;s&gt;[A-Z]\w+) works? (?:at|for) (?P&lt;o&gt;[A-Z]\w+)", "worksAt"),
+    (r"(?P&lt;s&gt;[A-Z]\w+) founded (?P&lt;o&gt;[A-Z]\w+)", "founded"),
+]'>Copy</button><code>PATTERNS = [
+    (r<span class="syn-string">"(?P&lt;s&gt;[A-Z]\w+) (?:is|was) (?:a|an|the) (?P&lt;o&gt;[A-Z]?\w+)"</span>, <span class="syn-string">"isA"</span>),
+    (r<span class="syn-string">"(?P&lt;s&gt;[A-Z]\w+) (?:is|was) born in (?P&lt;o&gt;\w+)"</span>, <span class="syn-string">"bornIn"</span>),
+    (r<span class="syn-string">"(?P&lt;s&gt;[A-Z]\w+) works? (?:at|for) (?P&lt;o&gt;[A-Z]\w+)"</span>, <span class="syn-string">"worksAt"</span>),
+    (r<span class="syn-string">"(?P&lt;s&gt;[A-Z]\w+) founded (?P&lt;o&gt;[A-Z]\w+)"</span>, <span class="syn-string">"founded"</span>),
+]</code></pre><p>完全なおもちゃの抽出器については <code>code/main.py</code> を参照してください。Hearst パターンは、デバッグしやすいため、ドメイン固有のパイプラインに今も存在します。</p><h3 id="step-2-supervised-relation-classification">ステップ2：教師あり関係分類</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='from transformers import AutoTokenizer, AutoModelForSequenceClassification
+
+tok = AutoTokenizer.from_pretrained("Babelscape/rebel-large")
+model = AutoModelForSequenceClassification.from_pretrained("Babelscape/rebel-large")
+
+text = "Tim Cook was born in Alabama. He later became CEO of Apple."
+encoded = tok(text, return_tensors="pt", truncation=True)
+output = model.generate(**encoded, max_length=200)
+triples = tok.batch_decode(output, skip_special_tokens=False)'>Copy</button><code><span class="syn-keyword">from</span> transformers <span class="syn-keyword">import</span> AutoTokenizer, AutoModelForSequenceClassification
+
+tok = AutoTokenizer.from_pretrained(<span class="syn-string">"Babelscape/rebel-large"</span>)
+model = AutoModelForSequenceClassification.from_pretrained(<span class="syn-string">"Babelscape/rebel-large"</span>)
+
+text = <span class="syn-string">"Tim Cook was born in Alabama. He later became CEO of Apple."</span>
+encoded = tok(text, return_tensors=<span class="syn-string">"pt"</span>, truncation=<span class="syn-keyword">True</span>)
+output = model.generate(**encoded, max_length=<span class="syn-number">200</span>)
+triples = tok.batch_decode(output, skip_special_tokens=<span class="syn-keyword">False</span>)</code></pre><p>REBEL は seq2seq の関係抽出器です: テキストを入力すると、トリプルを出力し、すでに Wikidata のプロパティ ID です。遠隔監視データでファインチューニングされています。標準的なオープンウェイトのベースラインです。</p><h3 id="step-3-llm-prompted-extraction-with-anchoring">ステップ3：アンカリングを用いたLLMプロンプト抽出</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='prompt = f"""Extract (subject, relation, object) triples from the text.
+For each triple, include the exact character span in the source text.
+
+Text: {text}
+
+Output JSON:
+[{{"subject": {{"text": "...", "span": [start, end]}},
+   "relation": "...",
+   "object": {{"text": "...", "span": [start, end]}}}}, ...]
+
+Only include triples fully supported by the text. No inference beyond what is stated.
+"""'>Copy</button><code>prompt = f<span class="syn-string">""</span><span class="syn-string">"Extract (subject, relation, object) triples from the text.
+For each triple, include the exact character span in the source text.
+
+Text: {text}
+
+Output JSON:
+[{{"</span>subject<span class="syn-string">": {{"</span>text<span class="syn-string">": "</span>...<span class="syn-string">", "</span>span<span class="syn-string">": [start, end]}},
+   "</span>relation<span class="syn-string">": "</span>...<span class="syn-string">",
+   "</span>object<span class="syn-string">": {{"</span>text<span class="syn-string">": "</span>...<span class="syn-string">", "</span>span<span class="syn-string">": [start, end]}}}}, ...]
+
+Only include triples fully supported by the text. No inference beyond what is stated.
+"</span><span class="syn-string">""</span></code></pre><p>返されたすべてのスパンについてソースに対して検証する。<code>text[start:end] != triple_entity</code> のものは拒否する。これは AEVS の最小形式における「検証」ステップです。</p><h3 id="step-4-canonicalize-onto-a-closed-ontology">ステップ4: 閉じたオントロジーへの正規化</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='RELATION_MAP = {
+    "is the CEO of": "P169",       # "chief executive officer"
+    "was born in":   "P19",         # "place of birth"
+    "founded":        "P112",       # "founded by" (inverted subject/object)
+    "works at":       "P108",       # "employer"
+}
+
+
+def canonicalize(relation):
+    rel_low = relation.lower().strip()
+    if rel_low in RELATION_MAP:
+        return RELATION_MAP[rel_low]
+    return None   # drop unmapped open relations or route to manual review'>Copy</button><code>RELATION_MAP = {
+    <span class="syn-string">"is the CEO of"</span>: <span class="syn-string">"P169"</span>,       <span class="syn-comment"># "chief executive officer"</span>
+    <span class="syn-string">"was born in"</span>:   <span class="syn-string">"P19"</span>,         <span class="syn-comment"># "place of birth"</span>
+    <span class="syn-string">"founded"</span>:        <span class="syn-string">"P112"</span>,       <span class="syn-comment"># "founded by" (inverted subject/object)</span>
+    <span class="syn-string">"works at"</span>:       <span class="syn-string">"P108"</span>,       <span class="syn-comment"># "employer"</span>
+}
+
+
+<span class="syn-keyword">def</span> canonicalize(relation):
+    rel_low = relation.lower().strip()
+    <span class="syn-keyword">if</span> rel_low <span class="syn-keyword">in</span> RELATION_MAP:
+        <span class="syn-keyword">return</span> RELATION_MAP[rel_low]
+    <span class="syn-keyword">return</span> <span class="syn-keyword">None</span>   <span class="syn-comment"># drop unmapped open relations or route to manual review</span></code></pre><p>正規化はしばしばエンジニアリング作業の 60〜80% を占めます。予算を確保してください。</p><h3 id="step-5-build-a-small-graph-and-query">ステップ5：小さなグラフを構築してクエリする</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='triples = extract(text)
+graph = {}
+for s, r, o in triples:
+    graph.setdefault(s, []).append((r, o))
+
+
+def neighbors(node, relation=None):
+    return [(r, o) for r, o in graph.get(node, []) if relation is None or r == relation]
+
+
+print(neighbors("Tim Cook", relation="P108"))    # -&gt; [(P108, Apple)]'>Copy</button><code>triples = extract(text)
+graph = {}
+<span class="syn-keyword">for</span> s, r, o <span class="syn-keyword">in</span> triples:
+    graph.setdefault(s, []).append((r, o))
+
+
+<span class="syn-keyword">def</span> neighbors(node, relation=<span class="syn-keyword">None</span>):
+    <span class="syn-keyword">return</span> [(r, o) <span class="syn-keyword">for</span> r, o <span class="syn-keyword">in</span> graph.get(node, []) <span class="syn-keyword">if</span> relation <span class="syn-keyword">is</span> <span class="syn-keyword">None</span> <span class="syn-keyword">or</span> r == relation]
+
+
+<span class="syn-keyword">print</span>(neighbors(<span class="syn-string">"Tim Cook"</span>, relation=<span class="syn-string">"P108"</span>))    <span class="syn-comment"># -&gt; [(P108, Apple)]</span></code></pre><p>これはRAG-over-KGシステムのあらゆる部分の原子です。これはRDFトリプルストア（Blazegraph、Virtuoso）、プロパティグラフ（Neo4j）、またはベクトル拡張グラフストアでスケールできます。</p><h2 id="pitfalls" class="">落とし穴</h2><ul><li><strong>REより前に照応解決。</strong> 「He founded Apple」— REは「he」が誰かを知る必要があります。先に照応解決を実行します（レッスン24）。</li><li><strong>Entity canonicalization.</strong> "Apple Inc" と "Apple" は同じノードに解決される必要があります。まずエンティティリンク（lesson 25）。</li><li><strong>Hallucinated triples.</strong> LLM はテキストがサポートしない triple を出力する。span verification を強制する。</li><li><strong>関係の正規化ドリフト。</strong> Open IEの関係は一貫していない（「was born in」、「came from」、「is a native of」）。正規化されたIDに集約しないと、グラフはクエリできなくなる。</li><li><strong>時間的エラー。</strong> 「Tim Cook is CEO of Apple」— 今は正しいが、2005年は誤り。多くの関係は時間に制限される。修飾子（<code>P580</code> 開始時刻、<code>P582</code> 終了時刻）をWikidataで使う。</li><li><strong>ドメインの不一致。</strong> REBEL は Wikipedia で訓練されています。法律、医療、科学のテキストには、しばしばドメインで微調整された RE モデルが必要です。</li></ul><h2 id="use-it" class=" section-use">It を使う</h2><p>2026年のスタック：</p><div class="table-wrap"><table><thead><tr><th>状況</th><th>選択（Pick）</th></tr></thead><tbody><tr><td>速い本番、一般ドメイン</td><td>Wikidata 正規化付きの REBEL または LlamaPred</td></tr><tr><td>ドメイン固有 (バイオメディカル、法律)</td><td>SciREX風のドメインファインチューニング＋カスタムオントロジー</td></tr><tr><td>LLMプロンプトによる監査済み出力</td><td>AEVSパイプライン：アンカー → 抽出 → 検証 → 補完</td></tr><tr><td>高ボリュームのニュース情報抽出（IE）</td><td>パターンベース＋教師ありのハイブリッド</td></tr><tr><td>KGをゼロから構築する</td><td>Open IE + 手動の正規化パス</td></tr><tr><td>時間的KG</td><td>修飾子付きで抽出する（開始／終了時刻、時点）</td></tr></tbody></table></div><p>統合パターン：NER → coref → entity linking → relation extraction → ontology mapping → graph load。各段階は潜在的な品質ゲートです。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p><code>outputs/skill-re-designer.md</code> として保存する：</p><pre><span class="code-lang">markdown</span><button class="code-copy" data-code="---
+name: re-designer
+description: Design a relation extraction pipeline with provenance and canonicalization.
+version: 1.0.0
+phase: 5
+lesson: 26
+tags: [nlp, relation-extraction, knowledge-graph]
+---
+
+Given a corpus (domain, language, volume) and downstream use (KG-RAG, analytics, compliance), output:
+
+1. Extractor. Pattern-based / supervised / LLM / AEVS hybrid. Reason tied to precision vs recall target.
+2. Ontology. Closed property list (Wikidata / domain) or open IE with canonicalization pass.
+3. Provenance. Every triple carries source char-span + doc id. Non-negotiable for audit.
+4. Merge strategy. Canonical entity id + relation id + temporal qualifiers; dedup policy.
+5. Evaluation. Precision / recall on 200 hand-labelled triples + hallucination-rate on LLM-extracted sample.
+
+Refuse any LLM-based RE pipeline without span verification (source provenance). Refuse open-IE output flowing into a production graph without canonicalization. Flag pipelines with no temporal qualifier on time-bounded relations (employer, spouse, position).">Copy</button><code>---
+name: re-designer
+description: Design a relation extraction pipeline with provenance and canonicalization.
+version: <span class="syn-number">1.0</span>.<span class="syn-number">0</span>
+phase: <span class="syn-number">5</span>
+lesson: <span class="syn-number">26</span>
+tags: [nlp, relation-extraction, knowledge-graph]
+---
+
+Given a corpus (domain, language, volume) and downstream use (KG-RAG, analytics, compliance), output:
+
+<span class="syn-number">1</span>. Extractor. Pattern-based / supervised / LLM / AEVS hybrid. Reason tied to precision vs recall target.
+<span class="syn-number">2</span>. Ontology. Closed property list (Wikidata / domain) or open IE with canonicalization pass.
+<span class="syn-number">3</span>. Provenance. Every triple carries source char-span + doc id. Non-negotiable <span class="syn-keyword">for</span> audit.
+<span class="syn-number">4</span>. Merge strategy. Canonical entity id + relation id + temporal qualifiers; dedup policy.
+<span class="syn-number">5</span>. Evaluation. Precision / recall on <span class="syn-number">200</span> hand-labelled triples + hallucination-rate on LLM-extracted sample.
+
+Refuse any LLM-based RE pipeline without span verification (source provenance). Refuse open-IE output flowing into a production graph without canonicalization. Flag pipelines with no temporal qualifier on time-bounded relations (employer, spouse, position).</code></pre><h2 id="exercises" class="">演習</h2><ol><li><strong>簡単です。</strong> <code>code/main.py</code> のパターン抽出器を 5 つのニュース記事文に実行します。適合率を手作業で確認します。</li><li><strong>中程度。</strong> 同じ文に REBEL（または小型 LLM）を使う。トリプルを比較する。どちらの抽出器の適合率が高いか。再現率はどちらが高いか。</li><li><strong>難易度高。</strong> AEVS パイプラインを構築する: LLM で抽出し、スパンをソースに対して検証する。Wikipedia 風の文 50 件で、検証ステップの前後の幻覚率を測る。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>トリプル</td><td class="col-says">主体-関係-対象</td><td><code>(s, r, o)</code> タプルは KG の原子単位。</td></tr><tr><td>Open IE</td><td class="col-says">何でも抽出する</td><td>オープンボキャブラリの関係句；再現率が高く、適合率が低い。</td></tr><tr><td>閉じたオントロジー</td><td class="col-says">固定されたスキーマ</td><td>境界づけられた関係タイプの集合（Wikidata、UMLS、FIBO）。</td></tr><tr><td>正規化</td><td class="col-says">すべてを正規化する</td><td>表層の名前/関係を正規のIDにマッピングする。</td></tr><tr><td>AEVS</td><td class="col-says">グラウンデッド抽出（Grounded extraction）</td><td>アンカー抽出・検証・補足パイプライン（2026年）。</td></tr><tr><td>来歴</td><td class="col-says">ソース・オブ・トゥルースへのリンク</td><td>すべてのトリプルは、ソースへのドキュメント ID と文字スパンを運びます。</td></tr><tr><td>遠隔監督</td><td class="col-says">安価なラベル</td><td>Align text with an existing KG to create training data.</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://www.aclweb.org/anthology/P09-1113.pdf" target="_blank" rel="noopener">Mintz et al. (2009). ラベル付きデータなしの関係抽出のための遠隔監督</a> — 遠隔監督の論文。</li><li><a href="https://aclanthology.org/2021.findings-emnlp.204.pdf" target="_blank" rel="noopener">Huguet Cabot, Navigli (2021). REBEL: Relation Extraction By End-to-end Language generation</a> — seq2seqの関係抽出における定番手法。</li><li><a href="https://arxiv.org/abs/1909.03546" target="_blank" rel="noopener">Wadden et al. (2019). Entity, Relation, and Event Extraction with Contextualized Span Representations (DyGIE++)</a> — 統合的な情報抽出（IE）。</li><li><a href="https://www.mdpi.com/2073-431X/15/3/178" target="_blank" rel="noopener">AEVS — Anchor-Extraction-Verification-Supplement フレームワーク</a> — 2026年のハルシネーション緩和設計。</li><li><a href="https://www.wikidata.org/wiki/Wikidata:SPARQL_tutorial" target="_blank" rel="noopener">Wikidata SPARQL チュートリアル</a> — 正典的なグラフクエリ。</li></ul><section class="lesson-diagrams"><h2 class="lesson-diagrams-head"><span>図</span><span class="lesson-diagrams-count">1 figure</span></h2><div class="lesson-diagrams-body"><figure><img src="../../../assets/img/static/phases/05-nlp-foundations-to-advanced/26-relation-extraction-kg/assets/relation-extraction.svg" alt="relation-extraction diagram" loading="lazy"><figcaption>関係抽出</figcaption></figure></div></section>
+
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">知識グラフの原子単位とは何か。</div><button type="button" class="quiz-opt">トークン</button><button type="button" class="quiz-opt">POSタグ</button><button type="button" class="quiz-opt">(主体、関係、対象)の三つ組</button><button type="button" class="quiz-opt">文</button><div class="quiz-exp">KG（KGs）は(s, r, o)トリプル（triples）として情報を格納し、集約されたトリプル（aggregated triples）がグラフを形成する。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">2026年の関係抽出で AEVS は何の略か？</div><button type="button" class="quiz-opt">集約エンティティ値スキーマ</button><button type="button" class="quiz-opt">非同期エンティティ検証サービス</button><button type="button" class="quiz-opt">自動エンコーダベクトル検索</button><button type="button" class="quiz-opt">Anchor-Extraction-Verification-Supplement: アンカースパン、三重項の抽出、ソースに対する検証、カバレッジの補足</button><div class="quiz-exp">AEVSは、 grounded RE 向けの2026年の幻覚緩和フレームワークです。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">check</span><div class="quiz-question">なぜ各トリプルはソースの来歴（doc id + span）を伴わなければならないのですか？</div><button type="button" class="quiz-opt">来歴は SPARQL で必須です</button><button type="button" class="quiz-opt">抽出を高速化する</button><button type="button" class="quiz-opt">来歴はオントロジーを変えます</button><button type="button" class="quiz-opt">来歴により、三重項を監査し、span がソーステキストと一致しないハルシネーションを拒否できます</button><div class="quiz-exp">来歴は監査を可能にし、AEVSスタイルのハルシネーション検出の核です。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">check</span><div class="quiz-question">関係の正規化は何をしますか？</div><button type="button" class="quiz-opt">埋め込みを追加する</button><button type="button" class="quiz-opt">三つ組を削除する</button><button type="button" class="quiz-opt">Maps は動詞句（例：「was born in」「is a native of」）を固定のプロパティIDにマッピングすることで、グラフをクエリ可能にする</button><button type="button" class="quiz-opt">文書に翻訳する</button><div class="quiz-exp">正規化（canonicalization）は言い換えを正規のKGプロパティidにまとめます。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">check</span><div class="quiz-question">なぜ関係抽出は通常、まず照応解析を必要とするのか？</div><button type="button" class="quiz-opt">「he founded Apple」のような代名詞は、三重項抽出の前に固有名詞へ解決する必要があります</button><button type="button" class="quiz-opt">Corefはケースを正規化する</button><button type="button" class="quiz-opt">Corefは位置を提供する</button><button type="button" class="quiz-opt">Corefは埋め込みを追加する</button><div class="quiz-exp">共参照（coref）がなければ、関係抽出（RE）は関係を基盤となる固有名詞ではなく代名詞に結びつけてしまいます。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">開いた IE の再現率とグラフ照会可能性を交換する選択肢はどれですか？</div><button type="button" class="quiz-opt">トリプルのランダムなサンプリング</button><button type="button" class="quiz-opt">埋め込みのみのグラフ</button><button type="button" class="quiz-opt">オープンIEの関係を、統合前にクローズドなオントロジー（Wikidataのプロパティなど）へマッピングする</button><button type="button" class="quiz-opt">NER をスキップする</button><div class="quiz-exp">閉じたオントロジーはグラフをクエリ可能にする。正規化のステップは下流でその価値を回収する。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜ多くの本番用KG（ナレッジグラフ）は時間修飾子（start/end time）を使うのですか？</div><button type="button" class="quiz-opt">RDFにより必須</button><button type="button" class="quiz-opt">NILエンティティを削除するため</button><button type="button" class="quiz-opt">より高速なSPARQL（SPARQL）</button><button type="button" class="quiz-opt">多くの関係は時間的に限定される（雇用主、配偶者、役割など）。修飾語により「常に真」という、古くなる主張を防げる。</button><div class="quiz-exp">時間制約のある関係には修飾子（例：WikidataのP580/P582）が必要です。そうしないと、事実が静かに古くなります。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">REBELとは何か？</div><button type="button" class="quiz-opt">トークナイザ</button><button type="button" class="quiz-opt">照応モデル</button><button type="button" class="quiz-opt">既にWikidataのプロパティIDでトリプルを出力するseq2seq関係抽出器</button><button type="button" class="quiz-opt">ベクトルデータベース</button><div class="quiz-exp">REBEL（Babelscape）は、遠隔監視されたWikidataトリプルで訓練されたseq2seqのREモデルです。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/05-nlp-foundations-to-advanced/25-entity-linking/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">エンティティリンキングと曖昧性解消</div></a><a class="pg-next" href="../../../phases/05-nlp-foundations-to-advanced/27-llm-evaluation-frameworks/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">LLM評価 — RAGAS、DeepEval、G-Eval</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

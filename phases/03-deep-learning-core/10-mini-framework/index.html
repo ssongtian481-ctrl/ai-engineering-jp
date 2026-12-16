@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ミニフレームワークを自作する｜フェーズ03 ディープラーニングのコア｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/10-mini-framework/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="ミニフレームワークを自作する｜フェーズ03 ディープラーニングのコア｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/10-mini-framework/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ミニフレームワークを自作する｜フェーズ03 ディープラーニングのコア｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ03 ディープラーニングのコア", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/"}, {"@type": "ListItem", "position": 3, "name": "ミニフレームワークを自作する", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/10-mini-framework/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "ミニフレームワークを自作する", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/10-mini-framework/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item active" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><div class="nav-lessons"><a href="../../../phases/03-deep-learning-core/01-the-perceptron/index.html">01 パーセプトロン</a><a href="../../../phases/03-deep-learning-core/02-multi-layer-networks/index.html">02 マルチレイヤーネットワークとフォワードパス</a><a href="../../../phases/03-deep-learning-core/03-backpropagation/index.html">03 Backpropagation From Scratch</a><a href="../../../phases/03-deep-learning-core/04-activation-functions/index.html">04 活性化関数</a><a href="../../../phases/03-deep-learning-core/05-loss-functions/index.html">05 損失関数（Loss Functions）</a><a href="../../../phases/03-deep-learning-core/06-optimizers/index.html">06 オプティマイザ</a><a href="../../../phases/03-deep-learning-core/07-regularization/index.html">07 正則化</a><a href="../../../phases/03-deep-learning-core/08-weight-initialization/index.html">08 Weight Initialization and Training Stability</a><a href="../../../phases/03-deep-learning-core/09-learning-rate-schedules/index.html">09 学習率スケジュールとウォームアップ</a><a class="active" href="../../../phases/03-deep-learning-core/10-mini-framework/index.html">10 ミニフレームワークを自作する</a><a href="../../../phases/03-deep-learning-core/11-intro-to-pytorch/index.html">11 PyTorch入門</a><a href="../../../phases/03-deep-learning-core/12-intro-to-jax/index.html">12 JAX入門</a><a href="../../../phases/03-deep-learning-core/13-debugging-neural-networks/index.html">13 ニューラルネットワークのデバッグ</a><a href="../../../phases/03-deep-learning-core/14-experiment-tracking-sweeps/index.html">14 実験トラッキングとハイパーパラメータスイープ</a></div><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/03-deep-learning-core/index.html">03 ディープラーニングのコア</a><span>/</span><span>ミニフレームワークを自作する</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">ミニフレームワークを自作する</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約 120 分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 03のすべて（レッスン01-09）</span></div>
+</header>
+<article class="content">
+<div class="motto">ニューロン、層、ネットワーク、誤差逆伝播、活性化関数、損失関数、最適化器、正則化、初期化、LRスケジュールを構築しました。すべて別々の部品として。今、それらをフレームワークに接続します。PyTorchではありません。TensorFlowでもありません。自分自身のものです。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>Module、Linear、ReLU、Sigmoid、Dropout、BatchNorm、Sequential、損失関数、オプティマイザ、DataLoaderを備えた完全なディープラーニングフレームワーク（約500行）を作成します。</li><li>Module抽象化（forward、backward、parameters）と、train/evalモードの切り替えが必要な理由を説明してください</li><li>4層ネットワークを円分類で訓練する、動作する訓練ループにすべてのコンポーネントを配線します</li><li>フレームワークの各構成要素をPyTorchの対応物（nn.Module、nn.Sequential、optim.Adam、DataLoader）にマッピングする</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">10のレッスン分の構築ブロックが別々のファイルに散らばっています。ここに <code>Value</code> クラス、そこの学習ループ、別のファイルに重み初期化、別のところに学習率スケジュールです。ネットワークを学習するには、5つの異なるレッスンからコピー＆ペーストして、手で接続する必要があります。</p><p>それがフレームワークが解決することだ。PyTorch は <code>nn.Module</code>、<code>nn.Sequential</code>、<code>optim.Adam</code>、<code>DataLoader</code>、およびそれらを結びつける学習ループのパターンを提供する。TensorFlow は <code>keras.Layer</code>、<code>keras.Sequential</code>、<code>keras.optimizers.Adam</code> を提供する。これは魔法ではない。配管を毎回一から作り直さずに、ネットワークを定義し、訓練し、評価することを可能にする組織的なパターンだ。</p><p>約500行の Python で同じものを作ります。numpy も外部依存もなし。任意の全結合ネットワークを定義し、SGD または Adam で学習し、データをバッチ化し、ドロップアウトとバッチ正規化を適用し、任意の活性化関数を使い、学習率をスケジュールできるフレームワーク。</p><p>仕上げると、PyTorchで <code>model = nn.Sequential(...)</code> と書いたときに何が起きるかを正確に理解します。<code>model.train()</code> と <code>model.eval()</code> がなぜ存在するかも理解します。<code>optimizer.zero_grad()</code> がなぜ別個の呼び出しなのかも理解します。すべてを理解します。なぜなら、すべてを自分で構築したからです。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-module-abstraction">モジュール抽象化</h3><p>PyTorchのすべての層は<code>nn.Module</code>から継承します。Moduleには3つの責任があります：</p><ol><li><strong>forward()</strong> -- 入力が与えられたときの出力を計算する</li><li><strong>parameters()</strong> -- 学習可能なすべての重みを返す</li><li><strong>backward()</strong> -- 勾配を計算する（PyTorch では autograd が処理し、本実装では明示的に処理）</li></ol><p>Linear層はModuleです。ReLU活性化はModuleです。ドロップアウト層はModuleです。バッチ正規化層はModuleです。どれも同じインターフェースを持ちます。</p><h3 id="sequential-container">逐次コンテナ</h3><p><code>nn.Sequential</code> は Module を連鎖します。順伝播: データを Module 1、次に Module 2、次に Module 3 へ通します。逆伝播: チェーンを逆に戻します。コンテナ自体は Module です。forward()、parameters()、backward() を持ちます。これはコンポジットパターンです。Module のシーケンス自体が Module です。</p><h3 id="training-vs-evaluation-mode">学習モードと評価モード</h3><p>ドロップアウトは学習中にニューロンをランダムにゼロにするが、評価時はすべてをそのまま通す。バッチ正規化は学習中にバッチ統計を使い、評価時には実行平均を使う。この挙動は <code>train()</code> と <code>eval()</code> メソッドで切り替わる。すべての Module は <code>training</code> フラグを持つ。</p><h3 id="optimizer">オプティマイザ</h3><p>オプティマイザーは勾配を使用してパラメータを更新します。SGD: <code>param -= lr * grad</code>。Adam: モーメンタムと分散の推定値を維持してから更新します。オプティマイザーはネットワークアーキテクチャを知りません。パラメータと勾配のフラットなリストのみを見ます。</p><h3 id="dataloader">DataLoader</h3><p>バッチングには2つの理由があります。第一に、大きな問題ではデータセット全体をメモリに収めることができません。第二に、ミニバッチ勾配降下法は局所的最小値から抜け出すのに役立つノイズを提供します。DataLoaderはデータをバッチに分割し、必要に応じてエポック間でシャッフルします。</p><h3 id="framework-architecture">フレームワークのアーキテクチャ</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph TD
+    subgraph "Modules"
+        Linear["Linear&lt;br/&gt;W*x + b"]
+        ReLU["ReLU&lt;br/&gt;max(0, x)"]
+        Sigmoid["Sigmoid&lt;br/&gt;1/(1+e^-x)"]
+        Dropout["Dropout&lt;br/&gt;random zero mask"]
+        BatchNorm["BatchNorm&lt;br/&gt;normalize activations"]
+    end
+
+    subgraph "Containers"
+        Sequential["Sequential&lt;br/&gt;chains modules"]
+    end
+
+    subgraph "Loss Functions"
+        MSE["MSELoss&lt;br/&gt;(pred - target)^2"]
+        BCE["BCELoss&lt;br/&gt;binary cross-entropy"]
+    end
+
+    subgraph "Optimizers"
+        SGD["SGD&lt;br/&gt;param -= lr * grad"]
+        Adam["Adam&lt;br/&gt;adaptive moments"]
+    end
+
+    subgraph "Data"
+        DataLoader["DataLoader&lt;br/&gt;batching + shuffle"]
+    end
+
+    Sequential --&gt; |"contains"| Linear
+    Sequential --&gt; |"contains"| ReLU
+    Sequential --&gt; |"forward/backward"| MSE
+    SGD --&gt; |"updates"| Sequential
+    DataLoader --&gt; |"feeds"| Sequential</div></div></div></details><h3 id="training-loop">学習ループ</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">sequenceDiagram
+    participant DL as DataLoader
+    participant M as Model
+    participant L as Loss
+    participant O as Optimizer
+
+    loop Each Epoch
+        DL-&gt;&gt;M: batch of inputs
+        M-&gt;&gt;M: forward pass (layer by layer)
+        M-&gt;&gt;L: predictions
+        L-&gt;&gt;L: compute loss
+        L-&gt;&gt;M: backward pass (gradients)
+        M-&gt;&gt;O: parameters + gradients
+        O-&gt;&gt;M: updated parameters
+        O-&gt;&gt;O: zero gradients
+    end</div></div></div></details><h3 id="module-hierarchy">モジュール階層</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">classDiagram
+    class Module {
+        +forward(x)
+        +backward(grad)
+        +parameters()
+        +train()
+        +eval()
+    }
+
+    class Linear {
+        -weights
+        -biases
+        +forward(x)
+        +backward(grad)
+    }
+
+    class ReLU {
+        +forward(x)
+        +backward(grad)
+    }
+
+    class Sequential {
+        -modules[]
+        +forward(x)
+        +backward(grad)
+        +parameters()
+    }
+
+    Module &lt;|-- Linear
+    Module &lt;|-- ReLU
+    Module &lt;|-- Sequential
+    Sequential *-- Module</div></div></div></details><div class="lesson-figure" data-figure="gradient-clipping"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">gradient-clipping</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-module-base-class">ステップ 1: モジュール基底クラス（Module Base Class）</h3><p>すべてのレイヤーが実装する抽象インターフェース。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class Module:
+    def __init__(self):
+        self.training = True
+
+    def forward(self, x):
+        raise NotImplementedError
+
+    def backward(self, grad):
+        raise NotImplementedError
+
+    def parameters(self):
+        return []
+
+    def train(self):
+        self.training = True
+
+    def eval(self):
+        self.training = False">Copy</button><code><span class="syn-keyword">class</span> Module:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">self</span>.training = <span class="syn-keyword">True</span>
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        <span class="syn-keyword">raise</span> NotImplementedError
+
+    <span class="syn-keyword">def</span> backward(<span class="syn-keyword">self</span>, grad):
+        <span class="syn-keyword">raise</span> NotImplementedError
+
+    <span class="syn-keyword">def</span> parameters(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">return</span> []
+
+    <span class="syn-keyword">def</span> train(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">self</span>.training = <span class="syn-keyword">True</span>
+
+    <span class="syn-keyword">def</span> eval(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">self</span>.training = <span class="syn-keyword">False</span></code></pre><h3 id="step-2-linear-layer">ステップ2: 線形レイヤー</h3><p>基本的な構成ブロック。重みとバイアスを保存し、Wx + b の順伝播を計算し、重みと入力の勾配を逆伝播する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import math
+import random
+
+
+class Linear(Module):
+    def __init__(self, fan_in, fan_out):
+        super().__init__()
+        std = math.sqrt(2.0 / fan_in)
+        self.weights = [[random.gauss(0, std) for _ in range(fan_in)] for _ in range(fan_out)]
+        self.biases = [0.0] * fan_out
+        self.weight_grads = [[0.0] * fan_in for _ in range(fan_out)]
+        self.bias_grads = [0.0] * fan_out
+        self.fan_in = fan_in
+        self.fan_out = fan_out
+        self.input = None
+
+    def forward(self, x):
+        self.input = x
+        output = []
+        for i in range(self.fan_out):
+            val = self.biases[i]
+            for j in range(self.fan_in):
+                val += self.weights[i][j] * x[j]
+            output.append(val)
+        return output
+
+    def backward(self, grad):
+        input_grad = [0.0] * self.fan_in
+        for i in range(self.fan_out):
+            self.bias_grads[i] += grad[i]
+            for j in range(self.fan_in):
+                self.weight_grads[i][j] += grad[i] * self.input[j]
+                input_grad[j] += grad[i] * self.weights[i][j]
+        return input_grad
+
+    def parameters(self):
+        params = []
+        for i in range(self.fan_out):
+            for j in range(self.fan_in):
+                params.append((self.weights, i, j, self.weight_grads))
+            params.append((self.biases, i, None, self.bias_grads))
+        return params">Copy</button><code><span class="syn-keyword">import</span> math
+<span class="syn-keyword">import</span> random
+
+
+<span class="syn-keyword">class</span> Linear(Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, fan_in, fan_out):
+        super().__init__()
+        std = math.sqrt(<span class="syn-number">2.0</span> / fan_in)
+        <span class="syn-keyword">self</span>.weights = [[random.gauss(<span class="syn-number">0</span>, std) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(fan_in)] <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(fan_out)]
+        <span class="syn-keyword">self</span>.biases = [<span class="syn-number">0.0</span>] * fan_out
+        <span class="syn-keyword">self</span>.weight_grads = [[<span class="syn-number">0.0</span>] * fan_in <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(fan_out)]
+        <span class="syn-keyword">self</span>.bias_grads = [<span class="syn-number">0.0</span>] * fan_out
+        <span class="syn-keyword">self</span>.fan_in = fan_in
+        <span class="syn-keyword">self</span>.fan_out = fan_out
+        <span class="syn-keyword">self</span>.input = <span class="syn-keyword">None</span>
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        <span class="syn-keyword">self</span>.input = x
+        output = []
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.fan_out):
+            val = <span class="syn-keyword">self</span>.biases[i]
+            <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.fan_in):
+                val += <span class="syn-keyword">self</span>.weights[i][j] * x[j]
+            output.append(val)
+        <span class="syn-keyword">return</span> output
+
+    <span class="syn-keyword">def</span> backward(<span class="syn-keyword">self</span>, grad):
+        input_grad = [<span class="syn-number">0.0</span>] * <span class="syn-keyword">self</span>.fan_in
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.fan_out):
+            <span class="syn-keyword">self</span>.bias_grads[i] += grad[i]
+            <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.fan_in):
+                <span class="syn-keyword">self</span>.weight_grads[i][j] += grad[i] * <span class="syn-keyword">self</span>.input[j]
+                input_grad[j] += grad[i] * <span class="syn-keyword">self</span>.weights[i][j]
+        <span class="syn-keyword">return</span> input_grad
+
+    <span class="syn-keyword">def</span> parameters(<span class="syn-keyword">self</span>):
+        params = []
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.fan_out):
+            <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.fan_in):
+                params.append((<span class="syn-keyword">self</span>.weights, i, j, <span class="syn-keyword">self</span>.weight_grads))
+            params.append((<span class="syn-keyword">self</span>.biases, i, <span class="syn-keyword">None</span>, <span class="syn-keyword">self</span>.bias_grads))
+        <span class="syn-keyword">return</span> params</code></pre><h3 id="step-3-activation-modules">ステップ3：活性化モジュール</h3><p>ReLU、Sigmoid、Tanh をモジュールとして。それぞれは逆伝播に必要なものをキャッシュする。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class ReLU(Module):
+    def __init__(self):
+        super().__init__()
+        self.mask = None
+
+    def forward(self, x):
+        self.mask = [1.0 if v &gt; 0 else 0.0 for v in x]
+        return [max(0.0, v) for v in x]
+
+    def backward(self, grad):
+        return [g * m for g, m in zip(grad, self.mask)]
+
+
+class Sigmoid(Module):
+    def __init__(self):
+        super().__init__()
+        self.output = None
+
+    def forward(self, x):
+        self.output = []
+        for v in x:
+            v = max(-500, min(500, v))
+            self.output.append(1.0 / (1.0 + math.exp(-v)))
+        return self.output
+
+    def backward(self, grad):
+        return [g * o * (1 - o) for g, o in zip(grad, self.output)]
+
+
+class Tanh(Module):
+    def __init__(self):
+        super().__init__()
+        self.output = None
+
+    def forward(self, x):
+        self.output = [math.tanh(v) for v in x]
+        return self.output
+
+    def backward(self, grad):
+        return [g * (1 - o * o) for g, o in zip(grad, self.output)]">Copy</button><code><span class="syn-keyword">class</span> ReLU(Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>):
+        super().__init__()
+        <span class="syn-keyword">self</span>.mask = <span class="syn-keyword">None</span>
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        <span class="syn-keyword">self</span>.mask = [<span class="syn-number">1.0</span> <span class="syn-keyword">if</span> v &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span> <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> x]
+        <span class="syn-keyword">return</span> [max(<span class="syn-number">0.0</span>, v) <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> x]
+
+    <span class="syn-keyword">def</span> backward(<span class="syn-keyword">self</span>, grad):
+        <span class="syn-keyword">return</span> [g * m <span class="syn-keyword">for</span> g, m <span class="syn-keyword">in</span> zip(grad, <span class="syn-keyword">self</span>.mask)]
+
+
+<span class="syn-keyword">class</span> Sigmoid(Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>):
+        super().__init__()
+        <span class="syn-keyword">self</span>.output = <span class="syn-keyword">None</span>
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        <span class="syn-keyword">self</span>.output = []
+        <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> x:
+            v = max(-<span class="syn-number">500</span>, min(<span class="syn-number">500</span>, v))
+            <span class="syn-keyword">self</span>.output.append(<span class="syn-number">1.0</span> / (<span class="syn-number">1.0</span> + math.exp(-v)))
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.output
+
+    <span class="syn-keyword">def</span> backward(<span class="syn-keyword">self</span>, grad):
+        <span class="syn-keyword">return</span> [g * o * (<span class="syn-number">1</span> - o) <span class="syn-keyword">for</span> g, o <span class="syn-keyword">in</span> zip(grad, <span class="syn-keyword">self</span>.output)]
+
+
+<span class="syn-keyword">class</span> Tanh(Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>):
+        super().__init__()
+        <span class="syn-keyword">self</span>.output = <span class="syn-keyword">None</span>
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        <span class="syn-keyword">self</span>.output = [math.tanh(v) <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> x]
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.output
+
+    <span class="syn-keyword">def</span> backward(<span class="syn-keyword">self</span>, grad):
+        <span class="syn-keyword">return</span> [g * (<span class="syn-number">1</span> - o * o) <span class="syn-keyword">for</span> g, o <span class="syn-keyword">in</span> zip(grad, <span class="syn-keyword">self</span>.output)]</code></pre><h3 id="step-4-dropout-module">ステップ 4: Dropout モジュール</h3><p>訓練中に要素をランダムにゼロにします。残りの要素を 1/(1-p) でスケールして期待値が変わらないようにします。評価時には何もを行いません。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class Dropout(Module):
+    def __init__(self, p=0.5):
+        super().__init__()
+        self.p = p
+        self.mask = None
+
+    def forward(self, x):
+        if not self.training:
+            return x
+        self.mask = [0.0 if random.random() &lt; self.p else 1.0 / (1 - self.p) for _ in x]
+        return [v * m for v, m in zip(x, self.mask)]
+
+    def backward(self, grad):
+        if self.mask is None:
+            return grad
+        return [g * m for g, m in zip(grad, self.mask)]">Copy</button><code><span class="syn-keyword">class</span> Dropout(Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, p=<span class="syn-number">0.5</span>):
+        super().__init__()
+        <span class="syn-keyword">self</span>.p = p
+        <span class="syn-keyword">self</span>.mask = <span class="syn-keyword">None</span>
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> <span class="syn-keyword">self</span>.training:
+            <span class="syn-keyword">return</span> x
+        <span class="syn-keyword">self</span>.mask = [<span class="syn-number">0.0</span> <span class="syn-keyword">if</span> random.random() &lt; <span class="syn-keyword">self</span>.p <span class="syn-keyword">else</span> <span class="syn-number">1.0</span> / (<span class="syn-number">1</span> - <span class="syn-keyword">self</span>.p) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> x]
+        <span class="syn-keyword">return</span> [v * m <span class="syn-keyword">for</span> v, m <span class="syn-keyword">in</span> zip(x, <span class="syn-keyword">self</span>.mask)]
+
+    <span class="syn-keyword">def</span> backward(<span class="syn-keyword">self</span>, grad):
+        <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.mask <span class="syn-keyword">is</span> <span class="syn-keyword">None</span>:
+            <span class="syn-keyword">return</span> grad
+        <span class="syn-keyword">return</span> [g * m <span class="syn-keyword">for</span> g, m <span class="syn-keyword">in</span> zip(grad, <span class="syn-keyword">self</span>.mask)]</code></pre><h3 id="step-5-batchnorm-module">ステップ5：BatchNormモジュール</h3><p>活性化をバッチ全体で特徴量ごとにゼロ平均・単位分散に正規化する。評価モード用に実行統計を維持する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class BatchNorm(Module):
+    def __init__(self, size, momentum=0.1, eps=1e-5):
+        super().__init__()
+        self.size = size
+        self.gamma = [1.0] * size
+        self.beta = [0.0] * size
+        self.gamma_grads = [0.0] * size
+        self.beta_grads = [0.0] * size
+        self.running_mean = [0.0] * size
+        self.running_var = [1.0] * size
+        self.momentum = momentum
+        self.eps = eps
+        self.x_norm = None
+        self.std_inv = None
+        self.batch_input = None
+
+    def forward_batch(self, batch):
+        batch_size = len(batch)
+        output_batch = []
+
+        if self.training:
+            mean = [0.0] * self.size
+            for sample in batch:
+                for j in range(self.size):
+                    mean[j] += sample[j]
+            mean = [m / batch_size for m in mean]
+
+            var = [0.0] * self.size
+            for sample in batch:
+                for j in range(self.size):
+                    var[j] += (sample[j] - mean[j]) ** 2
+            var = [v / batch_size for v in var]
+
+            self.std_inv = [1.0 / math.sqrt(v + self.eps) for v in var]
+
+            self.x_norm = []
+            self.batch_input = batch
+            for sample in batch:
+                normed = [(sample[j] - mean[j]) * self.std_inv[j] for j in range(self.size)]
+                self.x_norm.append(normed)
+                output = [self.gamma[j] * normed[j] + self.beta[j] for j in range(self.size)]
+                output_batch.append(output)
+
+            for j in range(self.size):
+                self.running_mean[j] = (1 - self.momentum) * self.running_mean[j] + self.momentum * mean[j]
+                self.running_var[j] = (1 - self.momentum) * self.running_var[j] + self.momentum * var[j]
+        else:
+            std_inv = [1.0 / math.sqrt(v + self.eps) for v in self.running_var]
+            for sample in batch:
+                normed = [(sample[j] - self.running_mean[j]) * std_inv[j] for j in range(self.size)]
+                output = [self.gamma[j] * normed[j] + self.beta[j] for j in range(self.size)]
+                output_batch.append(output)
+
+        return output_batch
+
+    def forward(self, x):
+        result = self.forward_batch([x])
+        return result[0]
+
+    def backward(self, grad):
+        if self.x_norm is None:
+            return grad
+        for j in range(self.size):
+            self.gamma_grads[j] += self.x_norm[0][j] * grad[j]
+            self.beta_grads[j] += grad[j]
+        return [grad[j] * self.gamma[j] * self.std_inv[j] for j in range(self.size)]
+
+    def parameters(self):
+        params = []
+        for j in range(self.size):
+            params.append((self.gamma, j, None, self.gamma_grads))
+            params.append((self.beta, j, None, self.beta_grads))
+        return params">Copy</button><code><span class="syn-keyword">class</span> BatchNorm(Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, size, momentum=<span class="syn-number">0.1</span>, eps=1e-<span class="syn-number">5</span>):
+        super().__init__()
+        <span class="syn-keyword">self</span>.size = size
+        <span class="syn-keyword">self</span>.gamma = [<span class="syn-number">1.0</span>] * size
+        <span class="syn-keyword">self</span>.beta = [<span class="syn-number">0.0</span>] * size
+        <span class="syn-keyword">self</span>.gamma_grads = [<span class="syn-number">0.0</span>] * size
+        <span class="syn-keyword">self</span>.beta_grads = [<span class="syn-number">0.0</span>] * size
+        <span class="syn-keyword">self</span>.running_mean = [<span class="syn-number">0.0</span>] * size
+        <span class="syn-keyword">self</span>.running_var = [<span class="syn-number">1.0</span>] * size
+        <span class="syn-keyword">self</span>.momentum = momentum
+        <span class="syn-keyword">self</span>.eps = eps
+        <span class="syn-keyword">self</span>.x_norm = <span class="syn-keyword">None</span>
+        <span class="syn-keyword">self</span>.std_inv = <span class="syn-keyword">None</span>
+        <span class="syn-keyword">self</span>.batch_input = <span class="syn-keyword">None</span>
+
+    <span class="syn-keyword">def</span> forward_batch(<span class="syn-keyword">self</span>, batch):
+        batch_size = len(batch)
+        output_batch = []
+
+        <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.training:
+            mean = [<span class="syn-number">0.0</span>] * <span class="syn-keyword">self</span>.size
+            <span class="syn-keyword">for</span> sample <span class="syn-keyword">in</span> batch:
+                <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.size):
+                    mean[j] += sample[j]
+            mean = [m / batch_size <span class="syn-keyword">for</span> m <span class="syn-keyword">in</span> mean]
+
+            var = [<span class="syn-number">0.0</span>] * <span class="syn-keyword">self</span>.size
+            <span class="syn-keyword">for</span> sample <span class="syn-keyword">in</span> batch:
+                <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.size):
+                    var[j] += (sample[j] - mean[j]) ** <span class="syn-number">2</span>
+            var = [v / batch_size <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> var]
+
+            <span class="syn-keyword">self</span>.std_inv = [<span class="syn-number">1.0</span> / math.sqrt(v + <span class="syn-keyword">self</span>.eps) <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> var]
+
+            <span class="syn-keyword">self</span>.x_norm = []
+            <span class="syn-keyword">self</span>.batch_input = batch
+            <span class="syn-keyword">for</span> sample <span class="syn-keyword">in</span> batch:
+                normed = [(sample[j] - mean[j]) * <span class="syn-keyword">self</span>.std_inv[j] <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.size)]
+                <span class="syn-keyword">self</span>.x_norm.append(normed)
+                output = [<span class="syn-keyword">self</span>.gamma[j] * normed[j] + <span class="syn-keyword">self</span>.beta[j] <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.size)]
+                output_batch.append(output)
+
+            <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.size):
+                <span class="syn-keyword">self</span>.running_mean[j] = (<span class="syn-number">1</span> - <span class="syn-keyword">self</span>.momentum) * <span class="syn-keyword">self</span>.running_mean[j] + <span class="syn-keyword">self</span>.momentum * mean[j]
+                <span class="syn-keyword">self</span>.running_var[j] = (<span class="syn-number">1</span> - <span class="syn-keyword">self</span>.momentum) * <span class="syn-keyword">self</span>.running_var[j] + <span class="syn-keyword">self</span>.momentum * var[j]
+        <span class="syn-keyword">else</span>:
+            std_inv = [<span class="syn-number">1.0</span> / math.sqrt(v + <span class="syn-keyword">self</span>.eps) <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.running_var]
+            <span class="syn-keyword">for</span> sample <span class="syn-keyword">in</span> batch:
+                normed = [(sample[j] - <span class="syn-keyword">self</span>.running_mean[j]) * std_inv[j] <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.size)]
+                output = [<span class="syn-keyword">self</span>.gamma[j] * normed[j] + <span class="syn-keyword">self</span>.beta[j] <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.size)]
+                output_batch.append(output)
+
+        <span class="syn-keyword">return</span> output_batch
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        result = <span class="syn-keyword">self</span>.forward_batch([x])
+        <span class="syn-keyword">return</span> result[<span class="syn-number">0</span>]
+
+    <span class="syn-keyword">def</span> backward(<span class="syn-keyword">self</span>, grad):
+        <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.x_norm <span class="syn-keyword">is</span> <span class="syn-keyword">None</span>:
+            <span class="syn-keyword">return</span> grad
+        <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.size):
+            <span class="syn-keyword">self</span>.gamma_grads[j] += <span class="syn-keyword">self</span>.x_norm[<span class="syn-number">0</span>][j] * grad[j]
+            <span class="syn-keyword">self</span>.beta_grads[j] += grad[j]
+        <span class="syn-keyword">return</span> [grad[j] * <span class="syn-keyword">self</span>.gamma[j] * <span class="syn-keyword">self</span>.std_inv[j] <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.size)]
+
+    <span class="syn-keyword">def</span> parameters(<span class="syn-keyword">self</span>):
+        params = []
+        <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.size):
+            params.append((<span class="syn-keyword">self</span>.gamma, j, <span class="syn-keyword">None</span>, <span class="syn-keyword">self</span>.gamma_grads))
+            params.append((<span class="syn-keyword">self</span>.beta, j, <span class="syn-keyword">None</span>, <span class="syn-keyword">self</span>.beta_grads))
+        <span class="syn-keyword">return</span> params</code></pre><h3 id="step-6-sequential-container">ステップ6：シーケンシャルコンテナ</h3><p>チェーンはモジュールを連結する。順方向は左から右へ、逆方向は右から左へ進む。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class Sequential(Module):
+    def __init__(self, *modules):
+        super().__init__()
+        self.modules = list(modules)
+
+    def forward(self, x):
+        for module in self.modules:
+            x = module.forward(x)
+        return x
+
+    def backward(self, grad):
+        for module in reversed(self.modules):
+            grad = module.backward(grad)
+        return grad
+
+    def parameters(self):
+        params = []
+        for module in self.modules:
+            params.extend(module.parameters())
+        return params
+
+    def train(self):
+        self.training = True
+        for module in self.modules:
+            module.train()
+
+    def eval(self):
+        self.training = False
+        for module in self.modules:
+            module.eval()">Copy</button><code><span class="syn-keyword">class</span> Sequential(Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, *modules):
+        super().__init__()
+        <span class="syn-keyword">self</span>.modules = list(modules)
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        <span class="syn-keyword">for</span> module <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.modules:
+            x = module.forward(x)
+        <span class="syn-keyword">return</span> x
+
+    <span class="syn-keyword">def</span> backward(<span class="syn-keyword">self</span>, grad):
+        <span class="syn-keyword">for</span> module <span class="syn-keyword">in</span> reversed(<span class="syn-keyword">self</span>.modules):
+            grad = module.backward(grad)
+        <span class="syn-keyword">return</span> grad
+
+    <span class="syn-keyword">def</span> parameters(<span class="syn-keyword">self</span>):
+        params = []
+        <span class="syn-keyword">for</span> module <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.modules:
+            params.extend(module.parameters())
+        <span class="syn-keyword">return</span> params
+
+    <span class="syn-keyword">def</span> train(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">self</span>.training = <span class="syn-keyword">True</span>
+        <span class="syn-keyword">for</span> module <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.modules:
+            module.train()
+
+    <span class="syn-keyword">def</span> eval(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">self</span>.training = <span class="syn-keyword">False</span>
+        <span class="syn-keyword">for</span> module <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.modules:
+            module.eval()</code></pre><h3 id="step-7-loss-functions">ステップ7：損失関数</h3><p>MSEとバイナリクロスエントロピー。それぞれは損失値を返し、勾配を返すbackward()を提供する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class MSELoss:
+    def __call__(self, predicted, target):
+        self.predicted = predicted
+        self.target = target
+        n = len(predicted)
+        self.loss = sum((p - t) ** 2 for p, t in zip(predicted, target)) / n
+        return self.loss
+
+    def backward(self):
+        n = len(self.predicted)
+        return [2 * (p - t) / n for p, t in zip(self.predicted, self.target)]
+
+
+class BCELoss:
+    def __call__(self, predicted, target):
+        self.predicted = predicted
+        self.target = target
+        eps = 1e-7
+        n = len(predicted)
+        self.loss = 0
+        for p, t in zip(predicted, target):
+            p = max(eps, min(1 - eps, p))
+            self.loss += -(t * math.log(p) + (1 - t) * math.log(1 - p))
+        self.loss /= n
+        return self.loss
+
+    def backward(self):
+        eps = 1e-7
+        n = len(self.predicted)
+        grads = []
+        for p, t in zip(self.predicted, self.target):
+            p = max(eps, min(1 - eps, p))
+            grads.append((-t / p + (1 - t) / (1 - p)) / n)
+        return grads">Copy</button><code><span class="syn-keyword">class</span> MSELoss:
+    <span class="syn-keyword">def</span> __call__(<span class="syn-keyword">self</span>, predicted, target):
+        <span class="syn-keyword">self</span>.predicted = predicted
+        <span class="syn-keyword">self</span>.target = target
+        n = len(predicted)
+        <span class="syn-keyword">self</span>.loss = sum((p - t) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> p, t <span class="syn-keyword">in</span> zip(predicted, target)) / n
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.loss
+
+    <span class="syn-keyword">def</span> backward(<span class="syn-keyword">self</span>):
+        n = len(<span class="syn-keyword">self</span>.predicted)
+        <span class="syn-keyword">return</span> [<span class="syn-number">2</span> * (p - t) / n <span class="syn-keyword">for</span> p, t <span class="syn-keyword">in</span> zip(<span class="syn-keyword">self</span>.predicted, <span class="syn-keyword">self</span>.target)]
+
+
+<span class="syn-keyword">class</span> BCELoss:
+    <span class="syn-keyword">def</span> __call__(<span class="syn-keyword">self</span>, predicted, target):
+        <span class="syn-keyword">self</span>.predicted = predicted
+        <span class="syn-keyword">self</span>.target = target
+        eps = 1e-<span class="syn-number">7</span>
+        n = len(predicted)
+        <span class="syn-keyword">self</span>.loss = <span class="syn-number">0</span>
+        <span class="syn-keyword">for</span> p, t <span class="syn-keyword">in</span> zip(predicted, target):
+            p = max(eps, min(<span class="syn-number">1</span> - eps, p))
+            <span class="syn-keyword">self</span>.loss += -(t * math.log(p) + (<span class="syn-number">1</span> - t) * math.log(<span class="syn-number">1</span> - p))
+        <span class="syn-keyword">self</span>.loss /= n
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.loss
+
+    <span class="syn-keyword">def</span> backward(<span class="syn-keyword">self</span>):
+        eps = 1e-<span class="syn-number">7</span>
+        n = len(<span class="syn-keyword">self</span>.predicted)
+        grads = []
+        <span class="syn-keyword">for</span> p, t <span class="syn-keyword">in</span> zip(<span class="syn-keyword">self</span>.predicted, <span class="syn-keyword">self</span>.target):
+            p = max(eps, min(<span class="syn-number">1</span> - eps, p))
+            grads.append((-t / p + (<span class="syn-number">1</span> - t) / (<span class="syn-number">1</span> - p)) / n)
+        <span class="syn-keyword">return</span> grads</code></pre><h3 id="step-8-sgd-and-adam-optimizers">ステップ8：SGD と Adam 最適化手法</h3><p>どちらもパラメータリストを取り、勾配を使って重みを更新します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class SGD:
+    def __init__(self, parameters, lr=0.01):
+        self.params = parameters
+        self.lr = lr
+
+    def step(self):
+        for container, i, j, grad_container in self.params:
+            if j is not None:
+                container[i][j] -= self.lr * grad_container[i][j]
+            else:
+                container[i] -= self.lr * grad_container[i]
+
+    def zero_grad(self):
+        for container, i, j, grad_container in self.params:
+            if j is not None:
+                grad_container[i][j] = 0.0
+            else:
+                grad_container[i] = 0.0
+
+
+class Adam:
+    def __init__(self, parameters, lr=0.001, beta1=0.9, beta2=0.999, eps=1e-8):
+        self.params = parameters
+        self.lr = lr
+        self.beta1 = beta1
+        self.beta2 = beta2
+        self.eps = eps
+        self.t = 0
+        self.m = [0.0] * len(parameters)
+        self.v = [0.0] * len(parameters)
+
+    def step(self):
+        self.t += 1
+        for idx, (container, i, j, grad_container) in enumerate(self.params):
+            if j is not None:
+                g = grad_container[i][j]
+            else:
+                g = grad_container[i]
+
+            self.m[idx] = self.beta1 * self.m[idx] + (1 - self.beta1) * g
+            self.v[idx] = self.beta2 * self.v[idx] + (1 - self.beta2) * g * g
+
+            m_hat = self.m[idx] / (1 - self.beta1 ** self.t)
+            v_hat = self.v[idx] / (1 - self.beta2 ** self.t)
+
+            update = self.lr * m_hat / (math.sqrt(v_hat) + self.eps)
+
+            if j is not None:
+                container[i][j] -= update
+            else:
+                container[i] -= update
+
+    def zero_grad(self):
+        for container, i, j, grad_container in self.params:
+            if j is not None:
+                grad_container[i][j] = 0.0
+            else:
+                grad_container[i] = 0.0">Copy</button><code><span class="syn-keyword">class</span> SGD:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, parameters, lr=<span class="syn-number">0.01</span>):
+        <span class="syn-keyword">self</span>.params = parameters
+        <span class="syn-keyword">self</span>.lr = lr
+
+    <span class="syn-keyword">def</span> step(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">for</span> container, i, j, grad_container <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.params:
+            <span class="syn-keyword">if</span> j <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span>:
+                container[i][j] -= <span class="syn-keyword">self</span>.lr * grad_container[i][j]
+            <span class="syn-keyword">else</span>:
+                container[i] -= <span class="syn-keyword">self</span>.lr * grad_container[i]
+
+    <span class="syn-keyword">def</span> zero_grad(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">for</span> container, i, j, grad_container <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.params:
+            <span class="syn-keyword">if</span> j <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span>:
+                grad_container[i][j] = <span class="syn-number">0.0</span>
+            <span class="syn-keyword">else</span>:
+                grad_container[i] = <span class="syn-number">0.0</span>
+
+
+<span class="syn-keyword">class</span> Adam:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, parameters, lr=<span class="syn-number">0.001</span>, beta1=<span class="syn-number">0.9</span>, beta2=<span class="syn-number">0.999</span>, eps=1e-<span class="syn-number">8</span>):
+        <span class="syn-keyword">self</span>.params = parameters
+        <span class="syn-keyword">self</span>.lr = lr
+        <span class="syn-keyword">self</span>.beta1 = beta1
+        <span class="syn-keyword">self</span>.beta2 = beta2
+        <span class="syn-keyword">self</span>.eps = eps
+        <span class="syn-keyword">self</span>.t = <span class="syn-number">0</span>
+        <span class="syn-keyword">self</span>.m = [<span class="syn-number">0.0</span>] * len(parameters)
+        <span class="syn-keyword">self</span>.v = [<span class="syn-number">0.0</span>] * len(parameters)
+
+    <span class="syn-keyword">def</span> step(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">self</span>.t += <span class="syn-number">1</span>
+        <span class="syn-keyword">for</span> idx, (container, i, j, grad_container) <span class="syn-keyword">in</span> enumerate(<span class="syn-keyword">self</span>.params):
+            <span class="syn-keyword">if</span> j <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span>:
+                g = grad_container[i][j]
+            <span class="syn-keyword">else</span>:
+                g = grad_container[i]
+
+            <span class="syn-keyword">self</span>.m[idx] = <span class="syn-keyword">self</span>.beta1 * <span class="syn-keyword">self</span>.m[idx] + (<span class="syn-number">1</span> - <span class="syn-keyword">self</span>.beta1) * g
+            <span class="syn-keyword">self</span>.v[idx] = <span class="syn-keyword">self</span>.beta2 * <span class="syn-keyword">self</span>.v[idx] + (<span class="syn-number">1</span> - <span class="syn-keyword">self</span>.beta2) * g * g
+
+            m_hat = <span class="syn-keyword">self</span>.m[idx] / (<span class="syn-number">1</span> - <span class="syn-keyword">self</span>.beta1 ** <span class="syn-keyword">self</span>.t)
+            v_hat = <span class="syn-keyword">self</span>.v[idx] / (<span class="syn-number">1</span> - <span class="syn-keyword">self</span>.beta2 ** <span class="syn-keyword">self</span>.t)
+
+            update = <span class="syn-keyword">self</span>.lr * m_hat / (math.sqrt(v_hat) + <span class="syn-keyword">self</span>.eps)
+
+            <span class="syn-keyword">if</span> j <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span>:
+                container[i][j] -= update
+            <span class="syn-keyword">else</span>:
+                container[i] -= update
+
+    <span class="syn-keyword">def</span> zero_grad(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">for</span> container, i, j, grad_container <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.params:
+            <span class="syn-keyword">if</span> j <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span>:
+                grad_container[i][j] = <span class="syn-number">0.0</span>
+            <span class="syn-keyword">else</span>:
+                grad_container[i] = <span class="syn-number">0.0</span></code></pre><h3 id="step-9-dataloader">ステップ9：DataLoader</h3><p>データをバッチに分割し、必要に応じて各エポックでシャッフルする。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class DataLoader:
+    def __init__(self, data, batch_size=32, shuffle=True):
+        self.data = data
+        self.batch_size = batch_size
+        self.shuffle = shuffle
+
+    def __iter__(self):
+        indices = list(range(len(self.data)))
+        if self.shuffle:
+            random.shuffle(indices)
+        for start in range(0, len(indices), self.batch_size):
+            batch_indices = indices[start:start + self.batch_size]
+            batch = [self.data[i] for i in batch_indices]
+            inputs = [item[0] for item in batch]
+            targets = [item[1] for item in batch]
+            yield inputs, targets
+
+    def __len__(self):
+        return (len(self.data) + self.batch_size - 1) // self.batch_size">Copy</button><code><span class="syn-keyword">class</span> DataLoader:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, data, batch_size=<span class="syn-number">32</span>, shuffle=<span class="syn-keyword">True</span>):
+        <span class="syn-keyword">self</span>.data = data
+        <span class="syn-keyword">self</span>.batch_size = batch_size
+        <span class="syn-keyword">self</span>.shuffle = shuffle
+
+    <span class="syn-keyword">def</span> __iter__(<span class="syn-keyword">self</span>):
+        indices = list(range(len(<span class="syn-keyword">self</span>.data)))
+        <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.shuffle:
+            random.shuffle(indices)
+        <span class="syn-keyword">for</span> start <span class="syn-keyword">in</span> range(<span class="syn-number">0</span>, len(indices), <span class="syn-keyword">self</span>.batch_size):
+            batch_indices = indices[start:start + <span class="syn-keyword">self</span>.batch_size]
+            batch = [<span class="syn-keyword">self</span>.data[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> batch_indices]
+            inputs = [item[<span class="syn-number">0</span>] <span class="syn-keyword">for</span> item <span class="syn-keyword">in</span> batch]
+            targets = [item[<span class="syn-number">1</span>] <span class="syn-keyword">for</span> item <span class="syn-keyword">in</span> batch]
+            <span class="syn-keyword">yield</span> inputs, targets
+
+    <span class="syn-keyword">def</span> __len__(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">return</span> (len(<span class="syn-keyword">self</span>.data) + <span class="syn-keyword">self</span>.batch_size - <span class="syn-number">1</span>) // <span class="syn-keyword">self</span>.batch_size</code></pre><h3 id="step-10-train-a-4-layer-network-on-circle-classification">ステップ 10: 円形分類に対する4層ネットワークの学習</h3><p>すべてを組み合わせて配線します。モデルを定義し、損失を選び、オプティマイザを選び、訓練ループを実行します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def make_circle_data(n=500, seed=42):
+    random.seed(seed)
+    data = []
+    for _ in range(n):
+        x = random.uniform(-2, 2)
+        y = random.uniform(-2, 2)
+        label = 1.0 if x * x + y * y &lt; 1.5 else 0.0
+        data.append(([x, y], [label]))
+    return data
+
+
+def train():
+    random.seed(42)
+
+    model = Sequential(
+        Linear(2, 16),
+        ReLU(),
+        Linear(16, 16),
+        ReLU(),
+        Linear(16, 8),
+        ReLU(),
+        Linear(8, 1),
+        Sigmoid(),
+    )
+
+    criterion = BCELoss()
+    optimizer = Adam(model.parameters(), lr=0.01)
+
+    data = make_circle_data(500)
+    split = int(len(data) * 0.8)
+    train_data = data[:split]
+    test_data = data[split:]
+
+    loader = DataLoader(train_data, batch_size=16, shuffle=True)
+
+    model.train()
+
+    for epoch in range(100):
+        total_loss = 0
+        total_correct = 0
+        total_samples = 0
+
+        for batch_inputs, batch_targets in loader:
+            batch_loss = 0
+            for x, t in zip(batch_inputs, batch_targets):
+                pred = model.forward(x)
+                loss = criterion(pred, t)
+                batch_loss += loss
+
+                optimizer.zero_grad()
+                grad = criterion.backward()
+                model.backward(grad)
+                optimizer.step()
+
+                predicted_class = 1.0 if pred[0] &gt;= 0.5 else 0.0
+                if predicted_class == t[0]:
+                    total_correct += 1
+                total_samples += 1
+
+            total_loss += batch_loss
+
+        avg_loss = total_loss / total_samples
+        accuracy = total_correct / total_samples * 100
+
+        if epoch % 10 == 0 or epoch == 99:
+            print(f"Epoch {epoch:3d} | Loss: {avg_loss:.6f} | Train Accuracy: {accuracy:.1f}%")
+
+    model.eval()
+    correct = 0
+    for x, t in test_data:
+        pred = model.forward(x)
+        predicted_class = 1.0 if pred[0] &gt;= 0.5 else 0.0
+        if predicted_class == t[0]:
+            correct += 1
+    test_accuracy = correct / len(test_data) * 100
+    print(f"\nTest Accuracy: {test_accuracy:.1f}% ({correct}/{len(test_data)})")
+
+    return model, test_accuracy'>Copy</button><code><span class="syn-keyword">def</span> make_circle_data(n=<span class="syn-number">500</span>, seed=<span class="syn-number">42</span>):
+    random.seed(seed)
+    data = []
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n):
+        x = random.uniform(-<span class="syn-number">2</span>, <span class="syn-number">2</span>)
+        y = random.uniform(-<span class="syn-number">2</span>, <span class="syn-number">2</span>)
+        label = <span class="syn-number">1.0</span> <span class="syn-keyword">if</span> x * x + y * y &lt; <span class="syn-number">1.5</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+        data.append(([x, y], [label]))
+    <span class="syn-keyword">return</span> data
+
+
+<span class="syn-keyword">def</span> train():
+    random.seed(<span class="syn-number">42</span>)
+
+    model = Sequential(
+        Linear(<span class="syn-number">2</span>, <span class="syn-number">16</span>),
+        ReLU(),
+        Linear(<span class="syn-number">16</span>, <span class="syn-number">16</span>),
+        ReLU(),
+        Linear(<span class="syn-number">16</span>, <span class="syn-number">8</span>),
+        ReLU(),
+        Linear(<span class="syn-number">8</span>, <span class="syn-number">1</span>),
+        Sigmoid(),
+    )
+
+    criterion = BCELoss()
+    optimizer = Adam(model.parameters(), lr=<span class="syn-number">0.01</span>)
+
+    data = make_circle_data(<span class="syn-number">500</span>)
+    split = int(len(data) * <span class="syn-number">0.8</span>)
+    train_data = data[:split]
+    test_data = data[split:]
+
+    loader = DataLoader(train_data, batch_size=<span class="syn-number">16</span>, shuffle=<span class="syn-keyword">True</span>)
+
+    model.train()
+
+    <span class="syn-keyword">for</span> epoch <span class="syn-keyword">in</span> range(<span class="syn-number">100</span>):
+        total_loss = <span class="syn-number">0</span>
+        total_correct = <span class="syn-number">0</span>
+        total_samples = <span class="syn-number">0</span>
+
+        <span class="syn-keyword">for</span> batch_inputs, batch_targets <span class="syn-keyword">in</span> loader:
+            batch_loss = <span class="syn-number">0</span>
+            <span class="syn-keyword">for</span> x, t <span class="syn-keyword">in</span> zip(batch_inputs, batch_targets):
+                pred = model.forward(x)
+                loss = criterion(pred, t)
+                batch_loss += loss
+
+                optimizer.zero_grad()
+                grad = criterion.backward()
+                model.backward(grad)
+                optimizer.step()
+
+                predicted_class = <span class="syn-number">1.0</span> <span class="syn-keyword">if</span> pred[<span class="syn-number">0</span>] &gt;= <span class="syn-number">0.5</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+                <span class="syn-keyword">if</span> predicted_class == t[<span class="syn-number">0</span>]:
+                    total_correct += <span class="syn-number">1</span>
+                total_samples += <span class="syn-number">1</span>
+
+            total_loss += batch_loss
+
+        avg_loss = total_loss / total_samples
+        accuracy = total_correct / total_samples * <span class="syn-number">100</span>
+
+        <span class="syn-keyword">if</span> epoch % <span class="syn-number">10</span> == <span class="syn-number">0</span> <span class="syn-keyword">or</span> epoch == <span class="syn-number">99</span>:
+            <span class="syn-keyword">print</span>(f<span class="syn-string">"Epoch {epoch:3d} | Loss: {avg_loss:.6f} | Train Accuracy: {accuracy:.1f}%"</span>)
+
+    model.eval()
+    correct = <span class="syn-number">0</span>
+    <span class="syn-keyword">for</span> x, t <span class="syn-keyword">in</span> test_data:
+        pred = model.forward(x)
+        predicted_class = <span class="syn-number">1.0</span> <span class="syn-keyword">if</span> pred[<span class="syn-number">0</span>] &gt;= <span class="syn-number">0.5</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+        <span class="syn-keyword">if</span> predicted_class == t[<span class="syn-number">0</span>]:
+            correct += <span class="syn-number">1</span>
+    test_accuracy = correct / len(test_data) * <span class="syn-number">100</span>
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\nTest Accuracy: {test_accuracy:.1f}% ({correct}/{len(test_data)})"</span>)
+
+    <span class="syn-keyword">return</span> model, test_accuracy</code></pre><h2 id="use-it" class=" section-use">It を使う</h2><p>ここに、さきほど構築したもののPyTorch equivalentがあります:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch
+import torch.nn as nn
+from torch.utils.data import DataLoader, TensorDataset
+
+model = nn.Sequential(
+    nn.Linear(2, 16),
+    nn.ReLU(),
+    nn.Linear(16, 16),
+    nn.ReLU(),
+    nn.Linear(16, 8),
+    nn.ReLU(),
+    nn.Linear(8, 1),
+    nn.Sigmoid(),
+)
+
+criterion = nn.BCELoss()
+optimizer = torch.optim.Adam(model.parameters(), lr=0.01)
+
+for epoch in range(100):
+    model.train()
+    for inputs, targets in dataloader:
+        optimizer.zero_grad()
+        predictions = model(inputs)
+        loss = criterion(predictions, targets)
+        loss.backward()
+        optimizer.step()
+
+    model.eval()
+    with torch.no_grad():
+        test_predictions = model(test_inputs)">Copy</button><code><span class="syn-keyword">import</span> torch
+<span class="syn-keyword">import</span> torch.nn <span class="syn-keyword">as</span> nn
+<span class="syn-keyword">from</span> torch.utils.data <span class="syn-keyword">import</span> DataLoader, TensorDataset
+
+model = nn.Sequential(
+    nn.Linear(<span class="syn-number">2</span>, <span class="syn-number">16</span>),
+    nn.ReLU(),
+    nn.Linear(<span class="syn-number">16</span>, <span class="syn-number">16</span>),
+    nn.ReLU(),
+    nn.Linear(<span class="syn-number">16</span>, <span class="syn-number">8</span>),
+    nn.ReLU(),
+    nn.Linear(<span class="syn-number">8</span>, <span class="syn-number">1</span>),
+    nn.Sigmoid(),
+)
+
+criterion = nn.BCELoss()
+optimizer = torch.optim.Adam(model.parameters(), lr=<span class="syn-number">0.01</span>)
+
+<span class="syn-keyword">for</span> epoch <span class="syn-keyword">in</span> range(<span class="syn-number">100</span>):
+    model.train()
+    <span class="syn-keyword">for</span> inputs, targets <span class="syn-keyword">in</span> dataloader:
+        optimizer.zero_grad()
+        predictions = model(inputs)
+        loss = criterion(predictions, targets)
+        loss.backward()
+        optimizer.step()
+
+    model.eval()
+    <span class="syn-keyword">with</span> torch.no_grad():
+        test_predictions = model(test_inputs)</code></pre><p>構造は同一です。<code>Sequential</code>、<code>Linear</code>、<code>ReLU</code>、<code>Sigmoid</code>、<code>BCELoss</code>、<code>Adam</code>、<code>zero_grad</code>、<code>backward</code>、<code>step</code>、<code>train</code>、<code>eval</code>。すべての概念が 1 対 1 で対応します。違いは、PyTorch が autograd を自動で処理し（各モジュールで backward() を実装する必要がない）、GPU 上で動作し、何年も最適化されていることです。ただし、骨組みは同じです。</p><p>次にPyTorchのコードを見ると、各行で何が起きているか正確にわかります。その理解がまさに要点です。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/prompt-framework-architect.md</code> -- フレームワーク抽象化を使ってニューラルネットワークアーキテクチャを設計するためのプロンプト</li></ul><h2 id="exercises" class="">演習</h2><ol><li>多クラス分類用の <code>SoftmaxCrossEntropyLoss</code> クラスを追加します。予測を softmax し、交差エントロピー損失を計算し、結合したバックワードパスを処理します。3 クラスのスパイラルデータセットでテストします。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li>オプティマイザにおける学習率スケジューリングを実装する：<code>set_lr()</code>メソッドを追加し、レッスン09のコサインスケジュールを組み込む。ウォームアップ＋コサインで円形分類器を訓練し、定数学習率と比較する。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li>Sequential に <code>save()</code> と <code>load()</code> メソッドを追加し、すべての重みを JSON ファイルにシリアライズして読み戻す。読み込んだモデルが元のモデルと同じ予測を生成することを検証する。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li>Adam最適化器でのweight decay（L2正則化）を実装する。<code>weight_decay</code>パラメータを追加し、各ステップで重みをゼロに近づける。decay=0とdecay=0.01の学習を比較する。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li>サンプルごとの学習ループを、適切なミニバッチの勾配蓄積に置き換える：バッチ内のすべてのサンプルにわたって勾配を蓄積し、その後バッチサイズで割って 1 回のオプティマイザステップを行う。これが収束速度を変えるかどうかを測定する。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>モジュール</td><td class="col-says">"レイヤー"</td><td>フレームワークのベース抽象化 — forward()、backward()、parameters() を持つものすべて</td></tr><tr><td>逐次</td><td class="col-says">「レイヤーを順に積む」</td><td>モジュールを連結し、順方向には順に、逆方向には逆に適用するコンテナ</td></tr><tr><td>フォワードパス</td><td class="col-says">「ネットワークを実行する」</td><td>入力を各モジュールに順番に通すことで出力を計算します</td></tr><tr><td>逆伝播</td><td class="col-says">「勾配を計算する」</td><td>各モジュールを通過する損失勾配を逆向きに伝播して、パラメータ勾配を計算する</td></tr><tr><td>パラメータ</td><td class="col-says">「学習可能な重み」</td><td>オプティマイザが更新できるネットワーク内のすべての値——重みとバイアス</td></tr><tr><td>オプティマイザ</td><td class="col-says">「重みを更新するもの」</td><td>勾配を使ってパラメータを更新するアルゴリズム。SGD、Adam、その他のルールを実装します。</td></tr><tr><td>DataLoader</td><td class="col-says">「データに供給するもの」</td><td>データセットをバッチに分割するイテレータ。エポック間で任意にシャッフルできる</td></tr><tr><td>学習モード</td><td class="col-says">「model.train()」</td><td>ドロップアウトやバッチ統計を用いたバッチ正規化など、確率的挙動を有効にするフラグ</td></tr><tr><td>評価モード</td><td class="col-says">「model.eval()」</td><td>ドロップアウトを無効化し、バッチ正規化に実行時統計を使うフラグ</td></tr><tr><td>Zero grad</td><td class="col-says">「勾配をクリアする」</td><td>次のバッチの勾配を計算する前に、すべてのパラメータの勾配をゼロにリセットする</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li>Paszke et al., "PyTorch: An Imperative Style, High-Performance Deep Learning Library" (2019) -- PyTorchの設計上の判断を記述した論文</li><li>Chollet、"Deep Learning with Python, Second Edition"（2021年）-- 第3章は、同じモジュール/レイヤー抽象化でKerasの内部構造を扱う</li><li>Johnson, "Tiny-DNN"（https://github.com/tiny-dnn/tiny-dnn）-- フレームワークの内部を理解するためのヘッダーオンリーC++ディープラーニングフレームワーク</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">ディープラーニングフレームワークにおける Module 抽象化は 3 つの責任を持つか？</div><button type="button" class="quiz-opt">データを読み込む、データを前処理する、データを拡張する</button><button type="button" class="quiz-opt">計算には forward()、勾配には backward()、学習可能な重みには parameters()</button><button type="button" class="quiz-opt">コンパイル、最適化、デプロイ</button><button type="button" class="quiz-opt">トークン化、埋め込み、デコード</button><div class="quiz-exp">すべてのModuleはforward()を実装して出力を計算し、backward()を実装して勾配を伝播し、parameters()を実装して学習可能な重みを公開する。この均一なインターフェースにより、あらゆるモジュールをあらゆる他のモジュールと合成できる。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜSequentialは逆伝播中にモジュールを逆順に処理するのですか？</div><button type="button" class="quiz-opt">逆順はメモリを少なく使う</button><button type="button" class="quiz-opt">勾配は損失からネットワークを通って逆方向に流れるため、最後の層が最初に勾配を計算する</button><button type="button" class="quiz-opt">勾配爆発を防ぎます</button><button type="button" class="quiz-opt">これは恣意的（arbitrary）です。どちらの方向でも問題ありません</button><div class="quiz-exp">逆伝播は損失から始まり、入力に向かって勾配を伝播します。最後の層が最初に損失勾配を受け取り、ローカル勾配を計算して、それを前の層に渡します。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜoptimizer.zero_grad()は自動ではなく別の呼び出しなのか？</div><button type="button" class="quiz-opt">単一のオプティマイザステップを前に、複数バッチにまたがって勾配蓄積を可能にする</button><button type="button" class="quiz-opt">それがデバッグを容易にします</button><button type="button" class="quiz-opt">メモリを節約する</button><button type="button" class="quiz-opt">これはPyTorchの設計上の誤り（design mistake）です</button><div class="quiz-exp">zero_gradとstepを分離すると勾配蓄積が可能になる。backward()を複数回（ミニバッチをまたいで）実行し、step()を呼ぶ前に勾配を合計できる。これによりより大きなバッチサイズを模擬できる。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">訓練ループにおける操作の正しい順序とは何か。</div><button type="button" class="quiz-opt">backward, forward, zero_grad, step</button><button type="button" class="quiz-opt">forward、loss、zero_grad、backward、step</button><button type="button" class="quiz-opt">forward、zero_grad、backward、loss、step</button><button type="button" class="quiz-opt">zero_grad、forward、loss、backward、step</button><div class="quiz-exp">標準的なパターン：zero_grad（古い勾配をクリア）、forward（予測を計算）、loss（スカラー損失を計算）、backward（勾配を計算）、step（パラメータを更新）。この順序を誤ると微妙なバグが発生します。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">フレームワークにおけるDataLoaderの役割は何ですか？</div><button type="button" class="quiz-opt">データをバッチに分割し、ミニバッチ勾配降下法のために必要に応じてエポック間でシャッフルする</button><button type="button" class="quiz-opt">損失関数を計算します</button><button type="button" class="quiz-opt">重みを初期化します</button><button type="button" class="quiz-opt">モデルを学習する</button><div class="quiz-exp">DataLoader は 2 つの実用的な懸念を扱う：バッチ処理（すべてのデータをメモリに収めることはできない）とシャッフル（ランダムな順序はモデルがデータの順序を暗記するのを防ぐ）。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/03-deep-learning-core/09-learning-rate-schedules/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">学習率スケジュールとウォームアップ</div></a><a class="pg-next" href="../../../phases/03-deep-learning-core/11-intro-to-pytorch/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">PyTorch入門</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

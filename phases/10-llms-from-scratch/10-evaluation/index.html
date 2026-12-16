@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>評価：ベンチマーク、Eval、LM ハーネス｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/10-evaluation/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="評価：ベンチマーク、Eval、LM ハーネス｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/10-evaluation/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="評価：ベンチマーク、Eval、LM ハーネス｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ10 ゼロから作るLLM", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/"}, {"@type": "ListItem", "position": 3, "name": "評価：ベンチマーク、Eval、LM ハーネス", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/10-evaluation/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "評価：ベンチマーク、Eval、LM ハーネス", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/10-evaluation/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item active" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><div class="nav-lessons"><a href="../../../phases/10-llms-from-scratch/01-tokenizers/index.html">01 トークナイザー: BPE、WordPiece、SentencePiece</a><a href="../../../phases/10-llms-from-scratch/02-building-a-tokenizer/index.html">02 トークナイザーをゼロから構築する</a><a href="../../../phases/10-llms-from-scratch/03-data-pipelines/index.html">03 事前学習のためのデータパイプライン</a><a href="../../../phases/10-llms-from-scratch/04-pre-training-mini-gpt/index.html">04 Mini GPTのPre-Training（124Mパラメータ）</a><a href="../../../phases/10-llms-from-scratch/05-scaling-distributed/index.html">05 スケール：分散学習、FSDP、DeepSpeed</a><a href="../../../phases/10-llms-from-scratch/06-instruction-tuning-sft/index.html">06 指示チューニング（SFT）</a><a href="../../../phases/10-llms-from-scratch/07-rlhf/index.html">07 RLHF: 報酬モデル + PPO</a><a href="../../../phases/10-llms-from-scratch/08-dpo/index.html">08 DPO：直接選好最適化（Direct Preference Optimization）</a><a href="../../../phases/10-llms-from-scratch/09-constitutional-ai-self-improvement/index.html">09 憲法的AIと自己改善</a><a class="active" href="../../../phases/10-llms-from-scratch/10-evaluation/index.html">10 評価：ベンチマーク、Eval、LM ハーネス</a><a href="../../../phases/10-llms-from-scratch/11-quantization/index.html">11 量子化: モデルを収める</a><a href="../../../phases/10-llms-from-scratch/12-inference-optimization/index.html">12 推論の最適化</a><a href="../../../phases/10-llms-from-scratch/13-building-complete-llm-pipeline/index.html">13 完全なLLMパイプラインの構築</a><a href="../../../phases/10-llms-from-scratch/14-open-models-architecture-walkthroughs/index.html">14 Open Models: Architecture Walkthroughs</a><a href="../../../phases/10-llms-from-scratch/15-speculative-decoding-eagle3/index.html">15 投機的デコーディングとEAGLE-3</a><a href="../../../phases/10-llms-from-scratch/16-differential-attention-v2/index.html">16 Differential Attention（V2）</a><a href="../../../phases/10-llms-from-scratch/17-native-sparse-attention/index.html">17 ネイティブSparse Attention（DeepSeek NSA）</a><a href="../../../phases/10-llms-from-scratch/18-multi-token-prediction/index.html">18 マルチトークン予測（MTP）</a><a href="../../../phases/10-llms-from-scratch/19-dualpipe-parallelism/index.html">19 DualPipe 並列化</a><a href="../../../phases/10-llms-from-scratch/20-deepseek-v3-walkthrough/index.html">20 DeepSeek-V3アーキテクチャのウォークスルー</a><a href="../../../phases/10-llms-from-scratch/21-jamba-hybrid-ssm-transformer/index.html">21 Jamba — ハイブリッドSSM-Transformer</a><a href="../../../phases/10-llms-from-scratch/22-async-hogwild-inference/index.html">22 非同期と Hogwild! 推論</a><a href="../../../phases/10-llms-from-scratch/25-speculative-decoding/index.html">25 投機的デコーディングとEAGLE</a><a href="../../../phases/10-llms-from-scratch/34-gradient-checkpointing/index.html">34 勾配チェックポイントとアクティベーション再計算</a><a href="../../../phases/10-llms-from-scratch/35-training-resource-budgeting/index.html">35 学習リソースの予算化：FLOPs、メモリ、ウォールクロック</a><a href="../../../phases/10-llms-from-scratch/36-web-corpus-cleaning-pipeline/index.html">36 Web Corpus Cleaning: Filtering, Deduplication, and Mixing</a></div><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/10-llms-from-scratch/index.html">10 ゼロから作るLLM</a><span>/</span><span>評価：ベンチマーク、Eval、LM ハーネス</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">評価：ベンチマーク、Eval、LM ハーネス</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 10, Lessons 01-05 (LLMs from Scratch)</span></div>
+</header>
+<article class="content">
+<div class="motto">Goodhartの法則：指標が目標になると、良い指標でなくなる。すべてのフロンティア企業はベンチマークをゲーム化する。MMLUのスコアは上がるのに、モデルは依然として「strawberry」の中のRの数を確実に数えられない。重要な評価はあなたの評価だけだ——あなたのタスクで、あなたのデータを使って。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>選択式および自由記述のベンチマークを言語モデルに対して実行するカスタム評価ハーネスを作成します。</li><li>標準ベンチマーク（MMLU、HumanEvalなど）が飽和して、先端モデルを差別化できなくなる理由を説明する</li><li>適切な指標を用いたタスク固有の評価を実装する：完全一致、F1、BLEU、LLM-as-judgeスコアリング</li><li>公開リーダーボードだけに頼らず、特定のユースケースを対象としたカスタム評価スイートを設計する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">MMLUは2020年に57科目15,908問で公開されました。3年以内に、フロンティアモデルはこれを飽和させました。GPT-4は86.4%、Claude 3 Opusは86.8%、Llama 3 405Bは88.6%をスコアしました。リーダーボードは3ポイントの範囲に圧縮され、その差は統計的ノイズであり、実際の能力のギャップではありません。</p><p>それでも同じモデルは、10歳児が考える必要もなくこなすタスクで失敗する。MMLUで88.7%をスコアしたClaude 3.5 Sonnetは、当初は「strawberry」の文字数を数えられなかった — 世界知識も推論も不要で、文字レベルの反復だけを要するタスクである。HumanEvalは164の課題でコード生成をテストする。モデルはそれで90%以上をスコアするのに、まだジュニア開発者なら誰でも見つけるエッジケースでクラッシュするコードを生成する。</p><p>ベンチマークの性能と実世界の信頼性の間のギャップが、LLM評価の中心的な問題です。ベンチマークは、モデルがベンチマークでどう性能を発揮するかを教えてくれます。そのモデルが、特定のタスクで、特定のデータで、特定の失敗モードのもとでどう性能を発揮するかについては、ほとんど何も教えてくれません。カスタマーサポートボットを構築しているなら、MMLUは無関係です。コードアシスタントを構築しているなら、HumanEvalは関数レベルの生成しかカバーしません。デバッグ、リファクタリング、ファイルをまたいだコードの説明については何も語りません。</p><p>カスタム評価が必要です。ベンチマークが役に立たないからではありません--粗いモデル選択には有用です--最終評価はデプロイ条件に正確に一致しなければならないからです。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-eval-landscape">評価の動向</h3><p>評価の3つのカテゴリがあり、コストと信号の質がそれぞれ異なります。</p><p><strong>ベンチマーク</strong>は標準化されたテストスイートである。MMLU、HumanEval、SWE-bench、MATH、ARC、HellaSwag。モデルをベンチマークに対して実行し、スコアを得る。利点：全員が同じテストを使うので、モデルを比較できる。欠点：モデルと訓練データがこれらのベンチマークをますます汚染する。ラボはベンチマークの質問を含むデータで学習する。スコアは上がる。能力は上がらないかもしれない。</p><p><strong>Custom evals</strong>は、特定のユースケース向けに構築するテストスイートだ。入力、期待される出力、スコアリング関数を定義する。法律文書要約器は法律文書で評価される。SQL生成器は自社のデータベーススキーマで評価される。これらは作成にコストがかかるが、本番性能を予測する唯一の評価である。</p><p><strong>Human evals</strong> は有料アノテーターに、役立ち度、正確さ、流暢さ、安全性などの基準でモデル出力を判定させる。自動スコアリングが機能しないオープンドータタスクにおけるゴールドスタンダード。Chatbot Arena は 100 以上のモデルにわたり 200 万件以上の人間の選好投票を集めてきた。欠点はコスト（1回の判定あたり $0.10〜$2.00）と速度（数時間〜数日）。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph TD
+    subgraph Eval["Evaluation Landscape"]
+        direction LR
+        B["Benchmarks\n(MMLU, HumanEval)\nCheap, standardized\nGameable, stale"]
+        C["Custom Evals\nYour task, your data\nHighest signal\nExpensive to build"]
+        H["Human Evals\n(Chatbot Arena)\nGold standard\nSlow, costly"]
+    end
+
+    B --&gt;|"rough model selection"| C
+    C --&gt;|"ambiguous cases"| H
+
+    style B fill:#1a1a2e,stroke:#ffa500,color:#fff
+    style C fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style H fill:#1a1a2e,stroke:#e94560,color:#fff</div></div></div></details><h3 id="why-benchmarks-break">なぜベンチマークは破綻するのか</h3><p>3つのメカニズムが、ベンチマークスコアが実際の能力を反映しなくなる原因です。</p><p><strong>データ汚染。</strong> 学習コーパスはインターネットをスクレイピングします。ベンチマークの質問もインターネット上にあります。モデルは学習中に答えを見てしまいます。これは従来の意味でのカンニングではありません。ラボが意図的にベンチマークデータを含めているわけではありません。しかし、ウェブ規模のスクレイピングにより、除外することはほぼ不可能になります。</p><p><strong>テストに合わせた教え込み。</strong> 実験室はベンチマーク性能のためにトレーニング ミックスを最適化します。トレーニング ミックスの 5% が MMLU 形式の多肢選択なら、モデルはフォーマットと答えの分布を学習します。MMLU は 4 択の多肢選択です。モデルは、答えの分布が A/B/C/D 間でほぼ一様であることを学習し、答えを知らなくてもこれが役立ちます。</p><p><strong>飽和。</strong> すべてのフロンティアモデルがベンチマークで 85〜90% を取るとき、そのベンチマークは判別できなくなる。残りの 10〜15% の質問は、曖昧なもの、ラベル付けが誤っているもの、あるいは珍しいドメイン知識を要求するものかもしれない。MMLU で 87% から 89% への改善は、モデルがより賢くなったのではなく、2つほど珍しい質問を記憶したことを意味する場合がある。</p><h3 id="perplexity-a-quick-health-check">ペルプリシティ：簡易なヘルスチェック</h3><p>ペルプリシティは、モデルがトークンの列にどれだけ驚くかを測ります。正式には、トークンあたりの平均負の対数尤度の指数です：</p><div class="math-display" data-math="display">\text{PPL} = \exp\left(-\frac{1}{N} \sum_i \log P(\text{token}_i \mid \text{context})\right)</div><p>10 のパープレキシティとは、モデルが平均して、トークン位置ごとに 10 つの選択肢から一様ランダムに選ぶのと同じ程度の不確実性を持つことを意味します。低いほど良い。GPT-2 は WikiText-103 で約 30 のパープレキシティ、GPT-3 は約 20、Llama 3 8B は約 7 です。</p><p>ペルプリシティは、同じテストセット上でモデルを比較するのに有用ですが、盲点もあります。モデルは、まれだが重要なパターンにはひどい一方で、一般的なパターンの予測が得意であることで、低いペルプリシティを持つことがあります。また、指示追従、推論、事実の正確さについては何も語りません。これは最終判定ではなく、簡易チェックとして使ってください。</p><h3 id="llm-as-judge">LLM-as-Judge</h3><p>強いモデルで弱いモデルの出力を評価する。考え方は単純: GPT-4o または Claude Sonnet に、応答を正しさ、役立ち度、安全性について 1〜5 のスケールで評価させる。これは GPT-4o-mini で 1 判断あたり約 $0.01 のコストがかかり、人間の判断と驚くほどよく相関する -- ほとんどのタスクで約 80% の一致。</p><p>スコアリングプロンプトはモデル以上に重要です。漠然としたプロンプト（「このレスポンスを評価してください」）はノイズの多いスコアを生みます。ルーブリックを用いた構造化されたプロンプト（「回答が事実上正確で出典を引用する場合は5、正確だが出典がない場合は4、一部正確なら3…」）は一貫して再現可能なスコアを生みます。</p><p>失敗モード：判定モデルは位置バイアス（ペアワイズ比較で最初の応答を好む）、冗長性バイアス（より長い応答を好む）、自己選好（GPT-4は同等のClaudeの出力よりもGPT-4の出力を高く評価する）を示す。緩和策：順序をランダム化する、長さで正規化する、評価対象のモデルとは別の判定モデルを使う。</p><h3 id="elo-ratings-from-pairwise-comparisons">ELO 評定：ペア比較による</h3><p>Chatbot Arena の手法。同じプロンプトに対する2つの応答を異なるモデルから示します。人間（または LLM ジャッジ）がより良い方を選びます。これらの比較を数千件集めて、各モデルの ELO レーティングを計算します。チェスで使われるのと同じシステムです。</p><p>ELO の利点：相対ランキングは絶対スコアより信頼でき、同点を自然に扱え、すべての出力を独立にスコアリングするよりも少ない比較で収束する。2026 年初時点では、Chatbot Arena のランキングで GPT-4o、Claude 3.5 Sonnet、Gemini 1.5 Pro が上位で互いに 20 ELO ポイント以内に収まっている。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph LR
+    subgraph ELO["ELO Rating Pipeline"]
+        direction TB
+        P["Prompt"] --&gt; MA["Model A Output"]
+        P --&gt; MB["Model B Output"]
+        MA --&gt; J["Judge\n(Human or LLM)"]
+        MB --&gt; J
+        J --&gt; W["A Wins / B Wins / Tie"]
+        W --&gt; E["ELO Update\nK=32"]
+    end
+
+    style P fill:#1a1a2e,stroke:#0f3460,color:#fff
+    style J fill:#1a1a2e,stroke:#e94560,color:#fff
+    style E fill:#1a1a2e,stroke:#51cf66,color:#fff</div></div></div></details><h3 id="eval-frameworks">Eval フレームワーク</h3><p><strong>lm-evaluation-harness</strong>（EleutherAI）: 標準的なオープンソース評価フレームワーク。200以上のベンチマークに対応。1コマンドで任意の Hugging Face モデルを MMLU、HellaSwag、ARC などで評価できる。Open LLM Leaderboard で使用されている。</p><p><strong>RAGAS</strong>: RAGパイプライン専用の評価フレームワーク。忠実性（回答が検索されたコンテキストと一致するか）、関連性（検索されたコンテキストが質問に関連しているか）、回答の正しさを測定します。</p><p><strong>promptfoo</strong>: プロンプトエンジニアリング向けの設定駆動型評価。YAML でテストケースを定義し、複数のモデルに対して実行し、合否レポートを取得します。プロンプットの回帰テストに有用です。プロンプトの変更が既存のテストケースを壊さないようにしてください。</p><h3 id="building-custom-evals">カスタム評価の構築</h3><p>生産に重要な唯一の評価。プロセス:</p><ol><li><strong>タスクを定義する。</strong> モデルは具体的に何をすべきか? 明確にせよ。「質問に答える」は曖昧すぎる。「顧客の問い合わせメールが与えられたとき、製品名、問題カテゴリ、感情を抽出する」は評価できるタスクだ。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>テストケースを作成。</strong> プロトタイプ評価では最低50、生産では200以上。各テストケースは(input, expected_output)のペアです。エッジケースを含めます：空入力、敵対的入力、曖昧な入力、他の言語の入力。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>スコアリングを定義する。</strong> 構造化出力には完全一致。テキスト類似性には BLEU/ROUGE。オープンエンドな品質には LLM-as-judge。抽出タスクには F1。複数の指標を重み付きで組み合わせる。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li><strong>自動化。</strong> すべての評価は1コマンドで実行します。手動ステップはありません。結果は、時間とともに比較できる形式で保存します。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li><strong>時間を追って追跡する。</strong> 評価スコアは単体では意味がない。トレンドラインが必要だ。最後のプロンプト変更後にスコアは改善したか? モデルを切り替えた後に悪化したか? 評価をプロンプトと一緒にバージョン管理する。</li></ol><div class="table-wrap"><table><thead><tr><th>Eval タイプ</th><th>判定1回あたりのコスト</th><th>Agreement with humans（人間との合意）</th><th>最適な用途</th></tr></thead><tbody><tr><td>完全一致</td><td>~$0</td><td>100%（該当する場合）</td><td>構造化出力、分類</td></tr><tr><td>BLEU/ROUGE</td><td>~$0</td><td>~60%</td><td>翻訳、要約</td></tr><tr><td>LLM-as-judge</td><td>~$0.01</td><td>~80%</td><td>オープンエンドの生成</td></tr><tr><td>人間による評価</td><td>$0.10-$2.00</td><td>N/A（それが正解です）</td><td>曖昧で高リスクのタスク</td></tr></tbody></table></div><div class="lesson-figure" data-figure="perplexity-loss"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">perplexity-loss</span><span class="figure-note">静的ビルドでは対話型フィギュアは省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-a-minimal-eval-framework">ステップ 1: 最小限の評価フレームワーク（A Minimal Eval Framework）</h3><p>中核となる抽象化を定義する。評価ケースには入力、期待される出力、任意のメタデータdictがある。スコアラは予測とリファレンスを受け取り、0から1の間のスコアを返す。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import json
+from collections import Counter
+
+class EvalCase:
+    def __init__(self, input_text, expected, metadata=None):
+        self.input_text = input_text
+        self.expected = expected
+        self.metadata = metadata or {}
+
+class EvalSuite:
+    def __init__(self, name, cases, scorers):
+        self.name = name
+        self.cases = cases
+        self.scorers = scorers
+
+    def run(self, model_fn):
+        results = []
+        for case in self.cases:
+            prediction = model_fn(case.input_text)
+            scores = {}
+            for scorer_name, scorer_fn in self.scorers.items():
+                scores[scorer_name] = scorer_fn(prediction, case.expected)
+            results.append({
+                "input": case.input_text,
+                "expected": case.expected,
+                "prediction": prediction,
+                "scores": scores,
+            })
+        return results'>Copy</button><code><span class="syn-keyword">import</span> json
+<span class="syn-keyword">from</span> collections <span class="syn-keyword">import</span> Counter
+
+<span class="syn-keyword">class</span> EvalCase:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, input_text, expected, metadata=<span class="syn-keyword">None</span>):
+        <span class="syn-keyword">self</span>.input_text = input_text
+        <span class="syn-keyword">self</span>.expected = expected
+        <span class="syn-keyword">self</span>.metadata = metadata <span class="syn-keyword">or</span> {}
+
+<span class="syn-keyword">class</span> EvalSuite:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, name, cases, scorers):
+        <span class="syn-keyword">self</span>.name = name
+        <span class="syn-keyword">self</span>.cases = cases
+        <span class="syn-keyword">self</span>.scorers = scorers
+
+    <span class="syn-keyword">def</span> run(<span class="syn-keyword">self</span>, model_fn):
+        results = []
+        <span class="syn-keyword">for</span> case <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.cases:
+            prediction = model_fn(case.input_text)
+            scores = {}
+            <span class="syn-keyword">for</span> scorer_name, scorer_fn <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.scorers.items():
+                scores[scorer_name] = scorer_fn(prediction, case.expected)
+            results.append({
+                <span class="syn-string">"input"</span>: case.input_text,
+                <span class="syn-string">"expected"</span>: case.expected,
+                <span class="syn-string">"prediction"</span>: prediction,
+                <span class="syn-string">"scores"</span>: scores,
+            })
+        <span class="syn-keyword">return</span> results</code></pre><h3 id="step-2-scoring-functions">ステップ2: スコアリング関数</h3><p>完全一致、トークンF1、シミュレートされたLLM-as-judgeスコアラーを構築する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def exact_match(prediction, expected):
+    return 1.0 if prediction.strip().lower() == expected.strip().lower() else 0.0
+
+def token_f1(prediction, expected):
+    pred_tokens = set(prediction.lower().split())
+    exp_tokens = set(expected.lower().split())
+    if not pred_tokens or not exp_tokens:
+        return 0.0
+    common = pred_tokens &amp; exp_tokens
+    precision = len(common) / len(pred_tokens)
+    recall = len(common) / len(exp_tokens)
+    if precision + recall == 0:
+        return 0.0
+    return 2 * (precision * recall) / (precision + recall)
+
+def llm_judge_simulated(prediction, expected):
+    pred_words = set(prediction.lower().split())
+    exp_words = set(expected.lower().split())
+    if not exp_words:
+        return 0.0
+    overlap = len(pred_words &amp; exp_words) / len(exp_words)
+    length_penalty = min(1.0, len(prediction) / max(len(expected), 1))
+    return round(overlap * 0.7 + length_penalty * 0.3, 3)">Copy</button><code><span class="syn-keyword">def</span> exact_match(prediction, expected):
+    <span class="syn-keyword">return</span> <span class="syn-number">1.0</span> <span class="syn-keyword">if</span> prediction.strip().lower() == expected.strip().lower() <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+
+<span class="syn-keyword">def</span> token_f1(prediction, expected):
+    pred_tokens = set(prediction.lower().split())
+    exp_tokens = set(expected.lower().split())
+    <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> pred_tokens <span class="syn-keyword">or</span> <span class="syn-keyword">not</span> exp_tokens:
+        <span class="syn-keyword">return</span> <span class="syn-number">0.0</span>
+    common = pred_tokens &amp; exp_tokens
+    precision = len(common) / len(pred_tokens)
+    recall = len(common) / len(exp_tokens)
+    <span class="syn-keyword">if</span> precision + recall == <span class="syn-number">0</span>:
+        <span class="syn-keyword">return</span> <span class="syn-number">0.0</span>
+    <span class="syn-keyword">return</span> <span class="syn-number">2</span> * (precision * recall) / (precision + recall)
+
+<span class="syn-keyword">def</span> llm_judge_simulated(prediction, expected):
+    pred_words = set(prediction.lower().split())
+    exp_words = set(expected.lower().split())
+    <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> exp_words:
+        <span class="syn-keyword">return</span> <span class="syn-number">0.0</span>
+    overlap = len(pred_words &amp; exp_words) / len(exp_words)
+    length_penalty = min(<span class="syn-number">1.0</span>, len(prediction) / max(len(expected), <span class="syn-number">1</span>))
+    <span class="syn-keyword">return</span> round(overlap * <span class="syn-number">0.7</span> + length_penalty * <span class="syn-number">0.3</span>, <span class="syn-number">3</span>)</code></pre><h3 id="step-3-elo-rating-system">ステップ3：ELOレーティングシステム</h3><p>ELO更新を用いたペアワイズ比較を実装する。これはChatbot Arenaがモデルをランキングするのとまったく同じシステムである。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='class ELOTracker:
+    def __init__(self, k=32, initial_rating=1500):
+        self.ratings = {}
+        self.k = k
+        self.initial_rating = initial_rating
+        self.history = []
+
+    def _ensure_player(self, name):
+        if name not in self.ratings:
+            self.ratings[name] = self.initial_rating
+
+    def expected_score(self, rating_a, rating_b):
+        return 1 / (1 + 10 ** ((rating_b - rating_a) / 400))
+
+    def record_match(self, player_a, player_b, outcome):
+        self._ensure_player(player_a)
+        self._ensure_player(player_b)
+
+        ea = self.expected_score(self.ratings[player_a], self.ratings[player_b])
+        eb = 1 - ea
+
+        if outcome == "a":
+            sa, sb = 1.0, 0.0
+        elif outcome == "b":
+            sa, sb = 0.0, 1.0
+        else:
+            sa, sb = 0.5, 0.5
+
+        self.ratings[player_a] += self.k * (sa - ea)
+        self.ratings[player_b] += self.k * (sb - eb)
+
+        self.history.append({
+            "a": player_a, "b": player_b,
+            "outcome": outcome,
+            "rating_a": round(self.ratings[player_a], 1),
+            "rating_b": round(self.ratings[player_b], 1),
+        })
+
+    def leaderboard(self):
+        return sorted(self.ratings.items(), key=lambda x: -x[1])'>Copy</button><code><span class="syn-keyword">class</span> ELOTracker:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, k=<span class="syn-number">32</span>, initial_rating=<span class="syn-number">1500</span>):
+        <span class="syn-keyword">self</span>.ratings = {}
+        <span class="syn-keyword">self</span>.k = k
+        <span class="syn-keyword">self</span>.initial_rating = initial_rating
+        <span class="syn-keyword">self</span>.history = []
+
+    <span class="syn-keyword">def</span> _ensure_player(<span class="syn-keyword">self</span>, name):
+        <span class="syn-keyword">if</span> name <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.ratings:
+            <span class="syn-keyword">self</span>.ratings[name] = <span class="syn-keyword">self</span>.initial_rating
+
+    <span class="syn-keyword">def</span> expected_score(<span class="syn-keyword">self</span>, rating_a, rating_b):
+        <span class="syn-keyword">return</span> <span class="syn-number">1</span> / (<span class="syn-number">1</span> + <span class="syn-number">10</span> ** ((rating_b - rating_a) / <span class="syn-number">400</span>))
+
+    <span class="syn-keyword">def</span> record_match(<span class="syn-keyword">self</span>, player_a, player_b, outcome):
+        <span class="syn-keyword">self</span>._ensure_player(player_a)
+        <span class="syn-keyword">self</span>._ensure_player(player_b)
+
+        ea = <span class="syn-keyword">self</span>.expected_score(<span class="syn-keyword">self</span>.ratings[player_a], <span class="syn-keyword">self</span>.ratings[player_b])
+        eb = <span class="syn-number">1</span> - ea
+
+        <span class="syn-keyword">if</span> outcome == <span class="syn-string">"a"</span>:
+            sa, sb = <span class="syn-number">1.0</span>, <span class="syn-number">0.0</span>
+        <span class="syn-keyword">elif</span> outcome == <span class="syn-string">"b"</span>:
+            sa, sb = <span class="syn-number">0.0</span>, <span class="syn-number">1.0</span>
+        <span class="syn-keyword">else</span>:
+            sa, sb = <span class="syn-number">0.5</span>, <span class="syn-number">0.5</span>
+
+        <span class="syn-keyword">self</span>.ratings[player_a] += <span class="syn-keyword">self</span>.k * (sa - ea)
+        <span class="syn-keyword">self</span>.ratings[player_b] += <span class="syn-keyword">self</span>.k * (sb - eb)
+
+        <span class="syn-keyword">self</span>.history.append({
+            <span class="syn-string">"a"</span>: player_a, <span class="syn-string">"b"</span>: player_b,
+            <span class="syn-string">"outcome"</span>: outcome,
+            <span class="syn-string">"rating_a"</span>: round(<span class="syn-keyword">self</span>.ratings[player_a], <span class="syn-number">1</span>),
+            <span class="syn-string">"rating_b"</span>: round(<span class="syn-keyword">self</span>.ratings[player_b], <span class="syn-number">1</span>),
+        })
+
+    <span class="syn-keyword">def</span> leaderboard(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">return</span> sorted(<span class="syn-keyword">self</span>.ratings.items(), key=<span class="syn-keyword">lambda</span> x: -x[<span class="syn-number">1</span>])</code></pre><h3 id="step-4-perplexity-calculation">ステップ4: パープレキシティ計算</h3><p>トークン確率を使ってパープレキシティを計算する。実際にはこれらはモデルのロジットから得る。ここでは確率分布でシミュレートする。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import numpy as np
+
+def perplexity(log_probs):
+    if not log_probs:
+        return float("inf")
+    avg_neg_log_prob = -np.mean(log_probs)
+    return float(np.exp(avg_neg_log_prob))
+
+def token_log_probs_simulated(text, model_quality=0.8):
+    np.random.seed(hash(text) % 2**31)
+    tokens = text.split()
+    log_probs = []
+    for i, token in enumerate(tokens):
+        base_prob = model_quality
+        if len(token) &gt; 8:
+            base_prob *= 0.6
+        if i == 0:
+            base_prob *= 0.7
+        prob = np.clip(base_prob + np.random.normal(0, 0.1), 0.01, 0.99)
+        log_probs.append(float(np.log(prob)))
+    return log_probs'>Copy</button><code><span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+
+<span class="syn-keyword">def</span> perplexity(log_probs):
+    <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> log_probs:
+        <span class="syn-keyword">return</span> float(<span class="syn-string">"inf"</span>)
+    avg_neg_log_prob = -np.mean(log_probs)
+    <span class="syn-keyword">return</span> float(np.exp(avg_neg_log_prob))
+
+<span class="syn-keyword">def</span> token_log_probs_simulated(text, model_quality=<span class="syn-number">0.8</span>):
+    np.random.seed(hash(text) % <span class="syn-number">2</span>**<span class="syn-number">31</span>)
+    tokens = text.split()
+    log_probs = []
+    <span class="syn-keyword">for</span> i, token <span class="syn-keyword">in</span> enumerate(tokens):
+        base_prob = model_quality
+        <span class="syn-keyword">if</span> len(token) &gt; <span class="syn-number">8</span>:
+            base_prob *= <span class="syn-number">0.6</span>
+        <span class="syn-keyword">if</span> i == <span class="syn-number">0</span>:
+            base_prob *= <span class="syn-number">0.7</span>
+        prob = np.clip(base_prob + np.random.normal(<span class="syn-number">0</span>, <span class="syn-number">0.1</span>), <span class="syn-number">0.01</span>, <span class="syn-number">0.99</span>)
+        log_probs.append(float(np.log(prob)))
+    <span class="syn-keyword">return</span> log_probs</code></pre><h3 id="step-5-aggregate-results">ステップ5：結果の集計</h3><p>評価実行全体の要約統計を計算する：平均、中央値、しきい値での pass 率、指標別の内訳。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def summarize_results(results, threshold=0.8):
+    all_scores = {}
+    for r in results:
+        for metric, score in r[&quot;scores&quot;].items():
+            all_scores.setdefault(metric, []).append(score)
+
+    summary = {}
+    for metric, scores in all_scores.items():
+        arr = np.array(scores)
+        summary[metric] = {
+            &quot;mean&quot;: round(float(np.mean(arr)), 3),
+            &quot;median&quot;: round(float(np.median(arr)), 3),
+            &quot;std&quot;: round(float(np.std(arr)), 3),
+            &quot;min&quot;: round(float(np.min(arr)), 3),
+            &quot;max&quot;: round(float(np.max(arr)), 3),
+            &quot;pass_rate&quot;: round(float(np.mean(arr &gt;= threshold)), 3),
+            &quot;n&quot;: len(scores),
+        }
+    return summary
+
+def print_summary(summary, suite_name=&quot;Eval&quot;):
+    print(f&quot;\n{'=' * 60}&quot;)
+    print(f&quot;  {suite_name} Summary&quot;)
+    print(f&quot;{'=' * 60}&quot;)
+    for metric, stats in summary.items():
+        print(f&quot;\n  {metric}:&quot;)
+        print(f&quot;    Mean:      {stats['mean']:.3f}&quot;)
+        print(f&quot;    Median:    {stats['median']:.3f}&quot;)
+        print(f&quot;    Std:       {stats['std']:.3f}&quot;)
+        print(f&quot;    Range:     [{stats['min']:.3f}, {stats['max']:.3f}]&quot;)
+        print(f&quot;    Pass rate: {stats['pass_rate']:.1%} (threshold &gt;= 0.8)&quot;)
+        print(f&quot;    N:         {stats['n']}&quot;)">Copy</button><code><span class="syn-keyword">def</span> summarize_results(results, threshold=<span class="syn-number">0.8</span>):
+    all_scores = {}
+    <span class="syn-keyword">for</span> r <span class="syn-keyword">in</span> results:
+        <span class="syn-keyword">for</span> metric, score <span class="syn-keyword">in</span> r[<span class="syn-string">"scores"</span>].items():
+            all_scores.setdefault(metric, []).append(score)
+
+    summary = {}
+    <span class="syn-keyword">for</span> metric, scores <span class="syn-keyword">in</span> all_scores.items():
+        arr = np.array(scores)
+        summary[metric] = {
+            <span class="syn-string">"mean"</span>: round(float(np.mean(arr)), <span class="syn-number">3</span>),
+            <span class="syn-string">"median"</span>: round(float(np.median(arr)), <span class="syn-number">3</span>),
+            <span class="syn-string">"std"</span>: round(float(np.std(arr)), <span class="syn-number">3</span>),
+            <span class="syn-string">"min"</span>: round(float(np.min(arr)), <span class="syn-number">3</span>),
+            <span class="syn-string">"max"</span>: round(float(np.max(arr)), <span class="syn-number">3</span>),
+            <span class="syn-string">"pass_rate"</span>: round(float(np.mean(arr &gt;= threshold)), <span class="syn-number">3</span>),
+            <span class="syn-string">"n"</span>: len(scores),
+        }
+    <span class="syn-keyword">return</span> summary
+
+<span class="syn-keyword">def</span> print_summary(summary, suite_name=<span class="syn-string">"Eval"</span>):
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n{'=' * 60}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {suite_name} Summary"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"{'=' * 60}"</span>)
+    <span class="syn-keyword">for</span> metric, stats <span class="syn-keyword">in</span> summary.items():
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"\n  {metric}:"</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"    Mean:      {stats['mean']:.3f}"</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"    Median:    {stats['median']:.3f}"</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"    Std:       {stats['std']:.3f}"</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"    Range:     [{stats['min']:.3f}, {stats['max']:.3f}]"</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"    Pass rate: {stats['pass_rate']:.1%} (threshold &gt;= 0.8)"</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"    N:         {stats['n']}"</span>)</code></pre><h3 id="step-6-run-the-full-pipeline">ステップ6：フルパイプラインを実行</h3><p>すべてを組み合わせて配線します。タスクを定義し、テストケースを作成し、2つのモデルをシミュレートし、評価を実行し、ペアワイズ比較からELOを計算し、リーダーボードを印刷します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def demo_model_good(prompt):
+    responses = {
+        &quot;What is the capital of France?&quot;: &quot;Paris&quot;,
+        &quot;What is 2 + 2?&quot;: &quot;4&quot;,
+        &quot;Who wrote Hamlet?&quot;: &quot;William Shakespeare&quot;,
+        &quot;What language is PyTorch written in?&quot;: &quot;Python and C++&quot;,
+        &quot;What is the boiling point of water?&quot;: &quot;100 degrees Celsius&quot;,
+    }
+    return responses.get(prompt, &quot;I don't know&quot;)
+
+def demo_model_bad(prompt):
+    responses = {
+        &quot;What is the capital of France?&quot;: &quot;Paris is the capital city of France&quot;,
+        &quot;What is 2 + 2?&quot;: &quot;The answer is four&quot;,
+        &quot;Who wrote Hamlet?&quot;: &quot;Shakespeare&quot;,
+        &quot;What language is PyTorch written in?&quot;: &quot;Python&quot;,
+        &quot;What is the boiling point of water?&quot;: &quot;212 Fahrenheit&quot;,
+    }
+    return responses.get(prompt, &quot;Unknown&quot;)
+
+cases = [
+    EvalCase(&quot;What is the capital of France?&quot;, &quot;Paris&quot;),
+    EvalCase(&quot;What is 2 + 2?&quot;, &quot;4&quot;),
+    EvalCase(&quot;Who wrote Hamlet?&quot;, &quot;William Shakespeare&quot;),
+    EvalCase(&quot;What language is PyTorch written in?&quot;, &quot;Python and C++&quot;),
+    EvalCase(&quot;What is the boiling point of water?&quot;, &quot;100 degrees Celsius&quot;),
+]
+
+suite = EvalSuite(
+    name=&quot;General Knowledge&quot;,
+    cases=cases,
+    scorers={
+        &quot;exact_match&quot;: exact_match,
+        &quot;token_f1&quot;: token_f1,
+        &quot;llm_judge&quot;: llm_judge_simulated,
+    },
+)
+
+results_good = suite.run(demo_model_good)
+results_bad = suite.run(demo_model_bad)
+
+print_summary(summarize_results(results_good), &quot;Model A (concise)&quot;)
+print_summary(summarize_results(results_bad), &quot;Model B (verbose)&quot;)">Copy</button><code><span class="syn-keyword">def</span> demo_model_good(prompt):
+    responses = {
+        <span class="syn-string">"What is the capital of France?"</span>: <span class="syn-string">"Paris"</span>,
+        <span class="syn-string">"What is 2 + 2?"</span>: <span class="syn-string">"4"</span>,
+        <span class="syn-string">"Who wrote Hamlet?"</span>: <span class="syn-string">"William Shakespeare"</span>,
+        <span class="syn-string">"What language is PyTorch written in?"</span>: <span class="syn-string">"Python and C++"</span>,
+        <span class="syn-string">"What is the boiling point of water?"</span>: <span class="syn-string">"100 degrees Celsius"</span>,
+    }
+    <span class="syn-keyword">return</span> responses.get(prompt, <span class="syn-string">"I don't know"</span>)
+
+<span class="syn-keyword">def</span> demo_model_bad(prompt):
+    responses = {
+        <span class="syn-string">"What is the capital of France?"</span>: <span class="syn-string">"Paris is the capital city of France"</span>,
+        <span class="syn-string">"What is 2 + 2?"</span>: <span class="syn-string">"The answer is four"</span>,
+        <span class="syn-string">"Who wrote Hamlet?"</span>: <span class="syn-string">"Shakespeare"</span>,
+        <span class="syn-string">"What language is PyTorch written in?"</span>: <span class="syn-string">"Python"</span>,
+        <span class="syn-string">"What is the boiling point of water?"</span>: <span class="syn-string">"212 Fahrenheit"</span>,
+    }
+    <span class="syn-keyword">return</span> responses.get(prompt, <span class="syn-string">"Unknown"</span>)
+
+cases = [
+    EvalCase(<span class="syn-string">"What is the capital of France?"</span>, <span class="syn-string">"Paris"</span>),
+    EvalCase(<span class="syn-string">"What is 2 + 2?"</span>, <span class="syn-string">"4"</span>),
+    EvalCase(<span class="syn-string">"Who wrote Hamlet?"</span>, <span class="syn-string">"William Shakespeare"</span>),
+    EvalCase(<span class="syn-string">"What language is PyTorch written in?"</span>, <span class="syn-string">"Python and C++"</span>),
+    EvalCase(<span class="syn-string">"What is the boiling point of water?"</span>, <span class="syn-string">"100 degrees Celsius"</span>),
+]
+
+suite = EvalSuite(
+    name=<span class="syn-string">"General Knowledge"</span>,
+    cases=cases,
+    scorers={
+        <span class="syn-string">"exact_match"</span>: exact_match,
+        <span class="syn-string">"token_f1"</span>: token_f1,
+        <span class="syn-string">"llm_judge"</span>: llm_judge_simulated,
+    },
+)
+
+results_good = suite.run(demo_model_good)
+results_bad = suite.run(demo_model_bad)
+
+print_summary(summarize_results(results_good), <span class="syn-string">"Model A (concise)"</span>)
+print_summary(summarize_results(results_bad), <span class="syn-string">"Model B (verbose)"</span>)</code></pre><p>「good」モデルは正確な答えを出します。「bad」モデルは冗長なパラフレーズを返します。完全一致（exact match）は冗長なモデルを厳しく罰します。トークンF1とLLM-as-judgeのほうが寛容です。これは指標の選択が重要であることを示しています。同じモデルでも、採点方法によって素晴らしく見えたりひどく見えたりします。</p><h3 id="step-7-elo-tournament">ステップ7：ELO トーナメント</h3><p>複数のラウンドにわたるモデル間のペア比較を実行します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='elo = ELOTracker(k=32)
+
+for case in cases:
+    pred_a = demo_model_good(case.input_text)
+    pred_b = demo_model_bad(case.input_text)
+
+    score_a = token_f1(pred_a, case.expected)
+    score_b = token_f1(pred_b, case.expected)
+
+    if score_a &gt; score_b:
+        outcome = "a"
+    elif score_b &gt; score_a:
+        outcome = "b"
+    else:
+        outcome = "tie"
+
+    elo.record_match("model_a_concise", "model_b_verbose", outcome)
+
+print("\nELO Leaderboard:")
+for name, rating in elo.leaderboard():
+    print(f"  {name}: {rating:.0f}")'>Copy</button><code>elo = ELOTracker(k=<span class="syn-number">32</span>)
+
+<span class="syn-keyword">for</span> case <span class="syn-keyword">in</span> cases:
+    pred_a = demo_model_good(case.input_text)
+    pred_b = demo_model_bad(case.input_text)
+
+    score_a = token_f1(pred_a, case.expected)
+    score_b = token_f1(pred_b, case.expected)
+
+    <span class="syn-keyword">if</span> score_a &gt; score_b:
+        outcome = <span class="syn-string">"a"</span>
+    <span class="syn-keyword">elif</span> score_b &gt; score_a:
+        outcome = <span class="syn-string">"b"</span>
+    <span class="syn-keyword">else</span>:
+        outcome = <span class="syn-string">"tie"</span>
+
+    elo.record_match(<span class="syn-string">"model_a_concise"</span>, <span class="syn-string">"model_b_verbose"</span>, outcome)
+
+<span class="syn-keyword">print</span>(<span class="syn-string">"\nELO Leaderboard:"</span>)
+<span class="syn-keyword">for</span> name, rating <span class="syn-keyword">in</span> elo.leaderboard():
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {name}: {rating:.0f}"</span>)</code></pre><h3 id="step-8-perplexity-comparison">ステップ8：パープレキシティ比較</h3><p>品質レベルの異なる「モデル」間でパープレキシティを比較する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='test_text = "The quick brown fox jumps over the lazy dog in the garden"
+
+for quality, label in [(0.9, "Strong model"), (0.7, "Medium model"), (0.4, "Weak model")]:
+    log_probs = token_log_probs_simulated(test_text, model_quality=quality)
+    ppl = perplexity(log_probs)
+    print(f"  {label} (quality={quality}): perplexity = {ppl:.2f}")'>Copy</button><code>test_text = <span class="syn-string">"The quick brown fox jumps over the lazy dog in the garden"</span>
+
+<span class="syn-keyword">for</span> quality, label <span class="syn-keyword">in</span> [(<span class="syn-number">0.9</span>, <span class="syn-string">"Strong model"</span>), (<span class="syn-number">0.7</span>, <span class="syn-string">"Medium model"</span>), (<span class="syn-number">0.4</span>, <span class="syn-string">"Weak model"</span>)]:
+    log_probs = token_log_probs_simulated(test_text, model_quality=quality)
+    ppl = perplexity(log_probs)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {label} (quality={quality}): perplexity = {ppl:.2f}"</span>)</code></pre><h2 id="use-it" class=" section-use">It を使う</h2><h3 id="lm-evaluation-harness-eleutherai">lm-evaluation-harness（EleutherAI）</h3><p>任意のモデルでベンチマークを実行するための標準的なツール。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='# pip install lm-eval
+# Command line:
+# lm_eval --model hf --model_args pretrained=meta-llama/Llama-3.1-8B --tasks mmlu --batch_size 8
+
+# Python API:
+# import lm_eval
+# results = lm_eval.simple_evaluate(
+#     model="hf",
+#     model_args="pretrained=meta-llama/Llama-3.1-8B",
+#     tasks=["mmlu", "hellaswag", "arc_easy"],
+#     batch_size=8,
+# )
+# print(results["results"])'>Copy</button><code><span class="syn-comment"># pip install lm-eval</span>
+<span class="syn-comment"># Command line:</span>
+<span class="syn-comment"># lm_eval --model hf --model_args pretrained=meta-llama/Llama-3.1-8B --tasks mmlu --batch_size 8</span>
+
+<span class="syn-comment"># Python API:</span>
+<span class="syn-comment"># import lm_eval</span>
+<span class="syn-comment"># results = lm_eval.simple_evaluate(</span>
+<span class="syn-comment">#     model="hf",</span>
+<span class="syn-comment">#     model_args="pretrained=meta-llama/Llama-3.1-8B",</span>
+<span class="syn-comment">#     tasks=["mmlu", "hellaswag", "arc_easy"],</span>
+<span class="syn-comment">#     batch_size=8,</span>
+<span class="syn-comment"># )</span>
+<span class="syn-comment"># print(results["results"])</span></code></pre><h3 id="promptfoo">promptfoo</h3><p>プロンプトエンジニアリングのための設定ベースの評価。テストをYAMLで定義し、複数のプロバイダーに対して実行します。</p><pre><span class="code-lang">yaml</span><button class="code-copy" data-code='# promptfoo.yaml
+providers:
+  - openai:gpt-4o-mini
+  - anthropic:claude-3-haiku
+
+prompts:
+  - "Answer in one word: {{question}}"
+
+tests:
+  - vars:
+      question: "What is the capital of France?"
+    assert:
+      - type: contains
+        value: "Paris"
+  - vars:
+      question: "What is 2 + 2?"
+    assert:
+      - type: equals
+        value: "4"'>Copy</button><code><span class="syn-comment"># promptfoo.yaml</span>
+providers:
+  - openai:gpt-4o-mini
+  - anthropic:claude-<span class="syn-number">3</span>-haiku
+
+prompts:
+  - <span class="syn-string">"Answer in one word: {{question}}"</span>
+
+tests:
+  - vars:
+      question: <span class="syn-string">"What is the capital of France?"</span>
+    assert:
+      - type: contains
+        value: <span class="syn-string">"Paris"</span>
+  - vars:
+      question: <span class="syn-string">"What is 2 + 2?"</span>
+    assert:
+      - type: equals
+        value: <span class="syn-string">"4"</span></code></pre><h3 id="ragas-for-rag-evaluation">RAG 評価のための RAGAS</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="# pip install ragas
+# from ragas import evaluate
+# from ragas.metrics import faithfulness, answer_relevancy, context_precision
+#
+# result = evaluate(
+#     dataset,
+#     metrics=[faithfulness, answer_relevancy, context_precision],
+# )
+# print(result)">Copy</button><code><span class="syn-comment"># pip install ragas</span>
+<span class="syn-comment"># from ragas import evaluate</span>
+<span class="syn-comment"># from ragas.metrics import faithfulness, answer_relevancy, context_precision</span>
+<span class="syn-comment">#</span>
+<span class="syn-comment"># result = evaluate(</span>
+<span class="syn-comment">#     dataset,</span>
+<span class="syn-comment">#     metrics=[faithfulness, answer_relevancy, context_precision],</span>
+<span class="syn-comment"># )</span>
+<span class="syn-comment"># print(result)</span></code></pre><p>RAGAS は一般的な評価が見落とすものを測ります: 回答が抽象的に「正しい」かどうかだけでなく、回答が取得したコンテキストに根拠づけられているかどうか。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンは <code>outputs/prompt-eval-designer.md</code> を生成します。任意のタスク用にカスタム eval スイートを設計する再利用可能なプロンプトです。タスクの説明を与えると、テストケース、スコアリング関数、pass/fail のしきい値の推奨を生成します。</p><p>また、<code>outputs/skill-llm-evaluation.md</code>を出力します。これは、タスクタイプ、予算、レイテンシ要件に基づいて適切な評価戦略を選ぶための意思決定フレームワークです。</p><h2 id="exercises" class="">演習</h2><ol><li>同じ入力をモデルに 5 回通し、出力がどれだけ一致するかを測定する「consistency」スコアラを追加します。決定論的な入力での一貫しない回答は、脆いプロンプトや高い温度設定を明らかにします。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li>ELOトラッカーを拡張し、複数の判定関数（完全一致、F1、LLM-as-judge）をサポートして重み付けする。完全一致を重くする場合とF1を重くする場合でリーダーボードがどう変わるかを比較する。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li>特定タスクの評価スイートを構築する：5つのカテゴリへのメール分類。多様な例（複数のカテゴリに属しうるメール、空のメール、他の言語のメールなどのエッジケースを含む）を含む100のテストケースを作成する。異なる「モデル」（ルールベース、キーワードマッチング、シミュレートされたLLM）がどれほど性能を発揮するかを測定する。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li>汚染検出を実装する：評価質問のセットと訓練コーパスが与えられたら、評価質問のうち何パーセント（または近いパラフレーズ）が訓練データに現れるかを確認する。これが研究者がベンチマークの妥当性を監査する方法である。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li>「モデルdiff」ツールを構築する。2つのモデルバージョンの評価結果が与えられたとき、どの特定のテストケースが改善し、どれが悪化し、どれが変わらなかったかを強調表示する。これはコードdiffの評価版であり、変更が役立ったか害したかを理解するために不可欠である。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>MMLU</td><td class="col-says">「ベンチマーク」</td><td>Massive Multitask Language Understanding -- 57の分野にまたがる15,908の多肢選択問題。2025年までに88%以上で飽和</td></tr><tr><td>HumanEval</td><td class="col-says">「コード評価」</td><td>OpenAI由来の164のPython関数補完問題；孤立した関数生成のみをテストする</td></tr><tr><td>SWE-bench</td><td class="col-says">「実際のコーディング評価」</td><td>12のPythonリポジトリからの2,294のGitHub Issue。テスト生成を含むエンドツーエンドのバグ修正を測定する。</td></tr><tr><td>パープレクシティ</td><td class="col-says">「モデルの混乱度」</td><td><span class="math-inline" data-math="inline">\exp(-\mathop{\mathrm{avg}}(\log P(\text{token}_i \text{ given context})))</span> -- 低いほど、モデルは実際のトークンに高い確率を割り当てている</td></tr><tr><td>ELO レーティング</td><td class="col-says">「モデルのチェスランキング」</td><td>ペアワイズの勝敗記録から計算される相対的なスキル評価で、Chatbot Arenaが100以上のモデルを順位付けするために使用します</td></tr><tr><td>LLM-as-judge</td><td class="col-says">「AIによるAIの採点」</td><td>強いモデルが弱いモデルの出力をルーブリックに対して評価する。人間の判定者との一致率は約80%、コストは約$0.01/判定</td></tr><tr><td>データ汚染</td><td class="col-says">「モデルがテストを見た」</td><td>ベンチマークの質問を含む学習データは、実際の能力を高めずにスコアを膨らませる。</td></tr><tr><td>Eval スイート</td><td class="col-says">"いくつかのテスト"</td><td>特定の能力を測定する、(input, expected_output, scorer) の三つ組のバージョン管理されたコレクション</td></tr><tr><td>パスレート</td><td class="col-says">「どの程度の正解率か」</td><td>閾値を上回る評価ケースの割合。平均スコアよりも実行可能であり、信頼性を測る</td></tr><tr><td>Chatbot Arena</td><td class="col-says">「Model ranking website（モデルランキングサイト）」</td><td>200万以上の人間の好み投票を持つLMSYSプラットフォームは、ELOレーティングにより最も信頼されるLLMリーダーボードを生み出す</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/2009.03300" target="_blank" rel="noopener">Hendrycks et al., 2021 -- "Measuring Massive Multitask Language Understanding"</a> — MMLUの論文。飽和にもかかわらず、依然として最も引用されるLLMベンチマーク</li><li><a href="https://arxiv.org/abs/2107.03374" target="_blank" rel="noopener">Chen et al., 2021 -- "Evaluating Large Language Models Trained on Code"</a> -- OpenAIのHumanEval論文、コード生成の評価手法を確立した</li><li><a href="https://arxiv.org/abs/2306.05685" target="_blank" rel="noopener">Zheng et al., 2023 -- "Judging LLM-as-a-Judge"</a> -- LLM による LLM 評価の体系的な分析で、位置バイアスや冗長性バイアスの知見を含む</li><li><a href="https://arena.ai/leaderboard" target="_blank" rel="noopener">Arena (formerly LMSYS Chatbot Arena)</a> -- 200万票以上の投票によるクラウドソース型のモデル比較プラットフォームで、実世界で最も信頼される LLM ランキング</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜMMLUのようなベンチマークは、フロンティアモデル間の比較にはあまり役に立たなくなってしまったのか？</div><button type="button" class="quiz-opt">これらは誤った対象をテストする</button><button type="button" class="quiz-opt">MMLU はより小さいモデル向けに設計された</button><button type="button" class="quiz-opt">フロンティアモデルはMMLU（86〜89%）で飽和し、リーダーボードを差が統計的ノイズになる範囲に圧縮している。</button><button type="button" class="quiz-opt">問題が簡単すぎます</button><div class="quiz-exp">GPT-4、Claude 3、Llama 3 がすべて MMLU で 86〜89% を記録する場合、1 ポイントの差は意味を持たない。このベンチマークはもはやモデルを判別できないが、依然としてリーダーボード文化を支配している。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">LLM評価の文脈におけるGoodhartの法則とは何か？</div><button type="button" class="quiz-opt">指標が目標になると、良い指標でなくなる。モデルやチームは実際の能力ではなくベンチマークを最適化する。</button><button type="button" class="quiz-opt">モデルスケーリングに関する法則</button><button type="button" class="quiz-opt">アテンション機構に関する定理</button><button type="button" class="quiz-opt">学習率スケジュールに関するルール</button><div class="quiz-exp">ラボはベンチマークスコア（データ汚染、ベンチマーク特化のプロンプティング）を最適化します。スコアは上がりますが、現実の能力が必ずしも向上するとは限りません。自身のタスク固有の評価だけが信頼できる指標です。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">LLM-as-judge（LLM を審判とする）評価手法とは何か。</div><button type="button" class="quiz-opt">人間が評価者になってすべての応答を評価すること</button><button type="button" class="quiz-opt">強力なLLM（例：GPT-4）を使って、応答をルーブリックに対してスコアリングし、大規模な人手評価を代替します</button><button type="button" class="quiz-opt">評価用に別の分類器を訓練する</button><button type="button" class="quiz-opt">モデル自身に評価させます</button><div class="quiz-exp">LLM-as-judgeは高性能なモデルを使って、定義された基準に対して応答をスコアリングします。人手評価より安く速いですが、冗長な回答を好むなどのバイアスがあり、キャリブレーションが必要です。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜ公開ベンチマークに頼るのではなく、独自の評価スイートを構築することが重要なのか？</div><button type="button" class="quiz-opt">公開ベンチマークは常に間違っています</button><button type="button" class="quiz-opt">カスタム評価は構築がより簡単です</button><button type="button" class="quiz-opt">公開ベンチマークは高すぎます</button><button type="button" class="quiz-opt">公開ベンチマークは一般的な能力をテストしますが、アプリケーションには固有の要件があり、それはカスタム評価でしか測定できません</button><div class="quiz-exp">MMLU で 90% のスコアを出すモデルでも、あなたの特定のタスク（例：あなたの形式での法律文書からの日付抽出）では失敗する可能性があります。あなたのデータ、あなたのエッジケース、あなたの成功基準を使ったカスタム評価だけが、本当に重要なものを測定します。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">LLMベンチマークの文脈におけるデータ汚染とは何か？</div><button type="button" class="quiz-opt">訓練データが破損しているとき</button><button type="button" class="quiz-opt">ベンチマークの質問がモデルの事前学習データに現れ、真の能力を反映せずにスコアを水増しするとき</button><button type="button" class="quiz-opt">評価データのラベルが誤っているとき</button><button type="button" class="quiz-opt">モデルが誤ったデータを生成するとき</button><div class="quiz-exp">MMLUの問題が訓練コーパスに含まれていた場合、モデルは推論ではなく答えを暗記したでしょう。これはスコアを水増しし、ベンチマーク比較を信頼できないものにします。訓練コーパスの拡大に伴い、これは深刻化する問題です。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/10-llms-from-scratch/09-constitutional-ai-self-improvement/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">憲法的AIと自己改善</div></a><a class="pg-next" href="../../../phases/10-llms-from-scratch/11-quantization/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">量子化: モデルを収める</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

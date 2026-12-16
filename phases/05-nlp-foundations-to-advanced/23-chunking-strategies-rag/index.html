@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAGのためのチャンキング戦略｜フェーズ05 NLP：基礎から応用まで｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/23-chunking-strategies-rag/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="RAGのためのチャンキング戦略｜フェーズ05 NLP：基礎から応用まで｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/23-chunking-strategies-rag/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RAGのためのチャンキング戦略｜フェーズ05 NLP：基礎から応用まで｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ05 NLP：基礎から応用まで", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/"}, {"@type": "ListItem", "position": 3, "name": "RAGのためのチャンキング戦略", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/23-chunking-strategies-rag/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "RAGのためのチャンキング戦略", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/23-chunking-strategies-rag/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item active" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><div class="nav-lessons"><a href="../../../phases/05-nlp-foundations-to-advanced/01-text-processing/index.html">01 テキスト処理 — トークン化、ステミング、レンマ化</a><a href="../../../phases/05-nlp-foundations-to-advanced/02-bag-of-words-tfidf/index.html">02 Bag of Words、TF-IDF、テキスト表現</a><a href="../../../phases/05-nlp-foundations-to-advanced/03-word-embeddings-word2vec/index.html">03 Word Embeddings（単語埋め込み）— Word2Vec（単語埋め込み）をゼロから</a><a href="../../../phases/05-nlp-foundations-to-advanced/04-glove-fasttext-subword/index.html">04 GloVe、FastText、サブワード埋め込み</a><a href="../../../phases/05-nlp-foundations-to-advanced/05-sentiment-analysis/index.html">05 感情分析</a><a href="../../../phases/05-nlp-foundations-to-advanced/06-named-entity-recognition/index.html">06 名前付きエンティティ認識</a><a href="../../../phases/05-nlp-foundations-to-advanced/07-pos-tagging-parsing/index.html">07 POS タグ付けと構文解析</a><a href="../../../phases/05-nlp-foundations-to-advanced/08-cnns-rnns-for-text/index.html">08 テキスト向けのCNNとRNN</a><a href="../../../phases/05-nlp-foundations-to-advanced/09-sequence-to-sequence/index.html">09 シーケンス対シーケンスモデル</a><a href="../../../phases/05-nlp-foundations-to-advanced/10-attention-mechanism/index.html">10 Attention Mechanism — The Breakthrough</a><a href="../../../phases/05-nlp-foundations-to-advanced/11-machine-translation/index.html">11 機械翻訳</a><a href="../../../phases/05-nlp-foundations-to-advanced/12-text-summarization/index.html">12 テキスト要約</a><a href="../../../phases/05-nlp-foundations-to-advanced/13-question-answering/index.html">13 質問応答システム</a><a href="../../../phases/05-nlp-foundations-to-advanced/14-information-retrieval-search/index.html">14 情報検索と検索</a><a href="../../../phases/05-nlp-foundations-to-advanced/15-topic-modeling/index.html">15 トピックモデリング――LDAとBERTopic</a><a href="../../../phases/05-nlp-foundations-to-advanced/16-text-generation-pre-transformer/index.html">16 Transformers以前のテキスト生成 — N-gram言語モデル</a><a href="../../../phases/05-nlp-foundations-to-advanced/17-chatbots-rule-to-neural/index.html">17 チャットボット — ルールベースからニューラル、LLM エージェントへ</a><a href="../../../phases/05-nlp-foundations-to-advanced/18-multilingual-nlp/index.html">18 マルチリンガルNLP</a><a href="../../../phases/05-nlp-foundations-to-advanced/19-subword-tokenization/index.html">19 サブワードトークン化 — BPE、WordPiece、Unigram、SentencePiece</a><a href="../../../phases/05-nlp-foundations-to-advanced/20-structured-outputs-constrained-decoding/index.html">20 構造化出力と制約付きデコーディング</a><a href="../../../phases/05-nlp-foundations-to-advanced/21-nli-textual-entailment/index.html">21 自然言語推論 — テキスト含意</a><a href="../../../phases/05-nlp-foundations-to-advanced/22-embedding-models-deep-dive/index.html">22 埋め込みモデル — 2026年の深掘り</a><a class="active" href="../../../phases/05-nlp-foundations-to-advanced/23-chunking-strategies-rag/index.html">23 RAGのためのチャンキング戦略</a><a href="../../../phases/05-nlp-foundations-to-advanced/24-coreference-resolution/index.html">24 照応解決</a><a href="../../../phases/05-nlp-foundations-to-advanced/25-entity-linking/index.html">25 エンティティリンキングと曖昧性解消</a><a href="../../../phases/05-nlp-foundations-to-advanced/26-relation-extraction-kg/index.html">26 関係抽出と知識グラフ構築</a><a href="../../../phases/05-nlp-foundations-to-advanced/27-llm-evaluation-frameworks/index.html">27 LLM評価 — RAGAS、DeepEval、G-Eval</a><a href="../../../phases/05-nlp-foundations-to-advanced/28-long-context-evaluation/index.html">28 長いコンテキスト評価 — NIAH、RULER、LongBench、MRCR（Long-Context Evaluation — NIAH, RULER, LongBench, MRCR）</a><a href="../../../phases/05-nlp-foundations-to-advanced/29-dialogue-state-tracking/index.html">29 ダイアログ状態追跡</a></div><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/05-nlp-foundations-to-advanced/index.html">05 NLP：基礎から応用まで</a><span>/</span><span>RAGのためのチャンキング戦略</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">RAGのためのチャンキング戦略</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約60分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 5 · 14 (Information Retrieval)、Phase 5 · 22 (Embedding Models)</span></div>
+</header>
+<article class="content">
+<div class="motto">チャンキングの設定は、埋め込みモデルの選択と同じくらい検索品質に影響します（Vectara NAACL 2025）。チャンキングを誤ると、どれだけリランキングしても救えません。</div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">50ページの契約書を RAG システムに入れます。ユーザーが尋ねます：「終了条項とは？」リトリーバーが表紙を返します。なぜか？モデルは 512 トークンのチャンクで学習され、終了条項は 20 ページ目にあり、ページ区切りにまたがっていて、クエリに結びつけるローカルなキーワードがないからです。</p><p>修正は「より良い埋め込みモデルを買う」ことではない。修正はチャンキングである。どのくらいの大きさにするか。オーバーラップはどうするか。どこで分割するか。周囲のコンテキストはどうするか。</p><p>2026年2月のベンチマークは驚くべき結果を示しました：</p><ul><li>Vectara の 2026 年の研究: 再帰的な 512 トークンのチャンキングは、意味ベースのチャンキングを 69% → 54% の精度で上回った。</li><li>Natural QuestionsにおけるSPLADE + Mistral-8B：オーバーラップは測定可能な利益をもたらさなかった。</li><li>コンテキストの崖: コンテキスト約2,500トークン付近で応答品質が急に低下する。</li></ul><p>「obvious」な答え（意味的チャンキング、20%の重なり、1000トークン）はしばしば間違っています。このレッスンは6つの戦略について直観を築き、どれをいつ使うべきかを教えます。</p><h2 id="the-concept" class="">概念</h2><p><img src="../../../assets/img/static/phases/05-nlp-foundations-to-advanced/23-chunking-strategies-rag/assets/chunking.svg" alt="Six chunking strategies visualized on one passage" loading="lazy"></p><p><strong>固定チャンキング。</strong> 文字数またはトークン数Nごとに分割する。最も単純なベースライン。文の途中で切れる。圧縮は良好だが、一貫性は悪い。</p><p><strong>再帰的。</strong> LangChainの <code>RecursiveCharacterTextSplitter</code>。まず <code>\n\n</code>、次に <code>\n</code>、次に <code>.</code>、次に空白で分割を試みる。きれいにフォールバックする。2026年のデフォルト。</p><p><strong>意味的。</strong>各文を埋め込みます。隣接する文間のコサイン類似度を計算します。類似度がしきい値を下回る場所で分割します。トピックの一貫性を保ちます。遅く、ときに40トークンの小さなフラグメントを生成して検索を妨げることがあります。</p><p><strong>文。</strong>文の境界で分割します。1文を1チャンク、またはN文のウィンドウにします。コストの一部の割合で、約5kトークンまで意味的チャンク化に匹敵します。</p><p><strong>親ドキュメント。</strong> 検索用に小さな子チャンクと、コンテキスト用により大きな親チャンクを保存します。子で検索し、親を返します。きれいに劣化します: 悪い子チャンクでも妥当な親が返ります。</p><p><strong>Late chunking (2024).</strong> まずドキュメント全体をトークンレベルで埋め込み、その後トークン埋め込みをチャンク埋め込みにプールする。チャンク間のコンテキストを保持する。長文コンテキスト対応の埋め込み（BGE-M3、Jina v3）で動作する。計算量は増える。</p><p><strong>文脈的検索（Anthropic、2024）。</strong> 各チャンクの前に、その文書内の位置についての LLM 生成の要約を付ける（「このチャンクは解除条項の 3.2 節…」）。Anthropic 自身のベンチマークで検索が 35〜50% 改善する。インデックス作成はコストが高い。</p><h3 id="the-rule-that-beats-every-default">すべてのデフォルトに勝るルール</h3><p>チャンクサイズをクエリタイプに合わせる:</p><div class="table-wrap"><table><thead><tr><th>クエリの種類</th><th>チャンクサイズ</th></tr></thead><tbody><tr><td>ファクトイド（「CEOの名前は？」）</td><td>256-512トークン</td></tr><tr><td>分析/マルチホップ</td><td>512-1024トークン</td></tr><tr><td>セクション全体の理解</td><td>1024〜2048トークン</td></tr></tbody></table></div><p>NVIDIAの2026年ベンチマーク。チャンクは、答えとローカルコンテキストを収めるのに十分大きく、検索器のtop-Kがコンテキストのノイズよりも答えに焦点を当てるのに十分小さい必要があります。</p><div class="lesson-figure" data-figure="n5-chunk-cuts"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">n5-chunk-cuts</span><span class="figure-note">静的ビルドでは省略されたインタラクティブな図</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-fixed-and-recursive-chunking">ステップ1：固定および再帰的なチャンキング</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def chunk_fixed(text, size=512, overlap=0):
+    step = size - overlap
+    return [text[i:i + size] for i in range(0, len(text), step)]
+
+
+def chunk_recursive(text, size=512, seps=("\n\n", "\n", ". ", " ")):
+    if len(text) &lt;= size:
+        return [text]
+    for sep in seps:
+        if sep not in text:
+            continue
+        parts = text.split(sep)
+        chunks = []
+        buf = ""
+        for p in parts:
+            if len(p) &gt; size:
+                if buf:
+                    chunks.append(buf)
+                    buf = ""
+                chunks.extend(chunk_recursive(p, size=size, seps=seps[1:] or (" ",)))
+                continue
+            candidate = buf + sep + p if buf else p
+            if len(candidate) &lt;= size:
+                buf = candidate
+            else:
+                if buf:
+                    chunks.append(buf)
+                buf = p
+        if buf:
+            chunks.append(buf)
+        return [c for c in chunks if c.strip()]
+    return chunk_fixed(text, size)'>Copy</button><code><span class="syn-keyword">def</span> chunk_fixed(text, size=<span class="syn-number">512</span>, overlap=<span class="syn-number">0</span>):
+    step = size - overlap
+    <span class="syn-keyword">return</span> [text[i:i + size] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-number">0</span>, len(text), step)]
+
+
+<span class="syn-keyword">def</span> chunk_recursive(text, size=<span class="syn-number">512</span>, seps=(<span class="syn-string">"\n\n"</span>, <span class="syn-string">"\n"</span>, <span class="syn-string">". "</span>, <span class="syn-string">" "</span>)):
+    <span class="syn-keyword">if</span> len(text) &lt;= size:
+        <span class="syn-keyword">return</span> [text]
+    <span class="syn-keyword">for</span> sep <span class="syn-keyword">in</span> seps:
+        <span class="syn-keyword">if</span> sep <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> text:
+            <span class="syn-keyword">continue</span>
+        parts = text.split(sep)
+        chunks = []
+        buf = <span class="syn-string">""</span>
+        <span class="syn-keyword">for</span> p <span class="syn-keyword">in</span> parts:
+            <span class="syn-keyword">if</span> len(p) &gt; size:
+                <span class="syn-keyword">if</span> buf:
+                    chunks.append(buf)
+                    buf = <span class="syn-string">""</span>
+                chunks.extend(chunk_recursive(p, size=size, seps=seps[<span class="syn-number">1</span>:] <span class="syn-keyword">or</span> (<span class="syn-string">" "</span>,)))
+                <span class="syn-keyword">continue</span>
+            candidate = buf + sep + p <span class="syn-keyword">if</span> buf <span class="syn-keyword">else</span> p
+            <span class="syn-keyword">if</span> len(candidate) &lt;= size:
+                buf = candidate
+            <span class="syn-keyword">else</span>:
+                <span class="syn-keyword">if</span> buf:
+                    chunks.append(buf)
+                buf = p
+        <span class="syn-keyword">if</span> buf:
+            chunks.append(buf)
+        <span class="syn-keyword">return</span> [c <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> chunks <span class="syn-keyword">if</span> c.strip()]
+    <span class="syn-keyword">return</span> chunk_fixed(text, size)</code></pre><h3 id="step-2-semantic-chunking">ステップ2: 意味的チャンク化</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def chunk_semantic(text, encoder, threshold=0.6, min_chars=200, max_chars=2048):
+    sentences = split_sentences(text)
+    if not sentences:
+        return []
+    embs = encoder.encode(sentences, normalize_embeddings=True)
+    chunks = [[sentences[0]]]
+    for i in range(1, len(sentences)):
+        sim = float(embs[i] @ embs[i - 1])
+        current_len = sum(len(s) for s in chunks[-1])
+        if sim &lt; threshold and current_len &gt;= min_chars:
+            chunks.append([sentences[i]])
+        else:
+            chunks[-1].append(sentences[i])
+
+    result = []
+    for group in chunks:
+        text_group = " ".join(group)
+        if len(text_group) &gt; max_chars:
+            result.extend(chunk_recursive(text_group, size=max_chars))
+        else:
+            result.append(text_group)
+    return result'>Copy</button><code><span class="syn-keyword">def</span> chunk_semantic(text, encoder, threshold=<span class="syn-number">0.6</span>, min_chars=<span class="syn-number">200</span>, max_chars=<span class="syn-number">2048</span>):
+    sentences = split_sentences(text)
+    <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> sentences:
+        <span class="syn-keyword">return</span> []
+    embs = encoder.encode(sentences, normalize_embeddings=<span class="syn-keyword">True</span>)
+    chunks = [[sentences[<span class="syn-number">0</span>]]]
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-number">1</span>, len(sentences)):
+        sim = float(embs[i] @ embs[i - <span class="syn-number">1</span>])
+        current_len = sum(len(s) <span class="syn-keyword">for</span> s <span class="syn-keyword">in</span> chunks[-<span class="syn-number">1</span>])
+        <span class="syn-keyword">if</span> sim &lt; threshold <span class="syn-keyword">and</span> current_len &gt;= min_chars:
+            chunks.append([sentences[i]])
+        <span class="syn-keyword">else</span>:
+            chunks[-<span class="syn-number">1</span>].append(sentences[i])
+
+    result = []
+    <span class="syn-keyword">for</span> group <span class="syn-keyword">in</span> chunks:
+        text_group = <span class="syn-string">" "</span>.join(group)
+        <span class="syn-keyword">if</span> len(text_group) &gt; max_chars:
+            result.extend(chunk_recursive(text_group, size=max_chars))
+        <span class="syn-keyword">else</span>:
+            result.append(text_group)
+    <span class="syn-keyword">return</span> result</code></pre><p>自分のドメインで<code>threshold</code>を調整します。高すぎると断片化しすぎ、低すぎると1つの巨大なチャンクになります。</p><h3 id="step-3-parent-document">ステップ 3: 親ドキュメント</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def chunk_parent_child(text, parent_size=2048, child_size=256):
+    parents = chunk_recursive(text, size=parent_size)
+    mapping = []
+    for p_idx, parent in enumerate(parents):
+        children = chunk_recursive(parent, size=child_size)
+        for child in children:
+            mapping.append({"child": child, "parent_idx": p_idx, "parent": parent})
+    return mapping
+
+
+def retrieve_parent(child_query, mapping, encoder, top_k=3):
+    child_embs = encoder.encode([m["child"] for m in mapping], normalize_embeddings=True)
+    q_emb = encoder.encode([child_query], normalize_embeddings=True)[0]
+    scores = child_embs @ q_emb
+    top = np.argsort(-scores)[:top_k]
+    seen, parents = set(), []
+    for i in top:
+        if mapping[i]["parent_idx"] not in seen:
+            parents.append(mapping[i]["parent"])
+            seen.add(mapping[i]["parent_idx"])
+    return parents'>Copy</button><code><span class="syn-keyword">def</span> chunk_parent_child(text, parent_size=<span class="syn-number">2048</span>, child_size=<span class="syn-number">256</span>):
+    parents = chunk_recursive(text, size=parent_size)
+    mapping = []
+    <span class="syn-keyword">for</span> p_idx, parent <span class="syn-keyword">in</span> enumerate(parents):
+        children = chunk_recursive(parent, size=child_size)
+        <span class="syn-keyword">for</span> child <span class="syn-keyword">in</span> children:
+            mapping.append({<span class="syn-string">"child"</span>: child, <span class="syn-string">"parent_idx"</span>: p_idx, <span class="syn-string">"parent"</span>: parent})
+    <span class="syn-keyword">return</span> mapping
+
+
+<span class="syn-keyword">def</span> retrieve_parent(child_query, mapping, encoder, top_k=<span class="syn-number">3</span>):
+    child_embs = encoder.encode([m[<span class="syn-string">"child"</span>] <span class="syn-keyword">for</span> m <span class="syn-keyword">in</span> mapping], normalize_embeddings=<span class="syn-keyword">True</span>)
+    q_emb = encoder.encode([child_query], normalize_embeddings=<span class="syn-keyword">True</span>)[<span class="syn-number">0</span>]
+    scores = child_embs @ q_emb
+    top = np.argsort(-scores)[:top_k]
+    seen, parents = set(), []
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> top:
+        <span class="syn-keyword">if</span> mapping[i][<span class="syn-string">"parent_idx"</span>] <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> seen:
+            parents.append(mapping[i][<span class="syn-string">"parent"</span>])
+            seen.add(mapping[i][<span class="syn-string">"parent_idx"</span>])
+    <span class="syn-keyword">return</span> parents</code></pre><p>主要な洞察：親を重複排除する。複数の子が同じ親に対応することがあり、すべてを返すとコンテキストを無駄にする。</p><h3 id="step-4-contextual-retrieval-anthropic-pattern">ステップ4: 文脈的検索(Anthropic のパターン)</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def contextualize_chunks(document, chunks, llm):
+    context_prompts = [
+        f&quot;&quot;&quot;&lt;document&gt;{document}&lt;/document&gt;
+Here is the chunk to situate: &lt;chunk&gt;{c}&lt;/chunk&gt;
+Write 50-100 words placing this chunk in the document's context.&quot;&quot;&quot;
+        for c in chunks
+    ]
+    contexts = llm.batch(context_prompts)
+    return [f&quot;{ctx}\n\n{c}&quot; for ctx, c in zip(contexts, chunks)]">Copy</button><code><span class="syn-keyword">def</span> contextualize_chunks(document, chunks, llm):
+    context_prompts = [
+        f<span class="syn-string">""</span><span class="syn-string">"&lt;document&gt;{document}&lt;/document&gt;
+Here is the chunk to situate: &lt;chunk&gt;{c}&lt;/chunk&gt;
+Write 50-100 words placing this chunk in the document's context."</span><span class="syn-string">""</span>
+        <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> chunks
+    ]
+    contexts = llm.batch(context_prompts)
+    <span class="syn-keyword">return</span> [f<span class="syn-string">"{ctx}\n\n{c}"</span> <span class="syn-keyword">for</span> ctx, c <span class="syn-keyword">in</span> zip(contexts, chunks)]</code></pre><p>文脈化されたチャンクを索引化する。クエリ時、周囲の追加シグナルによって検索が恩恵を受けます。</p><h3 id="step-5-evaluate">ステップ5：評価</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def recall_at_k(queries, corpus_chunks, encoder, k=5):
+    chunk_embs = encoder.encode(corpus_chunks, normalize_embeddings=True)
+    hits = 0
+    for q_text, gold_idxs in queries:
+        q_emb = encoder.encode([q_text], normalize_embeddings=True)[0]
+        top = np.argsort(-(chunk_embs @ q_emb))[:k]
+        if any(i in gold_idxs for i in top):
+            hits += 1
+    return hits / len(queries)">Copy</button><code><span class="syn-keyword">def</span> recall_at_k(queries, corpus_chunks, encoder, k=<span class="syn-number">5</span>):
+    chunk_embs = encoder.encode(corpus_chunks, normalize_embeddings=<span class="syn-keyword">True</span>)
+    hits = <span class="syn-number">0</span>
+    <span class="syn-keyword">for</span> q_text, gold_idxs <span class="syn-keyword">in</span> queries:
+        q_emb = encoder.encode([q_text], normalize_embeddings=<span class="syn-keyword">True</span>)[<span class="syn-number">0</span>]
+        top = np.argsort(-(chunk_embs @ q_emb))[:k]
+        <span class="syn-keyword">if</span> any(i <span class="syn-keyword">in</span> gold_idxs <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> top):
+            hits += <span class="syn-number">1</span>
+    <span class="syn-keyword">return</span> hits / len(queries)</code></pre><p>常にベンチマークを行う。あなたのデータセットにとっての「最良」な戦略は、ブログ記事のどれとも一致しないかもしれない。</p><h2 id="pitfalls" class="">落とし穴</h2><ul><li><strong>チャンキングはファクトイドクエリでのみ評価される。</strong> マルチホップクエリでは、勝者がかなり異なるものになる。クエリタイプで層化した評価セットを使う。</li><li><strong>最小サイズなしの意味的チャンク化。</strong>検索を妨げる40トークンのフラグメントを生成します。常に<code>min_tokens</code>を強制してください。</li><li><strong>オーバーラップのカルト化。</strong> 2026年の研究は、オーバーラップがしばしば利得ゼロでインデックスコストを2倍にすると見出している。仮定せずに測る。</li><li><strong>No min/max enforcement.</strong> 5トークンのチャンクでも5000トークンのチャンクでも検索は壊れる。クランプする。</li><li><strong>Cross-doc chunking.</strong> チャンクが2つの文書にまたがることは絶対に避ける。常に文書ごとにチャンク化してから統合する。</li></ul><h2 id="use-it" class=" section-use">It を使う</h2><p>2026年のスタック：</p><div class="table-wrap"><table><thead><tr><th>状況</th><th>戦略</th></tr></thead><tbody><tr><td>最初のビルド、未知のコーパス</td><td>再帰的、512トークン、オーバーラップなし</td></tr><tr><td>ファクトイドQA</td><td>再帰的、256〜512トークン</td></tr><tr><td>分析/マルチホップ</td><td>再帰的、512〜1024トークン＋親ドキュメント</td></tr><tr><td>相互参照が重い（契約、論文）</td><td>遅いチャンク化または文脈的検索</td></tr><tr><td>会話／ダイアログコーパス</td><td>ターン単位のチャンク＋話者メタデータ</td></tr><tr><td>短い発話（ツイート、レビュー）</td><td>1つのドキュメント = 1つのチャンク</td></tr></tbody></table></div><p>再帰的な512から始めます。50クエリの評価セットでrecall@5を測定します。そこから調整します。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p><code>outputs/skill-chunker.md</code> として保存する：</p><pre><span class="code-lang">markdown</span><button class="code-copy" data-code="---
+name: chunker
+description: Pick a chunking strategy, size, and overlap for a given corpus and query distribution.
+version: 1.0.0
+phase: 5
+lesson: 23
+tags: [nlp, rag, chunking]
+---
+
+Given a corpus (document types, avg length, domain) and query distribution (factoid / analytical / multi-hop), output:
+
+1. Strategy. Recursive / sentence / semantic / parent-document / late / contextual. Reason.
+2. Chunk size. Token count. Reason tied to query type.
+3. Overlap. Default 0; justify if &gt;0.
+4. Min/max enforcement. `min_tokens`, `max_tokens` guards.
+5. Evaluation plan. Recall@5 on 50-query stratified eval set (factoid, analytical, multi-hop).
+
+Refuse any chunking strategy without min/max chunk size enforcement. Refuse overlap above 20% without an ablation showing it helps. Flag semantic chunking recommendations without a min-token floor.">Copy</button><code>---
+name: chunker
+description: Pick a chunking strategy, size, and overlap <span class="syn-keyword">for</span> a given corpus and query distribution.
+version: <span class="syn-number">1.0</span>.<span class="syn-number">0</span>
+phase: <span class="syn-number">5</span>
+lesson: <span class="syn-number">23</span>
+tags: [nlp, rag, chunking]
+---
+
+Given a corpus (document types, avg length, domain) and query distribution (factoid / analytical / multi-hop), output:
+
+<span class="syn-number">1</span>. Strategy. Recursive / sentence / semantic / parent-document / late / contextual. Reason.
+<span class="syn-number">2</span>. Chunk size. Token count. Reason tied to query type.
+<span class="syn-number">3</span>. Overlap. Default <span class="syn-number">0</span>; justify <span class="syn-keyword">if</span> &gt;<span class="syn-number">0</span>.
+<span class="syn-number">4</span>. Min/max enforcement. `min_tokens`, `max_tokens` guards.
+<span class="syn-number">5</span>. Evaluation plan. Recall@<span class="syn-number">5</span> on <span class="syn-number">50</span>-query stratified eval set (factoid, analytical, multi-hop).
+
+Refuse any chunking strategy without min/max chunk size enforcement. Refuse overlap above <span class="syn-number">20</span>% without an ablation showing it helps. Flag semantic chunking recommendations without a min-token floor.</code></pre><h2 id="exercises" class="">演習</h2><ol><li><strong>易しい.</strong> 20ページの文書を固定(512, 0)、recursive(512, 0)、recursive(512, 100)でチャンク化する。チャンク数と境界の品質を比較する。</li><li><strong>中程度。</strong> 5 つの文書にわたる 30 クエリの評価セットを構築する。再帰、意味、親ドキュメントについて recall@5 を測定する。どれが勝つか？ブログ記事と一致するか？</li><li><strong>難易度: 高.</strong> contextual retrievalを実装してください。ベースラインのrecursiveと比較してMRRの改善を測定します。インデックスコスト（LLM呼び出し）と精度向上を報告してください。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>チャンク</td><td class="col-says">文書の一部</td><td>埋め込み、索引付け、検索されるサブドキュメント単位。</td></tr><tr><td>オーバーラップ</td><td class="col-says">安全性マージン</td><td>隣接チャンク間で共有されるNトークン。2026年のベンチマークではしばしば無意味です。</td></tr><tr><td>セマンティックチャンキング</td><td class="col-says">スマートなチャンク分割</td><td>隣接する文の埋め込み類似度が低下するところで分割する。</td></tr><tr><td>親ドキュメント</td><td class="col-says">2レベル検索</td><td>小さな子を検索し、より大きな親を返す。</td></tr><tr><td>遅いチャンク化</td><td class="col-says">埋め込み後にチャンク化する</td><td>ドキュメント全体をトークンレベルで埋め込み、チャンクベクトルにプールします。</td></tr><tr><td>文脈的検索</td><td class="col-says">Anthropicのトリック</td><td>インデックス作成前に、各チャンクの先頭にLLM生成の要約を前置する。</td></tr><tr><td>コンテキストの崖</td><td class="col-says">2500トークンの壁</td><td>RAGにおける2.5kコンテキストトークン前後で品質低下が観察される（2026年1月）。</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://python.langchain.com/docs/how_to/recursive_text_splitter/" target="_blank" rel="noopener">Yepes et al. / LangChain — 再帰的文字列分割のドキュメント</a> — 本番のデフォルト。</li><li><a href="https://arxiv.org/abs/2410.13070" target="_blank" rel="noopener">Vectara (2024, NAACL 2025). Chunking configurations analysis</a> — チャンキングは埋め込みの選択と同じくらい重要。</li><li><a href="https://jina.ai/news/late-chunking-in-long-context-embedding-models/" target="_blank" rel="noopener">Jina AI — Late Chunking in Long-Context Embedding Models (2024)</a> —  late chunkingの論文。</li><li><a href="https://www.anthropic.com/news/contextual-retrieval" target="_blank" rel="noopener">Anthropic — Contextual Retrieval</a> — LLM生成のコンテキストプレフィックスによる35〜50%の検索改善。</li><li><a href="https://blog.premai.io/rag-chunking-strategies-the-2026-benchmark-guide/" target="_blank" rel="noopener">NVIDIA 2026 チャンクサイズのベンチマーク — Premai による要約</a> — クエリの種類ごとのチャンクサイズ。</li></ul><section class="lesson-diagrams"><h2 class="lesson-diagrams-head"><span>図</span><span class="lesson-diagrams-count">1 figure</span></h2><div class="lesson-diagrams-body"><figure><img src="../../../assets/img/static/phases/05-nlp-foundations-to-advanced/23-chunking-strategies-rag/assets/chunking.svg" alt="chunking diagram" loading="lazy"><figcaption>チャンキング（chunking）</figcaption></figure></div></section>
+
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜRAGでは埋め込みモデルと同じくらいチャンキング戦略が重要なのか？</div><button type="button" class="quiz-opt">チャンキングはモデルを小さくする</button><button type="button" class="quiz-opt">小さなチャンクはより高速に学習します</button><button type="button" class="quiz-opt">FAISSはチャンキングを必要とする</button><button type="button" class="quiz-opt">チャンクの境界は回答がそもそも検索可能かどうかを決める。悪いチャンクはどんな埋め込みにも打ち勝てない</button><div class="quiz-exp">Vectaraの2025年の研究では、チャンク化の品質が検索品質に対する埋め込みモデルの影響と同等以上であることが示された。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">LangChainのRecursiveCharacterTextSplitterは何を順に試みますか？</div><button type="button" class="quiz-opt">段落改行で分割し、次に改行、次に文境界、次に空白で分割する</button><button type="button" class="quiz-opt">トークンIDで分割する</button><button type="button" class="quiz-opt">空白のみで分割する</button><button type="button" class="quiz-opt">常に文字 N で分割する</button><div class="quiz-exp">再帰的な分割は、段落 -&gt; 改行 -&gt; 文 -&gt; 空白の順にフォールバックして構造を保持する。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">check</span><div class="quiz-question">なぜ親子ドキュメントパターンは回答の質を向上させるのか？</div><button type="button" class="quiz-opt">埋め込みを削除します</button><button type="button" class="quiz-opt">子は正確な検索を提供し、より大きな親ブロックを返すことで、読み手に必要な周辺コンテキストを保つ</button><button type="button" class="quiz-opt">トークン化を避ける</button><button type="button" class="quiz-opt">より少ないGPUサイクル（GPU cycles）を使用する</button><div class="quiz-exp">精度のために小さな子チャンクで検索し、次に親へ拡張してコンテキストを得る。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">check</span><div class="quiz-question">Anthropic の「contextual retrieval」はインデックス化前に各チャンクに何を追加するか？</div><button type="button" class="quiz-opt">チャンクを文書全体の文脈に位置づける、LLM が生成した 50〜100 語の要約</button><button type="button" class="quiz-opt">ランダムノイズ</button><button type="button" class="quiz-opt">POSタグ</button><button type="button" class="quiz-opt">言語コード</button><div class="quiz-exp">コンテキスト検索は、各チャンクの前にLLMが書いた状況要約を前置する。約35〜50%の再現率向上。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">check</span><div class="quiz-question">チャンクのオーバーラップに関する従来の常識に反する2026年の知見はどれか。</div><button type="button" class="quiz-opt">オーバーラップは 50% にすべき</button><button type="button" class="quiz-opt">BM25 にはオーバーラップが必要</button><button type="button" class="quiz-opt">オーバーラップは文脈検索の改善にのみ役立つ</button><button type="button" class="quiz-opt">2026年の実証的ベンチマークでは、重なりは測定可能な利益がほとんどなく、インデックスコストを倍にするだけであることがよくあります</button><div class="quiz-exp">より新しい研究（NQ での SPLADE+Mistral）は、チャンクの重複がほとんど役に立たず、インデックスサイズを膨らませることを示している。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">NVIDIA の 2026 年ベンチマークで、事実質問（factoid queries）に関連づけられるチャンクサイズはどれですか？</div><button type="button" class="quiz-opt">およそ256〜512トークン</button><button type="button" class="quiz-opt">2048〜4096トークン</button><button type="button" class="quiz-opt">8192トークン</button><button type="button" class="quiz-opt">64トークン</button><div class="quiz-exp">ファクトイドのクエリ（Factoid queries）は、回答シグナルを集中させる小さなチャンク（256〜512トークン）から恩恵を受けます。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜ意味的チャンク化を使う際には最小トークン数の下限が重要なのか？</div><button type="button" class="quiz-opt">下限がないと、意味的チャンキングが40トークンという小さな断片を生成し、検索を悪化させることがあります。</button><button type="button" class="quiz-opt">BERTにより必須</button><button type="button" class="quiz-opt">フロアは重なりを防ぐ</button><button type="button" class="quiz-opt">フロアは推論を高速化する</button><div class="quiz-exp">意味的チャンカーは過剰セグメント化することがある。最小サイズを強制すると低信号のフラグメントを防げる。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">「late chunking」は従来のチャンキングとどう違うか？</div><button type="button" class="quiz-opt">検索後のチャンク</button><button type="button" class="quiz-opt">ドキュメント全体をまずトークンレベルで埋め込み、次にトークン埋め込みをチャンクベクトルにプールして、チャンク間の文脈を保持します</button><button type="button" class="quiz-opt">チャンキングを完全にスキップする</button><button type="button" class="quiz-opt">代わりにBM25を使用します</button><div class="quiz-exp">レイテッドチャンキングは最初に埋め込み、次にプーリングし、チャンク境界をまたぐコンテキスト的な相互作用を保持します。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/05-nlp-foundations-to-advanced/22-embedding-models-deep-dive/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">埋め込みモデル — 2026年の深掘り</div></a><a class="pg-next" href="../../../phases/05-nlp-foundations-to-advanced/24-coreference-resolution/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">照応解決</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

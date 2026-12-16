@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>決定木とランダムフォレスト｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/04-decision-trees/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="決定木とランダムフォレスト｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/04-decision-trees/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="決定木とランダムフォレスト｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ02 機械学習の基礎", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/"}, {"@type": "ListItem", "position": 3, "name": "決定木とランダムフォレスト", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/04-decision-trees/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "決定木とランダムフォレスト", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/04-decision-trees/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item active" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><div class="nav-lessons"><a href="../../../phases/02-ml-fundamentals/01-what-is-machine-learning/index.html">01 What Is Machine Learning</a><a href="../../../phases/02-ml-fundamentals/02-linear-regression/index.html">02 線形回帰</a><a href="../../../phases/02-ml-fundamentals/03-logistic-regression/index.html">03 ロジスティック回帰（Logistic Regression）</a><a class="active" href="../../../phases/02-ml-fundamentals/04-decision-trees/index.html">04 決定木とランダムフォレスト</a><a href="../../../phases/02-ml-fundamentals/05-support-vector-machines/index.html">05 サポートベクターマシン</a><a href="../../../phases/02-ml-fundamentals/06-knn-and-distances/index.html">06 K近傍法と距離</a><a href="../../../phases/02-ml-fundamentals/07-unsupervised-learning/index.html">07 教師なし学習</a><a href="../../../phases/02-ml-fundamentals/08-feature-engineering/index.html">08 特徴エンジニアリングと選択</a><a href="../../../phases/02-ml-fundamentals/09-model-evaluation/index.html">09 モデル評価</a><a href="../../../phases/02-ml-fundamentals/10-bias-variance/index.html">10 バイアス・分散トレードオフ</a><a href="../../../phases/02-ml-fundamentals/11-ensemble-methods/index.html">11 アンサンブル手法</a><a href="../../../phases/02-ml-fundamentals/12-hyperparameter-tuning/index.html">12 ハイパーパラメータのチューニング</a><a href="../../../phases/02-ml-fundamentals/13-ml-pipelines/index.html">13 ML Pipelines</a><a href="../../../phases/02-ml-fundamentals/14-naive-bayes/index.html">14 ナイーブベイズ</a><a href="../../../phases/02-ml-fundamentals/15-time-series/index.html">15 時系列の基礎</a><a href="../../../phases/02-ml-fundamentals/16-anomaly-detection/index.html">16 異常検出</a><a href="../../../phases/02-ml-fundamentals/17-imbalanced-data/index.html">17 不均衡データの処理</a><a href="../../../phases/02-ml-fundamentals/18-feature-selection/index.html">18 特徴選択</a><a href="../../../phases/02-ml-fundamentals/19-ml-system-design/index.html">19 ML System Design — From Problem to Deployed Model</a><a href="../../../phases/02-ml-fundamentals/20-model-monitoring-and-drift/index.html">20 生産環境でのモデルの監視 — データドリフトとコンセプトドリフト</a><a href="../../../phases/02-ml-fundamentals/21-feature-stores-and-training-serving-skew/index.html">21 機能ストアと学習・サービングのずれ</a></div><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/02-ml-fundamentals/index.html">02 機械学習の基礎</a><span>/</span><span>決定木とランダムフォレスト</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">決定木とランダムフォレスト</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: フェーズ 1（レッスン 09 情報理論、06 確率）</span></div>
+</header>
+<article class="content">
+<div class="motto">決定木はただのフローチャートです。しかし、それらの森は ML で最も強力なツールの1つです。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>Gini 不純度、エントロピー、情報利得の計算を実装して、最適な決定木の分割を見つける</li><li>事前枝刈り制御（最大深さ、最小サンプル数）付きの決定木分類器をゼロから作成します。</li><li>ブートストラップサンプリングと特徴のランダム化を用いてランダムフォレストを構築し、分散が減少する理由を説明する</li><li>MDI特徴量重要度と順列重要度を比較し、MDIが偏るときを特定する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">テーブル形式のデータがあります。行はサンプル、列は特徴量であり、予測したいターゲット列があります。ニューラルネットワークを投げてもよいですが、テーブル形式のデータでは、ツリーベースのモデル（決定木、ランダムフォレスト、勾配ブースティングツリー）がディープラーニングを一貫して上回ります。構造化データに関するKaggleコンペティションは、トランスフォーマーではなくXGBoostとLightGBMが支配しています。</p><p>なぜかというと、木は前処理なしで混合特徴タイプ（数値とカテゴリ）を扱うからです。特徴エンジニアリングなしで非線形関係を扱います。解釈可能です。木を見れば、なぜ予測がされたかを正確にわかります。そして、多くの木を平均するランダムフォレストは、中程度のサイズのデータセットで過学習に非常に強いです。</p><p>このレッスンでは、再帰的分割を用いて決定木をゼロから構築し、その上にランダムフォレストを構築します。分割基準の数学（ジニ不純度、エントロピー、情報利得）を実装し、弱い学習者のアンサンブルがなぜ強い学習者になるのかを理解します。</p><h2 id="the-concept" class="">概念</h2><h3 id="what-a-decision-tree-does">What a decision tree does</h3><p>決定木は、一連のはい/いいえの質問をすることで、特徴空間を矩形領域に分割します。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph TD
+    A["Age &lt; 30?"] --&gt;|Yes| B["Income &gt; 50k?"]
+    A --&gt;|No| C["Credit Score &gt; 700?"]
+    B --&gt;|Yes| D["Approve"]
+    B --&gt;|No| E["Deny"]
+    C --&gt;|Yes| F["Approve"]
+    C --&gt;|No| G["Deny"]</div></div></div></details><p>各内部ノードは、特徴を閾値と比較します。各リーフノードは予測を出力します。新しいデータポイントを分類するには、ルートから始まり、リーフに到達するまで分岐をたどります。</p><p>ツリーは各ノードで、データを最もよく分離する特徴としきい値を選ぶことで上から下に構築されます。「最良」は分割基準によって定義されます。</p><h3 id="split-criteria-measuring-impurity">分割基準：不純度の測定</h3><p>各ノードで、サンプルの集合があります。子ノードが可能な限り「純粋」になるように分割したいです。つまり、各子が主に1つのクラスを含むようにします。</p><p><strong>ジニ不純度</strong> は、そのノードでのクラス分布に従ってラベル付けされた場合に、ランダムに選んだサンプルが誤分類される確率を測定する。</p><div class="math-display" data-math="display">\text{Gini}(S) = 1 - \sum_k p_k^2 \quad \text{where } p_k \text{ is the proportion of class } k \text{ in set } S.</div><p>純粋なノード（すべて同じクラス）では、Gini = 0。50/50のクラスの二値分割では、Gini = 0.5。小さいほど良い。</p><pre><button class="code-copy" data-code="Example: 6 cats, 4 dogs
+
+Gini = 1 - (0.6^2 + 0.4^2) = 1 - (0.36 + 0.16) = 0.48">Copy</button><code>Example: <span class="syn-number">6</span> cats, <span class="syn-number">4</span> dogs
+
+Gini = <span class="syn-number">1</span> - (<span class="syn-number">0.6</span>^<span class="syn-number">2</span> + <span class="syn-number">0.4</span>^<span class="syn-number">2</span>) = <span class="syn-number">1</span> - (<span class="syn-number">0.36</span> + <span class="syn-number">0.16</span>) = <span class="syn-number">0.48</span></code></pre><p><strong>Entropy</strong>はノード内の情報量（無秩序）を測定します。Phase 1 Lesson 09で扱います。</p><div class="math-display" data-math="display">\text{Entropy}(S) = -\sum_k p_k \log_2(p_k)</div><p>純粋なノードでは、エントロピー = 0。50/50の二値分割では、エントロピー = 1.0。小さいほど良い。</p><pre><button class="code-copy" data-code="Example: 6 cats, 4 dogs
+
+Entropy = -(0.6 * log2(0.6) + 0.4 * log2(0.4))
+        = -(0.6 * -0.737 + 0.4 * -1.322)
+        = 0.442 + 0.529
+        = 0.971 bits">Copy</button><code>Example: <span class="syn-number">6</span> cats, <span class="syn-number">4</span> dogs
+
+Entropy = -(<span class="syn-number">0.6</span> * log2(<span class="syn-number">0.6</span>) + <span class="syn-number">0.4</span> * log2(<span class="syn-number">0.4</span>))
+        = -(<span class="syn-number">0.6</span> * -<span class="syn-number">0.737</span> + <span class="syn-number">0.4</span> * -<span class="syn-number">1.322</span>)
+        = <span class="syn-number">0.442</span> + <span class="syn-number">0.529</span>
+        = <span class="syn-number">0.971</span> bits</code></pre><p><strong>情報利得</strong> は、スプリット後の不純度（エントロピーまたはジニ）の減少である。</p><div class="math-display" data-math="display">\begin{aligned}
+&amp; IG(S, \text{feature}, \text{threshold}) = \text{Impurity}(S) - \text{weighted\_avg}(\text{Impurity}(S_{\text{left}}), \text{Impurity}(S_{\text{right}})) \\[4pt]
+&amp; \text{where the weights are the proportions of samples in each child.}
+\end{aligned}</div><p>各ノードでの貪欲アルゴリズム：すべての特徴量とすべての可能な閾値を試す。(feature, threshold) のペアのうち、情報利得を最大化するものを選ぶ。</p><h3 id="how-splitting-works">分割がどのように働くか</h3><p>現在のノードで <span class="math-inline" data-math="inline">n</span> 個の特徴量と <span class="math-inline" data-math="inline">m</span> 個のサンプルを持つデータセットの場合：</p><ol><li>各特徴 <span class="math-inline" data-math="inline">j</span> について（<span class="math-inline" data-math="inline">j = 1</span> から <span class="math-inline" data-math="inline">n</span> まで）：</li></ol><p>- サンプルを特徴量 <span class="math-inline" data-math="inline">j</span> でソートする</p><p>- 連続する異なる値の間のすべての中間点を閾値として試す</p><p>- それぞれの閾値について情報利得を計算する</p><ol start="2" style="counter-reset: ol-counter 1"><li>情報利得が最も高い特徴と閾値を選択する</li><li>データを左側（特徴量 ≤ しきい値）と右側（特徴量 &gt; しきい値）に分割する</li><li>各子ノードで再帰する</li></ol><p>この貪欲なアプローチは大域的に最適な木を保証しない。最適な木を見つけるのは NP 困難である。しかし貪欲な分割は実用的にうまく機能する。</p><h3 id="stopping-conditions">停止条件</h3><p>停止条件がなければ、ツリーはすべてのリーフが純粋になるまで（リーフごとに1サンプルまで）成長する。これは訓練データを完全に記憶し、一般化はひどく悪くなる。</p><p><strong>プルーニング前</strong> は、ツリーが完全に成長する前に停止する：</p><ul><li>最大深さ: ツリーが設定された深さに達したら分割を止める</li><li>葉あたり最小サンプル数：ノードのサンプル数が <span class="math-inline" data-math="inline">k</span> 未満なら停止する</li><li>最小情報利得：最良の分割がしきい値未満の不純度改善しか与えないなら停止する</li><li>最大リーフノード: リーフの総数を制限する</li></ul><p><strong>プルーニング後</strong> は、フルツリーを成長させてから、切り戻す：</p><ul><li>コスト複雑度枝刈り（scikit-learnで使用）：リーフの数に比例したペナルティを加える。ペナルティを大きくすると、より小さな木になる。</li><li>削減誤差プルーニング：検証誤差が増加しなければサブツリーを削除する（Reduced error pruning: remove a subtree if the validation error does not increase）</li></ul><p>事前プルーニングはより単純で速い。事後プルーニングは、役立つさらなる分割につながる可能性のある分割を早期に止めないため、しばしばより良い木を生成する。</p><h3 id="decision-trees-for-regression">回帰のための決定木</h3><p>回帰では、リーフ予測はそのリーフ内のターゲット値の平均です。分割基準も変わります：</p><p><strong>分散低減</strong> が情報利得を置き換える：</p><div class="math-display" data-math="display">VR(S, \text{feature}, \text{threshold}) = \text{Var}(S) - \text{weighted\_avg}(\text{Var}(S_{\text{left}}), \text{Var}(S_{\text{right}}))</div><p>分散を最も大きく削減する分割を選ぶ。ツリーは入力空間を領域に分割し、各領域で定数（平均）を予測する。</p><h3 id="random-forests-the-power-of-ensembles">Random forest: アンサンブルの力</h3><p>単一の決定木は分散が高い。データの小さな変化が、まったく異なる木を生み得る。ランダムフォレストは、多くの木を平均することでこれを解決する。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph TD
+    D["Training Data"] --&gt; B1["Bootstrap Sample 1"]
+    D --&gt; B2["Bootstrap Sample 2"]
+    D --&gt; B3["Bootstrap Sample 3"]
+    D --&gt; BN["Bootstrap Sample N"]
+    B1 --&gt; T1["Tree 1&lt;br&gt;(random feature subset)"]
+    B2 --&gt; T2["Tree 2&lt;br&gt;(random feature subset)"]
+    B3 --&gt; T3["Tree 3&lt;br&gt;(random feature subset)"]
+    BN --&gt; TN["Tree N&lt;br&gt;(random feature subset)"]
+    T1 --&gt; V["Aggregate Predictions&lt;br&gt;(majority vote or average)"]
+    T2 --&gt; V
+    T3 --&gt; V
+    TN --&gt; V</div></div></div></details><p>ランダム性の源が2つあり、木を多様にする：</p><p><strong>Bagging（ブートストラップ集約）：</strong> 各木は、訓練データからの復元抽出によるランダム標本であるブートストラップ標本で学習される。元の標本の約63%が各ブートストラップに現れる（残りは検証に使えるout-of-bagサンプルである）。</p><p><strong>特徴量のランダム化:</strong> 各分割で、特徴量のランダムなサブセットのみが考慮される。分類のデフォルトは <span class="math-inline" data-math="inline">\sqrt{n_{\text{features}}}</span>。回帰の場合は <span class="math-inline" data-math="inline">n_{\text{features}}/3</span>。これにより、すべての決定木が同じ支配的な特徴量で分割するのを防ぐ。</p><p>重要な洞察: 多数の無相関なツリーの平均を取ると、バイアスを増やさずに分散が減ります。個々のツリーは平凡なものかもしれませんが、アンサンブルは強いです。</p><h3 id="feature-importance">特徴量の重要度</h3><p>Random forest は特徴量の重要度スコアを自然に提供します。最も一般的な方法:</p><p><strong>不純度の平均減少（MDI）</strong>: 各特徴について、その特徴が使用されるすべてのツリーとすべてのノードにわたる不純度の総減少量を合計する。より早い分割でより大きな不純度減少を生む特徴ほど重要である。</p><div class="math-display" data-math="display">\text{importance}(\text{feature}_j) = \sum_{\text{nodes where feature}_j \text{ is used}} \frac{n_{\text{samples at node}}}{n_{\text{total samples}}} \cdot \text{impurity\_decrease}</div><p>これは高速です（学習中に計算される）。ただし高カーディナリティの特徴や、分割点の可能な限り多い特徴に偏ります。</p><p><strong>順列重要度</strong>は代替手段です: 1 つの特徴の値をシャッフルし、モデルの精度がどれだけ低下するかを測定します。より信頼できますが、遅くなります。</p><h3 id="when-trees-beat-neural-networks">ツリーがニューラルネットワークに勝つとき</h3><p>ツリーとフォレストは表形式データにおいてニューラルネットワークを支配します。いくつかの理由:</p><div class="table-wrap"><table><thead><tr><th>ファクター</th><th>ツリー</th><th>ニューラルネットワーク</th></tr></thead><tbody><tr><td>混合型（数値＋カテゴリ）</td><td>ネイティブ対応</td><td>エンコードが必要</td></tr><tr><td>小さなデータセット（10k行未満）</td><td>よく機能する</td><td>過剰適合</td></tr><tr><td>特徴量の相互作用</td><td>分割によって見つかった</td><td>アーキテクチャ設計が必要</td></tr><tr><td>解釈可能性</td><td>フル透明性</td><td>ブラックボックス</td></tr><tr><td>学習時間</td><td>分</td><td>時間</td></tr><tr><td>ハイパーパラメータの感度</td><td>低</td><td>高</td></tr></tbody></table></div><p>ニューラルネットワークはデータに空間的または順次的な構造（画像、テキスト、音声）があるときに勝つ。フラットな特徴テーブルには木がデフォルトである。</p><div class="lesson-figure" data-figure="decision-tree-depth"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">decision-tree-depth</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-gini-impurity-and-entropy">ステップ 1: ジニ不純度とエントロピー（Gini impurity and entropy）</h3><p>2つの分割基準をゼロから構築し、どの分割が良いかについて一致することを検証する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import math
+
+def gini_impurity(labels):
+    n = len(labels)
+    if n == 0:
+        return 0.0
+    counts = {}
+    for label in labels:
+        counts[label] = counts.get(label, 0) + 1
+    return 1.0 - sum((c / n) ** 2 for c in counts.values())
+
+def entropy(labels):
+    n = len(labels)
+    if n == 0:
+        return 0.0
+    counts = {}
+    for label in labels:
+        counts[label] = counts.get(label, 0) + 1
+    return -sum(
+        (c / n) * math.log2(c / n) for c in counts.values() if c &gt; 0
+    )">Copy</button><code><span class="syn-keyword">import</span> math
+
+<span class="syn-keyword">def</span> gini_impurity(labels):
+    n = len(labels)
+    <span class="syn-keyword">if</span> n == <span class="syn-number">0</span>:
+        <span class="syn-keyword">return</span> <span class="syn-number">0.0</span>
+    counts = {}
+    <span class="syn-keyword">for</span> label <span class="syn-keyword">in</span> labels:
+        counts[label] = counts.get(label, <span class="syn-number">0</span>) + <span class="syn-number">1</span>
+    <span class="syn-keyword">return</span> <span class="syn-number">1.0</span> - sum((c / n) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> counts.values())
+
+<span class="syn-keyword">def</span> entropy(labels):
+    n = len(labels)
+    <span class="syn-keyword">if</span> n == <span class="syn-number">0</span>:
+        <span class="syn-keyword">return</span> <span class="syn-number">0.0</span>
+    counts = {}
+    <span class="syn-keyword">for</span> label <span class="syn-keyword">in</span> labels:
+        counts[label] = counts.get(label, <span class="syn-number">0</span>) + <span class="syn-number">1</span>
+    <span class="syn-keyword">return</span> -sum(
+        (c / n) * math.log2(c / n) <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> counts.values() <span class="syn-keyword">if</span> c &gt; <span class="syn-number">0</span>
+    )</code></pre><h3 id="step-2-find-the-best-split">ステップ2：最良の分割を見つける</h3><p>すべての特徴とすべての閾値を試します。情報利得が最も高いものを返します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def information_gain(parent_labels, left_labels, right_labels, criterion="gini"):
+    measure = gini_impurity if criterion == "gini" else entropy
+    n = len(parent_labels)
+    n_left = len(left_labels)
+    n_right = len(right_labels)
+    if n_left == 0 or n_right == 0:
+        return 0.0
+    parent_impurity = measure(parent_labels)
+    child_impurity = (
+        (n_left / n) * measure(left_labels) +
+        (n_right / n) * measure(right_labels)
+    )
+    return parent_impurity - child_impurity'>Copy</button><code><span class="syn-keyword">def</span> information_gain(parent_labels, left_labels, right_labels, criterion=<span class="syn-string">"gini"</span>):
+    measure = gini_impurity <span class="syn-keyword">if</span> criterion == <span class="syn-string">"gini"</span> <span class="syn-keyword">else</span> entropy
+    n = len(parent_labels)
+    n_left = len(left_labels)
+    n_right = len(right_labels)
+    <span class="syn-keyword">if</span> n_left == <span class="syn-number">0</span> <span class="syn-keyword">or</span> n_right == <span class="syn-number">0</span>:
+        <span class="syn-keyword">return</span> <span class="syn-number">0.0</span>
+    parent_impurity = measure(parent_labels)
+    child_impurity = (
+        (n_left / n) * measure(left_labels) +
+        (n_right / n) * measure(right_labels)
+    )
+    <span class="syn-keyword">return</span> parent_impurity - child_impurity</code></pre><h3 id="step-3-build-the-decisiontree-class">ステップ3：DecisionTreeクラスの構築</h3><p>再帰分割、予測、特徴量重要度の追跡。<code>_build</code> はツリーの中心です。ノードが純粋になるかプリプルーニング上限に達するまで停止し、そうでなければ最良の分割を取って両方の子に再帰します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import random
+
+class DecisionTree:
+    def __init__(self, max_depth=None, min_samples_split=2,
+                 min_samples_leaf=1, criterion="gini",
+                 max_features=None):
+        self.max_depth = max_depth
+        self.min_samples_split = min_samples_split
+        self.min_samples_leaf = min_samples_leaf
+        self.criterion = criterion
+        self.max_features = max_features
+        self.tree = None
+        self.feature_importances_ = None
+
+    def fit(self, X, y):
+        self.n_features = len(X[0])
+        self.feature_importances_ = [0.0] * self.n_features
+        self.n_samples = len(X)
+        self.tree = self._build(X, y, depth=0)
+        total = sum(self.feature_importances_)
+        if total &gt; 0:
+            self.feature_importances_ = [
+                fi / total for fi in self.feature_importances_
+            ]
+
+    def predict(self, X):
+        return [self._predict_one(x, self.tree) for x in X]
+
+    def _build(self, X, y, depth):
+        if len(set(y)) == 1:
+            return {"leaf": True, "value": y[0]}
+
+        if self.max_depth is not None and depth &gt;= self.max_depth:
+            return self._make_leaf(y)
+
+        if len(y) &lt; self.min_samples_split:
+            return self._make_leaf(y)
+
+        best_feature, best_threshold, best_gain = self._best_split(X, y)
+
+        if best_feature is None or best_gain &lt;= 0:
+            return self._make_leaf(y)
+
+        left_X, left_y, right_X, right_y = self._split_data(
+            X, y, best_feature, best_threshold
+        )
+
+        if len(left_y) &lt; self.min_samples_leaf or len(right_y) &lt; self.min_samples_leaf:
+            return self._make_leaf(y)
+
+        weight = len(y) / self.n_samples
+        self.feature_importances_[best_feature] += weight * best_gain
+
+        return {
+            "leaf": False,
+            "feature": best_feature,
+            "threshold": best_threshold,
+            "left": self._build(left_X, left_y, depth + 1),
+            "right": self._build(right_X, right_y, depth + 1),
+        }
+
+    def _make_leaf(self, y):
+        counts = {}
+        for label in y:
+            counts[label] = counts.get(label, 0) + 1
+        return {"leaf": True, "value": max(counts, key=counts.get)}
+
+    def _best_split(self, X, y):
+        best_feature = None
+        best_threshold = None
+        best_gain = -1.0
+
+        if self.max_features == "sqrt":
+            k = max(1, int(math.sqrt(self.n_features)))
+            feature_indices = random.sample(range(self.n_features), k)
+        elif isinstance(self.max_features, int):
+            if self.max_features &lt; 1:
+                raise ValueError("max_features must be at least 1 when given as an integer")
+            k = min(self.max_features, self.n_features)
+            feature_indices = random.sample(range(self.n_features), k)
+        else:
+            feature_indices = list(range(self.n_features))
+
+        for feature_idx in feature_indices:
+            values = sorted(set(X[i][feature_idx] for i in range(len(X))))
+            if len(values) &lt;= 1:
+                continue
+
+            for i in range(len(values) - 1):
+                threshold = (values[i] + values[i + 1]) / 2.0
+                left_y = [y[j] for j in range(len(X)) if X[j][feature_idx] &lt;= threshold]
+                right_y = [y[j] for j in range(len(X)) if X[j][feature_idx] &gt; threshold]
+
+                if len(left_y) &lt; self.min_samples_leaf or len(right_y) &lt; self.min_samples_leaf:
+                    continue
+
+                gain = information_gain(y, left_y, right_y, self.criterion)
+                if gain &gt; best_gain:
+                    best_gain = gain
+                    best_feature = feature_idx
+                    best_threshold = threshold
+
+        return best_feature, best_threshold, best_gain
+
+    def _split_data(self, X, y, feature, threshold):
+        left_X, left_y, right_X, right_y = [], [], [], []
+        for i in range(len(X)):
+            if X[i][feature] &lt;= threshold:
+                left_X.append(X[i])
+                left_y.append(y[i])
+            else:
+                right_X.append(X[i])
+                right_y.append(y[i])
+        return left_X, left_y, right_X, right_y
+
+    def _predict_one(self, x, node):
+        if node["leaf"]:
+            return node["value"]
+        if x[node["feature"]] &lt;= node["threshold"]:
+            return self._predict_one(x, node["left"])
+        return self._predict_one(x, node["right"])'>Copy</button><code><span class="syn-keyword">import</span> random
+
+<span class="syn-keyword">class</span> DecisionTree:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, max_depth=<span class="syn-keyword">None</span>, min_samples_split=<span class="syn-number">2</span>,
+                 min_samples_leaf=<span class="syn-number">1</span>, criterion=<span class="syn-string">"gini"</span>,
+                 max_features=<span class="syn-keyword">None</span>):
+        <span class="syn-keyword">self</span>.max_depth = max_depth
+        <span class="syn-keyword">self</span>.min_samples_split = min_samples_split
+        <span class="syn-keyword">self</span>.min_samples_leaf = min_samples_leaf
+        <span class="syn-keyword">self</span>.criterion = criterion
+        <span class="syn-keyword">self</span>.max_features = max_features
+        <span class="syn-keyword">self</span>.tree = <span class="syn-keyword">None</span>
+        <span class="syn-keyword">self</span>.feature_importances_ = <span class="syn-keyword">None</span>
+
+    <span class="syn-keyword">def</span> fit(<span class="syn-keyword">self</span>, X, y):
+        <span class="syn-keyword">self</span>.n_features = len(X[<span class="syn-number">0</span>])
+        <span class="syn-keyword">self</span>.feature_importances_ = [<span class="syn-number">0.0</span>] * <span class="syn-keyword">self</span>.n_features
+        <span class="syn-keyword">self</span>.n_samples = len(X)
+        <span class="syn-keyword">self</span>.tree = <span class="syn-keyword">self</span>._build(X, y, depth=<span class="syn-number">0</span>)
+        total = sum(<span class="syn-keyword">self</span>.feature_importances_)
+        <span class="syn-keyword">if</span> total &gt; <span class="syn-number">0</span>:
+            <span class="syn-keyword">self</span>.feature_importances_ = [
+                fi / total <span class="syn-keyword">for</span> fi <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.feature_importances_
+            ]
+
+    <span class="syn-keyword">def</span> predict(<span class="syn-keyword">self</span>, X):
+        <span class="syn-keyword">return</span> [<span class="syn-keyword">self</span>._predict_one(x, <span class="syn-keyword">self</span>.tree) <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> X]
+
+    <span class="syn-keyword">def</span> _build(<span class="syn-keyword">self</span>, X, y, depth):
+        <span class="syn-keyword">if</span> len(set(y)) == <span class="syn-number">1</span>:
+            <span class="syn-keyword">return</span> {<span class="syn-string">"leaf"</span>: <span class="syn-keyword">True</span>, <span class="syn-string">"value"</span>: y[<span class="syn-number">0</span>]}
+
+        <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.max_depth <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span> <span class="syn-keyword">and</span> depth &gt;= <span class="syn-keyword">self</span>.max_depth:
+            <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>._make_leaf(y)
+
+        <span class="syn-keyword">if</span> len(y) &lt; <span class="syn-keyword">self</span>.min_samples_split:
+            <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>._make_leaf(y)
+
+        best_feature, best_threshold, best_gain = <span class="syn-keyword">self</span>._best_split(X, y)
+
+        <span class="syn-keyword">if</span> best_feature <span class="syn-keyword">is</span> <span class="syn-keyword">None</span> <span class="syn-keyword">or</span> best_gain &lt;= <span class="syn-number">0</span>:
+            <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>._make_leaf(y)
+
+        left_X, left_y, right_X, right_y = <span class="syn-keyword">self</span>._split_data(
+            X, y, best_feature, best_threshold
+        )
+
+        <span class="syn-keyword">if</span> len(left_y) &lt; <span class="syn-keyword">self</span>.min_samples_leaf <span class="syn-keyword">or</span> len(right_y) &lt; <span class="syn-keyword">self</span>.min_samples_leaf:
+            <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>._make_leaf(y)
+
+        weight = len(y) / <span class="syn-keyword">self</span>.n_samples
+        <span class="syn-keyword">self</span>.feature_importances_[best_feature] += weight * best_gain
+
+        <span class="syn-keyword">return</span> {
+            <span class="syn-string">"leaf"</span>: <span class="syn-keyword">False</span>,
+            <span class="syn-string">"feature"</span>: best_feature,
+            <span class="syn-string">"threshold"</span>: best_threshold,
+            <span class="syn-string">"left"</span>: <span class="syn-keyword">self</span>._build(left_X, left_y, depth + <span class="syn-number">1</span>),
+            <span class="syn-string">"right"</span>: <span class="syn-keyword">self</span>._build(right_X, right_y, depth + <span class="syn-number">1</span>),
+        }
+
+    <span class="syn-keyword">def</span> _make_leaf(<span class="syn-keyword">self</span>, y):
+        counts = {}
+        <span class="syn-keyword">for</span> label <span class="syn-keyword">in</span> y:
+            counts[label] = counts.get(label, <span class="syn-number">0</span>) + <span class="syn-number">1</span>
+        <span class="syn-keyword">return</span> {<span class="syn-string">"leaf"</span>: <span class="syn-keyword">True</span>, <span class="syn-string">"value"</span>: max(counts, key=counts.get)}
+
+    <span class="syn-keyword">def</span> _best_split(<span class="syn-keyword">self</span>, X, y):
+        best_feature = <span class="syn-keyword">None</span>
+        best_threshold = <span class="syn-keyword">None</span>
+        best_gain = -<span class="syn-number">1.0</span>
+
+        <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.max_features == <span class="syn-string">"sqrt"</span>:
+            k = max(<span class="syn-number">1</span>, int(math.sqrt(<span class="syn-keyword">self</span>.n_features)))
+            feature_indices = random.sample(range(<span class="syn-keyword">self</span>.n_features), k)
+        <span class="syn-keyword">elif</span> isinstance(<span class="syn-keyword">self</span>.max_features, int):
+            <span class="syn-keyword">if</span> <span class="syn-keyword">self</span>.max_features &lt; <span class="syn-number">1</span>:
+                <span class="syn-keyword">raise</span> ValueError(<span class="syn-string">"max_features must be at least 1 when given as an integer"</span>)
+            k = min(<span class="syn-keyword">self</span>.max_features, <span class="syn-keyword">self</span>.n_features)
+            feature_indices = random.sample(range(<span class="syn-keyword">self</span>.n_features), k)
+        <span class="syn-keyword">else</span>:
+            feature_indices = list(range(<span class="syn-keyword">self</span>.n_features))
+
+        <span class="syn-keyword">for</span> feature_idx <span class="syn-keyword">in</span> feature_indices:
+            values = sorted(set(X[i][feature_idx] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(X))))
+            <span class="syn-keyword">if</span> len(values) &lt;= <span class="syn-number">1</span>:
+                <span class="syn-keyword">continue</span>
+
+            <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(values) - <span class="syn-number">1</span>):
+                threshold = (values[i] + values[i + <span class="syn-number">1</span>]) / <span class="syn-number">2.0</span>
+                left_y = [y[j] <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(len(X)) <span class="syn-keyword">if</span> X[j][feature_idx] &lt;= threshold]
+                right_y = [y[j] <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(len(X)) <span class="syn-keyword">if</span> X[j][feature_idx] &gt; threshold]
+
+                <span class="syn-keyword">if</span> len(left_y) &lt; <span class="syn-keyword">self</span>.min_samples_leaf <span class="syn-keyword">or</span> len(right_y) &lt; <span class="syn-keyword">self</span>.min_samples_leaf:
+                    <span class="syn-keyword">continue</span>
+
+                gain = information_gain(y, left_y, right_y, <span class="syn-keyword">self</span>.criterion)
+                <span class="syn-keyword">if</span> gain &gt; best_gain:
+                    best_gain = gain
+                    best_feature = feature_idx
+                    best_threshold = threshold
+
+        <span class="syn-keyword">return</span> best_feature, best_threshold, best_gain
+
+    <span class="syn-keyword">def</span> _split_data(<span class="syn-keyword">self</span>, X, y, feature, threshold):
+        left_X, left_y, right_X, right_y = [], [], [], []
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(X)):
+            <span class="syn-keyword">if</span> X[i][feature] &lt;= threshold:
+                left_X.append(X[i])
+                left_y.append(y[i])
+            <span class="syn-keyword">else</span>:
+                right_X.append(X[i])
+                right_y.append(y[i])
+        <span class="syn-keyword">return</span> left_X, left_y, right_X, right_y
+
+    <span class="syn-keyword">def</span> _predict_one(<span class="syn-keyword">self</span>, x, node):
+        <span class="syn-keyword">if</span> node[<span class="syn-string">"leaf"</span>]:
+            <span class="syn-keyword">return</span> node[<span class="syn-string">"value"</span>]
+        <span class="syn-keyword">if</span> x[node[<span class="syn-string">"feature"</span>]] &lt;= node[<span class="syn-string">"threshold"</span>]:
+            <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>._predict_one(x, node[<span class="syn-string">"left"</span>])
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>._predict_one(x, node[<span class="syn-string">"right"</span>])</code></pre><h3 id="step-4-build-the-randomforest-class">ステップ 4: RandomForest クラスを構築する</h3><p>ブートストラップサンプリング、特徴量のランダム化、多数決。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='class RandomForest:
+    def __init__(self, n_trees=100, max_depth=None,
+                 min_samples_split=2, max_features="sqrt",
+                 criterion="gini"):
+        self.n_trees = n_trees
+        self.max_depth = max_depth
+        self.min_samples_split = min_samples_split
+        self.max_features = max_features
+        self.criterion = criterion
+        self.trees = []
+
+    def fit(self, X, y):
+        n = len(X)
+        for _ in range(self.n_trees):
+            indices = [random.randint(0, n - 1) for _ in range(n)]
+            X_boot = [X[i] for i in indices]
+            y_boot = [y[i] for i in indices]
+            tree = DecisionTree(
+                max_depth=self.max_depth,
+                min_samples_split=self.min_samples_split,
+                max_features=self.max_features,
+                criterion=self.criterion,
+            )
+            tree.fit(X_boot, y_boot)
+            self.trees.append(tree)
+
+    def predict(self, X):
+        all_preds = [tree.predict(X) for tree in self.trees]
+        predictions = []
+        for i in range(len(X)):
+            votes = {}
+            for preds in all_preds:
+                v = preds[i]
+                votes[v] = votes.get(v, 0) + 1
+            predictions.append(max(votes, key=votes.get))
+        return predictions'>Copy</button><code><span class="syn-keyword">class</span> RandomForest:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, n_trees=<span class="syn-number">100</span>, max_depth=<span class="syn-keyword">None</span>,
+                 min_samples_split=<span class="syn-number">2</span>, max_features=<span class="syn-string">"sqrt"</span>,
+                 criterion=<span class="syn-string">"gini"</span>):
+        <span class="syn-keyword">self</span>.n_trees = n_trees
+        <span class="syn-keyword">self</span>.max_depth = max_depth
+        <span class="syn-keyword">self</span>.min_samples_split = min_samples_split
+        <span class="syn-keyword">self</span>.max_features = max_features
+        <span class="syn-keyword">self</span>.criterion = criterion
+        <span class="syn-keyword">self</span>.trees = []
+
+    <span class="syn-keyword">def</span> fit(<span class="syn-keyword">self</span>, X, y):
+        n = len(X)
+        <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.n_trees):
+            indices = [random.randint(<span class="syn-number">0</span>, n - <span class="syn-number">1</span>) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n)]
+            X_boot = [X[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> indices]
+            y_boot = [y[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> indices]
+            tree = DecisionTree(
+                max_depth=<span class="syn-keyword">self</span>.max_depth,
+                min_samples_split=<span class="syn-keyword">self</span>.min_samples_split,
+                max_features=<span class="syn-keyword">self</span>.max_features,
+                criterion=<span class="syn-keyword">self</span>.criterion,
+            )
+            tree.fit(X_boot, y_boot)
+            <span class="syn-keyword">self</span>.trees.append(tree)
+
+    <span class="syn-keyword">def</span> predict(<span class="syn-keyword">self</span>, X):
+        all_preds = [tree.predict(X) <span class="syn-keyword">for</span> tree <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.trees]
+        predictions = []
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(X)):
+            votes = {}
+            <span class="syn-keyword">for</span> preds <span class="syn-keyword">in</span> all_preds:
+                v = preds[i]
+                votes[v] = votes.get(v, <span class="syn-number">0</span>) + <span class="syn-number">1</span>
+            predictions.append(max(votes, key=votes.get))
+        <span class="syn-keyword">return</span> predictions</code></pre><p>すべてのヘルパーメソッドを含む完全な実装については <code>code/trees.py</code> を参照してください。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>scikit-learn を使う場合、ランダムフォレストの学習は3行です:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from sklearn.ensemble import RandomForestClassifier
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+
+X, y = load_iris(return_X_y=True)
+X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=42)
+
+rf = RandomForestClassifier(n_estimators=100, random_state=42)
+rf.fit(X_train, y_train)
+print(f"Accuracy: {rf.score(X_test, y_test):.4f}")
+print(f"Feature importances: {rf.feature_importances_}")'>Copy</button><code><span class="syn-keyword">from</span> sklearn.ensemble <span class="syn-keyword">import</span> RandomForestClassifier
+<span class="syn-keyword">from</span> sklearn.datasets <span class="syn-keyword">import</span> load_iris
+<span class="syn-keyword">from</span> sklearn.model_selection <span class="syn-keyword">import</span> train_test_split
+
+X, y = load_iris(return_X_y=<span class="syn-keyword">True</span>)
+X_train, X_test, y_train, y_test = train_test_split(X, y, random_state=<span class="syn-number">42</span>)
+
+rf = RandomForestClassifier(n_estimators=<span class="syn-number">100</span>, random_state=<span class="syn-number">42</span>)
+rf.fit(X_train, y_train)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Accuracy: {rf.score(X_test, y_test):.4f}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Feature importances: {rf.feature_importances_}"</span>)</code></pre><p>実践では、勾配ブースティングツリー（XGBoost、LightGBM、CatBoost）は、ツリーを順に構築し、各ツリーが前のツリーの誤りを補正するため、ランダムフォレストより強いことが多いです。ただし、ランダムフォレストは誤設定が難しく、ハイパーパラメータ調整はほとんど不要です。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンは <code>outputs/prompt-tree-interpreter.md</code> を生成します。ビジネスステークホルダー向けに決定木の分割を解釈するプロンプトです。学習済みツリーの構造（depth、features、split thresholds、accuracy）を入力すると、モデルを平易な言語のルールに翻訳し、特徴量の重要度をランク付けし、過学習やリークをフラグし、次のステップを推奨します。コードを読まない人にツリーベースのモデルを説明したいときにはいつでもこれを使ってください。</p><h2 id="exercises" class="">演習</h2><ol><li>3クラスの2Dデータセット上で単純な決定木を1つ訓練する。分割を手動でたどり、矩形の決定境界を描く。max_depth=2とmax_depth=10で境界を比較する。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li>回帰木に対する分散削減分割を実装する。200点に対して<span class="math-inline" data-math="inline">y = \sin(x) + \text{noise}</span>を生成し、回帰木をフィットする。木の区分的定数予測を真の曲線に対してプロットする。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li>1、5、10、50、200本のツリーのランダムフォレストを作成します。ツリー数に対する学習精度とテスト精度をプロットします。テスト精度はプラトーに達するが低下しないことを観察します（ランダムフォレストは過学習に抵抗します）。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li>5つの異なるデータセットで分割基準としてのGini不純度 vs エントロピーを比較する。精度とツリー深度を測定する。ほとんどの場合、ほぼ同じ結果になる。なぜそうなるか説明する。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li>順列重要度を実装する。1つの特徴がランダムノイズだが高カーディナリティであるデータセットで、MDI重要度と比較する。MDIはノイズ特徴を高くランク付けする。順列重要度はランク付けしない。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>決定木</td><td class="col-says">"予測用のフローチャート"</td><td>if/else 分割の系列を学習することで、特徴空間を矩形領域に分割するモデル</td></tr><tr><td>Gini不純度</td><td class="col-says">「ノードの混在度」</td><td>ノードでランダムサンプルを誤分類する確率。0 = 純粋、0.5 = 二値の場合の最大不純度</td></tr><tr><td>エントロピー</td><td class="col-says">「ノード内の不均一性」</td><td>ノードでの情報コンテンツ。0 = 純粋、1.0 = バイナリの最大不確実性。情報理論から</td></tr><tr><td>情報利得</td><td class="col-says">「分割の良さ」</td><td>分割後の不純度の減少（Reduction in impurity after a split）。分割を選択する貪欲基準</td></tr><tr><td>事前プルーニング</td><td class="col-says">「ツリーを早期に止める」</td><td>最大深さ、サンプル数最小、または利得最小のしきい値を設定して、木の成長を早期に止める</td></tr><tr><td>事後プルーニング</td><td class="col-says">「その後ツリーをトリム」</td><td>完全な木を育ててから、検証性能を改善しない部分木を削除します。</td></tr><tr><td>バギング</td><td class="col-says">「ランダムなサブセットで学習」</td><td>ブートストラップ集約。各モデルを、置換による異なるランダムサンプルで学習する</td></tr><tr><td>Random forest</td><td class="col-says">"いくつかの木"</td><td>各ブートストラップ標本で学習し、各分岐でランダムな特徴部分集合を使う決定木のアンサンブル</td></tr><tr><td>特徴量の重要度（MDI）</td><td class="col-says">「どの特徴が重要か」</td><td>各特徴が寄与する合計不純度減少、すべてのツリーとノードにわたって合計</td></tr><tr><td>置換順位（Permutation importance）</td><td class="col-says">「シャッフルしてチェック」</td><td>特徴の値がランダムにシャッフルされたときの精度低下。ノイズの多い特徴にはMDIよりも信頼できる</td></tr><tr><td>分散の低減</td><td class="col-says">「情報利得の回帰版」</td><td>情報利得の回帰木のアナロジー。ターゲット分散を最も大きく減らす分割を選ぶ</td></tr><tr><td>ブートストラップサンプル</td><td class="col-says">「重複ありのランダムサンプル」</td><td>元のデータセットから復元抽出で引いた無作為サンプル。サイズは同じですが、重複があります。</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://link.springer.com/article/10.1023/A:1010933404324" target="_blank" rel="noopener">Breiman: Random Forests (2001)</a> - 元のランダムフォレスト論文</li><li><a href="https://arxiv.org/abs/2207.08815" target="_blank" rel="noopener">Grinsztajn et al.: Why do tree-based models still outperform deep learning on tabular data? (2022)</a> — 表形式タスクにおける決定木とニューラルネットワークの厳密な比較</li><li><a href="https://scikit-learn.org/stable/modules/tree.html" target="_blank" rel="noopener">scikit-learn 決定木ドキュメント</a> - 可視化ツールを伴う実践的なガイド</li><li><a href="https://arxiv.org/abs/1603.02754" target="_blank" rel="noopener">XGBoost: A Scalable Tree Boosting System (Chen &amp; Guestrin, 2016)</a> - Kaggleを支配する勾配ブースティングの論文</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">決定木のノードでGini不純度は何を測定しますか？</div><button type="button" class="quiz-opt">ノードでのサンプルの合計数</button><button type="button" class="quiz-opt">そのノードでのクラス分布を考慮したとき、ランダムに選んだサンプルを誤分類する確率</button><button type="button" class="quiz-opt">特徴量間の相関</button><button type="button" class="quiz-opt">ツリー内のノードの深さ</button><div class="quiz-exp">Gini不純度 = 1 - sum(p_k^2)。それは、そのノードでのクラス分布に従ってラベル付けされた場合、ランダムに選ばれたサンプルがどれだけ誤分類されるかを測定します。純粋なノード = 0。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">表形式データにおいて、ニューラルネットワークに対する木ベースモデルの主な利点とは何か。</div><button type="button" class="quiz-opt">ツリーはGPUハードウェアでより速く訓練される</button><button type="button" class="quiz-opt">ツリーは混合特徴タイプを扱い、前処理が少なく、解釈しやすい</button><button type="button" class="quiz-opt">ツリーは画像とテキストをネイティブに処理できる</button><button type="button" class="quiz-opt">ツリーは常にニューラルネットワークよりバイアスが低い</button><div class="quiz-exp">ツリーは数値特徴とカテゴリ特徴をエンコードなしでネイティブに処理し、前処理が最小限で、解釈可能なルールを生成する。ニューラルネットワークは空間的・系列的なデータに強く、フラットな表には向かない。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜランダムフォレストは各分割でブートストラップサンプリングとランダムな特徴部分集合の両方を使うのですか？</div><button type="button" class="quiz-opt">個々のツリーの深さを減らすため</button><button type="button" class="quiz-opt">各ツリーがすべてのデータポイントを少なくとも1回見るようにするために</button><button type="button" class="quiz-opt">データセットのサイズを減らして学習を速くするため</button><button type="button" class="quiz-opt">多様で相関の低いツリーを作成し、平均化がバイアスを増やさずに分散を減らすようにするため</button><div class="quiz-exp">両方のランダム性の源がツリーを多様にする。特徴量のランダム化がなければ、すべてのツリーは同じ支配的な特徴で分岐することになる。多様性がこそが、分散を減らすのに平均化を効果的にするものだ。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">ノードに犬が 8 匹、猫が 2 匹います。その Gini 不純度は何ですか。</div><button type="button" class="quiz-opt">0.20</button><button type="button" class="quiz-opt">0.50</button><button type="button" class="quiz-opt">0.32</button><button type="button" class="quiz-opt">0.0</button><div class="quiz-exp">Gini = 1 - (0.8^2 + 0.2^2) = 1 - (0.64 + 0.04) = 0.32。このノードはほとんど犬ですが純粋ではないため、Giniは0（純粋）と0.5（バイナリの最大）の間にあります。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">MDI（Mean Decrease in Impurity）による特徴量の重要度は、どのような種類の特徴量に偏るか？</div><button type="button" class="quiz-opt">2つの値のみを持つバイナリ特徴</button><button type="button" class="quiz-opt">分散（variance）が低い特徴量（Features）</button><button type="button" class="quiz-opt">分割点の候補が非常に多い高カーディナリティの特徴量</button><button type="button" class="quiz-opt">ターゲット（target）と非常に強く相関する特徴量（Features）</button><div class="quiz-exp">MDI は高カーディナリティの特徴量に偏る。より多くの分割点が提供され、運によって不純度を減らす機会が増えるからだ。置換重要度（permutation importance）の方が信頼できる。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/02-ml-fundamentals/03-logistic-regression/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">ロジスティック回帰（Logistic Regression）</div></a><a class="pg-next" href="../../../phases/02-ml-fundamentals/05-support-vector-machines/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">サポートベクターマシン</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

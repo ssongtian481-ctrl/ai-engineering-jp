@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>名前付きエンティティ認識｜フェーズ05 NLP：基礎から応用まで｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/06-named-entity-recognition/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="名前付きエンティティ認識｜フェーズ05 NLP：基礎から応用まで｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/06-named-entity-recognition/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="名前付きエンティティ認識｜フェーズ05 NLP：基礎から応用まで｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ05 NLP：基礎から応用まで", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/"}, {"@type": "ListItem", "position": 3, "name": "名前付きエンティティ認識", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/06-named-entity-recognition/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "名前付きエンティティ認識", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/05-nlp-foundations-to-advanced/06-named-entity-recognition/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item active" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><div class="nav-lessons"><a href="../../../phases/05-nlp-foundations-to-advanced/01-text-processing/index.html">01 テキスト処理 — トークン化、ステミング、レンマ化</a><a href="../../../phases/05-nlp-foundations-to-advanced/02-bag-of-words-tfidf/index.html">02 Bag of Words、TF-IDF、テキスト表現</a><a href="../../../phases/05-nlp-foundations-to-advanced/03-word-embeddings-word2vec/index.html">03 Word Embeddings（単語埋め込み）— Word2Vec（単語埋め込み）をゼロから</a><a href="../../../phases/05-nlp-foundations-to-advanced/04-glove-fasttext-subword/index.html">04 GloVe、FastText、サブワード埋め込み</a><a href="../../../phases/05-nlp-foundations-to-advanced/05-sentiment-analysis/index.html">05 感情分析</a><a class="active" href="../../../phases/05-nlp-foundations-to-advanced/06-named-entity-recognition/index.html">06 名前付きエンティティ認識</a><a href="../../../phases/05-nlp-foundations-to-advanced/07-pos-tagging-parsing/index.html">07 POS タグ付けと構文解析</a><a href="../../../phases/05-nlp-foundations-to-advanced/08-cnns-rnns-for-text/index.html">08 テキスト向けのCNNとRNN</a><a href="../../../phases/05-nlp-foundations-to-advanced/09-sequence-to-sequence/index.html">09 シーケンス対シーケンスモデル</a><a href="../../../phases/05-nlp-foundations-to-advanced/10-attention-mechanism/index.html">10 Attention Mechanism — The Breakthrough</a><a href="../../../phases/05-nlp-foundations-to-advanced/11-machine-translation/index.html">11 機械翻訳</a><a href="../../../phases/05-nlp-foundations-to-advanced/12-text-summarization/index.html">12 テキスト要約</a><a href="../../../phases/05-nlp-foundations-to-advanced/13-question-answering/index.html">13 質問応答システム</a><a href="../../../phases/05-nlp-foundations-to-advanced/14-information-retrieval-search/index.html">14 情報検索と検索</a><a href="../../../phases/05-nlp-foundations-to-advanced/15-topic-modeling/index.html">15 トピックモデリング――LDAとBERTopic</a><a href="../../../phases/05-nlp-foundations-to-advanced/16-text-generation-pre-transformer/index.html">16 Transformers以前のテキスト生成 — N-gram言語モデル</a><a href="../../../phases/05-nlp-foundations-to-advanced/17-chatbots-rule-to-neural/index.html">17 チャットボット — ルールベースからニューラル、LLM エージェントへ</a><a href="../../../phases/05-nlp-foundations-to-advanced/18-multilingual-nlp/index.html">18 マルチリンガルNLP</a><a href="../../../phases/05-nlp-foundations-to-advanced/19-subword-tokenization/index.html">19 サブワードトークン化 — BPE、WordPiece、Unigram、SentencePiece</a><a href="../../../phases/05-nlp-foundations-to-advanced/20-structured-outputs-constrained-decoding/index.html">20 構造化出力と制約付きデコーディング</a><a href="../../../phases/05-nlp-foundations-to-advanced/21-nli-textual-entailment/index.html">21 自然言語推論 — テキスト含意</a><a href="../../../phases/05-nlp-foundations-to-advanced/22-embedding-models-deep-dive/index.html">22 埋め込みモデル — 2026年の深掘り</a><a href="../../../phases/05-nlp-foundations-to-advanced/23-chunking-strategies-rag/index.html">23 RAGのためのチャンキング戦略</a><a href="../../../phases/05-nlp-foundations-to-advanced/24-coreference-resolution/index.html">24 照応解決</a><a href="../../../phases/05-nlp-foundations-to-advanced/25-entity-linking/index.html">25 エンティティリンキングと曖昧性解消</a><a href="../../../phases/05-nlp-foundations-to-advanced/26-relation-extraction-kg/index.html">26 関係抽出と知識グラフ構築</a><a href="../../../phases/05-nlp-foundations-to-advanced/27-llm-evaluation-frameworks/index.html">27 LLM評価 — RAGAS、DeepEval、G-Eval</a><a href="../../../phases/05-nlp-foundations-to-advanced/28-long-context-evaluation/index.html">28 長いコンテキスト評価 — NIAH、RULER、LongBench、MRCR（Long-Context Evaluation — NIAH, RULER, LongBench, MRCR）</a><a href="../../../phases/05-nlp-foundations-to-advanced/29-dialogue-state-tracking/index.html">29 ダイアログ状態追跡</a></div><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/05-nlp-foundations-to-advanced/index.html">05 NLP：基礎から応用まで</a><span>/</span><span>名前付きエンティティ認識</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">名前付きエンティティ認識</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 5 · 02 (BoW + TF-IDF)、Phase 5 · 03 (Word Embeddings)</span></div>
+</header>
+<article class="content">
+<div class="motto">名前を取り出す。曖昧な境界、ネストしたエンティティ、ドメインの専門用語を扱うまでには簡単に聞こえます。</div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">「Appleは米国でiPhoneの検索契約についてGoogleを訴えました。」5つのエンティティ：Apple（ORG）、Google（ORG）、iPhone（PRODUCT）、検索契約（可能性がある）、US（GPE）。優れたNERシステムはそれらすべてを正しい型で抽出します。悪いシステムはiPhoneを見落とし、果物のAppleと会社のAppleを混同し、「US」をPERSONとラベル付けします。</p><p>NERは、あらゆる構造化抽出パイプラインの裏付けとなる主力です。履歴書解析、コンプライアンスログのスキャン、医療記録の匿名化、検索クエリの理解、チャットボット応答のグラウンディング、法律契約書の抽出。決して目に入ることはありませんが、常に依存しています。</p><p>このレッスンでは、古典的な経路（ルールベース、HMM、CRF）から現代的な経路（BiLSTM-CRF、次にトランスフォーマー）へ進みます。各ステップは、それ以前のステップの特定の限界を解決します。このパターンがレッスンです。</p><h2 id="the-concept" class="">概念</h2><p><strong>BIOタグ付け</strong>（またはBILOU）は、エンティティ抽出を系列ラベリング問題に変える。各トークンに <code>B-TYPE</code>（エンティティの開始）、<code>I-TYPE</code>（エンティティ内部）、または <code>O</code>（どのエンティティにも該当しない）を付与する。</p><pre><button class="code-copy" data-code="Apple    B-ORG
+sued     O
+Google   B-ORG
+over     O
+its      O
+iPhone   B-PRODUCT
+search   O
+deal     O
+in       O
+the      O
+US       B-GPE
+.        O">Copy</button><code>Apple    B-ORG
+sued     O
+Google   B-ORG
+over     O
+its      O
+iPhone   B-PRODUCT
+search   O
+deal     O
+in       O
+the      O
+US       B-GPE
+.        O</code></pre><p>マルチトークンエンティティが連鎖する：<code>New B-GPE</code>、<code>York I-GPE</code>、<code>City I-GPE</code>。BIOを理解するモデルは任意のスパンを抽出できます。</p><p>アーキテクチャの推移：</p><ul><li><strong>Rule-based.</strong> 正規表現＋gazetteer（固有表現辞書）による参照。既知のエンティティでは高い精度、新しいエンティティではカバレッジゼロ。</li><li><strong>HMM.</strong> Hidden Markov Model。tag が与えられたときのトークンの emission probability、tag から tag への transition probability。Viterbi decode。ラベル付きデータで学習する。</li><li><strong>CRF.</strong> 条件付きランダムフィールド。HMM のように識別的で、任意の特徴（語の形、大文字化、隣接する単語）を混在させられます。2026年でも低リソース展開における古典的な本番の主力です。</li><li><strong>BiLSTM-CRF.</strong> 手作業で設計した特徴量の代わりにニューラル特徴量を使う。LSTMは文を両方向に読み、上のCRF層が一貫したタグ列を強制する。</li><li><strong>Transformerベース。</strong> トークン分類ヘッドでBERTをファインチューニングする。最高精度。最も計算量が多い。</li></ul><div class="lesson-figure" data-figure="ner-bio-tagging"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">ner-bio-tagging</span><span class="figure-note">静的ビルドでは対話型フィギュアは省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-bio-tagging-helpers">ステップ 1: BIO タグ付けのヘルパー（BIO tagging helpers）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def spans_to_bio(tokens, spans):
+    labels = ["O"] * len(tokens)
+    for start, end, label in spans:
+        labels[start] = f"B-{label}"
+        for i in range(start + 1, end):
+            labels[i] = f"I-{label}"
+    return labels
+
+
+def bio_to_spans(tokens, labels):
+    spans = []
+    current = None
+    for i, label in enumerate(labels):
+        if label.startswith("B-"):
+            if current:
+                spans.append(current)
+            current = (i, i + 1, label[2:])
+        elif label.startswith("I-") and current and current[2] == label[2:]:
+            current = (current[0], i + 1, current[2])
+        else:
+            if current:
+                spans.append(current)
+                current = None
+    if current:
+        spans.append(current)
+    return spans'>Copy</button><code><span class="syn-keyword">def</span> spans_to_bio(tokens, spans):
+    labels = [<span class="syn-string">"O"</span>] * len(tokens)
+    <span class="syn-keyword">for</span> start, end, label <span class="syn-keyword">in</span> spans:
+        labels[start] = f<span class="syn-string">"B-{label}"</span>
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(start + <span class="syn-number">1</span>, end):
+            labels[i] = f<span class="syn-string">"I-{label}"</span>
+    <span class="syn-keyword">return</span> labels
+
+
+<span class="syn-keyword">def</span> bio_to_spans(tokens, labels):
+    spans = []
+    current = <span class="syn-keyword">None</span>
+    <span class="syn-keyword">for</span> i, label <span class="syn-keyword">in</span> enumerate(labels):
+        <span class="syn-keyword">if</span> label.startswith(<span class="syn-string">"B-"</span>):
+            <span class="syn-keyword">if</span> current:
+                spans.append(current)
+            current = (i, i + <span class="syn-number">1</span>, label[<span class="syn-number">2</span>:])
+        <span class="syn-keyword">elif</span> label.startswith(<span class="syn-string">"I-"</span>) <span class="syn-keyword">and</span> current <span class="syn-keyword">and</span> current[<span class="syn-number">2</span>] == label[<span class="syn-number">2</span>:]:
+            current = (current[<span class="syn-number">0</span>], i + <span class="syn-number">1</span>, current[<span class="syn-number">2</span>])
+        <span class="syn-keyword">else</span>:
+            <span class="syn-keyword">if</span> current:
+                spans.append(current)
+                current = <span class="syn-keyword">None</span>
+    <span class="syn-keyword">if</span> current:
+        spans.append(current)
+    <span class="syn-keyword">return</span> spans</code></pre><pre><span class="code-lang">python</span><button class="code-copy" data-code="&gt;&gt;&gt; tokens = [&quot;Apple&quot;, &quot;sued&quot;, &quot;Google&quot;, &quot;over&quot;, &quot;iPhone&quot;, &quot;sales&quot;, &quot;.&quot;]
+&gt;&gt;&gt; labels = [&quot;B-ORG&quot;, &quot;O&quot;, &quot;B-ORG&quot;, &quot;O&quot;, &quot;B-PRODUCT&quot;, &quot;O&quot;, &quot;O&quot;]
+&gt;&gt;&gt; bio_to_spans(tokens, labels)
+[(0, 1, 'ORG'), (2, 3, 'ORG'), (4, 5, 'PRODUCT')]">Copy</button><code>&gt;&gt;&gt; tokens = [<span class="syn-string">"Apple"</span>, <span class="syn-string">"sued"</span>, <span class="syn-string">"Google"</span>, <span class="syn-string">"over"</span>, <span class="syn-string">"iPhone"</span>, <span class="syn-string">"sales"</span>, <span class="syn-string">"."</span>]
+&gt;&gt;&gt; labels = [<span class="syn-string">"B-ORG"</span>, <span class="syn-string">"O"</span>, <span class="syn-string">"B-ORG"</span>, <span class="syn-string">"O"</span>, <span class="syn-string">"B-PRODUCT"</span>, <span class="syn-string">"O"</span>, <span class="syn-string">"O"</span>]
+&gt;&gt;&gt; bio_to_spans(tokens, labels)
+[(<span class="syn-number">0</span>, <span class="syn-number">1</span>, 'ORG'), (<span class="syn-number">2</span>, <span class="syn-number">3</span>, 'ORG'), (<span class="syn-number">4</span>, <span class="syn-number">5</span>, 'PRODUCT')]</code></pre><h3 id="step-2-hand-crafted-features">ステップ2: 手作業で設計された特徴量</h3><p>古典的（ニューラルでない）NERでは、特徴量がすべてです。有用なもの：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def token_features(token, prev_token, next_token):
+    return {
+        "lower": token.lower(),
+        "is_upper": token.isupper(),
+        "is_title": token.istitle(),
+        "has_digit": any(c.isdigit() for c in token),
+        "suffix_3": token[-3:].lower(),
+        "shape": word_shape(token),
+        "prev_lower": prev_token.lower() if prev_token else "&lt;BOS&gt;",
+        "next_lower": next_token.lower() if next_token else "&lt;EOS&gt;",
+    }
+
+
+def word_shape(word):
+    out = []
+    for c in word:
+        if c.isupper():
+            out.append("X")
+        elif c.islower():
+            out.append("x")
+        elif c.isdigit():
+            out.append("d")
+        else:
+            out.append(c)
+    return "".join(out)'>Copy</button><code><span class="syn-keyword">def</span> token_features(token, prev_token, next_token):
+    <span class="syn-keyword">return</span> {
+        <span class="syn-string">"lower"</span>: token.lower(),
+        <span class="syn-string">"is_upper"</span>: token.isupper(),
+        <span class="syn-string">"is_title"</span>: token.istitle(),
+        <span class="syn-string">"has_digit"</span>: any(c.isdigit() <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> token),
+        <span class="syn-string">"suffix_3"</span>: token[-<span class="syn-number">3</span>:].lower(),
+        <span class="syn-string">"shape"</span>: word_shape(token),
+        <span class="syn-string">"prev_lower"</span>: prev_token.lower() <span class="syn-keyword">if</span> prev_token <span class="syn-keyword">else</span> <span class="syn-string">"&lt;BOS&gt;"</span>,
+        <span class="syn-string">"next_lower"</span>: next_token.lower() <span class="syn-keyword">if</span> next_token <span class="syn-keyword">else</span> <span class="syn-string">"&lt;EOS&gt;"</span>,
+    }
+
+
+<span class="syn-keyword">def</span> word_shape(word):
+    out = []
+    <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> word:
+        <span class="syn-keyword">if</span> c.isupper():
+            out.append(<span class="syn-string">"X"</span>)
+        <span class="syn-keyword">elif</span> c.islower():
+            out.append(<span class="syn-string">"x"</span>)
+        <span class="syn-keyword">elif</span> c.isdigit():
+            out.append(<span class="syn-string">"d"</span>)
+        <span class="syn-keyword">else</span>:
+            out.append(c)
+    <span class="syn-keyword">return</span> <span class="syn-string">""</span>.join(out)</code></pre><p><code>word_shape("iPhone")</code> は <code>xXxxxx</code> を返します。<code>word_shape("USA-2024")</code> は <code>XXX-dddd</code> を返します。大文字・小文字のパターンは固有名詞にとって高シグナルです。</p><h3 id="step-3-a-simple-rule-based-dictionary-baseline">ステップ 3: 単純なルールベース＋辞書ベースライン</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='ORG_GAZETTEER = {"Apple", "Google", "Microsoft", "OpenAI", "Meta", "Amazon", "Netflix"}
+GPE_GAZETTEER = {"US", "USA", "UK", "India", "Germany", "France"}
+PRODUCT_GAZETTEER = {"iPhone", "Android", "Windows", "ChatGPT", "Claude"}
+
+
+def rule_based_ner(tokens):
+    labels = []
+    for token in tokens:
+        if token in ORG_GAZETTEER:
+            labels.append("B-ORG")
+        elif token in GPE_GAZETTEER:
+            labels.append("B-GPE")
+        elif token in PRODUCT_GAZETTEER:
+            labels.append("B-PRODUCT")
+        else:
+            labels.append("O")
+    return labels'>Copy</button><code>ORG_GAZETTEER = {<span class="syn-string">"Apple"</span>, <span class="syn-string">"Google"</span>, <span class="syn-string">"Microsoft"</span>, <span class="syn-string">"OpenAI"</span>, <span class="syn-string">"Meta"</span>, <span class="syn-string">"Amazon"</span>, <span class="syn-string">"Netflix"</span>}
+GPE_GAZETTEER = {<span class="syn-string">"US"</span>, <span class="syn-string">"USA"</span>, <span class="syn-string">"UK"</span>, <span class="syn-string">"India"</span>, <span class="syn-string">"Germany"</span>, <span class="syn-string">"France"</span>}
+PRODUCT_GAZETTEER = {<span class="syn-string">"iPhone"</span>, <span class="syn-string">"Android"</span>, <span class="syn-string">"Windows"</span>, <span class="syn-string">"ChatGPT"</span>, <span class="syn-string">"Claude"</span>}
+
+
+<span class="syn-keyword">def</span> rule_based_ner(tokens):
+    labels = []
+    <span class="syn-keyword">for</span> token <span class="syn-keyword">in</span> tokens:
+        <span class="syn-keyword">if</span> token <span class="syn-keyword">in</span> ORG_GAZETTEER:
+            labels.append(<span class="syn-string">"B-ORG"</span>)
+        <span class="syn-keyword">elif</span> token <span class="syn-keyword">in</span> GPE_GAZETTEER:
+            labels.append(<span class="syn-string">"B-GPE"</span>)
+        <span class="syn-keyword">elif</span> token <span class="syn-keyword">in</span> PRODUCT_GAZETTEER:
+            labels.append(<span class="syn-string">"B-PRODUCT"</span>)
+        <span class="syn-keyword">else</span>:
+            labels.append(<span class="syn-string">"O"</span>)
+    <span class="syn-keyword">return</span> labels</code></pre><p>生産ガゼッターはWikipediaとDBpediaからスクレイピングした数百万のエントリを持ちます。カバレッジは良好です。曖昧性解消（<code>Apple</code>の企業と果物）はひどいです。だから統計モデルが勝ったのです。</p><h3 id="step-4-the-crf-step-sketch-not-full-impl">ステップ4: CRF ステップ(スケッチであり完全実装ではない)</h3><p>確率論の基礎知識なしで50行のコードからCRFをフル実装しても啓発的とは言えない。代わりに<code>sklearn-crfsuite</code>を使おう:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import sklearn_crfsuite
+
+def to_features(tokens):
+    out = []
+    for i, tok in enumerate(tokens):
+        prev = tokens[i - 1] if i &gt; 0 else ""
+        nxt = tokens[i + 1] if i + 1 &lt; len(tokens) else ""
+        out.append({
+            "word.lower()": tok.lower(),
+            "word.isupper()": tok.isupper(),
+            "word.istitle()": tok.istitle(),
+            "word.isdigit()": tok.isdigit(),
+            "word.suffix3": tok[-3:].lower(),
+            "word.shape": word_shape(tok),
+            "prev.word.lower()": prev.lower(),
+            "next.word.lower()": nxt.lower(),
+            "BOS": i == 0,
+            "EOS": i == len(tokens) - 1,
+        })
+    return out
+
+
+crf = sklearn_crfsuite.CRF(algorithm="lbfgs", c1=0.1, c2=0.1, max_iterations=100, all_possible_transitions=True)
+X_train = [to_features(s) for s in sentences_tokenized]
+crf.fit(X_train, bio_labels_train)'>Copy</button><code><span class="syn-keyword">import</span> sklearn_crfsuite
+
+<span class="syn-keyword">def</span> to_features(tokens):
+    out = []
+    <span class="syn-keyword">for</span> i, tok <span class="syn-keyword">in</span> enumerate(tokens):
+        prev = tokens[i - <span class="syn-number">1</span>] <span class="syn-keyword">if</span> i &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-string">""</span>
+        nxt = tokens[i + <span class="syn-number">1</span>] <span class="syn-keyword">if</span> i + <span class="syn-number">1</span> &lt; len(tokens) <span class="syn-keyword">else</span> <span class="syn-string">""</span>
+        out.append({
+            <span class="syn-string">"word.lower()"</span>: tok.lower(),
+            <span class="syn-string">"word.isupper()"</span>: tok.isupper(),
+            <span class="syn-string">"word.istitle()"</span>: tok.istitle(),
+            <span class="syn-string">"word.isdigit()"</span>: tok.isdigit(),
+            <span class="syn-string">"word.suffix3"</span>: tok[-<span class="syn-number">3</span>:].lower(),
+            <span class="syn-string">"word.shape"</span>: word_shape(tok),
+            <span class="syn-string">"prev.word.lower()"</span>: prev.lower(),
+            <span class="syn-string">"next.word.lower()"</span>: nxt.lower(),
+            <span class="syn-string">"BOS"</span>: i == <span class="syn-number">0</span>,
+            <span class="syn-string">"EOS"</span>: i == len(tokens) - <span class="syn-number">1</span>,
+        })
+    <span class="syn-keyword">return</span> out
+
+
+crf = sklearn_crfsuite.CRF(algorithm=<span class="syn-string">"lbfgs"</span>, c1=<span class="syn-number">0.1</span>, c2=<span class="syn-number">0.1</span>, max_iterations=<span class="syn-number">100</span>, all_possible_transitions=<span class="syn-keyword">True</span>)
+X_train = [to_features(s) <span class="syn-keyword">for</span> s <span class="syn-keyword">in</span> sentences_tokenized]
+crf.fit(X_train, bio_labels_train)</code></pre><p><code>c1</code> と <code>c2</code> は L1 および L2 正則化です。<code>all_possible_transitions=True</code> により、モデルは不正なシーケンス（例：<code>O</code> の後の <code>I-ORG</code>）が起こりにくいことを学習できます。これが CRF が、制約をあなたが書かなくても BIO の一貫性を強制する仕組みです。</p><h3 id="step-5-what-a-bilstm-crf-adds">ステップ5：BiLSTM-CRF が何を加えるか</h3><p>特徴量が学習されるようになります。入力はトークン埋め込み（GloVe または fastText）です。LSTMは左から右へ、右から左へ読みます。連結された隠れ状態はCRF出力層を通ります。CRFは依然としてタグ列の一貫性を強制し、LSTMが手作業で設計された特徴量を学習された特徴量に置き換えます。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch
+import torch.nn as nn
+
+
+class BiLSTM_CRF_Head(nn.Module):
+    def __init__(self, vocab_size, embed_dim, hidden_dim, n_labels):
+        super().__init__()
+        self.embed = nn.Embedding(vocab_size, embed_dim)
+        self.lstm = nn.LSTM(embed_dim, hidden_dim, bidirectional=True, batch_first=True)
+        self.fc = nn.Linear(hidden_dim * 2, n_labels)
+
+    def forward(self, token_ids):
+        e = self.embed(token_ids)
+        h, _ = self.lstm(e)
+        emissions = self.fc(h)
+        return emissions">Copy</button><code><span class="syn-keyword">import</span> torch
+<span class="syn-keyword">import</span> torch.nn <span class="syn-keyword">as</span> nn
+
+
+<span class="syn-keyword">class</span> BiLSTM_CRF_Head(nn.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, vocab_size, embed_dim, hidden_dim, n_labels):
+        super().__init__()
+        <span class="syn-keyword">self</span>.embed = nn.Embedding(vocab_size, embed_dim)
+        <span class="syn-keyword">self</span>.lstm = nn.LSTM(embed_dim, hidden_dim, bidirectional=<span class="syn-keyword">True</span>, batch_first=<span class="syn-keyword">True</span>)
+        <span class="syn-keyword">self</span>.fc = nn.Linear(hidden_dim * <span class="syn-number">2</span>, n_labels)
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, token_ids):
+        e = <span class="syn-keyword">self</span>.embed(token_ids)
+        h, _ = <span class="syn-keyword">self</span>.lstm(e)
+        emissions = <span class="syn-keyword">self</span>.fc(h)
+        <span class="syn-keyword">return</span> emissions</code></pre><p>CRF層には<code>torchcrf.CRF</code>（pip install pytorch-crf）を使います。手作りのCRF（条件付きランダムフィールド）に対する利得は測れますが、数万文のラベル付きデータがないと予想より小さくなります。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>spaCy は本番向けの NER を最初から備えています。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import spacy
+
+nlp = spacy.load("en_core_web_sm")
+doc = nlp("Apple sued Google over its iPhone search deal in the US.")
+for ent in doc.ents:
+    print(f"{ent.text:20s} {ent.label_}")'>Copy</button><code><span class="syn-keyword">import</span> spacy
+
+nlp = spacy.load(<span class="syn-string">"en_core_web_sm"</span>)
+doc = nlp(<span class="syn-string">"Apple sued Google over its iPhone search deal in the US."</span>)
+<span class="syn-keyword">for</span> ent <span class="syn-keyword">in</span> doc.ents:
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"{ent.text:20s} {ent.label_}"</span>)</code></pre><pre><button class="code-copy" data-code="Apple                ORG
+Google               ORG
+iPhone               ORG
+US                   GPE">Copy</button><code>Apple                ORG
+Google               ORG
+iPhone               ORG
+US                   GPE</code></pre><p><code>iPhone</code>が<code>PRODUCT</code>ではなく<code>ORG</code>とラベル付けされている点に注意——spaCyのsmallモデルは製品エンティティのカバレッジが弱い。大規模モデル（<code>en_core_web_lg</code>）はより良い。トランスフォーマーモデル（<code>en_core_web_trf</code>）はさらに良い。</p><p>BERT ベースの NER における Hugging Face：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from transformers import pipeline
+
+ner = pipeline("ner", model="dslim/bert-base-NER", aggregation_strategy="simple")
+print(ner("Apple sued Google over its iPhone in the US."))'>Copy</button><code><span class="syn-keyword">from</span> transformers <span class="syn-keyword">import</span> pipeline
+
+ner = pipeline(<span class="syn-string">"ner"</span>, model=<span class="syn-string">"dslim/bert-base-NER"</span>, aggregation_strategy=<span class="syn-string">"simple"</span>)
+<span class="syn-keyword">print</span>(ner(<span class="syn-string">"Apple sued Google over its iPhone in the US."</span>))</code></pre><pre><button class="code-copy" data-code="[{'entity_group': 'ORG', 'word': 'Apple', ...},
+ {'entity_group': 'ORG', 'word': 'Google', ...},
+ {'entity_group': 'MISC', 'word': 'iPhone', ...},
+ {'entity_group': 'LOC', 'word': 'US', ...}]">Copy</button><code>[{'entity_group': 'ORG', 'word': 'Apple', ...},
+ {'entity_group': 'ORG', 'word': 'Google', ...},
+ {'entity_group': 'MISC', 'word': 'iPhone', ...},
+ {'entity_group': 'LOC', 'word': 'US', ...}]</code></pre><p><code>aggregation_strategy="simple"</code> は連続する B-X、I-X トークンをスパンにまとめます。これがないと、トークンレベルのラベルになり、自分でまとめる必要があります。</p><h3 id="llm-based-ner-the-2026-option">LLMベースのNER（2026年の選択肢）</h3><p>ゼロショットおよびフューショットのLLM NERは、多くのドメインでファインチューニング済みモデルと競争力があり、ラベル付きデータが乏しいときに劇的に優れる。</p><ul><li><strong>ゼロショットプロンプティング。</strong> LLM にエンティティ型のリストと例のスキーマを渡す。JSON 出力を要求する。そのまま動くが、新規ドメインでは精度は中程度。</li><li><strong>ZeroTuneBio 風のプロンプティング。</strong> タスクを候補抽出 → 意味の説明 → 判断 → 再確認に分解する。多段プロンプト（一発ではない）は、生物医学 NER で精度を大幅に引き上げる。同じパターンが法務、金融、科学の領域でも機能する。</li><li><strong>RAG による動的プロンプト。</strong> 推論呼び出しごとに、小さなアノテーション済みのシードセットから最も類似したラベル付き例を取得し、その場で few-shot プロンプトを構築します。2026 年のベンチマークでは、これにより GPT-4 の生物医学 NER F1 が静的プロンプトより 11〜12% 向上します。</li><li><strong>エンティティタイプ別の分解。</strong> 長い文書では、すべてのエンティティタイプを一度の呼び出しで抽出すると、長さが増えるにつれて再現率が低下します。エンティティタイプごとに 1 回の抽出パスを実行します。推論コストは高くなりますが、精度は大幅に高くなります。これは臨床ノートと法務契約に関する標準的なパターンです。</li></ul><p>2026年の生産推奨：訓練データを集める前にLLMのゼロショットベースラインから始めてください。F1が十分に良いことが多く、微調整は必要ない場合があります。</p><h3 id="where-classical-ner-still-wins">古典的な NER が依然として勝つところ</h3><p>LLM が利用可能でも、次の場合に古典的な NER が勝つ：</p><ul><li>レイテンシ予算は50ms未満である。</li><li>ラベル付きの例が数千件あり、F1 を 98% 以上にする必要があります。</li><li>この領域は安定したオントロジーを持ち、事前学習済みの CRF や BiLSTM がよく転移します。</li><li>規制上の制約により、オンプレミスかつ非生成のモデルが必要となる。</li></ul><h3 id="where-it-falls-apart">破綻するところ</h3><ul><li><strong>ドメインシフト。</strong> CoNLL で訓練された NER を法律契約に適用すると、gazetteer よりも性能が低下します。自分のドメインで微調整します。</li><li><strong>Nested entities.</strong> 「Bank of America Tower」は同時に ORG かつ FACILITY である。標準的な BIO では重複するスパンを表現できない。ネストした NER（マルチパスまたはスパンベースのモデル）が必要。</li><li><strong>長いエンティティ。</strong> "United States Federal Deposit Insurance Corporation." トークンレベルのモデルはこれを分割することがある。<code>aggregation_strategy</code> を使うか、後処理する。</li><li><strong>スパースなタイプ。</strong> DRUG_BRAND、ADVERSE_EVENT、DOSEのような医療NERラベル。汎用モデルには分かりません。ScispacyとBioBERTがそこでの出発点です。</li></ul><h2 id="ship-it" class=" section-ship">送り出す</h2><p><code>outputs/skill-ner-picker.md</code> として保存する：</p><pre><span class="code-lang">markdown</span><button class="code-copy" data-code='---
+name: ner-picker
+description: Pick the right NER approach for a given extraction task.
+version: 1.0.0
+phase: 5
+lesson: 06
+tags: [nlp, ner, extraction]
+---
+
+Given a task description (domain, label set, language, latency, data volume), output:
+
+1. Approach. Rule-based + gazetteer, CRF, BiLSTM-CRF, or transformer fine-tune.
+2. Starting model. Name it (spaCy model ID, Hugging Face checkpoint ID, or "custom, trained from scratch").
+3. Labeling strategy. BIO, BILOU, or span-based. Justify in one sentence.
+4. Evaluation. Use `seqeval`. Always report entity-level F1 (not token-level).
+
+Refuse to recommend fine-tuning a transformer for under 500 labeled examples unless the user already has a pretrained domain model. Flag nested entities as needing span-based or multi-pass models. Require a gazetteer audit if the user mentions "production scale" and labels are unchanged from CoNLL-2003.'>Copy</button><code>---
+name: ner-picker
+description: Pick the right NER approach <span class="syn-keyword">for</span> a given extraction task.
+version: <span class="syn-number">1.0</span>.<span class="syn-number">0</span>
+phase: <span class="syn-number">5</span>
+lesson: <span class="syn-number">06</span>
+tags: [nlp, ner, extraction]
+---
+
+Given a task description (domain, label set, language, latency, data volume), output:
+
+<span class="syn-number">1</span>. Approach. Rule-based + gazetteer, CRF, BiLSTM-CRF, or transformer fine-tune.
+<span class="syn-number">2</span>. Starting model. Name it (spaCy model ID, Hugging Face checkpoint ID, or <span class="syn-string">"custom, trained from scratch"</span>).
+<span class="syn-number">3</span>. Labeling strategy. BIO, BILOU, or span-based. Justify in one sentence.
+<span class="syn-number">4</span>. Evaluation. Use `seqeval`. Always report entity-level F1 (not token-level).
+
+Refuse to recommend fine-tuning a transformer <span class="syn-keyword">for</span> under <span class="syn-number">500</span> labeled examples unless the user already has a pretrained domain model. Flag nested entities as needing span-based or multi-pass models. Require a gazetteer audit <span class="syn-keyword">if</span> the user mentions <span class="syn-string">"production scale"</span> and labels are unchanged <span class="syn-keyword">from</span> CoNLL-<span class="syn-number">2003</span>.</code></pre><h2 id="exercises" class="">演習</h2><ol><li><strong>易しい.</strong> <code>bio_to_spans</code>（<code>spans_to_bio</code>の逆）を実装し、10文で往復の一貫性を検証する。</li><li><strong>中程度。</strong> 上の sklearn-crfsuite CRF を CoNLL-2003 英語 NER データセットで学習する。<code>seqeval</code> でエンティティごとの F1 を報告する。典型的な結果：~84 F1。</li><li><strong>難易度: 高.</strong> ドメイン固有のNERデータセット（医療、法律、金融のいずれか）で <code>distilbert-base-cased</code> をファインチューニングしてください。spaCyのsmallモデルと比較し、データリークのチェックを記録し、驚いた点をまとめます。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>NER</td><td class="col-says">名前を抽出する</td><td>タイプ付きのラベルでトークンスパンにラベルを付ける（PERSON、ORG、GPE、DATEなど）。</td></tr><tr><td>BIO</td><td class="col-says">タギングスキーム</td><td><code>B-X</code> は開始、<code>I-X</code> は継続、<code>O</code> は外部。</td></tr><tr><td>BILOU</td><td class="col-says">より良いBIO</td><td>よりきれいな境界のために<code>L-X</code>（最後）と<code>U-X</code>（単位）を追加する。</td></tr><tr><td>CRF</td><td class="col-says">構造化された分類器</td><td>単なる出力ではなく、ラベル間の遷移をモデル化します。有効なシーケンスを強制します。</td></tr><tr><td>入れ子NER</td><td class="col-says">重なり合うエンティティ</td><td>1つのspanは、その部分spanとは別の実体である。BIOではこれを表現できない。</td></tr><tr><td>エンティティレベルの F1</td><td class="col-says">適切なNERメトリクス</td><td>予測されたスパンは真のスパンと完全に一致する必要がある。トークンレベルのF1は精度を過大評価する。</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/1603.01360" target="_blank" rel="noopener">Lample et al. (2016). Neural Architectures for Named Entity Recognition</a> — BiLSTM-CRFの論文。定番。</li><li><a href="https://arxiv.org/abs/1810.04805" target="_blank" rel="noopener">Devlin et al. (2018). BERT: Pre-training of Deep Bidirectional Transformers</a> — 標準となったトークン分類のパターンを導入。</li><li><a href="https://spacy.io/usage/linguistic-features#named-entities" target="_blank" rel="noopener">spaCy 言語学的特徴 — 固有表現</a> — <code>Doc.ents</code> と <code>Span</code> のすべての属性の実用的なリファレンス。</li><li><a href="https://github.com/chakki-works/seqeval" target="_blank" rel="noopener">seqeval</a> — 正しい指標ライブラリ。常にこれを使ってください。</li></ul><section class="lesson-diagrams"><h2 class="lesson-diagrams-head"><span>図</span><span class="lesson-diagrams-count">1 figure</span></h2><div class="lesson-diagrams-body"><figure><img src="../../../assets/img/static/phases/05-nlp-foundations-to-advanced/06-named-entity-recognition/assets/ner.svg" alt="ner diagram" loading="lazy"><figcaption>ner</figcaption></figure></div></section>
+
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">BIOタギングとは何か？</div><button type="button" class="quiz-opt">エンティティのツリー表現</button><button type="button" class="quiz-opt">バイナリなentity対non-entityのスキーム</button><button type="button" class="quiz-opt">トークンごとのラベル：B-TYPEはエンティティの開始、I-TYPEは内部、Oは外部</button><button type="button" class="quiz-opt">トークン化のスタイル</button><div class="quiz-exp">BIOは、span抽出をB/I/Oのプレフィックス付きのトークン分類に変換する。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">ルールベースの地名辞書（gazetteer）が、本番環境のNER（固有表現認識）で脆いのはなぜですか？</div><button type="button" class="quiz-opt">これらは遅い</button><button type="button" class="quiz-opt">これらは複数トークンのエンティティを扱えない</button><button type="button" class="quiz-opt">これらは新規エンティティのカバレッジがゼロで、曖昧さを解消できない（例：Apple の果物と企業）</button><button type="button" class="quiz-opt">これらは GPU を必要とする</button><div class="quiz-exp">地名辞書は既知の文字列にマッチできますが、意味の曖昧性解消や未知の名前への一般化はできません。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">check</span><div class="quiz-question">NER において HMM よりも CRF が有利な主な点とは何か。</div><button type="button" class="quiz-opt">CRFはViterbiアルゴリズムを必要としません</button><button type="button" class="quiz-opt">CRFは識別的であり、任意の特徴（形状、大文字・小文字、隣接要素）を混在させられます</button><button type="button" class="quiz-opt">CRFはより高速です</button><button type="button" class="quiz-opt">CRFは学習データを必要としません</button><div class="quiz-exp">CRFは識別的であり、リッチで重複する特徴に対して条件付けできます</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">check</span><div class="quiz-question">BiLSTM-CRFアーキテクチャでは、CRFレイヤーはどのような役割を果たしますか？</div><button type="button" class="quiz-opt">トークン化を実行する</button><button type="button" class="quiz-opt">埋め込みを置き換える</button><button type="button" class="quiz-opt">LSTMを事前訓練する</button><button type="button" class="quiz-opt">LSTMの出力の上にタグ間遷移をモデル化することで、有効なBIOタグ列を強制します</button><div class="quiz-exp">LSTM 特徴量の上にある CRF は、ラベル間の依存関係をモデル化し、不正な系列を排除する。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">check</span><div class="quiz-question">なぜNERはトークン単位のF1ではなくエンティティ単位のF1で評価しなければならないのですか？</div><button type="button" class="quiz-opt">予測されたスパンは真のスパンと完全に一致しなければならない。トークン単位のF1は部分一致を数えることで精度を過大評価する</button><button type="button" class="quiz-opt">エンティティレベルのF1はHuggingFaceで要求される</button><button type="button" class="quiz-opt">トークンレベルのF1はBIOを扱えません</button><button type="button" class="quiz-opt">エンティティレベルのF1は計算しやすい</button><div class="quiz-exp">スパン完全一致が意味のある指標です。トークンレベルのF1は部分的な重なりによってスコアを不当に高くします。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">HuggingFaceのNERパイプラインでaggregation_strategy=&#x27;simple&#x27;は何をしますか？</div><button type="button" class="quiz-opt">最も確信度の高いエンティティのみを返す</button><button type="button" class="quiz-opt">連続する B-X と I-X トークンを単一のスパンにマージする</button><button type="button" class="quiz-opt">出力を小文字化する</button><button type="button" class="quiz-opt">トークン化をスキップする</button><div class="quiz-exp">それが同じタイプの連続する BIO トークンをスパンレベルのエンティティに統合します。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜ標準的なBIOはネストされたエンティティで失敗するのか？</div><button type="button" class="quiz-opt">BIO はフラットなトークン単位のスキームであり、異なるタイプの2つの重複スパンを表現できない</button><button type="button" class="quiz-opt">BIO はトランスフォーマーを必要とする</button><button type="button" class="quiz-opt">BIO は複数トークンのエンティティを表せない</button><button type="button" class="quiz-opt">BIO はタイプラベルを落とす</button><div class="quiz-exp">BIO はトークンごとに1つのラベルを割り当て、入れ子のスパンは複数パスまたはスパンベースのモデルを必要とする。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">2026 年に古典的な NER（CRF または BiLSTM-CRF）が LLM を依然として上回るのはどんなときか？</div><button type="button" class="quiz-opt">オープンドメインのナラティブでは</button><button type="button" class="quiz-opt">入れ子のエンティティでは</button><button type="button" class="quiz-opt">入力が英語の場合</button><button type="button" class="quiz-opt">厳しいレイテンシ予算、豊富なラベル、安定したオントロジー、または非生成的な規制制約の下で</button><div class="quiz-exp">古典的なNERはレイテンシ、ラベル付きデータの状況、固定されたオントロジー、オンプレミスの制約において勝る。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/05-nlp-foundations-to-advanced/05-sentiment-analysis/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">感情分析</div></a><a class="pg-next" href="../../../phases/05-nlp-foundations-to-advanced/07-pos-tagging-parsing/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">POS タグ付けと構文解析</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,875 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>特徴エンジニアリングと選択｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/08-feature-engineering/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="特徴エンジニアリングと選択｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/08-feature-engineering/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="特徴エンジニアリングと選択｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ02 機械学習の基礎", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/"}, {"@type": "ListItem", "position": 3, "name": "特徴エンジニアリングと選択", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/08-feature-engineering/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "特徴エンジニアリングと選択", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/08-feature-engineering/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item active" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><div class="nav-lessons"><a href="../../../phases/02-ml-fundamentals/01-what-is-machine-learning/index.html">01 What Is Machine Learning</a><a href="../../../phases/02-ml-fundamentals/02-linear-regression/index.html">02 線形回帰</a><a href="../../../phases/02-ml-fundamentals/03-logistic-regression/index.html">03 ロジスティック回帰（Logistic Regression）</a><a href="../../../phases/02-ml-fundamentals/04-decision-trees/index.html">04 決定木とランダムフォレスト</a><a href="../../../phases/02-ml-fundamentals/05-support-vector-machines/index.html">05 サポートベクターマシン</a><a href="../../../phases/02-ml-fundamentals/06-knn-and-distances/index.html">06 K近傍法と距離</a><a href="../../../phases/02-ml-fundamentals/07-unsupervised-learning/index.html">07 教師なし学習</a><a class="active" href="../../../phases/02-ml-fundamentals/08-feature-engineering/index.html">08 特徴エンジニアリングと選択</a><a href="../../../phases/02-ml-fundamentals/09-model-evaluation/index.html">09 モデル評価</a><a href="../../../phases/02-ml-fundamentals/10-bias-variance/index.html">10 バイアス・分散トレードオフ</a><a href="../../../phases/02-ml-fundamentals/11-ensemble-methods/index.html">11 アンサンブル手法</a><a href="../../../phases/02-ml-fundamentals/12-hyperparameter-tuning/index.html">12 ハイパーパラメータのチューニング</a><a href="../../../phases/02-ml-fundamentals/13-ml-pipelines/index.html">13 ML Pipelines</a><a href="../../../phases/02-ml-fundamentals/14-naive-bayes/index.html">14 ナイーブベイズ</a><a href="../../../phases/02-ml-fundamentals/15-time-series/index.html">15 時系列の基礎</a><a href="../../../phases/02-ml-fundamentals/16-anomaly-detection/index.html">16 異常検出</a><a href="../../../phases/02-ml-fundamentals/17-imbalanced-data/index.html">17 不均衡データの処理</a><a href="../../../phases/02-ml-fundamentals/18-feature-selection/index.html">18 特徴選択</a><a href="../../../phases/02-ml-fundamentals/19-ml-system-design/index.html">19 ML System Design — From Problem to Deployed Model</a><a href="../../../phases/02-ml-fundamentals/20-model-monitoring-and-drift/index.html">20 生産環境でのモデルの監視 — データドリフトとコンセプトドリフト</a><a href="../../../phases/02-ml-fundamentals/21-feature-stores-and-training-serving-skew/index.html">21 機能ストアと学習・サービングのずれ</a></div><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/02-ml-fundamentals/index.html">02 機械学習の基礎</a><span>/</span><span>特徴エンジニアリングと選択</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">特徴エンジニアリングと選択</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: フェーズ 1（機械学習のための統計、線形代数）、フェーズ 2 レッスン 1〜7</span></div>
+</header>
+<article class="content">
+<div class="motto">優れた機能は1000個のデータポイントに値します。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>数値変換（標準化、最小-最大スケーリング、対数変換、ビニング）を実装し、それぞれが適切なときを説明する</li><li>カテゴリ特徴量に対するワンホット、ラベル、ターゲットエンコーディングを構築し、ターゲットエンコーディングにおけるデータリークのリスクを特定する</li><li>TF-IDFベクトライザをゼロから構築し、テキスト分類において生の単語カウントを上回る理由を説明する</li><li>次元を削減するために、フィルタベースの特徴選択（分散しきい値、相関、相互情報量）を適用する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">データセットがあります。アルゴリズムを選び、学習します。結果は並ではありません。より高度なアルゴリズムを試します。まだ並ではありません。1週間かけてハイパーパラメータを調整します。わずかな改善です。</p><p>次に、誰かが生データをより良い特徴に変換すると、単純なロジスティック回帰が調整済みの勾配ブースティングアンサンブルを上回ります。</p><p>これは絶えず起こる。古典的機械学習では、アルゴリズムの選択よりもデータの表現の方が重要だ。「square footage（面積）」と「number of bedrooms（寝室数）」を使った住宅価格モデルは、学習器がどれほど高度でも「address as a raw string（住所をそのままの文字列）」を使ったモデルに勝つ。アルゴリズムは与えられたものしか扱えない。</p><p>特徴量エンジニアリングとは、データを、モデルがパターンを見つけやすくする表現に変換するプロセスです。特徴量選択とは、信号を増やさずにノイズだけを増やす特徴量を捨てていくプロセスです。この2つは、古典的な機械学習（ML）において最もレバレッジの高い活動です。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-feature-pipeline">特徴パイプライン</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
+    A[Raw Data] --&gt; B[Handle Missing Values]
+    B --&gt; C[Numerical Transforms]
+    B --&gt; D[Categorical Encoding]
+    B --&gt; E[Text Features]
+    C --&gt; F[Feature Interactions]
+    D --&gt; F
+    E --&gt; F
+    F --&gt; G[Feature Selection]
+    G --&gt; H[Model-Ready Data]</div></div></div></details><h3 id="numerical-features">Numerical Features</h3><p>Raw の数値はモデルでそのまま使えることはほとんどない。一般的な変換：</p><p><strong>スケーリング：</strong> 距離ベースのアルゴリズム（K-Means、KNN、SVM）がすべての特徴量を等しく扱えるように、特徴量を同じ範囲に合わせる。Min-max スケーリングは [0, 1] に写像する。標準化（z-score）は平均0、標準偏差1に写像する。</p><p><strong>ログ変換：</strong> 右に裾を引いた分布（所得、人口、単語数）を圧縮する。乗法的な関係を加法的な関係に変える。</p><p><strong>ビニング:</strong> 連続値をカテゴリに変換する。特徴量とターゲットの関係が非線形だが段階的（例：年齢層）なときに有用。</p><p><strong>ポリシーフィーチャー：</strong> <span class="math-inline" data-math="inline">x^2</span>、<span class="math-inline" data-math="inline">x^3</span>、<span class="math-inline" data-math="inline">x_1 x_2</span> の項を生成する。線形モデルが非線形関係を捉えられるようになるが、特徴量は増える。</p><h3 id="categorical-features">カテゴリ特徴</h3><p>モデルには数値が必要です。カテゴリにはエンコーディングが必要です。</p><p><strong>ワンホットエンコーディング:</strong> 各カテゴリにバイナリ列を作成します。"color = red/blue/green" は3つの列になります: is_red、is_blue、is_green。低カーディナリティの特徴にはよく効きますが、カテゴリが多いと爆発します。</p><p><strong>ラベルエンコーディング:</strong> 各カテゴリを整数にマップする：red=0、blue=1、green=2。誤った順序を導入する（モデルがgreen &gt; blue &gt; redだと考えるかもしれない）。個々の値で分割するツリーベースモデルにのみ適切である。</p><p><strong>ターゲットエンコーディング：</strong> 各カテゴリを、そのカテゴリのターゲット変数の平均で置き換えます。強力ですが危険です。データリークのリスクが高い。トレーニングデータでのみ計算し、テストデータに適用しなければなりません。</p><h3 id="text-features">テキスト特徴</h3><p><strong>カウントベクトルライザー：</strong> 文書内で各単語が何回現れるかを数えます。「the cat sat on the mat」は{the: 2, cat: 1, sat: 1, on: 1, mat: 1}になります。</p><p><strong>TF-IDF：</strong> 用語頻度・逆文書頻度。単語を、文書間でどれだけユニークかによって重み付けします。「the」のような共通語は低い重みになります。まれで特徴的な単語は高い重みになります。</p><div class="math-display" data-math="display">\begin{aligned}
+\text{TF}(\text{word}, \text{doc}) &amp;= \frac{\text{count(word in doc)}}{\text{total words in doc}} \\
+\text{IDF}(\text{word}) &amp;= \log \frac{\text{total docs}}{\text{docs containing word}} \\
+\text{TF-IDF} &amp;= \text{TF} \cdot \text{IDF}
+\end{aligned}</div><h3 id="missing-values">欠損値</h3><p>本物のデータには欠損がある。対策：</p><ul><li><strong>行を削除:</strong> 欠損データが稀でランダムな場合のみ</li><li><strong>平均/中央値補完</strong>: 単純で、分布の形状を保つ（中央値は外れ値により頑健）</li><li><strong>モードの補完：</strong> カテゴリ特徴量の場合</li><li><strong>インジケータ列：</strong> 補完する前にバイナリ列「was_this_missing」を追加する。データが欠けていること自体が情報になり得る</li><li><strong>フォワード／バックワードフィル:</strong> 時系列データの場合</li></ul><h3 id="feature-interaction">特徴の相互作用</h3><p>ときに関係は組み合わせの中にあります。「Height」と「weight」だけでは<span class="math-inline" data-math="inline">\text{BMI} = \text{weight} / \text{height}^2</span>よりも予測力が低いです。特徴の相互作用は特徴空間を掛け合わせるため、ドメイン知識を使って適切なものを選びます。</p><h3 id="feature-selection">特徴選択</h3><p>特徴が多いことが常に良いとは限らない。無関係な特徴はノイズを増やし、学習時間を増やし、過学習を引き起こすことがある。</p><p><strong>フィルタ手法（モデル前）:</strong></p><ul><li>相関: 互いに高相関の特徴を削除する（冗長）</li><li>相互情報量：特徴量を知ることがターゲットについての不確実性をどれだけ減らすかを測る</li><li>分散しきい値: ほとんど変化しない特徴を削除する</li></ul><p><strong>ラッパーメソッド（モデルベース）：</strong></p><ul><li>L1正則化（Lasso）: 無関係な特徴の重みをちょうど0に駆動する</li><li>再帰的特徴選択：学習し、最も重要でない特徴を削除し、繰り返す</li></ul><p><strong>なぜ選択が重要か：</strong> 良好な特徴が10個あるモデルは、良好な特徴10個とノイズの多い特徴90個を持つモデルより通常は優れる。ノイズの多い特徴は、モデルに、一般化しない訓練データのパターンに過適合する機会を与える。</p><div class="lesson-figure" data-figure="feature-scaling"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">feature-scaling</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-numerical-transforms-from-scratch">ステップ 1: 数値変換をゼロから実装（Numerical transforms from scratch）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import math
+
+
+def min_max_scale(values):
+    min_val = min(values)
+    max_val = max(values)
+    if max_val == min_val:
+        return [0.0] * len(values)
+    return [(v - min_val) / (max_val - min_val) for v in values]
+
+
+def standardize(values):
+    n = len(values)
+    mean = sum(values) / n
+    variance = sum((v - mean) ** 2 for v in values) / n
+    std = math.sqrt(variance) if variance &gt; 0 else 1.0
+    return [(v - mean) / std for v in values]
+
+
+def log_transform(values):
+    return [math.log(v + 1) for v in values]
+
+
+def bin_values(values, n_bins=5):
+    min_val = min(values)
+    max_val = max(values)
+    bin_width = (max_val - min_val) / n_bins
+    if bin_width == 0:
+        return [0] * len(values)
+    result = []
+    for v in values:
+        bin_idx = int((v - min_val) / bin_width)
+        bin_idx = min(bin_idx, n_bins - 1)
+        result.append(bin_idx)
+    return result
+
+
+def polynomial_features(row, degree=2):
+    n = len(row)
+    result = list(row)
+    if degree &gt;= 2:
+        for i in range(n):
+            result.append(row[i] ** 2)
+        for i in range(n):
+            for j in range(i + 1, n):
+                result.append(row[i] * row[j])
+    return result">Copy</button><code><span class="syn-keyword">import</span> math
+
+
+<span class="syn-keyword">def</span> min_max_scale(values):
+    min_val = min(values)
+    max_val = max(values)
+    <span class="syn-keyword">if</span> max_val == min_val:
+        <span class="syn-keyword">return</span> [<span class="syn-number">0.0</span>] * len(values)
+    <span class="syn-keyword">return</span> [(v - min_val) / (max_val - min_val) <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> values]
+
+
+<span class="syn-keyword">def</span> standardize(values):
+    n = len(values)
+    mean = sum(values) / n
+    variance = sum((v - mean) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> values) / n
+    std = math.sqrt(variance) <span class="syn-keyword">if</span> variance &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">1.0</span>
+    <span class="syn-keyword">return</span> [(v - mean) / std <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> values]
+
+
+<span class="syn-keyword">def</span> log_transform(values):
+    <span class="syn-keyword">return</span> [math.log(v + <span class="syn-number">1</span>) <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> values]
+
+
+<span class="syn-keyword">def</span> bin_values(values, n_bins=<span class="syn-number">5</span>):
+    min_val = min(values)
+    max_val = max(values)
+    bin_width = (max_val - min_val) / n_bins
+    <span class="syn-keyword">if</span> bin_width == <span class="syn-number">0</span>:
+        <span class="syn-keyword">return</span> [<span class="syn-number">0</span>] * len(values)
+    result = []
+    <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> values:
+        bin_idx = int((v - min_val) / bin_width)
+        bin_idx = min(bin_idx, n_bins - <span class="syn-number">1</span>)
+        result.append(bin_idx)
+    <span class="syn-keyword">return</span> result
+
+
+<span class="syn-keyword">def</span> polynomial_features(row, degree=<span class="syn-number">2</span>):
+    n = len(row)
+    result = list(row)
+    <span class="syn-keyword">if</span> degree &gt;= <span class="syn-number">2</span>:
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(n):
+            result.append(row[i] ** <span class="syn-number">2</span>)
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(n):
+            <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(i + <span class="syn-number">1</span>, n):
+                result.append(row[i] * row[j])
+    <span class="syn-keyword">return</span> result</code></pre><h3 id="step-2-categorical-encoding-from-scratch">ステップ2：カテゴリエンコーディングをゼロから</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def one_hot_encode(values):
+    categories = sorted(set(values))
+    cat_to_idx = {cat: i for i, cat in enumerate(categories)}
+    n_cats = len(categories)
+
+    encoded = []
+    for v in values:
+        row = [0] * n_cats
+        row[cat_to_idx[v]] = 1
+        encoded.append(row)
+
+    return encoded, categories
+
+
+def label_encode(values):
+    categories = sorted(set(values))
+    cat_to_int = {cat: i for i, cat in enumerate(categories)}
+    return [cat_to_int[v] for v in values], cat_to_int
+
+
+def target_encode(feature_values, target_values, smoothing=10):
+    global_mean = sum(target_values) / len(target_values)
+
+    category_stats = {}
+    for feat, target in zip(feature_values, target_values):
+        if feat not in category_stats:
+            category_stats[feat] = {"sum": 0.0, "count": 0}
+        category_stats[feat]["sum"] += target
+        category_stats[feat]["count"] += 1
+
+    encoding = {}
+    for cat, stats in category_stats.items():
+        cat_mean = stats["sum"] / stats["count"]
+        weight = stats["count"] / (stats["count"] + smoothing)
+        encoding[cat] = weight * cat_mean + (1 - weight) * global_mean
+
+    return [encoding[v] for v in feature_values], encoding'>Copy</button><code><span class="syn-keyword">def</span> one_hot_encode(values):
+    categories = sorted(set(values))
+    cat_to_idx = {cat: i <span class="syn-keyword">for</span> i, cat <span class="syn-keyword">in</span> enumerate(categories)}
+    n_cats = len(categories)
+
+    encoded = []
+    <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> values:
+        row = [<span class="syn-number">0</span>] * n_cats
+        row[cat_to_idx[v]] = <span class="syn-number">1</span>
+        encoded.append(row)
+
+    <span class="syn-keyword">return</span> encoded, categories
+
+
+<span class="syn-keyword">def</span> label_encode(values):
+    categories = sorted(set(values))
+    cat_to_int = {cat: i <span class="syn-keyword">for</span> i, cat <span class="syn-keyword">in</span> enumerate(categories)}
+    <span class="syn-keyword">return</span> [cat_to_int[v] <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> values], cat_to_int
+
+
+<span class="syn-keyword">def</span> target_encode(feature_values, target_values, smoothing=<span class="syn-number">10</span>):
+    global_mean = sum(target_values) / len(target_values)
+
+    category_stats = {}
+    <span class="syn-keyword">for</span> feat, target <span class="syn-keyword">in</span> zip(feature_values, target_values):
+        <span class="syn-keyword">if</span> feat <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> category_stats:
+            category_stats[feat] = {<span class="syn-string">"sum"</span>: <span class="syn-number">0.0</span>, <span class="syn-string">"count"</span>: <span class="syn-number">0</span>}
+        category_stats[feat][<span class="syn-string">"sum"</span>] += target
+        category_stats[feat][<span class="syn-string">"count"</span>] += <span class="syn-number">1</span>
+
+    encoding = {}
+    <span class="syn-keyword">for</span> cat, stats <span class="syn-keyword">in</span> category_stats.items():
+        cat_mean = stats[<span class="syn-string">"sum"</span>] / stats[<span class="syn-string">"count"</span>]
+        weight = stats[<span class="syn-string">"count"</span>] / (stats[<span class="syn-string">"count"</span>] + smoothing)
+        encoding[cat] = weight * cat_mean + (<span class="syn-number">1</span> - weight) * global_mean
+
+    <span class="syn-keyword">return</span> [encoding[v] <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> feature_values], encoding</code></pre><h3 id="step-3-text-features-from-scratch">ステップ3：テキスト特徴量を自作する</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def count_vectorize(documents):
+    vocab = {}
+    idx = 0
+    for doc in documents:
+        for word in doc.lower().split():
+            if word not in vocab:
+                vocab[word] = idx
+                idx += 1
+
+    vectors = []
+    for doc in documents:
+        vec = [0] * len(vocab)
+        for word in doc.lower().split():
+            vec[vocab[word]] += 1
+        vectors.append(vec)
+
+    return vectors, vocab
+
+
+def tfidf(documents):
+    n_docs = len(documents)
+
+    vocab = {}
+    idx = 0
+    for doc in documents:
+        for word in doc.lower().split():
+            if word not in vocab:
+                vocab[word] = idx
+                idx += 1
+
+    doc_freq = {}
+    for doc in documents:
+        seen = set()
+        for word in doc.lower().split():
+            if word not in seen:
+                doc_freq[word] = doc_freq.get(word, 0) + 1
+                seen.add(word)
+
+    vectors = []
+    for doc in documents:
+        words = doc.lower().split()
+        word_count = len(words)
+        tf_map = {}
+        for word in words:
+            tf_map[word] = tf_map.get(word, 0) + 1
+
+        vec = [0.0] * len(vocab)
+        for word, count in tf_map.items():
+            tf = count / word_count
+            idf = math.log(n_docs / doc_freq[word])
+            vec[vocab[word]] = tf * idf
+        vectors.append(vec)
+
+    return vectors, vocab">Copy</button><code><span class="syn-keyword">def</span> count_vectorize(documents):
+    vocab = {}
+    idx = <span class="syn-number">0</span>
+    <span class="syn-keyword">for</span> doc <span class="syn-keyword">in</span> documents:
+        <span class="syn-keyword">for</span> word <span class="syn-keyword">in</span> doc.lower().split():
+            <span class="syn-keyword">if</span> word <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> vocab:
+                vocab[word] = idx
+                idx += <span class="syn-number">1</span>
+
+    vectors = []
+    <span class="syn-keyword">for</span> doc <span class="syn-keyword">in</span> documents:
+        vec = [<span class="syn-number">0</span>] * len(vocab)
+        <span class="syn-keyword">for</span> word <span class="syn-keyword">in</span> doc.lower().split():
+            vec[vocab[word]] += <span class="syn-number">1</span>
+        vectors.append(vec)
+
+    <span class="syn-keyword">return</span> vectors, vocab
+
+
+<span class="syn-keyword">def</span> tfidf(documents):
+    n_docs = len(documents)
+
+    vocab = {}
+    idx = <span class="syn-number">0</span>
+    <span class="syn-keyword">for</span> doc <span class="syn-keyword">in</span> documents:
+        <span class="syn-keyword">for</span> word <span class="syn-keyword">in</span> doc.lower().split():
+            <span class="syn-keyword">if</span> word <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> vocab:
+                vocab[word] = idx
+                idx += <span class="syn-number">1</span>
+
+    doc_freq = {}
+    <span class="syn-keyword">for</span> doc <span class="syn-keyword">in</span> documents:
+        seen = set()
+        <span class="syn-keyword">for</span> word <span class="syn-keyword">in</span> doc.lower().split():
+            <span class="syn-keyword">if</span> word <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> seen:
+                doc_freq[word] = doc_freq.get(word, <span class="syn-number">0</span>) + <span class="syn-number">1</span>
+                seen.add(word)
+
+    vectors = []
+    <span class="syn-keyword">for</span> doc <span class="syn-keyword">in</span> documents:
+        words = doc.lower().split()
+        word_count = len(words)
+        tf_map = {}
+        <span class="syn-keyword">for</span> word <span class="syn-keyword">in</span> words:
+            tf_map[word] = tf_map.get(word, <span class="syn-number">0</span>) + <span class="syn-number">1</span>
+
+        vec = [<span class="syn-number">0.0</span>] * len(vocab)
+        <span class="syn-keyword">for</span> word, count <span class="syn-keyword">in</span> tf_map.items():
+            tf = count / word_count
+            idf = math.log(n_docs / doc_freq[word])
+            vec[vocab[word]] = tf * idf
+        vectors.append(vec)
+
+    <span class="syn-keyword">return</span> vectors, vocab</code></pre><h3 id="step-4-missing-value-imputation-from-scratch">ステップ4: 欠損値補完をゼロから実装</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def impute_mean(values):
+    present = [v for v in values if v is not None]
+    if not present:
+        return [0.0] * len(values), 0.0
+    mean = sum(present) / len(present)
+    return [v if v is not None else mean for v in values], mean
+
+
+def impute_median(values):
+    present = sorted(v for v in values if v is not None)
+    if not present:
+        return [0.0] * len(values), 0.0
+    n = len(present)
+    if n % 2 == 0:
+        median = (present[n // 2 - 1] + present[n // 2]) / 2
+    else:
+        median = present[n // 2]
+    return [v if v is not None else median for v in values], median
+
+
+def impute_mode(values):
+    present = [v for v in values if v is not None]
+    if not present:
+        return values, None
+    counts = {}
+    for v in present:
+        counts[v] = counts.get(v, 0) + 1
+    mode = max(counts, key=counts.get)
+    return [v if v is not None else mode for v in values], mode
+
+
+def add_missing_indicator(values):
+    return [0 if v is not None else 1 for v in values]">Copy</button><code><span class="syn-keyword">def</span> impute_mean(values):
+    present = [v <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> values <span class="syn-keyword">if</span> v <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span>]
+    <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> present:
+        <span class="syn-keyword">return</span> [<span class="syn-number">0.0</span>] * len(values), <span class="syn-number">0.0</span>
+    mean = sum(present) / len(present)
+    <span class="syn-keyword">return</span> [v <span class="syn-keyword">if</span> v <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span> <span class="syn-keyword">else</span> mean <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> values], mean
+
+
+<span class="syn-keyword">def</span> impute_median(values):
+    present = sorted(v <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> values <span class="syn-keyword">if</span> v <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span>)
+    <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> present:
+        <span class="syn-keyword">return</span> [<span class="syn-number">0.0</span>] * len(values), <span class="syn-number">0.0</span>
+    n = len(present)
+    <span class="syn-keyword">if</span> n % <span class="syn-number">2</span> == <span class="syn-number">0</span>:
+        median = (present[n // <span class="syn-number">2</span> - <span class="syn-number">1</span>] + present[n // <span class="syn-number">2</span>]) / <span class="syn-number">2</span>
+    <span class="syn-keyword">else</span>:
+        median = present[n // <span class="syn-number">2</span>]
+    <span class="syn-keyword">return</span> [v <span class="syn-keyword">if</span> v <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span> <span class="syn-keyword">else</span> median <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> values], median
+
+
+<span class="syn-keyword">def</span> impute_mode(values):
+    present = [v <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> values <span class="syn-keyword">if</span> v <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span>]
+    <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> present:
+        <span class="syn-keyword">return</span> values, <span class="syn-keyword">None</span>
+    counts = {}
+    <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> present:
+        counts[v] = counts.get(v, <span class="syn-number">0</span>) + <span class="syn-number">1</span>
+    mode = max(counts, key=counts.get)
+    <span class="syn-keyword">return</span> [v <span class="syn-keyword">if</span> v <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span> <span class="syn-keyword">else</span> mode <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> values], mode
+
+
+<span class="syn-keyword">def</span> add_missing_indicator(values):
+    <span class="syn-keyword">return</span> [<span class="syn-number">0</span> <span class="syn-keyword">if</span> v <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span> <span class="syn-keyword">else</span> <span class="syn-number">1</span> <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> values]</code></pre><h3 id="step-5-feature-selection-from-scratch">ステップ5：特徴選択をゼロから実装</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def correlation(x, y):
+    n = len(x)
+    mean_x = sum(x) / n
+    mean_y = sum(y) / n
+    cov = sum((xi - mean_x) * (yi - mean_y) for xi, yi in zip(x, y)) / n
+    std_x = math.sqrt(sum((xi - mean_x) ** 2 for xi in x) / n)
+    std_y = math.sqrt(sum((yi - mean_y) ** 2 for yi in y) / n)
+    if std_x == 0 or std_y == 0:
+        return 0.0
+    return cov / (std_x * std_y)
+
+
+def mutual_information(feature, target, n_bins=10):
+    feat_min = min(feature)
+    feat_max = max(feature)
+    bin_width = (feat_max - feat_min) / n_bins if feat_max != feat_min else 1.0
+    feat_binned = [
+        min(int((f - feat_min) / bin_width), n_bins - 1) for f in feature
+    ]
+
+    n = len(feature)
+    target_classes = sorted(set(target))
+
+    feat_bins = sorted(set(feat_binned))
+    p_feat = {}
+    for b in feat_bins:
+        p_feat[b] = feat_binned.count(b) / n
+
+    p_target = {}
+    for t in target_classes:
+        p_target[t] = target.count(t) / n
+
+    mi = 0.0
+    for b in feat_bins:
+        for t in target_classes:
+            joint_count = sum(
+                1 for fb, tv in zip(feat_binned, target) if fb == b and tv == t
+            )
+            p_joint = joint_count / n
+            if p_joint &gt; 0:
+                mi += p_joint * math.log(p_joint / (p_feat[b] * p_target[t]))
+
+    return mi
+
+
+def variance_threshold(features, threshold=0.01):
+    n_features = len(features[0])
+    n_samples = len(features)
+    selected = []
+
+    for j in range(n_features):
+        col = [features[i][j] for i in range(n_samples)]
+        mean = sum(col) / n_samples
+        var = sum((v - mean) ** 2 for v in col) / n_samples
+        if var &gt;= threshold:
+            selected.append(j)
+
+    return selected
+
+
+def remove_correlated(features, threshold=0.9):
+    n_features = len(features[0])
+    n_samples = len(features)
+
+    to_remove = set()
+    for i in range(n_features):
+        if i in to_remove:
+            continue
+        col_i = [features[r][i] for r in range(n_samples)]
+        for j in range(i + 1, n_features):
+            if j in to_remove:
+                continue
+            col_j = [features[r][j] for r in range(n_samples)]
+            corr = abs(correlation(col_i, col_j))
+            if corr &gt;= threshold:
+                to_remove.add(j)
+
+    return [i for i in range(n_features) if i not in to_remove]">Copy</button><code><span class="syn-keyword">def</span> correlation(x, y):
+    n = len(x)
+    mean_x = sum(x) / n
+    mean_y = sum(y) / n
+    cov = sum((xi - mean_x) * (yi - mean_y) <span class="syn-keyword">for</span> xi, yi <span class="syn-keyword">in</span> zip(x, y)) / n
+    std_x = math.sqrt(sum((xi - mean_x) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> xi <span class="syn-keyword">in</span> x) / n)
+    std_y = math.sqrt(sum((yi - mean_y) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> yi <span class="syn-keyword">in</span> y) / n)
+    <span class="syn-keyword">if</span> std_x == <span class="syn-number">0</span> <span class="syn-keyword">or</span> std_y == <span class="syn-number">0</span>:
+        <span class="syn-keyword">return</span> <span class="syn-number">0.0</span>
+    <span class="syn-keyword">return</span> cov / (std_x * std_y)
+
+
+<span class="syn-keyword">def</span> mutual_information(feature, target, n_bins=<span class="syn-number">10</span>):
+    feat_min = min(feature)
+    feat_max = max(feature)
+    bin_width = (feat_max - feat_min) / n_bins <span class="syn-keyword">if</span> feat_max != feat_min <span class="syn-keyword">else</span> <span class="syn-number">1.0</span>
+    feat_binned = [
+        min(int((f - feat_min) / bin_width), n_bins - <span class="syn-number">1</span>) <span class="syn-keyword">for</span> f <span class="syn-keyword">in</span> feature
+    ]
+
+    n = len(feature)
+    target_classes = sorted(set(target))
+
+    feat_bins = sorted(set(feat_binned))
+    p_feat = {}
+    <span class="syn-keyword">for</span> b <span class="syn-keyword">in</span> feat_bins:
+        p_feat[b] = feat_binned.count(b) / n
+
+    p_target = {}
+    <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> target_classes:
+        p_target[t] = target.count(t) / n
+
+    mi = <span class="syn-number">0.0</span>
+    <span class="syn-keyword">for</span> b <span class="syn-keyword">in</span> feat_bins:
+        <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> target_classes:
+            joint_count = sum(
+                <span class="syn-number">1</span> <span class="syn-keyword">for</span> fb, tv <span class="syn-keyword">in</span> zip(feat_binned, target) <span class="syn-keyword">if</span> fb == b <span class="syn-keyword">and</span> tv == t
+            )
+            p_joint = joint_count / n
+            <span class="syn-keyword">if</span> p_joint &gt; <span class="syn-number">0</span>:
+                mi += p_joint * math.log(p_joint / (p_feat[b] * p_target[t]))
+
+    <span class="syn-keyword">return</span> mi
+
+
+<span class="syn-keyword">def</span> variance_threshold(features, threshold=<span class="syn-number">0.01</span>):
+    n_features = len(features[<span class="syn-number">0</span>])
+    n_samples = len(features)
+    selected = []
+
+    <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(n_features):
+        col = [features[i][j] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(n_samples)]
+        mean = sum(col) / n_samples
+        var = sum((v - mean) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> col) / n_samples
+        <span class="syn-keyword">if</span> var &gt;= threshold:
+            selected.append(j)
+
+    <span class="syn-keyword">return</span> selected
+
+
+<span class="syn-keyword">def</span> remove_correlated(features, threshold=<span class="syn-number">0.9</span>):
+    n_features = len(features[<span class="syn-number">0</span>])
+    n_samples = len(features)
+
+    to_remove = set()
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(n_features):
+        <span class="syn-keyword">if</span> i <span class="syn-keyword">in</span> to_remove:
+            <span class="syn-keyword">continue</span>
+        col_i = [features[r][i] <span class="syn-keyword">for</span> r <span class="syn-keyword">in</span> range(n_samples)]
+        <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(i + <span class="syn-number">1</span>, n_features):
+            <span class="syn-keyword">if</span> j <span class="syn-keyword">in</span> to_remove:
+                <span class="syn-keyword">continue</span>
+            col_j = [features[r][j] <span class="syn-keyword">for</span> r <span class="syn-keyword">in</span> range(n_samples)]
+            corr = abs(correlation(col_i, col_j))
+            <span class="syn-keyword">if</span> corr &gt;= threshold:
+                to_remove.add(j)
+
+    <span class="syn-keyword">return</span> [i <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(n_features) <span class="syn-keyword">if</span> i <span class="syn-keyword">not</span> <span class="syn-keyword">in</span> to_remove]</code></pre><h3 id="step-6-full-pipeline-and-demo">ステップ6：フルパイプラインとデモ</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='import random
+
+
+def make_housing_data(n=200, seed=42):
+    random.seed(seed)
+    data = []
+    for _ in range(n):
+        sqft = random.uniform(500, 5000)
+        bedrooms = random.choice([1, 2, 3, 4, 5])
+        age = random.uniform(0, 50)
+        neighborhood = random.choice(["downtown", "suburbs", "rural"])
+        has_pool = random.choice([True, False])
+
+        sqft_with_missing = sqft if random.random() &gt; 0.05 else None
+        age_with_missing = age if random.random() &gt; 0.08 else None
+
+        price = (
+            50 * sqft
+            + 20000 * bedrooms
+            - 1000 * age
+            + (50000 if neighborhood == "downtown" else 10000 if neighborhood == "suburbs" else 0)
+            + (15000 if has_pool else 0)
+            + random.gauss(0, 20000)
+        )
+
+        data.append({
+            "sqft": sqft_with_missing,
+            "bedrooms": bedrooms,
+            "age": age_with_missing,
+            "neighborhood": neighborhood,
+            "has_pool": has_pool,
+            "price": price,
+        })
+    return data
+
+
+if __name__ == "__main__":
+    data = make_housing_data(200)
+
+    print("=== Raw Data Sample ===")
+    for row in data[:3]:
+        print(f"  {row}")
+
+    sqft_raw = [d["sqft"] for d in data]
+    age_raw = [d["age"] for d in data]
+    prices = [d["price"] for d in data]
+
+    print("\n=== Missing Value Handling ===")
+    sqft_missing = sum(1 for v in sqft_raw if v is None)
+    age_missing = sum(1 for v in age_raw if v is None)
+    print(f"  sqft missing: {sqft_missing}/{len(sqft_raw)}")
+    print(f"  age missing: {age_missing}/{len(age_raw)}")
+
+    sqft_indicator = add_missing_indicator(sqft_raw)
+    age_indicator = add_missing_indicator(age_raw)
+    sqft_imputed, sqft_fill = impute_median(sqft_raw)
+    age_imputed, age_fill = impute_mean(age_raw)
+    print(f"  sqft filled with median: {sqft_fill:.0f}")
+    print(f"  age filled with mean: {age_fill:.1f}")
+
+    print("\n=== Numerical Transforms ===")
+    sqft_scaled = standardize(sqft_imputed)
+    age_scaled = min_max_scale(age_imputed)
+    sqft_log = log_transform(sqft_imputed)
+    age_binned = bin_values(age_imputed, n_bins=5)
+    print(f"  sqft standardized: mean={sum(sqft_scaled)/len(sqft_scaled):.4f}, std={math.sqrt(sum(v**2 for v in sqft_scaled)/len(sqft_scaled)):.4f}")
+    print(f"  age min-max: [{min(age_scaled):.2f}, {max(age_scaled):.2f}]")
+    print(f"  age bins: {sorted(set(age_binned))}")
+
+    print("\n=== Categorical Encoding ===")
+    neighborhoods = [d["neighborhood"] for d in data]
+
+    ohe, ohe_cats = one_hot_encode(neighborhoods)
+    print(f"  One-hot categories: {ohe_cats}")
+    print(f"  Sample encoding: {neighborhoods[0]} -&gt; {ohe[0]}")
+
+    le, le_map = label_encode(neighborhoods)
+    print(f"  Label encoding map: {le_map}")
+
+    te, te_map = target_encode(neighborhoods, prices, smoothing=10)
+    print(f"  Target encoding: {({k: round(v) for k, v in te_map.items()})}")
+
+    print("\n=== Text Features ===")
+    descriptions = [
+        "large modern house with pool",
+        "small cozy cottage near downtown",
+        "spacious family home with large yard",
+        "modern apartment downtown with view",
+        "rustic cabin in rural area",
+    ]
+    cv, cv_vocab = count_vectorize(descriptions)
+    print(f"  Vocabulary size: {len(cv_vocab)}")
+    print(f"  Doc 0 non-zero features: {sum(1 for v in cv[0] if v &gt; 0)}")
+
+    tf, tf_vocab = tfidf(descriptions)
+    print(f"  TF-IDF vocabulary size: {len(tf_vocab)}")
+    top_words = sorted(tf_vocab.keys(), key=lambda w: tf[0][tf_vocab[w]], reverse=True)[:3]
+    print(f"  Doc 0 top TF-IDF words: {top_words}")
+
+    print("\n=== Polynomial Features ===")
+    sample_row = [sqft_scaled[0], age_scaled[0]]
+    poly = polynomial_features(sample_row, degree=2)
+    print(f"  Input: {[round(v, 4) for v in sample_row]}")
+    print(f"  Polynomial: {[round(v, 4) for v in poly]}")
+    print(f"  Features: [x1, x2, x1^2, x2^2, x1*x2]")
+
+    print("\n=== Feature Selection ===")
+    feature_matrix = [
+        [sqft_scaled[i], age_scaled[i], float(sqft_indicator[i]), float(age_indicator[i])]
+        + ohe[i]
+        for i in range(len(data))
+    ]
+
+    print(f"  Total features: {len(feature_matrix[0])}")
+
+    surviving_var = variance_threshold(feature_matrix, threshold=0.01)
+    print(f"  After variance threshold (0.01): {len(surviving_var)} features kept")
+
+    surviving_corr = remove_correlated(feature_matrix, threshold=0.9)
+    print(f"  After correlation filter (0.9): {len(surviving_corr)} features kept")
+
+    binary_prices = [1 if p &gt; sum(prices) / len(prices) else 0 for p in prices]
+    print("\n  Mutual information with target:")
+    feature_names = ["sqft", "age", "sqft_missing", "age_missing"] + [f"neigh_{c}" for c in ohe_cats]
+    for j in range(len(feature_matrix[0])):
+        col = [feature_matrix[i][j] for i in range(len(feature_matrix))]
+        mi = mutual_information(col, binary_prices, n_bins=10)
+        print(f"    {feature_names[j]}: MI={mi:.4f}")
+
+    print("\n  Correlation with price:")
+    for j in range(len(feature_matrix[0])):
+        col = [feature_matrix[i][j] for i in range(len(feature_matrix))]
+        corr = correlation(col, prices)
+        print(f"    {feature_names[j]}: r={corr:.4f}")'>Copy</button><code><span class="syn-keyword">import</span> random
+
+
+<span class="syn-keyword">def</span> make_housing_data(n=<span class="syn-number">200</span>, seed=<span class="syn-number">42</span>):
+    random.seed(seed)
+    data = []
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n):
+        sqft = random.uniform(<span class="syn-number">500</span>, <span class="syn-number">5000</span>)
+        bedrooms = random.choice([<span class="syn-number">1</span>, <span class="syn-number">2</span>, <span class="syn-number">3</span>, <span class="syn-number">4</span>, <span class="syn-number">5</span>])
+        age = random.uniform(<span class="syn-number">0</span>, <span class="syn-number">50</span>)
+        neighborhood = random.choice([<span class="syn-string">"downtown"</span>, <span class="syn-string">"suburbs"</span>, <span class="syn-string">"rural"</span>])
+        has_pool = random.choice([<span class="syn-keyword">True</span>, <span class="syn-keyword">False</span>])
+
+        sqft_with_missing = sqft <span class="syn-keyword">if</span> random.random() &gt; <span class="syn-number">0.05</span> <span class="syn-keyword">else</span> <span class="syn-keyword">None</span>
+        age_with_missing = age <span class="syn-keyword">if</span> random.random() &gt; <span class="syn-number">0.08</span> <span class="syn-keyword">else</span> <span class="syn-keyword">None</span>
+
+        price = (
+            <span class="syn-number">50</span> * sqft
+            + <span class="syn-number">20000</span> * bedrooms
+            - <span class="syn-number">1000</span> * age
+            + (<span class="syn-number">50000</span> <span class="syn-keyword">if</span> neighborhood == <span class="syn-string">"downtown"</span> <span class="syn-keyword">else</span> <span class="syn-number">10000</span> <span class="syn-keyword">if</span> neighborhood == <span class="syn-string">"suburbs"</span> <span class="syn-keyword">else</span> <span class="syn-number">0</span>)
+            + (<span class="syn-number">15000</span> <span class="syn-keyword">if</span> has_pool <span class="syn-keyword">else</span> <span class="syn-number">0</span>)
+            + random.gauss(<span class="syn-number">0</span>, <span class="syn-number">20000</span>)
+        )
+
+        data.append({
+            <span class="syn-string">"sqft"</span>: sqft_with_missing,
+            <span class="syn-string">"bedrooms"</span>: bedrooms,
+            <span class="syn-string">"age"</span>: age_with_missing,
+            <span class="syn-string">"neighborhood"</span>: neighborhood,
+            <span class="syn-string">"has_pool"</span>: has_pool,
+            <span class="syn-string">"price"</span>: price,
+        })
+    <span class="syn-keyword">return</span> data
+
+
+<span class="syn-keyword">if</span> __name__ == <span class="syn-string">"__main__"</span>:
+    data = make_housing_data(<span class="syn-number">200</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"=== Raw Data Sample ==="</span>)
+    <span class="syn-keyword">for</span> row <span class="syn-keyword">in</span> data[:<span class="syn-number">3</span>]:
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"  {row}"</span>)
+
+    sqft_raw = [d[<span class="syn-string">"sqft"</span>] <span class="syn-keyword">for</span> d <span class="syn-keyword">in</span> data]
+    age_raw = [d[<span class="syn-string">"age"</span>] <span class="syn-keyword">for</span> d <span class="syn-keyword">in</span> data]
+    prices = [d[<span class="syn-string">"price"</span>] <span class="syn-keyword">for</span> d <span class="syn-keyword">in</span> data]
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n=== Missing Value Handling ==="</span>)
+    sqft_missing = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> sqft_raw <span class="syn-keyword">if</span> v <span class="syn-keyword">is</span> <span class="syn-keyword">None</span>)
+    age_missing = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> v <span class="syn-keyword">in</span> age_raw <span class="syn-keyword">if</span> v <span class="syn-keyword">is</span> <span class="syn-keyword">None</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  sqft missing: {sqft_missing}/{len(sqft_raw)}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  age missing: {age_missing}/{len(age_raw)}"</span>)
+
+    sqft_indicator = add_missing_indicator(sqft_raw)
+    age_indicator = add_missing_indicator(age_raw)
+    sqft_imputed, sqft_fill = impute_median(sqft_raw)
+    age_imputed, age_fill = impute_mean(age_raw)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  sqft filled with median: {sqft_fill:.0f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  age filled with mean: {age_fill:.1f}"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n=== Numerical Transforms ==="</span>)
+    sqft_scaled = standardize(sqft_imputed)
+    age_scaled = min_max_scale(age_imputed)
+    sqft_log = log_transform(sqft_imputed)
+    age_binned = bin_values(age_imputed, n_bins=<span class="syn-number">5</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  sqft standardized: mean={sum(sqft_scaled)/len(sqft_scaled):.4f}, std={math.sqrt(sum(v**2 for v in sqft_scaled)/len(sqft_scaled)):.4f}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  age min-max: [{min(age_scaled):.2f}, {max(age_scaled):.2f}]"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  age bins: {sorted(set(age_binned))}"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n=== Categorical Encoding ==="</span>)
+    neighborhoods = [d[<span class="syn-string">"neighborhood"</span>] <span class="syn-keyword">for</span> d <span class="syn-keyword">in</span> data]
+
+    ohe, ohe_cats = one_hot_encode(neighborhoods)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  One-hot categories: {ohe_cats}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Sample encoding: {neighborhoods[0]} -&gt; {ohe[0]}"</span>)
+
+    le, le_map = label_encode(neighborhoods)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Label encoding map: {le_map}"</span>)
+
+    te, te_map = target_encode(neighborhoods, prices, smoothing=<span class="syn-number">10</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Target encoding: {({k: round(v) for k, v in te_map.items()})}"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n=== Text Features ==="</span>)
+    descriptions = [
+        <span class="syn-string">"large modern house with pool"</span>,
+        <span class="syn-string">"small cozy cottage near downtown"</span>,
+        <span class="syn-string">"spacious family home with large yard"</span>,
+        <span class="syn-string">"modern apartment downtown with view"</span>,
+        <span class="syn-string">"rustic cabin in rural area"</span>,
+    ]
+    cv, cv_vocab = count_vectorize(descriptions)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Vocabulary size: {len(cv_vocab)}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Doc 0 non-zero features: {sum(1 for v in cv[0] if v &gt; 0)}"</span>)
+
+    tf, tf_vocab = tfidf(descriptions)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  TF-IDF vocabulary size: {len(tf_vocab)}"</span>)
+    top_words = sorted(tf_vocab.keys(), key=<span class="syn-keyword">lambda</span> w: tf[<span class="syn-number">0</span>][tf_vocab[w]], reverse=<span class="syn-keyword">True</span>)[:<span class="syn-number">3</span>]
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Doc 0 top TF-IDF words: {top_words}"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n=== Polynomial Features ==="</span>)
+    sample_row = [sqft_scaled[<span class="syn-number">0</span>], age_scaled[<span class="syn-number">0</span>]]
+    poly = polynomial_features(sample_row, degree=<span class="syn-number">2</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Input: {[round(v, 4) for v in sample_row]}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Polynomial: {[round(v, 4) for v in poly]}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Features: [x1, x2, x1^2, x2^2, x1*x2]"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n=== Feature Selection ==="</span>)
+    feature_matrix = [
+        [sqft_scaled[i], age_scaled[i], float(sqft_indicator[i]), float(age_indicator[i])]
+        + ohe[i]
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(data))
+    ]
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Total features: {len(feature_matrix[0])}"</span>)
+
+    surviving_var = variance_threshold(feature_matrix, threshold=<span class="syn-number">0.01</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  After variance threshold (0.01): {len(surviving_var)} features kept"</span>)
+
+    surviving_corr = remove_correlated(feature_matrix, threshold=<span class="syn-number">0.9</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  After correlation filter (0.9): {len(surviving_corr)} features kept"</span>)
+
+    binary_prices = [<span class="syn-number">1</span> <span class="syn-keyword">if</span> p &gt; sum(prices) / len(prices) <span class="syn-keyword">else</span> <span class="syn-number">0</span> <span class="syn-keyword">for</span> p <span class="syn-keyword">in</span> prices]
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n  Mutual information with target:"</span>)
+    feature_names = [<span class="syn-string">"sqft"</span>, <span class="syn-string">"age"</span>, <span class="syn-string">"sqft_missing"</span>, <span class="syn-string">"age_missing"</span>] + [f<span class="syn-string">"neigh_{c}"</span> <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> ohe_cats]
+    <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(len(feature_matrix[<span class="syn-number">0</span>])):
+        col = [feature_matrix[i][j] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(feature_matrix))]
+        mi = mutual_information(col, binary_prices, n_bins=<span class="syn-number">10</span>)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"    {feature_names[j]}: MI={mi:.4f}"</span>)
+
+    <span class="syn-keyword">print</span>(<span class="syn-string">"\n  Correlation with price:"</span>)
+    <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(len(feature_matrix[<span class="syn-number">0</span>])):
+        col = [feature_matrix[i][j] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(feature_matrix))]
+        corr = correlation(col, prices)
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"    {feature_names[j]}: r={corr:.4f}"</span>)</code></pre><h2 id="use-it" class=" section-use">It を使う</h2><p>scikit-learn を使う場合、これらの変換は合成可能なパイプラインです:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from sklearn.preprocessing import StandardScaler, OneHotEncoder, PolynomialFeatures
+from sklearn.impute import SimpleImputer
+from sklearn.feature_extraction.text import TfidfVectorizer
+from sklearn.feature_selection import mutual_info_classif, VarianceThreshold
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import Pipeline
+
+numeric_pipe = Pipeline([
+    ("imputer", SimpleImputer(strategy="median")),
+    ("scaler", StandardScaler()),
+])
+
+categorical_pipe = Pipeline([
+    ("encoder", OneHotEncoder(sparse_output=False)),
+])
+
+preprocessor = ColumnTransformer([
+    ("num", numeric_pipe, ["sqft", "age"]),
+    ("cat", categorical_pipe, ["neighborhood"]),
+])'>Copy</button><code><span class="syn-keyword">from</span> sklearn.preprocessing <span class="syn-keyword">import</span> StandardScaler, OneHotEncoder, PolynomialFeatures
+<span class="syn-keyword">from</span> sklearn.impute <span class="syn-keyword">import</span> SimpleImputer
+<span class="syn-keyword">from</span> sklearn.feature_extraction.text <span class="syn-keyword">import</span> TfidfVectorizer
+<span class="syn-keyword">from</span> sklearn.feature_selection <span class="syn-keyword">import</span> mutual_info_classif, VarianceThreshold
+<span class="syn-keyword">from</span> sklearn.compose <span class="syn-keyword">import</span> ColumnTransformer
+<span class="syn-keyword">from</span> sklearn.pipeline <span class="syn-keyword">import</span> Pipeline
+
+numeric_pipe = Pipeline([
+    (<span class="syn-string">"imputer"</span>, SimpleImputer(strategy=<span class="syn-string">"median"</span>)),
+    (<span class="syn-string">"scaler"</span>, StandardScaler()),
+])
+
+categorical_pipe = Pipeline([
+    (<span class="syn-string">"encoder"</span>, OneHotEncoder(sparse_output=<span class="syn-keyword">False</span>)),
+])
+
+preprocessor = ColumnTransformer([
+    (<span class="syn-string">"num"</span>, numeric_pipe, [<span class="syn-string">"sqft"</span>, <span class="syn-string">"age"</span>]),
+    (<span class="syn-string">"cat"</span>, categorical_pipe, [<span class="syn-string">"neighborhood"</span>]),
+])</code></pre><p>ゼロから書いたバージョンは、各変換の内部で何が起きるかを正確に示す。ライブラリのバージョンはエッジケース処理、疎行列サポート、パイプライン合成を追加するが、数学は同じである。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/prompt-feature-engineer.md</code> - 生データから体系的に特徴量をエンジニアリングするためのプロンプト</li></ul><h2 id="exercises" class="">演習</h2><ol><li>数値変換にロバストスケーリング（平均や標準偏差ではなく中央値と四分位範囲を使用）を追加する。極端な外れ値を含むデータで標準スケーリングと比較する。</li><li>leave-one-outターゲットエンコーディングを実装する：各行について、その行自身のターゲット値を除いたターゲット平均を計算する。素朴なターゲットエンコーディングと比べて過学習をどのように減らすか示す。</li><li>分散しきい値、相関フィルタリング、相互情報量ランキングを組み合わせた自動特徴選択パイプラインを構築する。住宅データセットに適用し、すべての特徴と選択した特徴について（単純な線形回帰を使用）モデル性能を比較する。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>特徴量エンジニアリング</td><td class="col-says">「新しい列の作成（Making new columns）」</td><td>生データを、モデルにパターンを露出する表現に変換する</td></tr><tr><td>標準化</td><td class="col-says">「正常にする（Making it normal）」</td><td>平均を引いて標準偏差で割り、特徴の平均=0、標準偏差=1にする</td></tr><tr><td>One-hot encoding</td><td class="col-says">「ダミー変数の作成（Making dummy variables）」</td><td>カテゴリごとに1つのバイナリ列を作成し、各行でちょうど1つの列が1になるようにする</td></tr><tr><td>ターゲットエンコーディング</td><td class="col-says">「答えをエンコードに使う」</td><td>各カテゴリをそのカテゴリの平均ターゲット値に置き換える（過学習を防ぐためのスムージング付き）。</td></tr><tr><td>TF-IDF</td><td class="col-says">「凝った単語数」</td><td>頻度×逆文書頻度：コーパス全体でどれだけ特徴的かによって単語に重み付けする</td></tr><tr><td>補完（Imputation）</td><td class="col-says">「空欄を埋める」</td><td>欠損値を推定値（平均、中央値、最頻値、またはモデル予測）で置き換える。</td></tr><tr><td>特徴量選択</td><td class="col-says">「悪い列を捨てる」</td><td>ノイズや冗長性を追加する特徴を削除し、ターゲットに関するシグナルを持つものだけを残す</td></tr><tr><td>相互情報量</td><td class="col-says">「1つのことが他について何を教えてくれるか」</td><td>変数 X を観察することで、変数 Y について得られる不確実性の減少の尺度</td></tr><tr><td>データリーク</td><td class="col-says">「意図しない不正行為」</td><td>予測時には利用できない情報を学習時に使うことで、誤って楽観的な結果になる</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="http://www.feat.engineering/" target="_blank" rel="noopener">Feature Engineering and Selection (Max Kuhn &amp; Kjell Johnson)</a> - 特徴量エンジニアリングの全体像を扱う無料のオンライン書籍</li><li><a href="https://scikit-learn.org/stable/modules/preprocessing.html" target="_blank" rel="noopener">scikit-learn 前処理ガイド</a> - すべての標準変換の実践的なリファレンス</li><li><a href="https://dl.acm.org/doi/10.1145/507533.507538" target="_blank" rel="noopener">Target Encoding Done Right（Micci-Barreca, 2001）</a> - 平滑化付きターゲットエンコーディングに関する元の論文</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜ特徴量エンジニアリングは、より高度なアルゴリズムの選択よりも影響が大きいことが多いのか？</div><button type="button" class="quiz-opt">特徴量エンジニアリング（Feature engineering）はコードをより高速に実行します</button><button type="button" class="quiz-opt">特徴量エンジニアリング（Feature engineering）はテストセットの必要性をなくします</button><button type="button" class="quiz-opt">高度なアルゴリズム（Fancy algorithms）は生データを処理できません</button><button type="button" class="quiz-opt">良い特徴は、生のデータが隠すパターンをモデルに露出させ、単純なモデルでも有効にする</button><div class="quiz-exp">データの表現はアルゴリズムよりも重要です。BMI（weight/height^2）のようなよく設計された特徴は関連するパターンを直接的に明らかにするため、単純なロジスティック回帰でも複雑なアンサンブルと競合できます。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">ワンホットエンコーディングとは何か？</div><button type="button" class="quiz-opt">各カテゴリをデータセット内の頻度に置き換える</button><button type="button" class="quiz-opt">カテゴリごとにバイナリ列を1つ作成し、各行でちょうど1つの列を1に設定します</button><button type="button" class="quiz-opt">ターゲット変数を確率としてエンコードする</button><button type="button" class="quiz-opt">すべての特徴を0と1の間の値に変換する</button><div class="quiz-exp">One-hotエンコーディングは、各固有カテゴリにバイナリ列を作成します。red/blue/greenの値を持つcolor特徴では、is_red、is_blue、is_greenの3列を生成します。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">target encoding（ターゲットエンコーディング）におけるデータ漏えいのリスクとは何か。</div><button type="button" class="quiz-opt">それがモデルを学習するには遅すぎるようにします</button><button type="button" class="quiz-opt">カテゴリを平均ターゲット値に置き換えます。トレーニングデータのみで計算しない場合は、テストセットからの情報が漏れる可能性があります</button><button type="button" class="quiz-opt">それがバイナリターゲットでのみ動作します</button><button type="button" class="quiz-opt">特徴量を多すぎるもの生成します</button><div class="quiz-exp">ターゲットエンコーディングは、各カテゴリをそのカテゴリの平均ターゲットに置き換える。テストデータを含むデータセット全体で計算すると、テストラベルが学習特徴に漏れ、性能推定が過大になる。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">TF-IDF は語を逆文書頻度で重み付けする。効果は何か。</div><button type="button" class="quiz-opt">すべての単語は頻度に関係なく等しい重みを持つ</button><button type="button" class="quiz-opt">珍しく特徴的な語はより高い重みを受け、よくある語はより低い重みを受け取る</button><button type="button" class="quiz-opt">各文書で最も頻出する単語のみが保持される</button><button type="button" class="quiz-opt">「the」のような一般的な単語は頻繁に現れるため高い重みになる</button><div class="quiz-exp">IDF = log(全ドキュメント数 / その語を含むドキュメント数)。一般的な語（多くのドキュメントに現れる語）は低いIDFになります。希少で特徴的な語は高いIDFになり、表現により強く影響します。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">相関0.98の2つの特徴があります。なぜ一方を削除するのでしょうか？</div><button type="button" class="quiz-opt">強く相関した特徴量は必ずモデルをクラッシュさせる</button><button type="button" class="quiz-opt">これらは冗長である — どちらもほぼ同じ情報を持ち、両方を保持すると信号を追加せずに過学習のリスクが高まる</button><button type="button" class="quiz-opt">相関した特徴は、データを非定常にさせる</button><button type="button" class="quiz-opt">0.5を超える相関は、特徴が異なるものを測っていることを意味する</button><div class="quiz-exp">r=0.98の特徴量（Features）はほぼ冗長です。両方を保持すると、次元数、過学習のリスク、多重共線性を増やすが、ターゲットに関する新しい情報を提供しないノイズの重複が追加されます。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/02-ml-fundamentals/07-unsupervised-learning/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">教師なし学習</div></a><a class="pg-next" href="../../../phases/02-ml-fundamentals/09-model-evaluation/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">モデル評価</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

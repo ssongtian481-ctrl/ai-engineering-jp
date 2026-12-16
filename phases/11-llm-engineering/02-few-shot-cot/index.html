@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>フューショット、思考の連鎖、思考のツリー｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/02-few-shot-cot/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="フューショット、思考の連鎖、思考のツリー｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/02-few-shot-cot/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="フューショット、思考の連鎖、思考のツリー｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ11 LLMエンジニアリング", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/"}, {"@type": "ListItem", "position": 3, "name": "フューショット、思考の連鎖、思考のツリー", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/02-few-shot-cot/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "フューショット、思考の連鎖、思考のツリー", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/02-few-shot-cot/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item active" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><div class="nav-lessons"><a href="../../../phases/11-llm-engineering/01-prompt-engineering/index.html">01 プロンプトエンジニアリング：テクニックとパターン</a><a class="active" href="../../../phases/11-llm-engineering/02-few-shot-cot/index.html">02 フューショット、思考の連鎖、思考のツリー</a><a href="../../../phases/11-llm-engineering/03-structured-outputs/index.html">03 構造化出力：JSON、スキーマ検証、制約付きデコーディング</a><a href="../../../phases/11-llm-engineering/04-embeddings/index.html">04 埋め込みとベクトル表現</a><a href="../../../phases/11-llm-engineering/05-context-engineering/index.html">05 コンテキストエンジニアリング: ウィンドウ、予算、メモリ、検索</a><a href="../../../phases/11-llm-engineering/06-rag/index.html">06 RAG (Retrieval-Augmented Generation)</a><a href="../../../phases/11-llm-engineering/07-advanced-rag/index.html">07 高度なRAG（チャンキング、リランキング、ハイブリッド検索）</a><a href="../../../phases/11-llm-engineering/08-fine-tuning-lora/index.html">08 LoRA &amp; QLoRAによるファインチューニング</a><a href="../../../phases/11-llm-engineering/09-function-calling/index.html">09 関数呼び出しとツール使用</a><a href="../../../phases/11-llm-engineering/10-evaluation/index.html">10 LLM アプリケーションの評価とテスト</a><a href="../../../phases/11-llm-engineering/11-caching-cost/index.html">11 キャッシュ、レート制限、コスト最適化</a><a href="../../../phases/11-llm-engineering/12-guardrails/index.html">12 ガードレール、安全性・コンテンツ・フィルタリング（Guardrails, Safety &amp; Content Filtering）</a><a href="../../../phases/11-llm-engineering/13-production-app/index.html">13 プロダクション向けLLMアプリケーションの構築</a><a href="../../../phases/11-llm-engineering/14-model-context-protocol/index.html">14 モデルコンテキストプロトコル（MCP）</a><a href="../../../phases/11-llm-engineering/15-prompt-caching/index.html">15 プロンプトキャッシングとコンテキストキャッシング</a><a href="../../../phases/11-llm-engineering/16-langgraph-state-machines/index.html">16 エージェントステートマシン — グラフ、ノード、チェックポイント</a><a href="../../../phases/11-llm-engineering/17-agent-framework-tradeoffs/index.html">17 エージェントフレームワークのトレードオフ — グラフ、ロール、アクターのオーケストレーション</a></div><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/11-llm-engineering/index.html">11 LLMエンジニアリング</a><span>/</span><span>フューショット、思考の連鎖、思考のツリー</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">フューショット、思考の連鎖、思考のツリー</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約45分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: レッスン11.01（プロンプトエンジニアリング）</span></div>
+</header>
+<article class="content">
+<div class="motto">モデルに何をすべきか伝えることはプロンプトです。どう考えるかを示すことはエンジニアリングです。同じモデル、同じタスク、同じデータで精度が78%から91%になる差は、より良いモデルではありません。より良い推論戦略です。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>タスク精度を最大化する例示デモの選択と整形により、フューショットプロンプティングを実装する</li><li>複数の手順を要する問題（数学の文章題など）での精度を向上させるために、chain-of-thought（CoT）推論を適用する</li><li>複数の推論経路を探索し、最良のものを選択するツリー・オブ・ソートプロンプトを構築する</li><li>標準ベンチマークでゼロショット対フューショット対CoTの精度向上を測定する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">数学のチューターアプリを構築します。プロンプトは「この文章題を解いてください。」です。GPT-5 は、標準の小学校算数ベンチマークである GSM8K で94% の確率で正解します。すでにピークに達したと思います。そうではありません — _chain-of-thought_ は依然として3〜4ポイント追加します。</p><p>「Let's think step by step」という5つの単語を追加すると、精度が91%に跳ね上がる。いくつかの作例を追加すると95%に達する。同じモデル、同じ温度、同じAPIコスト。違っているのは、モデルにメモ用紙を与えただけである。</p><p>これはハックではありません。これは推論の仕組みです。人間は多段階の問題を一度の思考の飛躍で解くことはありません。Transformer も同じです。モデルに中間トークンを生成させると、それらのトークンは次のトークンの文脈の一部になります。各推論ステップが次のステップを支えます。モデルは文字通り計算して答えに到達します。</p><p>しかし「段階的に考えよ」は始まりであって終わりではない。もし5つの推論経路をサンプリングして多数決を取ったら?モデルに可能性の木を探索させ、枝を評価して刈り込んだら?推論をツール使用と交互に行うなら?これらは仮定ではない。測定された改善を伴う公表された手法であり、あなたはこのレッスンでそれらをすべて構築する。</p><h2 id="the-concept" class="">概念</h2><h3 id="zero-shot-vs-few-shot-when-examples-beat-instructions">ゼロショット対フューショット：例が指示を上回るとき</h3><p>ゼロショットプロンプトはモデルにタスクだけをそれ以外何も与えない。フューショットプロンプトはまず例を与える。</p><p>Wei et al.（2022）はこれを8つのベンチマークで測定しました。感情分類のような単純なタスクでは、zero-shotとfew-shotは互いに2%以内でした。多段算術や記号推論のような複雑なタスクでは、few-shotが精度を10〜25%向上させました。</p><p>直観：例は圧縮された指示です。出力形式を説明する代わりに示します。推論プロセスを説明する代わりに実演します。モデルは抽象的な指示を解釈するよりも、例に基づいてパターンマッチする方が確実です。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph TD
+    subgraph Comparison["Zero-Shot vs Few-Shot"]
+        direction LR
+        Z["Zero-Shot\n'Classify this review'\nModel guesses format\n78% on GSM8K"]
+        F["Few-Shot\n'Here are 3 examples...\nNow classify this review'\nModel matches pattern\n85% on GSM8K"]
+    end
+
+    Z ~~~ F
+
+    style Z fill:#1a1a2e,stroke:#e94560,color:#fff
+    style F fill:#1a1a2e,stroke:#51cf66,color:#fff</div></div></div></details><p><strong>When few-shot wins:</strong> フォーマットに敏感なタスク、分類、構造化抽出、ドメイン固有の専門用語、モデルが特定のパターンに一致する必要があるあらゆるタスク。</p><p><strong>When zero-shot wins:</strong> 単純な事実の質問、例が創造性を制約する創造的タスク、良い例を見つけることの方が良い指示を書くことより難しいタスク。</p><h3 id="example-selection-similar-beats-random">例の選択：類似がランダムに勝る</h3><p>すべての例が同じ価値があるわけではない。ターゲット入力に似た例を選ぶことは、分類タスクにおいてランダム選択を5〜15%上回る（Liu et al., 2022）。3つの原則：</p><ol><li><strong>意味的類似性</strong>：埋め込み空間で入力に最も近い例を選びます</li><li><strong>ラベルの多様性</strong>: 例の中ですべての出力カテゴリをカバーする</li><li><strong>難易度のマッチング</strong>: ターゲット問題の複雑さのレベルに合わせる</li></ol><p>ほとんどのタスクで最適な例の数は3〜5です。3未満では、モデルがパターンを抽出するのに十分なシグナルがありません。5を超えると、効果が減少し、コンテキストウィンドウのトークンを浪費します。多くのラベルを持つ分類では、ラベルごとに1つの例を使用します。</p><h3 id="chain-of-thought-giving-models-scratch-paper">思考の連鎖: モデルにスクラッチペーパーを与える</h3><p>思考の連鎖（CoT）プロンプティングは Wei ら（2022）が Google Brain で導入した。アイデアは単純だ: モデルに答えだけを求めるのではなく、まず推論の手順を示させる。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph LR
+    subgraph Standard["Standard Prompting"]
+        Q1["Q: Roger has 5 balls.\nHe buys 2 cans of 3.\nHow many balls?"] --&gt; A1["A: 11"]
+    end
+
+    subgraph CoT["Chain-of-Thought Prompting"]
+        Q2["Q: Roger has 5 balls.\nHe buys 2 cans of 3.\nHow many balls?"] --&gt; R2["Roger starts with 5.\n2 cans of 3 = 6.\n5 + 6 = 11."] --&gt; A2["A: 11"]
+    end
+
+    style Q1 fill:#1a1a2e,stroke:#e94560,color:#fff
+    style A1 fill:#1a1a2e,stroke:#e94560,color:#fff
+    style Q2 fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style R2 fill:#1a1a2e,stroke:#ffa500,color:#fff
+    style A2 fill:#1a1a2e,stroke:#51cf66,color:#fff</div></div></div></details><p>なぜこれは機械的に機能するのか？ トランスフォーマーが生成する各トークンは次のトークンのコンテキストになる。CoTがなければ、モデルはすべての推論を単一のフォワードパスの隠れ状態に圧縮しなければならない。CoTがあれば、モデルは中間計算をトークンとして外部化する。各推論トークンは実効的な計算深度を延ばす。</p><p><strong>GSM8Kベンチマーク（小学数学、8.5K問題）:</strong></p><div class="table-wrap"><table><thead><tr><th>モデル</th><th>ゼロショット</th><th>ゼロショットCoT</th><th>フューショットCoT</th></tr></thead><tbody><tr><td>GPT-4o</td><td>78%</td><td>91%</td><td>95%</td></tr><tr><td>GPT-5</td><td>94%</td><td>97%</td><td>98%</td></tr><tr><td>o4-mini (reasoning)</td><td>97%</td><td>—</td><td>—</td></tr><tr><td>Claude Opus 4.7</td><td>93%</td><td>97%</td><td>98%</td></tr><tr><td>Gemini 3 Pro</td><td>92%</td><td>96%</td><td>98%</td></tr><tr><td>Llama 4 70B</td><td>80%</td><td>89%</td><td>94%</td></tr><tr><td>DeepSeek-V3.1</td><td>89%</td><td>94%</td><td>96%</td></tr></tbody></table></div><p><strong>推論モデルの注記。</strong> OpenAI の o-series（o3、o4-mini）や DeepSeek-R1 のようなモデルは、回答を出力する前に内部で chain-of-thought を実行します。推論モデルに「Let's think step by step」を追加するのは冗長で、場合によっては逆効果です。彼らはすでにそれをやっています。</p><p>2つのCoTのバリエーション：</p><p><strong>ゼロショット CoT</strong>: プロンプトに「Let's think step by step」を追加する。例は不要。Kojima ら（2022）は、この1文で算術、日常常識、記号推論タスク全般の精度が向上することを示した。</p><p><strong>フューショットCoT（Few-shot CoT）</strong>: 推論ステップを含む例を提供する。ゼロショットCoTより効果的。モデルが期待する推論フォーマットを正確に目にするため。</p><p><strong>When CoT hurts</strong>: 単純な事実の想起（「フランスの首都は？」）、単一ステップの分類、精度よりも速度が重要なタスク。CoT はクエリあたり 50〜200 トークンの推論オーバーヘッドを追加する。高スループット・低複雑度のタスクでは、それは無駄なコスト。</p><h3 id="self-consistency-sample-many-vote-once">自己一貫性: 多数サンプリングして 1 回投票</h3><p>Wang et al.（2023）は自己一貫性を導入した。洞察：単一のCoT経路には推論エラーが含まれる可能性がある。しかし、N個の独立した推論経路をサンプリング（temperature&gt;0を使用）し、最終回答で多数決を取れば、エラーは相殺される。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">graph TD
+    P["Problem: 'A store has 48 apples.\nThey sell 1/3 on Monday\nand 1/4 of the rest on Tuesday.\nHow many are left?'"]
+
+    P --&gt; Path1["Path 1: 48 - 16 = 32\n32 - 8 = 24\nAnswer: 24"]
+    P --&gt; Path2["Path 2: 1/3 of 48 = 16\nRemaining: 32\n1/4 of 32 = 8\n32 - 8 = 24\nAnswer: 24"]
+    P --&gt; Path3["Path 3: 48/3 = 16 sold\n48 - 16 = 32\n32/4 = 8 sold\n32 - 8 = 24\nAnswer: 24"]
+    P --&gt; Path4["Path 4: Sell 1/3: 48 - 12 = 36\nSell 1/4: 36 - 9 = 27\nAnswer: 27"]
+    P --&gt; Path5["Path 5: Monday: 48 * 2/3 = 32\nTuesday: 32 * 3/4 = 24\nAnswer: 24"]
+
+    Path1 --&gt; V["Majority Vote\n24: 4 votes\n27: 1 vote\nFinal: 24"]
+    Path2 --&gt; V
+    Path3 --&gt; V
+    Path4 --&gt; V
+    Path5 --&gt; V
+
+    style P fill:#1a1a2e,stroke:#ffa500,color:#fff
+    style Path1 fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style Path2 fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style Path3 fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style Path4 fill:#1a1a2e,stroke:#e94560,color:#fff
+    style Path5 fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style V fill:#1a1a2e,stroke:#51cf66,color:#fff</div></div></div></details><p>自己一貫性により、GSM8K の精度は 56.5% (単一の CoT) から N=40 で 74.4% に向上しました。元の PaLM 540B の実験です。GPT-5 では改善は小さいです (97% から 98%)。ベース精度がすでに飽和しているためです。この手法は、ベース CoT 精度が 60-85% のモデルで最も輝きます。単一パス間のエラーが頻繁だが体系的ではないスイートスポットです。推論モデル (o シリーズ、R1) では、自己一貫性は組み込みの内部サンプリングに吸収されます。</p><p>トレードオフ：N サンプルでは API コストとレイテンシが N 倍になります。実際には N=5 でほとんどの利益が得られます。意味のある投票には N=3 が最小です。ほとんどのタスクでは N &gt; 10 では収益が逓減します。</p><h3 id="tree-of-thought-branching-exploration">思考のツリー: 分岐探索</h3><p>Yao ら（2023）は Tree-of-Thought（ToT）を導入しました。CoT が1本の線形の推論経路をたどるのに対し、ToT は複数の分岐を探索し、継続する前にどれが最も有望かを評価します。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="4"><div class="mermaid mermaid-source" id="mermaid-4">graph TD
+    Root["Problem"] --&gt; B1["Thought 1a"]
+    Root --&gt; B2["Thought 1b"]
+    Root --&gt; B3["Thought 1c"]
+
+    B1 --&gt; E1["Eval: 0.8"]
+    B2 --&gt; E2["Eval: 0.3"]
+    B3 --&gt; E3["Eval: 0.9"]
+
+    E1 --&gt;|Continue| B1a["Thought 2a"]
+    E1 --&gt;|Continue| B1b["Thought 2b"]
+    E3 --&gt;|Continue| B3a["Thought 2a"]
+    E3 --&gt;|Continue| B3b["Thought 2b"]
+
+    E2 --&gt;|Prune| X["X"]
+
+    B1a --&gt; E4["Eval: 0.7"]
+    B3a --&gt; E5["Eval: 0.95"]
+
+    E5 --&gt;|Best path| Final["Solution"]
+
+    style Root fill:#1a1a2e,stroke:#ffa500,color:#fff
+    style E2 fill:#1a1a2e,stroke:#e94560,color:#fff
+    style X fill:#1a1a2e,stroke:#e94560,color:#fff
+    style E5 fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style Final fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style B1 fill:#1a1a2e,stroke:#808080,color:#fff
+    style B2 fill:#1a1a2e,stroke:#808080,color:#fff
+    style B3 fill:#1a1a2e,stroke:#808080,color:#fff
+    style B1a fill:#1a1a2e,stroke:#808080,color:#fff
+    style B1b fill:#1a1a2e,stroke:#808080,color:#fff
+    style B3a fill:#1a1a2e,stroke:#808080,color:#fff
+    style B3b fill:#1a1a2e,stroke:#808080,color:#fff
+    style E1 fill:#1a1a2e,stroke:#808080,color:#fff
+    style E3 fill:#1a1a2e,stroke:#808080,color:#fff
+    style E4 fill:#1a1a2e,stroke:#808080,color:#fff</div></div></div></details><p>ToTは3つの構成要素を持ちます：</p><ol><li><strong>思考生成（Thought generation）</strong>: 複数の候補となる次のステップを生成する</li><li><strong>状態評価</strong>: 候補ごとにスコアリング (LLM 自身を評価者として使用可能)</li><li><strong>探索アルゴリズム</strong>: BFS または DFS によってツリーをたどり、スコアの低い分岐を刈り込む</li></ol><p>24 ゲームのタスク（4 つの数値を算術で組み合わせて 24 を作る）では、GPT-4 を標準的なプロンプトで使うと問題の 7.3% を解決します。CoT では 4.0%（CoT はここでは実際には有害です。探索空間が広いため）。ToT では 74% です。</p><p>ToTはコストが高いです。ツリーの各ノードにはLLM呼び出しが必要です。分岐係数3、深さ3のツリーは最大39回のLLM呼び出しを必要とします。探索空間が大きいが評価可能な問題にのみ使用します。計画、パズル解決、制約付きの創造的問題解決などです。</p><h3 id="react-thinking-doing">ReAct：思考と行動</h3><p>Yao ら（2022）は、推論トレースをアクションと組み合わせました。モデルは思考（推論の生成）と行動（ツールの呼び出し、検索、計算）を交互に行う。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="5"><div class="mermaid mermaid-source" id="mermaid-5">graph LR
+    Q["Question:\nWhat is the\npopulation of the\ncountry where\nthe Eiffel Tower\nis located?"]
+    T1["Thought: I need to\nfind which country\nhas the Eiffel Tower"]
+    A1["Action: search\n'Eiffel Tower location'"]
+    O1["Observation:\nParis, France"]
+    T2["Thought: Now I need\nFrance's population"]
+    A2["Action: search\n'France population 2024'"]
+    O2["Observation:\n68.4 million"]
+    T3["Thought: I have\nthe answer"]
+    F["Answer:\n68.4 million"]
+
+    Q --&gt; T1 --&gt; A1 --&gt; O1 --&gt; T2 --&gt; A2 --&gt; O2 --&gt; T3 --&gt; F
+
+    style Q fill:#1a1a2e,stroke:#ffa500,color:#fff
+    style T1 fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style A1 fill:#1a1a2e,stroke:#e94560,color:#fff
+    style O1 fill:#1a1a2e,stroke:#808080,color:#fff
+    style T2 fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style A2 fill:#1a1a2e,stroke:#e94560,color:#fff
+    style O2 fill:#1a1a2e,stroke:#808080,color:#fff
+    style T3 fill:#1a1a2e,stroke:#51cf66,color:#fff
+    style F fill:#1a1a2e,stroke:#51cf66,color:#fff</div></div></div></details><p>ReAct はリアルデータに推論を根拠づけられるため、知識集約的なタスクで純粋な CoT より優れる。HotpotQA（マルチホップ質問応答）では、GPT-4 を使った ReAct は 35.1% の完全一致に達し、CoT 単独では 29.4% である。本当の強みは、推論の誤りが観測によって修正されることだ。つまりモデルは実行中に計画を更新できる。</p><p>ReAct は現代の AI エージェントの基盤である。すべてのエージェントフレームワーク（LangChain、CrewAI、AutoGen）は Thought-Action-Observation ルールの何らかのバリアントを実装している。あなたはフェーズ 14 で完全なエージェントを構築する。このレッスンではプロンプティングのパターンを扱う。</p><h3 id="structured-prompting-xml-tags-delimiters-headers">構造化されたプロンプト：XMLタグ、区切り文字、ヘッダー</h3><p>プロンプトが複雑になるにつれて、構造はモデルがセクションを混同するのを防ぐ。3つのアプローチ:</p><p><strong>XML タグ</strong>（Claude で最もうまく機能し、どこでも堅実）:</p><pre><button class="code-copy" data-code="&lt;context&gt;
+You are reviewing a pull request.
+The codebase uses TypeScript and React.
+&lt;/context&gt;
+
+&lt;task&gt;
+Review the following diff for bugs, security issues, and style violations.
+&lt;/task&gt;
+
+&lt;diff&gt;
+{diff_content}
+&lt;/diff&gt;
+
+&lt;output_format&gt;
+List each issue with: file, line, severity (critical/warning/info), description.
+&lt;/output_format&gt;">Copy</button><code>&lt;context&gt;
+You are reviewing a pull request.
+The codebase uses TypeScript and React.
+&lt;/context&gt;
+
+&lt;task&gt;
+Review the following diff <span class="syn-keyword">for</span> bugs, security issues, and style violations.
+&lt;/task&gt;
+
+&lt;diff&gt;
+{diff_content}
+&lt;/diff&gt;
+
+&lt;output_format&gt;
+List each issue with: file, line, severity (critical/warning/info), description.
+&lt;/output_format&gt;</code></pre><p><strong>Markdownの見出し</strong>（共通）:</p><pre><button class="code-copy" data-code="## Role
+Senior security engineer at a fintech company.
+
+## Task
+Analyze this API endpoint for vulnerabilities.
+
+## Input
+{api_code}
+
+## Rules
+- Focus on OWASP Top 10
+- Rate each finding: critical, high, medium, low
+- Include remediation steps">Copy</button><code><span class="syn-comment">## Role</span>
+Senior security engineer at a fintech company.
+
+<span class="syn-comment">## Task</span>
+Analyze this API endpoint <span class="syn-keyword">for</span> vulnerabilities.
+
+<span class="syn-comment">## Input</span>
+{api_code}
+
+<span class="syn-comment">## Rules</span>
+- Focus on OWASP Top <span class="syn-number">10</span>
+- Rate each finding: critical, high, medium, low
+- Include remediation steps</code></pre><p><strong>デリミタ</strong>(最小限だが効果的):</p><pre><button class="code-copy" data-code="---INPUT---
+{user_text}
+---END INPUT---
+
+---INSTRUCTIONS---
+Summarize the above in 3 bullet points.
+---END INSTRUCTIONS---">Copy</button><code>---INPUT---
+{user_text}
+---END INPUT---
+
+---INSTRUCTIONS---
+Summarize the above in <span class="syn-number">3</span> bullet points.
+---END INSTRUCTIONS---</code></pre><h3 id="prompt-chaining-sequential-decomposition">プロンプトチェーン：逐次的な分解</h3><p>一部のタスクは単一のプロンプトには複雑すぎます。プロンプトチェーニングはタスクをステップに分割し、あるプロンプトの出力を次のプロンプトの入力にします。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="6"><div class="mermaid mermaid-source" id="mermaid-6">graph LR
+    I["Raw Input"] --&gt; P1["Prompt 1:\nExtract\nkey facts"]
+    P1 --&gt; O1["Facts"]
+    O1 --&gt; P2["Prompt 2:\nAnalyze\nfacts"]
+    P2 --&gt; O2["Analysis"]
+    O2 --&gt; P3["Prompt 3:\nGenerate\nrecommendation"]
+    P3 --&gt; F["Final Output"]
+
+    style I fill:#1a1a2e,stroke:#808080,color:#fff
+    style P1 fill:#1a1a2e,stroke:#e94560,color:#fff
+    style O1 fill:#1a1a2e,stroke:#ffa500,color:#fff
+    style P2 fill:#1a1a2e,stroke:#e94560,color:#fff
+    style O2 fill:#1a1a2e,stroke:#ffa500,color:#fff
+    style P3 fill:#1a1a2e,stroke:#e94560,color:#fff
+    style F fill:#1a1a2e,stroke:#51cf66,color:#fff</div></div></div></details><p>連鎖は3つの理由で単一プロンプトに勝る:</p><ol><li><strong>各ステップがよりシンプル</strong>: モデルはすべてをこなすのではなく、1つの焦点を絞ったタスクを扱う</li><li><strong>Intermediate outputs are inspectable</strong>: ステップの間で検証し修正できる</li><li><strong>異なるステップで異なるモデルを使用</strong>: 抽出には安価なモデル、推論には高価なモデルを使用する</li></ol><h3 id="performance-comparison">パフォーマンス比較</h3><div class="table-wrap"><table><thead><tr><th>手法</th><th>最適な用途</th><th>GSM8K 精度（GPT-5）</th><th>APIコール</th><th>トークンのオーバーヘッド</th><th>複雑さ</th></tr></thead><tbody><tr><td>ゼロショット</td><td>単純なタスク</td><td>94%</td><td>1</td><td>なし</td><td>自明</td></tr><tr><td>フューショット</td><td>フォーマット・マッチング（Format matching）</td><td>96%</td><td>1</td><td>200–500トークン</td><td>低</td></tr><tr><td>ゼロショットCoT</td><td>クイックな推論の強化</td><td>97%</td><td>1</td><td>50-200トークン</td><td>自明</td></tr><tr><td>フューショットCoT</td><td>単一呼び出しの最大精度</td><td>98%</td><td>1</td><td>300-600トークン</td><td>低</td></tr><tr><td>自己一貫性 (N=5)</td><td>高リスクの推論</td><td>98.5%</td><td>5</td><td>5xトークンコスト</td><td>中程度</td></tr><tr><td>推論モデル(o4-mini)</td><td>CoT 置換をそのまま利用できる（drop-in）</td><td>97%</td><td>1</td><td>隠れた（内部の 2〜10 倍）</td><td>自明</td></tr><tr><td>思考のツリー</td><td>検索／計画の問題</td><td>N/A（Game of 24で74%）</td><td>10-40+</td><td>10〜40倍のトークンコスト</td><td>高</td></tr><tr><td>ReAct</td><td>知識を根拠づけた推論（Knowledge-grounded reasoning）</td><td>N/A（HotpotQAで35.1%）</td><td>3-10+</td><td>変数</td><td>高</td></tr><tr><td>プロンプトチェーン</td><td>複雑な多段タスク</td><td>96%（パイプライン）</td><td>2-5</td><td>トークンコストの2–5倍</td><td>中程度</td></tr></tbody></table></div><p>適切な手法は3つの要因に依存します。精度要件、レイテンシ予算、コスト許容度です。ほとんどの本番システムでは、3サンプルの自己整合性フォールバック付きのfew-shot CoTがユースケースの90%をカバーします。</p><div class="lesson-figure" data-figure="few-shot-curve"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">few-shot-curve</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><p>少数例プロンプティング、思考の連鎖（chain-of-thought）推論、自己整合性投票を単一パイプラインに統合した数学問題ソルバーを構築します。その後、難しい問題には思考の木（tree-of-thought）を追加します。</p><p>完全な実装は <code>code/advanced_prompting.py</code> にある。主要コンポーネントは次のとおり。</p><h3 id="step-1-few-shot-example-store">ステップ 1: 少数ショット例ストア（Few-Shot Example Store）</h3><p>最初のコンポーネントは少数ショットの例を管理し、特定の問題に対して最も関連性の高いものを選択します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="GSM8K_EXAMPLES = [
+    {
+        &quot;question&quot;: &quot;Janet's ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells every egg at the farmers' market for $2. How much does she make every day at the farmers' market?&quot;,
+        &quot;reasoning&quot;: &quot;Janet's ducks lay 16 eggs per day. She eats 3 and bakes 4, using 3 + 4 = 7 eggs. So she has 16 - 7 = 9 eggs left. She sells each for $2, so she makes 9 * 2 = $18 per day.&quot;,
+        &quot;answer&quot;: &quot;18&quot;
+    },
+    ...
+]">Copy</button><code>GSM8K_EXAMPLES = [
+    {
+        <span class="syn-string">"question"</span>: <span class="syn-string">"Janet's ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muffins for her friends every day with four. She sells every egg at the farmers' market for $2. How much does she make every day at the farmers' market?"</span>,
+        <span class="syn-string">"reasoning"</span>: <span class="syn-string">"Janet's ducks lay 16 eggs per day. She eats 3 and bakes 4, using 3 + 4 = 7 eggs. So she has 16 - 7 = 9 eggs left. She sells each for $2, so she makes 9 * 2 = $18 per day."</span>,
+        <span class="syn-string">"answer"</span>: <span class="syn-string">"18"</span>
+    },
+    ...
+]</code></pre><p>各例は3つの部分を持ちます：質問、推論チェーン、最終回答です。推論チェーンは、通常のfew-shot例をCoTのfew-shot例に変えるものです。</p><h3 id="step-2-chain-of-thought-prompt-builder">ステップ2：Chain-of-Thoughtプロンプトビルダー</h3><p>プロンプトビルダーは、システムメッセージ、推論チェーン付きのfew-shot例、対象の質問を1つのプロンプトに組み立てる。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def build_cot_prompt(question, examples, num_examples=3):
+    system = (
+        &quot;You are a math problem solver. &quot;
+        &quot;For each problem, show your step-by-step reasoning, &quot;
+        &quot;then give the final numerical answer on the last line &quot;
+        &quot;in the format: 'The answer is [number]'.&quot;
+    )
+
+    example_text = &quot;&quot;
+    for ex in examples[:num_examples]:
+        example_text += f&quot;Q: {ex['question']}\n&quot;
+        example_text += f&quot;A: {ex['reasoning']} The answer is {ex['answer']}.\n\n&quot;
+
+    user = f&quot;{example_text}Q: {question}\nA:&quot;
+    return system, user">Copy</button><code><span class="syn-keyword">def</span> build_cot_prompt(question, examples, num_examples=<span class="syn-number">3</span>):
+    system = (
+        <span class="syn-string">"You are a math problem solver. "</span>
+        <span class="syn-string">"For each problem, show your step-by-step reasoning, "</span>
+        <span class="syn-string">"then give the final numerical answer on the last line "</span>
+        <span class="syn-string">"in the format: 'The answer is [number]'."</span>
+    )
+
+    example_text = <span class="syn-string">""</span>
+    <span class="syn-keyword">for</span> ex <span class="syn-keyword">in</span> examples[:num_examples]:
+        example_text += f<span class="syn-string">"Q: {ex['question']}\n"</span>
+        example_text += f<span class="syn-string">"A: {ex['reasoning']} The answer is {ex['answer']}.\n\n"</span>
+
+    user = f<span class="syn-string">"{example_text}Q: {question}\nA:"</span>
+    <span class="syn-keyword">return</span> system, user</code></pre><p>フォーマット制約（「The answer is [number]」）が重要である。これがないと、自己整合性はサンプル間で答えを抽出して比較できない。</p><h3 id="step-3-self-consistency-voting">ステップ3：自己一致投票</h3><p>N個の推論パスをサンプリングし、多数回答を取る。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def self_consistency_solve(question, examples, client, model, n_samples=5):
+    system, user = build_cot_prompt(question, examples)
+
+    answers = []
+    reasonings = []
+    for _ in range(n_samples):
+        response = client.chat.completions.create(
+            model=model,
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": user}
+            ],
+            temperature=0.7
+        )
+        text = response.choices[0].message.content
+        reasonings.append(text)
+        answer = extract_answer(text)
+        if answer is not None:
+            answers.append(answer)
+
+    vote_counts = Counter(answers)
+    best_answer = vote_counts.most_common(1)[0][0] if vote_counts else None
+    confidence = vote_counts[best_answer] / len(answers) if best_answer else 0
+
+    return best_answer, confidence, reasonings, vote_counts'>Copy</button><code><span class="syn-keyword">def</span> self_consistency_solve(question, examples, client, model, n_samples=<span class="syn-number">5</span>):
+    system, user = build_cot_prompt(question, examples)
+
+    answers = []
+    reasonings = []
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n_samples):
+        response = client.chat.completions.create(
+            model=model,
+            messages=[
+                {<span class="syn-string">"role"</span>: <span class="syn-string">"system"</span>, <span class="syn-string">"content"</span>: system},
+                {<span class="syn-string">"role"</span>: <span class="syn-string">"user"</span>, <span class="syn-string">"content"</span>: user}
+            ],
+            temperature=<span class="syn-number">0.7</span>
+        )
+        text = response.choices[<span class="syn-number">0</span>].message.content
+        reasonings.append(text)
+        answer = extract_answer(text)
+        <span class="syn-keyword">if</span> answer <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span>:
+            answers.append(answer)
+
+    vote_counts = Counter(answers)
+    best_answer = vote_counts.most_common(<span class="syn-number">1</span>)[<span class="syn-number">0</span>][<span class="syn-number">0</span>] <span class="syn-keyword">if</span> vote_counts <span class="syn-keyword">else</span> <span class="syn-keyword">None</span>
+    confidence = vote_counts[best_answer] / len(answers) <span class="syn-keyword">if</span> best_answer <span class="syn-keyword">else</span> <span class="syn-number">0</span>
+
+    <span class="syn-keyword">return</span> best_answer, confidence, reasonings, vote_counts</code></pre><p>温度0.7は重要である。温度0.0では、N個のサンプルはすべて同一になり、目的が無効になる。多様な推論経路には十分なランダム性が必要だが、モデルが意味のない出力を生成するほど多くてはならない。</p><h3 id="step-4-tree-of-thought-solver">ステップ4: 思考の連鎖ソルバー</h3><p>線形推論がうまくいかない問題では、ToT は複数のアプローチを探索し、どの方向が最も有望かを評価します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def tree_of_thought_solve(question, client, model, breadth=3, depth=3):
+    thoughts = generate_initial_thoughts(question, client, model, breadth)
+    scored = [(t, evaluate_thought(t, question, client, model)) for t in thoughts]
+    scored.sort(key=lambda x: x[1], reverse=True)
+
+    for current_depth in range(1, depth):
+        next_thoughts = []
+        for thought, score in scored[:2]:
+            extensions = extend_thought(thought, question, client, model, breadth)
+            for ext in extensions:
+                ext_score = evaluate_thought(ext, question, client, model)
+                next_thoughts.append((ext, ext_score))
+        scored = sorted(next_thoughts, key=lambda x: x[1], reverse=True)
+
+    best_thought = scored[0][0] if scored else ""
+    return extract_answer(best_thought), best_thought'>Copy</button><code><span class="syn-keyword">def</span> tree_of_thought_solve(question, client, model, breadth=<span class="syn-number">3</span>, depth=<span class="syn-number">3</span>):
+    thoughts = generate_initial_thoughts(question, client, model, breadth)
+    scored = [(t, evaluate_thought(t, question, client, model)) <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> thoughts]
+    scored.sort(key=<span class="syn-keyword">lambda</span> x: x[<span class="syn-number">1</span>], reverse=<span class="syn-keyword">True</span>)
+
+    <span class="syn-keyword">for</span> current_depth <span class="syn-keyword">in</span> range(<span class="syn-number">1</span>, depth):
+        next_thoughts = []
+        <span class="syn-keyword">for</span> thought, score <span class="syn-keyword">in</span> scored[:<span class="syn-number">2</span>]:
+            extensions = extend_thought(thought, question, client, model, breadth)
+            <span class="syn-keyword">for</span> ext <span class="syn-keyword">in</span> extensions:
+                ext_score = evaluate_thought(ext, question, client, model)
+                next_thoughts.append((ext, ext_score))
+        scored = sorted(next_thoughts, key=<span class="syn-keyword">lambda</span> x: x[<span class="syn-number">1</span>], reverse=<span class="syn-keyword">True</span>)
+
+    best_thought = scored[<span class="syn-number">0</span>][<span class="syn-number">0</span>] <span class="syn-keyword">if</span> scored <span class="syn-keyword">else</span> <span class="syn-string">""</span>
+    <span class="syn-keyword">return</span> extract_answer(best_thought), best_thought</code></pre><p>評価者自体がLLM呼び出しです。モデルに「0.0から1.0のスケールで、この推論パスは問題解決にどれほど有望か？」と尋ねます。これはToTの要点です。モデルが自身の部分的解を評価します。</p><h3 id="step-5-full-pipeline">ステップ5：完全なパイプライン</h3><p>パイプラインはすべてのテクニックをエスカレーション戦略とともに組み合わせます。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def solve_with_escalation(question, examples, client, model):
+    single_answer, _ = few_shot_cot_solve(question, examples, client, model)
+
+    sc_answer, confidence, _, _ = self_consistency_solve(
+        question, examples, client, model, n_samples=5
+    )
+
+    if confidence &gt;= 0.8 and single_answer == sc_answer:
+        return sc_answer, "self_consistency", confidence
+
+    tot_answer, _ = tree_of_thought_solve(question, client, model)
+    return tot_answer, "tree_of_thought", None'>Copy</button><code><span class="syn-keyword">def</span> solve_with_escalation(question, examples, client, model):
+    single_answer, _ = few_shot_cot_solve(question, examples, client, model)
+
+    sc_answer, confidence, _, _ = self_consistency_solve(
+        question, examples, client, model, n_samples=<span class="syn-number">5</span>
+    )
+
+    <span class="syn-keyword">if</span> confidence &gt;= <span class="syn-number">0.8</span> <span class="syn-keyword">and</span> single_answer == sc_answer:
+        <span class="syn-keyword">return</span> sc_answer, <span class="syn-string">"self_consistency"</span>, confidence
+
+    tot_answer, _ = tree_of_thought_solve(question, client, model)
+    <span class="syn-keyword">return</span> tot_answer, <span class="syn-string">"tree_of_thought"</span>, <span class="syn-keyword">None</span></code></pre><p>エスカレーションのロジック：まず安価なもの（単一のCoT）を試します。単一の決定的パスでは票の割合が得られないため、その品質チェックは一致です。温度0の回答がサンプリングされたパスの多数派回答と一致する必要があります。一致しない場合、または自己一貫性の信頼度が0.8未満（5サンプルのうち4未満しか一致しない）場合は、ToTにエスカレーションします。これはコストと精度をバランスさせます。ほとんどの問題は安価に解決され、難しい問題にはより多くの計算が割り当てられます。</p><h2 id="use-it" class=" section-use">It を使う</h2><h3 id="template-driven-few-shot-prompts">テンプレート駆動の少数ショットプロンプト</h3><p>LangChainは、フューショットとCoTのパターンを簡素化するプロンプトテンプレートと出力解析の組み込みサポートを提供します：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="from langchain_core.prompts import FewShotPromptTemplate, PromptTemplate
+from langchain_openai import ChatOpenAI
+
+example_prompt = PromptTemplate(
+    input_variables=[&quot;question&quot;, &quot;reasoning&quot;, &quot;answer&quot;],
+    template=&quot;Q: {question}\nA: {reasoning} The answer is {answer}.&quot;
+)
+
+few_shot_prompt = FewShotPromptTemplate(
+    examples=examples,
+    example_prompt=example_prompt,
+    suffix=&quot;Q: {input}\nA: Let's think step by step.&quot;,
+    input_variables=[&quot;input&quot;]
+)
+
+llm = ChatOpenAI(model=&quot;gpt-4o&quot;, temperature=0.7)
+chain = few_shot_prompt | llm
+result = chain.invoke({&quot;input&quot;: &quot;If a train travels 120 km in 2 hours...&quot;})">Copy</button><code><span class="syn-keyword">from</span> langchain_core.prompts <span class="syn-keyword">import</span> FewShotPromptTemplate, PromptTemplate
+<span class="syn-keyword">from</span> langchain_openai <span class="syn-keyword">import</span> ChatOpenAI
+
+example_prompt = PromptTemplate(
+    input_variables=[<span class="syn-string">"question"</span>, <span class="syn-string">"reasoning"</span>, <span class="syn-string">"answer"</span>],
+    template=<span class="syn-string">"Q: {question}\nA: {reasoning} The answer is {answer}."</span>
+)
+
+few_shot_prompt = FewShotPromptTemplate(
+    examples=examples,
+    example_prompt=example_prompt,
+    suffix=<span class="syn-string">"Q: {input}\nA: Let's think step by step."</span>,
+    input_variables=[<span class="syn-string">"input"</span>]
+)
+
+llm = ChatOpenAI(model=<span class="syn-string">"gpt-4o"</span>, temperature=<span class="syn-number">0.7</span>)
+chain = few_shot_prompt | llm
+result = chain.invoke({<span class="syn-string">"input"</span>: <span class="syn-string">"If a train travels 120 km in 2 hours..."</span>})</code></pre><p>LangChain also has <code>ExampleSelector</code> classes for semantic similarity selection:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="from langchain_core.example_selectors import SemanticSimilarityExampleSelector
+from langchain_openai import OpenAIEmbeddings
+
+selector = SemanticSimilarityExampleSelector.from_examples(
+    examples,
+    OpenAIEmbeddings(),
+    k=3
+)">Copy</button><code><span class="syn-keyword">from</span> langchain_core.example_selectors <span class="syn-keyword">import</span> SemanticSimilarityExampleSelector
+<span class="syn-keyword">from</span> langchain_openai <span class="syn-keyword">import</span> OpenAIEmbeddings
+
+selector = SemanticSimilarityExampleSelector.from_examples(
+    examples,
+    OpenAIEmbeddings(),
+    k=<span class="syn-number">3</span>
+)</code></pre><h3 id="compiled-prompts">コンパイル済みプロンプト</h3><p>DSPy はプロンプティング戦略を最適化可能なモジュールとして扱う。CoT プロンプトを手作業で組み立てる代わりに、シグネチャを定義して DSPy にプロンプトを最適化させる：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import dspy
+
+dspy.configure(lm=dspy.LM(&quot;openai/gpt-4o&quot;, temperature=0.7))
+
+class MathSolver(dspy.Module):
+    def __init__(self):
+        self.solve = dspy.ChainOfThought(&quot;question -&gt; answer&quot;)
+
+    def forward(self, question):
+        return self.solve(question=question)
+
+solver = MathSolver()
+result = solver(question=&quot;Janet's ducks lay 16 eggs per day...&quot;)">Copy</button><code><span class="syn-keyword">import</span> dspy
+
+dspy.configure(lm=dspy.LM(<span class="syn-string">"openai/gpt-4o"</span>, temperature=<span class="syn-number">0.7</span>))
+
+<span class="syn-keyword">class</span> MathSolver(dspy.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">self</span>.solve = dspy.ChainOfThought(<span class="syn-string">"question -&gt; answer"</span>)
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, question):
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.solve(question=question)
+
+solver = MathSolver()
+result = solver(question=<span class="syn-string">"Janet's ducks lay 16 eggs per day..."</span>)</code></pre><p>DSPy の <code>ChainOfThought</code> は推論トレースを自動的に追加する。<code>dspy.majority</code> は自己一貫性を実装する：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='result = dspy.majority(
+    [solver(question=q) for _ in range(5)],
+    field="answer"
+)'>Copy</button><code>result = dspy.majority(
+    [solver(question=q) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(<span class="syn-number">5</span>)],
+    field=<span class="syn-string">"answer"</span>
+)</code></pre><h3 id="comparison-from-scratch-vs-frameworks">比較：ゼロから作成 vs フレームワーク</h3><div class="table-wrap"><table><thead><tr><th>特徴</th><th>ゼロから（このレッスン）</th><th>LangChain</th><th>DSPy</th></tr></thead><tbody><tr><td>プロンプト形式に対する制御</td><td>フル</td><td>テンプレートベース</td><td>自動</td></tr><tr><td>自己一貫性</td><td>手動の投票</td><td>マニュアル</td><td>組み込み(<code>dspy.majority</code>)</td></tr><tr><td>例の選択</td><td>カスタムロジック（Custom logic）</td><td><code>ExampleSelector</code></td><td><code>dspy.BootstrapFewShot</code></td></tr><tr><td>思考のツリー</td><td>カスタム木探索（Custom tree search）</td><td>コミュニティチェーン</td><td>Not built-in</td></tr><tr><td>プロンプト最適化</td><td>手動の反復</td><td>マニュアル</td><td>自動コンパイル</td></tr><tr><td>最適な用途</td><td>学習、カスタムパイプライン</td><td>標準的なワークフロー</td><td>研究、最適化</td></tr></tbody></table></div><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは 2 つの成果物を生成します。</p><p><strong>1. 推論チェーン・プロンプト</strong>（<code>outputs/prompt-reasoning-chain.md</code>）：自己整合性を用いたfew-shot CoT向けの、本番-readyなプロンプトテンプレート。例と問題ドメインを差し込む。</p><p><strong>2. CoTパターン選択スキル</strong>（<code>outputs/skill-cot-patterns.md</code>）：タスク種別、精度要件、コスト制約に基づいて適切な推論手法を選ぶための意思決定フレームワーク。</p><h2 id="exercises" class="">演習</h2><ol><li><strong>ギャップを測定する</strong>: GSM8K の 10 問を取る。それぞれをゼロショット、フューショット、ゼロショット CoT、フューショット CoT で解く。それぞれについて正確性を記録する。どの手法があなたのモデルで最も大きな改善をもたらすか？</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>例の選択実験</strong>: 同じ10問について、ランダムな例の選択と、手選びした類似例を比較する。精度の差を測る。例の質が例の量よりも重要になるのはどの時点か？</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>自己一貫性のコスト曲線：</strong>N=1、3、5、7、10で自己一貫性を20個のGSM8K問題に対して実行します。コスト（トークン総数）に対する精度をプロットします。あなたのモデルにとって曲線の膝はどこですか？</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li><strong>ReAct ループを構築する</strong>: パイプラインに計算ツールを追加します。モデルが数式を生成したら、Python の <code>eval()</code>（サンドボックス内）で実行し、結果をフィードバックします。ツールによる根拠付けのある推論が純粋な CoT を上回るか測定します。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li><strong>創造的なタスクには ToT</strong>: ツリー・オブ・ソルバーを創作執筆タスクに適応させます。「面白くて悲しい 6 語の物語を書いて」。LLM を評価者として使います。分岐する探索は、単発の生成よりも良い創造的出力を生み出しますか。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>フューショットプロンプティング</td><td class="col-says">「いくつかの例を与える」</td><td>プロンプト内の入力/出力のデモンストレーションを含めて、モデルの出力形式と動作を定着させる</td></tr><tr><td>思考の連鎖</td><td class="col-says">「段階的に考えさせる（Make it think step by step）」</td><td>最終回答を生成する前に、モデルの実効的な計算を延長する中間推論トークンを引き出すこと</td></tr><tr><td>自己一貫性</td><td class="col-says">「複数回実行する」</td><td>温度 &gt; 0でN個の多様な推論パスをサンプリングし、最頻の最終回答を多数決で選択する</td></tr><tr><td>思考のツリー</td><td class="col-says">「選択肢を探索させる（Let it explore options）」</td><td>推論ブランチ全体の構造化探索。各部分解を評価し、有望な経路のみを拡張する。</td></tr><tr><td>ReAct</td><td class="col-says">「推論＋ツール使用」</td><td>思考-行動-観測ループにおける、外部アクション（検索、計算、API呼び出し）との推論トレースのインターリーブ</td></tr><tr><td>プロンプトチェーン</td><td class="col-says">「ステップに分割する」</td><td>複雑なタスクを、各出力が次の入力となる順次プロンプトに分解する</td></tr><tr><td>ゼロショットCoT</td><td class="col-says">「'think step by step' を追加するだけ」</td><td>例なしでプロンプトに推論トリガー句を付加し、モデルの潜在的な推論能力に頼る</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/2201.11903" target="_blank" rel="noopener">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a> -- Wei et al. 2022。Google Brainによる元のCoT論文。中心的な結果はセクション2〜3を読むこと。</li><li><a href="https://arxiv.org/abs/2203.11171" target="_blank" rel="noopener">Self-Consistency Improves Chain of Thought Reasoning in Language Models</a> -- Wang et al. 2023。自己一貫性（self-consistency）の論文。表1に必要な数値がすべて載っている。</li><li><a href="https://arxiv.org/abs/2305.10601" target="_blank" rel="noopener">Tree of Thoughts: Deliberate Problem Solving with Large Language Models</a> -- Yao et al. 2023。ToTの論文。第4節のGame of 24の結果がハイライト。</li><li><a href="https://arxiv.org/abs/2210.03629" target="_blank" rel="noopener">ReAct: Synergizing Reasoning and Acting in Language Models</a> -- Yao et al. 2022。現代のAIエージェントの基盤。セクション3でThought-Action-Observationのループを説明している。</li><li><a href="https://arxiv.org/abs/2205.11916" target="_blank" rel="noopener">Large Language Models are Zero-Shot Reasoners</a> -- Kojima et al. 2022。「Let's think step by step」の論文。それほど単純なのに、驚くほど効果的。</li><li><a href="https://arxiv.org/abs/2310.03714" target="_blank" rel="noopener">DSPy: Compiling Declarative Language Model Calls into Self-Improving Pipelines</a> -- Khattab et al. 2023。プロンプト作成をコンパイル問題として扱う。手動のプロンプトエンジニアリングを超えるなら読む価値がある。</li><li><a href="https://platform.openai.com/docs/guides/reasoning" target="_blank" rel="noopener">OpenAI — Reasoning models guide</a> -- Chain-of-Thought が内部でトークン課金される「推論」モードになるのか、プロンプトレベルのトリックになるのかについてのベンダーガイダンス。</li><li><a href="https://arxiv.org/abs/2305.20050" target="_blank" rel="noopener">Lightman et al., "Let's Verify Step by Step" (2023)</a> -- chainの各ステップを評価するプロセス報酬モデル（PRM）。アウトカムのみの報酬を上回る推論の監督信号。</li><li><a href="https://arxiv.org/abs/2408.03314" target="_blank" rel="noopener">Snell et al., "Scaling LLM Test-Time Compute Optimally" (2024)</a> — CoT 長、自己一貫性サンプリング、MCTS に関する体系的研究。レイテンシよりも精度が重要になる場合、"think step by step" はどこへ向かうか。</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">ゼロショットプロンプトとフューショットプロンプトの主な違いとは何か。</div><button type="button" class="quiz-opt">ゼロショットは指示のみを渡します。フューショットは実際のクエリの前に例示的な入出力デモを含みます</button><button type="button" class="quiz-opt">ゼロショットはシステムプロンプトを使わない</button><button type="button" class="quiz-opt">フューショット（Few-shot）は別のモデルを使います</button><button type="button" class="quiz-opt">ゼロショットの方が速い</button><div class="quiz-exp">フューショット（Few-shot）のプロンプトには、モデルに期待されるパターンを示す実例（demonstration）が含まれます。これは、自分で記入する前に誰かにフォームの記入方法を見せるようなものです。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">「Chain of Thought」プロンプトは何をするか？</div><button type="button" class="quiz-opt">最終回答を出す前に中間的な推論ステップを示すようモデルに指示し、多段階の問題での精度を改善します</button><button type="button" class="quiz-opt">より長い応答を生成します</button><button type="button" class="quiz-opt">複数の API 呼び出しを連結する</button><button type="button" class="quiz-opt">複数のモデルを順につなぎます</button><div class="quiz-exp">CoTプロンプティング（例：「Let&#x27;s think step by step」）は、モデルに問題を解くための「作業用メモ」を与える。GSM8Kの数学問題では、これだけでGPT-4oの正確度が78%から91%に向上した。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">Tree-of-ThoughtはChain-of-Thoughtとどう異なるか？</div><button type="button" class="quiz-opt">複数の推論経路を並行して探索し、どの経路が最良の答えに導くかを評価します</button><button type="button" class="quiz-opt">保存にツリー構造（tree data structure）を使用する</button><button type="button" class="quiz-opt">異なるモデル（model）を使用する</button><button type="button" class="quiz-opt">これは単なるより長い思考の連鎖（longer chain of thought）です</button><div class="quiz-exp">CoTは単一の推論経路に従う。Tree-of-Thoughtは複数の候補経路を生成し、それらを評価し（LLM自身を使うことも可能）、最良のものを選ぶ。これは、最初の推論経路が誤る可能性がある問題で役立つ。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">フューショット例を選ぶとき、最も重要なのは何か？</div><button type="button" class="quiz-opt">最短の例を使う</button><button type="button" class="quiz-opt">さまざまなケースをカバーし、望むフォーマットと推論パターンを正確に示す、多様な例を選ぶ</button><button type="button" class="quiz-opt">可能な限り多くの例を使用</button><button type="button" class="quiz-opt">テストセットからの例を使用</button><div class="quiz-exp">例の品質は量に勝る。異なるエッジケースをカバーする、多様で適切な形式の3〜5の例は、20の反復的な例よりも、文脈ウィンドウのトークンを無駄にしながら、モデルによりよいパターンを教える。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜモデルは有無にかかわらず同じ知識を持っているのに、CoTプロンプトは精度を向上させるのですか？</div><button type="button" class="quiz-opt">より多くの計算（compute）を使用する</button><button type="button" class="quiz-opt">隠れたモデル能力を活性化する</button><button type="button" class="quiz-opt">モデルの重みを変更する</button><button type="button" class="quiz-opt">中間トークンの生成は最終回答に対するより大きな実効的コンテキストを作り出し、モデルが自身の推論に条件付けられることを可能にします</button><div class="quiz-exp">CoTがないと、モデルは1トークンで直接答えに飛びます。CoTがあると、各中間ステップはモデルが次のステップで条件付けるトークンになります。モデルは実質的に「考えを声に出す」ように、答えに至るまで積み上げます。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/11-llm-engineering/01-prompt-engineering/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">プロンプトエンジニアリング：テクニックとパターン</div></a><a class="pg-next" href="../../../phases/11-llm-engineering/03-structured-outputs/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">構造化出力：JSON、スキーマ検証、制約付きデコーディング</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

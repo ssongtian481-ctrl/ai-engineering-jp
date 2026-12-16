@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>画像検索とメトリック学習｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/20-image-retrieval-metric/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="画像検索とメトリック学習｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/20-image-retrieval-metric/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="画像検索とメトリック学習｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ04 コンピュータビジョン", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/"}, {"@type": "ListItem", "position": 3, "name": "画像検索とメトリック学習", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/20-image-retrieval-metric/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "画像検索とメトリック学習", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/20-image-retrieval-metric/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item active" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><div class="nav-lessons"><a href="../../../phases/04-computer-vision/01-image-fundamentals/index.html">01 画像の基礎 — ピクセル、チャンネル、色空間</a><a href="../../../phases/04-computer-vision/02-convolutions-from-scratch/index.html">02 畳み込みを自分で実装する</a><a href="../../../phases/04-computer-vision/03-cnns-lenet-to-resnet/index.html">03 CNN — LeNetからResNetまで</a><a href="../../../phases/04-computer-vision/04-image-classification/index.html">04 画像分類</a><a href="../../../phases/04-computer-vision/05-transfer-learning/index.html">05 転移学習とファインチューニング</a><a href="../../../phases/04-computer-vision/06-object-detection-yolo/index.html">06 Object Detection — YOLO from Scratch</a><a href="../../../phases/04-computer-vision/07-semantic-segmentation-unet/index.html">07 セマンティックセグメンテーション — U-Net</a><a href="../../../phases/04-computer-vision/08-instance-segmentation-mask-rcnn/index.html">08 インスタンスセグメンテーション — Mask R-CNN</a><a href="../../../phases/04-computer-vision/09-image-generation-gans/index.html">09 画像生成 — GAN（敵対的生成ネットワーク）</a><a href="../../../phases/04-computer-vision/10-image-generation-diffusion/index.html">10 画像生成 — 拡散モデル</a><a href="../../../phases/04-computer-vision/11-stable-diffusion/index.html">11 Stable Diffusion — アーキテクチャとファインチューニング</a><a href="../../../phases/04-computer-vision/12-video-understanding/index.html">12 ビデオ理解 — 時間的モデリング</a><a href="../../../phases/04-computer-vision/13-3d-vision-nerf/index.html">13 3D Vision — Point Clouds &amp; NeRFs</a><a href="../../../phases/04-computer-vision/14-vision-transformers/index.html">14 Vision Transformers（ViT）</a><a href="../../../phases/04-computer-vision/15-real-time-edge/index.html">15 リアルタイムビジョン — エッジデプロイ</a><a href="../../../phases/04-computer-vision/16-vision-pipeline-capstone/index.html">16 完全なビジョン基盤を構築する — キャプストーン</a><a href="../../../phases/04-computer-vision/17-self-supervised-vision/index.html">17 自己教師あり vision — SimCLR、DINO、MAE</a><a href="../../../phases/04-computer-vision/18-open-vocab-clip/index.html">18 オープンボキャブラリ（Open-vocabulary）視覚 — CLIP</a><a href="../../../phases/04-computer-vision/19-ocr-document-understanding/index.html">19 OCR &amp; Document Understanding</a><a class="active" href="../../../phases/04-computer-vision/20-image-retrieval-metric/index.html">20 画像検索とメトリック学習</a><a href="../../../phases/04-computer-vision/21-keypoint-pose/index.html">21 キーポイント検出とポーズ推定（Keypoint Detection &amp; Pose Estimation）</a><a href="../../../phases/04-computer-vision/22-3d-gaussian-splatting/index.html">22 3D Gaussian Splatting from Scratch</a><a href="../../../phases/04-computer-vision/23-diffusion-transformers-rectified-flow/index.html">23 Diffusion Transformerと整流フロー</a><a href="../../../phases/04-computer-vision/24-sam3-open-vocab-segmentation/index.html">24 SAM 3とオープンボキャブラリ分割</a><a href="../../../phases/04-computer-vision/25-vision-language-models/index.html">25 Vision-Language Models — The ViT-MLP-LLM Pattern（Vision-Language Models — ViT-MLP-LLMのパターン）</a><a href="../../../phases/04-computer-vision/26-monocular-depth/index.html">26 単眼深度・幾何推定</a><a href="../../../phases/04-computer-vision/27-multi-object-tracking/index.html">27 マルチオブジェクトトラッキングとビデオメモリ</a><a href="../../../phases/04-computer-vision/28-world-models-video-diffusion/index.html">28 World Models &amp; Video Diffusion（世界モデルとビデオ拡散）</a></div><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/04-computer-vision/index.html">04 コンピュータビジョン</a><span>/</span><span>画像検索とメトリック学習</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">画像検索とメトリック学習</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約45分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 4 Lesson 14 (ViT)、Phase 4 Lesson 18 (CLIP)</span></div>
+</header>
+<article class="content">
+<div class="motto">検索システムは、埋め込み空間の距離で候補をランク付けします。メトリック学習は、その空間を整形して距離が望む意味を持つようにする学問です。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>triplet、contrastive、proxy-based の metric learning 損失を説明し、与えられたデータセットに適したものを選ぶ</li><li>L2 正規化とコサイン類似度を正しく実装し、「同じアイテム」と「同じクラス」の検索の違いを検証する</li><li>FAISSインデックスを構築し、テキストと画像でクエリし、ホールドアウトのクエリセットに対してrecall@Kを報告する</li><li>DINOv2、CLIP、SigLIP をそのまま使える埋め込み バックボーンとして使い、どれが勝つかを知っておく</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">検索は本番のビジョンでどこにでもあります。重複検出、逆画像検索、ビジュアル検索（「似た商品を探す」）、顔再識別、監視用の人物再ID、e-commerceのインスタンスレベルマッチングなどです。プロダクトの問いは常に同じです。「このクエリ画像が与えられたら、私のカタログをランク付けして」。</p><p>2つの設計判断がシステム全体を形作ります。埋め込み——どのモデルがベクトルを生成するか。インデックス——スケールで最近傍をどう見つけるか。どちらも2026年にはコモディティです（埋め込みにはDINOv2、インデックスにはFAISS）。これは基準を上げます：難しい部分は、自分のアプリケーションで<em>何が類似と見なされるか</em>を定義し、次に距離が一致するように埋め込み空間を整形することです。</p><p>そのシェイピングはメトリック学習だ。小さいが、レバレッジの高い規律だ。</p><h2 id="the-concept" class="">概念</h2><h3 id="retrieval-at-a-glance">検索の概要</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
+    Q["Query image&lt;br/&gt;or text"] --&gt; ENC["Encoder"]
+    ENC --&gt; EMB["Query embedding"]
+    EMB --&gt; IDX["FAISS index"]
+    CAT["Catalogue images"] --&gt; ENC2["Encoder (same)"] --&gt; IDX_BUILD["Build index"]
+    IDX_BUILD --&gt; IDX
+    IDX --&gt; RANK["Top-k nearest&lt;br/&gt;by cosine / L2"]
+    RANK --&gt; OUT["Ranked results"]
+
+    style ENC fill:#dbeafe,stroke:#2563eb
+    style IDX fill:#fef3c7,stroke:#d97706
+    style OUT fill:#dcfce7,stroke:#16a34a</div></div></div></details><h3 id="the-four-loss-families">4つの損失ファミリ</h3><div class="table-wrap"><table><thead><tr><th>損失（Loss）</th><th>必要とする</th><th>利点</th><th>欠点</th></tr></thead><tbody><tr><td><strong>対照</strong></td><td>(アンカー、正) + ネガティブ</td><td>単純で、あらゆるペアラベルと動作します</td><td>多数のネガティブなしでは収束しにくい</td></tr><tr><td><strong>三つ組</strong></td><td>(アンカー、正、ネガティブ)</td><td>直感的で、マージンを直接制御できる</td><td>ハードトリプルマイニングは高コスト</td></tr><tr><td><strong>NT-Xent / InfoNCE</strong></td><td>ペア + バッチマイニングされたネガティブ</td><td>大規模バッチへスケールする</td><td>大きなバッチかモメンタムキューが必要</td></tr><tr><td><strong>プロキシベース（ProxyNCA）</strong></td><td>クラスラベルのみ</td><td>速い、安定、マイニングなし</td><td>小規模データセット上で代理指標に過学習する可能性があります</td></tr></tbody></table></div><p>ほとんどの本番利用では、事前学習済みバックボーンから始め、既製の埋め込みがテストセットで性能不足の場合にのみ、メトリック学習のファインチューニングを追加します。</p><h3 id="triplet-loss-formally">トリプレット損失の形式</h3><div class="math-display" data-math="display">L = \max\left(0, \lVert f(a) - f(p) \rVert^2 - \lVert f(a) - f(n) \rVert^2 + \text{margin}\right)</div><p>ポジティブな <code>p</code> に <code>a</code> を近づけ、ネガティブな <code>n</code> から遠ざけ、間隔を確保する <code>margin</code> を設けます。3枚画像の構造は、あらゆる類似度の順序に一般化します。</p><p>マイニングが重要：簡単なトリプレット（<code>n</code> が既に <code>a</code> から遠い）は損失に寄与しない；難しいトリプレットだけがネットワークを学習させる。半難易度マイニング（<code>n</code> が <code>p</code> より遠いがマージン以内）は2016年のFaceNetのレシピであり、今も支配的である。</p><h3 id="cosine-similarity-vs-l2">コサイン類似度とL2</h3><p>2つの指標、2つの規約：</p><ul><li><strong>コサイン</strong>：ベクトル間の角度。L2正規化された埋め込みが必要です。</li><li><strong>L2</strong>: ユークリッド距離。生の埋め込みや正規化された埋め込みに適用できるが、通常はL2正規化＋L2の二乗と組み合わせて用いられる。</li></ul><p>ほとんどの現代のネットワークでは、この2つは等価です：<code>||a - b||^2 = 2 - 2 cos(a, b)</code>（<code>||a|| = ||b|| = 1</code> のとき）。埋め込みの学習に合った規約を選んでください。混在させると「最近傍」の意味が黙って変わります。</p><h3 id="recall-k">Recall@K</h3><p>標準的な検索指標：</p><pre><button class="code-copy" data-code="recall@K = fraction of queries where at least one correct match is in the top K results">Copy</button><code>recall@K = fraction of queries where at least one correct match is in the top K results</code></pre><p>recall@1、@5、@10 を並べて報告する。recall@10 が 0.95 を超え recall@1 が 0.5 未満なら、埋め込み空間は正しい構造を持つがランキングがノイズを含む。より長いファインチューニングや再ランキングのステップを試す。</p><p>重複検出では、偽陽性はすべてユーザーに見える誤りのため、precision@K の方が重要です。視覚検索では recall@K が製品シグナルになります。</p><h3 id="faiss-in-one-paragraph">FAISSを一段落で</h3><p>Facebook AI Similarity Search。最近傍検索の事実上のライブラリ。3つのインデックス選択肢：</p><ul><li><code>IndexFlatIP</code> / <code>IndexFlatL2</code> — 総当たり、正確、学習なし。最大約100万ベクトルまで使用。</li><li><code>IndexIVFFlat</code> — K個のセルに分割し、最も近い数個のセルだけを検索する。近似的で高速、学習データが必要。</li><li><code>IndexHNSW</code> — グラフベースで、多数クエリに最速、インデックスサイズは大きい。</li></ul><p>10万ベクトルではコサイン類似度に<code>IndexFlatIP</code>を使うのがおそらくよい。1000万では<code>IndexIVFFlat</code>がよい。1億以上では積量子化（<code>IndexIVFPQ</code>）と組み合わせる。</p><h3 id="instance-level-vs-category-level-retrieval">インスタンス単位 vs カテゴリ単位の検索</h3><p>同じ名前の非常に異なる2つの問題：</p><ul><li><strong>Category-level</strong> — 「自分のカタログから猫を探す」。クラス条件付き類似性；既製の CLIP / DINOv2 エンベディングはうまく機能する。</li><li><strong>インスタンスレベル</strong> — 「カタログの中で<em>この正確な製品</em>を見つけてください。」同じクラスの視覚的に似たオブジェクト間の細かい識別が必要で、既製の埋め込みでは性能が不足しがち。メトリック学習によるファインチューニングが重要。</li></ul><p>モデルを選ぶ前に、どの問題を解決しているのかを常に確認する。</p><div class="lesson-figure" data-figure="metric-embedding"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">metric-embedding</span><span class="figure-note">静的ビルドでは省略されたインタラクティブな図</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-triplet-loss">ステップ 1: トリプレット損失（Triplet loss）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch
+import torch.nn.functional as F
+
+def triplet_loss(anchor, positive, negative, margin=0.2):
+    d_ap = F.pairwise_distance(anchor, positive, p=2)
+    d_an = F.pairwise_distance(anchor, negative, p=2)
+    return F.relu(d_ap - d_an + margin).mean()">Copy</button><code><span class="syn-keyword">import</span> torch
+<span class="syn-keyword">import</span> torch.nn.functional <span class="syn-keyword">as</span> F
+
+<span class="syn-keyword">def</span> triplet_loss(anchor, positive, negative, margin=<span class="syn-number">0.2</span>):
+    d_ap = F.pairwise_distance(anchor, positive, p=<span class="syn-number">2</span>)
+    d_an = F.pairwise_distance(anchor, negative, p=<span class="syn-number">2</span>)
+    <span class="syn-keyword">return</span> F.relu(d_ap - d_an + margin).mean()</code></pre><p>1つの行。L2正規化された埋め込みまたは生の埋め込みで動作します。</p><h3 id="step-2-semi-hard-mining">ステップ2: 半硬いマイニング</h3><p>埋め込みとラベルのバッチが与えられたら、各アンカーに対して最も難しいセミハードネガティブを見つけます。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def semi_hard_negatives(emb, labels, margin=0.2):
+    dist = torch.cdist(emb, emb)
+    same_class = labels[:, None] == labels[None, :]
+    diff_class = ~same_class
+    N = emb.size(0)
+
+    positives = dist.clone()
+    positives[~same_class] = float("-inf")
+    positives.fill_diagonal_(float("-inf"))
+    pos_idx = positives.argmax(dim=1)
+
+    semi_hard = dist.clone()
+    semi_hard[same_class] = float("inf")
+    d_ap = dist[torch.arange(N), pos_idx].unsqueeze(1)
+    semi_hard[dist &lt;= d_ap] = float("inf")
+    neg_idx = semi_hard.argmin(dim=1)
+
+    fallback_mask = semi_hard[torch.arange(N), neg_idx] == float("inf")
+    if fallback_mask.any():
+        hardest = dist.clone()
+        hardest[same_class] = float("inf")
+        neg_idx = torch.where(fallback_mask, hardest.argmin(dim=1), neg_idx)
+    return pos_idx, neg_idx'>Copy</button><code><span class="syn-keyword">def</span> semi_hard_negatives(emb, labels, margin=<span class="syn-number">0.2</span>):
+    dist = torch.cdist(emb, emb)
+    same_class = labels[:, <span class="syn-keyword">None</span>] == labels[<span class="syn-keyword">None</span>, :]
+    diff_class = ~same_class
+    N = emb.size(<span class="syn-number">0</span>)
+
+    positives = dist.clone()
+    positives[~same_class] = float(<span class="syn-string">"-inf"</span>)
+    positives.fill_diagonal_(float(<span class="syn-string">"-inf"</span>))
+    pos_idx = positives.argmax(dim=<span class="syn-number">1</span>)
+
+    semi_hard = dist.clone()
+    semi_hard[same_class] = float(<span class="syn-string">"inf"</span>)
+    d_ap = dist[torch.arange(N), pos_idx].unsqueeze(<span class="syn-number">1</span>)
+    semi_hard[dist &lt;= d_ap] = float(<span class="syn-string">"inf"</span>)
+    neg_idx = semi_hard.argmin(dim=<span class="syn-number">1</span>)
+
+    fallback_mask = semi_hard[torch.arange(N), neg_idx] == float(<span class="syn-string">"inf"</span>)
+    <span class="syn-keyword">if</span> fallback_mask.any():
+        hardest = dist.clone()
+        hardest[same_class] = float(<span class="syn-string">"inf"</span>)
+        neg_idx = torch.where(fallback_mask, hardest.argmin(dim=<span class="syn-number">1</span>), neg_idx)
+    <span class="syn-keyword">return</span> pos_idx, neg_idx</code></pre><p>各アンカーは、クラス内で最も難しい正例と、正例より遠いがマージン以内の semi-hard 負例を得る。</p><h3 id="step-3-recall-k">ステップ3：Recall@K</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def recall_at_k(query_emb, gallery_emb, query_labels, gallery_labels, k=1):
+    sim = query_emb @ gallery_emb.T
+    _, top_k = sim.topk(k, dim=-1)
+    matches = (gallery_labels[top_k] == query_labels[:, None]).any(dim=-1)
+    return matches.float().mean().item()">Copy</button><code><span class="syn-keyword">def</span> recall_at_k(query_emb, gallery_emb, query_labels, gallery_labels, k=<span class="syn-number">1</span>):
+    sim = query_emb @ gallery_emb.T
+    _, top_k = sim.topk(k, dim=-<span class="syn-number">1</span>)
+    matches = (gallery_labels[top_k] == query_labels[:, <span class="syn-keyword">None</span>]).any(dim=-<span class="syn-number">1</span>)
+    <span class="syn-keyword">return</span> matches.float().mean().item()</code></pre><p>L2正規化された埋め込みにおける内積によるTop-kはコサイン類似度によるTop-kに等しい。少なくとも1つの正しい近傍を持つクエリの平均割合を報告する。</p><h3 id="step-4-putting-it-together">ステップ4: まとめる</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch
+import torch.nn as nn
+from torch.optim import Adam
+
+class Encoder(nn.Module):
+    def __init__(self, in_dim=128, emb_dim=64):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(in_dim, 128), nn.ReLU(),
+            nn.Linear(128, emb_dim),
+        )
+
+    def forward(self, x):
+        return F.normalize(self.net(x), dim=-1)
+
+torch.manual_seed(0)
+num_classes = 6
+protos = F.normalize(torch.randn(num_classes, 128), dim=-1)
+
+def sample_batch(bs=32):
+    labels = torch.randint(0, num_classes, (bs,))
+    x = protos[labels] + 0.15 * torch.randn(bs, 128)
+    return x, labels
+
+enc = Encoder()
+opt = Adam(enc.parameters(), lr=3e-3)
+
+for step in range(200):
+    x, y = sample_batch(32)
+    emb = enc(x)
+    pos_idx, neg_idx = semi_hard_negatives(emb, y)
+    loss = triplet_loss(emb, emb[pos_idx], emb[neg_idx])
+    opt.zero_grad(); loss.backward(); opt.step()">Copy</button><code><span class="syn-keyword">import</span> torch
+<span class="syn-keyword">import</span> torch.nn <span class="syn-keyword">as</span> nn
+<span class="syn-keyword">from</span> torch.optim <span class="syn-keyword">import</span> Adam
+
+<span class="syn-keyword">class</span> Encoder(nn.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, in_dim=<span class="syn-number">128</span>, emb_dim=<span class="syn-number">64</span>):
+        super().__init__()
+        <span class="syn-keyword">self</span>.net = nn.Sequential(
+            nn.Linear(in_dim, <span class="syn-number">128</span>), nn.ReLU(),
+            nn.Linear(<span class="syn-number">128</span>, emb_dim),
+        )
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        <span class="syn-keyword">return</span> F.normalize(<span class="syn-keyword">self</span>.net(x), dim=-<span class="syn-number">1</span>)
+
+torch.manual_seed(<span class="syn-number">0</span>)
+num_classes = <span class="syn-number">6</span>
+protos = F.normalize(torch.randn(num_classes, <span class="syn-number">128</span>), dim=-<span class="syn-number">1</span>)
+
+<span class="syn-keyword">def</span> sample_batch(bs=<span class="syn-number">32</span>):
+    labels = torch.randint(<span class="syn-number">0</span>, num_classes, (bs,))
+    x = protos[labels] + <span class="syn-number">0.15</span> * torch.randn(bs, <span class="syn-number">128</span>)
+    <span class="syn-keyword">return</span> x, labels
+
+enc = Encoder()
+opt = Adam(enc.parameters(), lr=3e-<span class="syn-number">3</span>)
+
+<span class="syn-keyword">for</span> step <span class="syn-keyword">in</span> range(<span class="syn-number">200</span>):
+    x, y = sample_batch(<span class="syn-number">32</span>)
+    emb = enc(x)
+    pos_idx, neg_idx = semi_hard_negatives(emb, y)
+    loss = triplet_loss(emb, emb[pos_idx], emb[neg_idx])
+    opt.zero_grad(); loss.backward(); opt.step()</code></pre><p>数百ステップ後、埋め込みのクラスターはクラスごとに 1 つ形成されます。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>2026年の生産スタック：</p><ul><li><strong>DINOv2 + FAISS</strong> — 汎用の視覚検索。そのまま使える。</li><li><strong>CLIP + FAISS</strong> — クエリがテキストのとき。</li><li><strong>微調整済みDINOv2 + FAISS</strong> — インスタンスレベルの検索、顔の再識別、ファッション、EC。</li><li><strong>Milvus / Weaviate / Qdrant</strong> — FAISS または HNSW をラップしたマネージドベクトル DB。</li></ul><p>SOTA のインスタンス検索では、レシピは次のとおりです：DINOv2 バックボーン、埋め込みヘッドを追加、インスタンスラベル付きペアで triplet または InfoNCE 損失を用いてファインチューニング、FAISS にインデックス化。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/prompt-retrieval-loss-picker.md</code> — 与えられた検索問題に triplet / InfoNCE / ProxyNCA を選ぶプロンプト。</li><li><code>outputs/skill-recall-at-k-runner.md</code> — 適切なデータ契約と train/val/gallery の分割を備えた、recall@K のクリーンな評価ハーネスを作成するスキル。</li></ul><h2 id="exercises" class="">演習</h2><ol><li><strong>(Easy)</strong> 上記のトイ例を実行する。訓練前と訓練後に PCA で埋め込みをプロットし、6つのクラスタが形成される様子を見る。</li><li><strong>(中)</strong> ProxyNCA 損失を実装する：クラスごとに学習される「プロキシ」を 1 つ、余弦類似度に対する標準的な交差エントロピーを使う。トイデータ上で triplet loss との収束速度を比較する。</li><li><strong>(難)</strong> ImageNet 検証画像 1,000 枚を取り、HuggingFace 経由で DINOv2 で埋め込み、FAISS のフラットインデックスを構築し、同一画像をクエリとして <code>recall@{1, 5, 10}</code> を報告する（1.0 になるはず）。また、ImageNet ラベルをグラウンドトゥルースとするホールドアウト分割に対しても報告する。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>指標学習</td><td class="col-says">「空間を形作る」</td><td>出力空間の距離が目標の類似性を反映するようにエンコーダを学習する</td></tr><tr><td>トリプレット損失</td><td class="col-says">「プルとプッシュ」</td><td><span class="math-inline" data-math="inline">L = \max(0, d(a, p) - d(a, n) + \text{margin})</span>; 代表的なメトリック学習の損失</td></tr><tr><td>セミハードマイニング</td><td class="col-says">「有用な負例」</td><td>正例よりアンカーから遠いがマージン内にある負例；経験的に最も情報量が多い</td></tr><tr><td>プロキシベースの損失</td><td class="col-says">「クラスプロトタイプ」</td><td>1つの学習済みプロキシがクラスごとに; プロキシへの類似性に対するクロスエントロピー; ペアマイニングなし</td></tr><tr><td>Recall@K</td><td class="col-says">「Top-Kヒット率」</td><td>top K（上位K件）に少なくとも1つの正しい結果があるクエリの割合</td></tr><tr><td>インスタンス検索</td><td class="col-says">「この正確なものを探す」</td><td>細かいマッチング。既製の特徴量は通常、性能が劣る</td></tr><tr><td>FAISS</td><td class="col-says">「NNライブラリ」</td><td>Facebookの最近傍ライブラリ；厳密および近似インデックスをサポート</td></tr><tr><td>HNSW</td><td class="col-says">「グラフインデックス」</td><td>階層的ナビゲーブルスモールワールド; 小さなメモリオーバーヘッドで高速な近似NN</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/1503.03832" target="_blank" rel="noopener">FaceNet: A Unified Embedding for Face Recognition (Schroff et al., 2015)</a> — トリプレット損失／セミハードマイニングの論文</li><li><a href="https://arxiv.org/abs/1703.07737" target="_blank" rel="noopener">In Defense of the Triplet Loss for Person Re-Identification (Hermans et al., 2017)</a> — トリプレットのファインチューニングの実践的ガイド</li><li><a href="https://github.com/facebookresearch/faiss/wiki" target="_blank" rel="noopener">FAISS ドキュメント</a> — すべてのインデックス、すべてのトレードオフ</li><li><a href="https://arxiv.org/abs/2010.06927" target="_blank" rel="noopener">SMoT: Metric Learning Taxonomy (Kim et al., 2021)</a> — 最新の損失関数とその関連性のサーベイ</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">クエリがテキストで、ギャラリー項目が画像であるビジュアル検索製品では、まずどのバックボーンを選ぶか？</div><button type="button" class="quiz-opt">CLIPまたはSigLIPモデル -- 共有のテキスト画像埋め込み空間を学習するため、テキストクエリと画像ギャラリー間のコサイン類似度が最初から意味を持つ</button><button type="button" class="quiz-opt">教師ありの ResNet-50</button><button type="button" class="quiz-opt">手作りのORB記述子</button><button type="button" class="quiz-opt">自己教師ありのDINOv2モデル</button><div class="quiz-exp">テキストクエリでの検索には、テキストと画像が同じ空間に入る埋め込みが必要。CLIP/SigLIPはLesson 18のコントラスト損失でまさにこれを学習する。教師ありImageNetの特徴は画像のみ。DINOv2は強力だが画像のみ。テキストクエリにはvision-languageエンコーダーが必要。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">トリプレット損失学習における「semi-hard mining」とは何か？</div><button type="button" class="quiz-opt">各アンカーに対して、正例より遠いながらマージン内に収まる負例を選ぶ。容易な負例は勾配に寄与せず、最も難しい負例は学習を不安定にすることがあるため、セミハードが適度である。</button><button type="button" class="quiz-opt">訓練例のための暗号通貨マイニング</button><button type="button" class="quiz-opt">可能な限り最も難しいネガティブのみを使用</button><button type="button" class="quiz-opt">ランダムなトリプレットを選ぶ</button><div class="quiz-exp">トリプレット損失の勾配は、d(a, n) &lt; d(a, p) + marginのときのみ非ゼロです。簡単な負例（すでに遠い）は勾配ゼロになります。最も難しい負例は訓練を崩壊させ得ます。セミハード、つまりd(a, p) &lt; d(a, n) &lt; d(a, p) + marginが、不安定にならずに損失が情報を持つ場所です。FaceNetはこのレシピを2015年に導入し、今でもトリプレット微調整のデフォルトです。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">検索システムがrecall@10 = 0.95だがrecall@1 = 0.42と報告します。何を結論づけるべきですか？</div><button type="button" class="quiz-opt">モデルは過学習しています</button><button type="button" class="quiz-opt">データがギャラリーからクエリに漏れています</button><button type="button" class="quiz-opt">評価が壊れています</button><button type="button" class="quiz-opt">埋め込み空間は正しい構造を持っています（関連アイテムは通常トップ10に入ります）が、トップ10内のランキングはノイズが多いです。再ランキングモデル（クロスエンコーダ、2段階スコアラー）またはより長いメトリック学習のファインチューニングが、recall@10 を損なわずに recall@1 を改善します</button><div class="quiz-exp">recall@K と @1 の比較では、情報がどこに載っているかがわかります。recall@10 が高く recall@1 が低い場合、検索はおおよそ正しいものの、モデルが上位数件の順序付けに自信を持っていないことを意味します。再ランキング—クエリに対して上位 K の全候補をスコアリングする別のモデル—が本番の修正であり、Pinterest や Google Photos のような検索エンジンが使っているものです。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">正規化されていない埋め込みに対するコサイン類似度はコサイン類似度ではない——何が問題か？</div><button type="button" class="quiz-opt">matmul がオーバーフローします</button><button type="button" class="quiz-opt">それが方向と大きさを混同します。cos(a, b) が正しいのは、2つのベクトルがどちらも L2 正規化されている場合だけです。正規化されていない埋め込みでは、方向に関係なくノルムの大きい項目が支配的になり、大きさの大きいベクトルに順位が偏ります</button><button type="button" class="quiz-opt">PyTorch はエラーを発生させます</button><button type="button" class="quiz-opt">何もありません、大丈夫です</button><div class="quiz-exp">cos(a, b) = (a . b) / (||a|| * ||b||)。正規化を省略すると生の内積になり、大きさで重み付けされた方向でランク付けされる。典型的なニューラル埋め込みではサンプル間で大きさが 2〜3 倍ばらつくことがあり、それだけでランキングを支配しうる。コサインを計算する前や FAISS IndexFlatIP でインデックスする前に、常に L2 正規化する。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">インスタンスレベル検索（この正確な車を見つける）とカテゴリレベル検索（車を見つける）のどちらにメトリック学習のファインチューニングが必要か？</div><button type="button" class="quiz-opt">インスタンスレベル。既存のDINOv2やCLIPの埋め込みはカテゴリ間をうまく区別しますが、同じカテゴリの視覚的に類似したインスタンス間は区別できません。(同一インスタンス、異なるインスタンス)のペアでのトリプレットまたはコントラスティブなファインチューニングは、各インスタンスの周りに埋め込みを締め付けます</button><button type="button" class="quiz-opt">両方とも同じ量のファインチューニングを必要とする</button><button type="button" class="quiz-opt">カテゴリレベル</button><button type="button" class="quiz-opt">どちらでもない</button><div class="quiz-exp">カテゴリレベルの検索は、事前学習済みモデルがすでに行うことです。猫は猫の近くに、犬は犬の近くにクラスタリングします。インスタンスレベル（同じ車、同じ顔、同じ製品SKU）は、一般的な埋め込み空間では同じ製品の2つのインスタンスが非常に似て見えるため、メトリック学習が必要です。インスタンスラベル付きペアに対するトリプレットまたはInfoNCEによるファインチューニングは、インスタンス内距離を縮め、インスタンス間距離を広げます。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/04-computer-vision/19-ocr-document-understanding/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">OCR &amp; Document Understanding</div></a><a class="pg-next" href="../../../phases/04-computer-vision/21-keypoint-pose/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">キーポイント検出とポーズ推定（Keypoint Detection &amp; Pose Estimation）</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

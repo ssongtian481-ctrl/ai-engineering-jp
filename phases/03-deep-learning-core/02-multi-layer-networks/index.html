@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>マルチレイヤーネットワークとフォワードパス｜フェーズ03 ディープラーニングのコア｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/02-multi-layer-networks/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="マルチレイヤーネットワークとフォワードパス｜フェーズ03 ディープラーニングのコア｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/02-multi-layer-networks/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="マルチレイヤーネットワークとフォワードパス｜フェーズ03 ディープラーニングのコア｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ03 ディープラーニングのコア", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/"}, {"@type": "ListItem", "position": 3, "name": "マルチレイヤーネットワークとフォワードパス", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/02-multi-layer-networks/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "マルチレイヤーネットワークとフォワードパス", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/02-multi-layer-networks/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item active" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><div class="nav-lessons"><a href="../../../phases/03-deep-learning-core/01-the-perceptron/index.html">01 パーセプトロン</a><a class="active" href="../../../phases/03-deep-learning-core/02-multi-layer-networks/index.html">02 マルチレイヤーネットワークとフォワードパス</a><a href="../../../phases/03-deep-learning-core/03-backpropagation/index.html">03 Backpropagation From Scratch</a><a href="../../../phases/03-deep-learning-core/04-activation-functions/index.html">04 活性化関数</a><a href="../../../phases/03-deep-learning-core/05-loss-functions/index.html">05 損失関数（Loss Functions）</a><a href="../../../phases/03-deep-learning-core/06-optimizers/index.html">06 オプティマイザ</a><a href="../../../phases/03-deep-learning-core/07-regularization/index.html">07 正則化</a><a href="../../../phases/03-deep-learning-core/08-weight-initialization/index.html">08 Weight Initialization and Training Stability</a><a href="../../../phases/03-deep-learning-core/09-learning-rate-schedules/index.html">09 学習率スケジュールとウォームアップ</a><a href="../../../phases/03-deep-learning-core/10-mini-framework/index.html">10 ミニフレームワークを自作する</a><a href="../../../phases/03-deep-learning-core/11-intro-to-pytorch/index.html">11 PyTorch入門</a><a href="../../../phases/03-deep-learning-core/12-intro-to-jax/index.html">12 JAX入門</a><a href="../../../phases/03-deep-learning-core/13-debugging-neural-networks/index.html">13 ニューラルネットワークのデバッグ</a><a href="../../../phases/03-deep-learning-core/14-experiment-tracking-sweeps/index.html">14 実験トラッキングとハイパーパラメータスイープ</a></div><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/03-deep-learning-core/index.html">03 ディープラーニングのコア</a><span>/</span><span>マルチレイヤーネットワークとフォワードパス</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">マルチレイヤーネットワークとフォワードパス</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: フェーズ 01（数学の基礎）、レッスン 03.01（パーセプトロン）</span></div>
+</header>
+<article class="content">
+<div class="motto">1つのニューロンが1本の線を引きます。それを積み重ねれば、何でも描けます。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>LayerクラスとNetworkクラスで完全なフォワードパスを実行する、ゼロから作成した多層ネットワークを作成します。</li><li>ネットワークの各層を通過するトレースマトリクスの次元を追跡し、形状の不一致を特定する</li><li>非線形活性化の積み重ねが、ネットワークに曲がった決定境界を学習させる仕組みを説明してください</li><li>手動調整したシグモイド重みを用いる 2-2-1 アーキテクチャで XOR 問題を解く</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">単一のニューロンは線を描く器である。それだけである。データを通る1本の直線。AIの実際の問題すべて——画像認識、言語理解、囲碁のプレイ——には曲線が必要である。ニューロンを層に積み重ねることが、曲線を得る方法である。</p><p>1969年、MinskyとPapertは、この制限が致命的であることを証明しました。単層ネットワークはXORを学習できません。「学習に苦労する」ではなく、数学的に不可能なのです。XORの真理値表では、[0,1]と[1,0]が一方の側に、[0,0]と[1,1]がもう一方の側に置かれます。単一の直線ではこれらを分離できません。</p><p>これが10年以上にわたってニューラルネットワークへの資金提供を潰したのです。修正は hindsight では明らかでした。1層を使うのをやめることです。ニューロンを層に積み重ねる。最初の層に入力空間を新しい特徴に分割させ、2層目がそれらの特徴を、単一の行ではできない決定に組み合わせさせるのです。</p><p>そのスタックはマルチレイヤーネットワークです。現在本番稼働しているあらゆるディープラーニングモデルの基盤です。フォワードパス（入力から隠れ層を経て出力へデータが流れること）は、ほかの何かが動く前に最初に構築すべきものです。</p><h2 id="the-concept" class="">概念</h2><h3 id="layers-input-hidden-output">層：入力、隠れ、出力</h3><p>多層ネットワークには3種類の層があります：</p><p><strong>入力レイヤ</strong> -- レイヤというわけではない。生のデータを持つ。特徴が 2 つなら入力ノードも 2 つ。ここでは計算は行われない。</p><p><strong>隠れた層</strong> -- 仕事が行われる場所。各ニューロンは前層のすべての出力を取り、重みとバイアスを適用し、結果を活性化関数に通します。「隠れている」のは、訓練データでこれらの値を直接見ないからです。</p><p><strong>出力層</strong> — 最終回答。二値分類ではシグモイドを持つニューロンが1つ。多クラスではクラスごとに1つのニューロン。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph LR
+    subgraph Input["Input Layer"]
+        x1["x1"]
+        x2["x2"]
+    end
+    subgraph Hidden["Hidden Layer (3 neurons)"]
+        h1["h1"]
+        h2["h2"]
+        h3["h3"]
+    end
+    subgraph Output["Output Layer"]
+        y["y"]
+    end
+    x1 --&gt; h1
+    x1 --&gt; h2
+    x1 --&gt; h3
+    x2 --&gt; h1
+    x2 --&gt; h2
+    x2 --&gt; h3
+    h1 --&gt; y
+    h2 --&gt; y
+    h3 --&gt; y</div></div></div></details><p>これは 2-3-1 ネットワークだ。入力 2 つ、隠れニューロン 3 個、出力 1 つ。すべての接続は重みを持つ。すべてのニューロン（入力を除く）はバイアスを持つ。</p><p>各レイヤーはhidden stateと呼ばれる数値のベクトルを生成します。テキストの場合、hidden stateは次元を増やします。単語を768個の数値としてエンコードし、意味を捉えます。画像の場合、次元を減らします。数百万のピクセルを扱いやすい表現に圧縮します。hidden stateは学習が起きる場所です。</p><h3 id="neurons-and-activations">ニューロンと活性化</h3><p>各ニューロンは3つのことを行います：</p><ol><li>すべての入力を、対応する重みで掛ける</li><li>すべての積を合計し、バイアスを加える</li><li>合計を活性化関数に渡す</li></ol><p>現時点では、活性化関数は sigmoid です：</p><div class="math-display" data-math="display">\text{sigmoid}(z) = \frac{1}{1 + e^{-z}}</div><p>シグモイドは任意の数値を (0, 1) の範囲に圧縮します。大きな正の入力は 1 に近づけます。大きな負の入力は 0 に近づけます。0 は 0.5 に写像されます。この滑らかな曲線が学習を可能にする理由です。パーセプトロンの硬いステップとは異なり、シグモイドは至る所で勾配を持ちます。</p><h3 id="forward-pass-how-data-flows">フォワードパス：データの流れ方</h3><p>フォワードパスは入力データをネットワークに層ごとに通し、出力に達するまで進める。フォワードパス中に学習は起きない。純粋な計算である。乗算、加算、活性化、繰り返し。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph TD
+    X["Input: [x1, x2]"] --&gt; WH["Multiply by Weight Matrix W1 (2x3)"]
+    WH --&gt; BH["Add Bias Vector b1 (3,)"]
+    BH --&gt; AH["Apply sigmoid to each element"]
+    AH --&gt; H["Hidden Output: [h1, h2, h3]"]
+    H --&gt; WO["Multiply by Weight Matrix W2 (3x1)"]
+    WO --&gt; BO["Add Bias Vector b2 (1,)"]
+    BO --&gt; AO["Apply sigmoid"]
+    AO --&gt; Y["Output: y"]</div></div></div></details><p>各層で、3つの操作が順に発生します:</p><div class="math-display" data-math="display">\begin{aligned}
+z &amp;= W \cdot \text{input} + b \quad \text{(linear transformation)} \\
+a &amp;= \text{sigmoid}(z) \quad \text{(activation)}
+\end{aligned}</div><p>1つの層の出力が次の層の入力になります。それがフォワードパスのすべてです。</p><h3 id="matrix-dimensions">行列の次元</h3><p>ディープラーニングで最も重要なデバッグスキルは、次元を追跡することです。以下が2-3-1ネットワークです：</p><div class="table-wrap"><table><thead><tr><th>状態 ステップ</th><th>操作</th><th>次元</th><th>結果の形状</th></tr></thead><tbody><tr><td>入力</td><td><span class="math-inline" data-math="inline">x</span></td><td>--</td><td>(2,)</td></tr><tr><td>隠れ線形</td><td><span class="math-inline" data-math="inline">W_1 x + b_1</span></td><td><span class="math-inline" data-math="inline">W_1</span>: (3, 2), <span class="math-inline" data-math="inline">b_1</span>: (3,)</td><td>(3,)</td></tr><tr><td>隠れ活性化</td><td><span class="math-inline" data-math="inline">\text{sigmoid}(z_1)</span></td><td>--</td><td>(3,)</td></tr><tr><td>出力線形（Output linear）</td><td><span class="math-inline" data-math="inline">W_2 h + b_2</span></td><td><span class="math-inline" data-math="inline">W_2</span>: (1, 3), <span class="math-inline" data-math="inline">b_2</span>: (1,)</td><td>(1,)</td></tr><tr><td>出力活性化（Output activation）</td><td><span class="math-inline" data-math="inline">\text{sigmoid}(z_2)</span></td><td>--</td><td>(1,)</td></tr></tbody></table></div><p>ルール：レイヤー<span class="math-inline" data-math="inline">k</span>の重み行列<span class="math-inline" data-math="inline">W</span>は、形状（レイヤーkのニューロン数、レイヤーk-1のニューロン数）です。行は現在のレイヤーに一致し、列は前のレイヤーに一致します。形状が揃わない場合、バグです。</p><h3 id="universal-approximation-theorem">汎用近似定理</h3><p>1989年、George Cybenkoは remarkable なことを証明しました。単一の隠れ層と十分なニューロンを持つニューラルネットワークは、任意の連続関数を任意の望ましい精度で近似できるということです。</p><p>これは、隠れ層が常に 1 つが最良であることを意味しません。アーキテクチャが理論的に可能であることを意味します。実際には、より深いネットワーク（層が多いが各層のニューロンは少ない）は、浅くて広いネットワークと同じ関数をはるかに少ない総パラメータで学習します。それがディープラーニングが機能する理由です。</p><p>直観：隠れ層の各ニューロンは1つの「バンプ」または特徴を学習します。適切な位置に十分なバンプを置けば、任意の滑らかな曲線を近似できます。ニューロンが多いほどバンプが増え、近似が良くなります。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">graph LR
+    subgraph FewNeurons["4 Hidden Neurons"]
+        A["Rough approximation"]
+    end
+    subgraph MoreNeurons["16 Hidden Neurons"]
+        B["Close approximation"]
+    end
+    subgraph ManyNeurons["64 Hidden Neurons"]
+        C["Near-perfect fit"]
+    end
+    FewNeurons --&gt; MoreNeurons --&gt; ManyNeurons</div></div></div></details><h3 id="composability">合成可能性</h3><p>ニューラルネットワークは合成可能である。積み重ね、連結、並列実行ができる。Whisperモデルはエンコーダネットワークで音声を処理し、別のデコーダネットワークでテキストを生成する。現代のLLMはデコーダのみである。BERTはエンコーダのみである。T5はエンコーダ・デコーダである。アーキテクチャの選択がモデルにできることを定義する。</p><div class="lesson-figure" data-figure="mlp-forward"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">mlp-forward</span><span class="figure-note">静的ビルドでは省略されたインタラクティブな図</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><p>純粋な Python。numpy なし。すべての行列演算をゼロから記述します。</p><h3 id="step-1-sigmoid-activation">ステップ 1: シグモイド活性化（Sigmoid Activation）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import math
+
+def sigmoid(x):
+    x = max(-500.0, min(500.0, x))
+    return 1.0 / (1.0 + math.exp(-x))">Copy</button><code><span class="syn-keyword">import</span> math
+
+<span class="syn-keyword">def</span> sigmoid(x):
+    x = max(-<span class="syn-number">500.0</span>, min(<span class="syn-number">500.0</span>, x))
+    <span class="syn-keyword">return</span> <span class="syn-number">1.0</span> / (<span class="syn-number">1.0</span> + math.exp(-x))</code></pre><p>[-500、500] へのクランプはオーバーフローを防ぎます。<code>math.exp(500)</code> は大きいですが有限です。<code>math.exp(1000)</code> は無限大です。</p><h3 id="step-2-layer-class">ステップ2: レイヤークラス</h3><p>すべての深層学習で最も重要な操作は行列積です。すべての層、すべての注意ヘッド、すべての順伝播 — つまり、至る所でmatmulです。線形層は入力ベクトルを受け取り、重み行列で掛け、バイアスベクトルを加えます：<span class="math-inline" data-math="inline">y = Wx + b</span>。この1つの式が、ニューラルネットワークの計算の90%を占めます。</p><p>レイヤーは重み行列とバイアスベクトルを持ちます。そのforwardメソッドは入力ベクトルを受け取り、活性化出力を返します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class Layer:
+    def __init__(self, n_inputs, n_neurons, weights=None, biases=None):
+        if weights is not None:
+            self.weights = weights
+        else:
+            import random
+            self.weights = [
+                [random.uniform(-1, 1) for _ in range(n_inputs)]
+                for _ in range(n_neurons)
+            ]
+        if biases is not None:
+            self.biases = biases
+        else:
+            self.biases = [0.0] * n_neurons
+
+    def forward(self, inputs):
+        self.last_input = inputs
+        self.last_output = []
+        for neuron_idx in range(len(self.weights)):
+            z = sum(
+                w * x for w, x in zip(self.weights[neuron_idx], inputs)
+            )
+            z += self.biases[neuron_idx]
+            self.last_output.append(sigmoid(z))
+        return self.last_output">Copy</button><code><span class="syn-keyword">class</span> Layer:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, n_inputs, n_neurons, weights=<span class="syn-keyword">None</span>, biases=<span class="syn-keyword">None</span>):
+        <span class="syn-keyword">if</span> weights <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span>:
+            <span class="syn-keyword">self</span>.weights = weights
+        <span class="syn-keyword">else</span>:
+            <span class="syn-keyword">import</span> random
+            <span class="syn-keyword">self</span>.weights = [
+                [random.uniform(-<span class="syn-number">1</span>, <span class="syn-number">1</span>) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n_inputs)]
+                <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n_neurons)
+            ]
+        <span class="syn-keyword">if</span> biases <span class="syn-keyword">is</span> <span class="syn-keyword">not</span> <span class="syn-keyword">None</span>:
+            <span class="syn-keyword">self</span>.biases = biases
+        <span class="syn-keyword">else</span>:
+            <span class="syn-keyword">self</span>.biases = [<span class="syn-number">0.0</span>] * n_neurons
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, inputs):
+        <span class="syn-keyword">self</span>.last_input = inputs
+        <span class="syn-keyword">self</span>.last_output = []
+        <span class="syn-keyword">for</span> neuron_idx <span class="syn-keyword">in</span> range(len(<span class="syn-keyword">self</span>.weights)):
+            z = sum(
+                w * x <span class="syn-keyword">for</span> w, x <span class="syn-keyword">in</span> zip(<span class="syn-keyword">self</span>.weights[neuron_idx], inputs)
+            )
+            z += <span class="syn-keyword">self</span>.biases[neuron_idx]
+            <span class="syn-keyword">self</span>.last_output.append(sigmoid(z))
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.last_output</code></pre><p>重み行列の形状は (n_neurons, n_inputs) です。各行は、すべての入力にわたる1つのニューロンの重みです。forwardメソッドはニューロンを通過し、バイアスを加えた重み付き和を計算し、sigmoidを適用し、結果を収集します。</p><h3 id="step-3-network-class">ステップ3：ネットワーククラス</h3><p>ネットワークはレイヤーのリストです。順伝播はそれらを連鎖させます：レイヤー <span class="math-inline" data-math="inline">k</span> の出力がレイヤー <span class="math-inline" data-math="inline">k+1</span> に入ります。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class Network:
+    def __init__(self, layers):
+        self.layers = layers
+
+    def forward(self, inputs):
+        current = inputs
+        for layer in self.layers:
+            current = layer.forward(current)
+        return current">Copy</button><code><span class="syn-keyword">class</span> Network:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, layers):
+        <span class="syn-keyword">self</span>.layers = layers
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, inputs):
+        current = inputs
+        <span class="syn-keyword">for</span> layer <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.layers:
+            current = layer.forward(current)
+        <span class="syn-keyword">return</span> current</code></pre><p>それが順伝播全体だ。4 行のロジックだ。データは入って、すべての層を流れ、反対側から出る。</p><h3 id="step-4-xor-with-hand-tuned-weights">ステップ4: 手動調整した重みによる XOR</h3><p>Lesson 01では、私たちはOR、NAND、ANDのパーセプトロンを組み合わせてXORを解きました。今度は同じことを私たちのLayerとNetworkクラスで行ってください。2-2-1アーキテクチャ：入力2、隠れニューロン2、出力1。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='hidden = Layer(
+    n_inputs=2,
+    n_neurons=2,
+    weights=[[20.0, 20.0], [-20.0, -20.0]],
+    biases=[-10.0, 30.0],
+)
+
+output = Layer(
+    n_inputs=2,
+    n_neurons=1,
+    weights=[[20.0, 20.0]],
+    biases=[-30.0],
+)
+
+xor_net = Network([hidden, output])
+
+xor_data = [
+    ([0, 0], 0),
+    ([0, 1], 1),
+    ([1, 0], 1),
+    ([1, 1], 0),
+]
+
+for inputs, expected in xor_data:
+    result = xor_net.forward(inputs)
+    predicted = 1 if result[0] &gt;= 0.5 else 0
+    print(f"  {inputs} -&gt; {result[0]:.6f} (rounded: {predicted}, expected: {expected})")'>Copy</button><code>hidden = Layer(
+    n_inputs=<span class="syn-number">2</span>,
+    n_neurons=<span class="syn-number">2</span>,
+    weights=[[<span class="syn-number">20.0</span>, <span class="syn-number">20.0</span>], [-<span class="syn-number">20.0</span>, -<span class="syn-number">20.0</span>]],
+    biases=[-<span class="syn-number">10.0</span>, <span class="syn-number">30.0</span>],
+)
+
+output = Layer(
+    n_inputs=<span class="syn-number">2</span>,
+    n_neurons=<span class="syn-number">1</span>,
+    weights=[[<span class="syn-number">20.0</span>, <span class="syn-number">20.0</span>]],
+    biases=[-<span class="syn-number">30.0</span>],
+)
+
+xor_net = Network([hidden, output])
+
+xor_data = [
+    ([<span class="syn-number">0</span>, <span class="syn-number">0</span>], <span class="syn-number">0</span>),
+    ([<span class="syn-number">0</span>, <span class="syn-number">1</span>], <span class="syn-number">1</span>),
+    ([<span class="syn-number">1</span>, <span class="syn-number">0</span>], <span class="syn-number">1</span>),
+    ([<span class="syn-number">1</span>, <span class="syn-number">1</span>], <span class="syn-number">0</span>),
+]
+
+<span class="syn-keyword">for</span> inputs, expected <span class="syn-keyword">in</span> xor_data:
+    result = xor_net.forward(inputs)
+    predicted = <span class="syn-number">1</span> <span class="syn-keyword">if</span> result[<span class="syn-number">0</span>] &gt;= <span class="syn-number">0.5</span> <span class="syn-keyword">else</span> <span class="syn-number">0</span>
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {inputs} -&gt; {result[0]:.6f} (rounded: {predicted}, expected: {expected})"</span>)</code></pre><p>大きな重み (20, -20) により、シグモイドはステップ関数のように振る舞います。最初の隠れニューロンは OR を近似します。2 番目は NAND を近似します。出力ニューロンはそれらを組み合わせて AND を作り、それは XOR です。</p><h3 id="step-5-circle-classification">ステップ5：円分類</h3><p>より難しい問題: 2Dの点を、中心が原点で半径0.5の円の内側か外側かで分類します。これには曲線的な決定境界が必要で、単一のパープレプトロンでは不可能です。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import random
+import math
+
+random.seed(42)
+
+data = []
+for _ in range(200):
+    x = random.uniform(-1, 1)
+    y = random.uniform(-1, 1)
+    label = 1 if (x * x + y * y) &lt; 0.25 else 0
+    data.append(([x, y], label))
+
+circle_net = Network([
+    Layer(n_inputs=2, n_neurons=8),
+    Layer(n_inputs=8, n_neurons=1),
+])">Copy</button><code><span class="syn-keyword">import</span> random
+<span class="syn-keyword">import</span> math
+
+random.seed(<span class="syn-number">42</span>)
+
+data = []
+<span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(<span class="syn-number">200</span>):
+    x = random.uniform(-<span class="syn-number">1</span>, <span class="syn-number">1</span>)
+    y = random.uniform(-<span class="syn-number">1</span>, <span class="syn-number">1</span>)
+    label = <span class="syn-number">1</span> <span class="syn-keyword">if</span> (x * x + y * y) &lt; <span class="syn-number">0.25</span> <span class="syn-keyword">else</span> <span class="syn-number">0</span>
+    data.append(([x, y], label))
+
+circle_net = Network([
+    Layer(n_inputs=<span class="syn-number">2</span>, n_neurons=<span class="syn-number">8</span>),
+    Layer(n_inputs=<span class="syn-number">8</span>, n_neurons=<span class="syn-number">1</span>),
+])</code></pre><p>ランダムな重みを使うと、ネットワークはうまく分類しません。しかし順伝播は依然として実行されます。これが要点です。順伝播はただの計算です。正しい重みを学習することが逆伝播であり、レッスン03で扱います。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='correct = 0
+for inputs, expected in data:
+    result = circle_net.forward(inputs)
+    predicted = 1 if result[0] &gt;= 0.5 else 0
+    if predicted == expected:
+        correct += 1
+
+print(f"Accuracy with random weights: {correct}/{len(data)} ({100*correct/len(data):.1f}%)")'>Copy</button><code>correct = <span class="syn-number">0</span>
+<span class="syn-keyword">for</span> inputs, expected <span class="syn-keyword">in</span> data:
+    result = circle_net.forward(inputs)
+    predicted = <span class="syn-number">1</span> <span class="syn-keyword">if</span> result[<span class="syn-number">0</span>] &gt;= <span class="syn-number">0.5</span> <span class="syn-keyword">else</span> <span class="syn-number">0</span>
+    <span class="syn-keyword">if</span> predicted == expected:
+        correct += <span class="syn-number">1</span>
+
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Accuracy with random weights: {correct}/{len(data)} ({100*correct/len(data):.1f}%)"</span>)</code></pre><p>ランダムな重みは精度が悪くなります -- しばしば多数クラスを推測するより悪いこともあります。訓練後（レッスン 03）には、この同じアーキテクチャで 8 つの隠れニューロンが内側と外側を分ける曲線的な境界を描くでしょう。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>PyTorch は上記のすべてを4行で行います:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch
+import torch.nn as nn
+
+model = nn.Sequential(
+    nn.Linear(2, 8),
+    nn.Sigmoid(),
+    nn.Linear(8, 1),
+    nn.Sigmoid(),
+)
+
+x = torch.tensor([[0.0, 0.0], [0.0, 1.0], [1.0, 0.0], [1.0, 1.0]])
+output = model(x)
+print(output)">Copy</button><code><span class="syn-keyword">import</span> torch
+<span class="syn-keyword">import</span> torch.nn <span class="syn-keyword">as</span> nn
+
+model = nn.Sequential(
+    nn.Linear(<span class="syn-number">2</span>, <span class="syn-number">8</span>),
+    nn.Sigmoid(),
+    nn.Linear(<span class="syn-number">8</span>, <span class="syn-number">1</span>),
+    nn.Sigmoid(),
+)
+
+x = torch.tensor([[<span class="syn-number">0.0</span>, <span class="syn-number">0.0</span>], [<span class="syn-number">0.0</span>, <span class="syn-number">1.0</span>], [<span class="syn-number">1.0</span>, <span class="syn-number">0.0</span>], [<span class="syn-number">1.0</span>, <span class="syn-number">1.0</span>]])
+output = model(x)
+<span class="syn-keyword">print</span>(output)</code></pre><p><code>nn.Linear(2, 8)</code> はあなたの Layer クラスです。重み行列の形状は (8, 2)、バイアスベクトルの形状は (8,) です。<code>nn.Sigmoid()</code> は要素ごとに適用されるあなたのシグモイド関数です。<code>nn.Sequential</code> はあなたの Network クラスです。レイヤーを順に連鎖します。</p><p>違いは速度とスケールです。PyTorchはGPU上で動作し、数百万のサンプルのバッチを扱い、バックプロパゲーションの勾配を自動的に計算します。ただし、フォワードパスのロジックは、さきほどゼロから構築したものと同一です。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは、ネットワークアーキテクチャを設計するための再利用可能なプロンプトを生成します：</p><ul><li><code>outputs/prompt-network-architect.md</code></li></ul><p>与えられた問題に対して、層の数、各層のニューロン数、どの活性化関数を使うかを決める必要がある場合に使用する。</p><h2 id="exercises" class="">演習</h2><ol><li>2-4-2-1ネットワーク（隠れ層2つ）を構築し、XORデータでランダムな重みにより順伝播を実行する。中間の隠れ層の出力を表示し、各層で表現がどう変換されるかを確認する。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li>円形分類器の隠れ層サイズを 8 から 2 に、次に 32 に変更します。それぞれランダムな重みで順伝播を実行します。隠れニューロンの数は出力の範囲や分布を変えますか？なぜですか？</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li>Network クラスに <code>count_parameters</code> メソッドを実装し、学習可能な重みとバイアスの総数を返す。784-256-128-10 のネットワーク（古典的な MNIST アーキテクチャ）でテストする。パラメータはいくつあるか？</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li>3-4-4-2ネットワークのフォワードパスを作成します。RGBの色値（0-1に正規化）を入力し、2つの出力を観察します。これは2クラスの単純な色分類器のアーキテクチャです。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li>シグモイドを「リーキーステップ」関数に置き換えます：z &lt; 0なら0.01 * zを返し、さもなくば1.0を返します。ステップ4の同じ手動調整済み重みでXORの順伝播を実行します。それでも動作しますか？なぜ滑らかなシグモイドがハードなカットオフより好まれるのですか？</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>フォワードパス</td><td class="col-says">「モデルを実行する」</td><td>入力を通過させてすべての層で処理する -- 重みで乗算し、バイアスを加え、活性化する -- 出力を生成する</td></tr><tr><td>隠れ層</td><td class="col-says">「中間部分」</td><td>入力と出力の間で、データ内で直接観測されない値を持つ任意の層</td></tr><tr><td>マルチレイヤネットワーク</td><td class="col-says">"深いニューラルネットワーク"</td><td>ニューロンの層が順に積み重なり、各層の出力が次の層の入力になる</td></tr><tr><td>活性化関数</td><td class="col-says">「非線形性」</td><td>線形変換の後に適用され、決定境界に曲線を導入する関数</td></tr><tr><td>シグモイド</td><td class="col-says">「S字カーブ」</td><td><span class="math-inline" data-math="inline">\sigma(z) = 1/(1+e^{-z})</span>、任意の実数を (0,1) に圧縮し、滑らかで至る所微分可能</td></tr><tr><td>Weight matrix</td><td class="col-says">「パラメーター」</td><td>形状 (current_layer_neurons, previous_layer_neurons) で、学習可能な接続強度を含む行列 <span class="math-inline">W</span></td></tr><tr><td>バイアスベクトル</td><td class="col-says">「オフセット」</td><td>行列積の後に加えられ、すべての入力がゼロでもニューロンが活性化できるようにするベクトル</td></tr><tr><td>汎用近似</td><td class="col-says">「Neural nets can learn anything（ニューラルネットは何でも学習できる）」</td><td>十分なニューロンを持つ単一の隠れ層は、任意の連続関数を近似できる。ただし「十分」とは数十億を意味することがある</td></tr><tr><td>線形変換</td><td class="col-says">「行列積のステップ」</td><td><span class="math-inline" data-math="inline">z = W x + b</span>、活性化前の計算であり、入力を新しい空間へ写す</td></tr><tr><td>決定境界</td><td class="col-says">「分類器が切り替わる場所」</td><td>ネットワーク出力が分類の閾値を横切る入力空間における面</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li>Michael Nielsen、"Neural Networks and Deep Learning"、第1〜2章（http://neuralnetworksanddeeplearning.com/）-- 順伝播とネットワーク構造の最も明快な無料の説明で、インタラクティブな可視化付き</li><li>Cybenko「Approximation by Superpositions of a Sigmoidal Function」（1989）— 元の汎用近似定理の論文で、驚くほど読みやすい</li><li>3Blue1Brown、「But what is a neural network?」(https://www.youtube.com/watch?v=aircAruvnKk) -- レイヤー、重み、フォワードパスに関する20分の視覚的なウォークスルーで、正しいメンタルモデルを構築するもの</li><li>Goodfellow, Bengio, Courville, "Deep Learning", Chapter 6 (https://www.deeplearningbook.org/) -- 多層ネットワークの標準的参考文献、オンラインで無料</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">マルチレイヤーネットワークにおける隠れ層の目的は何ですか？</div><button type="button" class="quiz-opt">入力を新しい特徴表現に変換し、非線形の決定境界を可能にする</button><button type="button" class="quiz-opt">損失関数を適用するために</button><button type="button" class="quiz-opt">パラメータの数を減らすため</button><button type="button" class="quiz-opt">学習データを保存する</button><div class="quiz-exp">隠れ層は重み、バイアス、活性化関数を適用して新しい特徴表現を作る。これらの中間特徴により、ネットワークは単一の層ではできない非線形写像を学習できる。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">事前チェック</span><div class="quiz-question">ニューラルネットワークの順伝播は何をするか？</div><button type="button" class="quiz-opt">バックプロパゲーション用の勾配を計算する</button><button type="button" class="quiz-opt">トレーニングデータをシャッフルする</button><button type="button" class="quiz-opt">勾配を使用して重みを更新します</button><button type="button" class="quiz-opt">プッシュは各レイヤーを通じて入力を伝えて出力を生成します</button><div class="quiz-exp">フォワードパスは純粋な計算です。各層について、重みを掛け、バイアスを加え、活性化関数を適用し、その結果を次の層に渡します。フォワードパス中に学習は行われません。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">2つのニューロンから入力を受ける3つのニューロンを持つ層の重み行列の形状は何か？</div><button type="button" class="quiz-opt">(2, 3)</button><button type="button" class="quiz-opt">(3, 2)</button><button type="button" class="quiz-opt">(2, 2)</button><button type="button" class="quiz-opt">(3, 3)</button><div class="quiz-exp">重み行列の形状は(neurons_in_current_layer, neurons_in_previous_layer) = (3, 2)です。各行は、すべての入力にわたる1つのニューロンの重みを含みます。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">普遍近似定理は何を保証するか？</div><button type="button" class="quiz-opt">ニューラルネットワークはあらゆる計算問題を解ける</button><button type="button" class="quiz-opt">十分なニューロンを持つ単一の隠れ層は、任意の連続関数を近似できる</button><button type="button" class="quiz-opt">より深いネットワークは常に浅いネットワークより優れます</button><button type="button" class="quiz-opt">任意のネットワークは多項式時間で学習できる</button><div class="quiz-exp">Cybenko（1989）は、1つの隠れ層と十分なニューロンを持つネットワークが、任意の連続関数を任意の所望の精度で近似できることを証明しました。実際には、より深いネットワークはより少ない総パラメータで同じことを達成します。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜシグモイド活性化関数は、パーセプトロンで使われるステップ関数と異なり、学習を可能にするのか？</div><button type="button" class="quiz-opt">シグモイドはより大きい値を出力する</button><button type="button" class="quiz-opt">シグモイドは計算がより高速</button><button type="button" class="quiz-opt">シグモイドは滑らかで至る所で微分可能なため、逆伝播用の勾配が存在します</button><button type="button" class="quiz-opt">シグモイドは負の値を出力する</button><div class="quiz-exp">ステップ関数はほとんどの場所で勾配がゼロであり、閾値では勾配が定義されません。Sigmoidは滑らかで、どの点でもよく定義された勾配（s*(1-s)）を持ち、これは勾配ベースの学習に不可欠です。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/03-deep-learning-core/01-the-perceptron/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">パーセプトロン</div></a><a class="pg-next" href="../../../phases/03-deep-learning-core/03-backpropagation/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">Backpropagation From Scratch</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

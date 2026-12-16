@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ゼロから作る自己注意｜フェーズ07 Transformerの深掘り｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/07-transformers-deep-dive/02-self-attention-from-scratch/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="ゼロから作る自己注意｜フェーズ07 Transformerの深掘り｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/07-transformers-deep-dive/02-self-attention-from-scratch/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ゼロから作る自己注意｜フェーズ07 Transformerの深掘り｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ07 Transformerの深掘り", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/07-transformers-deep-dive/"}, {"@type": "ListItem", "position": 3, "name": "ゼロから作る自己注意", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/07-transformers-deep-dive/02-self-attention-from-scratch/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "ゼロから作る自己注意", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/07-transformers-deep-dive/02-self-attention-from-scratch/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item active" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><div class="nav-lessons"><a href="../../../phases/07-transformers-deep-dive/01-why-transformers/index.html">01 なぜTransformer — RNNの問題</a><a class="active" href="../../../phases/07-transformers-deep-dive/02-self-attention-from-scratch/index.html">02 ゼロから作る自己注意</a><a href="../../../phases/07-transformers-deep-dive/03-multi-head-attention/index.html">03 マルチヘッドアテンション</a><a href="../../../phases/07-transformers-deep-dive/04-positional-encoding/index.html">04 位置エンコーディング — 正弦波、RoPE、ALiBi</a><a href="../../../phases/07-transformers-deep-dive/05-full-transformer/index.html">05 フルTransformer — エンコーダー + デコーダー</a><a href="../../../phases/07-transformers-deep-dive/06-bert-masked-language-modeling/index.html">06 BERT — Masked Language Modeling</a><a href="../../../phases/07-transformers-deep-dive/07-gpt-causal-language-modeling/index.html">07 GPT — 因果的言語モデリング</a><a href="../../../phases/07-transformers-deep-dive/08-t5-bart-encoder-decoder/index.html">08 T5、BART — エンコーダ・デコーダモデル</a><a href="../../../phases/07-transformers-deep-dive/09-vision-transformers/index.html">09 Vision Transformers（ViT）</a><a href="../../../phases/07-transformers-deep-dive/10-audio-transformers-whisper/index.html">10 音声Transformer — Whisperアーキテクチャ</a><a href="../../../phases/07-transformers-deep-dive/11-mixture-of-experts/index.html">11 Mixture of Experts（MoE）</a><a href="../../../phases/07-transformers-deep-dive/12-kv-cache-flash-attention/index.html">12 KVキャッシュ、Flash Attention、および推論の最適化</a><a href="../../../phases/07-transformers-deep-dive/13-scaling-laws/index.html">13 スケーリング則</a><a href="../../../phases/07-transformers-deep-dive/14-build-a-transformer-capstone/index.html">14 Transformerをゼロから構築する — キャプストーン</a><a href="../../../phases/07-transformers-deep-dive/15-attention-variants/index.html">15 Attention Variants — Sliding Window, Sparse, Differential</a><a href="../../../phases/07-transformers-deep-dive/16-speculative-decoding/index.html">16 投機的デコーディング — ドラフト、検証、繰り返し</a><a href="../../../phases/07-transformers-deep-dive/17-fitting-scaling-laws/index.html">17 自分の実行からScaling Lawsをフィットする</a></div><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/07-transformers-deep-dive/index.html">07 Transformerの深掘り</a><span>/</span><span>ゼロから作る自己注意</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">ゼロから作る自己注意</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 3 (深層学習コア), Phase 5 レッスン 10 (系列間変換)</span></div>
+</header>
+<article class="content">
+<div class="motto">Attention は、各単語が「誰が私にとって重要か？」と尋ね、その答えを学習するルックアップテーブルである。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>NumPyのみを用いて、スケールド・ドットプロダクト自己アテンションをゼロから実装する。クエリ/キー/バリューの投影とソフトマックス加重和を含む</li><li>ヘッドを分割し、並列アテンションを計算し、結果を連結するマルチヘッドアテンション層を作成します。</li><li>アテンションマトリクスがトークン間の関係をどのように捉えるかをトレースし、<span class="math-inline" data-math="inline">\sqrt{d_k}</span>によるスケーリングがなぜソフトマックスの飽和を防ぐかを説明する</li><li>双方向注意を自己回帰（デコーダー形式）注意に変換するために因果マスキングを適用する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">RNN はシーケンスを 1 トークンずつ処理します。トークン 50 に達するまでに、トークン 1 の情報は 50 回の圧縮ステップを通して絞り込まれています。長距離の依存関係は固定サイズの隠れ状態に押しつぶされます。これは LSTM のゲーティングでは完全には解決できないボトルネックです。</p><p>2014年の Bahdanau の注意機構論文は修正を示しました。デコーダがすべてのエンコーダ位置を振り返り、現在のステップにどの位置が重要かを決めるようにするのです。しかしそれは依然としてRNNに後付けされていました。2017年の「Attention Is All You Need」論文は、より鋭い問いを立てました。もし注意機構が唯一のメカニズムだったらどうか。再帰なし。畳み込みなし。注意だけ。</p><p>自己注意により、系列内のすべての位置が単一の並列ステップで他のすべての位置に注意を向けられます。これが transformer を高速でスケーラブルかつ支配的にする理由です。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-database-lookup-analogy">データベース検索のアナロジー</h3><p>注意をソフトなデータベース検索として考えてください：</p><pre><button class="code-copy" data-code='Traditional database:
+  Query: "capital of France"  --&gt;  exact match  --&gt;  "Paris"
+
+Attention:
+  Query: "capital of France"  --&gt;  similarity to ALL keys  --&gt;  weighted blend of ALL values'>Copy</button><code>Traditional database:
+  Query: <span class="syn-string">"capital of France"</span>  --&gt;  exact match  --&gt;  <span class="syn-string">"Paris"</span>
+
+Attention:
+  Query: <span class="syn-string">"capital of France"</span>  --&gt;  similarity to ALL keys  --&gt;  weighted blend of ALL values</code></pre><p>すべてのトークンは 3 つのベクトルを生成します：</p><ul><li><strong>クエリ（Q）</strong>: 「何を探しているのですか？」</li><li><strong>Key (K)</strong>: 「何を保持しているか？」</li><li><strong>価値（V）</strong>：「選択された場合、私が提供する情報は何か？」</li></ul><p>クエリとすべてのキーの内積がアテンションスコアを生成します。高いスコアは「このキーは私のクエリに一致する」を意味します。そのスコアが値を重み付けします。出力は値の重み付き和です。</p><h3 id="q-k-v-computation">Q、K、Vの計算</h3><p>各トークン埋め込みは、3つの学習済み重み行列を通して射影される：</p><pre><button class="code-copy" data-code="Input embeddings (sequence of n tokens, each d-dimensional):
+
+  X = [x1, x2, x3, ..., xn]       shape: (n, d)
+
+Three weight matrices:
+
+  Wq  shape: (d, dk)
+  Wk  shape: (d, dk)
+  Wv  shape: (d, dv)
+
+Projections:
+
+  Q = X @ Wq    shape: (n, dk)      each token's query
+  K = X @ Wk    shape: (n, dk)      each token's key
+  V = X @ Wv    shape: (n, dv)      each token's value">Copy</button><code>Input embeddings (sequence of n tokens, each d-dimensional):
+
+  X = [x1, x2, x3, ..., xn]       shape: (n, d)
+
+Three weight matrices:
+
+  Wq  shape: (d, dk)
+  Wk  shape: (d, dk)
+  Wv  shape: (d, dv)
+
+Projections:
+
+  Q = X @ Wq    shape: (n, dk)      each token's query
+  K = X @ Wk    shape: (n, dk)      each token's key
+  V = X @ Wv    shape: (n, dv)      each token's value</code></pre><p>視覚的には、1トークンについて：</p><pre><button class="code-copy" data-code='             Wq
+  x_i ------[*]------&gt; q_i    "What am I looking for?"
+       |
+       |     Wk
+       +----[*]------&gt; k_i    "What do I contain?"
+       |
+       |     Wv
+       +----[*]------&gt; v_i    "What do I offer?"'>Copy</button><code>             Wq
+  x_i ------[*]------&gt; q_i    <span class="syn-string">"What am I looking for?"</span>
+       |
+       |     Wk
+       +----[*]------&gt; k_i    <span class="syn-string">"What do I contain?"</span>
+       |
+       |     Wv
+       +----[*]------&gt; v_i    <span class="syn-string">"What do I offer?"</span></code></pre><h3 id="the-attention-matrix">注意力行列</h3><p>すべてのトークンの Q、K、V があると、注意スコアは行列を形成します：</p><pre><button class="code-copy" data-code="Scores = Q @ K^T    shape: (n, n)
+
+              k1    k2    k3    k4    k5
+        +-----+-----+-----+-----+-----+
+   q1   | 2.1 | 0.3 | 0.1 | 0.8 | 0.2 |   &lt;- how much q1 attends to each key
+        +-----+-----+-----+-----+-----+
+   q2   | 0.4 | 1.9 | 0.7 | 0.1 | 0.3 |
+        +-----+-----+-----+-----+-----+
+   q3   | 0.2 | 0.6 | 2.3 | 0.5 | 0.1 |
+        +-----+-----+-----+-----+-----+
+   q4   | 0.9 | 0.1 | 0.4 | 1.7 | 0.6 |
+        +-----+-----+-----+-----+-----+
+   q5   | 0.1 | 0.3 | 0.2 | 0.5 | 2.0 |
+        +-----+-----+-----+-----+-----+
+
+Each row: one token's attention over the entire sequence">Copy</button><code>Scores = Q @ K^T    shape: (n, n)
+
+              k1    k2    k3    k4    k5
+        +-----+-----+-----+-----+-----+
+   q1   | <span class="syn-number">2.1</span> | <span class="syn-number">0.3</span> | <span class="syn-number">0.1</span> | <span class="syn-number">0.8</span> | <span class="syn-number">0.2</span> |   &lt;- how much q1 attends to each key
+        +-----+-----+-----+-----+-----+
+   q2   | <span class="syn-number">0.4</span> | <span class="syn-number">1.9</span> | <span class="syn-number">0.7</span> | <span class="syn-number">0.1</span> | <span class="syn-number">0.3</span> |
+        +-----+-----+-----+-----+-----+
+   q3   | <span class="syn-number">0.2</span> | <span class="syn-number">0.6</span> | <span class="syn-number">2.3</span> | <span class="syn-number">0.5</span> | <span class="syn-number">0.1</span> |
+        +-----+-----+-----+-----+-----+
+   q4   | <span class="syn-number">0.9</span> | <span class="syn-number">0.1</span> | <span class="syn-number">0.4</span> | <span class="syn-number">1.7</span> | <span class="syn-number">0.6</span> |
+        +-----+-----+-----+-----+-----+
+   q5   | <span class="syn-number">0.1</span> | <span class="syn-number">0.3</span> | <span class="syn-number">0.2</span> | <span class="syn-number">0.5</span> | <span class="syn-number">2.0</span> |
+        +-----+-----+-----+-----+-----+
+
+Each row: one token's attention over the entire sequence</code></pre><p>1つのクエリがキーを1つずつ掃引するのを見る：各行がすべてのトークンにスコアを付け、softmaxがスコアを重みに変換し、コンテキストベクトルが値の重み付きブレンドになる。</p><div class="lesson-figure" data-figure="attention-matrix"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">attention-matrix</span><span class="figure-note">Interactive figure omitted in the static build</span></figcaption></figure></div><h3 id="why-scale">なぜスケールなのか？</h3><p>内積は次元 <span class="math-inline" data-math="inline">d_k</span> とともに大きくなります。<span class="math-inline">d_k = 64</span> の場合、内積は数十の範囲になり、softmax を勾配が消える領域へ押し出します。修正：<span class="math-inline" data-math="inline">\sqrt{d_k}</span> で割ります。</p><div class="math-display" data-math="display">\text{Scaled scores} = \frac{Q K^T}{\sqrt{d_k}}</div><p>これは softmax が有用な勾配を生成する範囲に値を保ちます。</p><h3 id="softmax-turns-scores-into-weights">ソフトマックスはスコアを重みに変える</h3><p>ソフトマックスは各行の生のスコアを確率分布に変換します:</p><pre><button class="code-copy" data-code="Raw scores for q1:   [2.1, 0.3, 0.1, 0.8, 0.2]
+                            |
+                         softmax
+                            |
+Attention weights:   [0.52, 0.09, 0.07, 0.14, 0.08]   (sums to ~1.0)">Copy</button><code>Raw scores <span class="syn-keyword">for</span> q1:   [<span class="syn-number">2.1</span>, <span class="syn-number">0.3</span>, <span class="syn-number">0.1</span>, <span class="syn-number">0.8</span>, <span class="syn-number">0.2</span>]
+                            |
+                         softmax
+                            |
+Attention weights:   [<span class="syn-number">0.52</span>, <span class="syn-number">0.09</span>, <span class="syn-number">0.07</span>, <span class="syn-number">0.14</span>, <span class="syn-number">0.08</span>]   (sums to ~<span class="syn-number">1.0</span>)</code></pre><p>次に、各トークンは、他のすべてのトークンにどれだけ注意を向けるかを示す重みのセットを持ちます。</p><h3 id="weighted-sum-of-values">Weighted Sum of Values</h3><p>各トークンの最終出力は、すべての値ベクトルの重み付き和:</p><pre><button class="code-copy" data-code="output_i = sum( attention_weight[i][j] * v_j  for all j )
+
+For token 1:
+  output_1 = 0.52 * v1 + 0.09 * v2 + 0.07 * v3 + 0.14 * v4 + 0.08 * v5">Copy</button><code>output_i = sum( attention_weight[i][j] * v_j  <span class="syn-keyword">for</span> all j )
+
+For token <span class="syn-number">1</span>:
+  output_1 = <span class="syn-number">0.52</span> * v1 + <span class="syn-number">0.09</span> * v2 + <span class="syn-number">0.07</span> * v3 + <span class="syn-number">0.14</span> * v4 + <span class="syn-number">0.08</span> * v5</code></pre><h3 id="full-pipeline">フルパイプライン</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
+  X["X (input)"] --&gt; Q["Q = X · Wq"]
+  X --&gt; K["K = X · Wk"]
+  X --&gt; V["V = X · Wv"]
+  Q --&gt; S["Q · Kᵀ / √dk"]
+  K --&gt; S
+  S --&gt; SM["softmax"]
+  SM --&gt; WS["weighted sum"]
+  V --&gt; WS
+  WS --&gt; O["output"]</div></div></div></details><p>1行の数式（Formula in one line）：</p><div class="math-display" data-math="display">\text{Attention}(Q, K, V) = \mathop{\mathrm{softmax}}\left( \frac{Q K^T}{\sqrt{d_k}} \right) V</div><div class="lesson-figure" data-figure="softmax-attention-scaling"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">softmax-attention-scaling</span><span class="figure-note">静的ビルドではインタラクティブな図は省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><div class="lesson-figure" data-figure='iso-machine {"machine":"self-attention"}'><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">iso-machine {"machine":"self-attention"}</span><span class="figure-note">静的ビルドでは省略されたインタラクティブな図</span></figcaption></figure></div><h3 id="step-1-softmax-from-scratch">ステップ 1: Softmax をゼロから実装（Softmax from scratch）</h3><p>ソフトマックスは生のロジットを確率に変換します。数値安定性のため最大値を差し引きます。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import numpy as np
+
+def softmax(x):
+    shifted = x - np.max(x, axis=-1, keepdims=True)
+    exp_x = np.exp(shifted)
+    return exp_x / np.sum(exp_x, axis=-1, keepdims=True)
+
+logits = np.array([2.0, 1.0, 0.1])
+print(f"logits:  {logits}")
+print(f"softmax: {softmax(logits)}")
+print(f"sum:     {softmax(logits).sum():.4f}")'>Copy</button><code><span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+
+<span class="syn-keyword">def</span> softmax(x):
+    shifted = x - np.max(x, axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+    exp_x = np.exp(shifted)
+    <span class="syn-keyword">return</span> exp_x / np.sum(exp_x, axis=-<span class="syn-number">1</span>, keepdims=<span class="syn-keyword">True</span>)
+
+logits = np.array([<span class="syn-number">2.0</span>, <span class="syn-number">1.0</span>, <span class="syn-number">0.1</span>])
+<span class="syn-keyword">print</span>(f<span class="syn-string">"logits:  {logits}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"softmax: {softmax(logits)}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"sum:     {softmax(logits).sum():.4f}"</span>)</code></pre><h3 id="step-2-scaled-dot-product-attention">ステップ2: スケール付き内積Attention</h3><p>コア関数。Q、K、V の行列を受け取り、アテンション出力と重み行列を返します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def scaled_dot_product_attention(Q, K, V):
+    dk = Q.shape[-1]
+    scores = Q @ K.T / np.sqrt(dk)
+    weights = softmax(scores)
+    output = weights @ V
+    return output, weights">Copy</button><code><span class="syn-keyword">def</span> scaled_dot_product_attention(Q, K, V):
+    dk = Q.shape[-<span class="syn-number">1</span>]
+    scores = Q @ K.T / np.sqrt(dk)
+    weights = softmax(scores)
+    output = weights @ V
+    <span class="syn-keyword">return</span> output, weights</code></pre><h3 id="step-3-self-attention-class-with-learned-projections">ステップ3：学習済み射影付きセルフアテンションクラス</h3><p>Wq、Wk、Wv の重み行列がXavier類似のスケーリングで初期化された完全な自己注意モジュール。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class SelfAttention:
+    def __init__(self, d_model, dk, dv, seed=42):
+        rng = np.random.default_rng(seed)
+        scale = np.sqrt(2.0 / (d_model + dk))
+        self.Wq = rng.normal(0, scale, (d_model, dk))
+        self.Wk = rng.normal(0, scale, (d_model, dk))
+        scale_v = np.sqrt(2.0 / (d_model + dv))
+        self.Wv = rng.normal(0, scale_v, (d_model, dv))
+        self.dk = dk
+
+    def forward(self, X):
+        Q = X @ self.Wq
+        K = X @ self.Wk
+        V = X @ self.Wv
+        output, weights = scaled_dot_product_attention(Q, K, V)
+        return output, weights">Copy</button><code><span class="syn-keyword">class</span> SelfAttention:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, d_model, dk, dv, seed=<span class="syn-number">42</span>):
+        rng = np.random.default_rng(seed)
+        scale = np.sqrt(<span class="syn-number">2.0</span> / (d_model + dk))
+        <span class="syn-keyword">self</span>.Wq = rng.normal(<span class="syn-number">0</span>, scale, (d_model, dk))
+        <span class="syn-keyword">self</span>.Wk = rng.normal(<span class="syn-number">0</span>, scale, (d_model, dk))
+        scale_v = np.sqrt(<span class="syn-number">2.0</span> / (d_model + dv))
+        <span class="syn-keyword">self</span>.Wv = rng.normal(<span class="syn-number">0</span>, scale_v, (d_model, dv))
+        <span class="syn-keyword">self</span>.dk = dk
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, X):
+        Q = X @ <span class="syn-keyword">self</span>.Wq
+        K = X @ <span class="syn-keyword">self</span>.Wk
+        V = X @ <span class="syn-keyword">self</span>.Wv
+        output, weights = scaled_dot_product_attention(Q, K, V)
+        <span class="syn-keyword">return</span> output, weights</code></pre><h3 id="step-4-run-it-on-a-sentence">ステップ4: 1 文で実行する</h3><p>文の偽の埋め込みを作成し、注意の重みを観察する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="sentence = [&quot;The&quot;, &quot;cat&quot;, &quot;sat&quot;, &quot;on&quot;, &quot;the&quot;, &quot;mat&quot;]
+n_tokens = len(sentence)
+d_model = 8
+dk = 4
+dv = 4
+
+rng = np.random.default_rng(42)
+X = rng.normal(0, 1, (n_tokens, d_model))
+
+attn = SelfAttention(d_model, dk, dv, seed=42)
+output, weights = attn.forward(X)
+
+print(&quot;Attention weights (each row: where that token looks):\n&quot;)
+print(f&quot;{'':&gt;6}&quot;, end=&quot;&quot;)
+for token in sentence:
+    print(f&quot;{token:&gt;6}&quot;, end=&quot;&quot;)
+print()
+
+for i, token in enumerate(sentence):
+    print(f&quot;{token:&gt;6}&quot;, end=&quot;&quot;)
+    for j in range(n_tokens):
+        w = weights[i][j]
+        print(f&quot;{w:6.3f}&quot;, end=&quot;&quot;)
+    print()">Copy</button><code>sentence = [<span class="syn-string">"The"</span>, <span class="syn-string">"cat"</span>, <span class="syn-string">"sat"</span>, <span class="syn-string">"on"</span>, <span class="syn-string">"the"</span>, <span class="syn-string">"mat"</span>]
+n_tokens = len(sentence)
+d_model = <span class="syn-number">8</span>
+dk = <span class="syn-number">4</span>
+dv = <span class="syn-number">4</span>
+
+rng = np.random.default_rng(<span class="syn-number">42</span>)
+X = rng.normal(<span class="syn-number">0</span>, <span class="syn-number">1</span>, (n_tokens, d_model))
+
+attn = SelfAttention(d_model, dk, dv, seed=<span class="syn-number">42</span>)
+output, weights = attn.forward(X)
+
+<span class="syn-keyword">print</span>(<span class="syn-string">"Attention weights (each row: where that token looks):\n"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"{'':&gt;6}"</span>, end=<span class="syn-string">""</span>)
+<span class="syn-keyword">for</span> token <span class="syn-keyword">in</span> sentence:
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"{token:&gt;6}"</span>, end=<span class="syn-string">""</span>)
+<span class="syn-keyword">print</span>()
+
+<span class="syn-keyword">for</span> i, token <span class="syn-keyword">in</span> enumerate(sentence):
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"{token:&gt;6}"</span>, end=<span class="syn-string">""</span>)
+    <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(n_tokens):
+        w = weights[i][j]
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"{w:6.3f}"</span>, end=<span class="syn-string">""</span>)
+    <span class="syn-keyword">print</span>()</code></pre><h3 id="step-5-visualize-attention-with-ascii-heatmap">ステップ5：ASCIIヒートマップによるアテンションの可視化</h3><p>注意重みを文字にマッピングして素早く視覚化する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def ascii_heatmap(weights, tokens, chars=&quot; ░▒▓█&quot;):
+    n = len(tokens)
+    print(f&quot;\n{'':&gt;6}&quot;, end=&quot;&quot;)
+    for t in tokens:
+        print(f&quot;{t:&gt;6}&quot;, end=&quot;&quot;)
+    print()
+
+    for i in range(n):
+        print(f&quot;{tokens[i]:&gt;6}&quot;, end=&quot;&quot;)
+        for j in range(n):
+            level = int(weights[i][j] * (len(chars) - 1) / weights.max())
+            level = min(level, len(chars) - 1)
+            print(f&quot;{'  ' + chars[level] + '   '}&quot;, end=&quot;&quot;)
+        print()
+
+ascii_heatmap(weights, sentence)">Copy</button><code><span class="syn-keyword">def</span> ascii_heatmap(weights, tokens, chars=<span class="syn-string">" ░▒▓█"</span>):
+    n = len(tokens)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n{'':&gt;6}"</span>, end=<span class="syn-string">""</span>)
+    <span class="syn-keyword">for</span> t <span class="syn-keyword">in</span> tokens:
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"{t:&gt;6}"</span>, end=<span class="syn-string">""</span>)
+    <span class="syn-keyword">print</span>()
+
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(n):
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"{tokens[i]:&gt;6}"</span>, end=<span class="syn-string">""</span>)
+        <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(n):
+            level = int(weights[i][j] * (len(chars) - <span class="syn-number">1</span>) / weights.max())
+            level = min(level, len(chars) - <span class="syn-number">1</span>)
+            <span class="syn-keyword">print</span>(f<span class="syn-string">"{'  ' + chars[level] + '   '}"</span>, end=<span class="syn-string">""</span>)
+        <span class="syn-keyword">print</span>()
+
+ascii_heatmap(weights, sentence)</code></pre><h2 id="use-it" class=" section-use">It を使う</h2><p>PyTorch の <code>nn.MultiheadAttention</code> は私たちが構築したものに加えて、マルチヘッドの分割と出力射影を行います:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import torch
+import torch.nn as nn
+
+d_model = 8
+n_heads = 2
+seq_len = 6
+
+mha = nn.MultiheadAttention(embed_dim=d_model, num_heads=n_heads, batch_first=True)
+
+X_torch = torch.randn(1, seq_len, d_model)
+
+output, attn_weights = mha(X_torch, X_torch, X_torch)
+
+print(f"Input shape:            {X_torch.shape}")
+print(f"Output shape:           {output.shape}")
+print(f"Attention weight shape: {attn_weights.shape}")
+print(f"\nAttn weights (averaged over heads):")
+print(attn_weights[0].detach().numpy().round(3))'>Copy</button><code><span class="syn-keyword">import</span> torch
+<span class="syn-keyword">import</span> torch.nn <span class="syn-keyword">as</span> nn
+
+d_model = <span class="syn-number">8</span>
+n_heads = <span class="syn-number">2</span>
+seq_len = <span class="syn-number">6</span>
+
+mha = nn.MultiheadAttention(embed_dim=d_model, num_heads=n_heads, batch_first=<span class="syn-keyword">True</span>)
+
+X_torch = torch.randn(<span class="syn-number">1</span>, seq_len, d_model)
+
+output, attn_weights = mha(X_torch, X_torch, X_torch)
+
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Input shape:            {X_torch.shape}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Output shape:           {output.shape}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Attention weight shape: {attn_weights.shape}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"\nAttn weights (averaged over heads):"</span>)
+<span class="syn-keyword">print</span>(attn_weights[<span class="syn-number">0</span>].detach().numpy().round(<span class="syn-number">3</span>))</code></pre><p>重要な違い: マルチヘッドアテンションは複数のアテンション関数を並列に実行し、それぞれが独自のサイズ <span class="math-inline" data-math="inline">d_k = d_{\text{model}} / n_{\text{heads}}</span> の Q、K、V 射影を持ち、その結果を連結します。これにより、モデルは異なる関係の種類に同時に注目できます。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/prompt-attention-explainer.md</code> - データベース検索のアナロジーを通じてアテンションを説明するプロンプト</li></ul><h2 id="exercises" class="">演習</h2><ol><li><code>scaled_dot_product_attention</code> を変更し、softmax の前に特定の位置を負の無限大に設定するオプションのマスク行列を受け取れるようにします（これが因果／デコーダマスクの仕組みです）</li><li>マルチヘッドアテンションをゼロから実装する：Q、K、Vを<code>n_heads</code>チャンクに分割し、それぞれでアテンションを実行し、連結し、最終的な重み行列Woを通して投影する</li><li>同じ長さの異なる2文を取り、同じSelfAttentionインスタンスに通し、アテンションパターンを比較せよ。何が変わる？ 何が変わらない？</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>クエリ（Q）</td><td class="col-says">「質問ベクトル」</td><td>このトークンが探している情報を表す入力の学習された射影</td></tr><tr><td>キー（Key）（K）</td><td class="col-says">「ラベルベクトル」</td><td>このトークンが含む情報表現で、クエリと照合される学習された射影</td></tr><tr><td>値 (V)</td><td class="col-says">「コンテンツベクトル」</td><td>注意スコアに基づいて集計される実際の情報を運ぶ学習された射影</td></tr><tr><td>スケールされた内積注意</td><td class="col-says">「注意の式」</td><td><span class="math-inline" data-math="inline">\mathop{\mathrm{softmax}}(QK^T / \sqrt{d_k}) V</span> - スケーリングにより、高次元での softmax の飽和を防ぐ</td></tr><tr><td>自己注意</td><td class="col-says">「トークンが自分自身と他のトークンを見る」</td><td>同じ系列から Q、K、V すべてが由来し、各位置が他のすべての位置に Attention できる Attention</td></tr><tr><td>Attention 重み</td><td class="col-says">「注目度」</td><td>スケール済み内積に対する softmax によって生成される位置上の確率分布</td></tr><tr><td>マルチヘッド注意</td><td class="col-says">「並列アテンション」</td><td>異なる射影を持つ複数のattention関数を実行し、結果を連結してより豊かな表現を得る</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/1706.03762" target="_blank" rel="noopener">Attention Is All You Need (Vaswani et al., 2017)</a> - 元のTransformerの論文</li><li><a href="https://jalammar.github.io/illustrated-transformer/" target="_blank" rel="noopener">The Illustrated Transformer (Jay Alammar)</a> - アーキテクチャ全体を視覚的にたどれる最良の解説</li><li><a href="https://nlp.seas.harvard.edu/annotated-transformer/" target="_blank" rel="noopener">Annotated Transformer（Harvard NLP）</a> - 1行ずつ説明付きの PyTorch 実装</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜバニラ自己注意は内積を1/sqrt(d_k)でスケールするのか？</div><button type="button" class="quiz-opt">出力値を0と1の間に入れるため</button><button type="button" class="quiz-opt">クエリとキーのベクトルを単位長に正規化するため</button><button type="button" class="quiz-opt">高次元でドット積が大きくなりすぎるのを防ぐため。これによりsoftmaxが勾配の非常に小さい領域に押し込まれる</button><button type="button" class="quiz-opt">行列乗算の計算コストを減らすため</button><div class="quiz-exp">d_k が大きいとき、ランダムベクトルの内積は sqrt(d_k) に比例して大きくなる。スケーリングしないと softmax は大きな入力を受け取り、ほぼ one-hot の出力になって勾配が消える。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">自己アテンションの3つの射影は何か？</div><button type="button" class="quiz-opt">エンコーダ、デコーダ、クロスアテンション</button><button type="button" class="quiz-opt">クエリ、キー、バリュー -- それぞれ同じ入力の学習済み線形射影です</button><button type="button" class="quiz-opt">埋め込み、位置、セグメント</button><button type="button" class="quiz-opt">入力、隠れ、出力</button><div class="quiz-exp">自己注意は入力を通じて3つの異なる重み行列で射影し、クエリ（何を探しているか）、キー（何を含んでいるか）、値（一致した場合に何を出力するか）を生成する。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">8ヘッドでd_model=512のマルチヘッドアテンションでは、各ヘッドの次元はいくつですか？</div><button type="button" class="quiz-opt">512 -- 各ヘッドが全次元を確認する</button><button type="button" class="quiz-opt">64 -- d_model はヘッド間で均等に分割される（512/8=64）</button><button type="button" class="quiz-opt">4096 -- 各ヘッドが表現を拡張する</button><button type="button" class="quiz-opt">8 -- 1ヘッドあたり1次元</button><div class="quiz-exp">マルチヘッド注意は d_model を h 個のヘッドに分割し、各ヘッドは d_k = d_model/h 次元で動作する。512/8 = 64 次元／ヘッドの場合、総計算コストはフル次元の単一ヘッド注意と等しい。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">自己回帰注意の因果マスクは何を防ぐか？</div><button type="button" class="quiz-opt">各位置が未来の位置に注意することを防ぎ、予測時にモデルが過去の文脈のみを使えるようにします</button><button type="button" class="quiz-opt">モデルが自分の位置に注意することを防ぎます</button><button type="button" class="quiz-opt">モデルがパディングトークンに注意することを防ぎます</button><button type="button" class="quiz-opt">注意重視度が大きくなりすぎるのを防ぎます</button><div class="quiz-exp">自己回帰生成では、トークンtはトークンt+1、t+2などを見ることができません。因果マスクは、softmaxの前に未来の位置を-negative無限大に設定し、それらのアテンション重みをゼロにします。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜ自己注意は系列長nに対してO(n^2)の複雑さを持つのか？</div><button type="button" class="quiz-opt">モデルはn個の層を積み重ねているから</button><button type="button" class="quiz-opt">注意への逆伝播はn²の勾配計算を必要とするため</button><button type="button" class="quiz-opt">アテンション後の全結合層は二次的だから</button><button type="button" class="quiz-opt">すべてのトークンが他のすべてのトークンとアテンションスコアを計算し、n x nのアテンションマトリクスが生成されるから</button><div class="quiz-exp">QK^T の行列積は n x n のアテンション行列を生成し、要素 (i,j) はトークン i からトークン j へのアテンションである。計算とメモリはともに O(n^2) でスケールするため、長文脈モデルには FlashAttention などの手法が必要になる。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/07-transformers-deep-dive/01-why-transformers/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">なぜTransformer — RNNの問題</div></a><a class="pg-next" href="../../../phases/07-transformers-deep-dive/03-multi-head-attention/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">マルチヘッドアテンション</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

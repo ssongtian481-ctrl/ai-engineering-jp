@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PyTorch入門｜フェーズ03 ディープラーニングのコア｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/11-intro-to-pytorch/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="PyTorch入門｜フェーズ03 ディープラーニングのコア｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/11-intro-to-pytorch/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PyTorch入門｜フェーズ03 ディープラーニングのコア｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ03 ディープラーニングのコア", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/"}, {"@type": "ListItem", "position": 3, "name": "PyTorch入門", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/11-intro-to-pytorch/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "PyTorch入門", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/11-intro-to-pytorch/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item active" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><div class="nav-lessons"><a href="../../../phases/03-deep-learning-core/01-the-perceptron/index.html">01 パーセプトロン</a><a href="../../../phases/03-deep-learning-core/02-multi-layer-networks/index.html">02 マルチレイヤーネットワークとフォワードパス</a><a href="../../../phases/03-deep-learning-core/03-backpropagation/index.html">03 Backpropagation From Scratch</a><a href="../../../phases/03-deep-learning-core/04-activation-functions/index.html">04 活性化関数</a><a href="../../../phases/03-deep-learning-core/05-loss-functions/index.html">05 損失関数（Loss Functions）</a><a href="../../../phases/03-deep-learning-core/06-optimizers/index.html">06 オプティマイザ</a><a href="../../../phases/03-deep-learning-core/07-regularization/index.html">07 正則化</a><a href="../../../phases/03-deep-learning-core/08-weight-initialization/index.html">08 Weight Initialization and Training Stability</a><a href="../../../phases/03-deep-learning-core/09-learning-rate-schedules/index.html">09 学習率スケジュールとウォームアップ</a><a href="../../../phases/03-deep-learning-core/10-mini-framework/index.html">10 ミニフレームワークを自作する</a><a class="active" href="../../../phases/03-deep-learning-core/11-intro-to-pytorch/index.html">11 PyTorch入門</a><a href="../../../phases/03-deep-learning-core/12-intro-to-jax/index.html">12 JAX入門</a><a href="../../../phases/03-deep-learning-core/13-debugging-neural-networks/index.html">13 ニューラルネットワークのデバッグ</a><a href="../../../phases/03-deep-learning-core/14-experiment-tracking-sweeps/index.html">14 実験トラッキングとハイパーパラメータスイープ</a></div><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/03-deep-learning-core/index.html">03 ディープラーニングのコア</a><span>/</span><span>PyTorch入門</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">PyTorch入門</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: レッスン03.10（自作のミニフレームワークを構築）</span></div>
+</header>
+<article class="content">
+<div class="motto">あなたはエンジンをピストンとクランクシャフトから組みました。今度は、実際に誰もが運転しているそれを学びましょう。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>PyTorchのnn.Module、nn.Sequential、autogradを使用してニューラルネットワークを構築して学習する</li><li>PyTorch テンソル、GPU アクセラレーション、標準のトレーニング ループ (zero_grad、forward、loss、backward、step) を使う</li><li>フルスクラッチのミニフレームワークのコンポーネントをPyTorchの等価物に変換する</li><li>同じタスクにおいて、自作の純PythonフレームワークとPyTorchのトレーニング速度をプロファイルして比較する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">動作するミニフレームワークがあります。線形層、ReLU、ドロップアウト、バッチノルム、Adam、DataLoader、学習ループです。純粋なPythonで、円分類問題に対して4層のネットワークを学習します。</p><p>同じ問題で PyTorch より500倍遅いこともあります。</p><p>あなたのミニフレームワークは 1 サンプルずつ、ネストした Python ループで処理します。PyTorch は同じ演算を最適化された C++/CUDA カーネルにディスパッチし、GPU で実行します。NVIDIA A100 1 台では、PyTorch は ResNet-50（25.6M パラメータ）を ImageNet（128 万枚）で約 6 時間で訓練します。同じタスクであなたのフレームワークは、最初にメモリ不足にならないなら約 3,000 時間かかるでしょう。</p><p>速度だけが唯一のギャップではありません。あなたのフレームワークにはGPUサポートがありません。自動微分がありません。すべてのモジュールでbackward()を手書きしました。シリアライズがありません。分散学習がありません。混合精度がありません。print文なしで勾配の流れをデバッグする手段がありません。</p><p>PyTorch はこれらのギャップをすべて埋めます。そして、すでに構築したまったく同じメンタルモデル -- Module、forward()、parameters()、backward()、optimizer.step() -- を維持したままそれを実行します。概念は1対1で移行します。構文もほぼ同一です。違いは、PyTorch が、ゼロから設計した同じインターフェースの背後に10年分のシステムエンジニアリングを包み込んでいることです。</p><h2 id="the-concept" class="">概念</h2><h3 id="why-pytorch-won">なぜPyTorchが勝ったのか</h3><p>2015年、TensorFlowでは、実行する前に静的な計算グラフを定義する必要がありました。グラフを構築し、コンパイルしてから、そこにデータを流しました。デバッグはグラフの可視化をじっと見ることになりました。アーキテクチャの変更は、グラフを最初から作り直すことを意味しました。</p><p>PyTorch は2017年に別の哲学 -- 実行時実行（eager execution） -- で登場しました。Python を書けば、それが即座に実行されます。<code>y = model(x)</code> は実際に今すぐ y を計算します。「後で y を計算するグラフにノードを追加する」ものではありません。これにより、標準の Python デバッグツールが機能しました。print() が機能しました。pdb が機能しました。フォワードパス内の if/else が機能しました。</p><p>2020年までに市場が語った。ML研究論文におけるPyTorchのシェアは7%(2017年)から75%超(2022年)へと上昇した。Meta、Google DeepMind、OpenAI、Anthropic、Hugging FaceはいずれもPyTorchを主要フレームワークとして使用している。TensorFlow 2.xはこれに応じてeager executionを採用した—PyTorchの設計が正しかったことの暗黙の承認である。</p><p>レッスン：開発者体験は複利で効きます。10% 遅いけれどデバッグが 50% 速いフレームワークは、常に勝ります。</p><h3 id="tensors">テンソル</h3><p>テンソルは、shape、dtype、deviceという3つの重要な性質を持つ多次元配列。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch
+
+x = torch.zeros(3, 4)           # shape: (3, 4), dtype: float32, device: cpu
+x = torch.randn(2, 3, 224, 224) # batch of 2 RGB images, 224x224
+x = torch.tensor([1, 2, 3])     # from a Python list">Copy</button><code><span class="syn-keyword">import</span> torch
+
+x = torch.zeros(<span class="syn-number">3</span>, <span class="syn-number">4</span>)           <span class="syn-comment"># shape: (3, 4), dtype: float32, device: cpu</span>
+x = torch.randn(<span class="syn-number">2</span>, <span class="syn-number">3</span>, <span class="syn-number">224</span>, <span class="syn-number">224</span>) <span class="syn-comment"># batch of 2 RGB images, 224x224</span>
+x = torch.tensor([<span class="syn-number">1</span>, <span class="syn-number">2</span>, <span class="syn-number">3</span>])     <span class="syn-comment"># from a Python list</span></code></pre><p><strong>形状</strong> は次元数です。スカラーは形状 ()、ベクトルは (n,)、行列は (m, n)、画像のバッチは (batch, channels, height, width) です。</p><p><strong>Dtype</strong> は精度とメモリを制御します。</p><div class="table-wrap"><table><thead><tr><th>dtype</th><th>ビット</th><th>Range</th><th>ケース</th></tr></thead><tbody><tr><td>float32</td><td>32</td><td>約7桁の10進数</td><td>デフォルトの訓練</td></tr><tr><td>float16</td><td>16</td><td>約 3.3 の 10 進桁</td><td>混合精度</td></tr><tr><td>bfloat16</td><td>16</td><td>float32と同じ範囲、精度は低い</td><td>LLMのトレーニング</td></tr><tr><td>int8</td><td>8</td><td>-128から127</td><td>量子化推論</td></tr></tbody></table></div><p><strong>デバイス</strong>が計算がどこで行われるかを決める。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+x = torch.randn(3, 4, device=device)
+x = x.to("cuda")
+x = x.cpu()'>Copy</button><code>device = torch.device(<span class="syn-string">"cuda"</span> <span class="syn-keyword">if</span> torch.cuda.is_available() <span class="syn-keyword">else</span> <span class="syn-string">"cpu"</span>)
+x = torch.randn(<span class="syn-number">3</span>, <span class="syn-number">4</span>, device=device)
+x = x.to(<span class="syn-string">"cuda"</span>)
+x = x.cpu()</code></pre><p>すべての演算には、すべてのテンソルが同じデバイス上にあることが必要です。これは初心者が最もよく遭遇するPyTorchのエラーです：<code>RuntimeError: Expected all tensors to be on the same device</code>。計算の前にすべてを同じデバイスへ移動して修正します。</p><p><strong>リシェイプ</strong>は定数時間 -- データではなくメタデータを変更する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="x = torch.randn(2, 3, 4)
+x.view(2, 12)      # reshape to (2, 12) -- must be contiguous
+x.reshape(6, 4)    # reshape to (6, 4) -- works always
+x.permute(2, 0, 1) # reorder dimensions
+x.unsqueeze(0)     # add dimension: (1, 2, 3, 4)
+x.squeeze()        # remove size-1 dimensions">Copy</button><code>x = torch.randn(<span class="syn-number">2</span>, <span class="syn-number">3</span>, <span class="syn-number">4</span>)
+x.view(<span class="syn-number">2</span>, <span class="syn-number">12</span>)      <span class="syn-comment"># reshape to (2, 12) -- must be contiguous</span>
+x.reshape(<span class="syn-number">6</span>, <span class="syn-number">4</span>)    <span class="syn-comment"># reshape to (6, 4) -- works always</span>
+x.permute(<span class="syn-number">2</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>) <span class="syn-comment"># reorder dimensions</span>
+x.unsqueeze(<span class="syn-number">0</span>)     <span class="syn-comment"># add dimension: (1, 2, 3, 4)</span>
+x.squeeze()        <span class="syn-comment"># remove size-1 dimensions</span></code></pre><h3 id="autograd">自動勾配</h3><p>あなたのミニフレームワークでは、モジュールごとに backward() を実装する必要がありました。PyTorch はそうではありません。すべての演算をテンソルに記録して有向非巡回グラフ（計算グラフ）を作り、そのグラフを逆方向にたどって勾配を自動計算します。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph LR
+    x["x (leaf)"] --&gt; mul["*"]
+    w["w (leaf, requires_grad)"] --&gt; mul
+    mul --&gt; add["+"]
+    b["b (leaf, requires_grad)"] --&gt; add
+    add --&gt; loss["loss"]
+    loss --&gt; |".backward()"| add
+    add --&gt; |"grad"| b
+    add --&gt; |"grad"| mul
+    mul --&gt; |"grad"| w</div></div></div></details><p>フレームワークとの重要な違い: PyTorch はテープベースの自動微分（autodiff）を使います。順伝播中、すべての演算が「テープ」に追加されます。<code>.backward()</code> を呼び出すと、テープが逆方向に再生されます。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="x = torch.randn(3, requires_grad=True)
+y = x ** 2 + 3 * x
+z = y.sum()
+z.backward()
+print(x.grad)  # dz/dx = 2x + 3">Copy</button><code>x = torch.randn(<span class="syn-number">3</span>, requires_grad=<span class="syn-keyword">True</span>)
+y = x ** <span class="syn-number">2</span> + <span class="syn-number">3</span> * x
+z = y.sum()
+z.backward()
+<span class="syn-keyword">print</span>(x.grad)  <span class="syn-comment"># dz/dx = 2x + 3</span></code></pre><p>3つのオートグラッドのルール：</p><ol><li><code>requires_grad=True</code> のリーフテンソルのみが勾配を蓄積する</li><li>勾配はデフォルトで蓄積される——各逆伝播の前に <code>optimizer.zero_grad()</code> を呼ぶ</li><li><code>torch.no_grad()</code> は勾配追跡を無効にする（評価中に使用）</li></ol><h3 id="nn-module">nn.Module</h3><p><code>nn.Module</code> は PyTorch におけるすべてのニューラルネットワークコンポーネントの基底クラスです。この抽象化は Lesson 10 ですでに構築しました。PyTorch の版では、自動パラメータ登録、再帰的なモジュール検出、デバイス管理、state dict のシリアライズが追加されています。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch.nn as nn
+
+class MLP(nn.Module):
+    def __init__(self, input_dim, hidden_dim, output_dim):
+        super().__init__()
+        self.layer1 = nn.Linear(input_dim, hidden_dim)
+        self.relu = nn.ReLU()
+        self.layer2 = nn.Linear(hidden_dim, output_dim)
+
+    def forward(self, x):
+        x = self.layer1(x)
+        x = self.relu(x)
+        x = self.layer2(x)
+        return x">Copy</button><code><span class="syn-keyword">import</span> torch.nn <span class="syn-keyword">as</span> nn
+
+<span class="syn-keyword">class</span> MLP(nn.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, input_dim, hidden_dim, output_dim):
+        super().__init__()
+        <span class="syn-keyword">self</span>.layer1 = nn.Linear(input_dim, hidden_dim)
+        <span class="syn-keyword">self</span>.relu = nn.ReLU()
+        <span class="syn-keyword">self</span>.layer2 = nn.Linear(hidden_dim, output_dim)
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        x = <span class="syn-keyword">self</span>.layer1(x)
+        x = <span class="syn-keyword">self</span>.relu(x)
+        x = <span class="syn-keyword">self</span>.layer2(x)
+        <span class="syn-keyword">return</span> x</code></pre><p><code>__init__</code>で <code>nn.Module</code> または <code>nn.Parameter</code> を属性として割り当てると、PyTorchは自動的に登録します。<code>model.parameters()</code> は登録されたすべてのパラメータを再帰的に収集します。これがミニフレームワークでやったように、重みを手動で収集する必要がない理由です。</p><p>主要な構成要素（Key building blocks）：</p><div class="table-wrap"><table><thead><tr><th>モジュール</th><th>何をするか</th><th>パラメータ</th></tr></thead><tbody><tr><td>nn.Linear(in, out)</td><td><span class="math-inline" data-math="inline">Wx + b</span></td><td>in*out + out</td></tr><tr><td>nn.Conv2d(in_ch, out_ch, k)</td><td>2D畳み込み</td><td>in_ch<em>out_ch</em>k*k + out_ch</td></tr><tr><td>nn.BatchNorm1d(features)</td><td>活性化を正規化する</td><td>2 * features</td></tr><tr><td>nn.Dropout(p)</td><td>Random zeroing</td><td>0</td></tr><tr><td>nn.ReLU()</td><td><span class="math-inline" data-math="inline">\max(0, x)</span></td><td>0</td></tr><tr><td>nn.GELU()</td><td>ガウス誤差線形</td><td>0</td></tr><tr><td>nn.Embedding(vocab, dim)</td><td>ルックアップテーブル（Lookup table）</td><td>vocab * dim</td></tr><tr><td>nn.LayerNorm(dim)</td><td>サンプルごとの正規化</td><td>2 * dim</td></tr></tbody></table></div><h3 id="loss-functions-and-optimizers">損失関数と最適化（Loss Functions and Optimizers）</h3><p>PyTorch は構築したものすべての本番対応版を同梱しています。</p><p><strong>損失関数</strong>（<code>torch.nn</code> から）:</p><div class="table-wrap"><table><thead><tr><th>損失（Loss）</th><th>タスク</th><th>入力</th></tr></thead><tbody><tr><td>nn.MSELoss()</td><td>回帰</td><td>任意の形状</td></tr><tr><td>nn.CrossEntropyLoss()</td><td>マルチクラス分類</td><td>ロジット（ソフトマックスではない）（Logits (not softmax)）</td></tr><tr><td>nn.BCEWithLogitsLoss()</td><td>バイナリ分類</td><td>ロジット（シグモイドではない）（Logits (not sigmoid)）</td></tr><tr><td>nn.L1Loss()</td><td>回帰（ロバスト）</td><td>任意の形状</td></tr><tr><td>nn.CTCLoss()</td><td>シーケンスアラインメント</td><td>ログ確率</td></tr></tbody></table></div><p><code>CrossEntropyLoss</code>は<code>LogSoftmax</code>と<code>NLLLoss</code>を内部で組み合わせる点に注意。Softmax出力ではなく、生のロジットを渡す。これは間違った勾配を静かに生成するよくある間違いである。</p><p><strong>オプティマイザ</strong>（<code>torch.optim</code>から）:</p><div class="table-wrap"><table><thead><tr><th>オプティマイザ</th><th>使うとき</th><th>典型的な LR</th></tr></thead><tbody><tr><td>SGD(params, lr, momentum)</td><td>CNN、よく調整されたパイプライン</td><td>0.01--0.1</td></tr><tr><td>Adam(params, lr)</td><td>デフォルトの出発点</td><td>1e-3</td></tr><tr><td>AdamW(params, lr, weight_decay)</td><td>Transformer、ファインチューニング</td><td>1e-4--1e-3</td></tr><tr><td>LBFGS(params)</td><td>小規模・二次近似</td><td>1.0</td></tr></tbody></table></div><h3 id="the-training-loop">トレーニングループ</h3><p>すべてのPyTorchの学習ループは同じ5ステップのパターンに従います。これはLesson 10ですでに知っています。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">sequenceDiagram
+    participant D as DataLoader
+    participant M as Model
+    participant L as Loss fn
+    participant O as Optimizer
+
+    loop Each Epoch
+        D-&gt;&gt;M: batch = next(dataloader)
+        M-&gt;&gt;L: predictions = model(batch)
+        L-&gt;&gt;L: loss = criterion(predictions, targets)
+        L-&gt;&gt;M: loss.backward()
+        O-&gt;&gt;M: optimizer.step()
+        O-&gt;&gt;O: optimizer.zero_grad()
+    end</div></div></div></details><p>正式なパターン:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="for epoch in range(num_epochs):
+    model.train()
+    for inputs, targets in train_loader:
+        inputs, targets = inputs.to(device), targets.to(device)
+        optimizer.zero_grad()
+        outputs = model(inputs)
+        loss = criterion(outputs, targets)
+        loss.backward()
+        optimizer.step()">Copy</button><code><span class="syn-keyword">for</span> epoch <span class="syn-keyword">in</span> range(num_epochs):
+    model.train()
+    <span class="syn-keyword">for</span> inputs, targets <span class="syn-keyword">in</span> train_loader:
+        inputs, targets = inputs.to(device), targets.to(device)
+        optimizer.zero_grad()
+        outputs = model(inputs)
+        loss = criterion(outputs, targets)
+        loss.backward()
+        optimizer.step()</code></pre><p>バッチループ内の5つの行。GPT-4、Stable Diffusion、LLaMAを訓練した5つの行。アーキテクチャは変わります。データも変わります。しかしこの5つの行は変わりません。</p><h3 id="dataset-and-dataloader">データセットとDataLoader</h3><p>PyTorch の <code>Dataset</code> は <code>__len__</code> と <code>__getitem__</code> の2つのメソッドを持つ抽象クラスです。<code>DataLoader</code> はそれをバッチ化、シャッフル、マルチプロセスデータローディングでラップします。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="from torch.utils.data import Dataset, DataLoader
+
+class MNISTDataset(Dataset):
+    def __init__(self, images, labels):
+        self.images = images
+        self.labels = labels
+
+    def __len__(self):
+        return len(self.labels)
+
+    def __getitem__(self, idx):
+        return self.images[idx], self.labels[idx]
+
+loader = DataLoader(dataset, batch_size=64, shuffle=True, num_workers=4)">Copy</button><code><span class="syn-keyword">from</span> torch.utils.data <span class="syn-keyword">import</span> Dataset, DataLoader
+
+<span class="syn-keyword">class</span> MNISTDataset(Dataset):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, images, labels):
+        <span class="syn-keyword">self</span>.images = images
+        <span class="syn-keyword">self</span>.labels = labels
+
+    <span class="syn-keyword">def</span> __len__(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">return</span> len(<span class="syn-keyword">self</span>.labels)
+
+    <span class="syn-keyword">def</span> __getitem__(<span class="syn-keyword">self</span>, idx):
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.images[idx], <span class="syn-keyword">self</span>.labels[idx]
+
+loader = DataLoader(dataset, batch_size=<span class="syn-number">64</span>, shuffle=<span class="syn-keyword">True</span>, num_workers=<span class="syn-number">4</span>)</code></pre><p><code>num_workers=4</code> は、GPU が現在のバッチで学習している間に、4つのプロセスを起動してデータを並列に読み込みます。ディスク律速のワークロード（大きな画像、音声）では、これだけで学習速度が2倍になることがあります。</p><h3 id="gpu-training">GPU学習</h3><p>モデルをGPUへ移動する:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+model = model.to(device)'>Copy</button><code>device = torch.device(<span class="syn-string">"cuda"</span> <span class="syn-keyword">if</span> torch.cuda.is_available() <span class="syn-keyword">else</span> <span class="syn-string">"cpu"</span>)
+model = model.to(device)</code></pre><p>これにより、すべてのパラメータとバッファが GPU に再帰的に移動します。次に、訓練中に各バッチを移動します：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="inputs, targets = inputs.to(device), targets.to(device)">Copy</button><code>inputs, targets = inputs.to(device), targets.to(device)</code></pre><p><strong>混在精度</strong>は、フォワード/バックワードをfloat16で実行し、マスター重みをfloat32に保つことで、現代のGPU（A100、H100、RTX 4090）でメモリ使用量を半分にし、スループットを2倍にします：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from torch.amp import autocast, GradScaler
+
+scaler = GradScaler()
+for inputs, targets in loader:
+    with autocast(device_type="cuda"):
+        outputs = model(inputs)
+        loss = criterion(outputs, targets)
+    scaler.scale(loss).backward()
+    scaler.step(optimizer)
+    scaler.update()
+    optimizer.zero_grad()'>Copy</button><code><span class="syn-keyword">from</span> torch.amp <span class="syn-keyword">import</span> autocast, GradScaler
+
+scaler = GradScaler()
+<span class="syn-keyword">for</span> inputs, targets <span class="syn-keyword">in</span> loader:
+    <span class="syn-keyword">with</span> autocast(device_type=<span class="syn-string">"cuda"</span>):
+        outputs = model(inputs)
+        loss = criterion(outputs, targets)
+    scaler.scale(loss).backward()
+    scaler.step(optimizer)
+    scaler.update()
+    optimizer.zero_grad()</code></pre><h3 id="comparison-mini-framework-vs-pytorch-vs-jax">比較：ミニフレームワーク vs PyTorch vs JAX</h3><div class="table-wrap"><table><thead><tr><th>特徴</th><th>ミニフレームワーク（L10）</th><th>PyTorch</th><th>JAX</th></tr></thead><tbody><tr><td>自動微分</td><td>手動の backward()</td><td>テープベースの自動微分</td><td>関数型変換</td></tr><tr><td>実行</td><td>Eager（Pythonループ）</td><td>Eager（C++カーネル）</td><td>トレース済み＋JITコンパイル</td></tr><tr><td>GPUサポート</td><td>いいえ</td><td>はい（CUDA、ROCm、MPS）</td><td>はい（CUDA、TPU）</td></tr><tr><td>速度（MNIST MLP）</td><td>約 300s/epoch</td><td>約 0.5 秒/エポック</td><td>約 0.3 秒/エポック</td></tr><tr><td>モジュールシステム</td><td>カスタムModuleクラス</td><td>nn.Module</td><td>状態 ステートレスな関数（Flax/Equinox）</td></tr><tr><td>デバッグ</td><td>print()</td><td>print()、pdb、breakpoint()</td><td>より難しい（JITトレースがprintを壊す）</td></tr><tr><td>Ecosystem</td><td>なし</td><td>Hugging Face、Lightning、timm</td><td>Flax、Optax、Orbax</td></tr><tr><td>学習曲線</td><td>あなたはそれを構築しました</td><td>中程度</td><td>状態 急峻（関数型パラダイム）</td></tr><tr><td>生産での使用</td><td>トイ問題</td><td>Meta、OpenAI、Anthropic、HF</td><td>Google DeepMind、Midjourney</td></tr></tbody></table></div><div class="lesson-figure" data-figure="dropout-mask"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">dropout-mask</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><p>PyTorchのプリミティブのみを使ってMNISTで学習した3層MLP。高レベルなラッパーはなし。<code>torchvision.datasets</code>もなし。生データはこちらでダウンロードしてパースする。</p><h3 id="step-1-load-mnist-from-raw-files">ステップ 1: 生ファイルから MNIST を読み込む（Load MNIST From Raw Files）</h3><p>MNISTは4つのgzippedファイルとして同梱されます：訓練画像（60,000 x 28 x 28）、訓練ラベル、テスト画像（10,000 x 28 x 28）、テストラベル。それらをダウンロードしてバイナリ形式を解析します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import torch
+import torch.nn as nn
+import struct
+import gzip
+import urllib.request
+import os
+
+def download_mnist(path="./mnist_data"):
+    base_url = "https://storage.googleapis.com/cvdf-datasets/mnist/"
+    files = [
+        "train-images-idx3-ubyte.gz",
+        "train-labels-idx1-ubyte.gz",
+        "t10k-images-idx3-ubyte.gz",
+        "t10k-labels-idx1-ubyte.gz",
+    ]
+    os.makedirs(path, exist_ok=True)
+    for f in files:
+        filepath = os.path.join(path, f)
+        if not os.path.exists(filepath):
+            urllib.request.urlretrieve(base_url + f, filepath)
+
+def load_images(filepath):
+    with gzip.open(filepath, "rb") as f:
+        magic, num, rows, cols = struct.unpack("&gt;IIII", f.read(16))
+        data = f.read()
+        images = torch.frombuffer(bytearray(data), dtype=torch.uint8)
+        images = images.reshape(num, rows * cols).float() / 255.0
+    return images
+
+def load_labels(filepath):
+    with gzip.open(filepath, "rb") as f:
+        magic, num = struct.unpack("&gt;II", f.read(8))
+        data = f.read()
+        labels = torch.frombuffer(bytearray(data), dtype=torch.uint8).long()
+    return labels'>Copy</button><code><span class="syn-keyword">import</span> torch
+<span class="syn-keyword">import</span> torch.nn <span class="syn-keyword">as</span> nn
+<span class="syn-keyword">import</span> struct
+<span class="syn-keyword">import</span> gzip
+<span class="syn-keyword">import</span> urllib.request
+<span class="syn-keyword">import</span> os
+
+<span class="syn-keyword">def</span> download_mnist(path=<span class="syn-string">"./mnist_data"</span>):
+    base_url = <span class="syn-string">"https://storage.googleapis.com/cvdf-datasets/mnist/"</span>
+    files = [
+        <span class="syn-string">"train-images-idx3-ubyte.gz"</span>,
+        <span class="syn-string">"train-labels-idx1-ubyte.gz"</span>,
+        <span class="syn-string">"t10k-images-idx3-ubyte.gz"</span>,
+        <span class="syn-string">"t10k-labels-idx1-ubyte.gz"</span>,
+    ]
+    os.makedirs(path, exist_ok=<span class="syn-keyword">True</span>)
+    <span class="syn-keyword">for</span> f <span class="syn-keyword">in</span> files:
+        filepath = os.path.join(path, f)
+        <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> os.path.exists(filepath):
+            urllib.request.urlretrieve(base_url + f, filepath)
+
+<span class="syn-keyword">def</span> load_images(filepath):
+    <span class="syn-keyword">with</span> gzip.open(filepath, <span class="syn-string">"rb"</span>) <span class="syn-keyword">as</span> f:
+        magic, num, rows, cols = struct.unpack(<span class="syn-string">"&gt;IIII"</span>, f.read(<span class="syn-number">16</span>))
+        data = f.read()
+        images = torch.frombuffer(bytearray(data), dtype=torch.uint8)
+        images = images.reshape(num, rows * cols).float() / <span class="syn-number">255.0</span>
+    <span class="syn-keyword">return</span> images
+
+<span class="syn-keyword">def</span> load_labels(filepath):
+    <span class="syn-keyword">with</span> gzip.open(filepath, <span class="syn-string">"rb"</span>) <span class="syn-keyword">as</span> f:
+        magic, num = struct.unpack(<span class="syn-string">"&gt;II"</span>, f.read(<span class="syn-number">8</span>))
+        data = f.read()
+        labels = torch.frombuffer(bytearray(data), dtype=torch.uint8).long()
+    <span class="syn-keyword">return</span> labels</code></pre><h3 id="step-2-define-the-model">ステップ2：モデルを定義する</h3><p>3層MLP: 784 -&gt; 256 -&gt; 128 -&gt; 10。ReLU活性化。正則化にドロップアウト。シンプルに保つためバッチ正規化はなし。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class MNISTModel(nn.Module):
+    def __init__(self):
+        super().__init__()
+        self.net = nn.Sequential(
+            nn.Linear(784, 256),
+            nn.ReLU(),
+            nn.Dropout(0.2),
+            nn.Linear(256, 128),
+            nn.ReLU(),
+            nn.Dropout(0.2),
+            nn.Linear(128, 10),
+        )
+
+    def forward(self, x):
+        return self.net(x)">Copy</button><code><span class="syn-keyword">class</span> MNISTModel(nn.Module):
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>):
+        super().__init__()
+        <span class="syn-keyword">self</span>.net = nn.Sequential(
+            nn.Linear(<span class="syn-number">784</span>, <span class="syn-number">256</span>),
+            nn.ReLU(),
+            nn.Dropout(<span class="syn-number">0.2</span>),
+            nn.Linear(<span class="syn-number">256</span>, <span class="syn-number">128</span>),
+            nn.ReLU(),
+            nn.Dropout(<span class="syn-number">0.2</span>),
+            nn.Linear(<span class="syn-number">128</span>, <span class="syn-number">10</span>),
+        )
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.net(x)</code></pre><p>出力レイヤーは10個の生ロジット（1桁につき1個）を生成します。ソフトマックスはありません。<code>CrossEntropyLoss</code>が内部で処理します。</p><p>パラメータ数: <span class="math-inline" data-math="inline">784 \cdot 256 + 256 + 256 \cdot 128 + 128 + 128 \cdot 10 + 10 = 235{,}146</span>。現代の基準では非常に小さい。GPT-2 smallは124M。これは数秒で学習できる。</p><h3 id="step-3-training-loop">ステップ 3: 学習ループ</h3><p>正式な forward-loss-backward-step のパターン</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def train_one_epoch(model, loader, criterion, optimizer, device):
+    model.train()
+    total_loss = 0
+    correct = 0
+    total = 0
+    for images, labels in loader:
+        images, labels = images.to(device), labels.to(device)
+        optimizer.zero_grad()
+        outputs = model(images)
+        loss = criterion(outputs, labels)
+        loss.backward()
+        optimizer.step()
+        total_loss += loss.item() * images.size(0)
+        _, predicted = outputs.max(1)
+        correct += predicted.eq(labels).sum().item()
+        total += labels.size(0)
+    return total_loss / total, correct / total
+
+
+def evaluate(model, loader, criterion, device):
+    model.eval()
+    total_loss = 0
+    correct = 0
+    total = 0
+    with torch.no_grad():
+        for images, labels in loader:
+            images, labels = images.to(device), labels.to(device)
+            outputs = model(images)
+            loss = criterion(outputs, labels)
+            total_loss += loss.item() * images.size(0)
+            _, predicted = outputs.max(1)
+            correct += predicted.eq(labels).sum().item()
+            total += labels.size(0)
+    return total_loss / total, correct / total">Copy</button><code><span class="syn-keyword">def</span> train_one_epoch(model, loader, criterion, optimizer, device):
+    model.train()
+    total_loss = <span class="syn-number">0</span>
+    correct = <span class="syn-number">0</span>
+    total = <span class="syn-number">0</span>
+    <span class="syn-keyword">for</span> images, labels <span class="syn-keyword">in</span> loader:
+        images, labels = images.to(device), labels.to(device)
+        optimizer.zero_grad()
+        outputs = model(images)
+        loss = criterion(outputs, labels)
+        loss.backward()
+        optimizer.step()
+        total_loss += loss.item() * images.size(<span class="syn-number">0</span>)
+        _, predicted = outputs.max(<span class="syn-number">1</span>)
+        correct += predicted.eq(labels).sum().item()
+        total += labels.size(<span class="syn-number">0</span>)
+    <span class="syn-keyword">return</span> total_loss / total, correct / total
+
+
+<span class="syn-keyword">def</span> evaluate(model, loader, criterion, device):
+    model.eval()
+    total_loss = <span class="syn-number">0</span>
+    correct = <span class="syn-number">0</span>
+    total = <span class="syn-number">0</span>
+    <span class="syn-keyword">with</span> torch.no_grad():
+        <span class="syn-keyword">for</span> images, labels <span class="syn-keyword">in</span> loader:
+            images, labels = images.to(device), labels.to(device)
+            outputs = model(images)
+            loss = criterion(outputs, labels)
+            total_loss += loss.item() * images.size(<span class="syn-number">0</span>)
+            _, predicted = outputs.max(<span class="syn-number">1</span>)
+            correct += predicted.eq(labels).sum().item()
+            total += labels.size(<span class="syn-number">0</span>)
+    <span class="syn-keyword">return</span> total_loss / total, correct / total</code></pre><p>評価中に<code>torch.no_grad()</code>を使うことに注意。これはautogradを無効化し、メモリ使用量を削減し、推論を高速化する。これがないと、PyTorchは決して使用しない計算グラフを構築する。</p><h3 id="step-4-wire-everything-together">ステップ4: すべてをつなぐ</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def main():
+    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+
+    download_mnist()
+    train_images = load_images("./mnist_data/train-images-idx3-ubyte.gz")
+    train_labels = load_labels("./mnist_data/train-labels-idx1-ubyte.gz")
+    test_images = load_images("./mnist_data/t10k-images-idx3-ubyte.gz")
+    test_labels = load_labels("./mnist_data/t10k-labels-idx1-ubyte.gz")
+
+    train_dataset = torch.utils.data.TensorDataset(train_images, train_labels)
+    test_dataset = torch.utils.data.TensorDataset(test_images, test_labels)
+    train_loader = torch.utils.data.DataLoader(
+        train_dataset, batch_size=64, shuffle=True
+    )
+    test_loader = torch.utils.data.DataLoader(
+        test_dataset, batch_size=256, shuffle=False
+    )
+
+    model = MNISTModel().to(device)
+    criterion = nn.CrossEntropyLoss()
+    optimizer = torch.optim.Adam(model.parameters(), lr=1e-3)
+
+    num_params = sum(p.numel() for p in model.parameters())
+    print(f"Device: {device}")
+    print(f"Parameters: {num_params:,}")
+    print(f"Train samples: {len(train_dataset):,}")
+    print(f"Test samples: {len(test_dataset):,}")
+    print()
+
+    for epoch in range(10):
+        train_loss, train_acc = train_one_epoch(
+            model, train_loader, criterion, optimizer, device
+        )
+        test_loss, test_acc = evaluate(
+            model, test_loader, criterion, device
+        )
+        print(
+            f"Epoch {epoch+1:2d} | "
+            f"Train Loss: {train_loss:.4f} | Train Acc: {train_acc:.4f} | "
+            f"Test Loss: {test_loss:.4f} | Test Acc: {test_acc:.4f}"
+        )
+
+    torch.save(model.state_dict(), "mnist_mlp.pt")
+    print(f"\nModel saved to mnist_mlp.pt")
+    print(f"Final test accuracy: {test_acc:.4f}")'>Copy</button><code><span class="syn-keyword">def</span> main():
+    device = torch.device(<span class="syn-string">"cuda"</span> <span class="syn-keyword">if</span> torch.cuda.is_available() <span class="syn-keyword">else</span> <span class="syn-string">"cpu"</span>)
+
+    download_mnist()
+    train_images = load_images(<span class="syn-string">"./mnist_data/train-images-idx3-ubyte.gz"</span>)
+    train_labels = load_labels(<span class="syn-string">"./mnist_data/train-labels-idx1-ubyte.gz"</span>)
+    test_images = load_images(<span class="syn-string">"./mnist_data/t10k-images-idx3-ubyte.gz"</span>)
+    test_labels = load_labels(<span class="syn-string">"./mnist_data/t10k-labels-idx1-ubyte.gz"</span>)
+
+    train_dataset = torch.utils.data.TensorDataset(train_images, train_labels)
+    test_dataset = torch.utils.data.TensorDataset(test_images, test_labels)
+    train_loader = torch.utils.data.DataLoader(
+        train_dataset, batch_size=<span class="syn-number">64</span>, shuffle=<span class="syn-keyword">True</span>
+    )
+    test_loader = torch.utils.data.DataLoader(
+        test_dataset, batch_size=<span class="syn-number">256</span>, shuffle=<span class="syn-keyword">False</span>
+    )
+
+    model = MNISTModel().to(device)
+    criterion = nn.CrossEntropyLoss()
+    optimizer = torch.optim.Adam(model.parameters(), lr=1e-<span class="syn-number">3</span>)
+
+    num_params = sum(p.numel() <span class="syn-keyword">for</span> p <span class="syn-keyword">in</span> model.parameters())
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"Device: {device}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"Parameters: {num_params:,}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"Train samples: {len(train_dataset):,}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"Test samples: {len(test_dataset):,}"</span>)
+    <span class="syn-keyword">print</span>()
+
+    <span class="syn-keyword">for</span> epoch <span class="syn-keyword">in</span> range(<span class="syn-number">10</span>):
+        train_loss, train_acc = train_one_epoch(
+            model, train_loader, criterion, optimizer, device
+        )
+        test_loss, test_acc = evaluate(
+            model, test_loader, criterion, device
+        )
+        <span class="syn-keyword">print</span>(
+            f<span class="syn-string">"Epoch {epoch+1:2d} | "</span>
+            f<span class="syn-string">"Train Loss: {train_loss:.4f} | Train Acc: {train_acc:.4f} | "</span>
+            f<span class="syn-string">"Test Loss: {test_loss:.4f} | Test Acc: {test_acc:.4f}"</span>
+        )
+
+    torch.save(model.state_dict(), <span class="syn-string">"mnist_mlp.pt"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\nModel saved to mnist_mlp.pt"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"Final test accuracy: {test_acc:.4f}"</span>)</code></pre><p>10エポック後の期待出力：テスト精度は約97.8%。CPUでの学習時間は約30秒。GPUでは約5秒。同じアーキテクチャのミニフレームワークでは約45分。</p><h2 id="use-it" class=" section-use">It を使う</h2><h3 id="quick-comparison-mini-framework-vs-pytorch">クイック比較: ミニフレームワーク vs PyTorch</h3><div class="table-wrap"><table><thead><tr><th>ミニフレームワーク（レッスン10）</th><th>PyTorch</th></tr></thead><tbody><tr><td><code>model = Sequential(Linear(784, 256), ReLU(), ...)</code></td><td><code>model = nn.Sequential(nn.Linear(784, 256), nn.ReLU(), ...)</code></td></tr><tr><td><code>pred = model.forward(x)</code></td><td><code>pred = model(x)</code></td></tr><tr><td><code>optimizer.zero_grad()</code></td><td><code>optimizer.zero_grad()</code></td></tr><tr><td><code>grad = criterion.backward()</code>の後に<code>model.backward(grad)</code></td><td><code>loss.backward()</code></td></tr><tr><td><code>optimizer.step()</code></td><td><code>optimizer.step()</code></td></tr><tr><td>GPUなし</td><td><code>model.to("cuda")</code></td></tr><tr><td>各モジュールの手動バックワード</td><td>Autogradはすべてを処理する</td></tr></tbody></table></div><p>インターフェースはほぼ同じです。違いはその下にあるすべてです。</p><h3 id="saving-and-loading-models">モデルの保存と読み込み</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='torch.save(model.state_dict(), "model.pt")
+
+model = MNISTModel()
+model.load_state_dict(torch.load("model.pt", weights_only=True))
+model.eval()'>Copy</button><code>torch.save(model.state_dict(), <span class="syn-string">"model.pt"</span>)
+
+model = MNISTModel()
+model.load_state_dict(torch.load(<span class="syn-string">"model.pt"</span>, weights_only=<span class="syn-keyword">True</span>))
+model.eval()</code></pre><p>モデルオブジェクトではなく <code>state_dict()</code>（パラメータの辞書）を常に保存する。モデルオブジェクトの保存はpickleを使用し、コードをリファクタリングすると壊れる。ステートディクショナリはポータブルである。</p><h3 id="learning-rate-scheduling">学習率スケジューリング</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+    optimizer, T_max=10
+)
+for epoch in range(10):
+    train_one_epoch(model, train_loader, criterion, optimizer, device)
+    scheduler.step()">Copy</button><code>scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(
+    optimizer, T_max=<span class="syn-number">10</span>
+)
+<span class="syn-keyword">for</span> epoch <span class="syn-keyword">in</span> range(<span class="syn-number">10</span>):
+    train_one_epoch(model, train_loader, criterion, optimizer, device)
+    scheduler.step()</code></pre><p>PyTorch は15以上のスケジューラを同梱しています: StepLR、ExponentialLR、CosineAnnealingLR、OneCycleLR、ReduceLROnPlateau。すべて同じ最適化器インターフェースにプラグインできます。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは 2 つの成果物を生成します：</p><ul><li><code>outputs/prompt-pytorch-debugger.md</code> -- 一般的な PyTorch の学習失敗を診断するためのプロンプト</li><li><code>outputs/skill-pytorch-patterns.md</code> -- PyTorch のトレーニングパターンのためのスキルリファレンス</li></ul><h2 id="exercises" class="">演習</h2><ol><li><strong>バッチ正規化を追加する。</strong> 各線形層の後に（活性化の前に）<code>nn.BatchNorm1d</code> を挿入する。テスト精度と学習速度を dropout のみのバージョンと比較する。バッチ正規化はより少ないエポックで 98% 以上に到達すべきである。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>Implement a learning rate finder.</strong> 学習率を指数的に増やしながら（1e-7 から 1.0 まで）1 エポック学習する。loss を LR に対してプロットする。最適な LR は loss が上がり始める直前。これを MNIST モデルのより良い LR の選択に使う。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>GPUへの移行を混合精度で行う。</strong> <code>torch.amp.autocast</code> と <code>GradScaler</code> を学習ループに追加する。GPUで混合精度あり／なしのスループット（サンプル/秒）を測定する。A100では約2倍の高速化を期待する。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li><strong>カスタム Dataset を構築する。</strong> Fashion-MNIST をダウンロードします（MNIST と同じ形式だが衣料品）。<code>FashionMNISTDataset(Dataset)</code> クラスを <code>__getitem__</code> と <code>__len__</code> 付きで実装します。同じ MLP を学習して精度を比較します。Fashion-MNIST の方が難しいので、~88% 程度（~98% に対して）を期待してください。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li><strong>AdamをSGD + momentumに置き換える。</strong> <code>SGD(params, lr=0.01, momentum=0.9)</code>で学習する。収束曲線を比較する。次に<code>CosineAnnealingLR</code>スケジューラを追加し、エポック10までにSGDがAdamに追いつくか見る。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>テンソル</td><td class="col-says">"多次元配列"</td><td>すべての操作に自動微分サポートが組み込まれた、型付きでデバイスを認識する配列</td></tr><tr><td>自動勾配</td><td class="col-says">「自動バックプロパゲーション」</td><td>フォワードパス中に操作を記録し、その後逆に再生して正確な勾配を計算するテープベースのシステム</td></tr><tr><td>nn.Module</td><td class="col-says">"レイヤー"</td><td>微分可能な計算ブロックのベースクラス — パラメータを登録し、ネストに対応し、train/evalモードを処理する</td></tr><tr><td>state_dict</td><td class="col-says">「モデルの重み」</td><td>パラメータ名をテンソルに対応させたOrderedDict。学習済みモデルのポータブルでシリアライズ可能な表現です。</td></tr><tr><td>.backward()</td><td class="col-says">「勾配を計算する」</td><td>計算グラフを逆方向にたどり、requires_grad=Trueのすべてのリーフテンソルに対して勾配を計算して累積する</td></tr><tr><td>.to(device)</td><td class="col-says">「Move to GPU（GPUへ移動する）」</td><td>すべてのパラメータとバッファを指定されたデバイス（CPU、CUDA、MPS）に再帰的に転送します</td></tr><tr><td>DataLoader</td><td class="col-says">「データパイプライン」</td><td>Dataset からのデータ読み込みを、バッチ化し、シャッフルし、必要なら並列化するイテレータ</td></tr><tr><td>混合精度</td><td class="col-says">「float16を使用」</td><td>速度のためにfloat16でforward/backwardを行い、数値安定性のためにfloat32のマスター重みを保持する</td></tr><tr><td>Eager実行</td><td class="col-says">「今すぐ実行」</td><td>オペレーションは呼び出されると即時に実行され、後段のコンパイル段階に先送りされない — これが PyTorch を TF 1.x から区別する中核設計上の選択</td></tr><tr><td>zero_grad</td><td class="col-says">「勾配のリセット」</td><td>次の逆伝播の前にすべてのパラメータ勾配をゼロに設定する。PyTorch はデフォルトで勾配を蓄積するため。</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li>Paszke et al., "PyTorch: An Imperative Style, High-Performance Deep Learning Library" (2019) -- PyTorchの設計上のトレードオフを説明した最初の論文</li><li>PyTorch チュートリアル: "Learning PyTorch with Examples" (https://pytorch.org/tutorials/beginner/pytorch_with_examples.html) -- テンソルから nn.Module への公式の道筋</li><li>PyTorch パフォーマンスチューニングガイド (https://pytorch.org/tutorials/recipes/recipes/tuning_guide.html) -- 混合精度、DataLoader ワーカー、ピンドメモリ、その他の本番最適化</li><li>Horace He「Making Deep Learning Go Brrrr」（https://horace.io/brrr_intro.html）-- GPU 訓練がなぜ速いか、PyTorch 固有の最適化とともに</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">PyTorchにおけるautogradとは何か？</div><button type="button" class="quiz-opt">モデル圧縮ツール</button><button type="button" class="quiz-opt">操作を記録し、手動の逆伝播実装なしで勾配を計算する自動微分エンジン</button><button type="button" class="quiz-opt">ハイパーパラメータ調整フレームワーク</button><button type="button" class="quiz-opt">データ読み込みライブラリ</button><div class="quiz-exp">PyTorch の autograd は前方計算中に計算グラフを構築し、.backward() を呼び出すと自動的に勾配を計算します。これにより、各モジュールで backward() を手動で実装する必要がなくなります。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">torch.no_grad()は何をし、いつ使うべきか？</div><button type="button" class="quiz-opt">過学習を防ぎます</button><button type="button" class="quiz-opt">GPUアクセラレーションを有効にします</button><button type="button" class="quiz-opt">推論中の勾配追跡を無効にし、学習が不要な場合にメモリと計算を節約します</button><button type="button" class="quiz-opt">すべてのモデル重みを固定します</button><div class="quiz-exp">推論中、勾配は不要である。torch.no_grad() は勾配追跡を無効化し、計算グラフを保存するために使われるメモリを節約し、計算を高速化する。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">PyTorchでnn.Linear(784, 256)は何を作成しますか？</div><button type="button" class="quiz-opt">バッチ正規化層</button><button type="button" class="quiz-opt">ReLU活性化層</button><button type="button" class="quiz-opt">p=784/256のドロップアウト層</button><button type="button" class="quiz-opt">(256, 784)の重み行列と(256,)のバイアスベクトルを持つ全結合層</button><div class="quiz-exp">nn.Linear(in_features, out_features) は y = x @ W^T + b を計算するレイヤーを作成します。W の形状は (256, 784)、b の形状は (256,) です。これは、あなたがゼロから作った Layer クラスの PyTorch 等価物です。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">計算グラフ内のすべてのパラメータの勾配を計算するPyTorchのメソッドはどれか。</div><button type="button" class="quiz-opt">optimizer.step()</button><button type="button" class="quiz-opt">loss.backward()</button><button type="button" class="quiz-opt">model.forward()</button><button type="button" class="quiz-opt">optimizer.zero_grad()</button><div class="quiz-exp">loss.backward() は計算グラフを逆にたどり、勾配が必要なすべてのパラメータ p について dL/dp を計算します。その後 optimizer.step() がこれらの勾配を使ってパラメータを更新します。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜPyTorchの訓練ループは純Pythonのミニフレームワークよりもかなり速いのか？</div><button type="button" class="quiz-opt">PyTorch はより小さいデータ型を使用します</button><button type="button" class="quiz-opt">PyTorch は別のアルゴリズムを使用します</button><button type="button" class="quiz-opt">PyTorch は逆伝播をスキップします</button><button type="button" class="quiz-opt">PyTorch は最適化された C++/CUDA カーネルとして操作をGPUで実行します。一方、純粋な Python ループは1つずつ操作を解釈します</button><div class="quiz-exp">PyTorch は行列演算を、高度に最適化された C++ および CUDA カーネルに委任し、これらはGPU上で大量の並列性で実行します。純粋な Python はループを順次実行し、各操作でインタープリターのオーバーヘッドが発生します。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/03-deep-learning-core/10-mini-framework/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">ミニフレームワークを自作する</div></a><a class="pg-next" href="../../../phases/03-deep-learning-core/12-intro-to-jax/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">JAX入門</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

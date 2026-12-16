@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>線形回帰｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/02-linear-regression/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="線形回帰｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/02-linear-regression/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="線形回帰｜フェーズ02 機械学習の基礎｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ02 機械学習の基礎", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/"}, {"@type": "ListItem", "position": 3, "name": "線形回帰", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/02-linear-regression/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "線形回帰", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 01 What Is Machine Learning 02 線形回帰 03 ロジス…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/02-ml-fundamentals/02-linear-regression/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item active" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><div class="nav-lessons"><a href="../../../phases/02-ml-fundamentals/01-what-is-machine-learning/index.html">01 What Is Machine Learning</a><a class="active" href="../../../phases/02-ml-fundamentals/02-linear-regression/index.html">02 線形回帰</a><a href="../../../phases/02-ml-fundamentals/03-logistic-regression/index.html">03 ロジスティック回帰（Logistic Regression）</a><a href="../../../phases/02-ml-fundamentals/04-decision-trees/index.html">04 決定木とランダムフォレスト</a><a href="../../../phases/02-ml-fundamentals/05-support-vector-machines/index.html">05 サポートベクターマシン</a><a href="../../../phases/02-ml-fundamentals/06-knn-and-distances/index.html">06 K近傍法と距離</a><a href="../../../phases/02-ml-fundamentals/07-unsupervised-learning/index.html">07 教師なし学習</a><a href="../../../phases/02-ml-fundamentals/08-feature-engineering/index.html">08 特徴エンジニアリングと選択</a><a href="../../../phases/02-ml-fundamentals/09-model-evaluation/index.html">09 モデル評価</a><a href="../../../phases/02-ml-fundamentals/10-bias-variance/index.html">10 バイアス・分散トレードオフ</a><a href="../../../phases/02-ml-fundamentals/11-ensemble-methods/index.html">11 アンサンブル手法</a><a href="../../../phases/02-ml-fundamentals/12-hyperparameter-tuning/index.html">12 ハイパーパラメータのチューニング</a><a href="../../../phases/02-ml-fundamentals/13-ml-pipelines/index.html">13 ML Pipelines</a><a href="../../../phases/02-ml-fundamentals/14-naive-bayes/index.html">14 ナイーブベイズ</a><a href="../../../phases/02-ml-fundamentals/15-time-series/index.html">15 時系列の基礎</a><a href="../../../phases/02-ml-fundamentals/16-anomaly-detection/index.html">16 異常検出</a><a href="../../../phases/02-ml-fundamentals/17-imbalanced-data/index.html">17 不均衡データの処理</a><a href="../../../phases/02-ml-fundamentals/18-feature-selection/index.html">18 特徴選択</a><a href="../../../phases/02-ml-fundamentals/19-ml-system-design/index.html">19 ML System Design — From Problem to Deployed Model</a><a href="../../../phases/02-ml-fundamentals/20-model-monitoring-and-drift/index.html">20 生産環境でのモデルの監視 — データドリフトとコンセプトドリフト</a><a href="../../../phases/02-ml-fundamentals/21-feature-stores-and-training-serving-skew/index.html">21 機能ストアと学習・サービングのずれ</a></div><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/02-ml-fundamentals/index.html">02 機械学習の基礎</a><span>/</span><span>線形回帰</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">線形回帰</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: フェーズ 1（線形代数、微積分、最適化）、フェーズ 2 レッスン 1</span></div>
+</header>
+<article class="content">
+<div class="motto">線形回帰はデータを通る最も良い直線を描く。これは機械学習の「hello world」である。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>平均二乗誤差の勾配降下更新規則を導出し、線形回帰をスクラッチから実装する</li><li>勾配降下法と正規方程式を、計算複雑性とそれぞれをいつ使うかの観点で比較する</li><li>フィーチャーの標準化付きの多重線形回帰モデルを作成し、学習された重みを解釈します。</li><li>Ridge回帰（L2正則化）が大きな重みにペナルティを課すことで過学習を防ぐ仕組みを説明してください</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">データがあります：家のサイズと売却価格です。サイズから新しい家の価格を予測したいです。散布図で目で見ることもできますが、式が必要です。データに最もよく合う線が必要で、どんなサイズでも代入して価格予測を得られるようにする必要があります。</p><p>線形回帰はその線を与える。もっと重要なのは、ML のトレーニングループ全体を導入することである：モデルを定義し、コスト関数を定義し、パラメータを最適化する。すべての ML アルゴリズムは同じパターンに従う。最も単純なケースでこれをマスターすれば、どこでもそれを見出すだろう。</p><p>これは単純な問題だけのものではありません。線形回帰は、需要予測、A/B テスト分析、財務モデリング、そしてすべての回帰タスクのベースラインとして、本番システムで使われています。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-model">モデル</h3><p>線形回帰は入力 (<span class="math-inline" data-math="inline">x</span>) と出力 (<span class="math-inline" data-math="inline">y</span>) の間の線形関係を仮定する：</p><div class="math-display" data-math="display">y = wx + b</div><ul><li><code>w</code>（重み/傾き）: <code>x</code> が 1 増えたときに <code>y</code> がどれだけ変化するか</li><li><code>b</code>（バイアス/切片）: <span class="math-inline" data-math="inline">x = 0</span> のときの <span class="math-inline" data-math="inline">y</span> の値</li></ul><p>複数の入力（特徴量）の場合、これは次のように拡張されます：</p><div class="math-display" data-math="display">y = w_1 x_1 + w_2 x_2 + \cdots + w_n x_n + b</div><p>あるいはベクトル形式で: <span class="math-inline" data-math="inline">y = w^T x + b</span></p><p>目標: <span class="math-inline" data-math="inline">w</span>と<span class="math-inline" data-math="inline">b</span>の値のうち、予測される<span class="math-inline" data-math="inline">y</span>がすべての訓練例にわたる実際の<span class="math-inline" data-math="inline">y</span>にできるだけ近づくものを見つけること。</p><h3 id="the-cost-function-mean-squared-error">コスト関数（平均二乗誤差）</h3><p>「可能な限り近い」をどのように測るか。予測がどれだけ間違っているかを捉える単一の数値が必要です。最も一般的な選択は二乗平均誤差（MSE）です：</p><div class="math-display" data-math="display">\text{MSE} = \frac{1}{n} \sum (y_{\text{predicted}} - y_{\text{actual}})^2</div><p>なぜ2乗なのか。2つの理由がある。第一に、大きな誤差を小さな誤差より強く罰する（誤差10は誤差1の100倍悪い、10倍ではない）。第二に、2乗関数はどこでも滑らかで微分可能なため、最適化が簡単になる。</p><p>コスト関数は曲面を作ります。重み<span class="math-inline" data-math="inline">w</span>とバイアス<span class="math-inline" data-math="inline">b</span>が1つずつなら、MSEの曲面はボウル（凸放物面）のように見えます。ボウルの底はMSEが最小になる場所です。訓練とは、その底を見つけることです。</p><h3 id="gradient-descent">勾配降下法</h3><p>勾配降下法は下り坂にステップを踏んでボウルの底を見つける。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart TD
+    A[Initialize w and b randomly] --&gt; B[Compute predictions: y_hat = wx + b]
+    B --&gt; C[Compute cost: MSE]
+    C --&gt; D[Compute gradients: dMSE/dw, dMSE/db]
+    D --&gt; E[Update parameters]
+    E --&gt; F{Cost low enough?}
+    F --&gt;|No| B
+    F --&gt;|Yes| G[Done: optimal w and b found]</div></div></div></details><p>勾配は2つのことを教えます。各パラメータをどの方向に動かすか、そしてどれだけ動かすかです。</p><p><span class="math-inline" data-math="inline">\hat{y} = wx + b</span> に対する MSE の場合：</p><div class="math-display" data-math="display">\begin{aligned}
+\frac{\partial \text{MSE}}{\partial w} &amp;= \frac{2}{n} \sum (\hat{y} - y) \, x \\
+\frac{\partial \text{MSE}}{\partial b} &amp;= \frac{2}{n} \sum (\hat{y} - y)
+\end{aligned}</div><p>更新ルール:</p><div class="math-display" data-math="display">\begin{aligned}
+w &amp;= w - \text{learning\_rate} \cdot \frac{\partial \text{MSE}}{\partial w} \\
+b &amp;= b - \text{learning\_rate} \cdot \frac{\partial \text{MSE}}{\partial b}
+\end{aligned}</div><p>学習率はステップサイズを制御します。大きすぎると最小値を超えて発散します。小さすぎると訓練に永遠にかかります。典型的な初期値: 0.01、0.001、または 0.0001。</p><h3 id="the-normal-equation-closed-form-solution">正規方程式（閉形式解）</h3><p>線形回帰に関しては、反復なしで最適な重みを与える直接の公式があります：</p><div class="math-display" data-math="display">w = (X^T X)^{-1} X^T y</div><p>これは行列を逆にして <span class="math-inline" data-math="inline">w</span> を 1 ステップで解く。小規模データセットでは完璧に機能する。大規模データセット（数百万行または数千の特徴）では、行列の逆行列計算が特徴数について <span class="math-inline">O(n^3)</span> なため、勾配降下法が好まれる。</p><h3 id="multiple-linear-regression">多重線形回帰</h3><p>複数の特徴量がある場合、モデルは次のようになります:</p><div class="math-display" data-math="display">y = w_1 x_1 + w_2 x_2 + \cdots + w_n x_n + b</div><p>すべては同じように動く：MSEがコスト関数で、勾配降下法がすべての重みを同時に更新する。唯一の違いは、線ではなく超平面をフィットしていることだ。</p><p>ここでは特徴量のスケーリングが重要です。1つの特徴量が0〜1の範囲で、もう1つの特徴量が0〜1,000,000の範囲だと、勾配降下法はコスト曲面が細長く伸びるために苦戦します。学習前に特徴量を標準化してください（平均を引いて、標準偏差で割る）。</p><h3 id="polynomial-regression">多項式回帰</h3><p>関係が線形でない場合はどうなるか。多項式特徴量を作成することで、線形回帰をまだ使用できます:</p><div class="math-display" data-math="display">y = w_1 x + w_2 x^2 + w_3 x^3 + b</div><p>これは依然として「線形」回帰です。モデルは（<span class="math-inline" data-math="inline">w_1, w_2, w_3</span>）について線形だからです。単に<span class="math-inline" data-math="inline">x</span>の非線形特徴を使っているだけです。</p><p>より高次の多項式はより複雑な曲線にフィットできますが、過学習のリスクがあります。10次多項式は10点のデータセットのすべての点を通過しますが、新しいデータでは予測が悪くなります。</p><h3 id="r-squared-score">R-Squared スコア</h3><p>MSEはどれだけ間違っているかを示すが、その値は<span class="math-inline" data-math="inline">y</span>のスケールに依存する。R²（<span class="math-inline" data-math="inline">R^2</span>）はスケールに依存しない指標を与える:</p><div class="math-display" data-math="display">\begin{aligned}
+R^2 &amp;= 1 - \frac{\text{sum of squared residuals}}{\text{sum of squared deviations from mean}} \\
+&amp;= 1 - \frac{SS_{\text{res}}}{SS_{\text{tot}}}
+\end{aligned}</div><ul><li><span class="math-inline" data-math="inline">R^2 = 1.0</span>: 完全に正確な予測</li><li><span class="math-inline" data-math="inline">R^2 = 0.0</span>: モデルは毎回平均を予測するのと変わらない</li><li><span class="math-inline" data-math="inline">R^2 &lt; 0.0</span>: モデルは平均を予測するより悪い</li></ul><h3 id="regularization-preview-ridge-regression">正則化プレビュー（Ridge回帰）</h3><p>特徴が多いとき、モデルは大きな重みを割り当てることで過適合する可能性があります。リッジ回帰(L2正則化)はペナルティを追加します:</p><div class="math-display" data-math="display">\text{Cost} = \text{MSE} + \lambda \sum w_i^2</div><p>ペナルティ項は大きな重みを抑制します。ハイパーパラメータ <span class="math-inline" data-math="inline">\lambda</span> がトレードオフを制御します：<span class="math-inline" data-math="inline">\lambda</span> が大きいほど重みは小さく、正則化は強くなります。これは後のレッスンで詳しく扱います。今は、それがなぜ役立つかを含め、存在することを知っておけば十分です。</p><div class="lesson-figure" data-figure="linear-regression-fit"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">linear-regression-fit</span><span class="figure-note">静的ビルドでは省略されたインタラクティブな図</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-generate-sample-data">ステップ 1: サンプルデータの生成（Generate sample data）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='import random
+import math
+
+random.seed(42)
+
+TRUE_W = 3.0
+TRUE_B = 7.0
+N_SAMPLES = 100
+
+X = [random.uniform(0, 10) for _ in range(N_SAMPLES)]
+y = [TRUE_W * x + TRUE_B + random.gauss(0, 2.0) for x in X]
+
+print(f"Generated {N_SAMPLES} samples")
+print(f"True relationship: y = {TRUE_W}x + {TRUE_B} (+ noise)")
+print(f"First 5 points: {[(round(X[i], 2), round(y[i], 2)) for i in range(5)]}")'>Copy</button><code><span class="syn-keyword">import</span> random
+<span class="syn-keyword">import</span> math
+
+random.seed(<span class="syn-number">42</span>)
+
+TRUE_W = <span class="syn-number">3.0</span>
+TRUE_B = <span class="syn-number">7.0</span>
+N_SAMPLES = <span class="syn-number">100</span>
+
+X = [random.uniform(<span class="syn-number">0</span>, <span class="syn-number">10</span>) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(N_SAMPLES)]
+y = [TRUE_W * x + TRUE_B + random.gauss(<span class="syn-number">0</span>, <span class="syn-number">2.0</span>) <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> X]
+
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Generated {N_SAMPLES} samples"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"True relationship: y = {TRUE_W}x + {TRUE_B} (+ noise)"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"First 5 points: {[(round(X[i], 2), round(y[i], 2)) for i in range(5)]}"</span>)</code></pre><h3 id="step-2-linear-regression-from-scratch-with-gradient-descent">ステップ2: 勾配降下法による線形回帰のゼロからの実装</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='class LinearRegression:
+    def __init__(self, learning_rate=0.01):
+        self.w = 0.0
+        self.b = 0.0
+        self.lr = learning_rate
+        self.cost_history = []
+
+    def predict(self, X):
+        return [self.w * x + self.b for x in X]
+
+    def compute_cost(self, X, y):
+        predictions = self.predict(X)
+        n = len(y)
+        cost = sum((pred - actual) ** 2 for pred, actual in zip(predictions, y)) / n
+        return cost
+
+    def compute_gradients(self, X, y):
+        predictions = self.predict(X)
+        n = len(y)
+        dw = (2 / n) * sum((pred - actual) * x for pred, actual, x in zip(predictions, y, X))
+        db = (2 / n) * sum(pred - actual for pred, actual in zip(predictions, y))
+        return dw, db
+
+    def fit(self, X, y, epochs=1000, print_every=200):
+        for epoch in range(epochs):
+            dw, db = self.compute_gradients(X, y)
+            self.w -= self.lr * dw
+            self.b -= self.lr * db
+            cost = self.compute_cost(X, y)
+            self.cost_history.append(cost)
+            if epoch % print_every == 0:
+                print(f"  Epoch {epoch:4d} | Cost: {cost:.4f} | w: {self.w:.4f} | b: {self.b:.4f}")
+        return self
+
+    def r_squared(self, X, y):
+        predictions = self.predict(X)
+        y_mean = sum(y) / len(y)
+        ss_res = sum((actual - pred) ** 2 for actual, pred in zip(y, predictions))
+        ss_tot = sum((actual - y_mean) ** 2 for actual in y)
+        return 1 - (ss_res / ss_tot)
+
+
+print("=== Training Linear Regression (Gradient Descent) ===")
+model = LinearRegression(learning_rate=0.005)
+model.fit(X, y, epochs=1000, print_every=200)
+print(f"\nLearned: y = {model.w:.4f}x + {model.b:.4f}")
+print(f"True:    y = {TRUE_W}x + {TRUE_B}")
+print(f"R-squared: {model.r_squared(X, y):.4f}")'>Copy</button><code><span class="syn-keyword">class</span> LinearRegression:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, learning_rate=<span class="syn-number">0.01</span>):
+        <span class="syn-keyword">self</span>.w = <span class="syn-number">0.0</span>
+        <span class="syn-keyword">self</span>.b = <span class="syn-number">0.0</span>
+        <span class="syn-keyword">self</span>.lr = learning_rate
+        <span class="syn-keyword">self</span>.cost_history = []
+
+    <span class="syn-keyword">def</span> predict(<span class="syn-keyword">self</span>, X):
+        <span class="syn-keyword">return</span> [<span class="syn-keyword">self</span>.w * x + <span class="syn-keyword">self</span>.b <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> X]
+
+    <span class="syn-keyword">def</span> compute_cost(<span class="syn-keyword">self</span>, X, y):
+        predictions = <span class="syn-keyword">self</span>.predict(X)
+        n = len(y)
+        cost = sum((pred - actual) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> pred, actual <span class="syn-keyword">in</span> zip(predictions, y)) / n
+        <span class="syn-keyword">return</span> cost
+
+    <span class="syn-keyword">def</span> compute_gradients(<span class="syn-keyword">self</span>, X, y):
+        predictions = <span class="syn-keyword">self</span>.predict(X)
+        n = len(y)
+        dw = (<span class="syn-number">2</span> / n) * sum((pred - actual) * x <span class="syn-keyword">for</span> pred, actual, x <span class="syn-keyword">in</span> zip(predictions, y, X))
+        db = (<span class="syn-number">2</span> / n) * sum(pred - actual <span class="syn-keyword">for</span> pred, actual <span class="syn-keyword">in</span> zip(predictions, y))
+        <span class="syn-keyword">return</span> dw, db
+
+    <span class="syn-keyword">def</span> fit(<span class="syn-keyword">self</span>, X, y, epochs=<span class="syn-number">1000</span>, print_every=<span class="syn-number">200</span>):
+        <span class="syn-keyword">for</span> epoch <span class="syn-keyword">in</span> range(epochs):
+            dw, db = <span class="syn-keyword">self</span>.compute_gradients(X, y)
+            <span class="syn-keyword">self</span>.w -= <span class="syn-keyword">self</span>.lr * dw
+            <span class="syn-keyword">self</span>.b -= <span class="syn-keyword">self</span>.lr * db
+            cost = <span class="syn-keyword">self</span>.compute_cost(X, y)
+            <span class="syn-keyword">self</span>.cost_history.append(cost)
+            <span class="syn-keyword">if</span> epoch % print_every == <span class="syn-number">0</span>:
+                <span class="syn-keyword">print</span>(f<span class="syn-string">"  Epoch {epoch:4d} | Cost: {cost:.4f} | w: {self.w:.4f} | b: {self.b:.4f}"</span>)
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>
+
+    <span class="syn-keyword">def</span> r_squared(<span class="syn-keyword">self</span>, X, y):
+        predictions = <span class="syn-keyword">self</span>.predict(X)
+        y_mean = sum(y) / len(y)
+        ss_res = sum((actual - pred) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> actual, pred <span class="syn-keyword">in</span> zip(y, predictions))
+        ss_tot = sum((actual - y_mean) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> actual <span class="syn-keyword">in</span> y)
+        <span class="syn-keyword">return</span> <span class="syn-number">1</span> - (ss_res / ss_tot)
+
+
+<span class="syn-keyword">print</span>(<span class="syn-string">"=== Training Linear Regression (Gradient Descent) ==="</span>)
+model = LinearRegression(learning_rate=<span class="syn-number">0.005</span>)
+model.fit(X, y, epochs=<span class="syn-number">1000</span>, print_every=<span class="syn-number">200</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"\nLearned: y = {model.w:.4f}x + {model.b:.4f}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"True:    y = {TRUE_W}x + {TRUE_B}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"R-squared: {model.r_squared(X, y):.4f}"</span>)</code></pre><h3 id="step-3-normal-equation-closed-form-solution">ステップ3：正規方程式（閉形式解）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='class LinearRegressionNormal:
+    def __init__(self):
+        self.w = 0.0
+        self.b = 0.0
+
+    def fit(self, X, y):
+        n = len(X)
+        x_mean = sum(X) / n
+        y_mean = sum(y) / n
+        numerator = sum((X[i] - x_mean) * (y[i] - y_mean) for i in range(n))
+        denominator = sum((X[i] - x_mean) ** 2 for i in range(n))
+        self.w = numerator / denominator
+        self.b = y_mean - self.w * x_mean
+        return self
+
+    def predict(self, X):
+        return [self.w * x + self.b for x in X]
+
+    def r_squared(self, X, y):
+        predictions = self.predict(X)
+        y_mean = sum(y) / len(y)
+        ss_res = sum((actual - pred) ** 2 for actual, pred in zip(y, predictions))
+        ss_tot = sum((actual - y_mean) ** 2 for actual in y)
+        return 1 - (ss_res / ss_tot)
+
+
+print("\n=== Normal Equation (Closed-Form) ===")
+model_normal = LinearRegressionNormal()
+model_normal.fit(X, y)
+print(f"Learned: y = {model_normal.w:.4f}x + {model_normal.b:.4f}")
+print(f"R-squared: {model_normal.r_squared(X, y):.4f}")'>Copy</button><code><span class="syn-keyword">class</span> LinearRegressionNormal:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">self</span>.w = <span class="syn-number">0.0</span>
+        <span class="syn-keyword">self</span>.b = <span class="syn-number">0.0</span>
+
+    <span class="syn-keyword">def</span> fit(<span class="syn-keyword">self</span>, X, y):
+        n = len(X)
+        x_mean = sum(X) / n
+        y_mean = sum(y) / n
+        numerator = sum((X[i] - x_mean) * (y[i] - y_mean) <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(n))
+        denominator = sum((X[i] - x_mean) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(n))
+        <span class="syn-keyword">self</span>.w = numerator / denominator
+        <span class="syn-keyword">self</span>.b = y_mean - <span class="syn-keyword">self</span>.w * x_mean
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>
+
+    <span class="syn-keyword">def</span> predict(<span class="syn-keyword">self</span>, X):
+        <span class="syn-keyword">return</span> [<span class="syn-keyword">self</span>.w * x + <span class="syn-keyword">self</span>.b <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> X]
+
+    <span class="syn-keyword">def</span> r_squared(<span class="syn-keyword">self</span>, X, y):
+        predictions = <span class="syn-keyword">self</span>.predict(X)
+        y_mean = sum(y) / len(y)
+        ss_res = sum((actual - pred) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> actual, pred <span class="syn-keyword">in</span> zip(y, predictions))
+        ss_tot = sum((actual - y_mean) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> actual <span class="syn-keyword">in</span> y)
+        <span class="syn-keyword">return</span> <span class="syn-number">1</span> - (ss_res / ss_tot)
+
+
+<span class="syn-keyword">print</span>(<span class="syn-string">"\n=== Normal Equation (Closed-Form) ==="</span>)
+model_normal = LinearRegressionNormal()
+model_normal.fit(X, y)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Learned: y = {model_normal.w:.4f}x + {model_normal.b:.4f}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"R-squared: {model_normal.r_squared(X, y):.4f}"</span>)</code></pre><h3 id="step-4-multiple-linear-regression">ステップ4: 複数線形回帰</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='class MultipleLinearRegression:
+    def __init__(self, n_features, learning_rate=0.01):
+        self.weights = [0.0] * n_features
+        self.bias = 0.0
+        self.lr = learning_rate
+        self.cost_history = []
+
+    def predict_single(self, x):
+        return sum(w * xi for w, xi in zip(self.weights, x)) + self.bias
+
+    def predict(self, X):
+        return [self.predict_single(x) for x in X]
+
+    def compute_cost(self, X, y):
+        predictions = self.predict(X)
+        n = len(y)
+        return sum((pred - actual) ** 2 for pred, actual in zip(predictions, y)) / n
+
+    def fit(self, X, y, epochs=1000, print_every=200):
+        n = len(y)
+        n_features = len(X[0])
+        for epoch in range(epochs):
+            predictions = self.predict(X)
+            errors = [pred - actual for pred, actual in zip(predictions, y)]
+            for j in range(n_features):
+                grad = (2 / n) * sum(errors[i] * X[i][j] for i in range(n))
+                self.weights[j] -= self.lr * grad
+            grad_b = (2 / n) * sum(errors)
+            self.bias -= self.lr * grad_b
+            cost = self.compute_cost(X, y)
+            self.cost_history.append(cost)
+            if epoch % print_every == 0:
+                print(f"  Epoch {epoch:4d} | Cost: {cost:.4f}")
+        return self
+
+    def r_squared(self, X, y):
+        predictions = self.predict(X)
+        y_mean = sum(y) / len(y)
+        ss_res = sum((actual - pred) ** 2 for actual, pred in zip(y, predictions))
+        ss_tot = sum((actual - y_mean) ** 2 for actual in y)
+        return 1 - (ss_res / ss_tot)
+
+
+random.seed(42)
+N = 100
+X_multi = []
+y_multi = []
+for _ in range(N):
+    size = random.uniform(500, 3000)
+    bedrooms = random.randint(1, 5)
+    age = random.uniform(0, 50)
+    price = 50 * size + 10000 * bedrooms - 1000 * age + 50000 + random.gauss(0, 20000)
+    X_multi.append([size, bedrooms, age])
+    y_multi.append(price)
+
+
+def standardize(X):
+    n_features = len(X[0])
+    means = [sum(X[i][j] for i in range(len(X))) / len(X) for j in range(n_features)]
+    stds = []
+    for j in range(n_features):
+        variance = sum((X[i][j] - means[j]) ** 2 for i in range(len(X))) / len(X)
+        stds.append(variance ** 0.5)
+    X_scaled = []
+    for i in range(len(X)):
+        row = [(X[i][j] - means[j]) / stds[j] if stds[j] &gt; 0 else 0 for j in range(n_features)]
+        X_scaled.append(row)
+    return X_scaled, means, stds
+
+
+y_mean_val = sum(y_multi) / len(y_multi)
+y_std_val = (sum((yi - y_mean_val) ** 2 for yi in y_multi) / len(y_multi)) ** 0.5
+y_scaled = [(yi - y_mean_val) / y_std_val for yi in y_multi]
+
+X_scaled, x_means, x_stds = standardize(X_multi)
+
+print("\n=== Multiple Linear Regression (3 features) ===")
+print("Features: house size, bedrooms, age")
+multi_model = MultipleLinearRegression(n_features=3, learning_rate=0.01)
+multi_model.fit(X_scaled, y_scaled, epochs=1000, print_every=200)
+
+print(f"\nWeights (standardized): {[round(w, 4) for w in multi_model.weights]}")
+print(f"Bias (standardized): {multi_model.bias:.4f}")
+print(f"R-squared: {multi_model.r_squared(X_scaled, y_scaled):.4f}")'>Copy</button><code><span class="syn-keyword">class</span> MultipleLinearRegression:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, n_features, learning_rate=<span class="syn-number">0.01</span>):
+        <span class="syn-keyword">self</span>.weights = [<span class="syn-number">0.0</span>] * n_features
+        <span class="syn-keyword">self</span>.bias = <span class="syn-number">0.0</span>
+        <span class="syn-keyword">self</span>.lr = learning_rate
+        <span class="syn-keyword">self</span>.cost_history = []
+
+    <span class="syn-keyword">def</span> predict_single(<span class="syn-keyword">self</span>, x):
+        <span class="syn-keyword">return</span> sum(w * xi <span class="syn-keyword">for</span> w, xi <span class="syn-keyword">in</span> zip(<span class="syn-keyword">self</span>.weights, x)) + <span class="syn-keyword">self</span>.bias
+
+    <span class="syn-keyword">def</span> predict(<span class="syn-keyword">self</span>, X):
+        <span class="syn-keyword">return</span> [<span class="syn-keyword">self</span>.predict_single(x) <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> X]
+
+    <span class="syn-keyword">def</span> compute_cost(<span class="syn-keyword">self</span>, X, y):
+        predictions = <span class="syn-keyword">self</span>.predict(X)
+        n = len(y)
+        <span class="syn-keyword">return</span> sum((pred - actual) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> pred, actual <span class="syn-keyword">in</span> zip(predictions, y)) / n
+
+    <span class="syn-keyword">def</span> fit(<span class="syn-keyword">self</span>, X, y, epochs=<span class="syn-number">1000</span>, print_every=<span class="syn-number">200</span>):
+        n = len(y)
+        n_features = len(X[<span class="syn-number">0</span>])
+        <span class="syn-keyword">for</span> epoch <span class="syn-keyword">in</span> range(epochs):
+            predictions = <span class="syn-keyword">self</span>.predict(X)
+            errors = [pred - actual <span class="syn-keyword">for</span> pred, actual <span class="syn-keyword">in</span> zip(predictions, y)]
+            <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(n_features):
+                grad = (<span class="syn-number">2</span> / n) * sum(errors[i] * X[i][j] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(n))
+                <span class="syn-keyword">self</span>.weights[j] -= <span class="syn-keyword">self</span>.lr * grad
+            grad_b = (<span class="syn-number">2</span> / n) * sum(errors)
+            <span class="syn-keyword">self</span>.bias -= <span class="syn-keyword">self</span>.lr * grad_b
+            cost = <span class="syn-keyword">self</span>.compute_cost(X, y)
+            <span class="syn-keyword">self</span>.cost_history.append(cost)
+            <span class="syn-keyword">if</span> epoch % print_every == <span class="syn-number">0</span>:
+                <span class="syn-keyword">print</span>(f<span class="syn-string">"  Epoch {epoch:4d} | Cost: {cost:.4f}"</span>)
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>
+
+    <span class="syn-keyword">def</span> r_squared(<span class="syn-keyword">self</span>, X, y):
+        predictions = <span class="syn-keyword">self</span>.predict(X)
+        y_mean = sum(y) / len(y)
+        ss_res = sum((actual - pred) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> actual, pred <span class="syn-keyword">in</span> zip(y, predictions))
+        ss_tot = sum((actual - y_mean) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> actual <span class="syn-keyword">in</span> y)
+        <span class="syn-keyword">return</span> <span class="syn-number">1</span> - (ss_res / ss_tot)
+
+
+random.seed(<span class="syn-number">42</span>)
+N = <span class="syn-number">100</span>
+X_multi = []
+y_multi = []
+<span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(N):
+    size = random.uniform(<span class="syn-number">500</span>, <span class="syn-number">3000</span>)
+    bedrooms = random.randint(<span class="syn-number">1</span>, <span class="syn-number">5</span>)
+    age = random.uniform(<span class="syn-number">0</span>, <span class="syn-number">50</span>)
+    price = <span class="syn-number">50</span> * size + <span class="syn-number">10000</span> * bedrooms - <span class="syn-number">1000</span> * age + <span class="syn-number">50000</span> + random.gauss(<span class="syn-number">0</span>, <span class="syn-number">20000</span>)
+    X_multi.append([size, bedrooms, age])
+    y_multi.append(price)
+
+
+<span class="syn-keyword">def</span> standardize(X):
+    n_features = len(X[<span class="syn-number">0</span>])
+    means = [sum(X[i][j] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(X))) / len(X) <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(n_features)]
+    stds = []
+    <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(n_features):
+        variance = sum((X[i][j] - means[j]) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(X))) / len(X)
+        stds.append(variance ** <span class="syn-number">0.5</span>)
+    X_scaled = []
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(X)):
+        row = [(X[i][j] - means[j]) / stds[j] <span class="syn-keyword">if</span> stds[j] &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0</span> <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(n_features)]
+        X_scaled.append(row)
+    <span class="syn-keyword">return</span> X_scaled, means, stds
+
+
+y_mean_val = sum(y_multi) / len(y_multi)
+y_std_val = (sum((yi - y_mean_val) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> yi <span class="syn-keyword">in</span> y_multi) / len(y_multi)) ** <span class="syn-number">0.5</span>
+y_scaled = [(yi - y_mean_val) / y_std_val <span class="syn-keyword">for</span> yi <span class="syn-keyword">in</span> y_multi]
+
+X_scaled, x_means, x_stds = standardize(X_multi)
+
+<span class="syn-keyword">print</span>(<span class="syn-string">"\n=== Multiple Linear Regression (3 features) ==="</span>)
+<span class="syn-keyword">print</span>(<span class="syn-string">"Features: house size, bedrooms, age"</span>)
+multi_model = MultipleLinearRegression(n_features=<span class="syn-number">3</span>, learning_rate=<span class="syn-number">0.01</span>)
+multi_model.fit(X_scaled, y_scaled, epochs=<span class="syn-number">1000</span>, print_every=<span class="syn-number">200</span>)
+
+<span class="syn-keyword">print</span>(f<span class="syn-string">"\nWeights (standardized): {[round(w, 4) for w in multi_model.weights]}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Bias (standardized): {multi_model.bias:.4f}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"R-squared: {multi_model.r_squared(X_scaled, y_scaled):.4f}"</span>)</code></pre><h3 id="step-5-polynomial-regression">ステップ5：多項式回帰</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='class PolynomialRegression:
+    def __init__(self, degree, learning_rate=0.01):
+        self.degree = degree
+        self.weights = [0.0] * degree
+        self.bias = 0.0
+        self.lr = learning_rate
+
+    def make_features(self, X):
+        return [[x ** (d + 1) for d in range(self.degree)] for x in X]
+
+    def predict(self, X):
+        features = self.make_features(X)
+        return [sum(w * f for w, f in zip(self.weights, row)) + self.bias for row in features]
+
+    def fit(self, X, y, epochs=1000, print_every=200):
+        features = self.make_features(X)
+        n = len(y)
+        for epoch in range(epochs):
+            predictions = [sum(w * f for w, f in zip(self.weights, row)) + self.bias for row in features]
+            errors = [pred - actual for pred, actual in zip(predictions, y)]
+            for j in range(self.degree):
+                grad = (2 / n) * sum(errors[i] * features[i][j] for i in range(n))
+                self.weights[j] -= self.lr * grad
+            grad_b = (2 / n) * sum(errors)
+            self.bias -= self.lr * grad_b
+            if epoch % print_every == 0:
+                cost = sum(e ** 2 for e in errors) / n
+                print(f"  Epoch {epoch:4d} | Cost: {cost:.6f}")
+        return self
+
+    def r_squared(self, X, y):
+        predictions = self.predict(X)
+        y_mean = sum(y) / len(y)
+        ss_res = sum((actual - pred) ** 2 for actual, pred in zip(y, predictions))
+        ss_tot = sum((actual - y_mean) ** 2 for actual in y)
+        return 1 - (ss_res / ss_tot)
+
+
+random.seed(42)
+X_poly = [x / 10.0 for x in range(0, 50)]
+y_poly = [0.5 * x ** 2 - 2 * x + 3 + random.gauss(0, 1.0) for x in X_poly]
+
+x_max = max(abs(x) for x in X_poly)
+X_poly_norm = [x / x_max for x in X_poly]
+y_poly_mean = sum(y_poly) / len(y_poly)
+y_poly_std = (sum((yi - y_poly_mean) ** 2 for yi in y_poly) / len(y_poly)) ** 0.5
+y_poly_norm = [(yi - y_poly_mean) / y_poly_std for yi in y_poly]
+
+print("\n=== Polynomial Regression (degree 2 vs degree 5) ===")
+print("True relationship: y = 0.5x^2 - 2x + 3")
+
+print("\nDegree 2:")
+poly2 = PolynomialRegression(degree=2, learning_rate=0.1)
+poly2.fit(X_poly_norm, y_poly_norm, epochs=2000, print_every=500)
+print(f"  R-squared: {poly2.r_squared(X_poly_norm, y_poly_norm):.4f}")
+
+print("\nDegree 5:")
+poly5 = PolynomialRegression(degree=5, learning_rate=0.1)
+poly5.fit(X_poly_norm, y_poly_norm, epochs=2000, print_every=500)
+print(f"  R-squared: {poly5.r_squared(X_poly_norm, y_poly_norm):.4f}")
+
+print("\nDegree 2 fits the true curve well. Degree 5 fits training data slightly better")
+print("but risks overfitting on new data.")'>Copy</button><code><span class="syn-keyword">class</span> PolynomialRegression:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, degree, learning_rate=<span class="syn-number">0.01</span>):
+        <span class="syn-keyword">self</span>.degree = degree
+        <span class="syn-keyword">self</span>.weights = [<span class="syn-number">0.0</span>] * degree
+        <span class="syn-keyword">self</span>.bias = <span class="syn-number">0.0</span>
+        <span class="syn-keyword">self</span>.lr = learning_rate
+
+    <span class="syn-keyword">def</span> make_features(<span class="syn-keyword">self</span>, X):
+        <span class="syn-keyword">return</span> [[x ** (d + <span class="syn-number">1</span>) <span class="syn-keyword">for</span> d <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.degree)] <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> X]
+
+    <span class="syn-keyword">def</span> predict(<span class="syn-keyword">self</span>, X):
+        features = <span class="syn-keyword">self</span>.make_features(X)
+        <span class="syn-keyword">return</span> [sum(w * f <span class="syn-keyword">for</span> w, f <span class="syn-keyword">in</span> zip(<span class="syn-keyword">self</span>.weights, row)) + <span class="syn-keyword">self</span>.bias <span class="syn-keyword">for</span> row <span class="syn-keyword">in</span> features]
+
+    <span class="syn-keyword">def</span> fit(<span class="syn-keyword">self</span>, X, y, epochs=<span class="syn-number">1000</span>, print_every=<span class="syn-number">200</span>):
+        features = <span class="syn-keyword">self</span>.make_features(X)
+        n = len(y)
+        <span class="syn-keyword">for</span> epoch <span class="syn-keyword">in</span> range(epochs):
+            predictions = [sum(w * f <span class="syn-keyword">for</span> w, f <span class="syn-keyword">in</span> zip(<span class="syn-keyword">self</span>.weights, row)) + <span class="syn-keyword">self</span>.bias <span class="syn-keyword">for</span> row <span class="syn-keyword">in</span> features]
+            errors = [pred - actual <span class="syn-keyword">for</span> pred, actual <span class="syn-keyword">in</span> zip(predictions, y)]
+            <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.degree):
+                grad = (<span class="syn-number">2</span> / n) * sum(errors[i] * features[i][j] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(n))
+                <span class="syn-keyword">self</span>.weights[j] -= <span class="syn-keyword">self</span>.lr * grad
+            grad_b = (<span class="syn-number">2</span> / n) * sum(errors)
+            <span class="syn-keyword">self</span>.bias -= <span class="syn-keyword">self</span>.lr * grad_b
+            <span class="syn-keyword">if</span> epoch % print_every == <span class="syn-number">0</span>:
+                cost = sum(e ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> e <span class="syn-keyword">in</span> errors) / n
+                <span class="syn-keyword">print</span>(f<span class="syn-string">"  Epoch {epoch:4d} | Cost: {cost:.6f}"</span>)
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>
+
+    <span class="syn-keyword">def</span> r_squared(<span class="syn-keyword">self</span>, X, y):
+        predictions = <span class="syn-keyword">self</span>.predict(X)
+        y_mean = sum(y) / len(y)
+        ss_res = sum((actual - pred) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> actual, pred <span class="syn-keyword">in</span> zip(y, predictions))
+        ss_tot = sum((actual - y_mean) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> actual <span class="syn-keyword">in</span> y)
+        <span class="syn-keyword">return</span> <span class="syn-number">1</span> - (ss_res / ss_tot)
+
+
+random.seed(<span class="syn-number">42</span>)
+X_poly = [x / <span class="syn-number">10.0</span> <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> range(<span class="syn-number">0</span>, <span class="syn-number">50</span>)]
+y_poly = [<span class="syn-number">0.5</span> * x ** <span class="syn-number">2</span> - <span class="syn-number">2</span> * x + <span class="syn-number">3</span> + random.gauss(<span class="syn-number">0</span>, <span class="syn-number">1.0</span>) <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> X_poly]
+
+x_max = max(abs(x) <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> X_poly)
+X_poly_norm = [x / x_max <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> X_poly]
+y_poly_mean = sum(y_poly) / len(y_poly)
+y_poly_std = (sum((yi - y_poly_mean) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> yi <span class="syn-keyword">in</span> y_poly) / len(y_poly)) ** <span class="syn-number">0.5</span>
+y_poly_norm = [(yi - y_poly_mean) / y_poly_std <span class="syn-keyword">for</span> yi <span class="syn-keyword">in</span> y_poly]
+
+<span class="syn-keyword">print</span>(<span class="syn-string">"\n=== Polynomial Regression (degree 2 vs degree 5) ==="</span>)
+<span class="syn-keyword">print</span>(<span class="syn-string">"True relationship: y = 0.5x^2 - 2x + 3"</span>)
+
+<span class="syn-keyword">print</span>(<span class="syn-string">"\nDegree 2:"</span>)
+poly2 = PolynomialRegression(degree=<span class="syn-number">2</span>, learning_rate=<span class="syn-number">0.1</span>)
+poly2.fit(X_poly_norm, y_poly_norm, epochs=<span class="syn-number">2000</span>, print_every=<span class="syn-number">500</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"  R-squared: {poly2.r_squared(X_poly_norm, y_poly_norm):.4f}"</span>)
+
+<span class="syn-keyword">print</span>(<span class="syn-string">"\nDegree 5:"</span>)
+poly5 = PolynomialRegression(degree=<span class="syn-number">5</span>, learning_rate=<span class="syn-number">0.1</span>)
+poly5.fit(X_poly_norm, y_poly_norm, epochs=<span class="syn-number">2000</span>, print_every=<span class="syn-number">500</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"  R-squared: {poly5.r_squared(X_poly_norm, y_poly_norm):.4f}"</span>)
+
+<span class="syn-keyword">print</span>(<span class="syn-string">"\nDegree 2 fits the true curve well. Degree 5 fits training data slightly better"</span>)
+<span class="syn-keyword">print</span>(<span class="syn-string">"but risks overfitting on new data."</span>)</code></pre><h3 id="step-6-ridge-regression-l2-regularization">ステップ6：リッジ回帰（L2 正則化）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='class RidgeRegression:
+    def __init__(self, n_features, learning_rate=0.01, alpha=1.0):
+        self.weights = [0.0] * n_features
+        self.bias = 0.0
+        self.lr = learning_rate
+        self.alpha = alpha
+
+    def predict_single(self, x):
+        return sum(w * xi for w, xi in zip(self.weights, x)) + self.bias
+
+    def predict(self, X):
+        return [self.predict_single(x) for x in X]
+
+    def fit(self, X, y, epochs=1000, print_every=200):
+        n = len(y)
+        n_features = len(X[0])
+        for epoch in range(epochs):
+            predictions = self.predict(X)
+            errors = [pred - actual for pred, actual in zip(predictions, y)]
+            mse = sum(e ** 2 for e in errors) / n
+            reg_term = self.alpha * sum(w ** 2 for w in self.weights)
+            cost = mse + reg_term
+            for j in range(n_features):
+                grad = (2 / n) * sum(errors[i] * X[i][j] for i in range(n))
+                grad += 2 * self.alpha * self.weights[j]
+                self.weights[j] -= self.lr * grad
+            grad_b = (2 / n) * sum(errors)
+            self.bias -= self.lr * grad_b
+            if epoch % print_every == 0:
+                print(f"  Epoch {epoch:4d} | Cost: {cost:.4f} | L2 penalty: {reg_term:.4f}")
+        return self
+
+
+print("\n=== Ridge Regression (L2 Regularization) ===")
+print("Same data as multiple regression, with alpha=0.1")
+ridge = RidgeRegression(n_features=3, learning_rate=0.01, alpha=0.1)
+ridge.fit(X_scaled, y_scaled, epochs=1000, print_every=200)
+print(f"\nRidge weights: {[round(w, 4) for w in ridge.weights]}")
+print(f"Plain weights: {[round(w, 4) for w in multi_model.weights]}")
+print("Ridge weights are smaller (shrunk toward zero) due to the L2 penalty.")'>Copy</button><code><span class="syn-keyword">class</span> RidgeRegression:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, n_features, learning_rate=<span class="syn-number">0.01</span>, alpha=<span class="syn-number">1.0</span>):
+        <span class="syn-keyword">self</span>.weights = [<span class="syn-number">0.0</span>] * n_features
+        <span class="syn-keyword">self</span>.bias = <span class="syn-number">0.0</span>
+        <span class="syn-keyword">self</span>.lr = learning_rate
+        <span class="syn-keyword">self</span>.alpha = alpha
+
+    <span class="syn-keyword">def</span> predict_single(<span class="syn-keyword">self</span>, x):
+        <span class="syn-keyword">return</span> sum(w * xi <span class="syn-keyword">for</span> w, xi <span class="syn-keyword">in</span> zip(<span class="syn-keyword">self</span>.weights, x)) + <span class="syn-keyword">self</span>.bias
+
+    <span class="syn-keyword">def</span> predict(<span class="syn-keyword">self</span>, X):
+        <span class="syn-keyword">return</span> [<span class="syn-keyword">self</span>.predict_single(x) <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> X]
+
+    <span class="syn-keyword">def</span> fit(<span class="syn-keyword">self</span>, X, y, epochs=<span class="syn-number">1000</span>, print_every=<span class="syn-number">200</span>):
+        n = len(y)
+        n_features = len(X[<span class="syn-number">0</span>])
+        <span class="syn-keyword">for</span> epoch <span class="syn-keyword">in</span> range(epochs):
+            predictions = <span class="syn-keyword">self</span>.predict(X)
+            errors = [pred - actual <span class="syn-keyword">for</span> pred, actual <span class="syn-keyword">in</span> zip(predictions, y)]
+            mse = sum(e ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> e <span class="syn-keyword">in</span> errors) / n
+            reg_term = <span class="syn-keyword">self</span>.alpha * sum(w ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> w <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.weights)
+            cost = mse + reg_term
+            <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(n_features):
+                grad = (<span class="syn-number">2</span> / n) * sum(errors[i] * X[i][j] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(n))
+                grad += <span class="syn-number">2</span> * <span class="syn-keyword">self</span>.alpha * <span class="syn-keyword">self</span>.weights[j]
+                <span class="syn-keyword">self</span>.weights[j] -= <span class="syn-keyword">self</span>.lr * grad
+            grad_b = (<span class="syn-number">2</span> / n) * sum(errors)
+            <span class="syn-keyword">self</span>.bias -= <span class="syn-keyword">self</span>.lr * grad_b
+            <span class="syn-keyword">if</span> epoch % print_every == <span class="syn-number">0</span>:
+                <span class="syn-keyword">print</span>(f<span class="syn-string">"  Epoch {epoch:4d} | Cost: {cost:.4f} | L2 penalty: {reg_term:.4f}"</span>)
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>
+
+
+<span class="syn-keyword">print</span>(<span class="syn-string">"\n=== Ridge Regression (L2 Regularization) ==="</span>)
+<span class="syn-keyword">print</span>(<span class="syn-string">"Same data as multiple regression, with alpha=0.1"</span>)
+ridge = RidgeRegression(n_features=<span class="syn-number">3</span>, learning_rate=<span class="syn-number">0.01</span>, alpha=<span class="syn-number">0.1</span>)
+ridge.fit(X_scaled, y_scaled, epochs=<span class="syn-number">1000</span>, print_every=<span class="syn-number">200</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"\nRidge weights: {[round(w, 4) for w in ridge.weights]}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Plain weights: {[round(w, 4) for w in multi_model.weights]}"</span>)
+<span class="syn-keyword">print</span>(<span class="syn-string">"Ridge weights are smaller (shrunk toward zero) due to the L2 penalty."</span>)</code></pre><h2 id="use-it" class=" section-use">It を使う</h2><p>次にscikit-learnを使った同じものです。生産環境で実際に使うのはこれです。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from sklearn.linear_model import LinearRegression as SklearnLR
+from sklearn.linear_model import Ridge
+from sklearn.preprocessing import PolynomialFeatures, StandardScaler
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error, r2_score
+import numpy as np
+
+np.random.seed(42)
+X_sk = np.random.uniform(0, 10, (100, 1))
+y_sk = 3.0 * X_sk.squeeze() + 7.0 + np.random.normal(0, 2.0, 100)
+
+X_train, X_test, y_train, y_test = train_test_split(X_sk, y_sk, test_size=0.2, random_state=42)
+
+lr = SklearnLR()
+lr.fit(X_train, y_train)
+y_pred = lr.predict(X_test)
+
+print("=== Scikit-learn Linear Regression ===")
+print(f"Coefficient (w): {lr.coef_[0]:.4f}")
+print(f"Intercept (b): {lr.intercept_:.4f}")
+print(f"R-squared (test): {r2_score(y_test, y_pred):.4f}")
+print(f"MSE (test): {mean_squared_error(y_test, y_pred):.4f}")
+
+poly = PolynomialFeatures(degree=2, include_bias=False)
+X_poly_sk = poly.fit_transform(X_train)
+X_poly_test = poly.transform(X_test)
+
+lr_poly = SklearnLR()
+lr_poly.fit(X_poly_sk, y_train)
+print(f"\nPolynomial degree 2 R-squared: {r2_score(y_test, lr_poly.predict(X_poly_test)):.4f}")
+
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+ridge = Ridge(alpha=1.0)
+ridge.fit(X_train_scaled, y_train)
+print(f"Ridge R-squared: {r2_score(y_test, ridge.predict(X_test_scaled)):.4f}")
+print(f"Ridge coefficient: {ridge.coef_[0]:.4f}")'>Copy</button><code><span class="syn-keyword">from</span> sklearn.linear_model <span class="syn-keyword">import</span> LinearRegression <span class="syn-keyword">as</span> SklearnLR
+<span class="syn-keyword">from</span> sklearn.linear_model <span class="syn-keyword">import</span> Ridge
+<span class="syn-keyword">from</span> sklearn.preprocessing <span class="syn-keyword">import</span> PolynomialFeatures, StandardScaler
+<span class="syn-keyword">from</span> sklearn.model_selection <span class="syn-keyword">import</span> train_test_split
+<span class="syn-keyword">from</span> sklearn.metrics <span class="syn-keyword">import</span> mean_squared_error, r2_score
+<span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+
+np.random.seed(<span class="syn-number">42</span>)
+X_sk = np.random.uniform(<span class="syn-number">0</span>, <span class="syn-number">10</span>, (<span class="syn-number">100</span>, <span class="syn-number">1</span>))
+y_sk = <span class="syn-number">3.0</span> * X_sk.squeeze() + <span class="syn-number">7.0</span> + np.random.normal(<span class="syn-number">0</span>, <span class="syn-number">2.0</span>, <span class="syn-number">100</span>)
+
+X_train, X_test, y_train, y_test = train_test_split(X_sk, y_sk, test_size=<span class="syn-number">0.2</span>, random_state=<span class="syn-number">42</span>)
+
+lr = SklearnLR()
+lr.fit(X_train, y_train)
+y_pred = lr.predict(X_test)
+
+<span class="syn-keyword">print</span>(<span class="syn-string">"=== Scikit-learn Linear Regression ==="</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Coefficient (w): {lr.coef_[0]:.4f}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Intercept (b): {lr.intercept_:.4f}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"R-squared (test): {r2_score(y_test, y_pred):.4f}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"MSE (test): {mean_squared_error(y_test, y_pred):.4f}"</span>)
+
+poly = PolynomialFeatures(degree=<span class="syn-number">2</span>, include_bias=<span class="syn-keyword">False</span>)
+X_poly_sk = poly.fit_transform(X_train)
+X_poly_test = poly.transform(X_test)
+
+lr_poly = SklearnLR()
+lr_poly.fit(X_poly_sk, y_train)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"\nPolynomial degree 2 R-squared: {r2_score(y_test, lr_poly.predict(X_poly_test)):.4f}"</span>)
+
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+ridge = Ridge(alpha=<span class="syn-number">1.0</span>)
+ridge.fit(X_train_scaled, y_train)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Ridge R-squared: {r2_score(y_test, ridge.predict(X_test_scaled)):.4f}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Ridge coefficient: {ridge.coef_[0]:.4f}"</span>)</code></pre><p>あなたのゼロから実装と scikit-learn は同じ結果を生成します。違いは、scikit-learn がエッジケース、数値的安定性、性能最適化を処理することです。本番ではライブラリを使ってください。何が起きているかを理解するためにゼロから実装を使ってください。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/skill-regression.md</code> - 問題に基づいて適切な回帰アプローチを選択するためのスキル</li></ul><h2 id="exercises" class="">演習</h2><ol><li>バッチ勾配降下法、確率的勾配降下法（SGD）、ミニバッチ勾配降下法を実装する。同じデータセット上で収束速度を比較する。どれが最も速く収束するか？どれが最も滑らかなコスト曲線を示すか？</li><li>3次関数（<span class="math-inline" data-math="inline">y = ax^3 + bx^2 + cx + d + \text{noise}</span>）からデータを生成する。1次、3次、10次の多項式をフィットする。訓練 <span class="math-inline" data-math="inline">R^2</span> とテスト <span class="math-inline" data-math="inline">R^2</span> を比較する。どの次数で過学習が明らかになるか。</li><li>Lasso 回帰（L1 正則化: <span class="math-inline" data-math="inline">\text{penalty} = \alpha \sum \lvert w_i \rvert</span>）を実装する。複数の特徴量を持つ住宅データで学習する。どの重みがゼロになり、Ridge とどう異なるかを比較する。なぜ L1 はスパース解を生むのに L2 は生まないのか。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>線形回帰</td><td class="col-says">「データに線を引く」</td><td><span class="math-inline" data-math="inline">wx+b</span> と実際の <span class="math-inline" data-math="inline">y</span> 値との二乗誤差の和を最小化する <span class="math-inline" data-math="inline">w</span>（重み）と <span class="math-inline" data-math="inline">b</span>（バイアス）を求めます</td></tr><tr><td>コスト関数</td><td class="col-says">「モデルの悪さ」</td><td>モデルパラメータを、予測誤差を測る単一の数値に写像する関数で、最適化はそれを最小化する。</td></tr><tr><td>平均二乗誤差</td><td class="col-says">「二乗誤差の平均」</td><td><span class="math-inline" data-math="inline">\frac{1}{n} \sum (\text{predicted} - \text{actual})^2</span>、大きな誤差を不釣り合いに強く罰する</td></tr><tr><td>勾配降下法</td><td class="col-says">「下り坂を歩く」</td><td>偏微分を使用して、コスト関数を減少させる方向にパラメータを反復的に調整する</td></tr><tr><td>学習率</td><td class="col-says">「ステップサイズ」</td><td>勾配降下ステップごとにパラメータがどれだけ変化するかを制御するスカラー</td></tr><tr><td>正規方程式</td><td class="col-says">「直接解く」</td><td>反復なしで最適な重みを与える閉形式の解 <span class="math-inline" data-math="inline">w = (X^T X)^{-1} X^T y</span></td></tr><tr><td>R-squared</td><td class="col-says">「フィットの良さ」</td><td><span class="math-inline" data-math="inline">y</span> の分散のうちモデルで説明される割合。負の無限大から 1.0 までの範囲</td></tr><tr><td>特徴量のスケーリング</td><td class="col-says">「特徴量を比較可能にする（Make features comparable）」</td><td>特徴を似た範囲（例: ゼロ平均、単位分散）に変換して、勾配降下法がより速く収束するようにする</td></tr><tr><td>正則化</td><td class="col-says">「複雑さを罰する」</td><td>過学習を防ぐため、重みを縮小するコスト関数に項を追加する</td></tr><tr><td>リッジ回帰</td><td class="col-says">「L2 正則化」</td><td>MSE に <span class="math-inline" data-math="inline">\lambda \sum w_i^2</span> のペナルティを加えた線形回帰</td></tr><tr><td>多項式回帰</td><td class="col-says">「線形数学で曲線をフィットする」</td><td>多項式特徴 (<span class="math-inline" data-math="inline">x, x^2, x^3, \ldots</span>) 上の線形回帰。依然として重みに対して線形である</td></tr><tr><td>過剰適合</td><td class="col-says">「訓練データの暗記」</td><td>トレーニングデータのノイズに適合し、新しいデータで失敗するほど複雑なモデルを使用する</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://www.statlearning.com/" target="_blank" rel="noopener">An Introduction to Statistical Learning (ISLR)</a> — 無料の PDF。3章と6章が線形回帰と正則化を実践的な R の例で解説。</li><li><a href="https://hastie.su.domains/ElemStatLearn/" target="_blank" rel="noopener">The Elements of Statistical Learning (ESL)</a> -- 無料 PDF。ISLR より数学的な姉妹編で、ridge と lasso により深い扱いがある</li><li><a href="https://cs229.stanford.edu/main_notes.pdf" target="_blank" rel="noopener">Stanford CS229 線形回帰の講義ノート</a> -- Andrew Ng によるノートで、正常方程式と勾配降下法を初原理から導出</li><li><a href="https://scikit-learn.org/stable/modules/linear_model.html" target="_blank" rel="noopener">scikit-learn LinearRegression ドキュメント</a> -- コード例を伴う LinearRegression、Ridge、Lasso、ElasticNet の実践的なリファレンス</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">学習率は勾配降下法で何を制御するか？</div><button type="button" class="quiz-opt">モデルが使用する特徴数</button><button type="button" class="quiz-opt">パラメータ更新ステップのサイズ</button><button type="button" class="quiz-opt">訓練データとテストデータの比率</button><button type="button" class="quiz-opt">モデルは何エポック訓練しますか</button><div class="quiz-exp">学習率は、勾配降下法の1ステップあたりに重みがどれだけ変化するかを制御するスカラーです。大きすぎると発散し、小さすぎると収束が遅くなります。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">R-squared = 0は回帰モデルにとって何を意味しますか？</div><button type="button" class="quiz-opt">モデルには負の誤差があります</button><button type="button" class="quiz-opt">モデルはまだ訓練されていません</button><button type="button" class="quiz-opt">モデルは常にターゲットの平均を予測する場合より良くありません</button><button type="button" class="quiz-opt">モデルは完璧な予測をします</button><div class="quiz-exp">R-squared = 0は、モデルがターゲットの分散をまったく説明していないことを意味します。単に毎回平均を予測するのとまったく同じ性能です。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜ重回帰の勾配降下法には特徴量のスケーリングが重要なのか？</div><button type="button" class="quiz-opt">モデルが大域的最小値に到達することを保証します</button><button type="button" class="quiz-opt">必要な特徴の数を削減します</button><button type="button" class="quiz-opt">コスト曲面が細長くなるのを防ぎ、より速い収束を可能にします</button><button type="button" class="quiz-opt">それがモデルをより解釈しやすくします</button><div class="quiz-exp">特徴のスケールが非常に大きく異なると、損失面が細長くなる。勾配降下法は収束までに多くのステップを要する。特徴を標準化すると、面はより球形になる。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">ノルム方程式は最適な重みを直接与えます。なぜ代わりに勾配降下法を好むのでしょうか？</div><button type="button" class="quiz-opt">勾配降下法はデータを保存するよりも少ないメモリを必要とする</button><button type="button" class="quiz-opt">勾配降下法は常により正確な結果を与える</button><button type="button" class="quiz-opt">ノルム方程式は線形回帰には使えません</button><button type="button" class="quiz-opt">通常の方程式における行列の逆行列は特徴量に対して O(n^3) であり、数千の特徴量には遅すぎる</button><div class="quiz-exp">ノルム方程式は X^T * X の逆行列計算を必要とし、特徴数の O(n^3) です。特徴数が多い場合、勾配降下法の方が効率的です。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">10次多項式回帰モデルが訓練データに完全に適合します（R^2 = 1.0）が、テストデータではR^2 = 0.3です。どうすべきですか。</div><button type="button" class="quiz-opt">より良い学習フィットのために多項式次数を20に増やす</button><button type="button" class="quiz-opt">学習データを少なく集めて、モデルが記憶できないようにする</button><button type="button" class="quiz-opt">モデル複雑度を下げる（次数下げる）か、正則化（Ridge）を追加して過学習を防ぐ</button><button type="button" class="quiz-opt">テストセットを削除し、訓練のR^2のみを報告する</button><div class="quiz-exp">訓練への完全な適合でテストへの適合が悪い場合は過学習。対処は複雑さを下げる（多項式の次数を下げる）か、大きな重みに罰則を与える正則化を加えること。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/02-ml-fundamentals/01-what-is-machine-learning/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">What Is Machine Learning</div></a><a class="pg-next" href="../../../phases/02-ml-fundamentals/03-logistic-regression/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">ロジスティック回帰（Logistic Regression）</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

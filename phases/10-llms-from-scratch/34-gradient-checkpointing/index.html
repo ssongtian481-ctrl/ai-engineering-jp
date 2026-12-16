@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>勾配チェックポイントとアクティベーション再計算｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/34-gradient-checkpointing/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="勾配チェックポイントとアクティベーション再計算｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/34-gradient-checkpointing/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="勾配チェックポイントとアクティベーション再計算｜フェーズ10 ゼロから作るLLM｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ10 ゼロから作るLLM", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/"}, {"@type": "ListItem", "position": 3, "name": "勾配チェックポイントとアクティベーション再計算", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/34-gradient-checkpointing/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "勾配チェックポイントとアクティベーション再計算", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/10-llms-from-scratch/34-gradient-checkpointing/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item active" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><div class="nav-lessons"><a href="../../../phases/10-llms-from-scratch/01-tokenizers/index.html">01 トークナイザー: BPE、WordPiece、SentencePiece</a><a href="../../../phases/10-llms-from-scratch/02-building-a-tokenizer/index.html">02 トークナイザーをゼロから構築する</a><a href="../../../phases/10-llms-from-scratch/03-data-pipelines/index.html">03 事前学習のためのデータパイプライン</a><a href="../../../phases/10-llms-from-scratch/04-pre-training-mini-gpt/index.html">04 Mini GPTのPre-Training（124Mパラメータ）</a><a href="../../../phases/10-llms-from-scratch/05-scaling-distributed/index.html">05 スケール：分散学習、FSDP、DeepSpeed</a><a href="../../../phases/10-llms-from-scratch/06-instruction-tuning-sft/index.html">06 指示チューニング（SFT）</a><a href="../../../phases/10-llms-from-scratch/07-rlhf/index.html">07 RLHF: 報酬モデル + PPO</a><a href="../../../phases/10-llms-from-scratch/08-dpo/index.html">08 DPO：直接選好最適化（Direct Preference Optimization）</a><a href="../../../phases/10-llms-from-scratch/09-constitutional-ai-self-improvement/index.html">09 憲法的AIと自己改善</a><a href="../../../phases/10-llms-from-scratch/10-evaluation/index.html">10 評価：ベンチマーク、Eval、LM ハーネス</a><a href="../../../phases/10-llms-from-scratch/11-quantization/index.html">11 量子化: モデルを収める</a><a href="../../../phases/10-llms-from-scratch/12-inference-optimization/index.html">12 推論の最適化</a><a href="../../../phases/10-llms-from-scratch/13-building-complete-llm-pipeline/index.html">13 完全なLLMパイプラインの構築</a><a href="../../../phases/10-llms-from-scratch/14-open-models-architecture-walkthroughs/index.html">14 Open Models: Architecture Walkthroughs</a><a href="../../../phases/10-llms-from-scratch/15-speculative-decoding-eagle3/index.html">15 投機的デコーディングとEAGLE-3</a><a href="../../../phases/10-llms-from-scratch/16-differential-attention-v2/index.html">16 Differential Attention（V2）</a><a href="../../../phases/10-llms-from-scratch/17-native-sparse-attention/index.html">17 ネイティブSparse Attention（DeepSeek NSA）</a><a href="../../../phases/10-llms-from-scratch/18-multi-token-prediction/index.html">18 マルチトークン予測（MTP）</a><a href="../../../phases/10-llms-from-scratch/19-dualpipe-parallelism/index.html">19 DualPipe 並列化</a><a href="../../../phases/10-llms-from-scratch/20-deepseek-v3-walkthrough/index.html">20 DeepSeek-V3アーキテクチャのウォークスルー</a><a href="../../../phases/10-llms-from-scratch/21-jamba-hybrid-ssm-transformer/index.html">21 Jamba — ハイブリッドSSM-Transformer</a><a href="../../../phases/10-llms-from-scratch/22-async-hogwild-inference/index.html">22 非同期と Hogwild! 推論</a><a href="../../../phases/10-llms-from-scratch/25-speculative-decoding/index.html">25 投機的デコーディングとEAGLE</a><a class="active" href="../../../phases/10-llms-from-scratch/34-gradient-checkpointing/index.html">34 勾配チェックポイントとアクティベーション再計算</a><a href="../../../phases/10-llms-from-scratch/35-training-resource-budgeting/index.html">35 学習リソースの予算化：FLOPs、メモリ、ウォールクロック</a><a href="../../../phases/10-llms-from-scratch/36-web-corpus-cleaning-pipeline/index.html">36 Web Corpus Cleaning: Filtering, Deduplication, and Mixing</a></div><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/10-llms-from-scratch/index.html">10 ゼロから作るLLM</a><span>/</span><span>勾配チェックポイントとアクティベーション再計算</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">勾配チェックポイントとアクティベーション再計算</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約70分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python (numpy 使用、torch 任意)</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 10 レッスン 04（Pre-Training Mini-GPT）、Phase 10 レッスン 05（スケーリングと分散）</span></div>
+</header>
+<article class="content">
+<div class="motto">バックプロパゲーションはすべての中間活性値を保持します。70B パラメータで 128K コンテキストでは、ランクあたり 3 TB の活性値になります。チェックポイントは FLOPs をメモリと交換します。保存する代わりに再計算します。どのセグメントを落とすかが問題で、答えは「すべて」ではありません。</div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">トランスフォーマーの学習では、各層について、backwardで微分されるすべてのopの入力を保存する：attentionの入力、Q/K/V射影、softmax出力、FFN入力、norm出力、残差ストリーム。隠れサイズ <code>d</code>、系列長 <code>L</code>、バッチ <code>B</code> の層では、これは層あたりおよそ <code>12 * B * L * d</code> 個のfloatになる。</p><p><code>d=8192, L=8192, B=1</code>では、BF16で1層あたり800 MBである。64層モデルでは活性化が51 GBになる — マイクロバッチサイズを掛ける前、アテンションsoftmaxの中間値（<code>L^2</code>／ヘッド）を加える前、テンソル並列の部分コピーを考慮する前である。</p><p>両面の請求書: BF16の重みとオプティマイザ状態は80GBに収まるかもしれないが、活性化がそれを押し超える。勾配チェックポイント化（別名、活性化の再計算）が標準的な対策である。ほとんどの活性化を捨て、逆伝播中に順伝播をやり直してそれらを取り戻す。コスト: 追加のFLOPs。利点: メモリはチェックポイントセグメントと全層の比率で低下する。</p><p>素朴に行うと、チェックポイント化はステップあたり約33%多くのフォワードパスFLOPsのコストがかかります。うまく行うと、Korthikanti et al.の「スマート選択」に基づく選択的チェックポイント化により、5%未満のFLOPsオーバーヘッドで5倍のメモリを節約できます。そしてFP8のmatmul、FSDPオフロード、エキスパート並列MoEがあれば、これは本当に重要です。メモリも無駄な計算も払えないからです。</p><h2 id="the-concept" class="">概念</h2><h3 id="what-backward-actually-needs">What Backward Actually Needs</h3><p><code>output = layer(input)</code>。逆伝播は <code>grad_input</code> と <code>grad_params</code> を必要とします。それらを計算するには次が必要です:</p><ul><li><code>input</code>（線形層で <code>grad_params = input.T @ grad_output</code> を計算するのに使う）</li><li>活性化関数の微分の中間値の一部（ReLU/GELU/softmax の微分は活性化の値に依存する）</li></ul><p>フォワードパスはこれらをオートグラッドグラフに自動保存する。すべての <code>tensor.retain_grad()</code> と、入力が必要なすべての演算は、参照を保持する。</p><h3 id="naive-full-checkpointing">Naive Full Checkpointing</h3><p>ネットワークを <code>N</code> 個のセグメントに分割する。順伝播時は、各セグメントの <em>入力</em> のみ保存する。逆伝播で中間値が必要なときは、そのセグメントの順伝播を再実行して中間値を生成し、その後で微分する。</p><p>例：32層のトランスフォーマーを、1層ずつの32セグメントに分割する。</p><ul><li>メモリ：32層の入力（小さい）対 32 *（層あたりの活性化体積）（巨大）。</li><li>追加の計算：セグメントあたり順伝播1回分、つまり順伝播FLOPsの総量が約33%増える（逆伝播は順伝播の2倍なので、フルステップは1＋1＋2＝4ユニットになり、1＋2＝3ではなくなる）。</li></ul><p>これは元の Chen et al. 2016 のレシピです。メモリと計算のバランスを取るために <code>sqrt(L)</code> 層ごとに1つのチェックポイントを置きます。<span class="math-inline" data-math="inline">L=64</span> の場合、チェックポイントは8つです。</p><h3 id="selective-checkpointing-korthikanti-2022">選択的チェックポイントング (Korthikanti 2022)</h3><p>すべてのアクティベーションのコストが同じではない。attentionのsoftmax出力は<code>B*L*L*heads</code>で、シーケンス長に対して<em>二次</em>的に増加します。FFNの隠れアクティベーションは<code>B*L*4d</code>で、線形に増加します。長いシーケンスではsoftmaxが支配します。</p><p>選択的チェックポイントングは、保存コストの低い活性化 (線形射影、残差) を保持し、高価なもの (attention) のみを再計算します。再計算には最小の FLOPs で済み、<span class="math-inline" data-math="inline">O(L^2)</span> のメモリを節約できます。</p><p>Megatron-Coreはこれを「選択的」な活性化再計算として実装する。2024年以降のフロンティア訓練のほとんどで使用される。</p><h3 id="offload">オフロード</h3><p>再計算の代替として、順伝播と逆伝播の間で活性化をCPU RAMに送る。PCIe帯域幅が必要であり、アイドル帯域幅が再材料化のコストを上回る場合に有益である。混合戦略は一般的で、一部の層はチェックポイントし、他の層はオフロードする。</p><p>FSDP2はオフロードを第一級のオプションとして提供する。オフロードは、GPUがメモリでボトルネックになり、CPU-GPU転送に余裕がある場合に有効である。</p><h3 id="recompute-cost-model">コストモデルの再計算</h3><p><code>k</code> 層ごとにL層の間にナイーブなチェックポインティングを行う場合のステップごとのFLOPs：</p><pre><button class="code-copy" data-code="flops_fwd_normal = L * f_layer
+flops_bwd_normal = 2 * L * f_layer
+flops_total_normal = 3 * L * f_layer
+
+flops_fwd_ckpt = L * f_layer
+flops_recompute = L * f_layer  # one extra forward per layer in the segment
+flops_bwd_ckpt = 2 * L * f_layer
+flops_total_ckpt = 4 * L * f_layer
+overhead = 4 / 3 - 1 = 0.33 = 33%">Copy</button><code>flops_fwd_normal = L * f_layer
+flops_bwd_normal = <span class="syn-number">2</span> * L * f_layer
+flops_total_normal = <span class="syn-number">3</span> * L * f_layer
+
+flops_fwd_ckpt = L * f_layer
+flops_recompute = L * f_layer  <span class="syn-comment"># one extra forward per layer in the segment</span>
+flops_bwd_ckpt = <span class="syn-number">2</span> * L * f_layer
+flops_total_ckpt = <span class="syn-number">4</span> * L * f_layer
+overhead = <span class="syn-number">4</span> / <span class="syn-number">3</span> - <span class="syn-number">1</span> = <span class="syn-number">0.33</span> = <span class="syn-number">33</span>%</code></pre><p>選択的チェックポイントを使うと、注意カーネルだけを再計算し、レイヤー全体は再計算しません:</p><pre><button class="code-copy" data-code="flops_recompute_selective = L * f_attention ~= L * f_layer * 0.15
+overhead_selective = (3 + 0.15) / 3 - 1 = 0.05 = 5%">Copy</button><code>flops_recompute_selective = L * f_attention ~= L * f_layer * <span class="syn-number">0.15</span>
+overhead_selective = (<span class="syn-number">3</span> + <span class="syn-number">0.15</span>) / <span class="syn-number">3</span> - <span class="syn-number">1</span> = <span class="syn-number">0.05</span> = <span class="syn-number">5</span>%</code></pre><h3 id="memory-savings-model">メモリ削減モデル</h3><p>層あたりの活性化量：<code>A</code>。<code>L</code> 層の場合、活性化メモリの総量：<code>L * A</code>。</p><p>フルチェックポイント（セグメントサイズ1）: <code>L * input_volume</code>のみを保存する（標準的なTransformerでは約<code>L * 1/10 A</code>）。約<code>9 * L * A * 1/10</code>を節約する。</p><p><code>k</code>層ごとにチェックポイントする：<code>L/k * A</code>を保存し、アクティブなセグメント内には<code>k-1</code>層分を保存する。</p><p><code>k = sqrt(L)</code> では、メモリと再計算のコストはどちらも <code>sqrt(L)</code> に比例してスケールします。これは均一コストの層における最適なトレードオフです。</p><h3 id="when-not-to-checkpoint">チェックポイントしないとき</h3><ul><li>すでに実行中のパイプライン段階の最内層です。いずれにせよ完了させる必要があります。</li><li>ステージの計算資源を支配する場合（Transformerでは稀）の最初の層と最後の層。</li><li>Attention カーネルはすでに FlashAttention を使用している。Flash はすでに softmax の高速再計算を行うため、追加のレイヤレベル・チェックポインティングは上乗せしてもほとんど効果がない。</li></ul><h3 id="implementation-patterns">実装パターン</h3><ol><li><strong>関数ラッパー:</strong> <code>torch.utils.checkpoint.checkpoint(fn, input)</code> でセグメントをラップします。PyTorch は <code>input</code> だけを保存し、逆伝播で他をすべて再計算します。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>デコレータベース：</strong> レイヤーをチェックポイント可能としてラベル付けし、トレーナーが構成時にどのセグメントをラップするかを決めます。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>手動の明示的な再計算:</strong> 逆伝播を自分で書き、保存された入力でフォワードを複製する独自の<code>recompute_forward</code>を呼び出す。</li></ol><p>3つとも同じ機能結果を与える。ラッパーが標準的なイディオムだ。</p><h3 id="interaction-with-tp-pp-fp8">TP / PP / FP8との相互作用</h3><ul><li><strong>テンソル並列:</strong> 再計算時にはチェックポイントの入力を収集または再分散する必要があり、通信コストを扱う。</li><li><strong>パイプライン並列：</strong> 典型的なパターンは、各パイプラインステージのforwardをチェックポイントすることで、逆順のマイクロバッチがアクティベーションメモリを再利用できるようにすること。</li><li><strong>FP8の再計算:</strong> 再計算中に更新されるamax履歴は元のforwardのものと一致しないと、FP8のスケールがドリフトする。ほとんどのフレームワークはスケールをスナップショットする。</li></ul><div class="lesson-figure" data-figure="activation-recompute"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">activation-recompute</span><span class="figure-note">Interactive figure omitted in the static build</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-a-toy-model-with-segments">ステップ 1: セグメントを持つおもちゃのモデル（A Toy Model With Segments）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import numpy as np
+
+
+def linear_forward(x, w, b):
+    return x @ w + b
+
+
+def relu(x):
+    return np.maximum(x, 0)
+
+
+def layer_forward(x, w1, b1, w2, b2):
+    h = relu(linear_forward(x, w1, b1))
+    return linear_forward(h, w2, b2)
+
+
+def model_forward(x, params):
+    activations = [x]
+    h = x
+    for w1, b1, w2, b2 in params:
+        h = layer_forward(h, w1, b1, w2, b2)
+        activations.append(h)
+    return h, activations">Copy</button><code><span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+
+
+<span class="syn-keyword">def</span> linear_forward(x, w, b):
+    <span class="syn-keyword">return</span> x @ w + b
+
+
+<span class="syn-keyword">def</span> relu(x):
+    <span class="syn-keyword">return</span> np.maximum(x, <span class="syn-number">0</span>)
+
+
+<span class="syn-keyword">def</span> layer_forward(x, w1, b1, w2, b2):
+    h = relu(linear_forward(x, w1, b1))
+    <span class="syn-keyword">return</span> linear_forward(h, w2, b2)
+
+
+<span class="syn-keyword">def</span> model_forward(x, params):
+    activations = [x]
+    h = x
+    <span class="syn-keyword">for</span> w1, b1, w2, b2 <span class="syn-keyword">in</span> params:
+        h = layer_forward(h, w1, b1, w2, b2)
+        activations.append(h)
+    <span class="syn-keyword">return</span> h, activations</code></pre><h3 id="step-2-naive-backward-needing-all-activations">ステップ2: すべての活性化を必要とする素朴な逆伝播</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def model_backward(grad_output, activations, params):
+    grads = [None] * len(params)
+    g = grad_output
+    for i in range(len(params) - 1, -1, -1):
+        w1, b1, w2, b2 = params[i]
+        x_in = activations[i]
+        h_pre = linear_forward(x_in, w1, b1)
+        h = relu(h_pre)
+        gh = g @ w2.T
+        gw2 = h.T @ g
+        gb2 = g.sum(axis=0)
+        g_pre = gh * (h_pre &gt; 0)
+        gx = g_pre @ w1.T
+        gw1 = x_in.T @ g_pre
+        gb1 = g_pre.sum(axis=0)
+        grads[i] = (gw1, gb1, gw2, gb2)
+        g = gx
+    return g, grads">Copy</button><code><span class="syn-keyword">def</span> model_backward(grad_output, activations, params):
+    grads = [<span class="syn-keyword">None</span>] * len(params)
+    g = grad_output
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(params) - <span class="syn-number">1</span>, -<span class="syn-number">1</span>, -<span class="syn-number">1</span>):
+        w1, b1, w2, b2 = params[i]
+        x_in = activations[i]
+        h_pre = linear_forward(x_in, w1, b1)
+        h = relu(h_pre)
+        gh = g @ w2.T
+        gw2 = h.T @ g
+        gb2 = g.sum(axis=<span class="syn-number">0</span>)
+        g_pre = gh * (h_pre &gt; <span class="syn-number">0</span>)
+        gx = g_pre @ w1.T
+        gw1 = x_in.T @ g_pre
+        gb1 = g_pre.sum(axis=<span class="syn-number">0</span>)
+        grads[i] = (gw1, gb1, gw2, gb2)
+        g = gx
+    <span class="syn-keyword">return</span> g, grads</code></pre><h3 id="step-3-checkpoint-every-k-memory">ステップ3：kごとチェックポイントメモリ</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def model_forward_checkpointed(x, params, k=4):
+    saved_inputs = [x]
+    h = x
+    for i, (w1, b1, w2, b2) in enumerate(params):
+        h = layer_forward(h, w1, b1, w2, b2)
+        if (i + 1) % k == 0:
+            saved_inputs.append(h)
+    return h, saved_inputs
+
+
+def model_backward_checkpointed(grad_output, saved_inputs, params, k=4):
+    grads = [None] * len(params)
+    g = grad_output
+    segments = [(j * k, min((j + 1) * k, len(params))) for j in range(len(saved_inputs))]
+    for seg_idx in range(len(saved_inputs) - 1, -1, -1):
+        start, end = segments[seg_idx]
+        if start &gt;= end:
+            continue
+        x_in = saved_inputs[seg_idx]
+        _, seg_acts = model_forward(x_in, params[start:end])
+        g, seg_grads = model_backward(g, seg_acts, params[start:end])
+        for j, gr in enumerate(seg_grads):
+            grads[start + j] = gr
+    return g, grads">Copy</button><code><span class="syn-keyword">def</span> model_forward_checkpointed(x, params, k=<span class="syn-number">4</span>):
+    saved_inputs = [x]
+    h = x
+    <span class="syn-keyword">for</span> i, (w1, b1, w2, b2) <span class="syn-keyword">in</span> enumerate(params):
+        h = layer_forward(h, w1, b1, w2, b2)
+        <span class="syn-keyword">if</span> (i + <span class="syn-number">1</span>) % k == <span class="syn-number">0</span>:
+            saved_inputs.append(h)
+    <span class="syn-keyword">return</span> h, saved_inputs
+
+
+<span class="syn-keyword">def</span> model_backward_checkpointed(grad_output, saved_inputs, params, k=<span class="syn-number">4</span>):
+    grads = [<span class="syn-keyword">None</span>] * len(params)
+    g = grad_output
+    segments = [(j * k, min((j + <span class="syn-number">1</span>) * k, len(params))) <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(len(saved_inputs))]
+    <span class="syn-keyword">for</span> seg_idx <span class="syn-keyword">in</span> range(len(saved_inputs) - <span class="syn-number">1</span>, -<span class="syn-number">1</span>, -<span class="syn-number">1</span>):
+        start, end = segments[seg_idx]
+        <span class="syn-keyword">if</span> start &gt;= end:
+            <span class="syn-keyword">continue</span>
+        x_in = saved_inputs[seg_idx]
+        _, seg_acts = model_forward(x_in, params[start:end])
+        g, seg_grads = model_backward(g, seg_acts, params[start:end])
+        <span class="syn-keyword">for</span> j, gr <span class="syn-keyword">in</span> enumerate(seg_grads):
+            grads[start + j] = gr
+    <span class="syn-keyword">return</span> g, grads</code></pre><h3 id="step-4-cost-model">ステップ 4: コストモデル</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def checkpoint_cost(n_layers, segment_size, flops_per_layer=1.0):
+    fwd = n_layers * flops_per_layer
+    recompute = n_layers * flops_per_layer
+    bwd = 2 * n_layers * flops_per_layer
+    return {
+        "fwd": fwd,
+        "recompute": recompute,
+        "bwd": bwd,
+        "total": fwd + recompute + bwd,
+        "overhead_vs_no_ckpt": (fwd + recompute + bwd) / (fwd + bwd) - 1.0,
+    }
+
+
+def selective_checkpoint_cost(n_layers, attention_fraction=0.15,
+                              flops_per_layer=1.0):
+    fwd = n_layers * flops_per_layer
+    recompute = n_layers * attention_fraction * flops_per_layer
+    bwd = 2 * n_layers * flops_per_layer
+    return {
+        "fwd": fwd,
+        "recompute": recompute,
+        "bwd": bwd,
+        "total": fwd + recompute + bwd,
+        "overhead_vs_no_ckpt": (fwd + recompute + bwd) / (fwd + bwd) - 1.0,
+    }'>Copy</button><code><span class="syn-keyword">def</span> checkpoint_cost(n_layers, segment_size, flops_per_layer=<span class="syn-number">1.0</span>):
+    fwd = n_layers * flops_per_layer
+    recompute = n_layers * flops_per_layer
+    bwd = <span class="syn-number">2</span> * n_layers * flops_per_layer
+    <span class="syn-keyword">return</span> {
+        <span class="syn-string">"fwd"</span>: fwd,
+        <span class="syn-string">"recompute"</span>: recompute,
+        <span class="syn-string">"bwd"</span>: bwd,
+        <span class="syn-string">"total"</span>: fwd + recompute + bwd,
+        <span class="syn-string">"overhead_vs_no_ckpt"</span>: (fwd + recompute + bwd) / (fwd + bwd) - <span class="syn-number">1.0</span>,
+    }
+
+
+<span class="syn-keyword">def</span> selective_checkpoint_cost(n_layers, attention_fraction=<span class="syn-number">0.15</span>,
+                              flops_per_layer=<span class="syn-number">1.0</span>):
+    fwd = n_layers * flops_per_layer
+    recompute = n_layers * attention_fraction * flops_per_layer
+    bwd = <span class="syn-number">2</span> * n_layers * flops_per_layer
+    <span class="syn-keyword">return</span> {
+        <span class="syn-string">"fwd"</span>: fwd,
+        <span class="syn-string">"recompute"</span>: recompute,
+        <span class="syn-string">"bwd"</span>: bwd,
+        <span class="syn-string">"total"</span>: fwd + recompute + bwd,
+        <span class="syn-string">"overhead_vs_no_ckpt"</span>: (fwd + recompute + bwd) / (fwd + bwd) - <span class="syn-number">1.0</span>,
+    }</code></pre><h3 id="step-5-memory-estimator">ステップ5：メモリー推定器</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def activation_memory_mb(n_layers, hidden=8192, seq=8192,
+                        batch=1, bytes_per_value=2):
+    per_layer = 12 * batch * seq * hidden * bytes_per_value
+    return n_layers * per_layer / 1e6
+
+
+def memory_after_checkpoint(n_layers, segment_size, hidden=8192,
+                           seq=8192, batch=1, bytes_per_value=2):
+    n_seg = max(1, n_layers // segment_size)
+    saved = (n_seg + segment_size) * 1 * batch * seq * hidden * bytes_per_value
+    return saved / 1e6">Copy</button><code><span class="syn-keyword">def</span> activation_memory_mb(n_layers, hidden=<span class="syn-number">8192</span>, seq=<span class="syn-number">8192</span>,
+                        batch=<span class="syn-number">1</span>, bytes_per_value=<span class="syn-number">2</span>):
+    per_layer = <span class="syn-number">12</span> * batch * seq * hidden * bytes_per_value
+    <span class="syn-keyword">return</span> n_layers * per_layer / 1e6
+
+
+<span class="syn-keyword">def</span> memory_after_checkpoint(n_layers, segment_size, hidden=<span class="syn-number">8192</span>,
+                           seq=<span class="syn-number">8192</span>, batch=<span class="syn-number">1</span>, bytes_per_value=<span class="syn-number">2</span>):
+    n_seg = max(<span class="syn-number">1</span>, n_layers // segment_size)
+    saved = (n_seg + segment_size) * <span class="syn-number">1</span> * batch * seq * hidden * bytes_per_value
+    <span class="syn-keyword">return</span> saved / 1e6</code></pre><h3 id="step-6-optimal-segment-size">ステップ6：最適なセグメントサイズ</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def optimal_segment(n_layers):
+    return int(round(np.sqrt(n_layers)))">Copy</button><code><span class="syn-keyword">def</span> optimal_segment(n_layers):
+    <span class="syn-keyword">return</span> int(round(np.sqrt(n_layers)))</code></pre><h3 id="step-7-selective-checkpoint-decision">ステップ7：選択的なチェックポイントの判断</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def should_recompute(layer_type, activation_bytes, recompute_flops_ratio):
+    if layer_type == "attention" and activation_bytes &gt; 100 * 1e6:
+        return True
+    if layer_type == "ffn" and activation_bytes &gt; 500 * 1e6:
+        return recompute_flops_ratio &lt; 0.1
+    return False'>Copy</button><code><span class="syn-keyword">def</span> should_recompute(layer_type, activation_bytes, recompute_flops_ratio):
+    <span class="syn-keyword">if</span> layer_type == <span class="syn-string">"attention"</span> <span class="syn-keyword">and</span> activation_bytes &gt; <span class="syn-number">100</span> * 1e6:
+        <span class="syn-keyword">return</span> <span class="syn-keyword">True</span>
+    <span class="syn-keyword">if</span> layer_type == <span class="syn-string">"ffn"</span> <span class="syn-keyword">and</span> activation_bytes &gt; <span class="syn-number">500</span> * 1e6:
+        <span class="syn-keyword">return</span> recompute_flops_ratio &lt; <span class="syn-number">0.1</span>
+    <span class="syn-keyword">return</span> <span class="syn-keyword">False</span></code></pre><h2 id="use-it" class=" section-use">It を使う</h2><ul><li><strong>torch.utils.checkpoint</strong>: <code>from torch.utils.checkpoint import checkpoint</code> — PyTorch の標準的なラッパー。関数をラップし、入力のみを保存し、逆伝播時に再計算します。</li><li><strong>Megatron-Core の活性化再計算</strong>：<code>selective</code>、<code>full</code>、<code>block</code> のモードに対応。2024 年以降の前沿トレーニングでは標準。</li><li><strong>FSDP2のオフロード</strong>: <code>offload_policy</code> を指定した <code>module.to_empty(device="cpu")</code> により、再計算ではなくアクティベーションをCPUにシャードする。</li><li><strong>DeepSpeed ZeRO-Offload</strong>：最適化状態とアクティベーションの CPU オフロードで、チェックポイント補完と相補的です。</li></ul><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンは <code>outputs/prompt-activation-recompute-policy.md</code> を生成します。モデル構成（layers、hidden、seq、batch）と利用可能な GPU メモリを受け取り、層ごとの recompute ポリシー（none / selective / full / offload）を出力するプロンプトです。</p><h2 id="exercises" class="">演習</h2><ol><li>正しさを検証する。<code>model_forward</code> + <code>model_backward</code>（完全な活性化）と <code>model_forward_checkpointed</code> + <code>model_backward_checkpointed</code>（セグメント）を比較する。パラメータ勾配は機械精度で一致しなければなりません。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li>区間サイズ <code>k</code> を 1 から <code>L</code> まで掃引します。FLOP オーバーヘッドとメモリをプロットします。曲線のニー（膝）を求めてください。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li>選択的チェックポイントリングを実装する：アテンションモジュールの入力は保存するが、中間値は保存しない。32層モデルでseq=8192のとき、FLOPオーバーヘッドをフルレイヤーチェックポイントリングと比較して測定する。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li>オフロードを追加する。セグメント入力をシミュレートされた「CPUバッファ」（別のリスト）に保存する。「PCIe帯域幅」をバイト/時間として測り、オフロードと再計算の損益分岐点を見つける。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li><code>torch.utils.checkpoint</code> の有無で実際のPyTorchトランスフォーマーをベンチマークします。メモリ（ <code>torch.cuda.max_memory_allocated</code> を介して）とステップ時間を測ります。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>勾配チェックポイント</td><td class="col-says">「順伝播のやり直しによるメモリ削減」</td><td>セグメント入力のみを保存し、逆伝播中に中間結果を再計算して勾配サポート用のテンソルを得る</td></tr><tr><td>活性化再計算</td><td class="col-says">「チェックポイント化と同じ」</td><td>同じ技術のHPC向けの名前</td></tr><tr><td>セグメントサイズ (k)</td><td class="col-says">「チェックポイントごとのレイヤー数」</td><td>Number of layers whose intermediates are dropped and rematerialized together</td></tr><tr><td>選択的チェックポイントング</td><td class="col-says">「Korthikanti のトリック」</td><td>保存に高コストな活性化(attention softmax)のみを再計算し、安価なものは保持する</td></tr><tr><td>フルチェックポイント</td><td class="col-says">「素朴なバージョン」</td><td>各セグメントですべてのレイヤーの中間結果を再計算する</td></tr><tr><td>ブロックチェックポイント</td><td class="col-says">「粗い粒度」</td><td>トランスフォーマーブロック全体をチェックポイントする：最大の粒度</td></tr><tr><td>FLOPオーバーヘッド</td><td class="col-says">「計算コスト」</td><td>ステップあたりの追加FLOPs ＝（再計算FLOPs）／（順伝播＋逆伝播FLOPs）。33%が素直な場合、5%が選択的な場合</td></tr><tr><td>活性化オフロード</td><td class="col-says">「CPU へ配備」</td><td>フォワード→バックワード全体でアクティベーションをCPU RAMに移動する。再計算の代替手段</td></tr><tr><td>sqrt-L rule</td><td class="col-says">「古典的な最適解」</td><td>一様コスト層（uniform-cost layers）の場合、最適なチェックポイント間隔は<span class="math-inline" data-math="inline">\sqrt{L}</span>層です</td></tr><tr><td>Attention ソフトマックスの体積</td><td class="col-says">「The O(L^2) problem」</td><td><span class="math-inline" data-math="inline">L^2 \cdot \text{heads} \cdot \text{batch}</span> 個の float; 長いコンテキストでは活性化メモリを支配します</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://arxiv.org/abs/1604.06174" target="_blank" rel="noopener">Chen et al., 2016 -- "Training Deep Nets with Sublinear Memory Cost"</a> -- 勾配チェックポイントを正式に定式化した元の論文</li><li><a href="https://arxiv.org/abs/2205.05198" target="_blank" rel="noopener">Korthikanti et al., 2022 -- "Reducing Activation Recomputation in Large Transformer Models"</a> — 選択的活性化再計算と形式的なコスト解析</li><li><a href="https://arxiv.org/abs/2002.05645" target="_blank" rel="noopener">Pudipeddi et al., 2020 -- "Training Large Neural Networks with Constant Memory using a New Execution Algorithm"</a> — 逆モードの再計算（rematerialization）を用いる代替の定数メモリアプローチ</li><li><a href="https://arxiv.org/abs/2101.06840" target="_blank" rel="noopener">Ren et al., 2021 -- "ZeRO-Offload: Democratizing Billion-Scale Model Training"</a> -- スケール時の活性化オフロード</li><li><a href="https://pytorch.org/docs/stable/checkpoint.html" target="_blank" rel="noopener">PyTorch torch.utils.checkpoint ドキュメント</a> -- 標準 API</li><li><a href="https://docs.nvidia.com/nemo/megatron-bridge/latest/training/activation-recomputation.html" target="_blank" rel="noopener">Megatron Bridge のアクティベーション再計算ドキュメント</a> -- 選択的、フル、ブロックモード</li></ul>
+</article>
+
+<!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/10-llms-from-scratch/25-speculative-decoding/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">投機的デコーディングとEAGLE</div></a><a class="pg-next" href="../../../phases/10-llms-from-scratch/35-training-resource-budgeting/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">学習リソースの予算化：FLOPs、メモリ、ウォールクロック</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RAG (Retrieval-Augmented Generation)｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/06-rag/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="RAG (Retrieval-Augmented Generation)｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/06-rag/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="RAG (Retrieval-Augmented Generation)｜フェーズ11 LLMエンジニアリング｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ11 LLMエンジニアリング", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/"}, {"@type": "ListItem", "position": 3, "name": "RAG (Retrieval-Augmented Generation)", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/06-rag/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "RAG (Retrieval-Augmented Generation)", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 05 NLP…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/11-llm-engineering/06-rag/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item active" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><div class="nav-lessons"><a href="../../../phases/11-llm-engineering/01-prompt-engineering/index.html">01 プロンプトエンジニアリング：テクニックとパターン</a><a href="../../../phases/11-llm-engineering/02-few-shot-cot/index.html">02 フューショット、思考の連鎖、思考のツリー</a><a href="../../../phases/11-llm-engineering/03-structured-outputs/index.html">03 構造化出力：JSON、スキーマ検証、制約付きデコーディング</a><a href="../../../phases/11-llm-engineering/04-embeddings/index.html">04 埋め込みとベクトル表現</a><a href="../../../phases/11-llm-engineering/05-context-engineering/index.html">05 コンテキストエンジニアリング: ウィンドウ、予算、メモリ、検索</a><a class="active" href="../../../phases/11-llm-engineering/06-rag/index.html">06 RAG (Retrieval-Augmented Generation)</a><a href="../../../phases/11-llm-engineering/07-advanced-rag/index.html">07 高度なRAG（チャンキング、リランキング、ハイブリッド検索）</a><a href="../../../phases/11-llm-engineering/08-fine-tuning-lora/index.html">08 LoRA &amp; QLoRAによるファインチューニング</a><a href="../../../phases/11-llm-engineering/09-function-calling/index.html">09 関数呼び出しとツール使用</a><a href="../../../phases/11-llm-engineering/10-evaluation/index.html">10 LLM アプリケーションの評価とテスト</a><a href="../../../phases/11-llm-engineering/11-caching-cost/index.html">11 キャッシュ、レート制限、コスト最適化</a><a href="../../../phases/11-llm-engineering/12-guardrails/index.html">12 ガードレール、安全性・コンテンツ・フィルタリング（Guardrails, Safety &amp; Content Filtering）</a><a href="../../../phases/11-llm-engineering/13-production-app/index.html">13 プロダクション向けLLMアプリケーションの構築</a><a href="../../../phases/11-llm-engineering/14-model-context-protocol/index.html">14 モデルコンテキストプロトコル（MCP）</a><a href="../../../phases/11-llm-engineering/15-prompt-caching/index.html">15 プロンプトキャッシングとコンテキストキャッシング</a><a href="../../../phases/11-llm-engineering/16-langgraph-state-machines/index.html">16 エージェントステートマシン — グラフ、ノード、チェックポイント</a><a href="../../../phases/11-llm-engineering/17-agent-framework-tradeoffs/index.html">17 エージェントフレームワークのトレードオフ — グラフ、ロール、アクターのオーケストレーション</a></div><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/11-llm-engineering/index.html">11 LLMエンジニアリング</a><span>/</span><span>RAG (Retrieval-Augmented Generation)</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">RAG (Retrieval-Augmented Generation)</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: Phase 10（ゼロからLLM）、Phase 11 レッスン 01-05</span></div>
+</header>
+<article class="content">
+<div class="motto">あなたの LLM は訓練の打ち切り時点まで何でも知っています。しかし、あなたの会社のドキュメント、あなたのコードベース、先週の会議メモについては何も知りません。RAG は、関連文書を検索してプロンプトに詰め込むことでこれを解決します。これは本番 AI で最も導入されているパターンです。このコースから 1 つだけ作るなら、RAG パイプラインを作ってください。</div><p class="drop-cap"><strong>関連：</strong> Phase 5 · 23（Chunking Strategies for RAG）は6つのチャンキングアルゴリズムとそれぞれが勝つ条件。Phase 5 · 22（Embedding Models Deep Dive）は埋め込みモデルの選択。Phase 11 · 07（Advanced RAG）はハイブリッド検索、再ランク、クエリ変換。</p><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>完全なRAGパイプラインを作成します。ドキュメント読み込み、チャンク化、埋め込み、ベクターストレージ、検索、生成</li><li>適切なインデックス付けを備えたベクトルデータベース（ChromaDB、FAISS、またはPinecone）を用いたセマンティック検索を実装する</li><li>なぜ知識を根拠づけるアプリケーションでは fine-tuning より RAG が好まれるのか（コスト、新しさ、帰属）</li><li>検索指標（precision、recall）と生成指標（faithfulness、relevance）を用いて RAG の品質を評価する</li></ul></div><h2 id="the-problem" class="">問題</h2><p>自社のチャットボットを構築します。顧客が「法人プランの返金ポリシーは？」と尋ねます。LLM は、典型的な SaaS の返金ポリシーに関する一般的な回答を返します。実際のポリシーは200ページの社内ウィキに埋もれており、法人顧客には60日間の期間と日割り返金が適用されます。LLM はこの文書を見たことがありません。学習していないことは知ることができません。</p><p>ファインチューニングは一つ解決策です。LLMを取り、社内ドキュメントで学習させ、更新されたモデルをデプロイします。これは機能しますが、深刻な問題があります。ファインチューニングには計算コストが数千ドルかかります。ドキュメントが変更された瞬間にモデルは古くなります。モデルがどのソースを参照したかを知る方法がありません。そして、来月会社が別の製品ラインを買収したら、再度ファインチューニングします。</p><p>RAG がもう一つの解決策です。モデルには触れません。質問が届いたら、ドキュメントストアで関連するパッセージを検索し、質問の前にプロンプトに貼り付け、モデルがそれらのパッセージをコンテキストとして回答できるようにします。ドキュメントストアは数分で更新できます。どのドキュメントが取得されたかを正確に確認できます。モデル自体は決して変わりません。RAG が本番で支配的なパターンであるのは、これがより安価で、新鮮で、監査可能で、任意の LLM で動作するからです。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-rag-pattern">RAG パターン</h3><p>全体的なパターンは4ステップに収まります：</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph LR
+    Q["User Query"] --&gt; R["Retrieve"]
+    R --&gt; A["Augment Prompt"]
+    A --&gt; G["Generate"]
+    G --&gt; Ans["Answer"]
+
+    subgraph "Retrieve"
+        R --&gt; Embed["Embed query"]
+        Embed --&gt; Search["Search vector store"]
+        Search --&gt; TopK["Return top-k chunks"]
+    end
+
+    subgraph "Augment"
+        TopK --&gt; Format["Format chunks into prompt"]
+        Format --&gt; Combine["Combine with user question"]
+    end
+
+    subgraph "Generate"
+        Combine --&gt; LLM["LLM generates answer"]
+        LLM --&gt; Cite["Answer grounded in retrieved docs"]
+    end</div></div></div></details><p>クエリ → 検索 → プロンプトの拡張 → 生成。すべてのRAGシステムはこのパターンに従う。本番RAGシステムの違いは、各ステップの詳細にある。どうチャンキングするか、どう埋め込みにするか、どう検索するか、どうプロンプトを構築するかである。</p><h3 id="why-rag-beats-fine-tuning">なぜRAGがファインチューニングに勝つのか</h3><div class="table-wrap"><table><thead><tr><th>懸念</th><th>ファインチューニング</th><th>RAG</th></tr></thead><tbody><tr><td>コスト</td><td>$1,000-$100,000+ / 学習実行</td><td>$0.01-$0.10/クエリ（埋め込み + LLM）</td></tr><tr><td>新しさ</td><td>再訓練されるまで古い</td><td>ドキュメントの再インデックス化により数分で更新</td></tr><tr><td>監査可能性</td><td>回答をソースにたどれません</td><td>取得された正確なパッセージを表示できますか</td></tr><tr><td>幻覚</td><td>依然として自由に幻覚を起こす</td><td>取得文書にグラウンディング（Grounded in retrieved documents）</td></tr><tr><td>データのプライバシー</td><td>重みに焼き込まれた学習データ</td><td>文書はベクトルストアに残る</td></tr></tbody></table></div><p>ファインチューニングはモデルの重みを永続的に変更します。RAG（検索拡張生成）はモデルのコンテキストを一時的に変更します。ほとんどのアプリケーションでは、望ましいのは一時的なコンテキストです。</p><p>ファインチューニングが勝つ唯一のケースは、プロンプトだけでは達成できない特定のスタイル、トーン、または推論パターンをモデルに採用する必要がある場合です。事実知識の検索では、RAGが常に勝ります。</p><h3 id="embedding-models">埋め込みモデル</h3><p>埋め込みモデルはテキストを密なベクトルに変換します。類似したテキストは、この高次元空間で互いに近いベクトルを生成します。「How do I reset my password?」と「I need to change my password」は、単語をほとんど共有していなくても、ほぼ同一のベクトルを生成します。「The cat sat on the mat」は非常に異なるベクトルを生成します。</p><p>一般的な埋め込みモデル（2026年のラインナップ — 詳細分析はPhase 5 · 22を参照）：</p><div class="table-wrap"><table><thead><tr><th>モデル</th><th>次元</th><th>プロバイダ</th><th>Notes</th></tr></thead><tbody><tr><td>text-embedding-3-small</td><td>1536（Matryoshka）</td><td>OpenAI</td><td>ほとんどのユースケースにおける最良の価格/性能</td></tr><tr><td>text-embedding-3-large</td><td>3072（Matryoshka）</td><td>OpenAI</td><td>精度が高く、256/512/1024に切り詰め可能</td></tr><tr><td>Gemini Embedding 2</td><td>3072（Matryoshka）</td><td>Google</td><td>主要なMTEB検索；8Kコンテキスト</td></tr><tr><td>voyage-4</td><td>1024/2048（Matryoshka）</td><td>Voyage AI</td><td>ドメイン変種 (コード、金融、法律)</td></tr><tr><td>Cohere embed-v4</td><td>1024（Matryoshka）</td><td>Cohere</td><td>強い多言語、128Kコンテキスト</td></tr><tr><td>BGE-M3</td><td>1024（dense + sparse + ColBERT）</td><td>BAAI（オープンウェイト）</td><td>1つのモデルからの3つの視点</td></tr><tr><td>Qwen3-Embedding</td><td>4096（Matryoshka）</td><td>Alibaba (open-weight)（Alibaba（オープンウェイト））</td><td>主要なオープンワイトの検索スコア</td></tr><tr><td>all-MiniLM-L6-v2</td><td>384</td><td>オープンウェイト（Sentence Transformers）</td><td>プロトタイピングのベースライン</td></tr></tbody></table></div><p>このレッスンでは、TF-IDF（TF-IDF）を使った独自の単純な埋め込み（embedding）を構築します。これはTF-IDFが本番システムで使われるからではなく、概念を具体的にするためです：テキストが入るとベクトルが出て、似たテキストは似たベクトルを生成します。</p><h3 id="vector-similarity">ベクトル類似性</h3><p>2つのベクトルが与えられたら、類似度をどう測りますか。3つの選択肢があります：</p><p><strong>コサイン類似度</strong>：2つのベクトル間の角度の余弦。-1（反対）から1（同一）までの範囲。大きさを無視し、方向のみに注目します。これはRAGのデフォルトです。</p><div class="math-display" data-math="display">\mathop{\mathrm{cosine\_sim}}(a, b) = \frac{\mathop{\mathrm{dot}}(a, b)}{\lVert a \rVert \cdot \lVert b \rVert}</div><p><strong>内積</strong>: 生の内積。ベクトルが大きいほどスコアが高くなります。大きさが情報を運ぶ場合に役立ちます（より長いドキュメントがより関連している可能性があります）。</p><div class="math-display" data-math="display">\mathop{\mathrm{dot}}(a, b) = \sum_i a_i b_i</div><p><strong>L2 (ユークリッド) 距離</strong>: ベクトル空間内の直線距離。距離が小さいほど類似している。大きさの差に敏感である。</p><div class="math-display" data-math="display">\mathop{\mathrm{L2}}(a, b) = \sqrt{\sum_i (a_i - b_i)^2}</div><p>コサイン類似度が標準です。大きさで正規化するため、異なる長さの文書にもうまく対応できます。誰かが「ベクトル検索」と言ったとき、ほぼ常にコサイン類似度を意味します。</p><h3 id="chunking-strategies">チャンキング戦略</h3><p>文書は単一のベクトルに埋め込むには長すぎます。50ページのPDFは数十のトピックを含むため、悪い埋め込みになるかもしれません。代わりに、文書をチャンクに分割し、各チャンクを別々に埋め込みます。</p><p><strong>固定サイズのチャンキング</strong>: Nトークンごとの分割。シンプルで予測可能。512トークンのチャンクと50トークンのオーバーラップは、チャンク1がトークン0〜511、チャンク2がトークン462〜973、といった具合を意味する。オーバーラップにより、運の悪い境界で文を分割しない。</p><p><strong>意味的チャンク化</strong>：自然な境界で分割します。段落、セクション、またはMarkdownヘッダー。各チャンクは意味の一貫した単位です。実装はより複雑ですが、より良い検索を生成します。</p><p><strong>再帰的チャンキング</strong>：まず最大の境界（セクション見出し）で分割を試みる。セクションがまだ大きければ、段落境界で分割する。段落がまだ大きければ、文境界で分割する。これはLangChainのRecursiveCharacterTextSplitterのアプローチで、実際にうまく機能する。</p><p>チャンクサイズは思っている以上に重要である：</p><ul><li>小さすぎる（64〜128トークン）: 各チャンクがコンテキストを欠く。「it increased 15% last quarter」は、"it"が何を指すか知らないと意味がない。</li><li>大きすぎる（2048トークン以上）: 各チャンクが複数のトピックをカバーし、関連性が薄まる。売上データを検索すると、売上について10%、ヘッドカウントについて90%のチャンクが得られる。</li><li>スイートスポット（256-512 トークン）: 自己完結するのに十分な文脈があり、関連性がある程度に絞られている。</li></ul><p>ほとんどの本番RAGシステムは256〜512トークンのチャンクに50トークンのオーバーラップを使います。AnthropicのRAGガイドラインはこの範囲を推奨しています。</p><h3 id="vector-databases">ベクトルデータベース</h3><p>埋め込みがあれば、それを保存して検索する場所が必要です。選択肢：</p><div class="table-wrap"><table><thead><tr><th>データベース</th><th>型</th><th>最適な用途</th></tr></thead><tbody><tr><td>FAISS</td><td>ライブラリ（プロセス内）</td><td>プロトタイピング、小〜中規模データセット</td></tr><tr><td>Chroma</td><td>軽量な DB</td><td>ローカル開発、小規模デプロイ</td></tr><tr><td>Pinecone</td><td>マネージドサービス</td><td>opsのオーバーヘッドなしの本番運用</td></tr><tr><td>Weaviate</td><td>オープンソースDB</td><td>セルフホスト本番</td></tr><tr><td>pgvector</td><td>Postgres拡張機能</td><td>すでにPostgresを使っている</td></tr><tr><td>Qdrant</td><td>オープンソースDB</td><td>高性能なセルフホスト</td></tr></tbody></table></div><p>このレッスンでは、単純なインメモリベクトルストア（vector store）を構築します。ベクトルをリストに保存し、全探索のコサイン類似度検索を行います。これはフラットインデックス（flat index）を持つFAISS（FAISS）に相当します。遅くなる前に約100,000ベクトルまでスケールします。本番システムはHNSW（HNSW）のような近似最近傍（ANN）アルゴリズムを使い、数百万ベクトルをミリ秒で検索します。</p><h3 id="the-full-pipeline">フルパイプライン</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph TD
+    subgraph "Indexing (offline)"
+        D["Documents"] --&gt; C["Chunk"]
+        C --&gt; E["Embed each chunk"]
+        E --&gt; S["Store vectors + text"]
+    end
+
+    subgraph "Querying (online)"
+        Q["User query"] --&gt; QE["Embed query"]
+        QE --&gt; VS["Vector search (top-k)"]
+        VS --&gt; P["Build prompt with chunks"]
+        P --&gt; LLM["LLM generates answer"]
+    end
+
+    S -.-&gt;|"same vector space"| VS</div></div></div></details><p>インデックス作成フェーズは文書ごとに1回（または文書が更新されたとき）実行されます。クエリフェーズはユーザーリクエストごとに実行されます。本番では、インデックス作成は数時間かけて数百万の文書を処理する可能性があります。クエリは1秒未満で応答する必要があります。</p><h3 id="real-numbers">本物の数値</h3><p>ほとんどの本番RAGシステムはこれらのパラメータを使います:</p><ul><li><strong>k = 5 から 10</strong> の検索チャンク/クエリ</li><li><strong>Chunk size = 256 to 512 tokens</strong> with 50-token overlap</li><li><strong>コンテキスト予算</strong>: クエリあたり 2,500〜5,000 トークンの検索コンテンツ</li><li><strong>プロンプトの合計</strong>: 約8,000〜16,000トークン（システムプロンプト + 取得したチャンク + 会話履歴 + ユーザークエリ）</li><li><strong>埋め込み次元</strong>：モデルにより 384〜3072</li><li><strong>インデックス作成のスループット</strong>：API 埋め込みで 1 秒あたり 100〜1,000 ドキュメント</li><li><strong>クエリのレイテンシ</strong>: 検索は50-200ms、生成は500-3000ms</li></ul><div class="lesson-figure" data-figure="rag-chunking"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">rag-chunking</span><span class="figure-note">静的ビルドでは対話型フィギュアは省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-document-chunking">ステップ 1: 文書チャンク化（Document Chunking）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def chunk_text(text, chunk_size=200, overlap=50):
+    words = text.split()
+    chunks = []
+    start = 0
+    while start &lt; len(words):
+        end = start + chunk_size
+        chunk = " ".join(words[start:end])
+        chunks.append(chunk)
+        start += chunk_size - overlap
+    return chunks'>Copy</button><code><span class="syn-keyword">def</span> chunk_text(text, chunk_size=<span class="syn-number">200</span>, overlap=<span class="syn-number">50</span>):
+    words = text.split()
+    chunks = []
+    start = <span class="syn-number">0</span>
+    <span class="syn-keyword">while</span> start &lt; len(words):
+        end = start + chunk_size
+        chunk = <span class="syn-string">" "</span>.join(words[start:end])
+        chunks.append(chunk)
+        start += chunk_size - overlap
+    <span class="syn-keyword">return</span> chunks</code></pre><h3 id="step-2-tf-idf-embeddings">ステップ2: TF-IDF埋め込み</h3><p>私たちは単純な埋め込み関数を構築する。TF-IDF（Term Frequency-Inverse Document Frequency）はニューラル埋め込みではないが、単語の重要性を捉える方法でテキストをベクトルに変換する。文書内の頻出語はTFが高くなる。コーパス全体で希少な語はIDFが高くなる。積は、重要で特徴的な語が大きな値を持つベクトルになる。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import math
+from collections import Counter
+
+def build_vocabulary(documents):
+    vocab = set()
+    for doc in documents:
+        vocab.update(doc.lower().split())
+    return sorted(vocab)
+
+def compute_tf(text, vocab):
+    words = text.lower().split()
+    count = Counter(words)
+    total = len(words)
+    return [count.get(word, 0) / total for word in vocab]
+
+def compute_idf(documents, vocab):
+    n = len(documents)
+    idf = []
+    for word in vocab:
+        doc_count = sum(1 for doc in documents if word in doc.lower().split())
+        idf.append(math.log((n + 1) / (doc_count + 1)) + 1)
+    return idf
+
+def tfidf_embed(text, vocab, idf):
+    tf = compute_tf(text, vocab)
+    return [t * i for t, i in zip(tf, idf)]">Copy</button><code><span class="syn-keyword">import</span> math
+<span class="syn-keyword">from</span> collections <span class="syn-keyword">import</span> Counter
+
+<span class="syn-keyword">def</span> build_vocabulary(documents):
+    vocab = set()
+    <span class="syn-keyword">for</span> doc <span class="syn-keyword">in</span> documents:
+        vocab.update(doc.lower().split())
+    <span class="syn-keyword">return</span> sorted(vocab)
+
+<span class="syn-keyword">def</span> compute_tf(text, vocab):
+    words = text.lower().split()
+    count = Counter(words)
+    total = len(words)
+    <span class="syn-keyword">return</span> [count.get(word, <span class="syn-number">0</span>) / total <span class="syn-keyword">for</span> word <span class="syn-keyword">in</span> vocab]
+
+<span class="syn-keyword">def</span> compute_idf(documents, vocab):
+    n = len(documents)
+    idf = []
+    <span class="syn-keyword">for</span> word <span class="syn-keyword">in</span> vocab:
+        doc_count = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> doc <span class="syn-keyword">in</span> documents <span class="syn-keyword">if</span> word <span class="syn-keyword">in</span> doc.lower().split())
+        idf.append(math.log((n + <span class="syn-number">1</span>) / (doc_count + <span class="syn-number">1</span>)) + <span class="syn-number">1</span>)
+    <span class="syn-keyword">return</span> idf
+
+<span class="syn-keyword">def</span> tfidf_embed(text, vocab, idf):
+    tf = compute_tf(text, vocab)
+    <span class="syn-keyword">return</span> [t * i <span class="syn-keyword">for</span> t, i <span class="syn-keyword">in</span> zip(tf, idf)]</code></pre><h3 id="step-3-cosine-similarity-search">ステップ3：コサイン類似度検索</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="def cosine_similarity(a, b):
+    dot = sum(x * y for x, y in zip(a, b))
+    norm_a = math.sqrt(sum(x * x for x in a))
+    norm_b = math.sqrt(sum(x * x for x in b))
+    if norm_a == 0 or norm_b == 0:
+        return 0.0
+    return dot / (norm_a * norm_b)
+
+def search(query_embedding, stored_embeddings, top_k=5):
+    scores = []
+    for i, emb in enumerate(stored_embeddings):
+        sim = cosine_similarity(query_embedding, emb)
+        scores.append((i, sim))
+    scores.sort(key=lambda x: x[1], reverse=True)
+    return scores[:top_k]">Copy</button><code><span class="syn-keyword">def</span> cosine_similarity(a, b):
+    dot = sum(x * y <span class="syn-keyword">for</span> x, y <span class="syn-keyword">in</span> zip(a, b))
+    norm_a = math.sqrt(sum(x * x <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> a))
+    norm_b = math.sqrt(sum(x * x <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> b))
+    <span class="syn-keyword">if</span> norm_a == <span class="syn-number">0</span> <span class="syn-keyword">or</span> norm_b == <span class="syn-number">0</span>:
+        <span class="syn-keyword">return</span> <span class="syn-number">0.0</span>
+    <span class="syn-keyword">return</span> dot / (norm_a * norm_b)
+
+<span class="syn-keyword">def</span> search(query_embedding, stored_embeddings, top_k=<span class="syn-number">5</span>):
+    scores = []
+    <span class="syn-keyword">for</span> i, emb <span class="syn-keyword">in</span> enumerate(stored_embeddings):
+        sim = cosine_similarity(query_embedding, emb)
+        scores.append((i, sim))
+    scores.sort(key=<span class="syn-keyword">lambda</span> x: x[<span class="syn-number">1</span>], reverse=<span class="syn-keyword">True</span>)
+    <span class="syn-keyword">return</span> scores[:top_k]</code></pre><h3 id="step-4-prompt-construction">ステップ4: プロンプトの構築</h3><p>これが RAG の「拡張」が起こる場所です。取得されたチャンクを取り、プロンプトに整形し、提供されたコンテキストに基づいて LLM に回答を求めます。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def build_rag_prompt(query, retrieved_chunks):
+    context = &quot;\n\n---\n\n&quot;.join(
+        f&quot;[Source {i+1}]\n{chunk}&quot;
+        for i, chunk in enumerate(retrieved_chunks)
+    )
+    return f&quot;&quot;&quot;Answer the question based ONLY on the following context.
+If the context doesn't contain enough information, say &quot;I don't have enough information to answer that.&quot;
+
+Context:
+{context}
+
+Question: {query}
+
+Answer:&quot;&quot;&quot;">Copy</button><code><span class="syn-keyword">def</span> build_rag_prompt(query, retrieved_chunks):
+    context = <span class="syn-string">"\n\n---\n\n"</span>.join(
+        f<span class="syn-string">"[Source {i+1}]\n{chunk}"</span>
+        <span class="syn-keyword">for</span> i, chunk <span class="syn-keyword">in</span> enumerate(retrieved_chunks)
+    )
+    <span class="syn-keyword">return</span> f<span class="syn-string">""</span><span class="syn-string">"Answer the question based ONLY on the following context.
+If the context doesn't contain enough information, say "</span>I don't have enough information to answer that.<span class="syn-string">"
+
+Context:
+{context}
+
+Question: {query}
+
+Answer:"</span><span class="syn-string">""</span></code></pre><h3 id="step-5-the-complete-rag-pipeline">ステップ5：完全なRAGパイプライン</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="class RAGPipeline:
+    def __init__(self):
+        self.chunks = []
+        self.embeddings = []
+        self.vocab = []
+        self.idf = []
+
+    def index(self, documents):
+        all_chunks = []
+        for doc in documents:
+            all_chunks.extend(chunk_text(doc))
+        self.chunks = all_chunks
+        self.vocab = build_vocabulary(all_chunks)
+        self.idf = compute_idf(all_chunks, self.vocab)
+        self.embeddings = [
+            tfidf_embed(chunk, self.vocab, self.idf)
+            for chunk in all_chunks
+        ]
+
+    def query(self, question, top_k=5):
+        query_emb = tfidf_embed(question, self.vocab, self.idf)
+        results = search(query_emb, self.embeddings, top_k)
+        retrieved = [(self.chunks[i], score) for i, score in results]
+        prompt = build_rag_prompt(
+            question, [chunk for chunk, _ in retrieved]
+        )
+        return prompt, retrieved">Copy</button><code><span class="syn-keyword">class</span> RAGPipeline:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>):
+        <span class="syn-keyword">self</span>.chunks = []
+        <span class="syn-keyword">self</span>.embeddings = []
+        <span class="syn-keyword">self</span>.vocab = []
+        <span class="syn-keyword">self</span>.idf = []
+
+    <span class="syn-keyword">def</span> index(<span class="syn-keyword">self</span>, documents):
+        all_chunks = []
+        <span class="syn-keyword">for</span> doc <span class="syn-keyword">in</span> documents:
+            all_chunks.extend(chunk_text(doc))
+        <span class="syn-keyword">self</span>.chunks = all_chunks
+        <span class="syn-keyword">self</span>.vocab = build_vocabulary(all_chunks)
+        <span class="syn-keyword">self</span>.idf = compute_idf(all_chunks, <span class="syn-keyword">self</span>.vocab)
+        <span class="syn-keyword">self</span>.embeddings = [
+            tfidf_embed(chunk, <span class="syn-keyword">self</span>.vocab, <span class="syn-keyword">self</span>.idf)
+            <span class="syn-keyword">for</span> chunk <span class="syn-keyword">in</span> all_chunks
+        ]
+
+    <span class="syn-keyword">def</span> query(<span class="syn-keyword">self</span>, question, top_k=<span class="syn-number">5</span>):
+        query_emb = tfidf_embed(question, <span class="syn-keyword">self</span>.vocab, <span class="syn-keyword">self</span>.idf)
+        results = search(query_emb, <span class="syn-keyword">self</span>.embeddings, top_k)
+        retrieved = [(<span class="syn-keyword">self</span>.chunks[i], score) <span class="syn-keyword">for</span> i, score <span class="syn-keyword">in</span> results]
+        prompt = build_rag_prompt(
+            question, [chunk <span class="syn-keyword">for</span> chunk, _ <span class="syn-keyword">in</span> retrieved]
+        )
+        <span class="syn-keyword">return</span> prompt, retrieved</code></pre><h3 id="step-6-generation-simulated">ステップ6：生成（シミュレーション）</h3><p>プロダクションでは、ここでLLM APIを呼び出します。このレッスンでは、取得されたコンテキストから最も関連性の高い文を抽出して生成をシミュレートします。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="def simple_generate(prompt, retrieved_chunks):
+    query_words = set(prompt.lower().split(&quot;question:&quot;)[-1].split())
+    best_sentence = &quot;&quot;
+    best_score = 0
+    for chunk in retrieved_chunks:
+        for sentence in chunk.split(&quot;.&quot;):
+            sentence = sentence.strip()
+            if not sentence:
+                continue
+            words = set(sentence.lower().split())
+            overlap = len(query_words &amp; words)
+            if overlap &gt; best_score:
+                best_score = overlap
+                best_sentence = sentence
+    return best_sentence if best_sentence else &quot;I don't have enough information.&quot;">Copy</button><code><span class="syn-keyword">def</span> simple_generate(prompt, retrieved_chunks):
+    query_words = set(prompt.lower().split(<span class="syn-string">"question:"</span>)[-<span class="syn-number">1</span>].split())
+    best_sentence = <span class="syn-string">""</span>
+    best_score = <span class="syn-number">0</span>
+    <span class="syn-keyword">for</span> chunk <span class="syn-keyword">in</span> retrieved_chunks:
+        <span class="syn-keyword">for</span> sentence <span class="syn-keyword">in</span> chunk.split(<span class="syn-string">"."</span>):
+            sentence = sentence.strip()
+            <span class="syn-keyword">if</span> <span class="syn-keyword">not</span> sentence:
+                <span class="syn-keyword">continue</span>
+            words = set(sentence.lower().split())
+            overlap = len(query_words &amp; words)
+            <span class="syn-keyword">if</span> overlap &gt; best_score:
+                best_score = overlap
+                best_sentence = sentence
+    <span class="syn-keyword">return</span> best_sentence <span class="syn-keyword">if</span> best_sentence <span class="syn-keyword">else</span> <span class="syn-string">"I don't have enough information."</span></code></pre><h2 id="use-it" class=" section-use">It を使う</h2><p>実在の埋め込みモデルと LLM を使う場合、コードはほとんど変わりません:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from openai import OpenAI
+
+client = OpenAI()
+
+def embed(text):
+    response = client.embeddings.create(
+        model="text-embedding-3-small",
+        input=text
+    )
+    return response.data[0].embedding
+
+def generate(prompt):
+    response = client.chat.completions.create(
+        model="gpt-4o-mini",
+        messages=[{"role": "user", "content": prompt}],
+        temperature=0
+    )
+    return response.choices[0].message.content'>Copy</button><code><span class="syn-keyword">from</span> openai <span class="syn-keyword">import</span> OpenAI
+
+client = OpenAI()
+
+<span class="syn-keyword">def</span> embed(text):
+    response = client.embeddings.create(
+        model=<span class="syn-string">"text-embedding-3-small"</span>,
+        input=text
+    )
+    <span class="syn-keyword">return</span> response.data[<span class="syn-number">0</span>].embedding
+
+<span class="syn-keyword">def</span> generate(prompt):
+    response = client.chat.completions.create(
+        model=<span class="syn-string">"gpt-4o-mini"</span>,
+        messages=[{<span class="syn-string">"role"</span>: <span class="syn-string">"user"</span>, <span class="syn-string">"content"</span>: prompt}],
+        temperature=<span class="syn-number">0</span>
+    )
+    <span class="syn-keyword">return</span> response.choices[<span class="syn-number">0</span>].message.content</code></pre><p>または Anthropic を使う:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import anthropic
+
+client = anthropic.Anthropic()
+
+def generate(prompt):
+    response = client.messages.create(
+        model="claude-sonnet-5",
+        max_tokens=1024,
+        messages=[{"role": "user", "content": prompt}]
+    )
+    return response.content[0].text'>Copy</button><code><span class="syn-keyword">import</span> anthropic
+
+client = anthropic.Anthropic()
+
+<span class="syn-keyword">def</span> generate(prompt):
+    response = client.messages.create(
+        model=<span class="syn-string">"claude-sonnet-5"</span>,
+        max_tokens=<span class="syn-number">1024</span>,
+        messages=[{<span class="syn-string">"role"</span>: <span class="syn-string">"user"</span>, <span class="syn-string">"content"</span>: prompt}]
+    )
+    <span class="syn-keyword">return</span> response.content[<span class="syn-number">0</span>].text</code></pre><p>パイプラインは同じである。埋め込み関数を差し替える。生成関数を差し替える。検索ロジック、チャンク化、プロンプト構築は、どのモデルを使う場合でも同一である。</p><p>スケールでのベクトル保存（vector storage）の場合、全探索検索を適切なベクトルデータベース（vector database）に置き換えます：</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import chromadb
+
+client = chromadb.Client()
+collection = client.create_collection("my_docs")
+
+collection.add(
+    documents=chunks,
+    ids=[f"chunk_{i}" for i in range(len(chunks))]
+)
+
+results = collection.query(
+    query_texts=["What is the refund policy?"],
+    n_results=5
+)'>Copy</button><code><span class="syn-keyword">import</span> chromadb
+
+client = chromadb.Client()
+collection = client.create_collection(<span class="syn-string">"my_docs"</span>)
+
+collection.add(
+    documents=chunks,
+    ids=[f<span class="syn-string">"chunk_{i}"</span> <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(len(chunks))]
+)
+
+results = collection.query(
+    query_texts=[<span class="syn-string">"What is the refund policy?"</span>],
+    n_results=<span class="syn-number">5</span>
+)</code></pre><p>Chromaは埋め込みを内部的に処理する（デフォルトではall-MiniLM-L6-v2を使用する）とし、ベクトルをローカルデータベースに保存する。同じパターンで、配管が異なるだけである。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/prompt-rag-architect.md</code> -- 特定のユースケースに合わせて RAG システムを設計するためのプロンプト</li><li><code>outputs/skill-rag-pipeline.md</code> -- エージェントに RAG パイプラインの構築とデバッグを教えるスキル</li></ul><h2 id="exercises" class="">演習</h2><ol><li>TF-IDF 埋め込みを単純な bag-of-words 手法（バイナリ：単語が存在すれば 1、しなければ 0）に置き換える。サンプル文書での検索品質を比較する。TF-IDF は稀な単語をより重くするため、TF-IDF の方が優れるはずだ。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li>チャンクサイズの実験：50、100、200、500語を同じドキュメントセットで試します。各サイズで同じ5つのクエリを実行し、上位3件に関連チャンクが返る数を数えます。検索品質がピークになる最適点を見つけてください。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li>各チャンクにメタデータ（ソース文書名、チャンク位置）を追加する。プロンプト・テンプレートを変更してソース帰属を含め、LLMがソースを引用できるようにする。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li>簡易な評価を実装する：10 個の質問-回答ペアが与えられたら、各質問を RAG パイプラインに通過させ、取得したチャンクのうち回答を含む割合を測る。これは検索リコール@k である。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li>会話対応のRAGパイプラインを作成します。最後の3つのやり取りの履歴を維持し、取得したチャンクと一緒にプロンプトに含めます。「料金について聞いた後、「エンタープライズはどうですか？」のようなフォローアップの質問でテストします。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>RAG</td><td class="col-says">"あなたのドキュメントを読む AI"</td><td>関連ドキュメントを検索し、それらをプロンプトに貼り付け、それらのドキュメントに根拠を置いた回答を生成する</td></tr><tr><td>埋め込み</td><td class="col-says">「テキストを数値に変換する」</td><td>類似した意味が類似したベクトルを生む、テキストの密なベクトル表現</td></tr><tr><td>ベクトルデータベース</td><td class="col-says">「AI 用の検索エンジン」</td><td>ベクトルを保存し、類似性に基づいて最近傍を見つけるのに最適化されたデータストア</td></tr><tr><td>チャンキング</td><td class="col-says">「ドキュメントを断片に分割する」</td><td>文書をより小さいセグメント（通常256〜512トークン）に分割し、それぞれを独立に埋め込み・取得できるようにする</td></tr><tr><td>コサイン類似度</td><td class="col-says">「2つのベクトルの類似度」</td><td>2つのベクトルの間の角度の余弦; 1 = 同じ方向、0 = 直交、-1 = 反対</td></tr><tr><td>Top-k検索</td><td class="col-says">「上位k件の類似を取得」</td><td>ベクトルストアからクエリに最も類似した k 個のチャンクを返す</td></tr><tr><td>コンテキストウィンドウ</td><td class="col-says">「LLMが見られるテキスト量」</td><td>LLMが1回のリクエストで処理できるトークンの最大数。検索されたチャンクはこの範囲内に収まる必要があります</td></tr><tr><td>拡張生成</td><td class="col-says">「与えられたコンテキストを使って回答する」</td><td>訓練済み知識のみに頼るのではなく、検索した文書（retrieved documents）をコンテキストとして使って応答を生成する</td></tr><tr><td>TF-IDF</td><td class="col-says">「単語の重要度スコアリング」</td><td>頻度×逆文書頻度；コーパス内でどれだけ特徴的かによって単語に重み付けする</td></tr><tr><td>索引化</td><td class="col-says">「検索用のドキュメント準備」</td><td>文書をチャンク化し、埋め込みを生成して保存し、クエリ時に検索できるようにするオフラインの処理</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li>Lewis et al., "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks"（2020）——検索してから生成するパターンを定式化した、Facebook AI Researchによる最初のRAG論文</li><li>AnthropicのRAGドキュメント（docs.anthropic.com）――チャンクサイズ、プロンプト構築、評価に関する実践的なガイドライン</li><li>Pinecone Learning Center、「What is RAG?」— RAGパイプラインの視覚的に分かりやすい解説で、プロダクション上の考慮事項も含む</li><li>Sentence-BERT: Reimers &amp; Gurevych (2019) -- all-MiniLM埋め込みモデルの基盤となる論文で、意味的類似性のためにバイエンコーダを訓練する方法を示す</li><li><a href="https://arxiv.org/abs/2004.04906" target="_blank" rel="noopener">Karpukhin et al., "Dense Passage Retrieval for Open-Domain Question Answering" (EMNLP 2020)</a> -- 密なバイエンコーダ検索がオープン領域QAでBM25を上回ることを示し、現代のRAG検索器のパターンを確立したDPRの論文。</li><li><a href="https://docs.llamaindex.ai/en/stable/getting_started/concepts.html" target="_blank" rel="noopener">LlamaIndex の高レベル概念</a> -- RAG パイプラインを構築する際に知っておくべき主要な概念: データローダー、ノードパーサー、インデックス、リトライバ、応答シンセサイザー。</li><li><a href="https://python.langchain.com/docs/tutorials/rag/" target="_blank" rel="noopener">LangChain RAG チュートリアル</a> -- 逆向きの味のオーケストレーター；同じ検索→生成パターンを Runnable のチェーンとして見るもの。</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">RAGは何の略で、どんな問題を解決しますか？</div><button type="button" class="quiz-opt">Recurrent Attention Generation -- 注意機構の改善</button><button type="button" class="quiz-opt">Retrieval-Augmented Generation -- LLMに、学習していない外部知識へのアクセスを与えること</button><button type="button" class="quiz-opt">Reduced Architecture Generation -- モデルを小さくする</button><button type="button" class="quiz-opt">Random Augmented Generation -- ランダムな出力を生成する</button><div class="quiz-exp">RAGは外部ナレッジベースから関連ドキュメントを取得し、それらをプロンプトに追加します。これにより、再学習なしでLLMが最新のドメイン固有情報にアクセスできるようになります。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜほとんどの知識を基盤とするアプリケーションでは、微調整よりもRAGが好まれるのか？</div><button type="button" class="quiz-opt">RAGはより安価で、ドキュメントが変更された際に即座に更新でき、ソースの帰属を提供します。ファインチューニングは高価で、古くなります</button><button type="button" class="quiz-opt">RAGはより優れたモデルを生成します</button><button type="button" class="quiz-opt">ファインチューニング（Fine-tuning）は機能しません</button><button type="button" class="quiz-opt">RAGはより少ないメモリを使用します</button><div class="quiz-exp">ファインチューニング（Fine-tuning）は数千ドルのコストがかかり、文書が変化するにつれて古くなる静的モデルを生成し、ソースの帰属（source attribution）を提供しません。RAG（RAG）は即座に更新され（文書ストアを更新するだけ）、埋め込み＋ストレージのコストだけかかり、ソースを引用できます。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">基本的な RAG パイプラインのステップの正しい順序とは何か。</div><button type="button" class="quiz-opt">文書チャンク化、チャンクの埋め込み、ベクトルDBへの保存、クエリの埋め込み、類似チャンクの検索、コンテキスト付きでの回答生成</button><button type="button" class="quiz-opt">生成、検索、埋め込み、チャンク化</button><button type="button" class="quiz-opt">クエリを埋め込み、回答を生成し、ドキュメントを検索します</button><button type="button" class="quiz-opt">文書を保存し、LLMにクエリし、文書をレスポンスに追加する</button><div class="quiz-exp">取り込み：ドキュメントをチャンクに分割 -&gt; チャンクを埋め込む -&gt; ベクトルDBに保存。クエリ時：ユーザーのクエリを埋め込む -&gt; 類似度の高い上位Kチャンクを検索 -&gt; チャンクをプロンプトに追加 -&gt; 取得したコンテキストに基づいた回答を生成する。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">基本的なRAGシステムの一般的な失敗モードは何か？</div><button type="button" class="quiz-opt">埋め込みが大きすぎます</button><button type="button" class="quiz-opt">ベクトルデータベースがクラッシュします</button><button type="button" class="quiz-opt">取得したチャンクはクエリと意味的に類似していますが、実際の答えを含んでいません（例：「Q3の収益数値」を尋ねられたときに「revenue strategy」を返す）</button><button type="button" class="quiz-opt">LLM は回答を拒否する</button><div class="quiz-exp">意味的検索はクエリに「似ている」テキストを見つけるが、必ずしもクエリに「答える」テキストではない。収益についてのクエリは、実際の数値を含むチャンクではなく、収益戦略を論じるチャンクを取得する可能性がある。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">RAGの品質をどう評価するか？</div><button type="button" class="quiz-opt">LLMが出力を生成するかどうかを確認することで</button><button type="button" class="quiz-opt">検索指標（正しいチャンクを見つけたか？）と生成指標（回答は取得されたコンテキストに忠実か？）の両方を使用</button><button type="button" class="quiz-opt">レスポンス時間のみを測定することで</button><button type="button" class="quiz-opt">取得されたドキュメントの数を数えることで</button><div class="quiz-exp">RAG評価は2つの部分があります。検索品質（検索されたチャンクのグラウンドトゥルースに対するprecision/recall）と生成品質（コンテキストへの忠実性、クエリへの関連性、検索された情報を超える幻覚がないこと）。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/11-llm-engineering/05-context-engineering/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">コンテキストエンジニアリング: ウィンドウ、予算、メモリ、検索</div></a><a class="pg-next" href="../../../phases/11-llm-engineering/07-advanced-rag/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">高度なRAG（チャンキング、リランキング、ハイブリッド検索）</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

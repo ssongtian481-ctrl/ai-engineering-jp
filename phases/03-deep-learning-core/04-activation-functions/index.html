@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>活性化関数｜フェーズ03 ディープラーニングのコア｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/04-activation-functions/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="活性化関数｜フェーズ03 ディープラーニングのコア｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/04-activation-functions/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="活性化関数｜フェーズ03 ディープラーニングのコア｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ03 ディープラーニングのコア", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/"}, {"@type": "ListItem", "position": 3, "name": "活性化関数", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/04-activation-functions/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "活性化関数", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 01 パーセプトロン 02 マルチレイヤーネッ…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/03-deep-learning-core/04-activation-functions/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item active" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><div class="nav-lessons"><a href="../../../phases/03-deep-learning-core/01-the-perceptron/index.html">01 パーセプトロン</a><a href="../../../phases/03-deep-learning-core/02-multi-layer-networks/index.html">02 マルチレイヤーネットワークとフォワードパス</a><a href="../../../phases/03-deep-learning-core/03-backpropagation/index.html">03 Backpropagation From Scratch</a><a class="active" href="../../../phases/03-deep-learning-core/04-activation-functions/index.html">04 活性化関数</a><a href="../../../phases/03-deep-learning-core/05-loss-functions/index.html">05 損失関数（Loss Functions）</a><a href="../../../phases/03-deep-learning-core/06-optimizers/index.html">06 オプティマイザ</a><a href="../../../phases/03-deep-learning-core/07-regularization/index.html">07 正則化</a><a href="../../../phases/03-deep-learning-core/08-weight-initialization/index.html">08 Weight Initialization and Training Stability</a><a href="../../../phases/03-deep-learning-core/09-learning-rate-schedules/index.html">09 学習率スケジュールとウォームアップ</a><a href="../../../phases/03-deep-learning-core/10-mini-framework/index.html">10 ミニフレームワークを自作する</a><a href="../../../phases/03-deep-learning-core/11-intro-to-pytorch/index.html">11 PyTorch入門</a><a href="../../../phases/03-deep-learning-core/12-intro-to-jax/index.html">12 JAX入門</a><a href="../../../phases/03-deep-learning-core/13-debugging-neural-networks/index.html">13 ニューラルネットワークのデバッグ</a><a href="../../../phases/03-deep-learning-core/14-experiment-tracking-sweeps/index.html">14 実験トラッキングとハイパーパラメータスイープ</a></div><a class="nav-item" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/03-deep-learning-core/index.html">03 ディープラーニングのコア</a><span>/</span><span>活性化関数</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">活性化関数</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: レッスン03.03（逆伝播）</span></div>
+</header>
+<article class="content">
+<div class="motto">非線形性がないと、100層のネットワークは凝った行列積にすぎません。活性化は、ニューラルネットワークが曲線で考えられるようにするゲートです。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>シグモイド、tanh、ReLU、Leaky ReLU、GELU、Swish、ソフトマックスを、それぞれの導関数とともにゼロから実装する</li><li>10 層以上の異なる活性化で活性化マグニチュードを測定し、勾配消失問題を診断する</li><li>ReLU ネットワークの死んだニューロンを検出し、GELU がこの失敗モードを避ける理由を説明する</li><li>与えられたアーキテクチャ (transformer、CNN、RNN、出力層) に適した活性化関数を選択する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">2 つの線形変換を積み上げる：<span class="math-inline" data-math="inline">y = W_2(W_1 x + b_1) + b_2</span>。展開すると：<span class="math-inline" data-math="inline">y = W_2 W_1 x + W_2 b_1 + b_2</span>。これは単なる <span class="math-inline" data-math="inline">y = Ax + c</span> -- 1 つの線形変換である。線形層を何層積んでも結果は 1 つの行列積に縮約される。100 層のネットワークは 1 層と同じ表現力を持つ。</p><p>これは理論的な興味の対象ではありません。深い線形ネットワークは文字通り XOR を学習できず、渦巻きデータセットを分類できず、顔を認識できません。活性化関数がなければ、深さは錯覚です。</p><p>活性化関数は線形性を破る。各層の出力を非線形関数を通じて歪め、ネットワークに決定境界を曲げる能力、任意の関数を近似する能力、そして実際に学習する能力を与える。しかし誤った活性化を選ぶと、勾配がゼロに消える（深層ネットワークのsigmoid）、無限に爆発する（適切な初期化なしの非有界な活性化）、またはニューロンが永久に死ぬ（大きな負のバイアスを持つReLU）。活性化関数の選択は、ネットワークが学習するかどうかを直接決める。</p><h2 id="the-concept" class="">概念</h2><h3 id="why-nonlinearity-is-necessary">なぜ非線形性が必要なのか</h3><p>行列積は合成可能である。ベクトルに行列 <span class="math-inline" data-math="inline">A</span> を掛けてから行列 <span class="math-inline" data-math="inline">B</span> を掛けることは、<span class="math-inline" data-math="inline">AB</span> を掛けることと同じである。これは、10個の線形層を積み重ねることが、大きな1つの行列を持つ1つの線形層と数学的に等価であることを意味する。すべてのパラメータ、すべての深さは無駄である。鎖を切るものが必要である。それが活性化関数の役割である。</p><p>ここに証明があります。線形レイヤーは<span class="math-inline" data-math="inline">f(x) = Wx + b</span>を計算します。2つ積み上げます:</p><div class="math-display" data-math="display">\begin{aligned}
+\text{Layer 1:} \quad h &amp;= W_1 x + b_1 \\
+\text{Layer 2:} \quad y &amp;= W_2 h + b_2
+\end{aligned}</div><p>代入：</p><div class="math-display" data-math="display">\begin{aligned}
+y &amp;= W_2 (W_1 x + b_1) + b_2 \\
+y &amp;= (W_2 W_1) x + (W_2 b_1 + b_2) \\
+y &amp;= A x + c
+\end{aligned}</div><p>1つのレイヤー。レイヤー間に非線形活性化 <span class="math-inline" data-math="inline">g()</span> を挿入します:</p><div class="math-display" data-math="display">\begin{aligned}
+h &amp;= g(W_1 x + b_1) \\
+y &amp;= W_2 h + b_2
+\end{aligned}</div><p>次に置換が破綻します。<span class="math-inline" data-math="inline">W_2 g(W_1 x + b_1) + b_2</span>は単一の線形変換に還元できません。ネットワークは非線形関数を表現できます。活性化関数を持つ層を追加するたびに、表現力が増します。</p><h3 id="sigmoid">シグモイド</h3><p>ニューラルネットワークの元の活性化関数。</p><div class="math-display" data-math="display">\text{sigmoid}(x) = \frac{1}{1 + e^{-x}}</div><p>出力範囲：(0, 1)。滑らかで微分可能であり、任意の実数を確率に似た値に写像します。</p><p>導関数:</p><div class="math-display" data-math="display">\text{sigmoid}'(x) = \text{sigmoid}(x) \cdot (1 - \text{sigmoid}(x))</div><p>この微分の最大値は0.25で、<code>x = 0</code> で発生します。逆伝播では、勾配はレイヤーを通って乗算されます。10層のシグモイドでは、勾配は最大0.25で10回乗算されます：</p><div class="math-display" data-math="display">0.25^{10} = 0.000000953674</div><p>元信号の 100万分の1未満。これが消えていく勾配の問題だ。初期層の勾配は非常に小さくなり、重みはほとんど更新されない。ネットワークは学習しているように見える――後の層では損失が減少する――が、最初の層は凍結されている。深層のシグモイドネットワークは単に学習しない。</p><p>追加の問題：シグモイド出力は常に正（0〜1）なので、重みの勾配は常に同じ符号になる。これは勾配降下中にジグザグを引き起こす。</p><h3 id="tanh">Tanh</h3><p>シグモイドの中心版。</p><div class="math-display" data-math="display">\tanh(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}}</div><p>出力範囲：(-1, 1)。ゼロ中心であり、ジグザグ問題を排除します。</p><p>導関数:</p><div class="math-display" data-math="display">\tanh'(x) = 1 - \tanh(x)^2</div><p>最大微分は <span class="math-inline" data-math="inline">x = 0</span> で 1.0 — シグモイドより4倍良い。しかし消失勾配問題は依然として存在する。大きな正または負の入力では、微分はゼロに近づく。10層でも勾配はつぶれるが、攻撃的ではない。</p><h3 id="relu-the-breakthrough">ReLU：ブレークスルー</h3><p>プルーフード・リニア・ユニット（Rectified Linear Unit）。2010年にNairとHintonがディープラーニングで普及させました（関数自体はFukushimaの1969年の研究にさかのぼります）。これがすべてを変えました。</p><div class="math-display" data-math="display">\text{relu}(x) = \max(0, x)</div><p>出力範囲：<span class="math-inline" data-math="inline">[0, \infty)</span>。導関数は自明に単純です：</p><div class="math-display" data-math="display">\text{relu}'(x) = \begin{cases} 1 &amp; \text{if } x &gt; 0 \\ 0 &amp; \text{if } x \le 0 \end{cases}</div><p>正の入力に対する勾配消失なし。勾配はちょうど1で、そのまま通過する。これが深いネットワークが学習可能になった理由 -- ReLUは層をまたいで勾配の大きさを保持する。</p><p>しかし失敗モードがある:デッドニューロン問題。ニューロンの重み付き入力が常に負(大きな負のバイアスや不運な重み初期化のため)なら、その出力は常にゼロ、その勾配は常にゼロで、決して更新されない。恒久的に死んでいる。実際には、ReLUネットワークの10〜40%のニューロンが訓練中に死ぬことがある。</p><h3 id="leaky-relu">Leaky ReLU</h3><p>死んだニューロンへの最も簡単な対処。</p><div class="math-display" data-math="display">\text{leaky\_relu}(x) = \begin{cases} x &amp; \text{if } x &gt; 0 \\ \alpha x &amp; \text{if } x \le 0 \end{cases}</div><p>ここで <span class="math-inline" data-math="inline">\alpha</span> は通常 0.01 の小さな定数です。負の側は 0 ではなく小さな傾きを持つため、死んだニューロンでも勾配信号を受け取り、回復できます。</p><h3 id="gelu-the-modern-default">GELU：現代のデフォルト</h3><p>Gaussian Error Linear Unit（ガウス誤差線形ユニット）。2016 年に Hendrycks と Gimpel が導入。BERT、GPT、およびほとんどの現代的な Transformer のデフォルト活性化関数。</p><div class="math-display" data-math="display">\text{gelu}(x) = x \cdot \Phi(x)</div><p>ここで <span class="math-inline" data-math="inline">\Phi(x)</span> は標準正規分布の累積分布関数です。実務で使われる近似：</p><div class="math-display" data-math="display">\text{gelu}(x) \approx 0.5 \cdot x \cdot \left(1 + \tanh\left(\sqrt{2/\pi} \cdot (x + 0.044715 \cdot x^3)\right)\right)</div><p>GELUはどこでも滑らかで、小さな負の値も許容します（ReLUのように0でハードにクリップしません）。また確率的な解釈があり、ガウス分布の下で入力が正である可能性に応じて各入力に重み付けを与えます。この滑らかなゲーティングは、より良い勾配の流れを提供し、死んだニューロンの問題を完全に回避するため、TransformerアーキテクチャにおいてReLUを上回ります。</p><h3 id="swish-silu">Swish / SiLU</h3><p>自己ゲート活性化は、Ramachandran et al. が 2017 年に自動探索を通じて発見しました。</p><div class="math-display" data-math="display">\text{swish}(x) = x \cdot \text{sigmoid}(x)</div><p>Swish は正式には <span class="math-inline" data-math="inline">x \cdot \text{sigmoid}(x)</span> です。Google は活性化関数空間を自動探索することでこれを発見しました——ニューラルネットワークがニューラルネットワークの一部設計をしました。</p><p>GELU に似ており、スムーズで非単調、小さな負の値を許容する。違いは微妙である：Swish はゲーティングにシグモイドを使うが、GELU はガウス CDF を使う。実際には性能はほぼ同じである。Swish は EfficientNet や一部のビジョンモデルで使われる。GELU は言語モデルで支配的である。</p><h3 id="softmax-the-output-activation">ソフトマックス: 出力活性化</h3><p>隠れ層では使われない。Softmaxは生スコア（ロジット）のベクトルを確率分布に変換する。</p><div class="math-display" data-math="display">\text{softmax}(x_i) = \frac{e^{x_i}}{\sum_j e^{x_j}}</div><p>すべての出力は0と1の間です。すべての出力の合計は1です。これにより、多クラス分類の標準的な最終活性化になります。最大のロジットが最高の確率を得ますが、argmaxとは異なり、softmaxは微分可能で、相対的な信頼度に関する情報を保持します。</p><h3 id="comparison-of-shapes">形状の比較</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph LR
+    subgraph "Activation Functions"
+        S["Sigmoid&lt;br/&gt;Range: (0,1)&lt;br/&gt;Saturates both ends"]
+        T["Tanh&lt;br/&gt;Range: (-1,1)&lt;br/&gt;Zero-centered"]
+        R["ReLU&lt;br/&gt;Range: [0,inf)&lt;br/&gt;Dead neurons"]
+        G["GELU&lt;br/&gt;Range: ~(-0.17,inf)&lt;br/&gt;Smooth gating"]
+    end
+    S --&gt;|"Vanishing gradient"| Problem["Deep networks&lt;br/&gt;don't train"]
+    T --&gt;|"Less severe but&lt;br/&gt;still vanishes"| Problem
+    R --&gt;|"Gradient = 1&lt;br/&gt;for x &gt; 0"| Solution["Deep networks&lt;br/&gt;train fast"]
+    G --&gt;|"Smooth gradient&lt;br/&gt;everywhere"| Solution</div></div></div></details><h3 id="gradient-flow-comparison">勾配フローの比較</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph TD
+    Input["Input Signal"] --&gt; L1["Layer 1"]
+    L1 --&gt; L5["Layer 5"]
+    L5 --&gt; L10["Layer 10"]
+    L10 --&gt; Output["Output"]
+
+    subgraph "Gradient at Layer 1"
+        SigGrad["Sigmoid: ~0.000001"]
+        TanhGrad["Tanh: ~0.001"]
+        ReluGrad["ReLU: ~1.0"]
+        GeluGrad["GELU: ~0.8"]
+    end</div></div></div></details><h3 id="which-activation-when">どの Activation を使うか</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">flowchart TD
+    Start["What are you building?"] --&gt; Hidden{"Hidden layers&lt;br/&gt;or output?"}
+
+    Hidden --&gt;|"Hidden layers"| Arch{"Architecture?"}
+    Hidden --&gt;|"Output layer"| Task{"Task type?"}
+
+    Arch --&gt;|"Transformer / NLP"| GELU["Use GELU"]
+    Arch --&gt;|"CNN / Vision"| ReLU["Use ReLU or Swish"]
+    Arch --&gt;|"RNN / LSTM"| Tanh["Use Tanh"]
+    Arch --&gt;|"Simple MLP"| ReLU2["Use ReLU"]
+
+    Task --&gt;|"Binary classification"| Sigmoid["Use Sigmoid"]
+    Task --&gt;|"Multi-class classification"| Softmax["Use Softmax"]
+    Task --&gt;|"Regression"| Linear["Use Linear (no activation)"]</div></div></div></details><div class="lesson-figure" data-figure="softmax-temperature"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">softmax-temperature</span><span class="figure-note">静的ビルドではインタラクティブな図は省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-implement-all-activation-functions-with-derivatives">ステップ 1: すべての活性化関数を導関数とともに実装（Implement All Activation Functions with Derivatives）</h3><p>各関数は単一のfloatを受け取り、floatを返します。各導関数関数は同じ入力を受け取り、勾配を返します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import math
+
+def sigmoid(x):
+    x = max(-500, min(500, x))
+    return 1.0 / (1.0 + math.exp(-x))
+
+def sigmoid_derivative(x):
+    s = sigmoid(x)
+    return s * (1 - s)
+
+def tanh_act(x):
+    return math.tanh(x)
+
+def tanh_derivative(x):
+    t = math.tanh(x)
+    return 1 - t * t
+
+def relu(x):
+    return max(0.0, x)
+
+def relu_derivative(x):
+    return 1.0 if x &gt; 0 else 0.0
+
+def leaky_relu(x, alpha=0.01):
+    return x if x &gt; 0 else alpha * x
+
+def leaky_relu_derivative(x, alpha=0.01):
+    return 1.0 if x &gt; 0 else alpha
+
+def gelu(x):
+    return 0.5 * x * (1 + math.tanh(math.sqrt(2 / math.pi) * (x + 0.044715 * x ** 3)))
+
+def gelu_derivative(x):
+    phi = 0.5 * (1 + math.erf(x / math.sqrt(2)))
+    pdf = math.exp(-0.5 * x * x) / math.sqrt(2 * math.pi)
+    return phi + x * pdf
+
+def swish(x):
+    return x * sigmoid(x)
+
+def swish_derivative(x):
+    s = sigmoid(x)
+    return s + x * s * (1 - s)
+
+def softmax(xs):
+    max_x = max(xs)
+    exps = [math.exp(x - max_x) for x in xs]
+    total = sum(exps)
+    return [e / total for e in exps]">Copy</button><code><span class="syn-keyword">import</span> math
+
+<span class="syn-keyword">def</span> sigmoid(x):
+    x = max(-<span class="syn-number">500</span>, min(<span class="syn-number">500</span>, x))
+    <span class="syn-keyword">return</span> <span class="syn-number">1.0</span> / (<span class="syn-number">1.0</span> + math.exp(-x))
+
+<span class="syn-keyword">def</span> sigmoid_derivative(x):
+    s = sigmoid(x)
+    <span class="syn-keyword">return</span> s * (<span class="syn-number">1</span> - s)
+
+<span class="syn-keyword">def</span> tanh_act(x):
+    <span class="syn-keyword">return</span> math.tanh(x)
+
+<span class="syn-keyword">def</span> tanh_derivative(x):
+    t = math.tanh(x)
+    <span class="syn-keyword">return</span> <span class="syn-number">1</span> - t * t
+
+<span class="syn-keyword">def</span> relu(x):
+    <span class="syn-keyword">return</span> max(<span class="syn-number">0.0</span>, x)
+
+<span class="syn-keyword">def</span> relu_derivative(x):
+    <span class="syn-keyword">return</span> <span class="syn-number">1.0</span> <span class="syn-keyword">if</span> x &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+
+<span class="syn-keyword">def</span> leaky_relu(x, alpha=<span class="syn-number">0.01</span>):
+    <span class="syn-keyword">return</span> x <span class="syn-keyword">if</span> x &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> alpha * x
+
+<span class="syn-keyword">def</span> leaky_relu_derivative(x, alpha=<span class="syn-number">0.01</span>):
+    <span class="syn-keyword">return</span> <span class="syn-number">1.0</span> <span class="syn-keyword">if</span> x &gt; <span class="syn-number">0</span> <span class="syn-keyword">else</span> alpha
+
+<span class="syn-keyword">def</span> gelu(x):
+    <span class="syn-keyword">return</span> <span class="syn-number">0.5</span> * x * (<span class="syn-number">1</span> + math.tanh(math.sqrt(<span class="syn-number">2</span> / math.pi) * (x + <span class="syn-number">0.044715</span> * x ** <span class="syn-number">3</span>)))
+
+<span class="syn-keyword">def</span> gelu_derivative(x):
+    phi = <span class="syn-number">0.5</span> * (<span class="syn-number">1</span> + math.erf(x / math.sqrt(<span class="syn-number">2</span>)))
+    pdf = math.exp(-<span class="syn-number">0.5</span> * x * x) / math.sqrt(<span class="syn-number">2</span> * math.pi)
+    <span class="syn-keyword">return</span> phi + x * pdf
+
+<span class="syn-keyword">def</span> swish(x):
+    <span class="syn-keyword">return</span> x * sigmoid(x)
+
+<span class="syn-keyword">def</span> swish_derivative(x):
+    s = sigmoid(x)
+    <span class="syn-keyword">return</span> s + x * s * (<span class="syn-number">1</span> - s)
+
+<span class="syn-keyword">def</span> softmax(xs):
+    max_x = max(xs)
+    exps = [math.exp(x - max_x) <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> xs]
+    total = sum(exps)
+    <span class="syn-keyword">return</span> [e / total <span class="syn-keyword">for</span> e <span class="syn-keyword">in</span> exps]</code></pre><h3 id="step-2-visualize-where-gradients-die">ステップ2: 勾配が消える箇所の可視化</h3><p>-5 から 5 まで 100 個の等間隔の点で勾配を計算する。各アクティベーションの勾配がほぼゼロになる場所を示すテキストヒストグラムを出力する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def gradient_scan(name, derivative_fn, start=-5, end=5, n=100):
+    step = (end - start) / n
+    near_zero = 0
+    healthy = 0
+    for i in range(n):
+        x = start + i * step
+        g = derivative_fn(x)
+        if abs(g) &lt; 0.01:
+            near_zero += 1
+        else:
+            healthy += 1
+    pct_dead = near_zero / n * 100
+    print(f"{name:15s}: {healthy:3d} healthy, {near_zero:3d} near-zero ({pct_dead:.0f}% dead zone)")
+
+gradient_scan("Sigmoid", sigmoid_derivative)
+gradient_scan("Tanh", tanh_derivative)
+gradient_scan("ReLU", relu_derivative)
+gradient_scan("Leaky ReLU", leaky_relu_derivative)
+gradient_scan("GELU", gelu_derivative)
+gradient_scan("Swish", swish_derivative)'>Copy</button><code><span class="syn-keyword">def</span> gradient_scan(name, derivative_fn, start=-<span class="syn-number">5</span>, end=<span class="syn-number">5</span>, n=<span class="syn-number">100</span>):
+    step = (end - start) / n
+    near_zero = <span class="syn-number">0</span>
+    healthy = <span class="syn-number">0</span>
+    <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(n):
+        x = start + i * step
+        g = derivative_fn(x)
+        <span class="syn-keyword">if</span> abs(g) &lt; <span class="syn-number">0.01</span>:
+            near_zero += <span class="syn-number">1</span>
+        <span class="syn-keyword">else</span>:
+            healthy += <span class="syn-number">1</span>
+    pct_dead = near_zero / n * <span class="syn-number">100</span>
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"{name:15s}: {healthy:3d} healthy, {near_zero:3d} near-zero ({pct_dead:.0f}% dead zone)"</span>)
+
+gradient_scan(<span class="syn-string">"Sigmoid"</span>, sigmoid_derivative)
+gradient_scan(<span class="syn-string">"Tanh"</span>, tanh_derivative)
+gradient_scan(<span class="syn-string">"ReLU"</span>, relu_derivative)
+gradient_scan(<span class="syn-string">"Leaky ReLU"</span>, leaky_relu_derivative)
+gradient_scan(<span class="syn-string">"GELU"</span>, gelu_derivative)
+gradient_scan(<span class="syn-string">"Swish"</span>, swish_derivative)</code></pre><h3 id="step-3-vanishing-gradient-experiment">ステップ 3: 消失勾配実験</h3><p>信号をシグモイドとReLUのN層にフォワードパスし、活性化の大きさがどう変化するかを測る。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import random
+
+def vanishing_gradient_experiment(activation_fn, name, n_layers=10, n_inputs=5):
+    random.seed(42)
+    values = [random.gauss(0, 1) for _ in range(n_inputs)]
+
+    print(f"\n{name} through {n_layers} layers:")
+    for layer in range(n_layers):
+        weights = [random.gauss(0, 1) for _ in range(n_inputs)]
+        z = sum(w * v for w, v in zip(weights, values))
+        activated = activation_fn(z)
+        magnitude = abs(activated)
+        bar = "#" * int(magnitude * 20)
+        print(f"  Layer {layer+1:2d}: magnitude = {magnitude:.6f} {bar}")
+        values = [activated] * n_inputs
+
+vanishing_gradient_experiment(sigmoid, "Sigmoid")
+vanishing_gradient_experiment(relu, "ReLU")
+vanishing_gradient_experiment(gelu, "GELU")'>Copy</button><code><span class="syn-keyword">import</span> random
+
+<span class="syn-keyword">def</span> vanishing_gradient_experiment(activation_fn, name, n_layers=<span class="syn-number">10</span>, n_inputs=<span class="syn-number">5</span>):
+    random.seed(<span class="syn-number">42</span>)
+    values = [random.gauss(<span class="syn-number">0</span>, <span class="syn-number">1</span>) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n_inputs)]
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n{name} through {n_layers} layers:"</span>)
+    <span class="syn-keyword">for</span> layer <span class="syn-keyword">in</span> range(n_layers):
+        weights = [random.gauss(<span class="syn-number">0</span>, <span class="syn-number">1</span>) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n_inputs)]
+        z = sum(w * v <span class="syn-keyword">for</span> w, v <span class="syn-keyword">in</span> zip(weights, values))
+        activated = activation_fn(z)
+        magnitude = abs(activated)
+        bar = <span class="syn-string">" TOK0 
+        print(f"</span>  Layer {layer+<span class="syn-number">1</span>:2d}: magnitude = {magnitude:.6f} {bar}<span class="syn-string">")
+        values = [activated] * n_inputs
+
+vanishing_gradient_experiment(sigmoid, "</span>Sigmoid<span class="syn-string">")
+vanishing_gradient_experiment(relu, "</span>ReLU<span class="syn-string">")
+vanishing_gradient_experiment(gelu, "</span>GELU")</code></pre><h3 id="step-4-dead-neuron-detector">ステップ 4: 死んだニューロン検出器</h3><p>ReLUネットワークを作成し、ランダム入力を通して、決して発火しないニューロンがいくつあるか数える。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def dead_neuron_detector(n_inputs=5, hidden_size=20, n_samples=1000):
+    random.seed(0)
+    weights = [[random.gauss(0, 1) for _ in range(n_inputs)] for _ in range(hidden_size)]
+    biases = [random.gauss(0, 1) for _ in range(hidden_size)]
+
+    fire_counts = [0] * hidden_size
+
+    for _ in range(n_samples):
+        inputs = [random.gauss(0, 1) for _ in range(n_inputs)]
+        for neuron_idx in range(hidden_size):
+            z = sum(w * x for w, x in zip(weights[neuron_idx], inputs)) + biases[neuron_idx]
+            if relu(z) &gt; 0:
+                fire_counts[neuron_idx] += 1
+
+    dead = sum(1 for c in fire_counts if c == 0)
+    rarely_fire = sum(1 for c in fire_counts if 0 &lt; c &lt; n_samples * 0.05)
+    healthy = hidden_size - dead - rarely_fire
+
+    print(f"\nDead Neuron Report ({hidden_size} neurons, {n_samples} samples):")
+    print(f"  Dead (never fired):     {dead}")
+    print(f"  Barely alive (&lt;5%):     {rarely_fire}")
+    print(f"  Healthy:                {healthy}")
+    print(f"  Dead neuron rate:       {dead/hidden_size*100:.1f}%")
+
+    for i, c in enumerate(fire_counts):
+        status = "DEAD" if c == 0 else "WEAK" if c &lt; n_samples * 0.05 else "OK"
+        bar = "#" * (c * 40 // n_samples)
+        print(f"  Neuron {i:2d}: {c:4d}/{n_samples} fires [{status:4s}] {bar}")
+
+dead_neuron_detector()'>Copy</button><code><span class="syn-keyword">def</span> dead_neuron_detector(n_inputs=<span class="syn-number">5</span>, hidden_size=<span class="syn-number">20</span>, n_samples=<span class="syn-number">1000</span>):
+    random.seed(<span class="syn-number">0</span>)
+    weights = [[random.gauss(<span class="syn-number">0</span>, <span class="syn-number">1</span>) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n_inputs)] <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(hidden_size)]
+    biases = [random.gauss(<span class="syn-number">0</span>, <span class="syn-number">1</span>) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(hidden_size)]
+
+    fire_counts = [<span class="syn-number">0</span>] * hidden_size
+
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n_samples):
+        inputs = [random.gauss(<span class="syn-number">0</span>, <span class="syn-number">1</span>) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n_inputs)]
+        <span class="syn-keyword">for</span> neuron_idx <span class="syn-keyword">in</span> range(hidden_size):
+            z = sum(w * x <span class="syn-keyword">for</span> w, x <span class="syn-keyword">in</span> zip(weights[neuron_idx], inputs)) + biases[neuron_idx]
+            <span class="syn-keyword">if</span> relu(z) &gt; <span class="syn-number">0</span>:
+                fire_counts[neuron_idx] += <span class="syn-number">1</span>
+
+    dead = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> fire_counts <span class="syn-keyword">if</span> c == <span class="syn-number">0</span>)
+    rarely_fire = sum(<span class="syn-number">1</span> <span class="syn-keyword">for</span> c <span class="syn-keyword">in</span> fire_counts <span class="syn-keyword">if</span> <span class="syn-number">0</span> &lt; c &lt; n_samples * <span class="syn-number">0.05</span>)
+    healthy = hidden_size - dead - rarely_fire
+
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\nDead Neuron Report ({hidden_size} neurons, {n_samples} samples):"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Dead (never fired):     {dead}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Barely alive (&lt;5%):     {rarely_fire}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Healthy:                {healthy}"</span>)
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  Dead neuron rate:       {dead/hidden_size*100:.1f}%"</span>)
+
+    <span class="syn-keyword">for</span> i, c <span class="syn-keyword">in</span> enumerate(fire_counts):
+        status = <span class="syn-string">"DEAD"</span> <span class="syn-keyword">if</span> c == <span class="syn-number">0</span> <span class="syn-keyword">else</span> <span class="syn-string">"WEAK"</span> <span class="syn-keyword">if</span> c &lt; n_samples * <span class="syn-number">0.05</span> <span class="syn-keyword">else</span> <span class="syn-string">"OK"</span>
+        bar = <span class="syn-string">" TOK0 
+        print(f"</span>  Neuron {i:2d}: {c:4d}/{n_samples} fires [{status:4s}] {bar}")
+
+dead_neuron_detector()</code></pre><h3 id="step-5-training-comparison-sigmoid-vs-relu-vs-gelu">ステップ5：学習の比較 — シグモイド vs ReLU vs GELU</h3><p>円データセット（円の内側の点はクラス1、円の外側はクラス0）上の同じ2層ネットワークを、3つの異なる活性化関数で学習する。収束速度を比較する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def make_circle_data(n=200, seed=42):
+    random.seed(seed)
+    data = []
+    for _ in range(n):
+        x = random.uniform(-2, 2)
+        y = random.uniform(-2, 2)
+        label = 1.0 if x * x + y * y &lt; 1.5 else 0.0
+        data.append(([x, y], label))
+    return data
+
+
+class ActivationNetwork:
+    def __init__(self, activation_fn, activation_deriv, hidden_size=8, lr=0.1):
+        random.seed(0)
+        self.act = activation_fn
+        self.act_d = activation_deriv
+        self.lr = lr
+        self.hidden_size = hidden_size
+
+        self.w1 = [[random.gauss(0, 0.5) for _ in range(2)] for _ in range(hidden_size)]
+        self.b1 = [0.0] * hidden_size
+        self.w2 = [random.gauss(0, 0.5) for _ in range(hidden_size)]
+        self.b2 = 0.0
+
+    def forward(self, x):
+        self.x = x
+        self.z1 = []
+        self.h = []
+        for i in range(self.hidden_size):
+            z = self.w1[i][0] * x[0] + self.w1[i][1] * x[1] + self.b1[i]
+            self.z1.append(z)
+            self.h.append(self.act(z))
+
+        self.z2 = sum(self.w2[i] * self.h[i] for i in range(self.hidden_size)) + self.b2
+        self.out = sigmoid(self.z2)
+        return self.out
+
+    def backward(self, target):
+        error = self.out - target
+        d_out = error * self.out * (1 - self.out)
+
+        for i in range(self.hidden_size):
+            d_h = d_out * self.w2[i] * self.act_d(self.z1[i])
+            self.w2[i] -= self.lr * d_out * self.h[i]
+            for j in range(2):
+                self.w1[i][j] -= self.lr * d_h * self.x[j]
+            self.b1[i] -= self.lr * d_h
+        self.b2 -= self.lr * d_out
+
+    def train(self, data, epochs=200):
+        losses = []
+        for epoch in range(epochs):
+            total_loss = 0
+            correct = 0
+            for x, y in data:
+                pred = self.forward(x)
+                self.backward(y)
+                total_loss += (pred - y) ** 2
+                if (pred &gt;= 0.5) == (y &gt;= 0.5):
+                    correct += 1
+            avg_loss = total_loss / len(data)
+            accuracy = correct / len(data) * 100
+            losses.append(avg_loss)
+            if epoch % 50 == 0 or epoch == epochs - 1:
+                print(f"    Epoch {epoch:3d}: loss={avg_loss:.4f}, accuracy={accuracy:.1f}%")
+        return losses
+
+
+data = make_circle_data()
+
+configs = [
+    ("Sigmoid", sigmoid, sigmoid_derivative),
+    ("ReLU", relu, relu_derivative),
+    ("GELU", gelu, gelu_derivative),
+]
+
+results = {}
+for name, act_fn, act_d_fn in configs:
+    print(f"\n=== Training with {name} ===")
+    net = ActivationNetwork(act_fn, act_d_fn, hidden_size=8, lr=0.1)
+    losses = net.train(data, epochs=200)
+    results[name] = losses
+
+print("\n=== Final Loss Comparison ===")
+for name, losses in results.items():
+    print(f"  {name:10s}: start={losses[0]:.4f} -&gt; end={losses[-1]:.4f} (improvement: {(1 - losses[-1]/losses[0])*100:.1f}%)")'>Copy</button><code><span class="syn-keyword">def</span> make_circle_data(n=<span class="syn-number">200</span>, seed=<span class="syn-number">42</span>):
+    random.seed(seed)
+    data = []
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(n):
+        x = random.uniform(-<span class="syn-number">2</span>, <span class="syn-number">2</span>)
+        y = random.uniform(-<span class="syn-number">2</span>, <span class="syn-number">2</span>)
+        label = <span class="syn-number">1.0</span> <span class="syn-keyword">if</span> x * x + y * y &lt; <span class="syn-number">1.5</span> <span class="syn-keyword">else</span> <span class="syn-number">0.0</span>
+        data.append(([x, y], label))
+    <span class="syn-keyword">return</span> data
+
+
+<span class="syn-keyword">class</span> ActivationNetwork:
+    <span class="syn-keyword">def</span> __init__(<span class="syn-keyword">self</span>, activation_fn, activation_deriv, hidden_size=<span class="syn-number">8</span>, lr=<span class="syn-number">0.1</span>):
+        random.seed(<span class="syn-number">0</span>)
+        <span class="syn-keyword">self</span>.act = activation_fn
+        <span class="syn-keyword">self</span>.act_d = activation_deriv
+        <span class="syn-keyword">self</span>.lr = lr
+        <span class="syn-keyword">self</span>.hidden_size = hidden_size
+
+        <span class="syn-keyword">self</span>.w1 = [[random.gauss(<span class="syn-number">0</span>, <span class="syn-number">0.5</span>) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(<span class="syn-number">2</span>)] <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(hidden_size)]
+        <span class="syn-keyword">self</span>.b1 = [<span class="syn-number">0.0</span>] * hidden_size
+        <span class="syn-keyword">self</span>.w2 = [random.gauss(<span class="syn-number">0</span>, <span class="syn-number">0.5</span>) <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> range(hidden_size)]
+        <span class="syn-keyword">self</span>.b2 = <span class="syn-number">0.0</span>
+
+    <span class="syn-keyword">def</span> forward(<span class="syn-keyword">self</span>, x):
+        <span class="syn-keyword">self</span>.x = x
+        <span class="syn-keyword">self</span>.z1 = []
+        <span class="syn-keyword">self</span>.h = []
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.hidden_size):
+            z = <span class="syn-keyword">self</span>.w1[i][<span class="syn-number">0</span>] * x[<span class="syn-number">0</span>] + <span class="syn-keyword">self</span>.w1[i][<span class="syn-number">1</span>] * x[<span class="syn-number">1</span>] + <span class="syn-keyword">self</span>.b1[i]
+            <span class="syn-keyword">self</span>.z1.append(z)
+            <span class="syn-keyword">self</span>.h.append(<span class="syn-keyword">self</span>.act(z))
+
+        <span class="syn-keyword">self</span>.z2 = sum(<span class="syn-keyword">self</span>.w2[i] * <span class="syn-keyword">self</span>.h[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.hidden_size)) + <span class="syn-keyword">self</span>.b2
+        <span class="syn-keyword">self</span>.out = sigmoid(<span class="syn-keyword">self</span>.z2)
+        <span class="syn-keyword">return</span> <span class="syn-keyword">self</span>.out
+
+    <span class="syn-keyword">def</span> backward(<span class="syn-keyword">self</span>, target):
+        error = <span class="syn-keyword">self</span>.out - target
+        d_out = error * <span class="syn-keyword">self</span>.out * (<span class="syn-number">1</span> - <span class="syn-keyword">self</span>.out)
+
+        <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> range(<span class="syn-keyword">self</span>.hidden_size):
+            d_h = d_out * <span class="syn-keyword">self</span>.w2[i] * <span class="syn-keyword">self</span>.act_d(<span class="syn-keyword">self</span>.z1[i])
+            <span class="syn-keyword">self</span>.w2[i] -= <span class="syn-keyword">self</span>.lr * d_out * <span class="syn-keyword">self</span>.h[i]
+            <span class="syn-keyword">for</span> j <span class="syn-keyword">in</span> range(<span class="syn-number">2</span>):
+                <span class="syn-keyword">self</span>.w1[i][j] -= <span class="syn-keyword">self</span>.lr * d_h * <span class="syn-keyword">self</span>.x[j]
+            <span class="syn-keyword">self</span>.b1[i] -= <span class="syn-keyword">self</span>.lr * d_h
+        <span class="syn-keyword">self</span>.b2 -= <span class="syn-keyword">self</span>.lr * d_out
+
+    <span class="syn-keyword">def</span> train(<span class="syn-keyword">self</span>, data, epochs=<span class="syn-number">200</span>):
+        losses = []
+        <span class="syn-keyword">for</span> epoch <span class="syn-keyword">in</span> range(epochs):
+            total_loss = <span class="syn-number">0</span>
+            correct = <span class="syn-number">0</span>
+            <span class="syn-keyword">for</span> x, y <span class="syn-keyword">in</span> data:
+                pred = <span class="syn-keyword">self</span>.forward(x)
+                <span class="syn-keyword">self</span>.backward(y)
+                total_loss += (pred - y) ** <span class="syn-number">2</span>
+                <span class="syn-keyword">if</span> (pred &gt;= <span class="syn-number">0.5</span>) == (y &gt;= <span class="syn-number">0.5</span>):
+                    correct += <span class="syn-number">1</span>
+            avg_loss = total_loss / len(data)
+            accuracy = correct / len(data) * <span class="syn-number">100</span>
+            losses.append(avg_loss)
+            <span class="syn-keyword">if</span> epoch % <span class="syn-number">50</span> == <span class="syn-number">0</span> <span class="syn-keyword">or</span> epoch == epochs - <span class="syn-number">1</span>:
+                <span class="syn-keyword">print</span>(f<span class="syn-string">"    Epoch {epoch:3d}: loss={avg_loss:.4f}, accuracy={accuracy:.1f}%"</span>)
+        <span class="syn-keyword">return</span> losses
+
+
+data = make_circle_data()
+
+configs = [
+    (<span class="syn-string">"Sigmoid"</span>, sigmoid, sigmoid_derivative),
+    (<span class="syn-string">"ReLU"</span>, relu, relu_derivative),
+    (<span class="syn-string">"GELU"</span>, gelu, gelu_derivative),
+]
+
+results = {}
+<span class="syn-keyword">for</span> name, act_fn, act_d_fn <span class="syn-keyword">in</span> configs:
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"\n=== Training with {name} ==="</span>)
+    net = ActivationNetwork(act_fn, act_d_fn, hidden_size=<span class="syn-number">8</span>, lr=<span class="syn-number">0.1</span>)
+    losses = net.train(data, epochs=<span class="syn-number">200</span>)
+    results[name] = losses
+
+<span class="syn-keyword">print</span>(<span class="syn-string">"\n=== Final Loss Comparison ==="</span>)
+<span class="syn-keyword">for</span> name, losses <span class="syn-keyword">in</span> results.items():
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"  {name:10s}: start={losses[0]:.4f} -&gt; end={losses[-1]:.4f} (improvement: {(1 - losses[-1]/losses[0])*100:.1f}%)"</span>)</code></pre><h2 id="use-it" class=" section-use">It を使う</h2><p>PyTorch はこれらすべてを関数形式とモジュール形式の両方で提供します:</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+x = torch.randn(4, 10)
+
+relu_out = F.relu(x)
+gelu_out = F.gelu(x)
+sigmoid_out = torch.sigmoid(x)
+swish_out = F.silu(x)
+
+logits = torch.randn(4, 5)
+probs = F.softmax(logits, dim=1)
+
+model = nn.Sequential(
+    nn.Linear(10, 64),
+    nn.GELU(),
+    nn.Linear(64, 32),
+    nn.GELU(),
+    nn.Linear(32, 5),
+)">Copy</button><code><span class="syn-keyword">import</span> torch
+<span class="syn-keyword">import</span> torch.nn <span class="syn-keyword">as</span> nn
+<span class="syn-keyword">import</span> torch.nn.functional <span class="syn-keyword">as</span> F
+
+x = torch.randn(<span class="syn-number">4</span>, <span class="syn-number">10</span>)
+
+relu_out = F.relu(x)
+gelu_out = F.gelu(x)
+sigmoid_out = torch.sigmoid(x)
+swish_out = F.silu(x)
+
+logits = torch.randn(<span class="syn-number">4</span>, <span class="syn-number">5</span>)
+probs = F.softmax(logits, dim=<span class="syn-number">1</span>)
+
+model = nn.Sequential(
+    nn.Linear(<span class="syn-number">10</span>, <span class="syn-number">64</span>),
+    nn.GELU(),
+    nn.Linear(<span class="syn-number">64</span>, <span class="syn-number">32</span>),
+    nn.GELU(),
+    nn.Linear(<span class="syn-number">32</span>, <span class="syn-number">5</span>),
+)</code></pre><p>トランスフォーマーの隠れ層: GELU。CNNの隠れ層: ReLU。分類の出力層: softmax。回帰の出力層: なし（線形）。確率の出力層: シグモイド。それだけです。これらのデフォルトから始めてください。証拠がある場合のみ変更してください。</p><p>RNN と LSTM は隠れ状態に tanh を、ゲートに sigmoid を使いますが、今ゼロから構築するなら RNN はおそらく使っていません。ReLU ネットワークでニューロンが死んでいるなら、GELU に切り替えてください。特定の理由がない限り Leaky ReLU に頼らないでください。GELU は死んだニューロンの問題を解決し、より良い勾配の流れをもたらします。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/prompt-activation-selector.md</code> -- 任意のアーキテクチャに適した活性化関数を選ぶのに役立つ再利用可能なプロンプト</li></ul><h2 id="exercises" class="">演習</h2><ol><li>負の傾き <span class="math-inline" data-math="inline">\alpha</span> が学習可能なパラメータである Parametric ReLU（PReLU）を実装する。円形データセットで学習し、固定の Leaky ReLU と比較する。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li>10ではなく50レイヤーで勾配消失実験を実行する。sigmoid、tanh、ReLU、GELUについて、各レイヤーでのマグニチュードをプロットする。どのレイヤーで各活性化の信号が実質的にゼロになるか?</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li>ELU（Exponential Linear Unit）を実装する：<span class="math-inline" data-math="inline">\text{elu}(x) = x</span> if <span class="math-inline" data-math="inline">x \gt 0</span>, <span class="math-inline" data-math="inline">\alpha (e^x - 1)</span> if <span class="math-inline" data-math="inline">x \le 0</span>。同じネットワークでReLUとのデッドニューロン率を比較する。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li>訓練中に実行する「グラディエントヘルスモニター」を構築する：各エポックで、各層の平均勾配の大きさを計算する。いずれかの層の勾配が0.001未満または100を超える場合に警告を出力する。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li>学習比較を変更し、circles の代わりに Lesson 01 の XOR データセットを使う。XOR でどの活性化が最も速く収束するか？なぜ円の結果と異なるのか？</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>活性化関数</td><td class="col-says">「非線形部分」</td><td>各ニューロンの出力に適用され、線形性を破って、ネットワークが非線形写像を学習できるようにする関数</td></tr><tr><td>消える勾配</td><td class="col-says">「深いネットワークで勾配が消える」</td><td>活性化の導関数が1未満のとき、層を通って勾配は指数的に縮小し、初期層が学習できなくなる</td></tr><tr><td>爆発する勾配</td><td class="col-says">「勾配が爆発する」</td><td>実効倍率が1を超えると、勾配は層を通って指数的に成長し、訓練が不安定になる</td></tr><tr><td>死んだニューロン</td><td class="col-says">"学習を停止したニューロン"</td><td>入力が恒久的に負のReLUニューロン。出力0、勾配0</td></tr><tr><td>シグモイド</td><td class="col-says">「値を0-1に圧縮する」</td><td>ロジスティック関数 <span class="math-inline" data-math="inline">1/(1+e^{-x})</span> は歴史的に重要ですが、深いネットワークで勾配消失を引き起こします</td></tr><tr><td>ReLU</td><td class="col-says">「Clipは負の値をゼロにクリップする」</td><td><span class="math-inline" data-math="inline">\max(0, x)</span> -- 勾配の大きさを保つことで深層学習を実用的にした活性化関数</td></tr><tr><td>GELU</td><td class="col-says">「トランスフォーマーの活性化」</td><td>Gaussian Error Linear Unit（ガウス誤差線形ユニット）：入力が正である確率で重み付けする、滑らかな活性化関数</td></tr><tr><td>Swish/SiLU</td><td class="col-says">「自己ゲート付き ReLU」</td><td><span class="math-inline" data-math="inline">x \cdot \text{sigmoid}(x)</span>、自動探索で発見され、EfficientNet で使われる</td></tr><tr><td>ソフトマックス</td><td class="col-says">「スコアを確率に変換」</td><td>ログットのベクトルを、すべての値が(0,1)にあり合計が1になる確率分布に正規化する</td></tr><tr><td>Leaky ReLU</td><td class="col-says">「死なない ReLU」</td><td><span class="math-inline" data-math="inline">\max(\alpha x, x)</span>、ここで <span class="math-inline" data-math="inline">\alpha</span> は小さい値（0.01）で、小さな負の勾配を許すことで死んだニューロンを防ぐ</td></tr><tr><td>飽和</td><td class="col-says">「シグモイドの平坦な部分」</td><td>活性化の微分がゼロに近づく領域で、勾配の流れを妨げる</td></tr><tr><td>ロジット（Logit）</td><td class="col-says">「softmax 前の生のスコア」</td><td>softmaxやsigmoidを適用する前の最終層の、正規化されていない出力</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li>Nair &amp; Hinton、"Rectified Linear Units Improve Restricted Boltzmann Machines"（2010）— ReLUを導入し、深層ネットワークの学習を可能にした論文</li><li>Hendrycks &amp; Gimpel、"Gaussian Error Linear Units (GELUs)"（2016）— トランスフォーマーの既定となった活性化関数を導入した</li><li>Ramachandran et al., "Searching for Activation Functions" (2017) -- 自動検索を使って Swish を発見し、活性化関数の設計を自動化できることを示した</li><li>Glorot &amp; Bengio、"Understanding the difficulty of training deep feedforward neural networks"（2010）-- 消失/爆発勾配を診断し、Xavier初期化を提案した論文</li><li>Goodfellow, Bengio, Courville, "Deep Learning" Chapter 6.3 (https://www.deeplearningbook.org/) -- 隠れユニットと活性化関数の厳密な解説</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">なぜ線形層（活性化関数なし）だけでは有用なディープネットワークを構築できないのですか？</div><button type="button" class="quiz-opt">線形層を積み重ねても単一の線形変換に collapse するため、深さによる利得はありません</button><button type="button" class="quiz-opt">線形レイヤーは遅すぎます</button><button type="button" class="quiz-opt">線形レイヤーはバッチ化されたデータを扱えません</button><button type="button" class="quiz-opt">線形レイヤーにはバイアスがありません</button><div class="quiz-exp">y = W2(W1*x + b1) + b2 は y = Ax + c に簡約される。線形層をいくつ重ねても結果は 1 つの線形層と同等である。活性化関数はこの合成可能性を壊す。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">ReLU活性化関数の出力範囲はどれですか？</div><button type="button" class="quiz-opt">(-infinity, infinity)</button><button type="button" class="quiz-opt">[0, 10]</button><button type="button" class="quiz-opt">(0, 1)</button><button type="button" class="quiz-opt">(-1, 1)</button><div class="quiz-exp">ReLU(x) = max(0, x)。すべての負の入力に対して 0 を出力し、正の入力はそのまま通すため、値域は [0, infinity) になる。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">ReLUネットワークにおける「死んだニューロン」問題とは何か？</div><button type="button" class="quiz-opt">バイアスがゼロのニューロン</button><button type="button" class="quiz-opt">計算が遅すぎるニューロン</button><button type="button" class="quiz-opt">入力が永久に負で、出力と勾配が永久にゼロになるニューロン</button><button type="button" class="quiz-opt">NaN 値を生成するニューロン</button><div class="quiz-exp">ReLUニューロンの重み付き入力が常に負の場合（悪い初期化や大きな負のバイアスによる）、出力は0で勾配も0になります。ゼロ勾配はゼロ更新を意味するため、回復することはできません。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">GPTやBERTのような現代のTransformerで隠れ層のデフォルトに使われる活性化関数はどれか。</div><button type="button" class="quiz-opt">シグモイド</button><button type="button" class="quiz-opt">Tanh</button><button type="button" class="quiz-opt">GELU</button><button type="button" class="quiz-opt">ReLU</button><div class="quiz-exp">GELU（Gaussian Error Linear Unit、ガウス誤差線形ユニット）はtransformersのデフォルト活性化関数です。スムーズな勾配流れを実現し、死んだニューロンを回避し、言語モデルでReLUを上回ることが示されています。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜソフトマックスは出力層でのみ使われ、隠れ層では決して使われないのか？</div><button type="button" class="quiz-opt">それが2クラスでのみ動作します</button><button type="button" class="quiz-opt">勾配爆発を引き起こす</button><button type="button" class="quiz-opt">ベクトルを確率分布（値の合計が1）に変換します。これは分類出力には必要ですが、中間表現には必要ありません</button><button type="button" class="quiz-opt">隠れ層（hidden layers）には遅すぎる</button><div class="quiz-exp">ソフトマックスは、すべての値が(0,1)にあり合計が1になるようにベクトルを正規化し、確率分布を作ります。隠れ層は情報を保存・変換する必要があり、確率に圧縮するのではありません。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/03-deep-learning-core/03-backpropagation/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">Backpropagation From Scratch</div></a><a class="pg-next" href="../../../phases/03-deep-learning-core/05-loss-functions/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">損失関数（Loss Functions）</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>

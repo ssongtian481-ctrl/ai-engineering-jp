@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>画像の基礎｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<link rel="canonical" href="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/01-image-fundamentals/">
+<link rel="icon" href="../../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="画像の基礎｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<meta property="og:url" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/01-image-fundamentals/">
+<meta property="og:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="画像の基礎｜フェーズ04 コンピュータビジョン｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…">
+<meta name="twitter:image" content="https://gbecool42883699-stack.github.io/ai-engineering-jp/assets/og-default.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "フェーズ04 コンピュータビジョン", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/"}, {"@type": "ListItem", "position": 3, "name": "画像の基礎", "item": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/01-image-fundamentals/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "画像の基礎", "description": "検索 Ctrl K 日本語 EN 中文 ◈ 学習パス 13 00 セットアップとツール 14 01 数学の基礎 22 02 機械学習の基礎 21 03 ディープラーニングのコア 14 04 コンピュータビジョン 28 01 画像の…", "inLanguage": "ja", "url": "https://gbecool42883699-stack.github.io/ai-engineering-jp/phases/04-computer-vision/01-image-fundamentals/", "isPartOf": {"@type": "Course", "name": "AIエンジニアリング入門 日本語版"}}]</script>
+
+<link rel="stylesheet" href="../../../assets/style.css">
+</head>
+<body data-base="../../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item active" href="../../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><div class="nav-lessons"><a class="active" href="../../../phases/04-computer-vision/01-image-fundamentals/index.html">01 画像の基礎 — ピクセル、チャンネル、色空間</a><a href="../../../phases/04-computer-vision/02-convolutions-from-scratch/index.html">02 畳み込みを自分で実装する</a><a href="../../../phases/04-computer-vision/03-cnns-lenet-to-resnet/index.html">03 CNN — LeNetからResNetまで</a><a href="../../../phases/04-computer-vision/04-image-classification/index.html">04 画像分類</a><a href="../../../phases/04-computer-vision/05-transfer-learning/index.html">05 転移学習とファインチューニング</a><a href="../../../phases/04-computer-vision/06-object-detection-yolo/index.html">06 Object Detection — YOLO from Scratch</a><a href="../../../phases/04-computer-vision/07-semantic-segmentation-unet/index.html">07 セマンティックセグメンテーション — U-Net</a><a href="../../../phases/04-computer-vision/08-instance-segmentation-mask-rcnn/index.html">08 インスタンスセグメンテーション — Mask R-CNN</a><a href="../../../phases/04-computer-vision/09-image-generation-gans/index.html">09 画像生成 — GAN（敵対的生成ネットワーク）</a><a href="../../../phases/04-computer-vision/10-image-generation-diffusion/index.html">10 画像生成 — 拡散モデル</a><a href="../../../phases/04-computer-vision/11-stable-diffusion/index.html">11 Stable Diffusion — アーキテクチャとファインチューニング</a><a href="../../../phases/04-computer-vision/12-video-understanding/index.html">12 ビデオ理解 — 時間的モデリング</a><a href="../../../phases/04-computer-vision/13-3d-vision-nerf/index.html">13 3D Vision — Point Clouds &amp; NeRFs</a><a href="../../../phases/04-computer-vision/14-vision-transformers/index.html">14 Vision Transformers（ViT）</a><a href="../../../phases/04-computer-vision/15-real-time-edge/index.html">15 リアルタイムビジョン — エッジデプロイ</a><a href="../../../phases/04-computer-vision/16-vision-pipeline-capstone/index.html">16 完全なビジョン基盤を構築する — キャプストーン</a><a href="../../../phases/04-computer-vision/17-self-supervised-vision/index.html">17 自己教師あり vision — SimCLR、DINO、MAE</a><a href="../../../phases/04-computer-vision/18-open-vocab-clip/index.html">18 オープンボキャブラリ（Open-vocabulary）視覚 — CLIP</a><a href="../../../phases/04-computer-vision/19-ocr-document-understanding/index.html">19 OCR &amp; Document Understanding</a><a href="../../../phases/04-computer-vision/20-image-retrieval-metric/index.html">20 画像検索とメトリック学習</a><a href="../../../phases/04-computer-vision/21-keypoint-pose/index.html">21 キーポイント検出とポーズ推定（Keypoint Detection &amp; Pose Estimation）</a><a href="../../../phases/04-computer-vision/22-3d-gaussian-splatting/index.html">22 3D Gaussian Splatting from Scratch</a><a href="../../../phases/04-computer-vision/23-diffusion-transformers-rectified-flow/index.html">23 Diffusion Transformerと整流フロー</a><a href="../../../phases/04-computer-vision/24-sam3-open-vocab-segmentation/index.html">24 SAM 3とオープンボキャブラリ分割</a><a href="../../../phases/04-computer-vision/25-vision-language-models/index.html">25 Vision-Language Models — The ViT-MLP-LLM Pattern（Vision-Language Models — ViT-MLP-LLMのパターン）</a><a href="../../../phases/04-computer-vision/26-monocular-depth/index.html">26 単眼深度・幾何推定</a><a href="../../../phases/04-computer-vision/27-multi-object-tracking/index.html">27 マルチオブジェクトトラッキングとビデオメモリ</a><a href="../../../phases/04-computer-vision/28-world-models-video-diffusion/index.html">28 World Models &amp; Video Diffusion（世界モデルとビデオ拡散）</a></div><a class="nav-item" href="../../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a><!-- AdSense広告枠（サイドバー）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot ad-slot-side" aria-label="広告">広告枠（AdSense）</div></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
+<a href="../../../phases/04-computer-vision/index.html">04 コンピュータビジョン</a><span>/</span><span>画像の基礎 — ピクセル、チャンネル、色空間</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">画像の基礎 — ピクセル、チャンネル、色空間</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約45分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12h-6"></path><path d="M9 6h12"></path><path d="M9 12h0"></path><path d="M9 18h12"></path><circle cx="5" cy="6" r="2"></circle><circle cx="5" cy="12" r="2"></circle><circle cx="5" cy="18" r="2"></circle></svg>前提条件: フェーズ 1 レッスン 12（テンソル演算）、フェーズ 3 レッスン 11（PyTorch 入門）</span></div>
+</header>
+<article class="content">
+<div class="motto">画像は光サンプルのテンソルである。これまでに使うことになるあらゆるビジョンモデルは、この 1 つの事実から始まる</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>連続的なシーンがピクセルに離散化される仕組みと、サンプリング／量子化の決定がすべての下流モデルの上限をどう決めるのかを説明してください</li><li>画像を NumPy 配列として読み、切り分け、検査し、HWC と CHW のレイアウトを流暢に切り替える</li><li>RGB、グレースケール、HSV、YCbCr間で変換し、各カラースペースが存在する理由を正当化する</li><li>事前学習済み PyTorch のビジョンモデルが期待する通りに、ピクセルレベルの前処理（正規化、標準化、リサイズ、チャネル優先）を適用する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">あなたが読むすべての論文、ダウンロードするすべての事前学習済み重み、呼び出すすべての視覚APIは、入力の特定のエンコーディングを前提とします。モデルが <code>float32</code> を求めている場所に <code>uint8</code> 画像を渡しても実行はされます——そして静かにゴミを生成します。RGBで訓練されたネットワークにBGRを渡すと、精度は10ポイントも低下します。チャネルファーストを期待するモデルにチャネルラストの入力を渡すと、最初の畳み込み層は高さを特徴チャネルとして扱います。これのどれもエラーを出しません。ただメトリクスを台無しにし、ファイルの読み込み方にあるバグを1週間探すことになります。</p><p>畳み込みが何の上をスライドしているか分かれば、複雑ではありません。難しいのは、「画像」とはカメラ、JPEG デコーダ、PIL、OpenCV、torchvision、CUDA カーネルにとってそれぞれ別のものだということです。各スタックは独自の軸の順序、バイト範囲、チャネルの規約を持ちます。これらを正確に把握できないビジョンエンジニアは、壊れたパイプラインを配備してしまいます。</p><p>このレッスンでは、フェーズの残りが上に構築できるよう基盤を固めます。終了時までに、ピクセルとは何か、なぜ1つではなくピクセルあたり3つの数値があるのか、「ImageNet 統計で正規化する」が実際に何をするのか、そしてこのフェーズの他のすべてのレッスンが前提とする2〜3のレイアウト間をどう移動するのかを知るようになります。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-full-preprocessing-pipeline-at-a-glance">前処理パイプラインの全体像</h3><p>すべての本番用ビジョンシステムは、同じ可逆変換のシーケンスです。1ステップでも間違えると、モデルは訓練時とは異なる入力を見ることになります。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
+    A["Image file&lt;br/&gt;(JPEG/PNG)"] --&gt; B["Decode&lt;br/&gt;uint8 HWC"]
+    B --&gt; C["Convert&lt;br/&gt;colorspace&lt;br/&gt;(RGB/BGR/YCbCr)"]
+    C --&gt; D["Resize&lt;br/&gt;shorter side"]
+    D --&gt; E["Center crop&lt;br/&gt;model size"]
+    E --&gt; F["Divide by 255&lt;br/&gt;float32 [0,1]"]
+    F --&gt; G["Subtract mean&lt;br/&gt;Divide by std"]
+    G --&gt; H["Transpose&lt;br/&gt;HWC → CHW"]
+    H --&gt; I["Batch&lt;br/&gt;CHW → NCHW"]
+    I --&gt; J["Model"]
+
+    style A fill:#fef3c7,stroke:#d97706
+    style J fill:#ddd6fe,stroke:#7c3aed
+    style G fill:#fecaca,stroke:#dc2626
+    style H fill:#bfdbfe,stroke:#2563eb</div></div></div></details><p>2つの赤と青のボックスは、80%のサイレントな失敗が潜む場所である: 標準化の欠如と誤ったレイアウト。</p><h3 id="a-pixel-is-a-sample-not-a-square">ピクセルはサンプルであり、平方ではありません</h3><p>カメラセンサーは、微小な検出器のグリッドに落下する光子を数える。各検出器はごく短い時間、光を積分し、ヒットした光子の数に比例した電圧を出力する。次にセンサーはその電圧を整数に離散化する。1つの検出器が1つのピクセルになる。</p><pre><button class="code-copy" data-code="Continuous scene                 Sensor grid                     Digital image
+(infinite detail)                (H x W detectors)               (H x W integers)
+
+    ~~~~~                        +--+--+--+--+--+                 210 198 180 155 120
+   ~   ~   ~                     |  |  |  |  |  |                 205 195 178 152 118
+  ~ light ~      ----&gt;           +--+--+--+--+--+     ----&gt;       200 190 175 150 115
+   ~~~~~                         |  |  |  |  |  |                 195 185 170 148 112
+                                 +--+--+--+--+--+                 188 180 165 145 108">Copy</button><code>Continuous scene                 Sensor grid                     Digital image
+(infinite detail)                (H x W detectors)               (H x W integers)
+
+    ~~~~~                        +--+--+--+--+--+                 <span class="syn-number">210</span> <span class="syn-number">198</span> <span class="syn-number">180</span> <span class="syn-number">155</span> <span class="syn-number">120</span>
+   ~   ~   ~                     |  |  |  |  |  |                 <span class="syn-number">205</span> <span class="syn-number">195</span> <span class="syn-number">178</span> <span class="syn-number">152</span> <span class="syn-number">118</span>
+  ~ light ~      ----&gt;           +--+--+--+--+--+     ----&gt;       <span class="syn-number">200</span> <span class="syn-number">190</span> <span class="syn-number">175</span> <span class="syn-number">150</span> <span class="syn-number">115</span>
+   ~~~~~                         |  |  |  |  |  |                 <span class="syn-number">195</span> <span class="syn-number">185</span> <span class="syn-number">170</span> <span class="syn-number">148</span> <span class="syn-number">112</span>
+                                 +--+--+--+--+--+                 <span class="syn-number">188</span> <span class="syn-number">180</span> <span class="syn-number">165</span> <span class="syn-number">145</span> <span class="syn-number">108</span></code></pre><p>このステップで2つの選択が起こり、下流のすべての上限を固定します：</p><ul><li><strong>空間的サンプリング</strong>は、シーンの1度あたりの検出器数を決定します。少なすぎると、エッジがギザギザになります（エイリアシング）。多すぎると、ストレージと計算が爆発します。</li><li><strong>Intensity quantization</strong> は電圧をどれだけ細かくバケットに分類するかを決める。8ビットは256段階を与え、ディスプレイの標準である。10、12、16ビットはより滑らかなグラデーションを与え、医療画像、HDR、生のセンサーパイプラインで重要になる。</li></ul><p>ピクセルは面積のある色付きの正方形ではありません。単一の測定です。リサイズや回転を行うとき、その測定グリッドをリサンプリングしています。</p><h3 id="why-three-channels">なぜ3つのチャネルなのか</h3><p>1つの検出器が可視スペクトル全体にわたって光子を数えます -- それはグレースケールです。カラーを得るには、センサーは赤、緑、青のフィルターのモザイクでグリッドを覆います。デモザイク後、各空間位置には3つの整数があります: 赤フィルターの検出器、緑フィルター、近くの青フィルターの応答です。これらの3つの整数がピクセルのRGBトリプレットです。</p><pre><button class="code-copy" data-code="One pixel in memory:
+
+    (R, G, B) = (210, 140, 30)   &lt;- reddish-orange
+
+An H x W RGB image:
+
+    shape (H, W, 3)     stored as   H rows of W pixels of 3 values
+                                    each in [0, 255] for uint8">Copy</button><code>One pixel in memory:
+
+    (R, G, B) = (<span class="syn-number">210</span>, <span class="syn-number">140</span>, <span class="syn-number">30</span>)   &lt;- reddish-orange
+
+An H x W RGB image:
+
+    shape (H, W, <span class="syn-number">3</span>)     stored as   H rows of W pixels of <span class="syn-number">3</span> values
+                                    each in [<span class="syn-number">0</span>, <span class="syn-number">255</span>] <span class="syn-keyword">for</span> uint8</code></pre><p>3であることに魔法はありません。深度カメラはZチャネルを追加します。衛星は赤外線と紫外線のバンドを追加します。医用画像では、1チャネル（X線、CT）のこともあれば、多数のチャネル（ハイパースペクトル）のこともあります。チャネル数は最後の軸であり、畳み込み層はそこをまたいで混ぜることを学習します。</p><h3 id="two-layout-conventions-hwc-and-chw">2つのレイアウト規約：HWCとCHW</h3><p>同じテンソル、2つの順序。各ライブラリはどちらかを選ぶ。</p><pre><button class="code-copy" data-code="HWC (height, width, channels)           CHW (channels, height, width)
+
+   W -&gt;                                    H -&gt;
+  +-----+-----+-----+                     +-----+-----+
+H |R G B|R G B|R G B|                   C |R R R R R R|
+| +-----+-----+-----+                   | +-----+-----+
+v |R G B|R G B|R G B|                   v |G G G G G G|
+  +-----+-----+-----+                     +-----+-----+
+                                          |B B B B B B|
+                                          +-----+-----+
+
+   PIL, OpenCV, matplotlib,              PyTorch, most deep learning
+   almost every image file on disk       frameworks, cuDNN kernels">Copy</button><code>HWC (height, width, channels)           CHW (channels, height, width)
+
+   W -&gt;                                    H -&gt;
+  +-----+-----+-----+                     +-----+-----+
+H |R G B|R G B|R G B|                   C |R R R R R R|
+| +-----+-----+-----+                   | +-----+-----+
+v |R G B|R G B|R G B|                   v |G G G G G G|
+  +-----+-----+-----+                     +-----+-----+
+                                          |B B B B B B|
+                                          +-----+-----+
+
+   PIL, OpenCV, matplotlib,              PyTorch, most deep learning
+   almost every image file on disk       frameworks, cuDNN kernels</code></pre><p>CHWが存在するのは、畳み込みカーネルがHとWに沿ってスライドするからだ。チャネル軸を最初に保つと、各カーネルはチャネルごとの連続した2D平面を見られ、ベクトル化がうまくいく。ディスクフォーマットがHWCを保つのは、それがセンサーからスキャンラインが出てくる仕様に一致するからだ。</p><p>1000回タイプすることになる1行変換:</p><pre><button class="code-copy" data-code="img_chw = img_hwc.transpose(2, 0, 1)      # NumPy
+img_chw = img_hwc.permute(2, 0, 1)        # PyTorch tensor">Copy</button><code>img_chw = img_hwc.transpose(<span class="syn-number">2</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>)      <span class="syn-comment"># NumPy</span>
+img_chw = img_hwc.permute(<span class="syn-number">2</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>)        <span class="syn-comment"># PyTorch tensor</span></code></pre><p>メモリレイアウト、可視化：</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">flowchart TB
+    subgraph HWC["HWC — pixels stored interleaved (PIL, OpenCV, JPEG)"]
+        H1["row 0: R G B | R G B | R G B ..."]
+        H2["row 1: R G B | R G B | R G B ..."]
+        H3["row 2: R G B | R G B | R G B ..."]
+    end
+    subgraph CHW["CHW — channels stored as stacked planes (PyTorch, cuDNN)"]
+        C1["plane R: entire H x W of red values"]
+        C2["plane G: entire H x W of green values"]
+        C3["plane B: entire H x W of blue values"]
+    end
+    HWC --&gt;|"transpose(2, 0, 1)"| CHW
+    CHW --&gt;|"transpose(1, 2, 0)"| HWC</div></div></div></details><h3 id="byte-ranges-and-dtype">バイト範囲とdtype</h3><p>3つの慣習が支配します:</p><div class="table-wrap"><table><thead><tr><th>慣習</th><th>dtype</th><th>Range</th><th>それが見えるところ</th></tr></thead><tbody><tr><td>生（Raw）</td><td><code>uint8</code></td><td>[0, 255]</td><td>ディスク上のファイル、PIL、OpenCVの出力</td></tr><tr><td>正規化済み</td><td><code>float32</code></td><td>[0.0, 1.0]</td><td><code>img.astype('float32') / 255</code> の後</td></tr><tr><td>標準化された</td><td><code>float32</code></td><td>おおむね[-2, +2]</td><td>平均を引いて標準偏差で割った後</td></tr></tbody></table></div><p>畳み込みネットワークは標準化された入力で訓練されました。ImageNetの統計値 <code>mean=[0.485, 0.456, 0.406]</code>、<code>std=[0.229, 0.224, 0.225]</code> は、ImageNetの訓練セット全体での3チャンネルの算術平均と標準偏差で、[0, 1]に正規化されたピクセルで計算されています。標準化済みのfloatを期待するモデルに生の <code>uint8</code> を入力することは、応用ビジョンで最も一般的な無言の失敗です。</p><h3 id="color-spaces-and-why-they-exist">色空間と、それがなぜ存在するのか</h3><p>RGB はキャプチャ形式ですが、モデルにとって常に最も有用な表現とは限りません。</p><pre><button class="code-copy" data-code=" RGB               HSV                       YCbCr / YUV
+
+ R red             H hue (angle 0-360)       Y luminance (brightness)
+ G green           S saturation (0-1)        Cb chroma blue-yellow
+ B blue            V value/brightness (0-1)  Cr chroma red-green
+
+ Linear to         Separates color from      Separates brightness from
+ sensor output     brightness. Useful for    color. JPEG and most video
+                   color thresholding, UI    codecs compress the chroma
+                   sliders, simple filters   channels harder because the
+                                             human eye is less sensitive
+                                             to chroma detail than to Y.">Copy</button><code> RGB               HSV                       YCbCr / YUV
+
+ R red             H hue (angle <span class="syn-number">0</span>-<span class="syn-number">360</span>)       Y luminance (brightness)
+ G green           S saturation (<span class="syn-number">0</span>-<span class="syn-number">1</span>)        Cb chroma blue-yellow
+ B blue            V value/brightness (<span class="syn-number">0</span>-<span class="syn-number">1</span>)  Cr chroma red-green
+
+ Linear to         Separates color <span class="syn-keyword">from</span>      Separates brightness <span class="syn-keyword">from</span>
+ sensor output     brightness. Useful <span class="syn-keyword">for</span>    color. JPEG and most video
+                   color thresholding, UI    codecs compress the chroma
+                   sliders, simple filters   channels harder because the
+                                             human eye is less sensitive
+                                             to chroma detail than to Y.</code></pre><p>ほとんどの現代の CNN では RGB を入力します。他の空間に出会うのは次の場合です：</p><ul><li><strong>HSV</strong> — 古典的な CV コード、色ベースのセグメンテーション、ホワイトバランス。</li><li><strong>YCbCr</strong> — JPEG の内部構造、ビデオパイプライン、Y のみで動作する超解像モデルを読むとき。</li><li><strong>Grayscale</strong> — OCR、文書モデル、色が信号ではなくノイズ変数となるあらゆるケース。</li></ul><p>RGBからのグレースケールは平均ではなく重み付き和です。人間の目は赤や青よりも緑に敏感だからです：</p><div class="math-display" data-math="display">Y = 0.299 R + 0.587 G + 0.114 B \qquad \text{(ITU-R BT.601, the classic weights)}</div><h3 id="aspect-ratio-resizing-and-interpolation">アスペクト比、リサイズ、補間</h3><p>すべてのモデルには固定の入力サイズがあります（ほとんどのImageNet分類器では224x224、最新の検出器では384x384や512x512）。ご自身の画像がこれと一致することはほとんどありません。重要なリサイズの選択肢は3つです：</p><ul><li><strong>短い辺をリサイズしてから中央クロップ</strong> — 標準のImageNetレシピ。アスペクト比を保持し、エッジのピクセル帯を捨てる。</li><li><strong>リサイズとパディング</strong> — アスペクト比とすべてのピクセルを保持し、黒帯を追加する。検出とOCRの標準。</li><li><strong>目標に直接リサイズ</strong> — 画像を引き伸ばす。安価で、幾何学が歪むが、多くの分類タスクには問題ない。</li></ul><p>補間方法は、新しいグリッドが古いグリッドと一致しないときの中間ピクセルがどう計算されるかを決めます：</p><pre><button class="code-copy" data-code="Nearest neighbour     fastest, blocky, only choice for masks/labels
+Bilinear              fast, smooth, default for most image resizing
+Bicubic               slower, sharper on upscaling
+Lanczos               slowest, best quality, used for final display">Copy</button><code>Nearest neighbour     fastest, blocky, only choice <span class="syn-keyword">for</span> masks/labels
+Bilinear              fast, smooth, default <span class="syn-keyword">for</span> most image resizing
+Bicubic               slower, sharper on upscaling
+Lanczos               slowest, best quality, used <span class="syn-keyword">for</span> final display</code></pre><p>経験則：訓練にはbilinear（バイリニア）、目視するアセットにはbicubic（バイキュービック）またはlanczos（ランチョス）、整数クラスIDを含むものにはnearest（最近傍）。</p><div class="lesson-figure" data-figure="conv-output-size"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">conv-output-size</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-build-an-image-tensor-and-inspect-its-shape">ステップ 1: 画像テンソルを作成し、その形状を検査する（Build an image tensor and inspect its shape）</h3><p>最初のラボがNumPyのみでオフライン実行できるよう、決定的な合成画像から始めます。ファイルのデコードは別の境界です。JPEGまたはPNGデコーダーがRGBバイトを返したら、以下のテンソル操作はすべて同じです。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import numpy as np
+
+def synthetic_rgb(h=128, w=192, seed=0):
+    rng = np.random.default_rng(seed)
+    yy, xx = np.meshgrid(np.linspace(0, 1, h), np.linspace(0, 1, w), indexing="ij")
+    r = (np.sin(xx * 6) * 0.5 + 0.5) * 255
+    g = yy * 255
+    b = (1 - yy) * xx * 255
+    rgb = np.stack([r, g, b], axis=-1) + rng.normal(0, 6, (h, w, 3))
+    return np.clip(rgb, 0, 255).astype(np.uint8)
+
+arr = synthetic_rgb()
+
+print(f"type:   {type(arr).__name__}")
+print(f"dtype:  {arr.dtype}")
+print(f"shape:  {arr.shape}     # (H, W, C)")
+print(f"min:    {arr.min()}")
+print(f"max:    {arr.max()}")
+print(f"pixel at (0, 0): {arr[0, 0]}")'>Copy</button><code><span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+
+<span class="syn-keyword">def</span> synthetic_rgb(h=<span class="syn-number">128</span>, w=<span class="syn-number">192</span>, seed=<span class="syn-number">0</span>):
+    rng = np.random.default_rng(seed)
+    yy, xx = np.meshgrid(np.linspace(<span class="syn-number">0</span>, <span class="syn-number">1</span>, h), np.linspace(<span class="syn-number">0</span>, <span class="syn-number">1</span>, w), indexing=<span class="syn-string">"ij"</span>)
+    r = (np.sin(xx * <span class="syn-number">6</span>) * <span class="syn-number">0.5</span> + <span class="syn-number">0.5</span>) * <span class="syn-number">255</span>
+    g = yy * <span class="syn-number">255</span>
+    b = (<span class="syn-number">1</span> - yy) * xx * <span class="syn-number">255</span>
+    rgb = np.stack([r, g, b], axis=-<span class="syn-number">1</span>) + rng.normal(<span class="syn-number">0</span>, <span class="syn-number">6</span>, (h, w, <span class="syn-number">3</span>))
+    <span class="syn-keyword">return</span> np.clip(rgb, <span class="syn-number">0</span>, <span class="syn-number">255</span>).astype(np.uint8)
+
+arr = synthetic_rgb()
+
+<span class="syn-keyword">print</span>(f<span class="syn-string">"type:   {type(arr).__name__}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"dtype:  {arr.dtype}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"shape:  {arr.shape}      TOK0 
+print(f"</span>min:    {arr.min()}<span class="syn-string">")
+print(f"</span>max:    {arr.max()}<span class="syn-string">")
+print(f"</span>pixel at (<span class="syn-number">0</span>, <span class="syn-number">0</span>): {arr[<span class="syn-number">0</span>, <span class="syn-number">0</span>]}")</code></pre><p>期待出力：<code>shape: (H, W, 3)</code>、<code>dtype: uint8</code>、範囲は<code>[0, 255]</code>。これが正規のデコード表現であり、バイトがカメラ、画像デコーダー、あるいはこの合成ジェネレーターから来たかどうかにかかわらず同じです。</p><h3 id="step-2-split-channels-and-re-order-layout">ステップ2: チャネルの分割とレイアウトの再順序付け</h3><p>R、G、B を別々に取り出し、次に HWC から CHW へ変換して PyTorch 用とします。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='R = arr[:, :, 0]
+G = arr[:, :, 1]
+B = arr[:, :, 2]
+print(f"R shape: {R.shape}, mean: {R.mean():.1f}")
+print(f"G shape: {G.shape}, mean: {G.mean():.1f}")
+print(f"B shape: {B.shape}, mean: {B.mean():.1f}")
+
+arr_chw = arr.transpose(2, 0, 1)
+print(f"\nHWC shape: {arr.shape}")
+print(f"CHW shape: {arr_chw.shape}")'>Copy</button><code>R = arr[:, :, <span class="syn-number">0</span>]
+G = arr[:, :, <span class="syn-number">1</span>]
+B = arr[:, :, <span class="syn-number">2</span>]
+<span class="syn-keyword">print</span>(f<span class="syn-string">"R shape: {R.shape}, mean: {R.mean():.1f}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"G shape: {G.shape}, mean: {G.mean():.1f}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"B shape: {B.shape}, mean: {B.mean():.1f}"</span>)
+
+arr_chw = arr.transpose(<span class="syn-number">2</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"\nHWC shape: {arr.shape}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"CHW shape: {arr_chw.shape}"</span>)</code></pre><p>3つのグレースケール平面（チャネルごとに1つ）。CHWは軸を並べ替えるだけで、メモリレイアウトが許す場合は厳密にデータのコピーを必要としません。</p><h3 id="step-3-grayscale-and-hsv-conversions">ステップ3：グレースケールとHSVの変換</h3><p>Weighted-sum grayscale, then a manual RGB-to-HSV.</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def rgb_to_grayscale(rgb):
+    weights = np.array([0.299, 0.587, 0.114], dtype=np.float32)
+    return (rgb.astype(np.float32) @ weights).astype(np.uint8)
+
+def rgb_to_hsv(rgb):
+    rgb_f = rgb.astype(np.float32) / 255.0
+    r, g, b = rgb_f[..., 0], rgb_f[..., 1], rgb_f[..., 2]
+    cmax = np.max(rgb_f, axis=-1)
+    cmin = np.min(rgb_f, axis=-1)
+    delta = cmax - cmin
+
+    h = np.zeros_like(cmax)
+    mask = delta &gt; 0
+    argmax = np.argmax(rgb_f, axis=-1)
+    rmax = mask &amp; (argmax == 0)
+    gmax = mask &amp; (argmax == 1)
+    bmax = mask &amp; (argmax == 2)
+    h[rmax] = ((g[rmax] - b[rmax]) / delta[rmax]) % 6
+    h[gmax] = ((b[gmax] - r[gmax]) / delta[gmax]) + 2
+    h[bmax] = ((r[bmax] - g[bmax]) / delta[bmax]) + 4
+    h = h * 60.0
+
+    s = np.divide(delta, cmax, out=np.zeros_like(delta), where=cmax &gt; 0)
+    v = cmax
+    return np.stack([h, s, v], axis=-1)
+
+gray = rgb_to_grayscale(arr)
+hsv = rgb_to_hsv(arr)
+print(f"gray shape: {gray.shape}, range: [{gray.min()}, {gray.max()}]")
+print(f"hsv   shape: {hsv.shape}")
+print(f"hue range: [{hsv[..., 0].min():.1f}, {hsv[..., 0].max():.1f}] degrees")
+print(f"sat range: [{hsv[..., 1].min():.2f}, {hsv[..., 1].max():.2f}]")
+print(f"val range: [{hsv[..., 2].min():.2f}, {hsv[..., 2].max():.2f}]")'>Copy</button><code><span class="syn-keyword">def</span> rgb_to_grayscale(rgb):
+    weights = np.array([<span class="syn-number">0.299</span>, <span class="syn-number">0.587</span>, <span class="syn-number">0.114</span>], dtype=np.float32)
+    <span class="syn-keyword">return</span> (rgb.astype(np.float32) @ weights).astype(np.uint8)
+
+<span class="syn-keyword">def</span> rgb_to_hsv(rgb):
+    rgb_f = rgb.astype(np.float32) / <span class="syn-number">255.0</span>
+    r, g, b = rgb_f[..., <span class="syn-number">0</span>], rgb_f[..., <span class="syn-number">1</span>], rgb_f[..., <span class="syn-number">2</span>]
+    cmax = np.max(rgb_f, axis=-<span class="syn-number">1</span>)
+    cmin = np.min(rgb_f, axis=-<span class="syn-number">1</span>)
+    delta = cmax - cmin
+
+    h = np.zeros_like(cmax)
+    mask = delta &gt; <span class="syn-number">0</span>
+    argmax = np.argmax(rgb_f, axis=-<span class="syn-number">1</span>)
+    rmax = mask &amp; (argmax == <span class="syn-number">0</span>)
+    gmax = mask &amp; (argmax == <span class="syn-number">1</span>)
+    bmax = mask &amp; (argmax == <span class="syn-number">2</span>)
+    h[rmax] = ((g[rmax] - b[rmax]) / delta[rmax]) % <span class="syn-number">6</span>
+    h[gmax] = ((b[gmax] - r[gmax]) / delta[gmax]) + <span class="syn-number">2</span>
+    h[bmax] = ((r[bmax] - g[bmax]) / delta[bmax]) + <span class="syn-number">4</span>
+    h = h * <span class="syn-number">60.0</span>
+
+    s = np.divide(delta, cmax, out=np.zeros_like(delta), where=cmax &gt; <span class="syn-number">0</span>)
+    v = cmax
+    <span class="syn-keyword">return</span> np.stack([h, s, v], axis=-<span class="syn-number">1</span>)
+
+gray = rgb_to_grayscale(arr)
+hsv = rgb_to_hsv(arr)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"gray shape: {gray.shape}, range: [{gray.min()}, {gray.max()}]"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"hsv   shape: {hsv.shape}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"hue range: [{hsv[..., 0].min():.1f}, {hsv[..., 0].max():.1f}] degrees"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"sat range: [{hsv[..., 1].min():.2f}, {hsv[..., 1].max():.2f}]"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"val range: [{hsv[..., 2].min():.2f}, {hsv[..., 2].max():.2f}]"</span>)</code></pre><p>色相は度で、彩度と明度は [0, 1] で出る。これは OpenCV の <code>hsv_full</code> 規約に一致する。</p><h3 id="step-4-normalize-standardize-and-reverse-it">ステップ4: 正規化、標準化、そして元に戻す</h3><p>生のバイトから、事前学習済みのImageNetモデルが期待する正確なテンソルへ、そして戻るまで。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='mean = np.array([0.485, 0.456, 0.406], dtype=np.float32)
+std = np.array([0.229, 0.224, 0.225], dtype=np.float32)
+
+def preprocess_imagenet(rgb_uint8):
+    x = rgb_uint8.astype(np.float32) / 255.0
+    x = (x - mean) / std
+    x = x.transpose(2, 0, 1)
+    return x
+
+def deprocess_imagenet(chw_float32):
+    x = chw_float32.transpose(1, 2, 0)
+    x = x * std + mean
+    x = np.clip(x * 255.0, 0, 255).astype(np.uint8)
+    return x
+
+x = preprocess_imagenet(arr)
+print(f"preprocessed shape: {x.shape}     # (C, H, W)")
+print(f"preprocessed dtype: {x.dtype}")
+print(f"preprocessed mean per channel:  {x.mean(axis=(1, 2)).round(3)}")
+print(f"preprocessed std  per channel:  {x.std(axis=(1, 2)).round(3)}")
+
+roundtrip = deprocess_imagenet(x)
+max_diff = np.abs(roundtrip.astype(int) - arr.astype(int)).max()
+print(f"roundtrip max pixel diff: {max_diff}    # should be 0 or 1")'>Copy</button><code>mean = np.array([<span class="syn-number">0.485</span>, <span class="syn-number">0.456</span>, <span class="syn-number">0.406</span>], dtype=np.float32)
+std = np.array([<span class="syn-number">0.229</span>, <span class="syn-number">0.224</span>, <span class="syn-number">0.225</span>], dtype=np.float32)
+
+<span class="syn-keyword">def</span> preprocess_imagenet(rgb_uint8):
+    x = rgb_uint8.astype(np.float32) / <span class="syn-number">255.0</span>
+    x = (x - mean) / std
+    x = x.transpose(<span class="syn-number">2</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>)
+    <span class="syn-keyword">return</span> x
+
+<span class="syn-keyword">def</span> deprocess_imagenet(chw_float32):
+    x = chw_float32.transpose(<span class="syn-number">1</span>, <span class="syn-number">2</span>, <span class="syn-number">0</span>)
+    x = x * std + mean
+    x = np.clip(x * <span class="syn-number">255.0</span>, <span class="syn-number">0</span>, <span class="syn-number">255</span>).astype(np.uint8)
+    <span class="syn-keyword">return</span> x
+
+x = preprocess_imagenet(arr)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"preprocessed shape: {x.shape}      TOK0 
+print(f"</span>preprocessed dtype: {x.dtype}<span class="syn-string">")
+print(f"</span>preprocessed mean per channel:  {x.mean(axis=(<span class="syn-number">1</span>, <span class="syn-number">2</span>)).round(<span class="syn-number">3</span>)}<span class="syn-string">")
+print(f"</span>preprocessed std  per channel:  {x.std(axis=(<span class="syn-number">1</span>, <span class="syn-number">2</span>)).round(<span class="syn-number">3</span>)}<span class="syn-string">")
+
+roundtrip = deprocess_imagenet(x)
+max_diff = np.abs(roundtrip.astype(int) - arr.astype(int)).max()
+print(f"</span>roundtrip max pixel diff: {max_diff}    <span class="syn-comment"># should be 0 or 1")</span></code></pre><p>チャンネルごとの平均はゼロに近く、stdは1に近いのが望ましい。前処理/後処理のペアは、まさにすべてのtorchvision <code>transforms.Normalize</code>呼び出しが裏で行っていることだ。</p><h3 id="step-5-resize-from-scratch">ステップ5：リサイズをゼロから実装</h3><p>最近傍法は各出力座標を1つのソースピクセルに丸める。バイリニア補間は周囲の4ピクセルを見つけ、距離に基づいてそれらをブレンドする。以下の両実装は端点整合座標を使うため、最初のソースピクセルと最後のソースピクセルは固定されたままとなる。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def resize_coordinates(source_length, target_length):
+    if target_length == 1:
+        return np.zeros(1, dtype=np.float32)
+    return np.linspace(0, source_length - 1, target_length, dtype=np.float32)
+
+def nearest_resize(image, target_height, target_width):
+    y = np.rint(resize_coordinates(image.shape[0], target_height)).astype(int)
+    x = np.rint(resize_coordinates(image.shape[1], target_width)).astype(int)
+    return image[y[:, None], x[None, :]]
+
+def bilinear_resize(image, target_height, target_width):
+    y = resize_coordinates(image.shape[0], target_height)
+    x = resize_coordinates(image.shape[1], target_width)
+    y0 = np.floor(y).astype(int)
+    x0 = np.floor(x).astype(int)
+    y1 = np.minimum(y0 + 1, image.shape[0] - 1)
+    x1 = np.minimum(x0 + 1, image.shape[1] - 1)
+    wy = (y - y0)[:, None, None]
+    wx = (x - x0)[None, :, None]
+
+    source = image.astype(np.float32)
+    top = source[y0[:, None], x0[None, :]] * (1 - wx)
+    top += source[y0[:, None], x1[None, :]] * wx
+    bottom = source[y1[:, None], x0[None, :]] * (1 - wx)
+    bottom += source[y1[:, None], x1[None, :]] * wx
+    result = top * (1 - wy) + bottom * wy
+    return np.clip(np.rint(result), 0, 255).astype(image.dtype)
+
+target_height = arr.shape[0] * 3
+target_width = arr.shape[1] * 3
+nearest = nearest_resize(arr, target_height, target_width)
+bilinear = bilinear_resize(arr, target_height, target_width)
+
+def local_roughness(x):
+    gy = np.diff(x.astype(float), axis=0)
+    gx = np.diff(x.astype(float), axis=1)
+    return float(np.abs(gy).mean() + np.abs(gx).mean())
+
+for name, out in [("nearest", nearest), ("bilinear", bilinear)]:
+    print(f"{name:&gt;8}  shape={out.shape}  roughness={local_roughness(out):6.2f}")'>Copy</button><code><span class="syn-keyword">def</span> resize_coordinates(source_length, target_length):
+    <span class="syn-keyword">if</span> target_length == <span class="syn-number">1</span>:
+        <span class="syn-keyword">return</span> np.zeros(<span class="syn-number">1</span>, dtype=np.float32)
+    <span class="syn-keyword">return</span> np.linspace(<span class="syn-number">0</span>, source_length - <span class="syn-number">1</span>, target_length, dtype=np.float32)
+
+<span class="syn-keyword">def</span> nearest_resize(image, target_height, target_width):
+    y = np.rint(resize_coordinates(image.shape[<span class="syn-number">0</span>], target_height)).astype(int)
+    x = np.rint(resize_coordinates(image.shape[<span class="syn-number">1</span>], target_width)).astype(int)
+    <span class="syn-keyword">return</span> image[y[:, <span class="syn-keyword">None</span>], x[<span class="syn-keyword">None</span>, :]]
+
+<span class="syn-keyword">def</span> bilinear_resize(image, target_height, target_width):
+    y = resize_coordinates(image.shape[<span class="syn-number">0</span>], target_height)
+    x = resize_coordinates(image.shape[<span class="syn-number">1</span>], target_width)
+    y0 = np.floor(y).astype(int)
+    x0 = np.floor(x).astype(int)
+    y1 = np.minimum(y0 + <span class="syn-number">1</span>, image.shape[<span class="syn-number">0</span>] - <span class="syn-number">1</span>)
+    x1 = np.minimum(x0 + <span class="syn-number">1</span>, image.shape[<span class="syn-number">1</span>] - <span class="syn-number">1</span>)
+    wy = (y - y0)[:, <span class="syn-keyword">None</span>, <span class="syn-keyword">None</span>]
+    wx = (x - x0)[<span class="syn-keyword">None</span>, :, <span class="syn-keyword">None</span>]
+
+    source = image.astype(np.float32)
+    top = source[y0[:, <span class="syn-keyword">None</span>], x0[<span class="syn-keyword">None</span>, :]] * (<span class="syn-number">1</span> - wx)
+    top += source[y0[:, <span class="syn-keyword">None</span>], x1[<span class="syn-keyword">None</span>, :]] * wx
+    bottom = source[y1[:, <span class="syn-keyword">None</span>], x0[<span class="syn-keyword">None</span>, :]] * (<span class="syn-number">1</span> - wx)
+    bottom += source[y1[:, <span class="syn-keyword">None</span>], x1[<span class="syn-keyword">None</span>, :]] * wx
+    result = top * (<span class="syn-number">1</span> - wy) + bottom * wy
+    <span class="syn-keyword">return</span> np.clip(np.rint(result), <span class="syn-number">0</span>, <span class="syn-number">255</span>).astype(image.dtype)
+
+target_height = arr.shape[<span class="syn-number">0</span>] * <span class="syn-number">3</span>
+target_width = arr.shape[<span class="syn-number">1</span>] * <span class="syn-number">3</span>
+nearest = nearest_resize(arr, target_height, target_width)
+bilinear = bilinear_resize(arr, target_height, target_width)
+
+<span class="syn-keyword">def</span> local_roughness(x):
+    gy = np.diff(x.astype(float), axis=<span class="syn-number">0</span>)
+    gx = np.diff(x.astype(float), axis=<span class="syn-number">1</span>)
+    <span class="syn-keyword">return</span> float(np.abs(gy).mean() + np.abs(gx).mean())
+
+<span class="syn-keyword">for</span> name, out <span class="syn-keyword">in</span> [(<span class="syn-string">"nearest"</span>, nearest), (<span class="syn-string">"bilinear"</span>, bilinear)]:
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"{name:&gt;8}  shape={out.shape}  roughness={local_roughness(out):6.2f}"</span>)</code></pre><p>最近傍はハードエッジを保持するため、粗さで最も高いスコアになる。バイリニアは各軸で2つの位置をすべての新規ピクセルがブレンドするため、より滑らかになる。実行可能なコンパニオンは、同じ分離可能な考え方を軸あたり4つの近傍に拡張し、Catmull-Romの3次カーネルを使い、画像ライブラリなしで3つの結果をすべて出力する。</p><h2 id="use-it" class=" section-use">It を使う</h2><p>PyTorch はバッチ化されたデバイス対応テンソルに対して同じ操作を実行します。以下のコードは短い辺をリサイズし、センタークロップを取り、各チャネルを標準化して、事前学習モデルが期待する NCHW テンソルを生成します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import torch
+import torch.nn.functional as F
+
+image_hwc = torch.from_numpy(synthetic_rgb(256, 320))
+batch = image_hwc.permute(2, 0, 1).unsqueeze(0).float() / 255.0
+
+height, width = batch.shape[-2:]
+scale = 256 / min(height, width)
+resized_height = round(height * scale)
+resized_width = round(width * scale)
+batch = F.interpolate(
+    batch,
+    size=(resized_height, resized_width),
+    mode="bilinear",
+    align_corners=False,
+    antialias=True,
+)
+
+top = (resized_height - 224) // 2
+left = (resized_width - 224) // 2
+batch = batch[:, :, top:top + 224, left:left + 224]
+
+mean = torch.tensor([0.485, 0.456, 0.406]).view(1, 3, 1, 1)
+std = torch.tensor([0.229, 0.224, 0.225]).view(1, 3, 1, 1)
+batch = (batch - mean) / std
+
+print(f"tensor dtype: {batch.dtype}")
+print(f"batched shape: {tuple(batch.shape)}")
+print(f"per-channel mean: {batch.mean(dim=(0, 2, 3)).tolist()}")
+print(f"per-channel std:  {batch.std(dim=(0, 2, 3)).tolist()}")'>Copy</button><code><span class="syn-keyword">import</span> torch
+<span class="syn-keyword">import</span> torch.nn.functional <span class="syn-keyword">as</span> F
+
+image_hwc = torch.from_numpy(synthetic_rgb(<span class="syn-number">256</span>, <span class="syn-number">320</span>))
+batch = image_hwc.permute(<span class="syn-number">2</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>).unsqueeze(<span class="syn-number">0</span>).float() / <span class="syn-number">255.0</span>
+
+height, width = batch.shape[-<span class="syn-number">2</span>:]
+scale = <span class="syn-number">256</span> / min(height, width)
+resized_height = round(height * scale)
+resized_width = round(width * scale)
+batch = F.interpolate(
+    batch,
+    size=(resized_height, resized_width),
+    mode=<span class="syn-string">"bilinear"</span>,
+    align_corners=<span class="syn-keyword">False</span>,
+    antialias=<span class="syn-keyword">True</span>,
+)
+
+top = (resized_height - <span class="syn-number">224</span>) // <span class="syn-number">2</span>
+left = (resized_width - <span class="syn-number">224</span>) // <span class="syn-number">2</span>
+batch = batch[:, :, top:top + <span class="syn-number">224</span>, left:left + <span class="syn-number">224</span>]
+
+mean = torch.tensor([<span class="syn-number">0.485</span>, <span class="syn-number">0.456</span>, <span class="syn-number">0.406</span>]).view(<span class="syn-number">1</span>, <span class="syn-number">3</span>, <span class="syn-number">1</span>, <span class="syn-number">1</span>)
+std = torch.tensor([<span class="syn-number">0.229</span>, <span class="syn-number">0.224</span>, <span class="syn-number">0.225</span>]).view(<span class="syn-number">1</span>, <span class="syn-number">3</span>, <span class="syn-number">1</span>, <span class="syn-number">1</span>)
+batch = (batch - mean) / std
+
+<span class="syn-keyword">print</span>(f<span class="syn-string">"tensor dtype: {batch.dtype}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"batched shape: {tuple(batch.shape)}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"per-channel mean: {batch.mean(dim=(0, 2, 3)).tolist()}"</span>)
+<span class="syn-keyword">print</span>(f<span class="syn-string">"per-channel std:  {batch.std(dim=(0, 2, 3)).tolist()}"</span>)</code></pre><p>4つの手順をこの正確な順序で：バイトをfloatに変換し、HWCをNCHWにスワップし、短い辺を256にリサイズし、224x224のセンタークロップを切り出し、次にImageNetの平均を引いて標準偏差で割る。この順序を逆にすると、モデルに届くものが黙って変わってしまう。</p><h2 id="ship-it" class=" section-ship">送り出す</h2><p>このレッスンでは次を生成します：</p><ul><li><code>outputs/prompt-vision-preprocessing-audit.md</code> — 任意のモデルカードやデータセットカードを、チームが遵守すべき前処理の不変条件の正確なチェックリストに変換するプロンプト。</li><li><code>outputs/skill-image-tensor-inspector.md</code> — 画像形状のテンソルや配列が与えられると、dtype、レイアウト、範囲、およびそれが raw、normalized、standardized のどれに見えるかを報告するスキルです。</li></ul><h2 id="exercises" class="">演習</h2><ol><li><strong>(Easy)</strong> 4 つの異なる色を持つ 2x2 RGB の <code>uint8</code> 配列を作成する。HWC から CHW へ、そして戻し、双方の形状を表示し、往復ですべての値が保存されることを証明する。</li><li><strong>(中級)</strong> <code>standardize(img, mean, std)</code> とその逆関数を書き、任意のuint8画像に対して <code>roundtrip_max_diff &lt;= 1</code> のテストを一緒に通過させる。関数は単一画像のHWCとバッチのNCHWの両方で、同じ呼び出しで動作しなければならない。</li><li><strong>(難)</strong> 3 チャネルの ImageNet 標準化テンソルを取り、RGB の重み付き混合を単一のグレースケールチャネルに学習する 1x1 conv に通す。重みを <code>[0.299, 0.587, 0.114]</code> に初期化して凍結し、出力が手動の <code>rgb_to_grayscale</code> と浮動小数点誤差以内で一致することを検証する。どのような他の古典的な色空間変換を 1x1 畳み込みとして記述できるか。</li></ol><h2 id="key-terms" class="">主要用語（Key Terms）</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>ピクセル</td><td class="col-says">"着色された正方形"</td><td>1つのグリッド位置における光強度のサンプル1つ — 色用に3つの数値、グレースケール用に1つの数値</td></tr><tr><td>チャネル</td><td class="col-says">「色」</td><td>1つの並列空間グリッドが画像テンソルに積み重ねられたもの; HWCでは最後の軸、CHWでは最初の軸</td></tr><tr><td>HWC / CHW</td><td class="col-says">「形状」</td><td>画像テンソルの軸の順序。ディスクとPILはHWC、PyTorchとcuDNNはCHW</td></tr><tr><td>正規化する</td><td class="col-says">「画像のスケーリング」</td><td>255で除算してピクセルを [0, 1] に入れる — 必要だが十分ではない</td></tr><tr><td>標準化する</td><td class="col-says">「ゼロ中心」</td><td>チャネルごとに平均を引いて標準偏差で割り、入力分布をモデルの学習時と一致させる</td></tr><tr><td>グレースケール変換（Grayscale conversion）</td><td class="col-says">「チャネルの平均化」</td><td>係数0.299/0.587/0.114の重み付き和で、ヒトの輝度知覚に一致する</td></tr><tr><td>補間</td><td class="col-says">「リサイズがピクセルを選ぶ方法」</td><td>新しいグリッドが古いグリッドと一致しない場合に出力値を決める規則――ラベルには最近傍、学習にはバイリニア、表示にはバイキュービック</td></tr><tr><td>アスペクト比</td><td class="col-says">「高さより幅」</td><td>「リサイズしてパディング」と「リサイズして引き伸ばす」を区別する比率</td></tr></tbody></table></div><h2 id="further-reading" class="">さらなる読み物</h2><ul><li><a href="https://web.archive.org/web/20251220000525/https://poynton.ca/PDFs/Guided_tour.pdf" target="_blank" rel="noopener">Charles Poynton — A Guided Tour of Color Space</a> — 色空間がなぜこれほど多く、それぞれがいつ重要かを説明する最も明快な技術的な解説</li><li><a href="https://pytorch.org/vision/stable/transforms.html" target="_blank" rel="noopener">PyTorch Vision Transforms ドキュメント</a> — 本番で実際に組み立てる変換パイプライン全体</li><li><a href="https://www.youtube.com/watch?v=F1kYBnY6mwg" target="_blank" rel="noopener">How JPEG Works（Colt McAnlis）</a> — 色差サブサンプリング、DCT、そして JPEG が RGB ではなく YCbCr を符号化する理由を鋭く視覚的にたどる解説</li><li><a href="https://pytorch.org/vision/stable/models.html" target="_blank" rel="noopener">ImageNet 前処理の慣習（torchvision モデル）</a> — <code>mean=[0.485, 0.456, 0.406]</code> の出典であり、動物園内のすべてのモデルがそれを前提とする理由</li></ul>
+</article>
+
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">事前チェック</span><div class="quiz-question">ディスク上のファイルがshape (224, 224, 3)とdtype uint8のNumPy配列にデコードされます。各数値は何を表しますか。</div><button type="button" class="quiz-opt">畳み込みネットワークに供給する準備ができた浮動小数点の明るさ値</button><button type="button" class="quiz-opt">1つのグリッド位置における光強度のサンプルで、チャネルごとに256レベルのいずれかに量子化されたもの</button><button type="button" class="quiz-opt">検出器ごとに1つの光子カウントを、センサーのフルダイナミックレンジに正規化したもの</button><button type="button" class="quiz-opt">ピクセルがその色である確率、0 から 1 の間</button><div class="quiz-exp">uint8 画像は [0, 255] の 8 ビット整数を格納する。各整数は 1 つの (行、列、チャネル) 位置における光の強さの量子化されたサンプルである。それは確率でも float でもなく、事前学習済みモデルに投入する前に 255 で割り、標準化しなければならない。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">Pillowで画像を読み込むと、形状(480, 640, 3)の配列が得られます。これをバッチ化されたテンソル(1, 480, 640, 3)として、in_channels=3のPyTorch Conv2dに渡すとどうなりますか？</div><button type="button" class="quiz-opt">PyTorch は RuntimeError を発生させます。Conv2d は NCHW を期待し、ウェイトが期待する3に対して480チャネルを検出し、実行を拒否します</button><button type="button" class="quiz-opt">精度は数パーセント低下しますが、推論は依然として動作します</button><button type="button" class="quiz-opt">なし——PyTorchがレイアウトを自動検出します</button><button type="button" class="quiz-opt">最初のconv層は高さをチャネル軸として扱うため、意味のない特徴マップが生成されます</button><div class="quiz-exp">PyTorch の Conv2d は、ウェイトテンソルに対して厳密なチャネル数チェックを行います。バッチ付きの HWC 入力 (1, 480, 640, 3) は C=480 の NCHW として解釈され、ウェイトが期待する3チャネルと一致しないため、PyTorch は計算を開始する前に RuntimeError を発生させます。この大きな失敗は機能です。レイアウトを修正することを強制します。PyTorchに渡す前に NCHW に並べ替える必要があります（`.permute(0, 3, 1, 2)`）。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜImageNetで事前学習されたモデルは、mean=[0.485, 0.456, 0.406]、std=[0.229, 0.224, 0.225]で標準化された入力を求めるのですか？</div><button type="button" class="quiz-opt">これらは ReLU 活性化関数で要求されている</button><button type="button" class="quiz-opt">それらは平均的な自然風景のRGB値です</button><button type="button" class="quiz-opt">これらは任意の画像に対して入力を厳密にゼロ平均・単位分散にする</button><button type="button" class="quiz-opt">それらは[0, 1]空間におけるImageNet訓練セットのチャネルごとの平均と標準偏差です。したがって、それらを引くことで、モデルが訓練された分布を中心化します</button><div class="quiz-exp">これらの数値は、ピクセルを 255 で割った後に計算された ImageNet トレーニングコーパスの統計です。それらを使うと、入力分布を学習中にネットワークが見た分布と合わせられます。異なるデータセットで学習されたモデルでは、そのデータセットで統計を再計算します。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">セグメンテーションマスク（整数クラスID 0..20）を500x500から224x224にリサイズします。どの補間方法が正しいですか？</div><button type="button" class="quiz-opt">Bicubic——鮮明さを保持する</button><button type="button" class="quiz-opt">Bilinear——クラス境界を滑らかにする</button><button type="button" class="quiz-opt">最近傍 — 有効な整数クラス ID を保持し、小数を作り出さない</button><button type="button" class="quiz-opt">Lanczos — 最高品質</button><div class="quiz-exp">Bilinear、bicubic、lanczosは近傍の値を平均する。クラスIDマスクでは、クラス4とクラス5の間で4.7のような非整数値が生じ、これは実在のクラスではない。最近傍は最も近い元のピクセルを選び、ラベル空間を保つ。この規則はIDやインデックスをエンコードする任意のチャネルにも適用される。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">RGBグレースケール変換は0.299 R + 0.587 G + 0.114 Bの重みを使用し、0.333 R + 0.333 G + 0.333 Bではありません。なぜですか？</div><button type="button" class="quiz-opt">緑の光子は赤や青の光子より多くのエネルギーを持つから</button><button type="button" class="quiz-opt">人の視覚は緑に最も敏感で青に最も鈍感なので、重み付き和が知覚される輝度と一致するから</button><button type="button" class="quiz-opt">カメラセンサー上のBayerフィルタの動作に一致させるため</button><button type="button" class="quiz-opt">各チャネルのJPEG圧縮アーティファクトを補償するために</button><div class="quiz-exp">ITU-R BT.601 の重み 0.299/0.587/0.114 は、人間の目の視覚効率に由来する。等重みの平均では、緑がかった画像は人間にとって暗すぎ、赤い画像は明るすぎて見えてしまう。古典的なコンピュータビジョンのグレースケールコードの多くはこれらの重みを使う。BT.709（0.2126/0.7152/0.0722）は、リニアライト入力向けの現代の HDTV バリアントである。</div></div></section><!-- AdSense広告枠（本文下）: 審査通過後、この div を AdSense の広告コードに置き換える -->
+<div class="ad-slot" aria-label="広告">広告枠（AdSense）</div>
+<nav class="pager"><a href="../../../phases/03-deep-learning-core/14-experiment-tracking-sweeps/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">実験トラッキングとハイパーパラメータスイープ</div></a><a class="pg-next" href="../../../phases/04-computer-vision/02-convolutions-from-scratch/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">畳み込みを自分で実装する</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../../assets/search-index.js"></script>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/glossary.js" defer></script>
+</body>
+</html>
