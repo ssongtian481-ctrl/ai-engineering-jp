@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>傾き：微分のこころ｜つなぎコース（本編への準備）｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="微分を「少し動かしたときの変化の割合（傾き）」として、図とPythonで体験します。場所ごとに傾きがちがうこと、傾きの符号の読みかた、公式で求めた傾きとの比べかたまで。次のレッスンの勾配降下法の準備です。">
+<link rel="canonical" href="https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/16-slopes-and-derivatives/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="傾き：微分のこころ｜つなぎコース（本編への準備）｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="微分を「少し動かしたときの変化の割合（傾き）」として、図とPythonで体験します。場所ごとに傾きがちがうこと、傾きの符号の読みかた、公式で求めた傾きとの比べかたまで。次のレッスンの勾配降下法の準備です。">
+<meta property="og:url" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/16-slopes-and-derivatives/">
+<meta property="og:image" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/assets/og-default-v3.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="傾き：微分のこころ｜つなぎコース（本編への準備）｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="微分を「少し動かしたときの変化の割合（傾き）」として、図とPythonで体験します。場所ごとに傾きがちがうこと、傾きの符号の読みかた、公式で求めた傾きとの比べかたまで。次のレッスンの勾配降下法の準備です。">
+<meta name="twitter:image" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/assets/og-default-v3.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "つなぎコース（本編への準備）", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/"}, {"@type": "ListItem", "position": 3, "name": "傾き：微分のこころ", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/16-slopes-and-derivatives/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "傾き：微分のこころ", "description": "微分を「少し動かしたときの変化の割合（傾き）」として、図とPythonで体験します。場所ごとに傾きがちがうこと、傾きの符号の読みかた、公式で求めた傾きとの比べかたまで。次のレッスンの勾配降下法の準備です。", "inLanguage": "ja", "url": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/16-slopes-and-derivatives/", "educationalLevel": "初心者", "timeRequired": "PT10M", "learningResourceType": "レッスン", "isAccessibleForFree": true, "isPartOf": {"@type": "Course", "name": "つなぎコース（本編への準備）", "url": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/"}}]</script>
+
+<link rel="stylesheet" href="../../assets/style.css?v=38f3178f">
+</head>
+<body data-base="../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../index.html" aria-current="true">日本語</a><a class="lang-src" href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener" title="原典（英語）を GitHub で開く">原文（英語）</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../start/index.html"><span class="nav-num">★</span><span class="nav-title">はじめてのAI（超入門）</span><span class="nav-count">12</span></a><a class="nav-item active" href="../../bridge/index.html"><span class="nav-num">→</span><span class="nav-title">つなぎコース（本編への準備）</span><span class="nav-count">22</span></a><div class="nav-lessons"><a href="../../bridge/01-values-and-variables/index.html">01 値と変数：数・文字・True/False</a><a href="../../bridge/02-lists/index.html">02 リスト：値をならべて持つ</a><a href="../../bridge/03-dicts/index.html">03 辞書：名前で値を引く</a><a href="../../bridge/04-if/index.html">04 if：条件で分ける</a><a href="../../bridge/05-loops/index.html">05 くり返し：for と while をきわめる</a><a href="../../bridge/06-functions/index.html">06 関数：処理に名前をつける</a><a href="../../bridge/07-pythonic-idioms/index.html">07 よく見る書きかた：内包表記・並べかえ・アンパック</a><a href="../../bridge/08-reading-errors/index.html">08 エラーメッセージの読みかた</a><a href="../../bridge/09-import-and-libraries/index.html">09 import：道具箱を借りる</a><a href="../../bridge/10-numpy/index.html">10 NumPy：数のかたまりを一気に計算</a><a href="../../bridge/11-pandas-tables/index.html">11 pandasで表を読む</a><a href="../../bridge/12-plotting/index.html">12 グラフにする：matplotlib</a><a href="../../bridge/13-vectors/index.html">13 ベクトル：矢印と数のならび</a><a href="../../bridge/14-dot-product-similarity/index.html">14 内積：2つのベクトルの「似ている度」</a><a href="../../bridge/15-matrices/index.html">15 行列：ベクトルを動かす機械</a><a class="active" href="../../bridge/16-slopes-and-derivatives/index.html">16 傾き：微分のこころ</a><a href="../../bridge/17-gradient-descent/index.html">17 坂くだり：勾配降下法で学ぶ</a><a href="../../bridge/18-probability/index.html">18 確率：「どれくらいありそう」を数にする</a><a href="../../bridge/19-reading-math-notation/index.html">19 数式の読みかた：記号をコードに直す</a><a href="../../bridge/20-calling-ai-from-code/index.html">20 AIをコードから呼ぶ：APIのしくみ</a><a href="../../bridge/21-running-on-your-pc/index.html">21 自分のPCで動かす：ターミナル・Python・Jupyter</a><a href="../../bridge/22-how-to-walk-the-main-course/index.html">22 本編の歩き方：フェーズ00・01の進みかた</a></div><a class="nav-item" href="../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><div class="nav-lessons"><a href="../../phases/00-setup-and-tooling/01-dev-environment/index.html">01 開発環境</a><a href="../../phases/00-setup-and-tooling/02-git-and-collaboration/index.html">02 Git とコラボレーション</a><a href="../../phases/00-setup-and-tooling/03-gpu-setup-and-cloud/index.html">03 GPUセットアップとクラウド</a><a href="../../phases/00-setup-and-tooling/04-apis-and-keys/index.html">04 APIとキー</a><a href="../../phases/00-setup-and-tooling/05-jupyter-notebooks/index.html">05 Jupyter Notebook</a><a href="../../phases/00-setup-and-tooling/06-python-environments/index.html">06 Python環境</a><a href="../../phases/00-setup-and-tooling/07-docker-for-ai/index.html">07 AI 向け Docker</a><a href="../../phases/00-setup-and-tooling/08-editor-setup/index.html">08 エディターの設定</a><a href="../../phases/00-setup-and-tooling/09-data-management/index.html">09 データ管理</a><a href="../../phases/00-setup-and-tooling/10-terminal-and-shell/index.html">10 端末とシェル</a><a href="../../phases/00-setup-and-tooling/11-linux-for-ai/index.html">11 AI 向け Linux</a><a href="../../phases/00-setup-and-tooling/12-debugging-and-profiling/index.html">12 デバッグとプロファイリング</a><a href="../../phases/00-setup-and-tooling/13-python-for-ai-engineering/index.html">13 AIエンジニアリングのためのPython</a><a href="../../phases/00-setup-and-tooling/14-domestic-gpu-ecosystems/index.html">14 中国のAIチップ事情：Ascend、Cambricon とハードウェアの選び方</a></div><a class="nav-item" href="../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../index.html">ホーム</a><span>/</span>
+<a href="../../bridge/index.html">つなぎコース（本編への準備）</a><span>/</span><span>傾き：微分のこころ</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">傾き：微分のこころ</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>図で分かる</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約10分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg>日本語版オリジナル</span></div>
+</header>
+<article class="content">
+<div class="motto">微分は「ほんの少し動かしたら、どれだけ変わるか」。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>傾き（微分）を「少し動かしたときの変化の割合」として説明できる</li><li>傾きの符号（プラス・マイナス・0）から、グラフの形が読める</li><li>少し動かして測った傾きと、公式で求めた傾きがほぼ同じになることを確かめられる</li></ul></div>
+<h2 id="slope">傾き＝少し動かしたときの変化</h2>
+<p>坂道で、一歩前に出たときにどれだけ高さが変わるか。それが<strong>傾き</strong>です。数学では、この「一歩」をどんどん小さくして考えたものを<strong>微分</strong>と呼びます。数式を使わなくても、「ほんの少し動かして、変化をはかる」ことで傾きは計算できます。</p>
+<p>2乗の計算 <code>f(x) = x ** 2</code> で、x=3 のところの傾きをはかってみましょう。<code>h</code> は「どれだけ動かすか」です。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="def f(x):
+    return x ** 2
+
+x = 3
+for h in [1, 0.1, 0.01, 0.001]:
+    print(f&quot;h={h}: 変化の割合 = {(f(x + h) - f(x)) / h:.4f}&quot;)">Copy</button><code><span class="syn-keyword">def</span> f(x):
+    <span class="syn-keyword">return</span> x ** <span class="syn-number">2</span>
+
+x = <span class="syn-number">3</span>
+<span class="syn-keyword">for</span> h <span class="syn-keyword">in</span> [<span class="syn-number">1</span>, <span class="syn-number">0.1</span>, <span class="syn-number">0.01</span>, <span class="syn-number">0.001</span>]:
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"h={h}: 変化の割合 = {(f(x + h) - f(x)) / h:.4f}"</span>)</code></pre>
+<p>h を小さくするほど、変化の割合は 7 → 6.1 → 6.01 → 6.001 と、6 に近づいていきます。この「近づいていく先」の 6 が、x=3 での傾き（微分の値）です。</p>
+
+<h2 id="shape">場所ごとに傾きはちがう</h2>
+<div class="lesson-figure" data-figure="bridge-tangent"></div>
+<p>曲がったグラフでは、場所によって傾きがちがいます。AIの学習でよく出てくる「谷の形」のグラフで確かめます。ここでは横軸をつまみの値 <code>w</code>、縦軸をずれ（損失）とします。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="def loss(w):
+    return 0.4 * (w - 5) ** 2 + 1   # w=5 で最小になる谷
+
+def slope(f, w, h=1e-4):
+    return (f(w + h) - f(w)) / h      # 少し動かして、変化をはかる
+
+for w in [2, 5, 8]:
+    print(f&quot;w={w}: ずれ={loss(w):.2f}  傾き={slope(loss, w):+.2f}&quot;)">Copy</button><code><span class="syn-keyword">def</span> loss(w):
+    <span class="syn-keyword">return</span> <span class="syn-number">0.4</span> * (w - <span class="syn-number">5</span>) ** <span class="syn-number">2</span> + <span class="syn-number">1</span>   <span class="syn-comment"># w=5 で最小になる谷</span>
+
+<span class="syn-keyword">def</span> slope(f, w, h=1e-<span class="syn-number">4</span>):
+    <span class="syn-keyword">return</span> (f(w + h) - f(w)) / h      <span class="syn-comment"># 少し動かして、変化をはかる</span>
+
+<span class="syn-keyword">for</span> w <span class="syn-keyword">in</span> [<span class="syn-number">2</span>, <span class="syn-number">5</span>, <span class="syn-number">8</span>]:
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"w={w}: ずれ={loss(w):.2f}  傾き={slope(loss, w):+.2f}"</span>)</code></pre>
+<ul>
+<li><strong>傾きがマイナス</strong>（w=2）：右へ動くと下がる、下り坂</li>
+<li><strong>傾きがプラス</strong>（w=8）：右へ動くと上がる、上り坂</li>
+<li><strong>傾きがほぼ0</strong>（w=5）：平らな所。この谷では、いちばん低い谷底</li>
+</ul>
+<p>傾きは「値そのもの」ではなく「変化のしかた」を表すことに注意してください。w=2 と w=8 では、ずれの大きさは同じ 4.60 ですが、傾きの向きは逆です。</p>
+
+<h2 id="formula">公式で求めた傾きと比べる</h2>
+<p>微分には決まった計算のきまり（公式）があり、たとえば x² の傾きは 2x になります。x=3 なら 2×3=6 で、さっき測った値と同じです。谷の形の <code>0.4 * (w - 5) ** 2 + 1</code> の傾きは、公式を使うと <code>0.8 * (w - 5)</code> になります。測った傾きとくらべてみましょう。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="def exact_slope(w):
+    return 0.8 * (w - 5)     # 公式で求めた傾き
+
+for w in [2, 3.5, 5, 8]:
+    print(f&quot;w={w}: 測った傾き={slope(loss, w):+.4f}  公式={exact_slope(w):+.4f}&quot;)">Copy</button><code><span class="syn-keyword">def</span> exact_slope(w):
+    <span class="syn-keyword">return</span> <span class="syn-number">0.8</span> * (w - <span class="syn-number">5</span>)     <span class="syn-comment"># 公式で求めた傾き</span>
+
+<span class="syn-keyword">for</span> w <span class="syn-keyword">in</span> [<span class="syn-number">2</span>, <span class="syn-number">3.5</span>, <span class="syn-number">5</span>, <span class="syn-number">8</span>]:
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"w={w}: 測った傾き={slope(loss, w):+.4f}  公式={exact_slope(w):+.4f}"</span>)</code></pre>
+<p>小数点以下4けたまで同じになりました。PyTorch のような本編で使うライブラリは、公式のほうを自動で組み立てて傾きを計算します（自動微分）。「少し動かして測る」方法（数値微分）は、その答えが合っているかを確かめるときにも使われます。</p>
+<div class="st-note"><b>数式では</b>本編では、傾きを f′(x) や dL/dw のような記号で書きます。記号の読みかたは、レッスン19「数式の読みかた」でまとめて扱います。</div>
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">確認</span><div class="quiz-question">f(x) = x² で x=3 のとき、動かす量 h を小さくしていくと、変化の割合はどの値に近づく？</div><button type="button" class="quiz-opt">3</button><button type="button" class="quiz-opt">6</button><button type="button" class="quiz-opt">9</button><button type="button" class="quiz-opt">0</button><div class="quiz-exp">(f(3+h) − f(3)) ÷ h を計算すると 6 + h になるので、h を小さくするほど 6 に近づきます。これが x=3 での傾きです。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">確認</span><div class="quiz-question">谷底（いちばん低い所）での傾きは？</div><button type="button" class="quiz-opt">大きなプラス</button><button type="button" class="quiz-opt">ほぼ0</button><button type="button" class="quiz-opt">大きなマイナス</button><button type="button" class="quiz-opt">無限大</button><div class="quiz-exp">谷底は平らなので、傾きはほぼ0です。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">考えてみよう</span><div class="quiz-question">ある場所で傾きが -2.4 だった。正しい読みかたは？</div><button type="button" class="quiz-opt">右へ少し動かすと値が下がる</button><button type="button" class="quiz-opt">右へ少し動かすと値が上がる</button><button type="button" class="quiz-opt">そこが谷底である</button><button type="button" class="quiz-opt">その場所の値が -2.4 である</button><div class="quiz-exp">傾きがマイナスは「右へ行くと下がる」という意味です。傾きは値そのものではなく、変化のしかたを表します。</div></div></section>
+</article>
+<nav class="pager"><a href="../../bridge/15-matrices/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">行列：ベクトルを動かす機械</div></a><a class="pg-next" href="../../bridge/17-gradient-descent/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">坂くだり：勾配降下法で学ぶ</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../about/index.html">このサイトについて</a><a href="../../license/index.html">ライセンス・クレジット</a><a href="../../privacy/index.html">プライバシーポリシー</a><a href="../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener">AI Engineering from Scratch（Rohit Ghumare）</a> · 英中版: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">markhunter123/AI-engineering（Musen.Lin）</a> · MIT License<br>
+「つなぎコース（本編への準備）」は日本語版のオリジナル教材で、原典の翻訳ではありません。用語辞書（タップで説明表示）も日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+<script src="../../assets/figures/lesson-figures.js"></script><script src="../../assets/bridge/figures-bridge.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
+</body>
+</html>

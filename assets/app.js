@@ -83,7 +83,8 @@ if(active){active.scrollIntoView({block:'center'});}
 function loadScript(src,cb){var s=document.createElement('script');s.src=src;s.async=true;s.onload=cb;document.head.appendChild(s);}
 function loadCss(href){if(document.querySelector('link[href="'+href+'"]'))return;var l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.appendChild(l);}
 var mathEls=document.querySelectorAll('.math-inline,.math-display');
-if(mathEls.length){
+var stMath=document.querySelectorAll('.st-math[data-tex]'); // つなぎコースの数式（HTML表示を KaTeX で描き直す）
+if(mathEls.length||stMath.length){
   loadCss(base+'assets/vendor/katex/katex.min.css');
   loadScript(base+'assets/vendor/katex/katex.min.js',function(){
     if(!window.katex)return;
@@ -94,6 +95,10 @@ if(mathEls.length){
         window.katex.render(tex,el,{displayMode:el.classList.contains('math-display'),throwOnError:true,strict:'ignore'});
         el.setAttribute('data-tex',tex);el.classList.add('math-rendered');
       }catch(e){/* 描画できない式は元の表記のまま残す */}
+    });
+    stMath.forEach(function(el){
+      if(el.classList.contains('st-math-katex'))return;
+      try{window.katex.render(el.getAttribute('data-tex'),el,{displayMode:el.classList.contains('st-math-d'),throwOnError:true,strict:'ignore'});el.classList.add('st-math-katex');}catch(e){}
     });
   });
 }

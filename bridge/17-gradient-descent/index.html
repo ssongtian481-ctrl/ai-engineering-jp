@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>坂くだり：勾配降下法で学ぶ｜つなぎコース（本編への準備）｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="つまみを傾きの逆向きに少しずつ動かして、ずれ（損失）を小さくする勾配降下法を、Pythonで動かします。学習率（歩幅）の大きさで何が変わるかと、つまみが2本以上あるときの「勾配」まで。AIの学習のしくみの核心です。">
+<link rel="canonical" href="https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/17-gradient-descent/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="坂くだり：勾配降下法で学ぶ｜つなぎコース（本編への準備）｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="つまみを傾きの逆向きに少しずつ動かして、ずれ（損失）を小さくする勾配降下法を、Pythonで動かします。学習率（歩幅）の大きさで何が変わるかと、つまみが2本以上あるときの「勾配」まで。AIの学習のしくみの核心です。">
+<meta property="og:url" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/17-gradient-descent/">
+<meta property="og:image" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/assets/og-default-v3.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="坂くだり：勾配降下法で学ぶ｜つなぎコース（本編への準備）｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="つまみを傾きの逆向きに少しずつ動かして、ずれ（損失）を小さくする勾配降下法を、Pythonで動かします。学習率（歩幅）の大きさで何が変わるかと、つまみが2本以上あるときの「勾配」まで。AIの学習のしくみの核心です。">
+<meta name="twitter:image" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/assets/og-default-v3.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "つなぎコース（本編への準備）", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/"}, {"@type": "ListItem", "position": 3, "name": "坂くだり：勾配降下法で学ぶ", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/17-gradient-descent/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "坂くだり：勾配降下法で学ぶ", "description": "つまみを傾きの逆向きに少しずつ動かして、ずれ（損失）を小さくする勾配降下法を、Pythonで動かします。学習率（歩幅）の大きさで何が変わるかと、つまみが2本以上あるときの「勾配」まで。AIの学習のしくみの核心です。", "inLanguage": "ja", "url": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/17-gradient-descent/", "educationalLevel": "初心者", "timeRequired": "PT10M", "learningResourceType": "レッスン", "isAccessibleForFree": true, "isPartOf": {"@type": "Course", "name": "つなぎコース（本編への準備）", "url": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/"}}]</script>
+
+<link rel="stylesheet" href="../../assets/style.css?v=38f3178f">
+</head>
+<body data-base="../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../index.html" aria-current="true">日本語</a><a class="lang-src" href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener" title="原典（英語）を GitHub で開く">原文（英語）</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../start/index.html"><span class="nav-num">★</span><span class="nav-title">はじめてのAI（超入門）</span><span class="nav-count">12</span></a><a class="nav-item active" href="../../bridge/index.html"><span class="nav-num">→</span><span class="nav-title">つなぎコース（本編への準備）</span><span class="nav-count">22</span></a><div class="nav-lessons"><a href="../../bridge/01-values-and-variables/index.html">01 値と変数：数・文字・True/False</a><a href="../../bridge/02-lists/index.html">02 リスト：値をならべて持つ</a><a href="../../bridge/03-dicts/index.html">03 辞書：名前で値を引く</a><a href="../../bridge/04-if/index.html">04 if：条件で分ける</a><a href="../../bridge/05-loops/index.html">05 くり返し：for と while をきわめる</a><a href="../../bridge/06-functions/index.html">06 関数：処理に名前をつける</a><a href="../../bridge/07-pythonic-idioms/index.html">07 よく見る書きかた：内包表記・並べかえ・アンパック</a><a href="../../bridge/08-reading-errors/index.html">08 エラーメッセージの読みかた</a><a href="../../bridge/09-import-and-libraries/index.html">09 import：道具箱を借りる</a><a href="../../bridge/10-numpy/index.html">10 NumPy：数のかたまりを一気に計算</a><a href="../../bridge/11-pandas-tables/index.html">11 pandasで表を読む</a><a href="../../bridge/12-plotting/index.html">12 グラフにする：matplotlib</a><a href="../../bridge/13-vectors/index.html">13 ベクトル：矢印と数のならび</a><a href="../../bridge/14-dot-product-similarity/index.html">14 内積：2つのベクトルの「似ている度」</a><a href="../../bridge/15-matrices/index.html">15 行列：ベクトルを動かす機械</a><a href="../../bridge/16-slopes-and-derivatives/index.html">16 傾き：微分のこころ</a><a class="active" href="../../bridge/17-gradient-descent/index.html">17 坂くだり：勾配降下法で学ぶ</a><a href="../../bridge/18-probability/index.html">18 確率：「どれくらいありそう」を数にする</a><a href="../../bridge/19-reading-math-notation/index.html">19 数式の読みかた：記号をコードに直す</a><a href="../../bridge/20-calling-ai-from-code/index.html">20 AIをコードから呼ぶ：APIのしくみ</a><a href="../../bridge/21-running-on-your-pc/index.html">21 自分のPCで動かす：ターミナル・Python・Jupyter</a><a href="../../bridge/22-how-to-walk-the-main-course/index.html">22 本編の歩き方：フェーズ00・01の進みかた</a></div><a class="nav-item" href="../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><div class="nav-lessons"><a href="../../phases/00-setup-and-tooling/01-dev-environment/index.html">01 開発環境</a><a href="../../phases/00-setup-and-tooling/02-git-and-collaboration/index.html">02 Git とコラボレーション</a><a href="../../phases/00-setup-and-tooling/03-gpu-setup-and-cloud/index.html">03 GPUセットアップとクラウド</a><a href="../../phases/00-setup-and-tooling/04-apis-and-keys/index.html">04 APIとキー</a><a href="../../phases/00-setup-and-tooling/05-jupyter-notebooks/index.html">05 Jupyter Notebook</a><a href="../../phases/00-setup-and-tooling/06-python-environments/index.html">06 Python環境</a><a href="../../phases/00-setup-and-tooling/07-docker-for-ai/index.html">07 AI 向け Docker</a><a href="../../phases/00-setup-and-tooling/08-editor-setup/index.html">08 エディターの設定</a><a href="../../phases/00-setup-and-tooling/09-data-management/index.html">09 データ管理</a><a href="../../phases/00-setup-and-tooling/10-terminal-and-shell/index.html">10 端末とシェル</a><a href="../../phases/00-setup-and-tooling/11-linux-for-ai/index.html">11 AI 向け Linux</a><a href="../../phases/00-setup-and-tooling/12-debugging-and-profiling/index.html">12 デバッグとプロファイリング</a><a href="../../phases/00-setup-and-tooling/13-python-for-ai-engineering/index.html">13 AIエンジニアリングのためのPython</a><a href="../../phases/00-setup-and-tooling/14-domestic-gpu-ecosystems/index.html">14 中国のAIチップ事情：Ascend、Cambricon とハードウェアの選び方</a></div><a class="nav-item" href="../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../index.html">ホーム</a><span>/</span>
+<a href="../../bridge/index.html">つなぎコース（本編への準備）</a><span>/</span><span>坂くだり：勾配降下法で学ぶ</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">坂くだり：勾配降下法で学ぶ</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>図で分かる</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約10分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg>日本語版オリジナル</span></div>
+</header>
+<article class="content">
+<div class="motto">傾きの逆へ、少しずつ。AIの学習はこのくり返し。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>勾配降下法の手順（傾きを測る→逆へ少し動かす→くり返す）を説明できる</li><li>学習率（歩幅）が小さすぎるとき・大きすぎるときに起きることがわかる</li><li>つまみが2本以上のとき、1本ずつの傾き（偏微分）を集めたものが勾配だとわかる</li></ul></div>
+<h2 id="descent">傾きの逆へ、少しずつ進む</h2>
+<p>前のレッスンでは、傾きを「少し動かして、変化をはかる」ことで求めました。同じ谷の形と傾きの関数を、もう一度用意しておきます。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="def loss(w):
+    return 0.4 * (w - 5) ** 2 + 1   # w=5 で最小になる谷
+
+def slope(f, w, h=1e-4):
+    return (f(w + h) - f(w)) / h      # 少し動かして、変化をはかる
+
+print(&quot;w=1 での傾き:&quot;, round(slope(loss, 1), 2))">Copy</button><code><span class="syn-keyword">def</span> loss(w):
+    <span class="syn-keyword">return</span> <span class="syn-number">0.4</span> * (w - <span class="syn-number">5</span>) ** <span class="syn-number">2</span> + <span class="syn-number">1</span>   <span class="syn-comment"># w=5 で最小になる谷</span>
+
+<span class="syn-keyword">def</span> slope(f, w, h=1e-<span class="syn-number">4</span>):
+    <span class="syn-keyword">return</span> (f(w + h) - f(w)) / h      <span class="syn-comment"># 少し動かして、変化をはかる</span>
+
+<span class="syn-keyword">print</span>(<span class="syn-string">"w=1 での傾き:"</span>, round(slope(loss, <span class="syn-number">1</span>), <span class="syn-number">2</span>))</code></pre>
+<div class="lesson-figure" data-figure="bridge-slope"></div>
+<p>AIの学習では、「ずれ（損失）」をできるだけ小さくしたい。そこで、つまみ w を<strong>傾きの逆向きに少しだけ</strong>動かします。傾きがマイナスなら右へ、プラスなら左へ。これをくり返すのが<strong>勾配降下法</strong>です。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="w = 1.0     # でたらめな出発点
+lr = 0.3    # 歩幅（学習率）
+for step in range(10):
+    g = slope(loss, w)
+    w = w - lr * g          # 傾きの逆へ少しだけ
+    print(f&quot;{step + 1:2d}回目 w={w:.3f} ずれ={loss(w):.4f}&quot;)">Copy</button><code>w = <span class="syn-number">1.0</span>     <span class="syn-comment"># でたらめな出発点</span>
+lr = <span class="syn-number">0.3</span>    <span class="syn-comment"># 歩幅（学習率）</span>
+<span class="syn-keyword">for</span> step <span class="syn-keyword">in</span> <span class="syn-keyword">range</span>(<span class="syn-number">10</span>):
+    g = slope(loss, w)
+    w = w - lr * g          <span class="syn-comment"># 傾きの逆へ少しだけ</span>
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"{step + 1:2d}回目 w={w:.3f} ずれ={loss(w):.4f}"</span>)</code></pre>
+<p>くり返すうちに w が谷底の 5 に近づき、ずれが小さくなっていきます。谷底に近づくと傾きが0に近づくので、1回に動く量も自然に小さくなります。</p>
+
+<h2 id="lr">歩幅（学習率）</h2>
+<p>一度にどれだけ動くかを決める数を<strong>学習率</strong>（learning rate、<code>lr</code>）と呼びます。小さすぎるとなかなか着かず、大きすぎると谷を飛びこえて行ったり来たりし、さらに大きいと外へ飛んでいってしまいます。学習率ごとに、w が6回でどう動くかを見てみましょう。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="for lr in [0.05, 0.3, 2.2, 3.0]:
+    w = 1.0
+    path = []
+    for _ in range(6):
+        w = w - lr * slope(loss, w)
+        path.append(round(w, 1))
+    print(f&quot;学習率 {lr}: w の動き {path}&quot;)">Copy</button><code><span class="syn-keyword">for</span> lr <span class="syn-keyword">in</span> [<span class="syn-number">0.05</span>, <span class="syn-number">0.3</span>, <span class="syn-number">2.2</span>, <span class="syn-number">3.0</span>]:
+    w = <span class="syn-number">1.0</span>
+    path = []
+    <span class="syn-keyword">for</span> _ <span class="syn-keyword">in</span> <span class="syn-keyword">range</span>(<span class="syn-number">6</span>):
+        w = w - lr * slope(loss, w)
+        path.append(round(w, <span class="syn-number">1</span>))
+    <span class="syn-keyword">print</span>(f<span class="syn-string">"学習率 {lr}: w の動き {path}"</span>)</code></pre>
+<p>0.05 はゆっくりしか近づかず、0.3 はなめらかに 5 へ近づきます。2.2 は 5 をはさんで右と左を行ったり来たりし、3.0 は往復のたびに谷底から遠ざかっていきます。ちょうどよい歩幅は問題ごとにちがうので、本編でも学習率はいくつか試して決めます。</p>
+
+<h2 id="gradient">つまみが2本になったら：勾配</h2>
+<p>本物のAIでは、つまみは1本ではありません。まず2本で考えます。4つの点に、直線 <code>y = a * x + b</code> を合わせる問題です。つまみは傾き <code>a</code> と切片 <code>b</code> の2本で、正解は a=2、b=1 です。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="xs = [1, 2, 3, 4]
+ys = [3, 5, 7, 9]            # 本当は y = 2x + 1
+
+def loss2(a, b):
+    return sum((a * x + b - y) ** 2 for x, y in zip(xs, ys)) / len(xs)
+
+def grad(a, b, h=1e-4):
+    da = (loss2(a + h, b) - loss2(a, b)) / h   # a だけ少し動かす（b は止める）
+    db = (loss2(a, b + h) - loss2(a, b)) / h   # b だけ少し動かす（a は止める）
+    return da, db
+
+a, b, lr = 0.0, 0.0, 0.05
+for step in range(1, 1001):
+    da, db = grad(a, b)
+    a, b = a - lr * da, b - lr * db
+    if step in (1, 10, 100, 1000):
+        print(f&quot;{step:4d}回目 a={a:.3f} b={b:.3f} ずれ={loss2(a, b):.5f}&quot;)">Copy</button><code>xs = [<span class="syn-number">1</span>, <span class="syn-number">2</span>, <span class="syn-number">3</span>, <span class="syn-number">4</span>]
+ys = [<span class="syn-number">3</span>, <span class="syn-number">5</span>, <span class="syn-number">7</span>, <span class="syn-number">9</span>]            <span class="syn-comment"># 本当は y = 2x + 1</span>
+
+<span class="syn-keyword">def</span> loss2(a, b):
+    <span class="syn-keyword">return</span> sum((a * x + b - y) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> x, y <span class="syn-keyword">in</span> zip(xs, ys)) / <span class="syn-keyword">len</span>(xs)
+
+<span class="syn-keyword">def</span> grad(a, b, h=1e-<span class="syn-number">4</span>):
+    da = (loss2(a + h, b) - loss2(a, b)) / h   <span class="syn-comment"># a だけ少し動かす（b は止める）</span>
+    db = (loss2(a, b + h) - loss2(a, b)) / h   <span class="syn-comment"># b だけ少し動かす（a は止める）</span>
+    <span class="syn-keyword">return</span> da, db
+
+a, b, lr = <span class="syn-number">0.0</span>, <span class="syn-number">0.0</span>, <span class="syn-number">0.05</span>
+<span class="syn-keyword">for</span> step <span class="syn-keyword">in</span> <span class="syn-keyword">range</span>(<span class="syn-number">1</span>, <span class="syn-number">1001</span>):
+    da, db = grad(a, b)
+    a, b = a - lr * da, b - lr * db
+    <span class="syn-keyword">if</span> step <span class="syn-keyword">in</span> (<span class="syn-number">1</span>, <span class="syn-number">10</span>, <span class="syn-number">100</span>, <span class="syn-number">1000</span>):
+        <span class="syn-keyword">print</span>(f<span class="syn-string">"{step:4d}回目 a={a:.3f} b={b:.3f} ずれ={loss2(a, b):.5f}"</span>)</code></pre>
+<p><code>grad</code> では、a と b のそれぞれについて「<strong>その1本だけ</strong>を少し動かし、もう1本は止めたときの傾き」を測っています。これを<strong>偏微分</strong>と呼び、全部のつまみの偏微分を並べたもの（ここでは da と db の組）を<strong>勾配</strong>と呼びます。勾配降下法は、全部のつまみを、それぞれの傾きの逆へ同時に少しずつ動かします。1000回くり返すと、a と b が正解の 2 と 1 にたどり着きました。</p>
+<div class="st-note"><b>つまみが何億本あっても</b>本物のAIでは、つまみは何百万〜何千億本あります。1本ずつ少し動かして測ると、つまみの数だけ計算が必要になり、とても間に合いません。そこで、本編フェーズ01の「連鎖律と自動微分」で学ぶ誤差逆伝播法を使い、全部のつまみの傾きをまとめて計算します。</div>
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">確認</span><div class="quiz-question">ある所で傾きがプラスだった。ずれを小さくするには、つまみをどちらへ動かす？</div><button type="button" class="quiz-opt">右（大きくする）</button><button type="button" class="quiz-opt">左（小さくする）</button><button type="button" class="quiz-opt">動かさない</button><button type="button" class="quiz-opt">どちらでも同じ</button><div class="quiz-exp">傾きがプラスは「右へ行くと上がる」なので、逆の左へ動かすと下がります。勾配降下法は傾きの逆向きに動きます。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">確認</span><div class="quiz-question">学習率を大きくしすぎると、どうなりやすい？</div><button type="button" class="quiz-opt">いつも速く正確に着く</button><button type="button" class="quiz-opt">谷を飛びこえて行ったり来たりしたり、外へ飛んでいったりする</button><button type="button" class="quiz-opt">何も変わらない</button><button type="button" class="quiz-opt">つまみが増える</button><div class="quiz-exp">歩幅が大きすぎると、谷底を通りこしてしまいます。本編でも学習率は結果を大きく左右する大事な設定です。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">考えてみよう</span><div class="quiz-question">「勾配」の説明として正しいのは？</div><button type="button" class="quiz-opt">つまみ1本ずつの傾き（偏微分）を並べたもの</button><button type="button" class="quiz-opt">いちばん大きいつまみの値</button><button type="button" class="quiz-opt">ずれ（損失）の値そのもの</button><button type="button" class="quiz-opt">学習率の別の呼びかた</button><div class="quiz-exp">勾配は、それぞれのつまみについて「その1本だけを少し動かしたときの傾き」を集めたものです。勾配降下法は、この勾配の逆へ全部のつまみを動かします。</div></div></section>
+</article>
+<nav class="pager"><a href="../../bridge/16-slopes-and-derivatives/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">傾き：微分のこころ</div></a><a class="pg-next" href="../../bridge/18-probability/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">確率：「どれくらいありそう」を数にする</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../about/index.html">このサイトについて</a><a href="../../license/index.html">ライセンス・クレジット</a><a href="../../privacy/index.html">プライバシーポリシー</a><a href="../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener">AI Engineering from Scratch（Rohit Ghumare）</a> · 英中版: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">markhunter123/AI-engineering（Musen.Lin）</a> · MIT License<br>
+「つなぎコース（本編への準備）」は日本語版のオリジナル教材で、原典の翻訳ではありません。用語辞書（タップで説明表示）も日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+<script src="../../assets/figures/lesson-figures.js"></script><script src="../../assets/bridge/figures-bridge.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
+</body>
+</html>
