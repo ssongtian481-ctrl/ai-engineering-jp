@@ -252,7 +252,7 @@
       '行列をベクトルにかけると、点が別の場所へ動きます。どう動くかは行列の数字で決まり、引きのばしたり、回したりできます。ニューラルネットワークの1つの層は、この「行列で動かす」に足し算と簡単な曲げを加えたものです。');
   }
 
-  // 16 傾きと坂を下る
+  // 17 傾きと坂を下る
   function slope(host) {
     var b = '', ox = 60, oy = 210, sx = 46, sy = 16;
     function X(x) { return ox + (x + 0) * sx; }
@@ -283,7 +283,7 @@
       '傾き（微分）は「つまみを少し右に回すと、ずれが増えるか減るか」を教えてくれます。傾きがマイナスなら右へ、プラスなら左へ。これを少しずつくり返すのが、AIの学習の中心にある勾配降下法です。');
   }
 
-  // 17 点数を確率に
+  // 18 点数を確率に
   function softmax(host) {
     var b = '', words = [['ねこ', 2.0, 0.61], ['いぬ', 1.2, 0.27], ['とり', 0.1, 0.09], ['さかな', -1.0, 0.03]];
     b += t(140, 24, 'モデルが出した点数', { bold: true, size: 13 });
@@ -304,7 +304,7 @@
       'AIが次の言葉を選ぶとき、まず候補ごとに点数を出し、softmax という計算で「足して1になる確率」に直します。点数が高いほど確率も高く、マイナスの点数でも0より大きい小さな確率になります。');
   }
 
-  // 18 API のやりとり
+  // 20 API のやりとり
   function api(host) {
     var b = '';
     b += box(16, 50, 170, 130, { fill: BG }) + t(101, 78, 'あなたのコード', { bold: true });
@@ -323,7 +323,7 @@
       'コードからAIを呼ぶのは、決まった形（JSON）で質問を送り、決まった形で答えを受け取るやりとりです。本人確認に使うAPIキーはパスワードと同じなので、コードに直接書かず、環境変数に入れておきます。');
   }
 
-  // 19 フェーズ00の歩き方
+  // 22 フェーズ00の歩き方
   function walk(host) {
     var b = '', cols = [
       ['最初に読む', BP, TINT, ['13 AIのためのPython', '05 Jupyter Notebook', '06 Python環境', '04 APIとキー']],
@@ -342,6 +342,78 @@
       'フェーズ00は開発者向けの道具の話が14本並んでいますが、最初から全部は要りません。左の4本でPythonを書いて動かせるようになったら、ほかは必要になったときに戻ってくれば十分です。');
   }
 
+
+  // 16 場所ごとに傾きがちがう
+  function tangent(host) {
+    var b = '', ox = 60, oy = 210, sx = 50, sy = 16;
+    function X(x) { return ox + x * sx; }
+    function Y(y) { return oy - y * sy; }
+    function f(w) { return 0.4 * (w - 5) * (w - 5) + 1; }
+    var d = '';
+    for (var x = 0; x <= 10.01; x += 0.25) d += (x ? ' L' : 'M') + X(x).toFixed(1) + ' ' + Y(f(x)).toFixed(1);
+    b += line(ox, 20, ox, oy + 4, SOFT) + line(ox - 4, oy, 580, oy, SOFT);
+    b += '<path d="' + d + '" fill="none" stroke="' + INK + '" stroke-width="2"/>';
+    b += t(580, oy + 18, 'つまみの値 w', { size: 12, fill: MUTE, anchor: 'end' });
+    b += t(ox + 6, 28, 'ずれ（損失）', { size: 12, fill: MUTE, anchor: 'start' });
+    var pts = [[2, '傾き −2.4', '右へ行くと下がる', WARN, 'start'], [5, '傾き 0', '平ら（谷底）', BP, 'middle'], [8, '傾き +2.4', '右へ行くと上がる', SOFT, 'end']];
+    pts.forEach(function (p) {
+      var w = p[0], y = f(w), k = 0.8 * (w - 5), r = 1.1;
+      b += line(X(w - r), Y(y - k * r), X(w + r), Y(y + k * r), p[3], { sw: 2.2 });
+      b += '<circle cx="' + X(w) + '" cy="' + Y(y) + '" r="6" fill="' + p[3] + '"/>';
+      // 左右のラベルは谷の内側（接線と重ならない側）に、谷底のラベルは点の下に置く
+      var tx = p[4] === 'end' ? X(w) - 14 : p[4] === 'start' ? X(w) + 14 : X(w);
+      var ty = w === 5 ? Y(y) + 28 : Y(y) - 40;
+      b += t(tx, ty, p[1], { size: 13, bold: true, fill: p[3], anchor: p[4] });
+      b += t(tx, ty + 17, p[2], { size: 12, fill: SOFT, anchor: p[4] });
+    });
+    shell(host, '場所ごとの傾き', '曲がったグラフは、場所で傾きが変わる', svg(640, 256, '谷の形のグラフの3か所に接する直線を引き、左は傾きマイナス、谷底は0、右はプラスであることを示す図', b),
+      '曲がったグラフにぴったり接する直線の傾きが、その場所での傾き（微分の値）です。左の下り坂ではマイナス、谷底では0、右の上り坂ではプラスになります。');
+  }
+
+  // 19 Σ をコードに直す
+  function notation(host) {
+    var b = '';
+    b += box(20, 30, 250, 170, { fill: BG });
+    b += t(130, 140, 'Σ', { size: 72, fill: INK });
+    b += t(130, 70, 'n', { size: 20, fill: BP, bold: true });
+    b += t(130, 178, 'i = 1', { size: 18, fill: WARN, bold: true });
+    b += t(196, 132, 'x', { size: 30 }) + t(212, 140, 'i', { size: 16 });
+    b += box(318, 92, 300, 46, { fill: SURF, r: 8 });
+    var code = '<text x="330" y="121" ' + MONO + ' font-size="14" fill="' + INK + '">sum(<tspan fill="' + SOFT + '" font-weight="650">x[i]</tspan> for i in range(<tspan fill="' + BP + '" font-weight="650">n</tspan>))</text>';
+    b += code;
+    b += arrow(272, 115, 312, 115, SOFT, 1.8);
+    b += t(468, 40, '上の n：数え終わり', { size: 13, fill: BP, bold: true });
+    b += t(468, 62, '→ range(n) の n', { size: 12, fill: SOFT });
+    b += t(468, 168, '下の i=1：数えはじめ', { size: 13, fill: WARN, bold: true });
+    b += t(468, 190, '→ Python は 0 から数える', { size: 12, fill: SOFT });
+    b += t(196, 220, '右の x_i：足すもの → x[i]', { size: 12, fill: SOFT });
+    shell(host, '記号をコードに', 'Σ は合計の for 文', svg(640, 236, '合計の記号Σの、上の数・下の数・右の式が、Pythonのsumとrangeとx[i]にそれぞれ対応することを示す図', b),
+      'Σ の下は数えはじめ、上は数え終わり、右は足すものです。「i を 1 から n まで動かして x_i を足す」は、Python では sum(x[i] for i in range(n)) と書けます。');
+  }
+
+  // 21 動かす場所は3つ
+  function local(host) {
+    var b = '', cols = [
+      ['このサイト', 'ブラウザの中の Python', ['準備なしですぐ試せる', 'ファイルの読み書きは不可', '大きなライブラリは不可', 'このコースはここで完結'], TINT, BP],
+      ['Google Colab', 'Google のサーバーで動く', ['Googleアカウントで使える', 'よく使うライブラリ入り', 'GPU も無料枠で試せる', '使える時間には上限あり'], SURF, SOFT],
+      ['自分のパソコン', 'ターミナルから動かす', ['Python 等を入れる準備', 'ファイルの読み書き自由', 'ライブラリも自由に入る', '本編を本格的に進める場所'], BG, INK]
+    ];
+    cols.forEach(function (c, i) {
+      var x = 16 + i * 206;
+      b += box(x, 40, 192, 166, { fill: c[3], stroke: c[4] === INK ? RULE : c[4] });
+      b += t(x + 96, 68, c[0], { size: 15, bold: true, fill: c[4] === SOFT ? INK : c[4] });
+      b += t(x + 96, 88, c[1], { size: 11.5, fill: MUTE });
+      b += line(x + 14, 100, x + 178, 100, RULE);
+      c[2].forEach(function (s, j) { b += t(x + 12, 122 + j * 22, '・' + s, { size: 11.5, fill: SOFT, anchor: 'start' }); });
+      if (i < 2) b += arrow(x + 194, 123, x + 204, 123, MUTE, 1.6);
+    });
+    b += t(16, 24, '手軽', { size: 12, fill: MUTE, anchor: 'start', bold: true });
+    b += t(624, 24, '自由', { size: 12, fill: MUTE, anchor: 'end', bold: true });
+    b += arrow(60, 20, 580, 20, RULE, 1.2);
+    shell(host, '動かす場所', '手軽さと自由さのちがい', svg(640, 220, 'このサイト・Google Colab・自分のパソコンの3つを、手軽さと自由さで並べてくらべた図', b),
+      '左ほど準備がいらず手軽で、右ほどできることが増えます。まずこのサイトかColabで試し、本編でファイルや大きなライブラリを使うようになったら、自分のパソコンに環境を作ります。');
+  }
+
   LF.register({
     'bridge-values': values,
     'bridge-list-index': listIndex,
@@ -355,6 +427,9 @@
     'bridge-dot': dot,
     'bridge-matrix': matrix,
     'bridge-slope': slope,
+    'bridge-tangent': tangent,
+    'bridge-notation': notation,
+    'bridge-local': local,
     'bridge-softmax': softmax,
     'bridge-api': api,
     'bridge-walk': walk
