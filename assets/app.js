@@ -79,6 +79,70 @@ if(send&&composer){send.addEventListener('click',function(){composer.dispatchEve
 // scroll active nav into view
 var active=document.querySelector('.nav-lessons a.active')||document.querySelector('.nav-item.active');
 if(active){active.scrollIntoView({block:'center'});}
+// 数式（KaTeX）と図（Mermaid）の描画。該当する要素があるページだけライブラリを読み込む（assets/vendor/ に同梱）
+function loadScript(src,cb){var s=document.createElement('script');s.src=src;s.async=true;s.onload=cb;document.head.appendChild(s);}
+function loadCss(href){if(document.querySelector('link[href="'+href+'"]'))return;var l=document.createElement('link');l.rel='stylesheet';l.href=href;document.head.appendChild(l);}
+var mathEls=document.querySelectorAll('.math-inline,.math-display');
+if(mathEls.length){
+  loadCss(base+'assets/vendor/katex/katex.min.css');
+  loadScript(base+'assets/vendor/katex/katex.min.js',function(){
+    if(!window.katex)return;
+    mathEls.forEach(function(el){
+      if(el.getAttribute('data-tex')!==null)return;
+      var tex=el.textContent;
+      try{
+        window.katex.render(tex,el,{displayMode:el.classList.contains('math-display'),throwOnError:true,strict:'ignore'});
+        el.setAttribute('data-tex',tex);el.classList.add('math-rendered');
+      }catch(e){/* 描画できない式は元の表記のまま残す */}
+    });
+  });
+}
+var mmdEls=document.querySelectorAll('.mermaid-source');
+if(mmdEls.length){
+  var mmdWait=null,mmdSeq=0;
+  var useMermaid=function(cb){
+    if(window.mermaid&&window.mermaid.render&&mmdWait===true){cb();return;}
+    if(mmdWait&&mmdWait!==true){mmdWait.push(cb);return;}
+    mmdWait=[cb];
+    loadScript(base+'assets/vendor/mermaid/mermaid.min.js',function(){
+      if(!window.mermaid)return;
+      window.mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'neutral',fontFamily:'-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif',flowchart:{htmlLabels:true}});
+      var q=mmdWait;mmdWait=true;q.forEach(function(f){f();});
+    });
+  };
+  var renderMmd=function(el){
+    if(el.getAttribute('data-mmd'))return;el.setAttribute('data-mmd','1');
+    useMermaid(function(){
+      var id='mmd-r-'+(++mmdSeq);
+      window.mermaid.render(id,el.textContent).then(function(r){
+        var fig=document.createElement('div');fig.className='mermaid-rendered';fig.innerHTML=r.svg;
+        el.parentNode.insertBefore(fig,el);el.classList.add('mermaid-done');
+      }).catch(function(){var g=document.getElementById('d'+id)||document.getElementById(id);if(g&&g.parentNode)g.parentNode.removeChild(g);});
+    });
+  };
+  var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);renderMmd(e.target);}});},{rootMargin:'400px 0px'}):null;
+  var nearFigure=function(det){
+    var sib=det.nextElementSibling,k=0;
+    while(sib&&k<3){
+      if(sib.classList.contains('lesson-figure')||(sib.querySelector&&sib.querySelector('.lesson-figure')))return true;
+      if(/^(H2|H3|DETAILS)$/.test(sib.tagName))break;
+      sib=sib.nextElementSibling;k++;
+    }
+    var prev=det.previousElementSibling;
+    return !!(prev&&prev.classList.contains('lesson-figure'));
+  };
+  mmdEls.forEach(function(el){
+    el.classList.remove('mermaid'); // 自動描画は使わず、見える位置に来たときに描く
+    var det=el.closest('details');var sum=det&&det.querySelector('summary');
+    if(det&&!nearFigure(det)){
+      det.open=true;det.classList.add('mermaid-figure');if(sum)sum.textContent='図';
+      if(io)io.observe(el);else renderMmd(el);
+    }else if(det){
+      det.classList.add('mermaid-extra');if(sum)sum.textContent='同じ内容をフローチャートでも見る';
+      det.addEventListener('toggle',function(){if(det.open)renderMmd(el);});
+    }else{if(io)io.observe(el);else renderMmd(el);}
+  });
+}
 // 学習機能（進捗・検索強化・コード実行・用語の関連レッスン・クイズ記録・目的別パス）を読み込む
 var lc=document.createElement('link');lc.rel='stylesheet';lc.href=base+'assets/learn.css';document.head.appendChild(lc);
 var ls=document.createElement('script');ls.src=base+'assets/learn.js';ls.async=true;document.body.appendChild(ls);

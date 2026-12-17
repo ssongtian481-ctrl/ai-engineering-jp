@@ -261,3 +261,27 @@ code .gloss,h1 .gloss,h2 .gloss,h3 .gloss,h4 .gloss,h5 .gloss,h6 .gloss{color:in
 .st-banner .st-b-text span{font-size:14px;color:var(--sub)}
 .st-banner .st-b-go{font-weight:600;color:#0b7a5c;white-space:nowrap}
 .st-banner+.st-banner{margin-top:-14px}
+/* 数式（KaTeX）と図（Mermaid）の描画後 */
+.math-inline.math-rendered{font-family:inherit;font-size:1em}
+.math-display.math-rendered{font-family:inherit;font-size:1em;text-align:center}
+.math-rendered .katex{font-size:1.06em}
+.math-display.math-rendered .katex-display{margin:0}
+.mermaid-rendered{text-align:center;margin-top:12px;overflow-x:auto}
+.mermaid-rendered svg{max-width:100%;height:auto}
+.mermaid-source.mermaid-done{display:none}
+details.mermaid-figure>summary{list-style:none;cursor:default;pointer-events:none}
+details.mermaid-figure>summary::-webkit-details-marker{display:none}
+/* 難易度・前提レッスン */
+.meta-level{gap:8px}
+.lv-bars{display:inline-flex;gap:2px;align-items:flex-end}
+.lv-bars i{display:block;width:4px;border-radius:2px;background:#cfcfcf}
+.lv-bars i:nth-child(1){height:6px}.lv-bars i:nth-child(2){height:9px}.lv-bars i:nth-child(3){height:12px}.lv-bars i:nth-child(4){height:15px}
+.lv-1 .lv-bars i:nth-child(-n+1),.lv-2 .lv-bars i:nth-child(-n+2),.lv-3 .lv-bars i:nth-child(-n+3),.lv-4 .lv-bars i:nth-child(-n+4){background:var(--accent)}
+.meta-later{background:var(--accent-soft);color:#0b7a5c;font-weight:600}
+.lesson-prereq{margin:-14px 0 28px;font-size:14px;color:var(--sub);line-height:1.9}
+.lesson-prereq b{color:var(--ink);font-weight:650;margin-right:6px}
+.lesson-prereq a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
+.lesson-prereq .sep{color:var(--tert);margin:0 6px}
+.lr-badge.lr-level{background:#fff;border:1px solid var(--border)}
+.lr-badge.lr-later{background:var(--accent-soft);color:#0b7a5c;font-weight:600}
+.lang a.lang-src{font-size:12.5px}
