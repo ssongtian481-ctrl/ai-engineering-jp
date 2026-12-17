@@ -154,7 +154,7 @@ uv add numpy
 
 <span class="syn-comment"># pip-tools approach</span>
 uv pip compile pyproject.toml -o requirements.lock
-uv pip install -r requirements.lock</code></pre><p>ロックファイルを git にコミットする。誰かがリポジトリを clone すると、ロックファイルからインストールし、同一のバージョンを取得する。</p><h2 id="common-mistakes" class="">Common Mistakes</h2><h3 id="1-installing-globally">1. グローバルにインストールする</h3><pre><span class="code-lang">bash</span><button class="code-copy" data-code="pip install torch  # BAD: installs to system Python
+uv pip install -r requirements.lock</code></pre><p>ロックファイルを git にコミットする。誰かがリポジトリを clone すると、ロックファイルからインストールし、同一のバージョンを取得する。</p><h2 id="common-mistakes" class="">よくある間違い</h2><h3 id="1-installing-globally">1. グローバルにインストールする</h3><pre><span class="code-lang">bash</span><button class="code-copy" data-code="pip install torch  # BAD: installs to system Python
 
 source .venv/bin/activate
 pip install torch  # GOOD: installs to virtual environment">Copy</button><code>pip install torch  <span class="syn-comment"># BAD: installs to system Python</span>
@@ -196,7 +196,7 @@ python -c <span class="syn-string">"import torch; print(torch.version.cuda)"</sp
 </section>
 <footer class="footer">
 <div class="f-nav"><a href="../../../about/index.html">このサイトについて</a><a href="../../../license/index.html">ライセンス・クレジット</a><a href="../../../privacy/index.html">プライバシーポリシー</a><a href="../../../contact/index.html">お問い合わせ</a></div>
-AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">AI Engineering from Scratch (markhunter123/AI-engineering)</a> · MIT License<br>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener">AI Engineering from Scratch（Rohit Ghumare）</a> · 英中版: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">markhunter123/AI-engineering（Musen.Lin）</a> · MIT License<br>
 本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
 </footer>
 </div></main>
