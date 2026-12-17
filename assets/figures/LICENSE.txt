@@ -1,0 +1,6 @@
+このフォルダの図のスクリプトは、原典「AI Engineering from Scratch」
+(https://github.com/rohitg00/ai-engineering-from-scratch, site/ 以下) のファイルを変更せずに取り込んだものです。
+
+MIT License
+Copyright (c) 2026 Rohit Ghumare
+ライセンス全文はリポジトリ直下の LICENSE を参照してください。

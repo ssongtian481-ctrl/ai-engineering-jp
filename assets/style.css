@@ -210,9 +210,6 @@ code .gloss,h1 .gloss,h2 .gloss,h3 .gloss,h4 .gloss,h5 .gloss,h6 .gloss{color:in
 .cta-box p{font-size:14.5px;line-height:1.8;margin:0 auto 18px;max-width:560px;color:#eafff6}
 .cta-btn{display:inline-block;background:#fff;color:#0b7a5c;font-weight:700;font-size:15px;padding:13px 34px;border-radius:999px;text-decoration:none}
 .cta-btn:hover{opacity:.92}
-.ad-slot{margin:36px auto 0;max-width:728px;min-height:90px;border:1.5px dashed #cfcfcf;border-radius:16px;background:#fafafa;color:#9a9a9a;font-size:12px;display:flex;align-items:center;justify-content:center;text-align:center;padding:14px}
-.ad-slot-side{margin:22px 4px 0;min-height:250px}
-@media(max-width:900px){.ad-slot-side{display:none}}
 .footer .f-nav{margin-bottom:6px}
 .footer .f-nav a{margin:0 8px}
 .feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin:26px 0 6px}
@@ -223,3 +220,7 @@ code .gloss,h1 .gloss,h2 .gloss,h3 .gloss,h4 .gloss,h5 .gloss,h6 .gloss{color:in
 .doc-page h1{font-size:28px;margin:0 0 18px}
 .doc-page h2{font-size:19px;margin:32px 0 10px}
 .doc-page pre{white-space:pre-wrap;background:#f7f7f7;border:1px solid var(--border);border-radius:16px;padding:18px;font-size:12.5px;line-height:1.7;overflow-x:auto}
+
+/* 原典の図(assets/figures)をサイトの色に合わせる */
+.lesson-figure[data-figure]{text-align:left;--blueprint:#10a37f;--rule-soft:rgba(0,0,0,.12);--ink-mute:#8e8ea0;--ink-soft:#5d5d5d;--ink:#0d0d0d;--bg:#fff}
+.lesson-figure.lf-animated,.lesson-figure .lf{border-radius:18px;overflow:hidden}
