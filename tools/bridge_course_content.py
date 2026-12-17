@@ -1249,7 +1249,7 @@ LESSONS = [
 <li><a href="''' + P + '''00-setup-and-tooling/03-gpu-setup-and-cloud/index.html">03 GPUとクラウド</a>：このレッスン自身が「フェーズ1〜3のほとんどはCPUで動く」と書いています。CNNやTransformerを学習させるフェーズ04以降で必要になったら。無料のGoogle Colabの使いかたもここにあります。</li>
 <li><a href="''' + P + '''00-setup-and-tooling/07-docker-for-ai/index.html">07 Docker</a>：作ったものをサーバーで動かすとき（フェーズ17あたり）。</li>
 <li><a href="''' + P + '''00-setup-and-tooling/11-linux-for-ai/index.html">11 Linux</a>：クラウドのGPUマシンなど、Linuxのコンピュータを使うとき。</li>
-<li><a href="''' + P + '''00-setup-and-tooling/14-domestic-gpu-ecosystems/index.html">14 国内GPUエコシステム</a>：中国のAI向け半導体（Huawei Ascendなど）をNVIDIAとくらべて選ぶ話で、ここでの「国内」は中国のことです。日本の読者は読まなくても先へ進めます。</li>
+<li><a href="''' + P + '''00-setup-and-tooling/14-domestic-gpu-ecosystems/index.html">14 中国のAIチップ事情</a>：中国のAI向け半導体（Huawei Ascend・Cambriconなど）をNVIDIAとくらべて選ぶ話です。日本の読者は読まなくても先へ進めます。</li>
 </ul></div>
 </div>
 
