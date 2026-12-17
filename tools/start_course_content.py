@@ -554,14 +554,15 @@ LESSONS = [
 <p>ここまでで、AIとは何か、機械学習の流れ、学習と推論、ニューラルネットワーク、チャットAIの仕組み、トークン、AIのまちがい、プロンプト、Pythonの第一歩、そして安全な使いかたまでを見てきました。これは本編の多くのレッスンの土台になる考えかたです。</p>
 <p>ここから先の本編は、原典「AI Engineering from Scratch」の日本語版で、エンジニア向けの本格的な内容です。全部を順番にやる必要はありません。目的に合わせて入口を選びましょう。</p>
 {{fig:start-roadmap}}
+<div class="st-note"><b>本編の前に、もう一段階ほしい人へ</b>本編はPythonのコードと数式が当たり前に出てきます。いきなりだと難しく感じる人のために、<a href="../../bridge/index.html">つなぎコース（本編への準備）</a>を用意しました。Pythonの基本、表とグラフ、図で分かる数学（ベクトル・行列・傾き・確率）、AIをコードから呼ぶしくみを、1本10分ほど×19本でブラウザだけで体験し、本編フェーズ00・01にそのまま入れるようにしてあります。</div>
 
 <h2 id="routes">目的別の入口</h2>
 <div class="st-routes">
 <div class="st-route"><h3>仕事でAIを使いこなしたい</h3><p>プロンプトの書きかたをもう一歩深めたい人向け。コードが出てくる部分は読み飛ばしてもかまいません。</p><ul><li><a href="../../phases/11-llm-engineering/01-prompt-engineering/index.html">プロンプトエンジニアリング：テクニックとパターン</a></li><li><a href="../../phases/11-llm-engineering/02-few-shot-cot/index.html">フューショット、思考の連鎖、思考のツリー</a></li><li><a href="../../phases/11-llm-engineering/06-rag/index.html">RAG（検索拡張生成）</a></li></ul></div>
-<div class="st-route"><h3>AIの仕組みを基礎から学びたい</h3><p>このコースの02〜04をくわしくしたもの。数式が出てきますが、図とコードで確かめながら進めます。</p><ul><li><a href="../../phases/02-ml-fundamentals/01-what-is-machine-learning/index.html">機械学習とは何か</a></li><li><a href="../../phases/03-deep-learning-core/01-the-perceptron/index.html">パーセプトロン</a></li><li><a href="../../phases/01-math-foundations/index.html">フェーズ01 数学の基礎</a>（必要になったときに戻る場所として）</li></ul></div>
+<div class="st-route"><h3>AIの仕組みを基礎から学びたい</h3><p>このコースの02〜04をくわしくしたもの。数式が出てきますが、図とコードで確かめながら進めます。</p><ul><li><a href="../../phases/02-ml-fundamentals/01-what-is-machine-learning/index.html">機械学習とは何か</a></li><li><a href="../../phases/03-deep-learning-core/01-the-perceptron/index.html">パーセプトロン</a></li><li><a href="../../phases/01-math-foundations/index.html">フェーズ01 数学の基礎</a>（必要になったときに戻る場所として）</li><li>数式が不安なら先に<a href="../../bridge/13-vectors/index.html">つなぎコースの「図で分かる数学」</a></li></ul></div>
 <div class="st-route"><h3>ChatGPTのような仕組みを知りたい・作りたい</h3><p>このコースの05〜06の続き。トークンやTransformerの中身に進みます。</p><ul><li><a href="../../phases/10-llms-from-scratch/01-tokenizers/index.html">トークナイザー: BPE、WordPiece、SentencePiece</a></li><li><a href="../../phases/07-transformers-deep-dive/01-why-transformers/index.html">なぜTransformer — RNNの問題</a></li><li><a href="../../phases/10-llms-from-scratch/index.html">フェーズ10 ゼロから作るLLM</a></li></ul></div>
 <div class="st-route"><h3>自分で動くAI（エージェント）を作りたい</h3><p>AIに道具を使わせて、作業を進めさせる仕組みです。Pythonに少し慣れてからがおすすめです。</p><ul><li><a href="../../phases/14-agent-engineering/01-the-agent-loop/index.html">エージェントループ：観察・思考・行動</a></li><li><a href="../../phases/14-agent-engineering/06-tool-use-and-function-calling/index.html">ツール使用と関数呼び出し</a></li></ul></div>
-<div class="st-route"><h3>まずはプログラミングに慣れたい</h3><p>このコースのレッスン09〜10の続き。自分のパソコンでPythonを動かす準備から進めます。</p><ul><li><a href="../../phases/00-setup-and-tooling/13-python-for-ai-engineering/index.html">AIエンジニアリングのためのPython</a></li><li><a href="../../phases/00-setup-and-tooling/01-dev-environment/index.html">開発環境</a></li></ul></div>
+<div class="st-route"><h3>まずはプログラミングに慣れたい</h3><p>このコースのレッスン09〜10の続き。まずブラウザだけでPythonの基本を固めてから、本編に進みます。</p><ul><li><a href="../../bridge/index.html">つなぎコース（本編への準備）</a>：Pythonの基本10本から</li><li><a href="../../phases/00-setup-and-tooling/13-python-for-ai-engineering/index.html">AIエンジニアリングのためのPython</a>（つなぎコースのあとに）</li></ul></div>
 </div>
 <p>もっと細かく、役割ごとの道すじを見たい人は、<a href="../../learning-paths/index.html">学習パス（目的別ルート）</a>で「目的から選ぶ」を使ってください。完了したレッスンを飛ばして「次の1本」を案内してくれます。</p>
 
