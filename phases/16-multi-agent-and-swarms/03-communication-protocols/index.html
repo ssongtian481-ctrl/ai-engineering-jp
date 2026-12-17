@@ -40,44 +40,45 @@
 <nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
 <a href="../../../phases/16-multi-agent-and-swarms/index.html">16 マルチエージェントとスウォーム</a><span>/</span><span>通信プロトコル</span></nav>
 <header class="lesson-header"><h1 class="lesson-title">通信プロトコル</h1>
-<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約 120 分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>TypeScript</span><span class="meta-chip meta-level lv-2" title="難易度" aria-label="難易度：初級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>初級</span></div>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip" title="手を動かして学ぶ時間の目安（原典の表示）"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約120分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>TypeScript</span><span class="meta-chip meta-level lv-2" title="難易度" aria-label="難易度：初級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>初級</span></div>
 <div class="lesson-prereq"><b>前提レッスン</b><a href="../../14-agent-engineering/index.html">フェーズ14 エージェントエンジニアリング（フェーズ全体）</a><span class="sep">/</span><a href="../01-why-multi-agent/index.html">フェーズ16 · 01 なぜマルチエージェントなのか</a></div>
+<div class="lesson-glance"><div class="glance-row glance-time"><span class="glance-label">読む時間の目安</span><div class="glance-body"><b>約73分</b><span class="glance-note">読むだけの目安です。コードを書いて動かすなら約120分</span></div></div><div class="glance-row glance-sum"><span class="glance-label">この回でわかること</span><div class="glance-body"><ul><li>分けたエージェント同士がやり取りするための共通の取り決めの必要性</li><li>MCP・A2A・ACP・ANPがそれぞれどの問題を解くプロトコルか</li><li>ツールの発見はMCP、作業の委任はA2Aで組み合わせる方法</li></ul></div></div></div>
 </header>
 <article class="content">
 <div class="motto">同じ言語を話せないエージェントはチームではない。虚空に向かって叫び合う赤の他人だ。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>MCPのツールディスカバリと呼び出しを実装し、エージェントが外部サーバーで公開されているツールを利用できるようにします。</li><li>A2Aエージェントカードとタスクエンドポイントを構築し、1つのエージェントがHTTP経由で別のエージェントに作業を委任できるようにする。</li><li>MCP（ツールアクセス）、A2A（エージェント間）、ACP（エンタープライズ監査）、ANP（分散型信頼）を比較し、どのプロトコルがどの問題を解決するかを説明する</li><li>エージェントがMCPを介してツールを発見し、A2Aを介してタスクを委任する単一システムで、複数のプロトコルを配線する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">システムを複数のエージェントに分割しました。研究者、コーダー、レビュアーです。それぞれ個別の仕事は得意です。しかし今度は、それらが実際に互いにやり取りできる必要があります。</p><p>あなたの最初の試みは明らかです: 文字列をやり取りする。研究者はテキストの塊を返し、コーダーはできるだけそれを解析します。コーダーが研究サマリーを誤解するまで、あるいは 2 つのエージェントが互いを待ってデッドロックするまで、あるいは異なるチームが作ったエージェントが協力する必要があるまではうまく機能します。突然「単に文字列を渡すだけ」は破綻します。</p><p>これは通信プロトコルの問題です。エージェントが情報を交換する方法について共通の契約がなければ、マルチエージェントシステムは脆く、監査不可能で、自分が作成した数個のエージェントを超えてスケールすることはできません。</p><p>AI エコシステムは4つのプロトコルで応答しており、それぞれが問題の異なる部分を解決します：</p><ul><li><strong>MCP</strong>（ツールアクセス用）</li><li><strong>A2A</strong>（エージェント間協調のための技術）</li><li><strong>ACP</strong>（エンタープライズ向け監査可能性）</li><li><strong>ANP</strong>（分散型アイデンティティと信頼のためのプロトコル）</li></ul><p>このレッスンでは深く掘り下げます。各仕様から実際のワイヤ形式を読み、動作する実装を構築し、4つすべてを統合システムに接続します。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-protocol-landscape">プロトコルのランドスケープ</h3><p>この 4 つのプロトコルを層として考えてください。それぞれが異なる問いに対処します：</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart TD
-  ANP["ANP — How do agents trust strangers?&lt;br/&gt;Decentralized identity (DID), E2EE, meta-protocol"]
-  A2A["A2A — How do agents collaborate on goals?&lt;br/&gt;Agent Cards, task lifecycle, streaming, negotiation"]
-  ACP["ACP — How do agents talk in auditable systems?&lt;br/&gt;Runs, trajectory metadata, session continuity"]
-  MCP["MCP — How does an agent use a tool?&lt;br/&gt;Tool discovery, execution, context sharing"]
+  ANP["ANP — 見知らぬエージェントを&lt;br/&gt;どう信頼するか?&lt;br/&gt;分散型 ID（DID）、E2EE、&lt;br/&gt;メタプロトコル"]
+  A2A["A2A — エージェント同士は&lt;br/&gt;目標に向けてどう協働するか?&lt;br/&gt;Agent Card、&lt;br/&gt;タスクのライフサイクル、&lt;br/&gt;ストリーミング、交渉"]
+  ACP["ACP — 監査可能なシステムで&lt;br/&gt;エージェントはどう対話するか?&lt;br/&gt;Run、軌跡メタデータ、&lt;br/&gt;セッションの継続"]
+  MCP["MCP — エージェントは&lt;br/&gt;ツールをどう使うか?&lt;br/&gt;ツールの発見、実行、&lt;br/&gt;コンテキストの共有"]
 
   style ANP fill:#f3e8ff,stroke:#7c3aed
   style A2A fill:#dbeafe,stroke:#2563eb
   style ACP fill:#fef3c7,stroke:#d97706
   style MCP fill:#d1fae5,stroke:#059669</div></div></div></details><p>彼らは競合ではありません。彼らは異なるレベルで異なる問題を解決します。</p><h3 id="mcp-recap">MCP（まとめ）</h3><p>MCP は フェーズ13 で深く扱う。簡単な復習：MCP は、LLM が外部ツールやデータソースに接続する方法を標準化する。エージェント（クライアント）が、サーバーが公開するツールを発見して呼び出す <strong>クライアント-サーバー</strong>プロトコルである。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">sequenceDiagram
-    participant Agent as Agent (client)
-    participant MCP1 as MCP Server&lt;br/&gt;(database, API, files)
+    participant Agent as エージェント (クライアント)
+    participant MCP1 as MCP サーバー&lt;br/&gt;(データベース、API、ファイル)
 
-    Agent-&gt;&gt;MCP1: list tools
-    MCP1--&gt;&gt;Agent: tool definitions
-    Agent-&gt;&gt;MCP1: call tool X
-    MCP1--&gt;&gt;Agent: result</div></div></div></details><p>MCP は<strong>エージェントとツールの間</strong>の通信であり、エージェント同士が会話するためのものではない。</p><h3 id="a2a-agent2agent-protocol">A2A（Agent2Agent Protocol）</h3><p><strong>作成者：</strong> Google（現在はLinux Foundation配下で<code>lf.a2a.v1</code>）</p><p><strong>仕様バージョン:</strong> 1.0.1</p><p><strong>問題:</strong> 自律エージェントはどうやって協調し、交渉し、相互にタスクを委任するのか？</p><p>A2Aは<strong>エージェント間のピアツーピア協調</strong>のプロトコルだ。MCPがエージェントとツールを接続するのに対し、A2Aはエージェントと他のエージェントを接続する。各エージェントは、よく知られたURLの<strong>Agent Card</strong>を公開し、他のエージェントはそれを見つけ、交渉し、タスクを委任する。</p><h4 id="how-a2a-works">A2A の動作原理</h4><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">sequenceDiagram
-    participant Client as Client Agent
-    participant Remote as Remote Agent
+    Agent-&gt;&gt;MCP1: ツール一覧を取得
+    MCP1--&gt;&gt;Agent: ツール定義
+    Agent-&gt;&gt;MCP1: ツール X を呼び出す
+    MCP1--&gt;&gt;Agent: 結果</div></div></div></details><p>MCP は<strong>エージェントとツールの間</strong>の通信であり、エージェント同士が会話するためのものではない。</p><h3 id="a2a-agent2agent-protocol">A2A（Agent2Agent Protocol）</h3><p><strong>作成者：</strong> Google（現在はLinux Foundation配下で<code>lf.a2a.v1</code>）</p><p><strong>仕様バージョン:</strong> 1.0.1</p><p><strong>問題:</strong> 自律エージェントはどうやって協調し、交渉し、相互にタスクを委任するのか？</p><p>A2Aは<strong>エージェント間のピアツーピア協調</strong>のプロトコルだ。MCPがエージェントとツールを接続するのに対し、A2Aはエージェントと他のエージェントを接続する。各エージェントは、よく知られたURLの<strong>Agent Card</strong>を公開し、他のエージェントはそれを見つけ、交渉し、タスクを委任する。</p><h4 id="how-a2a-works">A2A の動作原理</h4><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">sequenceDiagram
+    participant Client as クライアントエージェント
+    participant Remote as リモートエージェント
 
     Client-&gt;&gt;Remote: GET /.well-known/agent-card.json
-    Remote--&gt;&gt;Client: Agent Card (skills, modes, security)
+    Remote--&gt;&gt;Client: Agent Card (スキル、モード、セキュリティ)
 
     Client-&gt;&gt;Remote: POST /message:send (returnImmediately)
-    Remote--&gt;&gt;Client: Task (TASK_STATE_SUBMITTED or TASK_STATE_WORKING)
+    Remote--&gt;&gt;Client: Task (TASK_STATE_SUBMITTED または TASK_STATE_WORKING)
 
-    alt Polling
+    alt ポーリング
         Client-&gt;&gt;Remote: GET /tasks/{id}
-        Remote--&gt;&gt;Client: Task status + artifacts
-    else Streaming
+        Remote--&gt;&gt;Client: Task の状態 + 成果物
+    else ストリーミング
         Client-&gt;&gt;Remote: POST /message:stream
         Remote--&gt;&gt;Client: SSE: statusUpdate
         Remote--&gt;&gt;Client: SSE: artifactUpdate
-        Remote--&gt;&gt;Client: SSE: statusUpdate TASK_STATE_COMPLETED, stream closes
+        Remote--&gt;&gt;Client: SSE: statusUpdate TASK_STATE_COMPLETED、ストリーム終了
     end</div></div></div></details><h4 id="the-real-agent-card">実際の Agent Card</h4><p>これがA2AのAgent Cardが実際の現場でどう見えるかです。<code>GET /.well-known/agent-card.json</code> で提供されています：</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
   "name": "Research Agent",
   "description": "Searches documentation and summarizes findings",
@@ -185,12 +186,12 @@
 }</code></pre><p>注目すべき主なポイント：</p><ul><li><strong>スキル</strong> はエージェントができることです。それぞれには ID、タグ、対応する入力/出力 MIME タイプがあります。これがクライアント エージェントが、このリモート エージェントが自分のリクエストを処理できるかどうかを判断する方法です。</li><li><strong>supportedInterfaces</strong> は複数のプロトコルバインディングを一覧表示します。単一のエージェントが同時に JSON-RPC、REST、gRPC を利用できます。</li><li><strong>セキュリティ</strong>はカードに組み込まれています：<code>securitySchemes</code> は各スキームを名指しし、<code>securityRequirements</code> はどれが適用されるかを示します。クライアントは最初のリクエストを送る前に必要な認証を知っています。</li></ul><h4 id="task-lifecycle">タスクライフサイクル</h4><p>A2Aではタスクが作業のコア単位である。タスクは定義された状態をたどる(図では、ワイヤー上で各状態が持つ<code>TASK_STATE_</code>プレフィックスが省略されている):</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="4"><div class="mermaid mermaid-source" id="mermaid-4">stateDiagram-v2
     [*] --&gt; SUBMITTED
     SUBMITTED --&gt; WORKING
-    WORKING --&gt; INPUT_REQUIRED: needs more info
-    INPUT_REQUIRED --&gt; WORKING: client sends data
-    WORKING --&gt; COMPLETED: success
-    WORKING --&gt; FAILED: error
-    WORKING --&gt; CANCELED: client cancels
-    SUBMITTED --&gt; REJECTED: agent declines
+    WORKING --&gt; INPUT_REQUIRED: 追加の情報が必要
+    INPUT_REQUIRED --&gt; WORKING: クライアントがデータを送る
+    WORKING --&gt; COMPLETED: 成功
+    WORKING --&gt; FAILED: エラー
+    WORKING --&gt; CANCELED: クライアントがキャンセル
+    SUBMITTED --&gt; REJECTED: エージェントが拒否
 
     COMPLETED --&gt; [*]
     FAILED --&gt; [*]
@@ -198,9 +199,9 @@
     REJECTED --&gt; [*]
 
     note right of COMPLETED
-        Terminal states are immutable.
-        Follow-ups create new tasks
-        within the same contextId.
+        終了状態は変更できない。
+        続きのやり取りは同じ contextId の中で
+        新しいタスクとして作る。
     end note</div></div></div></details><p>全8状態（仕様では番兵値として <code>UNSPECIFIED</code> も定義されているが、ここでは省略）：</p><div class="table-wrap"><table><thead><tr><th>状態</th><th>終端？</th><th>意味</th></tr></thead><tbody><tr><td><code>TASK_STATE_SUBMITTED</code></td><td>いいえ</td><td>確認済み、まだ処理中ではない</td></tr><tr><td><code>TASK_STATE_WORKING</code></td><td>いいえ</td><td>積極的に処理中</td></tr><tr><td><code>TASK_STATE_INPUT_REQUIRED</code></td><td>いいえ</td><td>エージェントがクライアントからより多くの情報を必要とする</td></tr><tr><td><code>TASK_STATE_AUTH_REQUIRED</code></td><td>いいえ</td><td>認証が必要</td></tr><tr><td><code>TASK_STATE_COMPLETED</code></td><td>はい</td><td>成功して完了</td></tr><tr><td><code>TASK_STATE_FAILED</code></td><td>はい</td><td>エラーで完了</td></tr><tr><td><code>TASK_STATE_CANCELED</code></td><td>はい</td><td>完了前にキャンセルされた</td></tr><tr><td><code>TASK_STATE_REJECTED</code></td><td>はい</td><td>エージェントがタスクを断った</td></tr></tbody></table></div><p>タスクが終端状態に到達したら、それは不変である。これ以上のメッセージはない。フォローアップは同じ <code>contextId</code> 内で新しいタスクを作成する。</p><h4 id="wire-format">配線形式</h4><p>A2AはJSON-RPC 2.0を使用する。実際のメッセージ交換は次のとおり：</p><p><strong>クライアントがメッセージを送信:</strong></p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
   "jsonrpc": "2.0",
   "id": 1,
@@ -310,19 +311,19 @@ data: {<span class="syn-string">"statusUpdate"</span>:{<span class="syn-string">
 data: {<span class="syn-string">"artifactUpdate"</span>:{<span class="syn-string">"taskId"</span>:<span class="syn-string">"task-123"</span>,<span class="syn-string">"contextId"</span>:<span class="syn-string">"ctx-123"</span>,<span class="syn-string">"artifact"</span>:{<span class="syn-string">"artifactId"</span>:<span class="syn-string">"art-1"</span>,<span class="syn-string">"parts"</span>:[{<span class="syn-string">"text"</span>:<span class="syn-string">"partial findings..."</span>}]},<span class="syn-string">"append"</span>:<span class="syn-keyword">true</span>,<span class="syn-string">"lastChunk"</span>:<span class="syn-keyword">false</span>}}
 
 data: {<span class="syn-string">"statusUpdate"</span>:{<span class="syn-string">"taskId"</span>:<span class="syn-string">"task-123"</span>,<span class="syn-string">"contextId"</span>:<span class="syn-string">"ctx-123"</span>,<span class="syn-string">"status"</span>:{<span class="syn-string">"state"</span>:<span class="syn-string">"TASK_STATE_COMPLETED"</span>}}}</code></pre><h3 id="acp-agent-communication-protocol">ACP（Agent Communication Protocol）</h3><p><strong>作成者：</strong> IBM / BeeAI</p><p><strong>仕様バージョン:</strong> 0.2.0（OpenAPI 3.1.1）</p><p><strong>ステータス：</strong> Linux Foundation 傘下の A2A へ統合中</p><p><strong>問題：</strong> エージェントは、完全な監査可能性、セッションの継続性、軌跡の追跡を伴ってどう通信するか？</p><p>ACPは<strong>エンタープライズプロトコル</strong>である。多くの要約が主張するのとは異なり、ACPは<strong>JSON-LDを使用しない</strong>。OpenAPIで定義された、素直なREST/JSON APIである。特別なのは<strong>TrajectoryMetadata</strong>である。すべてのエージェント応答に、その応答を生み出した推論ステップとツール呼び出しの詳細なログを載せられる。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="5"><div class="mermaid mermaid-source" id="mermaid-5">sequenceDiagram
-    participant Client
-    participant ACP as ACP Agent
-    participant Audit as Audit Log
+    participant Client as クライアント
+    participant ACP as ACP エージェント
+    participant Audit as 監査ログ
 
     Client-&gt;&gt;ACP: POST /runs (mode: sync)
-    ACP-&gt;&gt;ACP: Process request...
-    ACP-&gt;&gt;Audit: Log trajectory:&lt;br/&gt;reasoning + tool calls
-    ACP--&gt;&gt;Client: Response + TrajectoryMetadata
-    Note over Audit: Every step recorded:&lt;br/&gt;tool_name, tool_input,&lt;br/&gt;tool_output, reasoning</div></div></div></details><h4 id="agent-discovery-in-acp">ACP におけるエージェント発見</h4><p>ACPは4つのディスカバリメソッドを定義する：</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="6"><div class="mermaid mermaid-source" id="mermaid-6">graph LR
-    A[Agent Discovery] --&gt; B["Runtime&lt;br/&gt;GET /agents"]
-    A --&gt; C["Open&lt;br/&gt;.well-known/agent.yml"]
-    A --&gt; D["Registry&lt;br/&gt;Centralized catalog"]
-    A --&gt; E["Embedded&lt;br/&gt;Container labels"]
+    ACP-&gt;&gt;ACP: リクエストを処理...
+    ACP-&gt;&gt;Audit: 軌跡を記録:&lt;br/&gt;推論 + ツール呼び出し
+    ACP--&gt;&gt;Client: レスポンス + TrajectoryMetadata
+    Note over Audit: 全ステップを記録:&lt;br/&gt;tool_name, tool_input,&lt;br/&gt;tool_output, reasoning</div></div></div></details><h4 id="agent-discovery-in-acp">ACP におけるエージェント発見</h4><p>ACPは4つのディスカバリメソッドを定義する：</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="6"><div class="mermaid mermaid-source" id="mermaid-6">graph LR
+    A["エージェントの発見"] --&gt; B["ランタイム&lt;br/&gt;GET /agents"]
+    A --&gt; C["オープン&lt;br/&gt;.well-known/agent.yml"]
+    A --&gt; D["レジストリ&lt;br/&gt;集中型のカタログ"]
+    A --&gt; E["埋め込み&lt;br/&gt;コンテナのラベル"]
 
     style B fill:#dbeafe,stroke:#2563eb
     style C fill:#d1fae5,stroke:#059669
@@ -366,11 +367,11 @@ data: {<span class="syn-string">"statusUpdate"</span>:{<span class="syn-string">
 }</code></pre><h4 id="run-lifecycle">ライフサイクルを実行する</h4><p>ACPは「Tasks」ではなく「Runs」を使う。Runは3つのモードを持つエージェント実行である：</p><div class="table-wrap"><table><thead><tr><th>モード</th><th>挙動</th></tr></thead><tbody><tr><td><code>sync</code></td><td>ブロッキング。レスポンスには完全な結果が含まれます。</td></tr><tr><td><code>async</code></td><td>202 をすぐに返す。状態は <code>GET /runs/{id}</code> をポーリングして取得する。</td></tr><tr><td><code>stream</code></td><td>SSE ストリーム。エージェントが作業している間、イベントが発火します。</td></tr></tbody></table></div><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="7"><div class="mermaid mermaid-source" id="mermaid-7">stateDiagram-v2
     [*] --&gt; created
     created --&gt; in_progress
-    in_progress --&gt; completed: success
-    in_progress --&gt; failed: error
-    in_progress --&gt; awaiting: needs input
-    awaiting --&gt; in_progress: client resumes
-    in_progress --&gt; cancelling: cancel request
+    in_progress --&gt; completed: 成功
+    in_progress --&gt; failed: エラー
+    in_progress --&gt; awaiting: 入力が必要
+    awaiting --&gt; in_progress: クライアントが再開
+    in_progress --&gt; cancelling: キャンセル要求
     cancelling --&gt; cancelled
 
     completed --&gt; [*]
@@ -418,18 +419,18 @@ data: {<span class="syn-string">"statusUpdate"</span>:{<span class="syn-string">
   <span class="syn-string">"url"</span>: <span class="syn-string">"https: TOK0 
   "</span>title<span class="syn-string">": "</span>NWS San Francisco Forecast"
 }</code></pre><h3 id="anp-agent-network-protocol">ANP（Agent Network Protocol）</h3><p><strong>作成者：</strong> オープンソースコミュニティ（GaoWei Changが設立）</p><p><strong>リポジトリ：</strong> <a href="https://github.com/agent-network-protocol/AgentNetworkProtocol" target="_blank" rel="noopener">github.com/agent-network-protocol/AgentNetworkProtocol</a></p><p><strong>問題:</strong> 異なる組織のエージェントは、中央の権限なしにどう互いを信頼すればよいか？</p><p>ANPは <strong>分散型IDプロトコル</strong> です。W3Cの分散型ID（DID）とエンドツーエンド暗号化を用いて信頼を構築します。既知のエンドポイントを通じてエージェントを発見するA2Aとは異なり、ANPはエージェントが暗号学的に自分のIDを証明できるようにします。</p><p>ANPには3つの層があります：</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="8"><div class="mermaid mermaid-source" id="mermaid-8">graph TB
-    subgraph Layer3["Layer 3: Application Protocol"]
-        AD[Agent Description Documents]
-        DISC[Discovery endpoints]
+    subgraph Layer3["レイヤー3: アプリケーションプロトコル"]
+        AD["エージェント記述ドキュメント"]
+        DISC["発見用エンドポイント"]
     end
-    subgraph Layer2["Layer 2: Meta-Protocol"]
-        NEG[AI-powered protocol negotiation]
-        CODE[Dynamic code generation]
+    subgraph Layer2["レイヤー2: メタプロトコル"]
+        NEG["AI によるプロトコル交渉"]
+        CODE["コードの動的生成"]
     end
-    subgraph Layer1["Layer 1: Identity &amp; Secure Communication"]
+    subgraph Layer1["レイヤー1: ID と安全な通信"]
         DID["did:wba (W3C DID)"]
-        HPKE[HPKE E2EE - RFC 9180]
-        SIG[Signature verification]
+        HPKE["HPKE E2EE - RFC 9180"]
+        SIG["署名の検証"]
     end
 
     Layer3 --&gt; Layer2
@@ -522,17 +523,17 @@ data: {<span class="syn-string">"statusUpdate"</span>:{<span class="syn-string">
     }
   ]
 }</code></pre><p>注目すべき主なポイント：</p><ul><li><strong>鍵の分離</strong>が強制される。署名キー（secp256k1）は暗号化キー（X25519）から分離される。</li><li><strong><code>humanAuthorization</code></strong> は ANP に固有です。これらのキーは使用前に明示的な人間の承認（生体認証、パスワード、HSM）を必要とします。送金などの高リスク操作はこの経路を通ります。</li><li><strong><code>keyAgreement</code></strong> キーは HPKE のエンドツーエンド暗号化（RFC 9180）に使われます。</li><li><strong>service</strong> セクションは Agent Description 文書へのリンクです。</li></ul><h4 id="how-trust-works-in-anp">ANP で信頼が機能する方法</h4><p>ANPは <strong>web-of-trust</strong> やエンドースメント・グラフを使用しません。信頼は双方向で、相互作用ごとに検証されます：</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="9"><div class="mermaid mermaid-source" id="mermaid-9">sequenceDiagram
-    participant A as Agent A
-    participant Domain as Agent A's Domain
-    participant B as Agent B
+    participant A as エージェント A
+    participant Domain as エージェント A のドメイン
+    participant B as エージェント B
 
-    A-&gt;&gt;B: HTTP request + DID + signature
-    B-&gt;&gt;Domain: Fetch DID document (HTTPS)
-    Domain--&gt;&gt;B: DID document + public key
-    B-&gt;&gt;B: Verify signature with public key
-    B--&gt;&gt;A: Issue access token
-    A-&gt;&gt;B: Subsequent requests use token
-    Note over A,B: Trust = TLS domain verification&lt;br/&gt;+ DID signature verification&lt;br/&gt;+ Principle of least trust</div></div></div></details><p>信頼は3つの源泉から得られます：</p><ol><li><strong>ドメインレベルの TLS</strong> は DID ドキュメントのホストを検証する</li><li><strong>DID の暗号署名</strong>がエージェントの身元を検証する</li><li><strong>最小信頼の原則</strong> は最小限の権限のみを付与する</li></ol><p>ゴシップベースの信頼伝播や PageRank スコアリングはありません。各エージェントはその DID を通じて直接検証します。</p><h4 id="meta-protocol-negotiation">メタプロトコル交渉</h4><p>これは ANP の最も新しい特徴だ。異なるエコシステムの 2 つのエージェントが出会っても、事前に合意したデータ形式は不要だ。彼らは自然言語で交渉する：</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
+    A-&gt;&gt;B: HTTP リクエスト + DID + 署名
+    B-&gt;&gt;Domain: DID ドキュメントを取得 (HTTPS)
+    Domain--&gt;&gt;B: DID ドキュメント + 公開鍵
+    B-&gt;&gt;B: 公開鍵で署名を検証
+    B--&gt;&gt;A: アクセストークンを発行
+    A-&gt;&gt;B: 以降のリクエストはトークンを使う
+    Note over A,B: 信頼 = TLS のドメイン検証&lt;br/&gt;+ DID の署名検証&lt;br/&gt;+ 最小信頼の原則</div></div></div></details><p>信頼は3つの源泉から得られます：</p><ol><li><strong>ドメインレベルの TLS</strong> は DID ドキュメントのホストを検証する</li><li><strong>DID の暗号署名</strong>がエージェントの身元を検証する</li><li><strong>最小信頼の原則</strong> は最小限の権限のみを付与する</li></ol><p>ゴシップベースの信頼伝播や PageRank スコアリングはありません。各エージェントはその DID を通じて直接検証します。</p><h4 id="meta-protocol-negotiation">メタプロトコル交渉</h4><p>これは ANP の最も新しい特徴だ。異なるエコシステムの 2 つのエージェントが出会っても、事前に合意したデータ形式は不要だ。彼らは自然言語で交渉する：</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
   "action": "protocolNegotiation",
   "sequenceId": 0,
   "candidateProtocols": "I can communicate using:\n1. JSON-RPC with hotel booking schema\n2. REST with OpenAPI 3.1 spec\n3. Natural language over HTTP",
@@ -545,23 +546,23 @@ data: {<span class="syn-string">"statusUpdate"</span>:{<span class="syn-string">
   <span class="syn-string">"modificationSummary"</span>: <span class="syn-string">"Initial proposal"</span>,
   <span class="syn-string">"status"</span>: <span class="syn-string">"negotiating"</span>
 }</code></pre><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="10"><div class="mermaid mermaid-source" id="mermaid-10">sequenceDiagram
-    participant A as Agent A
-    participant B as Agent B
+    participant A as エージェント A
+    participant B as エージェント B
 
     A-&gt;&gt;B: protocolNegotiation (candidateProtocols)
-    B-&gt;&gt;A: protocolNegotiation (counter-proposal)
-    A-&gt;&gt;B: protocolNegotiation (accepted)
-    Note over A,B: Agents dynamically generate code&lt;br/&gt;to handle the agreed format.&lt;br/&gt;Max 10 rounds, then timeout.</div></div></div></details><p>エージェント同士は、フォーマットで合意するまでやり取りします（最大10ラウンド）。その後、そのフォーマットを処理するコードを動的に生成します。ステータス値：<code>negotiating</code>、<code>rejected</code>、<code>accepted</code>、<code>timeout</code>。</p><p>つまり、これまで互いを見たことのない2つのエージェントでも、誰かが共有スキーマを事前に定義しなくても、どのように通信するかを把握できる。</p><h3 id="comparison-corrected">比較（修正済み）</h3><div class="table-wrap"><table><thead><tr><th></th><th>MCP</th><th>A2A</th><th>ACP</th><th>ANP</th></tr></thead><tbody><tr><td><strong>作成者</strong></td><td>Anthropic</td><td>Google / Linux Foundation</td><td>IBM / BeeAI</td><td>コミュニティ</td></tr><tr><td><strong>仕様フォーマット</strong></td><td>JSON-RPC</td><td>JSON-RPC / REST / gRPC</td><td>OpenAPI 3.1（REST）</td><td>JSON-RPC</td></tr><tr><td><strong>主な用途</strong></td><td>エージェントからツールへ</td><td>エージェントからエージェントへ</td><td>エージェントからエージェントへ</td><td>エージェントからエージェントへ</td></tr><tr><td><strong>ディスカバリー</strong></td><td>ツール一覧</td><td><code>/.well-known/agent-card.json</code></td><td><code>GET /agents</code>、<code>/.well-known/agent.yml</code></td><td><code>/.well-known/agent-descriptions</code>、DID サービスエンドポイント</td></tr><tr><td><strong>アイデンティティ</strong></td><td>暗黙的（ローカル）</td><td>セキュリティスキーム（OAuth、mTLS）</td><td>サーバーレベル</td><td>W3C DID（<code>did:wba</code>）とE2EE</td></tr><tr><td><strong>監査トレイル</strong></td><td>N/A</td><td>基本（タスク履歴）</td><td>TrajectoryMetadata（ツール呼び出し、推論）</td><td>正式には規定されていない</td></tr><tr><td><strong>状態機械</strong></td><td>N/A</td><td>9 つのタスク状態</td><td>7 つの実行状態</td><td>N/A</td></tr><tr><td><strong>ストリーミング</strong></td><td>N/A</td><td>SSE</td><td>SSE</td><td>トランスポート非依存</td></tr><tr><td><strong>固有の特徴</strong></td><td>ツールスキーマ</td><td>エージェントカード + スキル</td><td>軌道の監査証跡</td><td>メタプロトコル交渉</td></tr><tr><td><strong>最適な用途</strong></td><td>ツールとデータ</td><td>動的コラボレーション</td><td>規制産業</td><td>組織をまたぐ信頼</td></tr><tr><td><strong>ステータス</strong></td><td>安定</td><td>安定（v1.0）</td><td>A2Aへ統合中</td><td>アクティブ開発</td></tr></tbody></table></div><h3 id="how-they-work-together">これらがどのように一緒に機能するか</h3><p>これらのプロトコルは相互に排他的ではありません。現実のエンタープライズシステムは複数のプロトコルを使用します。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="11"><div class="mermaid mermaid-source" id="mermaid-11">graph TB
-    subgraph org["Your Organization"]
-        RA[Research Agent] &lt;--&gt;|A2A| CA[Coding Agent]
-        RA --&gt;|MCP| SS[Search Server]
-        CA --&gt;|MCP| GS[GitHub Server]
-        AUDIT["All agent responses carry&lt;br/&gt;ACP TrajectoryMetadata"]
+    B-&gt;&gt;A: protocolNegotiation (対案)
+    A-&gt;&gt;B: protocolNegotiation (合意)
+    Note over A,B: エージェントは合意した形式を扱う&lt;br/&gt;コードを動的に生成する。&lt;br/&gt;最大10ラウンドでタイムアウト。</div></div></div></details><p>エージェント同士は、フォーマットで合意するまでやり取りします（最大10ラウンド）。その後、そのフォーマットを処理するコードを動的に生成します。ステータス値：<code>negotiating</code>、<code>rejected</code>、<code>accepted</code>、<code>timeout</code>。</p><p>つまり、これまで互いを見たことのない2つのエージェントでも、誰かが共有スキーマを事前に定義しなくても、どのように通信するかを把握できる。</p><h3 id="comparison-corrected">比較（修正済み）</h3><div class="table-wrap"><table><thead><tr><th></th><th>MCP</th><th>A2A</th><th>ACP</th><th>ANP</th></tr></thead><tbody><tr><td><strong>作成者</strong></td><td>Anthropic</td><td>Google / Linux Foundation</td><td>IBM / BeeAI</td><td>コミュニティ</td></tr><tr><td><strong>仕様フォーマット</strong></td><td>JSON-RPC</td><td>JSON-RPC / REST / gRPC</td><td>OpenAPI 3.1（REST）</td><td>JSON-RPC</td></tr><tr><td><strong>主な用途</strong></td><td>エージェントからツールへ</td><td>エージェントからエージェントへ</td><td>エージェントからエージェントへ</td><td>エージェントからエージェントへ</td></tr><tr><td><strong>ディスカバリー</strong></td><td>ツール一覧</td><td><code>/.well-known/agent-card.json</code></td><td><code>GET /agents</code>、<code>/.well-known/agent.yml</code></td><td><code>/.well-known/agent-descriptions</code>、DID サービスエンドポイント</td></tr><tr><td><strong>アイデンティティ</strong></td><td>暗黙的（ローカル）</td><td>セキュリティスキーム（OAuth、mTLS）</td><td>サーバーレベル</td><td>W3C DID（<code>did:wba</code>）とE2EE</td></tr><tr><td><strong>監査トレイル</strong></td><td>N/A</td><td>基本（タスク履歴）</td><td>TrajectoryMetadata（ツール呼び出し、推論）</td><td>正式には規定されていない</td></tr><tr><td><strong>状態機械</strong></td><td>N/A</td><td>9 つのタスク状態</td><td>7 つの実行状態</td><td>N/A</td></tr><tr><td><strong>ストリーミング</strong></td><td>N/A</td><td>SSE</td><td>SSE</td><td>トランスポート非依存</td></tr><tr><td><strong>固有の特徴</strong></td><td>ツールスキーマ</td><td>エージェントカード + スキル</td><td>軌道の監査証跡</td><td>メタプロトコル交渉</td></tr><tr><td><strong>最適な用途</strong></td><td>ツールとデータ</td><td>動的コラボレーション</td><td>規制産業</td><td>組織をまたぐ信頼</td></tr><tr><td><strong>ステータス</strong></td><td>安定</td><td>安定（v1.0）</td><td>A2Aへ統合中</td><td>アクティブ開発</td></tr></tbody></table></div><h3 id="how-they-work-together">これらがどのように一緒に機能するか</h3><p>これらのプロトコルは相互に排他的ではありません。現実のエンタープライズシステムは複数のプロトコルを使用します。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="11"><div class="mermaid mermaid-source" id="mermaid-11">graph TB
+    subgraph org["自社の組織"]
+        RA["リサーチエージェント"] &lt;--&gt;|A2A| CA["コーディングエージェント"]
+        RA --&gt;|MCP| SS["検索サーバー"]
+        CA --&gt;|MCP| GS["GitHub サーバー"]
+        AUDIT["全エージェントの応答に&lt;br/&gt;ACP TrajectoryMetadata が付く"]
     end
 
-    subgraph ext["External (DID verified via ANP)"]
-        EA[External Agent]
-        PA[Partner Agent]
+    subgraph ext["外部（ANP で DID を検証済み）"]
+        EA["外部エージェント"]
+        PA["パートナーエージェント"]
     end
 
     RA &lt;--&gt;|ANP + A2A| EA
@@ -1522,13 +1523,13 @@ type AgentIdentity = {
     .sign(<span class="syn-keyword">null</span>, Buffer.<span class="syn-keyword">from</span>(payload), identity.privateKey)
     .toString(<span class="syn-string">"hex"</span>);
 }</code></pre><p>これは実際のANPのIDモデルを反映している。エージェントは、認証、鍵合意、人間による承認のキーをそれぞれ持つDIDドキュメントを持つ。<code>IdentityRegistry</code>はDID解決をシミュレートする（本番ではエージェントのドメインへのHTTP取得になる）。</p><h3 id="step-6-protocol-gateway">ステップ6: プロトコルゲートウェイ</h3><p>4つのプロトコルをすべて統合システムに接続します：</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="12"><div class="mermaid mermaid-source" id="mermaid-12">graph LR
-    REQ[Incoming Request] --&gt; ANP_V{ANP: Verify DID}
-    ANP_V --&gt;|Valid| A2A_D{A2A: Discover Agent}
-    ANP_V --&gt;|Invalid| REJECT[Reject]
-    A2A_D --&gt;|Found| ACP_A[ACP: Audit Run]
-    A2A_D --&gt;|Not Found| REJECT
-    ACP_A --&gt; A2A_T[A2A: Create Task]
-    A2A_T --&gt; RESULT[Task + Audit Entry]
+    REQ["受信したリクエスト"] --&gt; ANP_V{"ANP: DID を検証"}
+    ANP_V --&gt;|"有効"| A2A_D{"A2A: エージェントを発見"}
+    ANP_V --&gt;|"無効"| REJECT["拒否"]
+    A2A_D --&gt;|"見つかった"| ACP_A["ACP: Run を監査"]
+    A2A_D --&gt;|"見つからない"| REJECT
+    ACP_A --&gt; A2A_T["A2A: タスクを作成"]
+    A2A_T --&gt; RESULT["タスク + 監査エントリ"]
 
     style ANP_V fill:#d1fae5,stroke:#059669
     style A2A_D fill:#dbeafe,stroke:#2563eb
@@ -2088,23 +2089,23 @@ protocolDemo().<span class="syn-keyword">catch</span>((err) =&gt; {
   <span class="syn-keyword">console</span>.error(<span class="syn-string">"Protocol demo failed:"</span>, err);
   process.exitCode = <span class="syn-number">1</span>;
 });</code></pre><h2 id="what-goes-wrong" class="">何がうまくいかないか</h2><p>プロトコルはハッピーパスを解決する。本番で壊れるのは次のとおり:</p><p><strong>スキーマドリフト。</strong> エージェント A は <code>application/json</code> 出力を宣伝する Agent Card を公開する。しかし JSON スキーマはバージョン間で変わる。エージェント B は古い形式をパースしてゴミを得る。修正：スキルと出力スキーマにバージョンを付ける。A2A 仕様はこれを理由に Agent Card の <code>version</code> をサポートしている。</p><p><strong>状態機械の違反。</strong> エージェントハンドラが <code>TASK_STATE_COMPLETED</code> のステータス更新を yield し、その後、さらにアーティファクトを yield しようとします。タスクはイミュータブルです。コードは更新を黙って破棄するか、例外を投げます。修正: yield する前に終端状態を確認します。上記の <code>TaskManager</code> は、終端状態後の <code>break</code> でこれを強制します。</p><p><strong>信頼解決の失敗。</strong>エージェントAがエージェントBのDIDを検証しようとするが、エージェントBのドメインがダウンしている。DIDドキュメントを取得できない。fail open（検証されていないエージェントを受け入れる）かfail closed（すべてを拒否する）か。ANPは信頼の最小原則とともにfail closedを推奨する。</p><p><strong>軌跡の肥大化。</strong> ACPの軌跡ログは強力だが高価だ。1回の実行で200回のツール呼び出しを行う複雑なエージェントは、大量の監査エントリを生成する。対策: 軌跡を設定可能な詳細度でログする。コンプライアンスのためにツール名とIOを記録し、規制対象外のワークロードでは推論ステップをスキップする。</p><p><strong>ディスカバリーのサンダリングハード（thundering herd）。</strong> 50 個のエージェントが起動時に同時に <code>GET /agents</code> をクエリします。修正：Agent Cards を TTL 付きでキャッシュする、ディスカバリー間隔をずらす、またはポーリングの代わりにプッシュベースの登録を使用します。</p><h2 id="use-it" class=" section-use">活用する</h2><h3 id="real-implementations">本物の実装</h3><p><strong>A2A</strong> は最も成熟しています。Google の <a href="https://github.com/google/A2A" target="_blank" rel="noopener">公式仕様</a>は Linux Foundation のもとでオープンソースです。Python と TypeScript 向けの SDK があります。エージェントに動的なディスカバリと協調が必要な場合は、ここから始めてください。</p><p><strong>ACP</strong> は A2A へ統合されています。IBM の <a href="https://github.com/i-am-bee/acp" target="_blank" rel="noopener">BeeAI プロジェクト</a>が ACP を REST 優先の代替案として作りましたが、trajectory metadata の概念は A2A エコシステムに吸収されつつあります。A2A をトランスポートとして使う場合でも、ACP のパターン（trajectory ロギング、実行ライフサイクル）を使ってください。</p><p><strong>ANP</strong>は最も実験的です。<a href="https://github.com/agent-network-protocol/AgentNetworkProtocol" target="_blank" rel="noopener">コミュニティのリポジトリ</a>には Python SDK（AgentConnect）があります。メタプロトコル交渉の概念は本当に新規です。組織をまたぐエージェントのデプロイに向けて注視する価値があります。</p><p><strong>MCP</strong>はフェーズ13で既に扱っています。エージェントにツールを使わせたいなら、MCPが標準です。</p><h3 id="picking-the-right-protocol">正しいプロトコルを選ぶ</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="13"><div class="mermaid mermaid-source" id="mermaid-13">graph TD
-    START{Do agents need&lt;br/&gt;to use tools?}
-    START --&gt;|Yes| MCP_R[Use MCP]
-    START --&gt;|No| TALK{Do agents need to&lt;br/&gt;talk to each other?}
-    TALK --&gt;|No| NONE[You don't need&lt;br/&gt;a protocol]
-    TALK --&gt;|Yes| AUDIT{Need audit trails&lt;br/&gt;for compliance?}
-    AUDIT --&gt;|Yes| ACP_R[A2A + ACP&lt;br/&gt;trajectory patterns]
-    AUDIT --&gt;|No| ORG{All agents&lt;br/&gt;within your org?}
-    ORG --&gt;|Yes| A2A_R[A2A&lt;br/&gt;Agent Cards + Tasks]
-    ORG --&gt;|No| INFRA{Shared&lt;br/&gt;infrastructure?}
-    INFRA --&gt;|Yes| BROKER[A2A + message broker]
-    INFRA --&gt;|No| ANP_R[ANP + A2A&lt;br/&gt;DID verification]
+    START{"エージェントは&lt;br/&gt;ツールを使う必要がある?"}
+    START --&gt;|"はい"| MCP_R["MCP を使う"]
+    START --&gt;|"いいえ"| TALK{"エージェント同士が&lt;br/&gt;対話する必要がある?"}
+    TALK --&gt;|"いいえ"| NONE["プロトコルは&lt;br/&gt;不要"]
+    TALK --&gt;|"はい"| AUDIT{"コンプライアンスのため&lt;br/&gt;監査証跡が必要?"}
+    AUDIT --&gt;|"はい"| ACP_R["A2A + ACP&lt;br/&gt;軌跡のパターン"]
+    AUDIT --&gt;|"いいえ"| ORG{"全エージェントが&lt;br/&gt;自社内にある?"}
+    ORG --&gt;|"はい"| A2A_R["A2A&lt;br/&gt;Agent Card + タスク"]
+    ORG --&gt;|"いいえ"| INFRA{"共有の&lt;br/&gt;インフラがある?"}
+    INFRA --&gt;|"はい"| BROKER["A2A + メッセージブローカー"]
+    INFRA --&gt;|"いいえ"| ANP_R["ANP + A2A&lt;br/&gt;DID 検証"]
 
     style MCP_R fill:#d1fae5,stroke:#059669
     style A2A_R fill:#dbeafe,stroke:#2563eb
     style ACP_R fill:#fef3c7,stroke:#d97706
     style ANP_R fill:#f3e8ff,stroke:#7c3aed
-    style BROKER fill:#e0e7ff,stroke:#4338ca</div></div></div></details><h2 id="ship-it" class=" section-ship">成果物にする</h2><p>このレッスンでは次を生成します：</p><ul><li><code>code/main.ts</code> -- 4つのプロトコルパターンの完全な実装</li><li><code>outputs/prompt-protocol-selector.md</code> -- システムに適したプロトコルを選ぶためのプロンプト</li></ul><h2 id="exercises" class="">演習</h2><ol><li><strong>マルチホップのタスク委任。</strong> <code>TaskManager</code> を拡張し、エージェントハンドラが他のエージェントにサブタスクを委任できるようにする。リサーチャーはタスクを受け取り、「検索」と「要約」のサブタスクを2つの専門エージェントに委任し、両方の完了を待ってから、結果を自分のアーティファクトに統合する。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>ストリーミング監査証跡。</strong> <code>AuditableRunner</code> を変更してストリーミングモードをサポートする。完全な結果を待つ代わりに、軌跡のエントリが追加されるたびに <code>AuditEntry</code> の更新をリアルタイムで yield する。監査スナップショットを生成する非同期ジェネレーターを使用する。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>DID のローテーション。</strong> <code>IdentityRegistry</code> にキー更新を追加する。エージェントは <code>previousDid</code> 参照を維持しながら、更新されたキーで新しい DID ドキュメントを公開できるべきである。検証者は猶予期間中、現在のキーと以前のキーの両方による署名を受け入れるべきである。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li><strong>プロトコル交渉。</strong> ANP のメタプロトコル概念を実装する。2 つのエージェントは、候補フォーマットを含む <code>protocolNegotiation</code> メッセージを交換する（例:「JSON-RPC で話せる」対「REST を好む」）。最大 3 ラウンドの後、フォーマットで合意するか、タイムアウトする。合意されたフォーマットが、使用する <code>TaskManager</code> または <code>AuditableRunner</code> を決定する。</li></ol><ol start="5" style="counter-reset: ol-counter 4"><li><strong>レート制限付きのディスカバリ。</strong> <code>RateLimitedRegistry</code>ラッパーを追加し、Agent Cardのルックアップを設定可能なTTLでキャッシュし、エージェントごとの1秒あたりのディスカバリクエリを制限します。100エージェントが起動時に互いを発見するサンダリングハードをシミュレートし、差を測定します。</li></ol><h2 id="key-terms" class="">主要用語</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>MCP</td><td class="col-says">「AI ツール向けのプロトコル」</td><td>エージェントがツールを発見し使用するためのクライアントサーバープロトコル。エージェント対エージェントではなく、エージェント対ツールである。</td></tr><tr><td>A2A</td><td class="col-says">「Googleのエージェント・プロトコル」</td><td>Linux Foundation の下で、エージェント協働のためのピアツーピアプロトコル。Agent Card による発見、9 状態のタスクライフサイクル、SSE によるストリーミング。JSON-RPC、REST、gRPC のバインディングをサポートします。</td></tr><tr><td>ACP</td><td class="col-says">企業向けエージェントメッセージング</td><td>IBM/BeeAI のエージェント実行用 REST API には TrajectoryMetadata が付く。各応答が推論の全体連鎖とツール呼び出しを運ぶ。現在は A2A へ統合中。</td></tr><tr><td>ANP</td><td class="col-says">分散型エージェントの身元</td><td><code>did:wba</code>（DID）を暗号的アイデンティティに、HPKEをE2EEに、互いを知らないエージェントのためのAI駆動メタプロトコル交渉に用いるコミュニティプロトコル。</td></tr><tr><td>エージェントカード</td><td class="col-says">「エージェントのビジネスカード」</td><td>スキル、対応するMIMEタイプ、セキュリティスキーム、プロトコルバインディングを記述したJSONドキュメントが<code>/.well-known/agent-card.json</code>にあります。</td></tr><tr><td>DID</td><td class="col-says">「分散型ID」</td><td>エージェント自身のドメインでホストされる、暗号学的に検証可能なアイデンティティのW3C標準。ANPは<code>did:wba</code>メソッドを使用する。</td></tr><tr><td>TrajectoryMetadata</td><td class="col-says">「監査レシート」</td><td>推論ステップ、ツール呼び出し、およびその入出力を、すべてのエージェント応答に添付するACPのメカニズム。</td></tr><tr><td>メタプロトコル</td><td class="col-says">「どう話すかを交渉するエージェント」</td><td>エージェントが自然言語を使ってデータ形式を動的に合意し、それらを処理するコードを生成するANPのアプローチ。</td></tr><tr><td>タスク</td><td class="col-says">"作業の単位"</td><td>提出から完了までの作業を追跡する、A2A の状態付きオブジェクト。終端状態に達すると不変。</td></tr></tbody></table></div><h2 id="further-reading" class="">参考文献</h2><ul><li><a href="https://github.com/google/A2A" target="_blank" rel="noopener">Google A2A 仕様</a> -- 公式仕様と SDK（v1.0.1、Linux Foundation）</li><li><a href="https://github.com/i-am-bee/acp" target="_blank" rel="noopener">IBM/BeeAI ACP 仕様</a> -- エージェント実行と軌跡のメタデータのための OpenAPI 3.1 仕様</li><li><a href="https://github.com/agent-network-protocol/AgentNetworkProtocol" target="_blank" rel="noopener">Agent Network Protocol</a> -- DID ベースの身元、E2EE、メタプロトコル交渉</li><li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocolドキュメント</a> -- AnthropicのMCP仕様（フェーズ13で扱う）</li><li><a href="https://www.w3.org/TR/did-core/" target="_blank" rel="noopener">W3C Decentralized Identifiers</a> — ANP の基盤となる身元標準</li><li><a href="https://www.rfc-editor.org/rfc/rfc9180" target="_blank" rel="noopener">RFC 9180 (HPKE)</a> -- ANP が E2EE に使用する暗号スキーム</li><li><a href="http://www.fipa.org/specs/fipa00061/SC00061G.html" target="_blank" rel="noopener">FIPA Agent Communication Language</a> — 現代のエージェントプロトコルの学術的な前身</li></ul>
+    style BROKER fill:#e0e7ff,stroke:#4338ca</div></div></div></details><h2 id="ship-it" class=" section-ship">成果物にする</h2><p>このレッスンでは次を生成します：</p><ul><li><code>code/main.ts</code> -- 4つのプロトコルパターンの完全な実装</li><li><code>outputs/prompt-protocol-selector.md</code> -- システムに適したプロトコルを選ぶためのプロンプト</li></ul><h2 id="exercises" class="">演習</h2><ol><li><strong>マルチホップのタスク委任。</strong> <code>TaskManager</code> を拡張し、エージェントハンドラが他のエージェントにサブタスクを委任できるようにする。リサーチャーはタスクを受け取り、「検索」と「要約」のサブタスクを2つの専門エージェントに委任し、両方の完了を待ってから、結果を自分のアーティファクトに統合する。</li><li><strong>ストリーミング監査証跡。</strong> <code>AuditableRunner</code> を変更してストリーミングモードをサポートする。完全な結果を待つ代わりに、軌跡のエントリが追加されるたびに <code>AuditEntry</code> の更新をリアルタイムで yield する。監査スナップショットを生成する非同期ジェネレーターを使用する。</li><li><strong>DID のローテーション。</strong> <code>IdentityRegistry</code> にキー更新を追加する。エージェントは <code>previousDid</code> 参照を維持しながら、更新されたキーで新しい DID ドキュメントを公開できるべきである。検証者は猶予期間中、現在のキーと以前のキーの両方による署名を受け入れるべきである。</li><li><strong>プロトコル交渉。</strong> ANP のメタプロトコル概念を実装する。2 つのエージェントは、候補フォーマットを含む <code>protocolNegotiation</code> メッセージを交換する（例:「JSON-RPC で話せる」対「REST を好む」）。最大 3 ラウンドの後、フォーマットで合意するか、タイムアウトする。合意されたフォーマットが、使用する <code>TaskManager</code> または <code>AuditableRunner</code> を決定する。</li><li><strong>レート制限付きのディスカバリ。</strong> <code>RateLimitedRegistry</code>ラッパーを追加し、Agent Cardのルックアップを設定可能なTTLでキャッシュし、エージェントごとの1秒あたりのディスカバリクエリを制限します。100エージェントが起動時に互いを発見するサンダリングハードをシミュレートし、差を測定します。</li></ol><h2 id="key-terms" class="">主要用語</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>MCP</td><td class="col-says">「AI ツール向けのプロトコル」</td><td>エージェントがツールを発見し使用するためのクライアントサーバープロトコル。エージェント対エージェントではなく、エージェント対ツールである。</td></tr><tr><td>A2A</td><td class="col-says">「Googleのエージェント・プロトコル」</td><td>Linux Foundation の下で、エージェント協働のためのピアツーピアプロトコル。Agent Card による発見、9 状態のタスクライフサイクル、SSE によるストリーミング。JSON-RPC、REST、gRPC のバインディングをサポートします。</td></tr><tr><td>ACP</td><td class="col-says">企業向けエージェントメッセージング</td><td>IBM/BeeAI のエージェント実行用 REST API には TrajectoryMetadata が付く。各応答が推論の全体連鎖とツール呼び出しを運ぶ。現在は A2A へ統合中。</td></tr><tr><td>ANP</td><td class="col-says">分散型エージェントの身元</td><td><code>did:wba</code>（DID）を暗号的アイデンティティに、HPKEをE2EEに、互いを知らないエージェントのためのAI駆動メタプロトコル交渉に用いるコミュニティプロトコル。</td></tr><tr><td>エージェントカード</td><td class="col-says">「エージェントのビジネスカード」</td><td>スキル、対応するMIMEタイプ、セキュリティスキーム、プロトコルバインディングを記述したJSONドキュメントが<code>/.well-known/agent-card.json</code>にあります。</td></tr><tr><td>DID</td><td class="col-says">「分散型ID」</td><td>エージェント自身のドメインでホストされる、暗号学的に検証可能なアイデンティティのW3C標準。ANPは<code>did:wba</code>メソッドを使用する。</td></tr><tr><td>TrajectoryMetadata</td><td class="col-says">「監査レシート」</td><td>推論ステップ、ツール呼び出し、およびその入出力を、すべてのエージェント応答に添付するACPのメカニズム。</td></tr><tr><td>メタプロトコル</td><td class="col-says">「どう話すかを交渉するエージェント」</td><td>エージェントが自然言語を使ってデータ形式を動的に合意し、それらを処理するコードを生成するANPのアプローチ。</td></tr><tr><td>タスク</td><td class="col-says">"作業の単位"</td><td>提出から完了までの作業を追跡する、A2A の状態付きオブジェクト。終端状態に達すると不変。</td></tr></tbody></table></div><h2 id="further-reading" class="">参考文献</h2><ul><li><a href="https://github.com/google/A2A" target="_blank" rel="noopener">Google A2A 仕様</a> -- 公式仕様と SDK（v1.0.1、Linux Foundation）</li><li><a href="https://github.com/i-am-bee/acp" target="_blank" rel="noopener">IBM/BeeAI ACP 仕様</a> -- エージェント実行と軌跡のメタデータのための OpenAPI 3.1 仕様</li><li><a href="https://github.com/agent-network-protocol/AgentNetworkProtocol" target="_blank" rel="noopener">Agent Network Protocol</a> -- DID ベースの身元、E2EE、メタプロトコル交渉</li><li><a href="https://modelcontextprotocol.io/" target="_blank" rel="noopener">Model Context Protocolドキュメント</a> -- AnthropicのMCP仕様（フェーズ13で扱う）</li><li><a href="https://www.w3.org/TR/did-core/" target="_blank" rel="noopener">W3C Decentralized Identifiers</a> — ANP の基盤となる身元標準</li><li><a href="https://www.rfc-editor.org/rfc/rfc9180" target="_blank" rel="noopener">RFC 9180 (HPKE)</a> -- ANP が E2EE に使用する暗号スキーム</li><li><a href="http://www.fipa.org/specs/fipa00061/SC00061G.html" target="_blank" rel="noopener">FIPA Agent Communication Language</a> — 現代のエージェントプロトコルの学術的な前身</li></ul>
 </article>
 
 <section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">MCP（Model Context Protocol）は、AIエージェントに対してどの問題を解決するのか？</div><button type="button" class="quiz-opt">エージェント間の通信を暗号化します</button><button type="button" class="quiz-opt">大きなコンテキストウィンドウを、より小さなモデルに収まるよう圧縮する</button><button type="button" class="quiz-opt">エージェントに、ツール実装をハードコードせずに外部サーバーが公開するツールを発見して使用する標準的な方法を与える。</button><button type="button" class="quiz-opt">トレーニングデータの標準フォーマットを提供します</button><div class="quiz-exp">MCP はツールアクセスを標準化する。サーバーは JSON スキーマを使ってツールを公開し、MCP 互換のエージェントはそれらを発見して呼び出せる。これにより、ツールの実装とエージェントのコードが切り離される。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">MCP と A2A の違いとは何か。</div><button type="button" class="quiz-opt">MCP は Python エージェント用で、A2A は JavaScript エージェント用である</button><button type="button" class="quiz-opt">MCP はオープンソースで、A2A はプロプライエタリである</button><button type="button" class="quiz-opt">MCP はエージェントとツールをつなぐ（agent-to-tool）、一方 A2A はエージェントと他のエージェントをつなぐ（agent-to-agent）タスク委任のためのプロトコルである。</button><button type="button" class="quiz-opt">MCP は同期的で、A2A は非同期である</button><div class="quiz-exp">MCP はツールアクセス（エージェントがツールを呼び出す）のプロトコルである。A2A はエージェント同士の協調（エージェントが別のエージェントにタスクを委任する）のプロトコルである。両者は通信問題の異なる層を担う。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">A2Aにおいて「エージェントカード」とは何で、なぜ重要なのですか？</div><button type="button" class="quiz-opt">エージェントの身元を認証するセキュリティ資格情報</button><button type="button" class="quiz-opt">エージェントのシステムプロンプトを設定する設定ファイル</button><button type="button" class="quiz-opt">エージェントのパフォーマンス指標を示す視覚的ダッシュボード</button><button type="button" class="quiz-opt">エージェントの能力、スキル、エンドポイントを記述する、よく知られたURL上のJSONドキュメント。他のエージェントがそれを発見し、タスクを委任できるようにする</button><div class="quiz-exp">エージェントカード（/.well-known/agent-card.jsonでホストされます）は、エージェントが自分を宣伝する方法です。スキル、対応する入力/出力形式、タスクエンドポイントを一覧表示します。他のエージェントはこのカードを読み、作業を委任するかどうか、またどのように委任するかを判断します。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜマルチエージェントシステムは、エージェント間で単に文字列を渡すだけではなく、構造化された通信プロトコルを必要とするのですか。</div><button type="button" class="quiz-opt">文字列解析はLLMにとって計算コストが高い</button><button type="button" class="quiz-opt">構造化プロトコルは、型安全性、発見可能性、エラー処理、そして異なるフレームワークで異なるチームが構築したエージェント間の相互運用性を提供します。</button><button type="button" class="quiz-opt">文字列はHTTPで送信するには大きすぎる</button><button type="button" class="quiz-opt">構造化プロトコルはすべてのクラウドプロバイダーに要求される</button><div class="quiz-exp">構造化された契約がなければ、異なるチームのエージェントは互いの出力を誤解し、エラー処理は場当たり的になり、他のエージェントが何ができるかを発見する手段がありません。プロトコルは、マルチエージェントシステムを信頼できるものにする共通言語を提供します。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">ACP（Agent Communication Protocol）は、設計目標の面でA2Aとどう異なりますか？</div><button type="button" class="quiz-opt">ACPはWebSocketsを使用し、A2AはHTTPを使用します</button><button type="button" class="quiz-opt">ACPはリアルタイムアプリケーションでA2Aより高速です</button><button type="button" class="quiz-opt">ACPは単一の組織内でのみ動作し、A2Aは組織をまたいで動作します</button><button type="button" class="quiz-opt">ACP は、完全なメッセージ履歴とコンプライアンス追跡を備えた企業向けの監査性に焦点を当てるのに対し、A2A は軽量なタスク委任に焦点を当てます</button><div class="quiz-exp">ACP は、すべてのエージェント間相互作用が監査可能で、追跡可能で、コンプライアンス準拠である必要がある企業環境のために設計されました。A2A はよりシンプルで、タスクを完了することに焦点を当てます。ACP は、規制産業に必要なガバナンス層を追加します。</div></div></section>

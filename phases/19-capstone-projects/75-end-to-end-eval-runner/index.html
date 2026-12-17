@@ -40,25 +40,26 @@
 <nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
 <a href="../../../phases/19-capstone-projects/index.html">19 キャップストーンプロジェクト</a><span>/</span><span>エンドツーエンドの評価ランナー</span></nav>
 <header class="lesson-header"><h1 class="lesson-title">エンドツーエンドの評価ランナー</h1>
-<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-4" title="難易度" aria-label="難易度：上級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>上級</span></div>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip" title="手を動かして学ぶ時間の目安（原典の表示）"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-4" title="難易度" aria-label="難易度：上級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>上級</span></div>
 <div class="lesson-prereq"><b>前提レッスン</b><a href="../20-agent-harness-loop-contract/index.html">フェーズ19 のレッスン20〜29</a><span class="sep">/</span><a href="../70-task-spec-format/index.html">フェーズ19 のレッスン70〜74</a></div>
+<div class="lesson-glance"><div class="glance-row glance-time"><span class="glance-label">読む時間の目安</span><div class="glance-body"><b>約8分</b><span class="glance-note">読むだけの目安です。コードを書いて動かすなら約90分</span></div></div><div class="glance-row glance-sum"><span class="glance-label">この回でわかること</span><div class="glance-body"><ul><li>タスク仕様からスコアリング、キャリブレーション、リーダーボードまでをつなぐランナー</li><li>モック・ローカル・APIのどのモデルも差し込めるアダプターと、並列でのタスク実行</li><li>正常時は終了コード0、エラー時は0以外で終わる自己終了型のデモ</li></ul></div></div></div>
 </header>
 <article class="content">
 <div class="motto">配管を作る5つのレッスンと、それらをつなぐ1つのレッスン。ランナーはレッスン70からタスク仕様を読み、アダプター経由でモデルを呼び出し、レッスン71と72でスコアリングし、レッスン73のキャリブレーションレポートを添付し、レッスン74からリーダーボードを出力します。デモは自動終了します。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>任意のモデル（モック、ローカル、API）が少数のメソッドだけで満たせる <code>ModelAdapter</code> インターフェースを定義する。</li><li>フィクスチャのJSONLファイルに対して、ワーカープールでタスクを並列に実行しながら評価を行う。</li><li>メトリック層（exact_match、F1、BLEU-4、ROUGE-L、code_exec）をキャリブレーション層と 1 パスで統合します。</li><li>モデルごとの <code>EvalRun</code> レコードを出力し、リーダーボード集約器に直接流し込む。</li><li>JSON レポートと Markdown テーブルの両方を出力し、正常な実行では終了コード 0 で自己終了し、検証または実行時のエラーでは非ゼロで終了する。</li></ul></div><div class="lesson-figure" data-figure="eval-grid"></div><h2 id="the-pipeline" class="">パイプライン</h2><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart TD
-    A[tasks.jsonl from lesson 70] --&gt; B[validate]
-    B --&gt; C[render prompts]
-    C --&gt; D[model adapter generate]
+    A["レッスン 70 の tasks.jsonl"] --&gt; B["検証"]
+    B --&gt; C["プロンプトを生成"]
+    C --&gt; D["モデルアダプタで generate"]
     D --&gt; E[post_process]
     E --&gt; F{metric_name}
-    F --&gt;|exact_match/f1/bleu_4/rouge_l/accuracy| G[score from lesson 71]
-    F --&gt;|code_exec| H[run_candidate from lesson 72]
-    G --&gt; R[EvalRun record]
+    F --&gt;|exact_match/f1/bleu_4/rouge_l/accuracy| G["レッスン 71 のスコア"]
+    F --&gt;|code_exec| H["レッスン 72 の run_candidate"]
+    G --&gt; R["EvalRun の記録"]
     H --&gt; R
-    D --&gt; S[confidence and per-token nll]
-    S --&gt; T[CalibrationReport from lesson 73]
-    R --&gt; U[aggregate from lesson 74]
-    T --&gt; V[per-model calibration block]
-    U --&gt; W[leaderboard JSON + markdown]
+    D --&gt; S["確信度と&lt;br/&gt;トークンごとの nll"]
+    S --&gt; T["レッスン 73 の&lt;br/&gt;CalibrationReport"]
+    R --&gt; U["レッスン 74 で集計"]
+    T --&gt; V["モデルごとの&lt;br/&gt;キャリブレーション欄"]
+    U --&gt; W["リーダーボードの JSON&lt;br/&gt;+ markdown"]
     V --&gt; W</div></div></div></details><p class="drop-cap">ランナーは統合ポイントです。レッスン70から74はそれぞれ、ランナーが構成する1つのモジュールを所有しています。ランナーはそれらのモジュールからロジックを重複させず、単にインポートします。</p><h2 id="the-adapter-interface" class="">アダプターインターフェース</h2><p>アダプターはランナーとあらゆるモデルの間の継ぎ目です。インターフェースは意図的に小さく保たれています。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class ModelAdapter:
     model_id: str
 

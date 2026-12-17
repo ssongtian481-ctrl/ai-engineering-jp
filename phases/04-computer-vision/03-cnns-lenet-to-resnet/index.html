@@ -40,16 +40,17 @@
 <nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
 <a href="../../../phases/04-computer-vision/index.html">04 コンピュータビジョン</a><span>/</span><span>CNN — LeNetからResNetまで</span></nav>
 <header class="lesson-header"><h1 class="lesson-title">CNN — LeNetからResNetまで</h1>
-<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>学ぶ + ビルド</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-3" title="難易度" aria-label="難易度：中級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>中級</span></div>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>学ぶ + ビルド</b></span><span class="meta-chip" title="手を動かして学ぶ時間の目安（原典の表示）"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-3" title="難易度" aria-label="難易度：中級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>中級</span></div>
 <div class="lesson-prereq"><b>前提レッスン</b><a href="../../03-deep-learning-core/11-intro-to-pytorch/index.html">フェーズ03 · 11 PyTorch入門</a><span class="sep">/</span><a href="../01-image-fundamentals/index.html">フェーズ04 · 01 画像の基礎 — ピクセル、チャンネル、色空間</a><span class="sep">/</span><a href="../02-convolutions-from-scratch/index.html">フェーズ04 · 02 畳み込みをゼロから実装する</a></div>
+<div class="lesson-glance"><div class="glance-row glance-time"><span class="glance-label">読む時間の目安</span><div class="glance-body"><b>約22分</b><span class="glance-note">読むだけの目安です。コードを書いて動かすなら約75分</span></div></div><div class="glance-row glance-sum"><span class="glance-label">この回でわかること</span><div class="glance-body"><ul><li>LeNetからAlexNet、VGG、Inception、ResNetへと続く各世代の新しいアイデア</li><li>LeNet-5、VGGブロック、ResNetの基本ブロックをPyTorchで組む方法</li><li>残差接続によって非常に深いネットワークでも学習できるようになる理由</li></ul></div></div></div>
 </header>
 <article class="content">
 <div class="motto">この30年間のすべての主要なCNNは、同じconv–非線形性–ダウンサンプリングのレシピに1つの新しいアイデアを付け加えたものである。アイデアを順に学んでください。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>アーキテクチャの系譜LeNet-5 -&gt; AlexNet -&gt; VGG -&gt; Inception -&gt; ResNetをトレースし、各ファミリーが寄与した単一の新しいアイデアを述べる</li><li>LeNet-5、VGGスタイルのブロック、ResNetのBasicBlockをPyTorchで実装します。それぞれ40行未満です。</li><li>残差接続によって、1,000層のネットワークが学習不能な状態から最先端（state-of-the-art）の性能に変わる理由を説明する</li><li>現代のバックボーン（ResNet-18、ResNet-50）を読み、ソースを見る前に、出力形状、受容野、パラメータ数を予測してください。</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">2011年、最高のImageNet分類器のtop-5精度は約74%でした。2012年、AlexNetは85%でした。2015年、ResNetは96%でした。新しいデータも、新しいGPU世代もありません。向上はアーキテクチャのアイデアから来ました。実務のビジョンエンジニアは、どのアイデアがどの論文由来かを知る必要があります。2026年に出荷するすべての本番用バックボーンは、これらの同じパーツの再結合だからです。また、アイデアは引き継がれ続けます。グループ化された畳み込みはCNNからTransformerへ、残差接続はResNetから現存するすべてのLLMへ、バッチ正規化は拡散モデルに生き続けています。</p><p>これらのネットワークを順に学ぶと、よくある誤りにも備えられる。問題をLeNet程度のネットワークで解けるのに、利用できる最も大きなモデルに頼ってしまうという誤りだ。MNISTにResNetは不要だ。各ファミリーのスケーリング曲線を知っていれば、その曲線上のどこに位置すべきかが分かる。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-four-ideas-that-changed-vision">視覚を変えた4つのアイデア</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">timeline
-    title Four ideas, four families
-    1998 : LeNet-5 : Conv + pool + FC for digits, trained on CPU, 60k params
-    2012 : AlexNet : Deeper + ReLU + dropout + two GPUs, won ImageNet by 10 points
-    2014 : VGG / Inception : 3x3 stacks (VGG), parallel filter sizes (Inception)
-    2015 : ResNet : Identity skip connections unlock 100+ layer training</div></div></div></details><p>古典的なビジョンにおいて、これら4つの飛躍ほど重要なものは他になかった。</p><h3 id="lenet-5-1998">LeNet-5（1998年）</h3><p>Yann LeCun の数字認識器。60,000 のパラメータ。2つの畳み込みプーリングブロック、2つの全結合層、tanh 活性化。それはすべての CNN が継承するテンプレートを定義しました：</p><pre><button class="code-copy" data-code="input (1, 32, 32)
+    title 4つのアイデア、4つの系譜
+    1998 : LeNet-5 : 畳み込み + プーリング + 全結合で数字を認識、CPUで学習、6万パラメータ
+    2012 : AlexNet : より深く + ReLU + dropout + GPU 2枚、ImageNetで10ポイント差の優勝
+    2014 : VGG / Inception : 3x3の積み重ね（VGG）、並列の複数フィルタサイズ（Inception）
+    2015 : ResNet : 恒等スキップ接続で100層超の学習が可能に</div></div></div></details><p>古典的なビジョンにおいて、これら4つの飛躍ほど重要なものは他になかった。</p><h3 id="lenet-5-1998">LeNet-5（1998年）</h3><p>Yann LeCun の数字認識器。60,000 のパラメータ。2つの畳み込みプーリングブロック、2つの全結合層、tanh 活性化。それはすべての CNN が継承するテンプレートを定義しました：</p><pre><button class="code-copy" data-code="input (1, 32, 32)
   conv 5x5 -&gt; (6, 28, 28)
   avg pool 2x2 -&gt; (6, 14, 14)
   conv 5x5 -&gt; (16, 10, 10)
@@ -68,15 +69,15 @@
   dense -&gt; <span class="syn-number">10</span></code></pre><p>現代の世界がCNNと呼ぶものすべて — 畳み込みとダウンサンプリングが交互に繰り返され、小さな分類ヘッドに接続する — は、層が増え、チャネルが大きく、活性化が改善されたLeNetである。</p><h3 id="alexnet-2012">AlexNet (2012)</h3><p>3つの変化が組み合わさって、ImageNet の記録を一気に塗り替えました:</p><ol><li><strong>tanh</strong>の代わりに<strong>ReLU</strong>。勾配が消えなくなります。学習速度が6倍になります。</li><li><strong>全結合ヘッドでのドロップアウト。</strong> 正則化がトリックではなくレイヤーになる。</li><li><strong>深さと幅</strong>。畳み込み層 5 層、密な層 3 層、6000 万パラメータ、2 つの GPU でモデルを分割して学習する。</li></ol><p>この論文の図2は、GPUの分割をまだ2つの並列ストリームで示しています。その並列性はハードウェアの回避策であり、構造的な洞察ではありません。しかし、上記の3つのアイデアは、現在使用するあらゆるモデルに依然として存在します。</p><h3 id="vgg-2014">VGG（2014）</h3><p>VGGの問い：3x3畳み込みだけを使って深くしたらどうなるか？</p><pre><button class="code-copy" data-code="stack:   conv 3x3 -&gt; conv 3x3 -&gt; pool 2x2
 repeat:  16 or 19 conv layers">Copy</button><code>stack:   conv 3x3 -&gt; conv 3x3 -&gt; pool 2x2
 repeat:  <span class="syn-number">16</span> or <span class="syn-number">19</span> conv layers</code></pre><p>2 つの 3x3 畳み込みは、1 つの 5x5 畳み込みと同じ 5x5 の入力領域を、より少ないパラメータ（<span class="math-inline" data-math="inline">2 \cdot 9 \cdot C^2 = 18C^2</span> 対 <span class="math-inline" data-math="inline">25 \cdot C^2</span>）と、間に余分な ReLU を入れて見ます。VGG はこの観察を丸ごとアーキテクチャにしました。単純さ——1 種類のブロックを繰り返すだけ——が、後のすべてのものの基準点になりました。</p><p>コスト：138Mパラメータ、学習に時間がかかり、推論時に高コスト。</p><h3 id="inception-2014-same-year">Inception（2014年、同年）</h3><p>Googleの「カーネルサイズは何にすべきか？」への答えは：すべてを並列に。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">flowchart LR
-    IN["Input feature map"] --&gt; A["1x1 conv"]
-    IN --&gt; B["3x3 conv"]
-    IN --&gt; C["5x5 conv"]
-    IN --&gt; D["3x3 max pool"]
-    A --&gt; CAT["Concatenate&lt;br/&gt;along channel axis"]
+    IN["入力特徴マップ"] --&gt; A["1x1 畳み込み"]
+    IN --&gt; B["3x3 畳み込み"]
+    IN --&gt; C["5x5 畳み込み"]
+    IN --&gt; D["3x3 最大プーリング"]
+    A --&gt; CAT["チャネル軸方向に&lt;br/&gt;連結"]
     B --&gt; CAT
     C --&gt; CAT
     D --&gt; CAT
-    CAT --&gt; OUT["Next block"]
+    CAT --&gt; OUT["次のブロック"]
 
     style IN fill:#dbeafe,stroke:#2563eb
     style CAT fill:#fef3c7,stroke:#d97706
@@ -95,11 +96,11 @@ Gradient wrt early layer:
 
 Each multiplicative term has magnitude roughly (weight magnitude) * (activation gain).
 Stack <span class="syn-number">100</span> of them with gains &lt; <span class="syn-number">1</span> and the gradient is effectively zero.</code></pre><p>VGGが19層で機能したのは、バッチノルム（同時発表）が活性化を適切にスケールしていたからだ。しかし、バッチノルムでも30層程度の深さを超えると救えなかった。</p><h3 id="resnet-2015">ResNet（2015 年）</h3><p>He、Zhang、Ren、Sunが1つの変更を提案し、それがすべてを解決した：</p><div class="math-display" data-math="display">\begin{aligned}
-\text{standard block:} \quad &amp; y = F(x) \\
-\text{residual block:} \quad &amp; y = F(x) + x
+\text{通常のブロック：} \quad &amp; y = F(x) \\
+\text{残差ブロック：} \quad &amp; y = F(x) + x
 \end{aligned}</div><p><code>+ x</code>は、層が<code>F(x)</code>をゼロに駆動することで、常に何もしないという選択をできることを意味します。1,000層のResNetは、余分なブロックごとに自明な脱出経路があるため、1層のネットワークより悪くなることはありません。この保証があるので、オプティマイザは安心してすべてのブロックを<em>少しだけ</em>役立つものにできます。そして、少しだけ役立つブロックを100個積み重ねれば、最先端の性能になります。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">flowchart LR
-    X["Input x"] --&gt; F["F(x)&lt;br/&gt;conv + BN + ReLU&lt;br/&gt;conv + BN"]
-    X -.-&gt;|identity skip| PLUS(["+"])
+    X["入力 x"] --&gt; F["F(x)&lt;br/&gt;conv + BN + ReLU&lt;br/&gt;conv + BN"]
+    X -.-&gt;|"恒等スキップ"| PLUS(["+"])
     F --&gt; PLUS
     PLUS --&gt; RELU["ReLU"]
     RELU --&gt; OUT["y"]

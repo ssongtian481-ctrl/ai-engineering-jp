@@ -282,6 +282,16 @@ details.mermaid-figure>summary::-webkit-details-marker{display:none}
 .lesson-prereq b{color:var(--ink);font-weight:650;margin-right:6px}
 .lesson-prereq a{color:var(--accent);text-decoration:underline;text-underline-offset:3px}
 .lesson-prereq .sep{color:var(--tert);margin:0 6px}
+.lesson-glance{background:var(--accent-soft);border:1px solid rgba(16,163,127,.18);border-radius:18px;padding:16px 22px;margin:-8px 0 28px;font-size:14.5px;line-height:1.75}
+.lesson-glance .glance-row{display:flex;gap:16px;align-items:baseline}
+.lesson-glance .glance-row+.glance-row{margin-top:10px;padding-top:10px;border-top:1px solid rgba(16,163,127,.16)}
+.lesson-glance .glance-label{flex:0 0 9.5em;font-weight:650;color:var(--ink);font-size:13.5px}
+.lesson-glance .glance-body{flex:1;min-width:0;color:var(--ink)}
+.lesson-glance .glance-time b{font-size:16px;margin-right:10px}
+.lesson-glance .glance-note{color:var(--sub);font-size:13px}
+.lesson-glance ul{margin:0;padding-left:1.2em}
+.lesson-glance li{margin:2px 0}
+@media(max-width:560px){.lesson-glance{padding:14px 16px}.lesson-glance .glance-row{flex-direction:column;gap:4px}.lesson-glance .glance-label{flex:none}.lesson-glance .glance-time b{display:block}}
 .lr-badge.lr-level{background:#fff;border:1px solid var(--border)}
 .lr-badge.lr-later{background:var(--accent-soft);color:#0b7a5c;font-weight:600}
 .lang a.lang-src{font-size:12.5px}

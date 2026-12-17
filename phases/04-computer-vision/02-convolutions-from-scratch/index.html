@@ -40,22 +40,23 @@
 <nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
 <a href="../../../phases/04-computer-vision/index.html">04 コンピュータビジョン</a><span>/</span><span>畳み込みをゼロから実装する</span></nav>
 <header class="lesson-header"><h1 class="lesson-title">畳み込みをゼロから実装する</h1>
-<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-2" title="難易度" aria-label="難易度：初級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>初級</span></div>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip" title="手を動かして学ぶ時間の目安（原典の表示）"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-2" title="難易度" aria-label="難易度：初級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>初級</span></div>
 <div class="lesson-prereq"><b>前提レッスン</b><a href="../../03-deep-learning-core/index.html">フェーズ03 ディープラーニングのコア（フェーズ全体）</a><span class="sep">/</span><a href="../01-image-fundamentals/index.html">フェーズ04 · 01 画像の基礎 — ピクセル、チャンネル、色空間</a></div>
+<div class="lesson-glance"><div class="glance-row glance-time"><span class="glance-label">読む時間の目安</span><div class="glance-body"><b>約21分</b><span class="glance-note">読むだけの目安です。コードを書いて動かすなら約75分</span></div></div><div class="glance-row glance-sum"><span class="glance-label">この回でわかること</span><div class="glance-body"><ul><li>全結合層では画像を扱う重みが膨大になり、畳み込みが必要になる理由</li><li>NumPyだけでループ版とim2col版の2次元畳み込みを実装する方法</li><li>パディング・ストライドと出力サイズの関係、重ねるほど受容野が広がること</li></ul></div></div></div>
 </header>
 <article class="content">
 <div class="motto">畳み込みは、画像の上をスライドさせる小さな全結合層で、すべての位置で同じ重みを共有します。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>NumPy のみで 2 次元畳み込みを実装する。ネストしたループ版と、ベクトル化した <code>im2col</code> 版の両方を含める。</li><li>入力サイズ、カーネルサイズ、パディング、ストライドのあらゆる組み合わせに対して出力の空間サイズを計算し、<code>(H - K + 2P) / S + 1</code> の式が成り立つ理由を説明する</li><li>カーネル（エッジ、ぼかし、シャープ化、Sobel）を手作業で設計し、それぞれがなぜその活性化パターンを生むのかを説明する</li><li>畳み込みを積み重ねて特徴抽出器を作り、スタックの深さと受容野のサイズの関係を説明する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">224x224のRGB画像への全結合層は、ニューロン1つあたり224 ×<em> 224 </em>× 3 = 150,528個の入力重みが必要だ。1,000ユニットの隠れ層1つだけで、何も役に立つことを学ぶ前から1億5000万パラメータになる。さらに悪いことに、その層は左上の犬と右下の犬が同じパターンだということをまったく理解していない。すべてのピクセル位置を独立に扱うが、画像ではまさにそれが間違いだ。猫が3ピクセル動いたからといって、ネットワークが概念を学び直す必要があってはならない。</p><p>画像モデルに必要な2つの性質は、<strong>平行移動同変性</strong>（入力がずれると出力も同じだけずれる）と<strong>パラメータ共有</strong>（同じ特徴検出器があらゆる位置で働く）です。全結合層はどちらも備えていません。畳み込みは両方を追加コストなしで備えています。</p><p>畳み込みはディープラーニングのために発明されたわけではありません。JPEG 圧縮、Photoshop のガウシアンブラー、産業用ビジョンでのエッジ検出、そしてこれまで世に出たあらゆるオーディオフィルタを支えているのと同じ演算です。CNN が 2012 年から 2020 年まで ImageNet を支配したのは、畳み込みが、近くの値が互いに関連し、同じパターンがどこにでも現れ得るデータに対する適切な事前分布だからです。</p><h2 id="the-concept" class="">概念</h2><h3 id="one-kernel-sliding">1つのカーネル、スライディング</h3><p>2D 畳み込みは、カーネル（フィルタとも呼ばれる）と呼ばれる小さな重み行列を取り、入力全体にスライドさせ、各位置で要素ごとの積の和を計算します。その和が1つの出力ピクセルになります。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
-    subgraph IN["Input (H x W)"]
+    subgraph IN["入力（H x W）"]
         direction LR
-        I1["5 x 5 image"]
+        I1["5 x 5 の画像"]
     end
-    subgraph K["Kernel (3 x 3)"]
-        K1["learned&lt;br/&gt;weights"]
+    subgraph K["カーネル（3 x 3）"]
+        K1["学習される&lt;br/&gt;重み"]
     end
-    subgraph OUT["Output (H-2 x W-2)"]
-        O1["3 x 3 map"]
+    subgraph OUT["出力（H-2 x W-2）"]
+        O1["3 x 3 のマップ"]
     end
-    I1 --&gt; |"slide kernel&lt;br/&gt;compute dot product&lt;br/&gt;at each position"| O1
+    I1 --&gt; |"カーネルをずらし&lt;br/&gt;各位置で&lt;br/&gt;内積を計算"| O1
     K1 --&gt; O1
 
     style IN fill:#dbeafe,stroke:#2563eb
@@ -149,12 +150,12 @@ Weight:  (C_out, C_in, K, K)   e.g. <span class="syn-number">64</span> x <span c
 Output:  (C_out, H', W')       <span class="syn-number">64</span> x <span class="syn-number">3</span> x <span class="syn-number">3</span>
 
 Parameter count: C_out * C_in * K * K + C_out   (the + C_out is biases)</code></pre><p>最後の行は、モデルを計画するときに計算する行だ。3 チャネルの入力に対する出力 64 チャネルの 3x3 畳み込みは <code>64 * 3 * 3 * 3 + 64 = 1,792</code> 個のパラメータを持つ。安い。</p><h3 id="the-im2col-trick">im2colトリック</h3><p>入れ子ループは読みやすいが遅い。GPUが得意なのは大きな行列積だ。そこで使う技法は、入力の各受容野ウィンドウを1つの大きな行列の1列に平坦化し、カーネルを1行に平坦化すると、畳み込み全体が単一のmatmulになる。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">flowchart LR
-    X["Input&lt;br/&gt;(C_in, H, W)"] --&gt; IM2COL["im2col&lt;br/&gt;(extract patches)"]
-    IM2COL --&gt; COLS["Cols matrix&lt;br/&gt;(C_in * K * K, H_out * W_out)"]
-    W["Weight&lt;br/&gt;(C_out, C_in, K, K)"] --&gt; FLAT["Flatten&lt;br/&gt;(C_out, C_in * K * K)"]
+    X["入力&lt;br/&gt;(C_in, H, W)"] --&gt; IM2COL["im2col&lt;br/&gt;（パッチを抽出）"]
+    IM2COL --&gt; COLS["列行列&lt;br/&gt;(C_in * K * K, H_out * W_out)"]
+    W["重み&lt;br/&gt;(C_out, C_in, K, K)"] --&gt; FLAT["平坦化&lt;br/&gt;(C_out, C_in * K * K)"]
     FLAT --&gt; MM["matmul"]
     COLS --&gt; MM
-    MM --&gt; OUT["Output&lt;br/&gt;(C_out, H_out * W_out)&lt;br/&gt;reshape to (C_out, H_out, W_out)"]
+    MM --&gt; OUT["出力&lt;br/&gt;(C_out, H_out * W_out)&lt;br/&gt;(C_out, H_out, W_out) に整形"]
 
     style X fill:#dbeafe,stroke:#2563eb
     style W fill:#fef3c7,stroke:#d97706
