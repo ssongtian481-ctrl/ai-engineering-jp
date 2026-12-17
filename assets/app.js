@@ -111,7 +111,7 @@ if(mmdEls.length){
     mmdWait=[cb];
     loadScript(base+'assets/vendor/mermaid/mermaid.min.js',function(){
       if(!window.mermaid)return;
-      window.mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'neutral',fontFamily:'-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif',flowchart:{htmlLabels:true}});
+      window.mermaid.initialize({startOnLoad:false,securityLevel:'strict',theme:'neutral',fontFamily:'-apple-system,BlinkMacSystemFont,"Hiragino Sans","Noto Sans JP",Meiryo,sans-serif',flowchart:/\/phases\//.test(location.pathname)?{htmlLabels:true,wrappingWidth:200}:{htmlLabels:true}});
       var q=mmdWait;mmdWait=true;q.forEach(function(f){f();});
     });
   };
