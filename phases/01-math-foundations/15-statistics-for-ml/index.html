@@ -150,7 +150,7 @@ Properties:
   - Symmetric: C[i][j] = C[j][i]
   - Positive semi-definite: all eigenvalues &gt;= <span class="syn-number">0</span>
   - Diagonal = variances
-  - Off-diagonal = covariances</code></pre><p><strong>Connection to PCA.</strong> PCA は共分散行列を固有分解します。固有ベクトルが主成分（最大分散の方向）です。固有値は各成分がどれだけの分散を捉えているかを示します。これはまさに Lesson 10 で扱った内容ですが、なぜ共分散行列を分解するのが正しいのかが今わかります。共分散行列はデータ内のすべてのペアワイズな線形関係を符号化しているからです。</p><p><strong>Connection to correlation.</strong> 相関行列は標準化された変数（それぞれを標準偏差で割ったもの）の共分散行列です。相関は共分散を正規化して、すべての値が <span class="math-inline" data-math="inline">[-1, 1]</span> に収まるようにします。</p><h3 id="hypothesis-testing">仮説検定</h3><p>仮説検定は、不確実性下で意思決定するための枠組みだ。主張から始め、データを集め、そのデータが主張と整合するかを判断する。</p><p><strong>セットアップ:</strong></p><pre><button class="code-copy" data-code='Null hypothesis (H0):        the default assumption, usually "no effect"
+  - Off-diagonal = covariances</code></pre><p><strong>Connection to PCA.</strong> PCA は共分散行列を固有分解します。固有ベクトルが主成分（最大分散の方向）です。固有値は各成分がどれだけの分散を捉えているかを示します。これはまさに レッスン10 で扱った内容ですが、なぜ共分散行列を分解するのが正しいのかが今わかります。共分散行列はデータ内のすべてのペアワイズな線形関係を符号化しているからです。</p><p><strong>Connection to correlation.</strong> 相関行列は標準化された変数（それぞれを標準偏差で割ったもの）の共分散行列です。相関は共分散を正規化して、すべての値が <span class="math-inline" data-math="inline">[-1, 1]</span> に収まるようにします。</p><h3 id="hypothesis-testing">仮説検定</h3><p>仮説検定は、不確実性下で意思決定するための枠組みだ。主張から始め、データを集め、そのデータが主張と整合するかを判断する。</p><p><strong>セットアップ:</strong></p><pre><button class="code-copy" data-code='Null hypothesis (H0):        the default assumption, usually "no effect"
 Alternative hypothesis (H1): what you are trying to show
 
 Example:

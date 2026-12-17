@@ -84,7 +84,7 @@ print(split_concepts("cats, dogs and balloons"))'>Copy</button><code><span class
             <span class="syn-keyword">return</span> [p <span class="syn-keyword">for</span> p <span class="syn-keyword">in</span> parts <span class="syn-keyword">if</span> p]
     <span class="syn-keyword">return</span> [sentence.strip()]
 
-<span class="syn-keyword">print</span>(split_concepts(<span class="syn-string">"cats, dogs and balloons"</span>))</code></pre><p>SAM 3 は 1 回の順方向パスにつき 1 つの概念のみを受け付ける。複数概念のクエリでは、ループするかバッチ化する。</p><h3 id="step-2-post-processing-helpers">ステップ2: ポスト処理のヘルパー</h3><p>SAM 3 の生出力を、Phase 4 Lesson 16 のパイプライン契約に一致するきれいな検出リストに変換する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from dataclasses import dataclass
+<span class="syn-keyword">print</span>(split_concepts(<span class="syn-string">"cats, dogs and balloons"</span>))</code></pre><p>SAM 3 は 1 回の順方向パスにつき 1 つの概念のみを受け付ける。複数概念のクエリでは、ループするかバッチ化する。</p><h3 id="step-2-post-processing-helpers">ステップ2: ポスト処理のヘルパー</h3><p>SAM 3 の生出力を、フェーズ4 レッスン16 のパイプライン契約に一致するきれいな検出リストに変換する。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='from dataclasses import dataclass
 from typing import List
 
 @dataclass

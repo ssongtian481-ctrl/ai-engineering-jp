@@ -53,7 +53,7 @@
 
 Gini = 1 - (0.6^2 + 0.4^2) = 1 - (0.36 + 0.16) = 0.48">Copy</button><code>Example: <span class="syn-number">6</span> cats, <span class="syn-number">4</span> dogs
 
-Gini = <span class="syn-number">1</span> - (<span class="syn-number">0.6</span>^<span class="syn-number">2</span> + <span class="syn-number">0.4</span>^<span class="syn-number">2</span>) = <span class="syn-number">1</span> - (<span class="syn-number">0.36</span> + <span class="syn-number">0.16</span>) = <span class="syn-number">0.48</span></code></pre><p><strong>Entropy</strong>はノード内の情報量（無秩序）を測る。Phase 1 Lesson 09 で扱う。</p><div class="math-display" data-math="display">\text{Entropy}(S) = -\sum_k p_k \log_2(p_k)</div><p>純粋なノードでは、エントロピー = 0。50/50の二値分割では、エントロピー = 1.0。小さいほど良いです。</p><pre><button class="code-copy" data-code="Example: 6 cats, 4 dogs
+Gini = <span class="syn-number">1</span> - (<span class="syn-number">0.6</span>^<span class="syn-number">2</span> + <span class="syn-number">0.4</span>^<span class="syn-number">2</span>) = <span class="syn-number">1</span> - (<span class="syn-number">0.36</span> + <span class="syn-number">0.16</span>) = <span class="syn-number">0.48</span></code></pre><p><strong>Entropy</strong>はノード内の情報量（無秩序）を測る。フェーズ1 レッスン09 で扱う。</p><div class="math-display" data-math="display">\text{Entropy}(S) = -\sum_k p_k \log_2(p_k)</div><p>純粋なノードでは、エントロピー = 0。50/50の二値分割では、エントロピー = 1.0。小さいほど良いです。</p><pre><button class="code-copy" data-code="Example: 6 cats, 4 dogs
 
 Entropy = -(0.6 * log2(0.6) + 0.4 * log2(0.4))
         = -(0.6 * -0.737 + 0.4 * -1.322)

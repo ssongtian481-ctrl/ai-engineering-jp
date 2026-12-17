@@ -157,7 +157,7 @@ def sigmoid(x):
         current = inputs
         <span class="syn-keyword">for</span> layer <span class="syn-keyword">in</span> <span class="syn-keyword">self</span>.layers:
             current = layer.forward(current)
-        <span class="syn-keyword">return</span> current</code></pre><p>これが順伝播全体だ。4 行のロジックだ。データは入り、すべての層を流れ、反対側から出る。</p><h3 id="step-4-xor-with-hand-tuned-weights">ステップ4: 手動調整した重みによる XOR</h3><p>Lesson 01では、OR、NAND、ANDのパーセプトロンを組み合わせてXORを解きました。今度は同じことを私たちのLayerとNetworkクラスで行ってください。2-2-1アーキテクチャ：入力2、隠れニューロン2、出力1。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='hidden = Layer(
+        <span class="syn-keyword">return</span> current</code></pre><p>これが順伝播全体だ。4 行のロジックだ。データは入り、すべての層を流れ、反対側から出る。</p><h3 id="step-4-xor-with-hand-tuned-weights">ステップ4: 手動調整した重みによる XOR</h3><p>レッスン01では、OR、NAND、ANDのパーセプトロンを組み合わせてXORを解きました。今度は同じことを私たちのLayerとNetworkクラスで行ってください。2-2-1アーキテクチャ：入力2、隠れニューロン2、出力1。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='hidden = Layer(
     n_inputs=2,
     n_neurons=2,
     weights=[[20.0, 20.0], [-20.0, -20.0]],

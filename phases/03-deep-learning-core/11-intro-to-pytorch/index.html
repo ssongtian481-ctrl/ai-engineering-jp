@@ -84,7 +84,7 @@ print(x.grad)  # dz/dx = 2x + 3">Copy</button><code>x = torch.randn(<span class=
 y = x ** <span class="syn-number">2</span> + <span class="syn-number">3</span> * x
 z = y.sum()
 z.backward()
-<span class="syn-keyword">print</span>(x.grad)  <span class="syn-comment"># dz/dx = 2x + 3</span></code></pre><p>3つのオートグラッドのルール：</p><ol><li><code>requires_grad=True</code> のリーフテンソルのみが勾配を蓄積する</li><li>勾配はデフォルトで蓄積されます。各逆伝播の前に<code>optimizer.zero_grad()</code>を呼び出してください。</li><li><code>torch.no_grad()</code> は勾配追跡を無効にする（評価中に使用）</li></ol><h3 id="nn-module">nn.Module</h3><p><code>nn.Module</code> は PyTorch におけるすべてのニューラルネットワークコンポーネントの基底クラスです。この抽象化は Lesson 10 ですでに実装しました。PyTorch の版では、自動パラメータ登録、再帰的なモジュール検出、デバイス管理、state dict のシリアライズが追加されています。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch.nn as nn
+<span class="syn-keyword">print</span>(x.grad)  <span class="syn-comment"># dz/dx = 2x + 3</span></code></pre><p>3つのオートグラッドのルール：</p><ol><li><code>requires_grad=True</code> のリーフテンソルのみが勾配を蓄積する</li><li>勾配はデフォルトで蓄積されます。各逆伝播の前に<code>optimizer.zero_grad()</code>を呼び出してください。</li><li><code>torch.no_grad()</code> は勾配追跡を無効にする（評価中に使用）</li></ol><h3 id="nn-module">nn.Module</h3><p><code>nn.Module</code> は PyTorch におけるすべてのニューラルネットワークコンポーネントの基底クラスです。この抽象化は レッスン10 ですでに実装しました。PyTorch の版では、自動パラメータ登録、再帰的なモジュール検出、デバイス管理、state dict のシリアライズが追加されています。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch.nn as nn
 
 class MLP(nn.Module):
     def __init__(self, input_dim, hidden_dim, output_dim):
