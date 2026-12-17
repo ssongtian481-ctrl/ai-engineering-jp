@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>はじめてのPython：ブラウザで動かしてみる｜はじめてのAI（超入門）｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="インストール不要、ブラウザだけでPythonを動かします。print、計算、変数、くり返しを、▶実行ボタンを押しながら体験できます。プログラミング未経験の方向けです。">
+<link rel="canonical" href="https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/09-first-python/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="はじめてのPython：ブラウザで動かしてみる｜はじめてのAI（超入門）｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="インストール不要、ブラウザだけでPythonを動かします。print、計算、変数、くり返しを、▶実行ボタンを押しながら体験できます。プログラミング未経験の方向けです。">
+<meta property="og:url" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/09-first-python/">
+<meta property="og:image" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/assets/og-default-v3.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="はじめてのPython：ブラウザで動かしてみる｜はじめてのAI（超入門）｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="インストール不要、ブラウザだけでPythonを動かします。print、計算、変数、くり返しを、▶実行ボタンを押しながら体験できます。プログラミング未経験の方向けです。">
+<meta name="twitter:image" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/assets/og-default-v3.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "はじめてのAI（超入門）", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/"}, {"@type": "ListItem", "position": 3, "name": "はじめてのPython：ブラウザで動かしてみる", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/09-first-python/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "はじめてのPython：ブラウザで動かしてみる", "description": "インストール不要、ブラウザだけでPythonを動かします。print、計算、変数、くり返しを、▶実行ボタンを押しながら体験できます。プログラミング未経験の方向けです。", "inLanguage": "ja", "url": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/09-first-python/", "educationalLevel": "初心者", "timeRequired": "PT5M", "learningResourceType": "レッスン", "isAccessibleForFree": true, "isPartOf": {"@type": "Course", "name": "はじめてのAI（超入門）", "url": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/"}}]</script>
+
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-base="../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item active" href="../../start/index.html"><span class="nav-num">★</span><span class="nav-title">はじめてのAI（超入門）</span><span class="nav-count">12</span></a><div class="nav-lessons"><a href="../../start/01-what-is-ai/index.html">01 AIってそもそも何？</a><a href="../../start/02-machine-learning/index.html">02 機械学習：例から「くせ」を見つける</a><a href="../../start/03-training-vs-inference/index.html">03 学習と推論のちがい</a><a href="../../start/04-neural-networks/index.html">04 ニューラルネットワークは「つまみ」のかたまり</a><a href="../../start/05-how-chatgpt-works/index.html">05 ChatGPTの中で何が起きている？</a><a href="../../start/06-tokens/index.html">06 トークン：AIは文章を「かけら」で読む</a><a href="../../start/07-why-ai-makes-mistakes/index.html">07 AIがまちがえる理由：ハルシネーション</a><a href="../../start/08-prompting-basics/index.html">08 プロンプトのコツ：伝わる頼みかた</a><a class="active" href="../../start/09-first-python/index.html">09 はじめてのPython：ブラウザで動かしてみる</a><a href="../../start/10-python-next-word/index.html">10 Pythonで「次の言葉あて」をまねしてみる</a><a href="../../start/11-using-ai-safely/index.html">11 AIと安全につき合う</a><a href="../../start/12-where-to-go-next/index.html">12 次はどこへ？目的別の進みかた</a></div><a class="nav-item" href="../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><div class="nav-lessons"><a href="../../phases/00-setup-and-tooling/01-dev-environment/index.html">01 開発環境</a><a href="../../phases/00-setup-and-tooling/02-git-and-collaboration/index.html">02 Git とコラボレーション</a><a href="../../phases/00-setup-and-tooling/03-gpu-setup-and-cloud/index.html">03 GPUセットアップとクラウド</a><a href="../../phases/00-setup-and-tooling/04-apis-and-keys/index.html">04 APIとキー</a><a href="../../phases/00-setup-and-tooling/05-jupyter-notebooks/index.html">05 Jupyter Notebook</a><a href="../../phases/00-setup-and-tooling/06-python-environments/index.html">06 Python環境</a><a href="../../phases/00-setup-and-tooling/07-docker-for-ai/index.html">07 AI 向け Docker</a><a href="../../phases/00-setup-and-tooling/08-editor-setup/index.html">08 エディターの設定</a><a href="../../phases/00-setup-and-tooling/09-data-management/index.html">09 データ管理</a><a href="../../phases/00-setup-and-tooling/10-terminal-and-shell/index.html">10 端末とシェル</a><a href="../../phases/00-setup-and-tooling/11-linux-for-ai/index.html">11 AI 向け Linux</a><a href="../../phases/00-setup-and-tooling/12-debugging-and-profiling/index.html">12 デバッグとプロファイリング</a><a href="../../phases/00-setup-and-tooling/13-python-for-ai-engineering/index.html">13 AIエンジニアリングのためのPython</a><a href="../../phases/00-setup-and-tooling/14-domestic-gpu-ecosystems/index.html">14 国内GPUエコシステム：Ascend、Cambricon、ハードウェア選択</a></div><a class="nav-item" href="../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../index.html">ホーム</a><span>/</span>
+<a href="../../start/index.html">はじめてのAI（超入門）</a><span>/</span><span>はじめてのPython：ブラウザで動かしてみる</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">はじめてのPython：ブラウザで動かしてみる</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>手を動かす</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約5分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg>日本語版オリジナル</span></div>
+</header>
+<article class="content">
+<div class="motto">1行動けば、もうプログラマーの入口に立っている。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>ブラウザ上でPythonのコードを実行できる</li><li>print、計算、変数、くり返しの基本がわかる</li><li>コードを書き換えて結果がどう変わるか試せる</li></ul></div>
+<h2 id="why-python">なぜPython？</h2>
+<p><strong>Python</strong>（パイソン）は、AIの開発でいちばんよく使われているプログラミング言語です。英語に近い書きかたで読みやすく、初めての1つ目にも向いています。</p>
+<p>このサイトでは、コードの下にある<strong>「▶ 実行」</strong>ボタンを押すと、ブラウザの中でそのままPythonが動きます。何もインストールする必要はありません。初回だけ準備に数十秒かかることがあります。</p>
+
+<h2 id="hello">1行目：画面に文字を出す</h2>
+<p><code>print(...)</code> は、かっこの中身を画面に表示する命令です。文字は <code>"</code>（ダブルクォーテーション）で囲みます。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="print(&quot;こんにちは、AI！&quot;)">Copy</button><code><span class="syn-keyword">print</span>(<span class="syn-string">"こんにちは、AI！"</span>)</code></pre>
+<p>「▶ 実行」を押して、下に「こんにちは、AI！」と出れば成功です。「✎ 書き換えて試す」を押すと、文字を自由に変えて実行できます。</p>
+
+<h2 id="calc">計算させる</h2>
+<p>Pythonは電卓としても使えます。かけ算は <code>*</code>、わり算は <code>/</code> です。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="print(1 + 2)
+print(3 * 4)
+print(10 / 4)
+print(2 ** 10)  # ** は「何乗」。2を10回かけた数">Copy</button><code><span class="syn-keyword">print</span>(<span class="syn-number">1</span> + <span class="syn-number">2</span>)
+<span class="syn-keyword">print</span>(<span class="syn-number">3</span> * <span class="syn-number">4</span>)
+<span class="syn-keyword">print</span>(<span class="syn-number">10</span> / <span class="syn-number">4</span>)
+<span class="syn-keyword">print</span>(<span class="syn-number">2</span> ** <span class="syn-number">10</span>)  <span class="syn-comment"># ** は「何乗」。2を10回かけた数</span></code></pre>
+
+<h2 id="variables">変数：名前をつけて覚えておく</h2>
+<p>値に名前をつけて覚えておく入れものを<strong>変数</strong>と呼びます。<code>=</code> は「等しい」ではなく、「右の値を左の名前で覚える」という意味です。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="name = &quot;はなこ&quot;
+age = 20
+print(name + &quot;さん、ようこそ&quot;)
+print(&quot;10年後は&quot;, age + 10, &quot;歳です&quot;)">Copy</button><code>name = <span class="syn-string">"はなこ"</span>
+age = <span class="syn-number">20</span>
+<span class="syn-keyword">print</span>(name + <span class="syn-string">"さん、ようこそ"</span>)
+<span class="syn-keyword">print</span>(<span class="syn-string">"10年後は"</span>, age + <span class="syn-number">10</span>, <span class="syn-string">"歳です"</span>)</code></pre>
+
+<h2 id="loop">くり返し：同じことを何回も</h2>
+<p><code>for</code> を使うと、リスト（値をならべたもの）の中身を1つずつ取り出して、同じ作業をくり返せます。2行目の頭の空白（字下げ）は「ここまでがくり返す部分」という意味で、Pythonではとても大事です。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="fruits = [&quot;りんご&quot;, &quot;みかん&quot;, &quot;ぶどう&quot;]
+for fruit in fruits:
+    print(fruit + &quot;が好き&quot;)">Copy</button><code>fruits = [<span class="syn-string">"りんご"</span>, <span class="syn-string">"みかん"</span>, <span class="syn-string">"ぶどう"</span>]
+<span class="syn-keyword">for</span> fruit <span class="syn-keyword">in</span> fruits:
+    <span class="syn-keyword">print</span>(fruit + <span class="syn-string">"が好き"</span>)</code></pre>
+<div class="st-note"><b>エラーが出ても大丈夫</b>赤い文字が出たら、どこかの書きまちがいです。かっこや <code>"</code> の閉じ忘れ、全角の文字（「（」や「＝」など）が混ざっていないかを見てみてください。「元に戻す」を押せば最初の状態に戻ります。</div>
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="0"><span class="quiz-stage">確認</span><div class="quiz-question"><code>print("やあ")</code> を実行すると、どうなる？</div><button type="button" class="quiz-opt">画面に「やあ」と表示される</button><button type="button" class="quiz-opt">プリンターから紙が出る</button><button type="button" class="quiz-opt">エラーになる</button><button type="button" class="quiz-opt">何も起きない</button><div class="quiz-exp">print はかっこの中身を画面に表示する命令です。プリンターとは関係ありません。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">確認</span><div class="quiz-question"><code>x = 5</code> の <code>=</code> の意味は？</div><button type="button" class="quiz-opt">xと5が等しいかどうか調べる</button><button type="button" class="quiz-opt">5という値をxという名前で覚える</button><button type="button" class="quiz-opt">xを5回くり返す</button><button type="button" class="quiz-opt">xを消す</button><div class="quiz-exp">Pythonの = は「右の値を左の名前（変数）に入れる」という意味です。等しいかどうかを調べるときは == を使います。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">考えてみよう</span><div class="quiz-question">次のコードを実行すると、「が好き」は何回表示される？<br><code>for fruit in ["りんご", "みかん", "ぶどう"]:</code><br><code>&nbsp;&nbsp;&nbsp;&nbsp;print(fruit + "が好き")</code></div><button type="button" class="quiz-opt">1回</button><button type="button" class="quiz-opt">2回</button><button type="button" class="quiz-opt">3回</button><button type="button" class="quiz-opt">0回</button><div class="quiz-exp">リストに3つの値が入っているので、for のくり返しは3回行われ、3行表示されます。</div></div></section>
+</article>
+<nav class="pager"><a href="../../start/08-prompting-basics/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">プロンプトのコツ：伝わる頼みかた</div></a><a class="pg-next" href="../../start/10-python-next-word/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">Pythonで「次の言葉あて」をまねしてみる</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../about/index.html">このサイトについて</a><a href="../../license/index.html">ライセンス・クレジット</a><a href="../../privacy/index.html">プライバシーポリシー</a><a href="../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener">AI Engineering from Scratch（Rohit Ghumare）</a> · 英中版: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">markhunter123/AI-engineering（Musen.Lin）</a> · MIT License<br>
+「はじめてのAI（超入門）」は日本語版のオリジナル教材で、原典の翻訳ではありません。用語辞書（タップで説明表示）も日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>
