@@ -667,7 +667,7 @@
   // ================================================================ 3. コード実行（Pyodide）
   var WORKER_SRC = [
     'var py=null,ready=null;',
-    'function init(url){if(!ready){importScripts(url+"pyodide.js");ready=loadPyodide({indexURL:url}).then(function(p){py=p;return p;});}return ready;}',
+    'function init(url){if(!ready){ready=import(url+"pyodide.mjs").then(function(m){return m.loadPyodide({indexURL:url});}).then(function(p){py=p;return p;});ready.catch(function(){ready=null;});}return ready;}',
     'var FIGS="import io,base64\\nimport matplotlib.pyplot as _plt\\n_imgs=[]\\nfor _n in _plt.get_fignums():\\n    _b=io.BytesIO()\\n    _plt.figure(_n).savefig(_b,format=\\"png\\",dpi=90,bbox_inches=\\"tight\\")\\n    _imgs.append(base64.b64encode(_b.getvalue()).decode())\\n_plt.close(\\"all\\")\\n_imgs";',
     'var MPL="import os,warnings\\nos.environ[\\"MPLBACKEND\\"]=\\"Agg\\"\\nimport matplotlib\\nmatplotlib.use(\\"Agg\\")\\nwarnings.filterwarnings(\\"ignore\\",message=\\".*non-interactive.*\\")\\nwarnings.filterwarnings(\\"ignore\\",message=\\".*cannot be shown.*\\")";',
     'self.onmessage=async function(ev){var d=ev.data,id=d.id;',
@@ -693,7 +693,8 @@
   var worker = null, runSeq = 0, running = null;
   function getWorker() {
     if (!worker) {
-      worker = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], { type: 'text/javascript' })));
+      // Pyodide v314 は通常のWorkerでは動かないため、モジュール形式のWorkerで読み込む
+      worker = new Worker(URL.createObjectURL(new Blob([WORKER_SRC], { type: 'text/javascript' })), { type: 'module' });
       worker.onmessage = function (ev) { if (running && ev.data.id === running.id) running.on(ev.data); };
       worker.onerror = function (e) { if (running) running.on({ type: 'error', text: 'Pythonを読み込めませんでした（通信環境を確認してください）' }); };
     }
