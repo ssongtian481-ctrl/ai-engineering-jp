@@ -328,7 +328,7 @@
     var b = '', cols = [
       ['最初に読む', BP, TINT, ['13 AIのためのPython', '05 Jupyter Notebook', '06 Python環境', '04 APIとキー']],
       ['必要になったら', SOFT, SURF, ['01 開発環境', '02 Git', '08 エディター', '10 端末とシェル', '09 データ管理', '12 デバッグ']],
-      ['後回しでいい', MUTE, SURF, ['03 GPUとクラウド', '07 Docker', '11 Linux', '14 国内GPU（中国）']]
+      ['後回しでいい', MUTE, SURF, ['03 GPUとクラウド', '07 Docker', '11 Linux', '14 中国のAIチップ']]
     ];
     cols.forEach(function (c, i) {
       var x = 16 + i * 208;
