@@ -205,6 +205,12 @@ code .gloss,h1 .gloss,h2 .gloss,h3 .gloss,h4 .gloss,h5 .gloss,h6 .gloss{color:in
 #glossPop .g-tag{display:inline-block;font-size:11px;color:#0b7a5c;background:#e6f4f0;border-radius:999px;padding:2px 10px;margin-bottom:10px}
 #glossPop .g-body{font-size:15px;line-height:1.75;color:#2b2b2b}
 #glossClose{position:absolute;top:12px;right:12px;width:32px;height:32px;border:none;border-radius:50%;background:#f4f4f4;color:#5d5d5d;font-size:16px;cursor:pointer;line-height:1}
+#glossPop .g-sub{font-size:13px;color:#6b6b6b;margin:-2px 0 10px;padding-right:36px}
+#glossPop .g-rel{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#glossPop .g-rel-k{font-size:12px;color:#6b6b6b;margin-right:2px}
+#glossPop .g-chip{font:inherit;font-size:13px;color:#0b7a5c;background:#e6f4f0;border:none;border-radius:999px;padding:4px 12px;cursor:pointer}
+#glossPop .g-chip:hover{background:#d4ede5}
+.gloss:focus-visible,#glossPop .g-chip:focus-visible,#glossClose:focus-visible{outline:2px solid #10a37f;outline-offset:2px;border-radius:4px}
 .cta-box{margin:44px auto 0;max-width:760px;background:linear-gradient(135deg,#0b7a5c,#10a37f);border-radius:24px;padding:30px 28px;color:#fff;text-align:center}
 .cta-box h2{font-size:21px;margin:0 0 10px;color:#fff}
 .cta-box p{font-size:14.5px;line-height:1.8;margin:0 auto 18px;max-width:560px;color:#eafff6}

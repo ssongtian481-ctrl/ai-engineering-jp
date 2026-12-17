@@ -109,7 +109,7 @@
             prefix = prefix + [sample(res, rng)]
             <span class="syn-keyword">return</span> prefix
     prefix = prefix + [sample(q_dists[N], rng)]
-    <span class="syn-keyword">return</span> prefix</code></pre><p>5件の受理 → 1件のボーナス → 1回の検証パスで6トークンが生成される。</p><h3 id="step-4-measure-acceptance-rate">ステップ4: 受理率の測定</h3><p>50,000の投機的ステップを、ドラフト品質の異なるレベルで実行する。ドラフトと検証器の分布間のKLKLKLダイバージェンスに対する受理率をプロットする。きれいな単調関係が見えるはずだ。</p><h3 id="step-5-verify-distribution-equivalence">ステップ5: 分布の等価性を検証する</h3><p>実証的：投機的ループが生成するトークンのヒストグラムは、検証器から直接サンプリングして得られるヒストグラムと一致すべきである。これは Leviathan の定理が実践で現れたものである。カイ二乗検定により、サンプリング誤差の範囲内で確認される。</p><h2 id="use-it" class=" section-use">活用する</h2><p>本番：</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="# vLLM with EAGLE
+    <span class="syn-keyword">return</span> prefix</code></pre><p>5件の受理 → 1件のボーナス → 1回の検証パスで6トークンが生成される。</p><h3 id="step-4-measure-acceptance-rate">ステップ4: 受理率の測定</h3><p>50,000の投機的ステップを、ドラフト品質の異なるレベルで実行する。ドラフトと検証器の分布間のKLダイバージェンスに対する受理率をプロットする。きれいな単調関係が見えるはずだ。</p><h3 id="step-5-verify-distribution-equivalence">ステップ5: 分布の等価性を検証する</h3><p>実証的：投機的ループが生成するトークンのヒストグラムは、検証器から直接サンプリングして得られるヒストグラムと一致すべきである。これは Leviathan の定理が実践で現れたものである。カイ二乗検定により、サンプリング誤差の範囲内で確認される。</p><h2 id="use-it" class=" section-use">活用する</h2><p>本番：</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code="# vLLM with EAGLE
 vllm serve meta-llama/Llama-3.1-70B-Instruct \
     --speculative-config '{&quot;method&quot;: &quot;eagle&quot;, &quot;model&quot;: &quot;/models/llama-3.1-eagle-70b&quot;, &quot;draft_tensor_parallel_size&quot;: 1, &quot;num_speculative_tokens&quot;: 5}'
 

@@ -87,7 +87,7 @@ y &amp;= W_2 h + b_2
 
     Task --&gt;|"Binary classification"| Sigmoid["Use Sigmoid"]
     Task --&gt;|"Multi-class classification"| Softmax["Use Softmax"]
-    Task --&gt;|"Regression"| Linear["Use Linear (no activation)"]</div></div></div></details><div class="lesson-figure" data-figure="softmax-temperature"></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-implement-all-activation-functions-with-derivatives">ステップ 1: すべての活性化関数を導関数とともに実装（Implement All Activation Functions with Derivatives）</h3><p>各関数は単一の float を受け取り、float を返します。各導関数関数は同じ入力を受け取り、勾配を返します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import math
+    Task --&gt;|"Regression"| Linear["Use Linear (no activation)"]</div></div></div></details><div class="lesson-figure" data-figure="softmax-temperature"></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-implement-all-activation-functions-with-derivatives">ステップ 1: すべての活性化関数を導関数とともに実装（Implement All Activation Functions with Derivatives）</h3><p>各関数は単一の float を受け取り、float を返します。各導関数は同じ入力を受け取り、勾配を返します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import math
 
 def sigmoid(x):
     x = max(-500, min(500, x))

@@ -246,7 +246,7 @@ def fine_tune(model, train_loader, val_loader, device, epochs=5, base_lr=1e-3, f
                 va_correct += (pred == y).sum().item()
         <span class="syn-keyword">print</span>(f<span class="syn-string">"epoch {epoch}  train {tr_loss/tr_total:.3f}/{tr_correct/tr_total:.3f}  "</span>
               f<span class="syn-string">"val {va_correct/va_total:.3f}"</span>)
-    <span class="syn-keyword">return</span> model</code></pre><p>上記のレシピでCIFAR-10に対して5エポック学習すると、<code>ResNet18-IMAGENET1K_V1</code>のゼロショット線形プローブ精度が約70%から約93%のファインチューニング精度まで向上する。ヘッドのみの場合は、バックボーンに一切触れずに約86%で頭打ちになる。</p><h3 id="step-6-progressive-unfreezing">ステップ6: 段階的な凍結解除</h3><p>1エポックごとに、末端から先頭へ向かって1ステージだけアンアンフリーズするスケジュール。特徴のドリフトを、追加エポックの一部と引き換えに軽減します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def progressive_unfreeze_schedule(model):
+    <span class="syn-keyword">return</span> model</code></pre><p>上記のレシピでCIFAR-10に対して5エポック学習すると、<code>ResNet18-IMAGENET1K_V1</code>のゼロショット線形プローブ精度が約70%から約93%のファインチューニング精度まで向上する。ヘッドのみの場合は、バックボーンに一切触れずに約86%で頭打ちになる。</p><h3 id="step-6-progressive-unfreezing">ステップ6: 段階的な凍結解除</h3><p>1エポックごとに、末端から先頭へ向かって1ステージだけアンフリーズするスケジュール。特徴のドリフトを、追加エポックの一部と引き換えに軽減します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def progressive_unfreeze_schedule(model):
     stages = ["layer4", "layer3", "layer2", "layer1"]
     yielded = set()
 
