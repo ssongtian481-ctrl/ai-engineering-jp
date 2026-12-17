@@ -77,7 +77,7 @@
         P --&gt; LLM["LLM generates answer"]
     end
 
-    S -.-&gt;|"same vector space"| VS</div></div></div></details><p>インデックス作成フェーズは、文書ごとに1回（または文書が更新されたとき）実行されます。クエリフェーズは、ユーザーリクエストごとに実行されます。本番では、インデックス作成は数時間かけて数百万の文書を処理する可能性があります。クエリは1秒未満で応答する必要があります。</p><h3 id="real-numbers">本物の数値</h3><p>ほとんどの本番RAGシステムはこれらのパラメータを使います:</p><ul><li><strong>k = 5 から 10</strong> の検索チャンク/クエリ</li><li><strong>Chunk size = 256 to 512 tokens</strong> with 50-token overlap</li><li><strong>コンテキスト予算</strong>：クエリあたり 2,500〜5,000 トークンの検索コンテンツ</li><li><strong>プロンプトの合計</strong>: 約8,000〜16,000トークン（システムプロンプト + 取得チャンク + 会話履歴 + ユーザークエリ）</li><li><strong>埋め込み次元</strong>：モデルにより 384〜3072</li><li><strong>インデックス作成のスループット</strong>：API 埋め込みで 1 秒あたり 100〜1,000 ドキュメント</li><li><strong>クエリのレイテンシ</strong>: 検索は50-200ms、生成は500-3000ms</li></ul><div class="lesson-figure" data-figure="rag-chunking"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">rag-chunking</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-document-chunking">ステップ 1: 文書チャンク化（Document Chunking）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def chunk_text(text, chunk_size=200, overlap=50):
+    S -.-&gt;|"same vector space"| VS</div></div></div></details><p>インデックス作成フェーズは、文書ごとに1回（または文書が更新されたとき）実行されます。クエリフェーズは、ユーザーリクエストごとに実行されます。本番では、インデックス作成は数時間かけて数百万の文書を処理する可能性があります。クエリは1秒未満で応答する必要があります。</p><h3 id="real-numbers">本物の数値</h3><p>ほとんどの本番RAGシステムはこれらのパラメータを使います:</p><ul><li><strong>k = 5 から 10</strong> の検索チャンク/クエリ</li><li><strong>Chunk size = 256 to 512 tokens</strong> with 50-token overlap</li><li><strong>コンテキスト予算</strong>：クエリあたり 2,500〜5,000 トークンの検索コンテンツ</li><li><strong>プロンプトの合計</strong>: 約8,000〜16,000トークン（システムプロンプト + 取得チャンク + 会話履歴 + ユーザークエリ）</li><li><strong>埋め込み次元</strong>：モデルにより 384〜3072</li><li><strong>インデックス作成のスループット</strong>：API 埋め込みで 1 秒あたり 100〜1,000 ドキュメント</li><li><strong>クエリのレイテンシ</strong>: 検索は50-200ms、生成は500-3000ms</li></ul><div class="lesson-figure" data-figure="rag-chunking"></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-document-chunking">ステップ 1: 文書チャンク化（Document Chunking）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def chunk_text(text, chunk_size=200, overlap=50):
     words = text.split()
     chunks = []
     start = 0
@@ -380,5 +380,6 @@ AIエンジニアリング入門 日本語版 · 原典: <a href="https://github
 <script src="../../../assets/search-index.js"></script>
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/glossary.js" defer></script>
+<script src="../../../assets/figures/lesson-figures.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
 </body>
 </html>

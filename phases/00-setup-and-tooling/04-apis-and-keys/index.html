@@ -47,7 +47,7 @@
     participant C as Your Code
     participant S as API Server
     C-&gt;&gt;S: HTTP Request (with API key)
-    S-&gt;&gt;C: HTTP Response (JSON)</div></div></div></details><p>すべてのAPI呼び出しには:</p><ol><li>エンドポイント（URL）</li><li>APIキー（認証）</li><li>リクエストボディ（欲しいもの）</li><li>レスポンスボディ（受け取るもの）</li></ol><div class="lesson-figure" data-figure="s0-secret-inject"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">s0-secret-inject</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-store-api-keys-safely">ステップ 1: API キーを安全に保存する</h3><p>APIキーをコードに書いてはいけない。環境変数を使う。</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code='export ANTHROPIC_API_KEY="sk-ant-..."
+    S-&gt;&gt;C: HTTP Response (JSON)</div></div></div></details><p>すべてのAPI呼び出しには:</p><ol><li>エンドポイント（URL）</li><li>APIキー（認証）</li><li>リクエストボディ（欲しいもの）</li><li>レスポンスボディ（受け取るもの）</li></ol><div class="lesson-figure" data-figure="s0-secret-inject"></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-store-api-keys-safely">ステップ 1: API キーを安全に保存する</h3><p>APIキーをコードに書いてはいけない。環境変数を使う。</p><pre><span class="code-lang">bash</span><button class="code-copy" data-code='export ANTHROPIC_API_KEY="sk-ant-..."
 export OPENAI_API_KEY="sk-..."'>Copy</button><code>export ANTHROPIC_API_KEY=<span class="syn-string">"sk-ant-..."</span>
 export OPENAI_API_KEY=<span class="syn-string">"sk-..."</span></code></pre><p>または <code>.env</code> ファイルを使う（<code>.gitignore</code> に追加する）:</p><pre><button class="code-copy" data-code="ANTHROPIC_API_KEY=sk-ant-...
 OPENAI_API_KEY=sk-...">Copy</button><code>ANTHROPIC_API_KEY=sk-ant-...
@@ -162,5 +162,6 @@ AIエンジニアリング入門 日本語版 · 原典: <a href="https://github
 <script src="../../../assets/search-index.js"></script>
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/glossary.js" defer></script>
+<script src="../../../assets/figures/lesson-figures.js"></script><script src="../../../assets/figures/figures-setup.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
 </body>
 </html>

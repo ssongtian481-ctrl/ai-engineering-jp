@@ -56,7 +56,7 @@ f_x, f_y, c_x, c_y &amp;= \text{camera intrinsics} \\
 X &amp;= (u - c_x) \cdot d / f_x \\
 Y &amp;= (v - c_y) \cdot d / f_y \\
 Z &amp;= d
-\end{aligned}</div><p>内部パラメータは EXIF メタデータ、キャリブレーションパターン、または単眼の内部パラメータ推定器（Perspective Fields、UniDepth）から取得する。内部パラメータがなくても、60〜70° の FOV と中程度の解像度の主点（principal point）を仮定して点群をレンダリングすることはできる。可視化には使えるが、測定には使えません。</p><h3 id="evaluation">評価</h3><p>2つの標準的な指標：</p><ul><li><strong>AbsRel</strong>（絶対相対誤差）：<code>mean(|d_pred - d_gt| / d_gt)</code>。小さいほど良い。本番モデルでは 0.05〜0.1。</li><li><strong>delta &lt; 1.25</strong>（しきい値精度）: <code>max(d_pred/d_gt, d_gt/d_pred) &lt; 1.25</code> を満たすピクセルの割合。大きいほど良い。SOTA では 0.9 以上。</li></ul><p>相対深度（Depth Anything V3、MiDaS）では、評価には両メトリクスのスケール・シフト不変バージョンが使われます。</p><div class="lesson-figure" data-figure="depth-sweep"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">depth-sweep</span><span class="figure-note">静的ビルドではインタラクティブな図を省略しています</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-depth-metrics">ステップ 1: 深さ指標（Depth metrics）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch
+\end{aligned}</div><p>内部パラメータは EXIF メタデータ、キャリブレーションパターン、または単眼の内部パラメータ推定器（Perspective Fields、UniDepth）から取得する。内部パラメータがなくても、60〜70° の FOV と中程度の解像度の主点（principal point）を仮定して点群をレンダリングすることはできる。可視化には使えるが、測定には使えません。</p><h3 id="evaluation">評価</h3><p>2つの標準的な指標：</p><ul><li><strong>AbsRel</strong>（絶対相対誤差）：<code>mean(|d_pred - d_gt| / d_gt)</code>。小さいほど良い。本番モデルでは 0.05〜0.1。</li><li><strong>delta &lt; 1.25</strong>（しきい値精度）: <code>max(d_pred/d_gt, d_gt/d_pred) &lt; 1.25</code> を満たすピクセルの割合。大きいほど良い。SOTA では 0.9 以上。</li></ul><p>相対深度（Depth Anything V3、MiDaS）では、評価には両メトリクスのスケール・シフト不変バージョンが使われます。</p><div class="lesson-figure" data-figure="depth-sweep"></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-depth-metrics">ステップ 1: 深さ指標（Depth metrics）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import torch
 
 def abs_rel_error(pred, target, mask=None):
     if mask is not None:
@@ -199,5 +199,6 @@ AIエンジニアリング入門 日本語版 · 原典: <a href="https://github
 <script src="../../../assets/search-index.js"></script>
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/glossary.js" defer></script>
+<script src="../../../assets/figures/lesson-figures.js"></script><script src="../../../assets/figures/figures-cv2.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
 </body>
 </html>

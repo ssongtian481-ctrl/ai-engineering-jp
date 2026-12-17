@@ -221,5 +221,6 @@ code .gloss,h1 .gloss,h2 .gloss,h3 .gloss,h4 .gloss,h5 .gloss,h6 .gloss{color:in
 .doc-page h2{font-size:19px;margin:32px 0 10px}
 .doc-page pre{white-space:pre-wrap;background:#f7f7f7;border:1px solid var(--border);border-radius:16px;padding:18px;font-size:12.5px;line-height:1.7;overflow-x:auto}
 
-/* 静的版では表示できない図の代わりの文字を隠す */
-.figure-placeholder{display:none}
+/* 原典の図(assets/figures)をサイトの色に合わせる */
+.lesson-figure[data-figure]{text-align:left;--blueprint:#10a37f;--rule-soft:rgba(0,0,0,.12);--ink-mute:#8e8ea0;--ink-soft:#5d5d5d;--ink:#0d0d0d;--bg:#fff}
+.lesson-figure.lf-animated,.lesson-figure .lf{border-radius:18px;overflow:hidden}

@@ -63,7 +63,7 @@ Broadcasting stretches the vector across rows:
 Broadcasting stretches the vector across rows:
 
 | <span class="syn-number">1</span>  <span class="syn-number">2</span>  <span class="syn-number">3</span> |   | <span class="syn-number">10</span>  <span class="syn-number">20</span>  <span class="syn-number">30</span> |   | <span class="syn-number">11</span>  <span class="syn-number">22</span>  <span class="syn-number">33</span> |
-| <span class="syn-number">4</span>  <span class="syn-number">5</span>  <span class="syn-number">6</span> | + | <span class="syn-number">10</span>  <span class="syn-number">20</span>  <span class="syn-number">30</span> | = | <span class="syn-number">14</span>  <span class="syn-number">25</span>  <span class="syn-number">36</span> |</code></pre><p>すべての最新のフレームワークはこれを自動で行います。これを理解しておくと、シェイプが間違って見えるのにコードは動くときに混乱を防げます。</p><div class="lesson-figure" data-figure="vector-projection"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">vector-projection</span><span class="figure-note">静的ビルドではインタラクティブな図は省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-vector-class">ステップ 1: ベクトルクラス（Vector class）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='class Vector:
+| <span class="syn-number">4</span>  <span class="syn-number">5</span>  <span class="syn-number">6</span> | + | <span class="syn-number">10</span>  <span class="syn-number">20</span>  <span class="syn-number">30</span> | = | <span class="syn-number">14</span>  <span class="syn-number">25</span>  <span class="syn-number">36</span> |</code></pre><p>すべての最新のフレームワークはこれを自動で行います。これを理解しておくと、シェイプが間違って見えるのにコードは動くときに混乱を防げます。</p><div class="lesson-figure" data-figure="vector-projection"></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-vector-class">ステップ 1: ベクトルクラス（Vector class）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='class Vector:
     def __init__(self, data):
         self.data = list(data)
         self.size = len(self.data)
@@ -380,5 +380,6 @@ AIエンジニアリング入門 日本語版 · 原典: <a href="https://github
 <script src="../../../assets/search-index.js"></script>
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/glossary.js" defer></script>
+<script src="../../../assets/figures/lesson-figures.js"></script><script src="../../../assets/figures/figures-math.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
 </body>
 </html>

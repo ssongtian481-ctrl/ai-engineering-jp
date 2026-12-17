@@ -59,7 +59,7 @@ elif direction == "lower_is_better":
     improvement = (baseline - candidate) / abs(baseline)'>Copy</button><code><span class="syn-keyword">if</span> direction == <span class="syn-string">"higher_is_better"</span>:
     improvement = (candidate - baseline) / abs(baseline)
 elif direction == <span class="syn-string">"lower_is_better"</span>:
-    improvement = (baseline - candidate) / abs(baseline)</code></pre><p>改善量には符号がつきます。高いほど良い指標で改善量が負なら、候補はより悪いということです。判定パスでは、符号と大きさをともに読み取ります。</p><p>固定しきい値（<code>improvement_threshold=0.02</code>、2%）が、変更が十分大きいと呼ぶかどうかを決める。これを下回ると、p値に関係なく判定は「ノイズ」であり、ループはユーザーが測定できない変化には関心がない。</p><div class="lesson-figure" data-figure="cg-paired-verdict"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">ペア判定 (cg-paired-verdict)</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="architecture" class="">アーキテクチャ</h2><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart TD
+    improvement = (baseline - candidate) / abs(baseline)</code></pre><p>改善量には符号がつきます。高いほど良い指標で改善量が負なら、候補はより悪いということです。判定パスでは、符号と大きさをともに読み取ります。</p><p>固定しきい値（<code>improvement_threshold=0.02</code>、2%）が、変更が十分大きいと呼ぶかどうかを決める。これを下回ると、p値に関係なく判定は「ノイズ」であり、ループはユーザーが測定できない変化には関心がない。</p><div class="lesson-figure" data-figure="cg-paired-verdict"></div><h2 id="architecture" class="">アーキテクチャ</h2><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart TD
     A[ExperimentResult candidate] --&gt; N[normalise metrics]
     B[ExperimentResult baseline] --&gt; N
     N --&gt; I[direction aware improvement]
@@ -148,5 +148,6 @@ AIエンジニアリング入門 日本語版 · 原典: <a href="https://github
 <script src="../../../assets/search-index.js"></script>
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/glossary.js" defer></script>
+<script src="../../../assets/figures/lesson-figures.js"></script><script src="../../../assets/figures/figures-capstone-g.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
 </body>
 </html>

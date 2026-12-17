@@ -93,7 +93,7 @@ You are helpful.&lt;|im_end|&gt;
 &lt;|im_start|&gt;user
 Hello&lt;|im_end|&gt;
 &lt;|im_start|&gt;assistant
-Hi there!&lt;|im_end|&gt;</code></pre><p>テンプレートを誤ると、モデルはゴミを生成する。モデルは1つの厳密な形式で訓練されている。わずかな逸脱——改行の欠落、トークンの入れ替え、余分なスペース——は、入力を訓練分布の外に置く。</p><h3 id="speed">速度</h3><p>Pythonは本番環境のトークン化には遅すぎる。</p><p>tiktoken は Rust で書かれ、Python バインディングを持つ。HuggingFace tokenizers も Rust で書かれている。SentencePiece は C++ である。これらは純 Python と比較して 10〜100 倍の高速化を実現する。</p><p>視点として、Llama 3 の事前学習で15兆トークンをトークン化する場合、毎秒100万トークン（高速な Python）では174日かかります。毎秒1億トークン（Rust）では1.7日かかります。</p><p>アルゴリズムを理解するために Python で構築しています。本番では、コンパイル済みの実装を使い、Python ラッパーだけに触れるでしょう。</p><div class="lesson-figure" data-figure="weight-tying"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">weight-tying</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-byte-level-encoding">ステップ 1: バイトレベルのエンコーディング</h3><p>基礎。任意の文字列をバイト列に変換し、各バイトを表示用の印刷可能文字にマッピングし、その処理を逆にします。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def bytes_to_tokens(text):
+Hi there!&lt;|im_end|&gt;</code></pre><p>テンプレートを誤ると、モデルはゴミを生成する。モデルは1つの厳密な形式で訓練されている。わずかな逸脱——改行の欠落、トークンの入れ替え、余分なスペース——は、入力を訓練分布の外に置く。</p><h3 id="speed">速度</h3><p>Pythonは本番環境のトークン化には遅すぎる。</p><p>tiktoken は Rust で書かれ、Python バインディングを持つ。HuggingFace tokenizers も Rust で書かれている。SentencePiece は C++ である。これらは純 Python と比較して 10〜100 倍の高速化を実現する。</p><p>視点として、Llama 3 の事前学習で15兆トークンをトークン化する場合、毎秒100万トークン（高速な Python）では174日かかります。毎秒1億トークン（Rust）では1.7日かかります。</p><p>アルゴリズムを理解するために Python で構築しています。本番では、コンパイル済みの実装を使い、Python ラッパーだけに触れるでしょう。</p><div class="lesson-figure" data-figure="weight-tying"></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-byte-level-encoding">ステップ 1: バイトレベルのエンコーディング</h3><p>基礎。任意の文字列をバイト列に変換し、各バイトを表示用の印刷可能文字にマッピングし、その処理を逆にします。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def bytes_to_tokens(text):
     return list(text.encode("utf-8"))
 
 def tokens_to_text(token_bytes):
@@ -464,5 +464,6 @@ AIエンジニアリング入門 日本語版 · 原典: <a href="https://github
 <script src="../../../assets/search-index.js"></script>
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/glossary.js" defer></script>
+<script src="../../../assets/figures/lesson-figures.js"></script><script src="../../../assets/figures/figures-llms2.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
 </body>
 </html>

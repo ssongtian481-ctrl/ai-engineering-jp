@@ -74,7 +74,7 @@ PC4          <span class="syn-number">0.89</span>          <span class="syn-numb
 \text{Reconstruction error} &amp;= \text{sum of eigenvalues NOT included} \\
 \text{Total variance} &amp;= \text{sum of ALL eigenvalues} \\
 \text{Fraction lost} &amp;= \frac{\text{sum of dropped eigenvalues}}{\text{sum of all eigenvalues}}
-\end{aligned}</div><p>各成分の説明済み分散比率は次のとおり:</p><div class="math-display" data-math="display">\text{explained\_ratio}_k = \frac{\text{eigenvalue}_k}{\sum \text{all eigenvalues}}</div><p>累積説明分散をコンポーネント数に対してプロットすると「エルボー」曲線が得られる。適切なコンポーネント数は次で決まる：</p><ul><li>曲線は平坦になります（収穫逓減）</li><li>累積分散がしきい値（通常0.90または0.95）を超える</li><li>下流タスクの性能が頭打ちになる</li></ul><p>再構成誤差は<span class="math-inline" data-math="inline">k</span>の選択を超えて有用です。異常検出にも使えます。再構成誤差の高いサンプルは、学習された部分空間に適合しない外れ値です。これが本番システムにおけるPCAベースの異常検出の基礎です。</p><div class="lesson-figure" data-figure="pca-axes"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">pca-axes</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-pca-from-scratch">ステップ 1: PCA をゼロから実装（PCA from scratch）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import numpy as np
+\end{aligned}</div><p>各成分の説明済み分散比率は次のとおり:</p><div class="math-display" data-math="display">\text{explained\_ratio}_k = \frac{\text{eigenvalue}_k}{\sum \text{all eigenvalues}}</div><p>累積説明分散をコンポーネント数に対してプロットすると「エルボー」曲線が得られる。適切なコンポーネント数は次で決まる：</p><ul><li>曲線は平坦になります（収穫逓減）</li><li>累積分散がしきい値（通常0.90または0.95）を超える</li><li>下流タスクの性能が頭打ちになる</li></ul><p>再構成誤差は<span class="math-inline" data-math="inline">k</span>の選択を超えて有用です。異常検出にも使えます。再構成誤差の高いサンプルは、学習された部分空間に適合しない外れ値です。これが本番システムにおけるPCAベースの異常検出の基礎です。</p><div class="lesson-figure" data-figure="pca-axes"></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-pca-from-scratch">ステップ 1: PCA をゼロから実装（PCA from scratch）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import numpy as np
 
 class PCA:
     def __init__(self, n_components):
@@ -303,5 +303,6 @@ AIエンジニアリング入門 日本語版 · 原典: <a href="https://github
 <script src="../../../assets/search-index.js"></script>
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/glossary.js" defer></script>
+<script src="../../../assets/figures/lesson-figures.js"></script><script src="../../../assets/figures/figures-math.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
 </body>
 </html>

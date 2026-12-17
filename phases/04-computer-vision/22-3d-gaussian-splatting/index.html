@@ -80,7 +80,7 @@ c_i &amp;= \mathop{\mathrm{eval\_SH}}(\text{SH}_i, \text{view\_direction}) &amp;
 <span class="syn-number">3</span>. Train 3DGS      nerfstudio / gsplat / inria official / PostShot (~<span class="syn-number">10</span>-<span class="syn-number">30</span> min on RTX <span class="syn-number">4090</span>)
 <span class="syn-number">4</span>. Edit            SuperSplat / SplatForge (clean floaters, segment)
 <span class="syn-number">5</span>. Export          .ply -&gt; glTF KHR_gaussian_splatting or .usd (OpenUSD <span class="syn-number">26.03</span>)
-<span class="syn-number">6</span>. View            Cesium / Unreal / Babylon.js / Three.js / Vision Pro</code></pre><h3 id="4d-and-generative-variants">4Dおよび生成系バリアント</h3><ul><li><strong>4D Gaussian Splatting</strong> — ガウス分布は時間の関数として扱われ、ボリュメトリックビデオ（Superman 2026、A$AP Rocky の「Helicopter」）に用いられる。</li><li><strong>生成スプラット</strong> — テキストからスプラットへのモデル（World LabsのMarble）で、シーン全体を幻覚する。</li><li><strong>3D Gaussian Unscented Transform</strong> — 自動運転シミュレーション向けの NVIDIA NuRec のバリアント。</li></ul><div class="lesson-figure" data-figure="cv3-gaussian-splat"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">cv3-gaussian-splat</span><span class="figure-note">静的ビルドでは対話的な図を省略しています</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-a-2d-gaussian">ステップ 1: 2D ガウス分布（A 2D Gaussian）</h3><p>まず2Dラスタライザーを構築する。3Dの場合は射影後にこれへ還元される。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import torch
+<span class="syn-number">6</span>. View            Cesium / Unreal / Babylon.js / Three.js / Vision Pro</code></pre><h3 id="4d-and-generative-variants">4Dおよび生成系バリアント</h3><ul><li><strong>4D Gaussian Splatting</strong> — ガウス分布は時間の関数として扱われ、ボリュメトリックビデオ（Superman 2026、A$AP Rocky の「Helicopter」）に用いられる。</li><li><strong>生成スプラット</strong> — テキストからスプラットへのモデル（World LabsのMarble）で、シーン全体を幻覚する。</li><li><strong>3D Gaussian Unscented Transform</strong> — 自動運転シミュレーション向けの NVIDIA NuRec のバリアント。</li></ul><div class="lesson-figure" data-figure="cv3-gaussian-splat"></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-a-2d-gaussian">ステップ 1: 2D ガウス分布（A 2D Gaussian）</h3><p>まず2Dラスタライザーを構築する。3Dの場合は射影後にこれへ還元される。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='import torch
 import torch.nn as nn
 import torch.nn.functional as F
 
@@ -361,5 +361,6 @@ AIエンジニアリング入門 日本語版 · 原典: <a href="https://github
 <script src="../../../assets/search-index.js"></script>
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/glossary.js" defer></script>
+<script src="../../../assets/figures/lesson-figures.js"></script><script src="../../../assets/figures/figures-cv3.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
 </body>
 </html>

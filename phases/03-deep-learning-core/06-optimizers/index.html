@@ -80,7 +80,7 @@ v_t &amp;= \beta_2 v_{t-1} + (1 - \beta_2) \cdot \text{gradient}^2 &amp;&amp; \t
     Type --&gt;|"CNN / ResNet"| SGD_M["SGD + Momentum&lt;br/&gt;lr=0.1, momentum=0.9"]
     Type --&gt;|"GAN"| Adam2["Adam&lt;br/&gt;lr=2e-4, beta1=0.5"]
     Type --&gt;|"Fine-tuning"| AdamW2["AdamW&lt;br/&gt;lr=2e-5, wd=0.01"]
-    Type --&gt;|"Don't know yet"| Default["Start with AdamW&lt;br/&gt;lr=3e-4, wd=0.01"]</div></div></div></details><div class="lesson-figure" data-figure="optimizer-trajectory"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">optimizer-trajectory</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-vanilla-sgd">ステップ 1: 基本的な SGD（Vanilla SGD）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="class SGD:
+    Type --&gt;|"Don't know yet"| Default["Start with AdamW&lt;br/&gt;lr=3e-4, wd=0.01"]</div></div></div></details><div class="lesson-figure" data-figure="optimizer-trajectory"></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-vanilla-sgd">ステップ 1: 基本的な SGD（Vanilla SGD）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="class SGD:
     def __init__(self, lr=0.01):
         self.lr = lr
 
@@ -507,5 +507,6 @@ AIエンジニアリング入門 日本語版 · 原典: <a href="https://github
 <script src="../../../assets/search-index.js"></script>
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/glossary.js" defer></script>
+<script src="../../../assets/figures/lesson-figures.js"></script><script src="../../../assets/figures/figures-dl.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
 </body>
 </html>

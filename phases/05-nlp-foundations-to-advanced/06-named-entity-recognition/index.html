@@ -65,7 +65,7 @@ deal     O
 in       O
 the      O
 US       B-GPE
-.        O</code></pre><p>マルチトークンエンティティが連鎖する：<code>New B-GPE</code>、<code>York I-GPE</code>、<code>City I-GPE</code>。BIOを理解するモデルは任意のスパンを抽出できます。</p><p>アーキテクチャの推移：</p><ul><li><strong>Rule-based.</strong> 正規表現＋gazetteer（固有表現辞書）による照合。既知のエンティティでは高い精度、新しいエンティティではカバレッジゼロ。</li><li><strong>HMM.</strong> Hidden Markov Model。tag が与えられたときのトークンの emission probability、tag から tag への transition probability。Viterbi decode。ラベル付きデータで学習する。</li><li><strong>CRF.</strong> 条件付きランダムフィールド。HMM のように識別的で、任意の特徴（語の形、大文字化、隣接する単語）を混在させられます。2026 年でも低リソース展開における古典的な本番の主力です。</li><li><strong>BiLSTM-CRF.</strong> 手作業で設計した特徴量の代わりにニューラル特徴量を使う。LSTMは文を両方向に読み、CRF層が一貫したタグ列を強制する。</li><li><strong>Transformerベース。</strong> トークン分類ヘッド付きのBERTをファインチューニングする。最高精度。最も計算量が多い。</li></ul><div class="lesson-figure" data-figure="ner-bio-tagging"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">ner-bio-tagging</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-bio-tagging-helpers">ステップ 1: BIO タグ付けのヘルパー</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def spans_to_bio(tokens, spans):
+.        O</code></pre><p>マルチトークンエンティティが連鎖する：<code>New B-GPE</code>、<code>York I-GPE</code>、<code>City I-GPE</code>。BIOを理解するモデルは任意のスパンを抽出できます。</p><p>アーキテクチャの推移：</p><ul><li><strong>Rule-based.</strong> 正規表現＋gazetteer（固有表現辞書）による照合。既知のエンティティでは高い精度、新しいエンティティではカバレッジゼロ。</li><li><strong>HMM.</strong> Hidden Markov Model。tag が与えられたときのトークンの emission probability、tag から tag への transition probability。Viterbi decode。ラベル付きデータで学習する。</li><li><strong>CRF.</strong> 条件付きランダムフィールド。HMM のように識別的で、任意の特徴（語の形、大文字化、隣接する単語）を混在させられます。2026 年でも低リソース展開における古典的な本番の主力です。</li><li><strong>BiLSTM-CRF.</strong> 手作業で設計した特徴量の代わりにニューラル特徴量を使う。LSTMは文を両方向に読み、CRF層が一貫したタグ列を強制する。</li><li><strong>Transformerベース。</strong> トークン分類ヘッド付きのBERTをファインチューニングする。最高精度。最も計算量が多い。</li></ul><div class="lesson-figure" data-figure="ner-bio-tagging"></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-bio-tagging-helpers">ステップ 1: BIO タグ付けのヘルパー</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='def spans_to_bio(tokens, spans):
     labels = ["O"] * len(tokens)
     for start, end, label in spans:
         labels[start] = f"B-{label}"
@@ -361,5 +361,6 @@ AIエンジニアリング入門 日本語版 · 原典: <a href="https://github
 <script src="../../../assets/search-index.js"></script>
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/glossary.js" defer></script>
+<script src="../../../assets/figures/lesson-figures.js"></script><script src="../../../assets/figures/figures-nlp2.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
 </body>
 </html>

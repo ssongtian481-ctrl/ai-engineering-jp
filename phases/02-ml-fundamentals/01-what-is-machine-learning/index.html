@@ -119,7 +119,7 @@
     I --&gt; J["Do you have enough labeled data?"]
     J --&gt;|Yes| K["Supervised learning"]
     J --&gt;|"Some labels"| L["Semi-supervised learning"]
-    J --&gt;|"No labels"| M["Unsupervised or self-supervised"]</div></div></div></details><div class="lesson-figure" data-figure="f3-learning-boundary"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">f3-learning-boundary</span><span class="figure-note">静的ビルドではインタラクティブな図を省略しています</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><p><code>code/ml_intro.py</code> のコードは、最もシンプルな機械学習アルゴリズムである最近傍セントロイド分類器をゼロから実装します。データから学び、そのあと新しいデータに対して予測するという、中心となる考え方を示します。</p><h3 id="step-1-nearest-centroid-classifier-from-scratch">ステップ1：最近傍セントロイド分類器をゼロから実装（Nearest Centroid Classifier from Scratch）</h3><p>最近傍セントロイド分類器は、訓練データにおける各クラスの中心（平均）を計算する。予測時には、各新しい点を、中心が最も近いクラスに割り当てる。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class NearestCentroid:
+    J --&gt;|"No labels"| M["Unsupervised or self-supervised"]</div></div></div></details><div class="lesson-figure" data-figure="f3-learning-boundary"></div><h2 id="build-it" class=" section-build">構築する</h2><p><code>code/ml_intro.py</code> のコードは、最もシンプルな機械学習アルゴリズムである最近傍セントロイド分類器をゼロから実装します。データから学び、そのあと新しいデータに対して予測するという、中心となる考え方を示します。</p><h3 id="step-1-nearest-centroid-classifier-from-scratch">ステップ1：最近傍セントロイド分類器をゼロから実装（Nearest Centroid Classifier from Scratch）</h3><p>最近傍セントロイド分類器は、訓練データにおける各クラスの中心（平均）を計算する。予測時には、各新しい点を、中心が最も近いクラスに割り当てる。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="class NearestCentroid:
     def fit(self, X, y):
         self.classes = np.unique(y)
         self.centroids = np.array([
@@ -198,5 +198,6 @@ AIエンジニアリング入門 日本語版 · 原典: <a href="https://github
 <script src="../../../assets/search-index.js"></script>
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/glossary.js" defer></script>
+<script src="../../../assets/figures/lesson-figures.js"></script><script src="../../../assets/figures/figures-foundations3.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
 </body>
 </html>

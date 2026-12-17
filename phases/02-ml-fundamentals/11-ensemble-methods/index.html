@@ -126,7 +126,7 @@
     P2 --&gt; META
     P3 --&gt; META
 
-    META --&gt; F[Final Prediction]</div></div></div></details><p>メタ学習者は、どの入力に対してどのベースモデルを信頼すべきかを学習する。ランダムフォレストが特定の領域で、SVMが他の領域でより優れている場合、メタ学習者はそれに応じてルーティングを学習する。</p><p>データ漏れを避けるため、ベースモデルの予測は訓練セットでのクロスバリデーションを通じて生成する必要があります。ベースモデルの訓練と、同じデータでのメタ特徴の生成を同時に行うことは決してありません。</p><h3 id="voting">投票</h3><p>最も簡単なアンサンブル。予測を直接組み合わせるだけです。</p><ul><li><strong>ハード投票:</strong> クラスラベルに対する多数決。</li><li><strong>ソフト投票:</strong> 予測確率を平均し、平均確率が最も高いクラスを選びます。通常はより良い結果になります。信頼度情報を使うためです。</li></ul><div class="lesson-figure" data-figure="f3-ensemble-average"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">f3-ensemble-average</span><span class="figure-note">静的ビルドではインタラクティブな図を省略しています</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-decision-stump-base-learner">ステップ 1: 決定スタンプ（ベース学習器）（Decision Stump (Base Learner)）</h3><p><code>code/ensembles.py</code> のコードはすべてをゼロから実装します。決定スタンプ（単一の分割を持つ木）から始めます。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='class DecisionStump:
+    META --&gt; F[Final Prediction]</div></div></div></details><p>メタ学習者は、どの入力に対してどのベースモデルを信頼すべきかを学習する。ランダムフォレストが特定の領域で、SVMが他の領域でより優れている場合、メタ学習者はそれに応じてルーティングを学習する。</p><p>データ漏れを避けるため、ベースモデルの予測は訓練セットでのクロスバリデーションを通じて生成する必要があります。ベースモデルの訓練と、同じデータでのメタ特徴の生成を同時に行うことは決してありません。</p><h3 id="voting">投票</h3><p>最も簡単なアンサンブル。予測を直接組み合わせるだけです。</p><ul><li><strong>ハード投票:</strong> クラスラベルに対する多数決。</li><li><strong>ソフト投票:</strong> 予測確率を平均し、平均確率が最も高いクラスを選びます。通常はより良い結果になります。信頼度情報を使うためです。</li></ul><div class="lesson-figure" data-figure="f3-ensemble-average"></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-decision-stump-base-learner">ステップ 1: 決定スタンプ（ベース学習器）（Decision Stump (Base Learner)）</h3><p><code>code/ensembles.py</code> のコードはすべてをゼロから実装します。決定スタンプ（単一の分割を持つ木）から始めます。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='class DecisionStump:
     def __init__(self):
         self.feature_idx = None
         self.threshold = None
@@ -309,5 +309,6 @@ AIエンジニアリング入門 日本語版 · 原典: <a href="https://github
 <script src="../../../assets/search-index.js"></script>
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/glossary.js" defer></script>
+<script src="../../../assets/figures/lesson-figures.js"></script><script src="../../../assets/figures/figures-foundations3.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
 </body>
 </html>

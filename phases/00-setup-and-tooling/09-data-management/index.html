@@ -49,7 +49,7 @@
     C --&gt; D["Local Cache&lt;br/&gt;~/.cache/huggingface/"]
     B --&gt; E["Format Conversion&lt;br/&gt;CSV, JSON, Parquet, Arrow"]
     E --&gt; F["Data Splits&lt;br/&gt;train / val / test"]
-    F --&gt; G["Your Training Pipeline"]</div></div></div></details><p>Hugging Faceの<code>datasets</code>ライブラリは、AI作業でデータを読み込む標準的な方法です。ダウンロード、キャッシュ、形式変換、ストリーミングを標準で処理します。</p><div class="lesson-figure" data-figure="s0-data-pipeline"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">s0-data-pipeline</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-install-the-datasets-library">ステップ 1: datasets ライブラリのインストール</h3><pre><span class="code-lang">bash</span><button class="code-copy" data-code="pip install datasets huggingface_hub">Copy</button><code>pip install datasets huggingface_hub</code></pre><h3 id="step-2-load-a-dataset">ステップ2: データセットの読み込み</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='from datasets import load_dataset
+    F --&gt; G["Your Training Pipeline"]</div></div></div></details><p>Hugging Faceの<code>datasets</code>ライブラリは、AI作業でデータを読み込む標準的な方法です。ダウンロード、キャッシュ、形式変換、ストリーミングを標準で処理します。</p><div class="lesson-figure" data-figure="s0-data-pipeline"></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-install-the-datasets-library">ステップ 1: datasets ライブラリのインストール</h3><pre><span class="code-lang">bash</span><button class="code-copy" data-code="pip install datasets huggingface_hub">Copy</button><code>pip install datasets huggingface_hub</code></pre><h3 id="step-2-load-a-dataset">ステップ2: データセットの読み込み</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='from datasets import load_dataset
 
 dataset = load_dataset("stanfordnlp/imdb")
 print(dataset)
@@ -170,5 +170,6 @@ AIエンジニアリング入門 日本語版 · 原典: <a href="https://github
 <script src="../../../assets/search-index.js"></script>
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/glossary.js" defer></script>
+<script src="../../../assets/figures/lesson-figures.js"></script><script src="../../../assets/figures/figures-setup.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
 </body>
 </html>

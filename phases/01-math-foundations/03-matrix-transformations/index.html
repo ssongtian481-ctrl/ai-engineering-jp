@@ -167,7 +167,7 @@ det = -<span class="syn-number">1</span>:  area preserved but orientation flippe
 | det(Rotation) | = <span class="syn-number">1</span>        (always)
 | det(Scale sx, sy) | = sx * sy
 | det(Shear) | = <span class="syn-number">1</span>           (area preserved)
-| det(Reflection) | = -<span class="syn-number">1</span>     (orientation flipped)</code></pre><div class="lesson-figure" data-figure="matrix-transform"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">matrix-transform</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-transformation-matrices-from-scratch-python">ステップ 1: 変換行列をゼロから実装（Python）（Transformation matrices from scratch (Python)）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='import math
+| det(Reflection) | = -<span class="syn-number">1</span>     (orientation flipped)</code></pre><div class="lesson-figure" data-figure="matrix-transform"></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-transformation-matrices-from-scratch-python">ステップ 1: 変換行列をゼロから実装（Python）（Transformation matrices from scratch (Python)）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='import math
 
 def rotation_2d(theta):
     c, s = math.cos(theta), math.sin(theta)
@@ -494,5 +494,6 @@ AIエンジニアリング入門 日本語版 · 原典: <a href="https://github
 <script src="../../../assets/search-index.js"></script>
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/glossary.js" defer></script>
+<script src="../../../assets/figures/lesson-figures.js"></script><script src="../../../assets/figures/figures-math.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
 </body>
 </html>

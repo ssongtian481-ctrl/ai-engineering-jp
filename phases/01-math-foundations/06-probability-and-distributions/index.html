@@ -163,7 +163,7 @@ exp(<span class="syn-number">102</span>) = overflow
 z_shifted = z - max(z) = [-<span class="syn-number">2</span>, -<span class="syn-number">1</span>, <span class="syn-number">0</span>]
 exp(<span class="syn-number">0</span>) = <span class="syn-number">1</span>  (safe)
 
-Same result, no overflow.</code></pre><p>対数ソフトマックスは、数値的安定性のためにソフトマックスと対数を組み合わせたもの。PyTorchは交差エントロピー損失でこれを内部的に使用する。</p><h3 id="sampling">サンプリング</h3><p>サンプリングとは分布からランダムな値を引き出すこと。MLでは:</p><ul><li>ドロップアウトは、どのニューロンをゼロにするかをランダムにサンプリングする</li><li>データ拡張はランダムな変換をサンプリングする</li><li>Language models sample the next token from the predicted distribution</li><li>拡散モデルはノイズをサンプリングし、段階的にノイズ除去する</li></ul><p>任意の分布からのサンプリングには、逆変換サンプリング、棄却サンプリング、または再パラメータ化トリック（VAE で使用）などの手法が必要である。</p><div class="lesson-figure" data-figure="gaussian-pdf"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">gaussian-pdf</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-probability-basics">ステップ 1: 確率の基本（Probability basics）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='import math
+Same result, no overflow.</code></pre><p>対数ソフトマックスは、数値的安定性のためにソフトマックスと対数を組み合わせたもの。PyTorchは交差エントロピー損失でこれを内部的に使用する。</p><h3 id="sampling">サンプリング</h3><p>サンプリングとは分布からランダムな値を引き出すこと。MLでは:</p><ul><li>ドロップアウトは、どのニューロンをゼロにするかをランダムにサンプリングする</li><li>データ拡張はランダムな変換をサンプリングする</li><li>Language models sample the next token from the predicted distribution</li><li>拡散モデルはノイズをサンプリングし、段階的にノイズ除去する</li></ul><p>任意の分布からのサンプリングには、逆変換サンプリング、棄却サンプリング、または再パラメータ化トリック（VAE で使用）などの手法が必要である。</p><div class="lesson-figure" data-figure="gaussian-pdf"></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-probability-basics">ステップ 1: 確率の基本（Probability basics）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code='import math
 import random
 
 def factorial(n):
@@ -396,5 +396,6 @@ AIエンジニアリング入門 日本語版 · 原典: <a href="https://github
 <script src="../../../assets/search-index.js"></script>
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/glossary.js" defer></script>
+<script src="../../../assets/figures/lesson-figures.js"></script><script src="../../../assets/figures/figures-math.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
 </body>
 </html>

@@ -59,7 +59,7 @@
   authors     : list[str]
   references  : list[str]     (paper ids this paper cites)
   citations   : list[str]     (paper ids that cite this paper)
-  source      : str           (which mock api supplied it, <span class="syn-string">"arxiv"</span> or <span class="syn-string">"s2"</span>)</code></pre><p>参照と引用のフィールドが有向引用グラフを形成します。2つのモックAPIは重複するが同一ではないフィールドを返すため、コーパスローダーは<code>id</code>でそれらを統合します。</p><div class="lesson-figure" data-figure="cg-citation-hops"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">引用のホップ数 (cg-citation-hops)</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="architecture" class="">アーキテクチャ</h2><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart TD
+  source      : str           (which mock api supplied it, <span class="syn-string">"arxiv"</span> or <span class="syn-string">"s2"</span>)</code></pre><p>参照と引用のフィールドが有向引用グラフを形成します。2つのモックAPIは重複するが同一ではないフィールドを返すため、コーパスローダーは<code>id</code>でそれらを統合します。</p><div class="lesson-figure" data-figure="cg-citation-hops"></div><h2 id="architecture" class="">アーキテクチャ</h2><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart TD
     Q[query string] --&gt; A[arxiv mock client]
     Q --&gt; S[semantic scholar mock client]
     A --&gt; L[load corpus]
@@ -102,5 +102,6 @@ AIエンジニアリング入門 日本語版 · 原典: <a href="https://github
 <script src="../../../assets/search-index.js"></script>
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/glossary.js" defer></script>
+<script src="../../../assets/figures/lesson-figures.js"></script><script src="../../../assets/figures/figures-capstone-g.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
 </body>
 </html>

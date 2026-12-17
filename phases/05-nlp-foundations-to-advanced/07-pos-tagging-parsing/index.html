@@ -51,7 +51,7 @@ at is prep of running
 cats is nsubj of running
 were is aux of running
 at is prep of running
-3pm is pobj of at</code></pre><div class="lesson-figure" data-figure="pos-tagger"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">pos-tagger</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><div class="lesson-figure" data-figure="dependency-arcs"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">dependency-arcs</span><span class="figure-note">静的ビルドではインタラクティブな図を省略しています</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-most-frequent-tag-baseline">ステップ1：最頻タグのベースライン</h3><p>機能する最も単純な POS タガーです。各単語について、訓練で最も頻繁に付与されていたタグを予測します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="from collections import Counter, defaultdict
+3pm is pobj of at</code></pre><div class="lesson-figure" data-figure="pos-tagger"></div><div class="lesson-figure" data-figure="dependency-arcs"></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-most-frequent-tag-baseline">ステップ1：最頻タグのベースライン</h3><p>機能する最も単純な POS タガーです。各単語について、訓練で最も頻繁に付与されていたタグを予測します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="from collections import Counter, defaultdict
 
 
 def train_mft(train_examples):
@@ -279,5 +279,6 @@ AIエンジニアリング入門 日本語版 · 原典: <a href="https://github
 <script src="../../../assets/search-index.js"></script>
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/glossary.js" defer></script>
+<script src="../../../assets/figures/lesson-figures.js"></script><script src="../../../assets/figures/figures-nlp3.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
 </body>
 </html>

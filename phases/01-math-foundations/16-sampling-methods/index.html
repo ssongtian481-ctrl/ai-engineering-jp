@@ -329,7 +329,7 @@ Reverse process (learned):
   x_{t-<span class="syn-number">1</span>} = (<span class="syn-number">1</span>/sqrt(alpha_t)) * (x_t - (<span class="syn-number">1</span> - alpha_t)/sqrt(<span class="syn-number">1</span> - alpha_bar_t) * epsilon_theta(x_t, t)) + sigma_t * z
   where z ~ N(<span class="syn-number">0</span>, I)
 
-  Each denoising step is a sampling step.</code></pre><p>このレッスンの手法との接続:</p><ul><li>各デノイジングステップでは、再パラメータ化トリック（ノイズをサンプリングし、決定的な変換を適用する）を使います。。</li><li>ノイズスケジュール <span class="math-inline" data-math="inline">\lbrace \alpha_t \rbrace</span> は、ある種の温度アニーリングを制御する</li><li>学習ではモンテカルロ推定を使ってELBO（証拠下界）を近似する</li><li>拡散モデルにおける祖先サンプリングはマルコフ連鎖である（各ステップは現在の状態のみに依存する）</li></ul><p>画像生成プロセス全体は反復的なサンプリングです。ノイズから始め、各ステップで、学習済みのデノイジングモデルに条件付けられた、わずかにノイズの少ないバージョンをサンプリングします。</p><div class="lesson-figure" data-figure="monte-carlo-pi"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">monte-carlo-pi</span><span class="figure-note">静的ビルドではインタラクティブな図は省略されています</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-uniform-and-inverse-cdf-sampling">ステップ 1: 一様分布と逆 CDF サンプリング（Uniform and inverse CDF sampling）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import math
+  Each denoising step is a sampling step.</code></pre><p>このレッスンの手法との接続:</p><ul><li>各デノイジングステップでは、再パラメータ化トリック（ノイズをサンプリングし、決定的な変換を適用する）を使います。。</li><li>ノイズスケジュール <span class="math-inline" data-math="inline">\lbrace \alpha_t \rbrace</span> は、ある種の温度アニーリングを制御する</li><li>学習ではモンテカルロ推定を使ってELBO（証拠下界）を近似する</li><li>拡散モデルにおける祖先サンプリングはマルコフ連鎖である（各ステップは現在の状態のみに依存する）</li></ul><p>画像生成プロセス全体は反復的なサンプリングです。ノイズから始め、各ステップで、学習済みのデノイジングモデルに条件付けられた、わずかにノイズの少ないバージョンをサンプリングします。</p><div class="lesson-figure" data-figure="monte-carlo-pi"></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-uniform-and-inverse-cdf-sampling">ステップ 1: 一様分布と逆 CDF サンプリング（Uniform and inverse CDF sampling）</h3><pre><span class="code-lang">python</span><button class="code-copy" data-code="import math
 import random
 
 def sample_uniform(a, b):
@@ -562,5 +562,6 @@ AIエンジニアリング入門 日本語版 · 原典: <a href="https://github
 <script src="../../../assets/search-index.js"></script>
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/glossary.js" defer></script>
+<script src="../../../assets/figures/lesson-figures.js"></script><script src="../../../assets/figures/figures-math2.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
 </body>
 </html>

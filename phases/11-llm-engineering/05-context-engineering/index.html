@@ -93,7 +93,7 @@
     style STM fill:#1a1a2e,stroke:#51cf66,color:#fff
     style LTM fill:#1a1a2e,stroke:#0f3460,color:#fff
     style EM fill:#1a1a2e,stroke:#e94560,color:#fff
-    style CW fill:#1a1a2e,stroke:#ffa500,color:#fff</div></div></div></details><h3 id="dynamic-context-assembly">動的コンテキストのアセンブリ</h3><p>重要な洞察：異なるクエリには異なるコンテキストが必要です。静的なシステムプロンプト + 静的なツール + 静的な履歴は無駄です。最高のシステムは、クエリごとにコンテキストを動的に組み立てます。</p><ol><li>クエリの意図を分類する</li><li>関連するツールを選択します（すべてのツールではありません）。</li><li>関連ドキュメント（固定セットではない）を検索する</li><li>関連する履歴のターンを含める（すべての履歴ではない）</li><li>タスク種別に合うフューショットの例を追加する</li><li>すべてを重要度順に並べる: 重要なものを最初に、任意のものを最後に、重要度の低いものを中間に</li></ol><p>これが優れたAIアプリと優れたAIアプリを分けるものです。モデルは同じです。違いはコンテキストです。</p><div class="lesson-figure" data-figure="lost-in-the-middle"><figure class="figure-placeholder"><span class="figure-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></span><figcaption><span class="figure-key">lost-in-the-middle</span><span class="figure-note">静的ビルドではインタラクティブな図を省略</span></figcaption></figure></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-token-counter">ステップ 1: トークンカウンター（Token Counter）</h3><p>測れないものは予算化できない。単純なトークンカウンターを構築する（空白分割による近似。正確な数はトークナイザに依存する）。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import json
+    style CW fill:#1a1a2e,stroke:#ffa500,color:#fff</div></div></div></details><h3 id="dynamic-context-assembly">動的コンテキストのアセンブリ</h3><p>重要な洞察：異なるクエリには異なるコンテキストが必要です。静的なシステムプロンプト + 静的なツール + 静的な履歴は無駄です。最高のシステムは、クエリごとにコンテキストを動的に組み立てます。</p><ol><li>クエリの意図を分類する</li><li>関連するツールを選択します（すべてのツールではありません）。</li><li>関連ドキュメント（固定セットではない）を検索する</li><li>関連する履歴のターンを含める（すべての履歴ではない）</li><li>タスク種別に合うフューショットの例を追加する</li><li>すべてを重要度順に並べる: 重要なものを最初に、任意のものを最後に、重要度の低いものを中間に</li></ol><p>これが優れたAIアプリと優れたAIアプリを分けるものです。モデルは同じです。違いはコンテキストです。</p><div class="lesson-figure" data-figure="lost-in-the-middle"></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-token-counter">ステップ 1: トークンカウンター（Token Counter）</h3><p>測れないものは予算化できない。単純なトークンカウンターを構築する（空白分割による近似。正確な数はトークナイザに依存する）。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import json
 import numpy as np
 from collections import OrderedDict
 
@@ -746,5 +746,6 @@ AIエンジニアリング入門 日本語版 · 原典: <a href="https://github
 <script src="../../../assets/search-index.js"></script>
 <script src="../../../assets/app.js"></script>
 <script src="../../../assets/glossary.js" defer></script>
+<script src="../../../assets/figures/lesson-figures.js"></script><script src="../../../assets/figures/figures-llmeng.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
 </body>
 </html>
