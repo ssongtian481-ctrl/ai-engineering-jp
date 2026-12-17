@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>エラーメッセージの読みかた｜つなぎコース（本編への準備）｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="Pythonのエラーメッセージ（Traceback）の読みかたと、よく出る5つのエラー（NameError・TypeError・IndexError・KeyError・ZeroDivisionError）の意味と直しかたを、わざとエラーを起こして学びます。">
+<link rel="canonical" href="https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/08-reading-errors/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="エラーメッセージの読みかた｜つなぎコース（本編への準備）｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="Pythonのエラーメッセージ（Traceback）の読みかたと、よく出る5つのエラー（NameError・TypeError・IndexError・KeyError・ZeroDivisionError）の意味と直しかたを、わざとエラーを起こして学びます。">
+<meta property="og:url" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/08-reading-errors/">
+<meta property="og:image" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/assets/og-default-v3.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="エラーメッセージの読みかた｜つなぎコース（本編への準備）｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="Pythonのエラーメッセージ（Traceback）の読みかたと、よく出る5つのエラー（NameError・TypeError・IndexError・KeyError・ZeroDivisionError）の意味と直しかたを、わざとエラーを起こして学びます。">
+<meta name="twitter:image" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/assets/og-default-v3.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "つなぎコース（本編への準備）", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/"}, {"@type": "ListItem", "position": 3, "name": "エラーメッセージの読みかた", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/08-reading-errors/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "エラーメッセージの読みかた", "description": "Pythonのエラーメッセージ（Traceback）の読みかたと、よく出る5つのエラー（NameError・TypeError・IndexError・KeyError・ZeroDivisionError）の意味と直しかたを、わざとエラーを起こして学びます。", "inLanguage": "ja", "url": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/08-reading-errors/", "educationalLevel": "初心者", "timeRequired": "PT10M", "learningResourceType": "レッスン", "isAccessibleForFree": true, "isPartOf": {"@type": "Course", "name": "つなぎコース（本編への準備）", "url": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/"}}]</script>
+
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-base="../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../start/index.html"><span class="nav-num">★</span><span class="nav-title">はじめてのAI（超入門）</span><span class="nav-count">12</span></a><a class="nav-item active" href="../../bridge/index.html"><span class="nav-num">→</span><span class="nav-title">つなぎコース（本編への準備）</span><span class="nav-count">19</span></a><div class="nav-lessons"><a href="../../bridge/01-values-and-variables/index.html">01 値と変数：数・文字・True/False</a><a href="../../bridge/02-lists/index.html">02 リスト：値をならべて持つ</a><a href="../../bridge/03-dicts/index.html">03 辞書：名前で値を引く</a><a href="../../bridge/04-if/index.html">04 if：条件で分ける</a><a href="../../bridge/05-loops/index.html">05 くり返し：for と while をきわめる</a><a href="../../bridge/06-functions/index.html">06 関数：処理に名前をつける</a><a href="../../bridge/07-pythonic-idioms/index.html">07 よく見る書きかた：内包表記・並べかえ・アンパック</a><a class="active" href="../../bridge/08-reading-errors/index.html">08 エラーメッセージの読みかた</a><a href="../../bridge/09-import-and-libraries/index.html">09 import：道具箱を借りる</a><a href="../../bridge/10-numpy/index.html">10 NumPy：数のかたまりを一気に計算</a><a href="../../bridge/11-pandas-tables/index.html">11 pandasで表を読む</a><a href="../../bridge/12-plotting/index.html">12 グラフにする：matplotlib</a><a href="../../bridge/13-vectors/index.html">13 ベクトル：矢印と数のならび</a><a href="../../bridge/14-dot-product-similarity/index.html">14 内積：2つのベクトルの「似ている度」</a><a href="../../bridge/15-matrices/index.html">15 行列：ベクトルを動かす機械</a><a href="../../bridge/16-slopes-and-gradient-descent/index.html">16 傾きと坂くだり：微分のこころ</a><a href="../../bridge/17-probability/index.html">17 確率：「どれくらいありそう」を数にする</a><a href="../../bridge/18-calling-ai-from-code/index.html">18 AIをコードから呼ぶ：APIのしくみ</a><a href="../../bridge/19-how-to-walk-the-main-course/index.html">19 本編の歩き方：フェーズ00・01の進みかた</a></div><a class="nav-item" href="../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><div class="nav-lessons"><a href="../../phases/00-setup-and-tooling/01-dev-environment/index.html">01 開発環境</a><a href="../../phases/00-setup-and-tooling/02-git-and-collaboration/index.html">02 Git とコラボレーション</a><a href="../../phases/00-setup-and-tooling/03-gpu-setup-and-cloud/index.html">03 GPUセットアップとクラウド</a><a href="../../phases/00-setup-and-tooling/04-apis-and-keys/index.html">04 APIとキー</a><a href="../../phases/00-setup-and-tooling/05-jupyter-notebooks/index.html">05 Jupyter Notebook</a><a href="../../phases/00-setup-and-tooling/06-python-environments/index.html">06 Python環境</a><a href="../../phases/00-setup-and-tooling/07-docker-for-ai/index.html">07 AI 向け Docker</a><a href="../../phases/00-setup-and-tooling/08-editor-setup/index.html">08 エディターの設定</a><a href="../../phases/00-setup-and-tooling/09-data-management/index.html">09 データ管理</a><a href="../../phases/00-setup-and-tooling/10-terminal-and-shell/index.html">10 端末とシェル</a><a href="../../phases/00-setup-and-tooling/11-linux-for-ai/index.html">11 AI 向け Linux</a><a href="../../phases/00-setup-and-tooling/12-debugging-and-profiling/index.html">12 デバッグとプロファイリング</a><a href="../../phases/00-setup-and-tooling/13-python-for-ai-engineering/index.html">13 AIエンジニアリングのためのPython</a><a href="../../phases/00-setup-and-tooling/14-domestic-gpu-ecosystems/index.html">14 国内GPUエコシステム：Ascend、Cambricon、ハードウェア選択</a></div><a class="nav-item" href="../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../index.html">ホーム</a><span>/</span>
+<a href="../../bridge/index.html">つなぎコース（本編への準備）</a><span>/</span><span>エラーメッセージの読みかた</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">エラーメッセージの読みかた</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>手を動かす</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約10分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg>日本語版オリジナル</span></div>
+</header>
+<article class="content">
+<div class="motto">エラーは叱られているのではなく、場所と理由を教えてもらっている。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>エラーメッセージを下から読んで、種類と場所をつかめる</li><li>よく出る5つのエラーの意味と、まず確かめることがわかる</li><li>try と except で、エラーが起きたときの動きを決められる</li></ul></div>
+<h2 id="read-from-bottom">エラーは下から読む</h2>
+<p>本編のコードを動かすと、必ずどこかでエラーに出会います。あわてずに、メッセージを<strong>下から</strong>読んでください。</p>
+<div class="lesson-figure" data-figure="bridge-traceback"></div>
+<p>このレッスンのコードは、わざとエラーを起こします。「▶ 実行」を押して、赤い文字のいちばん下の行を読んでみてください。それぞれ独立して動くので、どれから試してもかまいません。</p>
+
+<h2 id="name-error">NameError：その名前を知らない</h2>
+<p>まだ作っていない変数や、つづりのまちがった名前を使うと出ます。まず<strong>つづり</strong>と、<strong>その変数を作る行を先に実行したか</strong>を確かめます。</p>
+<pre data-run-solo><span class="code-lang">python</span><button class="code-copy" data-code="message = &quot;こんにちは&quot;
+print(mesage)">Copy</button><code>message = <span class="syn-string">"こんにちは"</span>
+<span class="syn-keyword">print</span>(mesage)</code></pre>
+
+<h2 id="type-error">TypeError：型が合わない</h2>
+<p>文字と数を足すなど、組み合わせられない型どうしで計算すると出ます。レッスン01の型を思い出し、<code>int()</code> や <code>str()</code> で変換します。</p>
+<pre data-run-solo><span class="code-lang">python</span><button class="code-copy" data-code="age = 20
+print(&quot;年齢は&quot; + age + &quot;歳&quot;)">Copy</button><code>age = <span class="syn-number">20</span>
+<span class="syn-keyword">print</span>(<span class="syn-string">"年齢は"</span> + age + <span class="syn-string">"歳"</span>)</code></pre>
+
+<h2 id="index-key">IndexError と KeyError：そこには何もない</h2>
+<p>リストの番号が大きすぎると IndexError、辞書にないキーで引くと KeyError です。<code>len()</code> で長さを、<code>.keys()</code> でキーを確かめます。</p>
+<pre data-run-solo><span class="code-lang">python</span><button class="code-copy" data-code="fruits = [&quot;りんご&quot;, &quot;みかん&quot;, &quot;ぶどう&quot;]
+print(fruits[3])">Copy</button><code>fruits = [<span class="syn-string">"りんご"</span>, <span class="syn-string">"みかん"</span>, <span class="syn-string">"ぶどう"</span>]
+<span class="syn-keyword">print</span>(fruits[<span class="syn-number">3</span>])</code></pre>
+<pre data-run-solo><span class="code-lang">python</span><button class="code-copy" data-code="stock = {&quot;りんご&quot;: 3, &quot;みかん&quot;: 0}
+print(stock[&quot;ぶどう&quot;])">Copy</button><code>stock = {<span class="syn-string">"りんご"</span>: <span class="syn-number">3</span>, <span class="syn-string">"みかん"</span>: <span class="syn-number">0</span>}
+<span class="syn-keyword">print</span>(stock[<span class="syn-string">"ぶどう"</span>])</code></pre>
+
+<h2 id="zero">ZeroDivisionError：0でわった</h2>
+<p>0でわり算をすると出ます。データが空のときに平均を出そうとして起きることがよくあります。</p>
+<pre data-run-solo><span class="code-lang">python</span><button class="code-copy" data-code="scores = []
+print(sum(scores) / len(scores))">Copy</button><code>scores = []
+<span class="syn-keyword">print</span>(sum(scores) / <span class="syn-keyword">len</span>(scores))</code></pre>
+
+<h2 id="try">try と except：起きたときの動きを決める</h2>
+<p>エラーが起きるかもしれない所を <code>try</code> で囲み、<code>except</code> に起きたときの動きを書くと、プログラムを止めずに続けられます。ただし、原因のわからないエラーを何でも隠すのは逆効果です。どのエラーを受け止めるのかを書くのが基本です。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="def safe_mean(xs):
+    try:
+        return sum(xs) / len(xs)
+    except ZeroDivisionError:
+        print(&quot;データが空なので平均は出せません&quot;)
+        return None
+
+print(safe_mean([60, 80]))
+print(safe_mean([]))">Copy</button><code><span class="syn-keyword">def</span> safe_mean(xs):
+    <span class="syn-keyword">try</span>:
+        <span class="syn-keyword">return</span> sum(xs) / <span class="syn-keyword">len</span>(xs)
+    <span class="syn-keyword">except</span> ZeroDivisionError:
+        <span class="syn-keyword">print</span>(<span class="syn-string">"データが空なので平均は出せません"</span>)
+        <span class="syn-keyword">return</span> <span class="syn-keyword">None</span>
+
+<span class="syn-keyword">print</span>(safe_mean([<span class="syn-number">60</span>, <span class="syn-number">80</span>]))
+<span class="syn-keyword">print</span>(safe_mean([]))</code></pre>
+<div class="st-note"><b>それでもわからないときは</b>エラーメッセージの最後の行をそのまま検索するか、チャットAIに「このエラーの意味と直しかたを教えて」とコードといっしょに聞くのも有効です。ただし、APIキーやパスワードがコードに入っていないか、送る前に必ず確かめてください。</div>
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">確認</span><div class="quiz-question">エラーメッセージで、エラーの種類と理由が書いてあるのはどこ？</div><button type="button" class="quiz-opt">いちばん上の行</button><button type="button" class="quiz-opt">いちばん下の行</button><button type="button" class="quiz-opt">真ん中あたり</button><button type="button" class="quiz-opt">どこにも書いていない</button><div class="quiz-exp">最後の行に「ZeroDivisionError: division by zero」のように種類と理由が書かれています。上の line の番号で場所がわかります。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">確認</span><div class="quiz-question"><code>prnt("やあ")</code> と書いて実行すると、出やすいエラーは？</div><button type="button" class="quiz-opt">NameError</button><button type="button" class="quiz-opt">TypeError</button><button type="button" class="quiz-opt">IndexError</button><button type="button" class="quiz-opt">KeyError</button><div class="quiz-exp">print のつづりがまちがっていて、prnt という名前を知らないので NameError になります。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">考えてみよう</span><div class="quiz-question"><code>"合計:" + 100</code> で TypeError が出た。いちばん素直な直しかたは？</div><button type="button" class="quiz-opt">&quot;合計:&quot; + str(100)</button><button type="button" class="quiz-opt">&quot;合計:&quot; - 100</button><button type="button" class="quiz-opt">int(&quot;合計:&quot;) + 100</button><button type="button" class="quiz-opt">try で囲んで何もしない</button><div class="quiz-exp">文字と数は + でつなげないので、数を str() で文字に変換します。f&quot;合計:{100}&quot; と書いてもかまいません。</div></div></section>
+</article>
+<nav class="pager"><a href="../../bridge/07-pythonic-idioms/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">よく見る書きかた：内包表記・並べかえ・アンパック</div></a><a class="pg-next" href="../../bridge/09-import-and-libraries/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">import：道具箱を借りる</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../about/index.html">このサイトについて</a><a href="../../license/index.html">ライセンス・クレジット</a><a href="../../privacy/index.html">プライバシーポリシー</a><a href="../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener">AI Engineering from Scratch（Rohit Ghumare）</a> · 英中版: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">markhunter123/AI-engineering（Musen.Lin）</a> · MIT License<br>
+「つなぎコース（本編への準備）」は日本語版のオリジナル教材で、原典の翻訳ではありません。用語辞書（タップで説明表示）も日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+<script src="../../assets/figures/lesson-figures.js"></script><script src="../../assets/bridge/figures-bridge.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
+</body>
+</html>

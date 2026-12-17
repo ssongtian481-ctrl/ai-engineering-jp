@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>よく見る書きかた：内包表記・並べかえ・アンパック｜つなぎコース（本編への準備）｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="本編のコードで頻繁に出てくる短い書きかた（リスト内包表記、sortedとkey、アンパック、文字の分割と結合）を、長い書きかたと並べて読めるようにします。">
+<link rel="canonical" href="https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/07-pythonic-idioms/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="よく見る書きかた：内包表記・並べかえ・アンパック｜つなぎコース（本編への準備）｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="本編のコードで頻繁に出てくる短い書きかた（リスト内包表記、sortedとkey、アンパック、文字の分割と結合）を、長い書きかたと並べて読めるようにします。">
+<meta property="og:url" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/07-pythonic-idioms/">
+<meta property="og:image" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/assets/og-default-v3.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="よく見る書きかた：内包表記・並べかえ・アンパック｜つなぎコース（本編への準備）｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="本編のコードで頻繁に出てくる短い書きかた（リスト内包表記、sortedとkey、アンパック、文字の分割と結合）を、長い書きかたと並べて読めるようにします。">
+<meta name="twitter:image" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/assets/og-default-v3.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "つなぎコース（本編への準備）", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/"}, {"@type": "ListItem", "position": 3, "name": "よく見る書きかた：内包表記・並べかえ・アンパック", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/07-pythonic-idioms/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "よく見る書きかた：内包表記・並べかえ・アンパック", "description": "本編のコードで頻繁に出てくる短い書きかた（リスト内包表記、sortedとkey、アンパック、文字の分割と結合）を、長い書きかたと並べて読めるようにします。", "inLanguage": "ja", "url": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/07-pythonic-idioms/", "educationalLevel": "初心者", "timeRequired": "PT10M", "learningResourceType": "レッスン", "isAccessibleForFree": true, "isPartOf": {"@type": "Course", "name": "つなぎコース（本編への準備）", "url": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/"}}]</script>
+
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-base="../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../start/index.html"><span class="nav-num">★</span><span class="nav-title">はじめてのAI（超入門）</span><span class="nav-count">12</span></a><a class="nav-item active" href="../../bridge/index.html"><span class="nav-num">→</span><span class="nav-title">つなぎコース（本編への準備）</span><span class="nav-count">19</span></a><div class="nav-lessons"><a href="../../bridge/01-values-and-variables/index.html">01 値と変数：数・文字・True/False</a><a href="../../bridge/02-lists/index.html">02 リスト：値をならべて持つ</a><a href="../../bridge/03-dicts/index.html">03 辞書：名前で値を引く</a><a href="../../bridge/04-if/index.html">04 if：条件で分ける</a><a href="../../bridge/05-loops/index.html">05 くり返し：for と while をきわめる</a><a href="../../bridge/06-functions/index.html">06 関数：処理に名前をつける</a><a class="active" href="../../bridge/07-pythonic-idioms/index.html">07 よく見る書きかた：内包表記・並べかえ・アンパック</a><a href="../../bridge/08-reading-errors/index.html">08 エラーメッセージの読みかた</a><a href="../../bridge/09-import-and-libraries/index.html">09 import：道具箱を借りる</a><a href="../../bridge/10-numpy/index.html">10 NumPy：数のかたまりを一気に計算</a><a href="../../bridge/11-pandas-tables/index.html">11 pandasで表を読む</a><a href="../../bridge/12-plotting/index.html">12 グラフにする：matplotlib</a><a href="../../bridge/13-vectors/index.html">13 ベクトル：矢印と数のならび</a><a href="../../bridge/14-dot-product-similarity/index.html">14 内積：2つのベクトルの「似ている度」</a><a href="../../bridge/15-matrices/index.html">15 行列：ベクトルを動かす機械</a><a href="../../bridge/16-slopes-and-gradient-descent/index.html">16 傾きと坂くだり：微分のこころ</a><a href="../../bridge/17-probability/index.html">17 確率：「どれくらいありそう」を数にする</a><a href="../../bridge/18-calling-ai-from-code/index.html">18 AIをコードから呼ぶ：APIのしくみ</a><a href="../../bridge/19-how-to-walk-the-main-course/index.html">19 本編の歩き方：フェーズ00・01の進みかた</a></div><a class="nav-item" href="../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><div class="nav-lessons"><a href="../../phases/00-setup-and-tooling/01-dev-environment/index.html">01 開発環境</a><a href="../../phases/00-setup-and-tooling/02-git-and-collaboration/index.html">02 Git とコラボレーション</a><a href="../../phases/00-setup-and-tooling/03-gpu-setup-and-cloud/index.html">03 GPUセットアップとクラウド</a><a href="../../phases/00-setup-and-tooling/04-apis-and-keys/index.html">04 APIとキー</a><a href="../../phases/00-setup-and-tooling/05-jupyter-notebooks/index.html">05 Jupyter Notebook</a><a href="../../phases/00-setup-and-tooling/06-python-environments/index.html">06 Python環境</a><a href="../../phases/00-setup-and-tooling/07-docker-for-ai/index.html">07 AI 向け Docker</a><a href="../../phases/00-setup-and-tooling/08-editor-setup/index.html">08 エディターの設定</a><a href="../../phases/00-setup-and-tooling/09-data-management/index.html">09 データ管理</a><a href="../../phases/00-setup-and-tooling/10-terminal-and-shell/index.html">10 端末とシェル</a><a href="../../phases/00-setup-and-tooling/11-linux-for-ai/index.html">11 AI 向け Linux</a><a href="../../phases/00-setup-and-tooling/12-debugging-and-profiling/index.html">12 デバッグとプロファイリング</a><a href="../../phases/00-setup-and-tooling/13-python-for-ai-engineering/index.html">13 AIエンジニアリングのためのPython</a><a href="../../phases/00-setup-and-tooling/14-domestic-gpu-ecosystems/index.html">14 国内GPUエコシステム：Ascend、Cambricon、ハードウェア選択</a></div><a class="nav-item" href="../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../index.html">ホーム</a><span>/</span>
+<a href="../../bridge/index.html">つなぎコース（本編への準備）</a><span>/</span><span>よく見る書きかた：内包表記・並べかえ・アンパック</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">よく見る書きかた：内包表記・並べかえ・アンパック</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>手を動かす</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約10分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg>日本語版オリジナル</span></div>
+</header>
+<article class="content">
+<div class="motto">短い書きかたは、長い書きかたの省略形。読めれば怖くない。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>リスト内包表記を、for文の形に戻して読める</li><li>sorted と key で並べかえができる</li><li>アンパック（a, b = ...）と split・join が読める</li></ul></div>
+<h2 id="comprehension">リスト内包表記</h2>
+<p>「リストの各値に何かをして、新しいリストを作る」は、1行で書けます。これを<strong>リスト内包表記</strong>と呼びます。下の2つは同じ結果です。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="nums = [1, 2, 3, 4, 5, 6]
+
+# 長い書きかた
+squares = []
+for x in nums:
+    if x % 2 == 0:      # % はわり算のあまり。偶数だけ
+        squares.append(x * x)
+print(squares)
+
+# 内包表記
+print([x * x for x in nums if x % 2 == 0])">Copy</button><code>nums = [<span class="syn-number">1</span>, <span class="syn-number">2</span>, <span class="syn-number">3</span>, <span class="syn-number">4</span>, <span class="syn-number">5</span>, <span class="syn-number">6</span>]
+
+<span class="syn-comment"># 長い書きかた</span>
+squares = []
+<span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> nums:
+    <span class="syn-keyword">if</span> x % <span class="syn-number">2</span> == <span class="syn-number">0</span>:      <span class="syn-comment"># % はわり算のあまり。偶数だけ</span>
+        squares.append(x * x)
+<span class="syn-keyword">print</span>(squares)
+
+<span class="syn-comment"># 内包表記</span>
+<span class="syn-keyword">print</span>([x * x <span class="syn-keyword">for</span> x <span class="syn-keyword">in</span> nums <span class="syn-keyword">if</span> x % <span class="syn-number">2</span> == <span class="syn-number">0</span>])</code></pre>
+<p>読むときは「<code>for x in nums</code> で1つずつ取り出し、<code>if</code> に合うものだけ、<code>x * x</code> にして集める」と、真ん中から読むとわかりやすくなります。</p>
+
+<h2 id="sorted">並べかえ：sorted と key</h2>
+<p><code>sorted</code> は並べかえた新しいリストを返します。<code>key=</code> に「何を基準にするか」を渡せます。<code>lambda</code> は、その場で使う小さな関数の書きかたです。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="words = [&quot;ぶどう&quot;, &quot;もも&quot;, &quot;りんご&quot;, &quot;いちじく&quot;]
+print(sorted(words, key=len))
+
+people = [(&quot;あおい&quot;, 72), (&quot;けん&quot;, 85), (&quot;さくら&quot;, 90)]
+print(sorted(people, key=lambda p: p[1], reverse=True))">Copy</button><code>words = [<span class="syn-string">"ぶどう"</span>, <span class="syn-string">"もも"</span>, <span class="syn-string">"りんご"</span>, <span class="syn-string">"いちじく"</span>]
+<span class="syn-keyword">print</span>(sorted(words, key=<span class="syn-keyword">len</span>))
+
+people = [(<span class="syn-string">"あおい"</span>, <span class="syn-number">72</span>), (<span class="syn-string">"けん"</span>, <span class="syn-number">85</span>), (<span class="syn-string">"さくら"</span>, <span class="syn-number">90</span>)]
+<span class="syn-keyword">print</span>(sorted(people, key=<span class="syn-keyword">lambda</span> p: p[<span class="syn-number">1</span>], reverse=<span class="syn-keyword">True</span>))</code></pre>
+
+<h2 id="unpack">アンパック：まとめて受け取る</h2>
+<p>カンマで区切って並べると、まとめて値を受け取れます。関数から2つの値を返すときにもよく使います。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="a, b = 3, 5
+a, b = b, a          # 入れかえ
+print(a, b)
+
+def min_max(xs):
+    return min(xs), max(xs)
+
+low, high = min_max([4, 9, 1, 7])
+print(low, high)">Copy</button><code>a, b = <span class="syn-number">3</span>, <span class="syn-number">5</span>
+a, b = b, a          <span class="syn-comment"># 入れかえ</span>
+<span class="syn-keyword">print</span>(a, b)
+
+<span class="syn-keyword">def</span> min_max(xs):
+    <span class="syn-keyword">return</span> min(xs), <span class="syn-keyword">max</span>(xs)
+
+low, high = min_max([<span class="syn-number">4</span>, <span class="syn-number">9</span>, <span class="syn-number">1</span>, <span class="syn-number">7</span>])
+<span class="syn-keyword">print</span>(low, high)</code></pre>
+
+<h2 id="split-join">文字を分ける・つなぐ</h2>
+<p>文章を扱うAIのコードでは、<code>split</code>（分ける）と <code>join</code>（つなぐ）が何度も出てきます。超入門レッスン10の「次の言葉あて」でも使いました。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="text = &quot;AI は 例 から 学ぶ&quot;
+words = text.split()
+print(words)
+print(&quot;-&quot;.join(words))
+print(len(words), &quot;語&quot;)">Copy</button><code>text = <span class="syn-string">"AI は 例 から 学ぶ"</span>
+words = text.split()
+<span class="syn-keyword">print</span>(words)
+<span class="syn-keyword">print</span>(<span class="syn-string">"-"</span>.join(words))
+<span class="syn-keyword">print</span>(<span class="syn-keyword">len</span>(words), <span class="syn-string">"語"</span>)</code></pre>
+<div class="st-note"><b>読めないコードに出会ったら</b>本編で見慣れない1行に出会ったら、その行だけを「✎ 書き換えて試す」で取り出し、途中の値を print してみてください。1行ずつ分解すれば、どんなコードも読めます。</div>
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">確認</span><div class="quiz-question"><code>[x + 1 for x in [1, 2, 3]]</code> の結果は？</div><button type="button" class="quiz-opt">[1, 2, 3]</button><button type="button" class="quiz-opt">[2, 3, 4]</button><button type="button" class="quiz-opt">[1, 2, 3, 1]</button><button type="button" class="quiz-opt">6</button><div class="quiz-exp">各値に1を足したリストを作るので [2, 3, 4] です。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">確認</span><div class="quiz-question"><code>a, b = 1, 2</code> のあと <code>a, b = b, a</code> を実行すると？</div><button type="button" class="quiz-opt">a=1, b=2</button><button type="button" class="quiz-opt">a=2, b=1</button><button type="button" class="quiz-opt">a=2, b=2</button><button type="button" class="quiz-opt">エラーになる</button><div class="quiz-exp">右側の (b, a) すなわち (2, 1) が先に作られ、それが a と b に入るので入れかわります。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">考えてみよう</span><div class="quiz-question"><code>sorted(["ccc", "a", "bb"], key=len)</code> の結果は？</div><button type="button" class="quiz-opt">[&quot;a&quot;, &quot;bb&quot;, &quot;ccc&quot;]</button><button type="button" class="quiz-opt">[&quot;ccc&quot;, &quot;bb&quot;, &quot;a&quot;]</button><button type="button" class="quiz-opt">[&quot;a&quot;, &quot;ccc&quot;, &quot;bb&quot;]</button><button type="button" class="quiz-opt">[1, 2, 3]</button><div class="quiz-exp">key=len なので文字数の少ない順に並びます。</div></div></section>
+</article>
+<nav class="pager"><a href="../../bridge/06-functions/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">関数：処理に名前をつける</div></a><a class="pg-next" href="../../bridge/08-reading-errors/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">エラーメッセージの読みかた</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../about/index.html">このサイトについて</a><a href="../../license/index.html">ライセンス・クレジット</a><a href="../../privacy/index.html">プライバシーポリシー</a><a href="../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener">AI Engineering from Scratch（Rohit Ghumare）</a> · 英中版: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">markhunter123/AI-engineering（Musen.Lin）</a> · MIT License<br>
+「つなぎコース（本編への準備）」は日本語版のオリジナル教材で、原典の翻訳ではありません。用語辞書（タップで説明表示）も日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>
