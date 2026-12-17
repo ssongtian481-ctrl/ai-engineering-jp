@@ -665,6 +665,7 @@
   }
 
   // ================================================================ 3. コード実行（Pyodide）
+  // 最後の行が式なら Jupyter と同じようにその値を表示する
   var WORKER_SRC = [
     'var py=null,ready=null,Q={messageCallback:function(){},errorCallback:function(){}};',
     'function init(url){if(!ready){ready=import(url+"pyodide.mjs").then(function(m){return m.loadPyodide({indexURL:url});}).then(function(p){py=p;return p;});ready.catch(function(){ready=null;});}return ready;}',
@@ -684,7 +685,8 @@
     '  if(d.prefix.length){postMessage({id:id,type:"status",text:"このレッスンの前のコードを実行中…"});py.setStdout({batched:function(){}});py.setStderr({batched:function(){}});',
     '   for(var k=0;k<d.prefix.length;k++){await py.loadPackagesFromImports(d.prefix[k],Q);await py.runPythonAsync(d.prefix[k],{globals:ns});}',
     '   py.setStdout({batched:function(s){postMessage({id:id,type:"out",text:s});}});py.setStderr({batched:function(s){postMessage({id:id,type:"err",text:s});}});postMessage({id:id,type:"status",text:"実行中…"});}',
-    '  await py.runPythonAsync(d.code,{globals:ns});',
+    '  var r=await py.runPythonAsync(d.code,{globals:ns});',
+    '  if(r!==undefined&&r!==null){try{var bi=py.pyimport("builtins"),rp=bi.repr,s=rp(r);if(!/^\\[?<.*(object at 0x|matplotlib)/.test(s))postMessage({id:id,type:"out",text:s});rp.destroy();bi.destroy();}catch(_){}if(r&&r.destroy)r.destroy();}',
     '  if(mpl){var r=py.runPython(FIGS,{globals:ns});var imgs=r.toJs();r.destroy();if(imgs.length)postMessage({id:id,type:"imgs",imgs:imgs});}',
     '  ns.destroy();postMessage({id:id,type:"done"});',
     ' }catch(e){postMessage({id:id,type:"error",text:String(e&&e.message||e)});}',
