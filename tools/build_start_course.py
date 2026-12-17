@@ -221,7 +221,7 @@ class Tex:
                 v = self.group_raw() if self.peek() == '{' else self.take()
                 out.append({'R': 'ℝ', 'N': 'ℕ', 'E': '𝔼'}.get(v, v))
             elif x in ('\\hat', '\\bar'):
-                out.append('<span class="st-acc">%s%s</span>' % (self.arg(), '\u0302' if x == '\\hat' else '\u0304'))
+                out.append('<span class="st-acc st-%s">%s</span>' % (x[1:], self.arg()))
             elif x == '\\text':
                 out.append('<span class="st-text">%s</span>' % e(self.group_raw()))
             elif x in ('\\left', '\\right'):
@@ -246,6 +246,8 @@ class Tex:
                 out.append('<i>%s</i>' % x)
             elif x.isspace():
                 continue
+            elif x == ',':
+                out.append(',\u2009')
             elif x in '=+<>←':
                 out.append(' %s ' % e(x))
             elif x == '-':

@@ -20,7 +20,7 @@
 <meta name="twitter:image" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/assets/og-default-v3.png">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "つなぎコース（本編への準備）", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/"}, {"@type": "ListItem", "position": 3, "name": "数式の読みかた：記号をコードに直す", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/19-reading-math-notation/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "数式の読みかた：記号をコードに直す", "description": "本編の数式によく出る添え字・Σ（合計）・平均・太字のベクトルと行列・∂（偏微分）・∇（勾配）・ギリシャ文字を、1つずつPythonのコードに直して読みます。知らない式に出会ったときの読みかたの手順も。", "inLanguage": "ja", "url": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/19-reading-math-notation/", "educationalLevel": "初心者", "timeRequired": "PT10M", "learningResourceType": "レッスン", "isAccessibleForFree": true, "isPartOf": {"@type": "Course", "name": "つなぎコース（本編への準備）", "url": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/"}}]</script>
 
-<link rel="stylesheet" href="../../assets/style.css?v=2adc5372">
+<link rel="stylesheet" href="../../assets/style.css?v=ce718762">
 </head>
 <body data-base="../../">
 <header class="navbar">
@@ -53,7 +53,7 @@
 <p>本編では <span class="st-math" data-tex="x^{(i)}"><i>x</i><sup>(<i>i</i>)</sup></span> のように、右上にかっこ付きの番号が付くこともあります。これは「x の i 乗」ではなく、「i 番目のデータ」という意味です。かっこが付いていたら番号、と覚えておきます。</p>
 
 <h2 id="sigma">Σ（シグマ）は合計のfor文</h2>
-<p><div class="st-math st-math-d" data-tex="\sum_{i=1}^{n} x_i"><span class="st-sum"><span class="st-sum-up"><i>n</i></span><span class="st-sum-sym">Σ</span><span class="st-sum-lo"><i>i</i> = 1</span></span><i>x</i><sub><i>i</i></sub></div></p>
+<div class="st-math st-math-d" data-tex="\sum_{i=1}^{n} x_i"><span class="st-sum"><span class="st-sum-up"><i>n</i></span><span class="st-sum-sym">Σ</span><span class="st-sum-lo"><i>i</i> = 1</span></span><i>x</i><sub><i>i</i></sub></div>
 <p>大きな Σ は「合計」です。下の <span class="st-math" data-tex="i=1"><i>i</i> = 1</span> が数えはじめ、上の <span class="st-math" data-tex="n"><i>n</i></span> が数え終わり、右の <span class="st-math" data-tex="x_i"><i>x</i><sub><i>i</i></sub></span> が足すものです。つまり「i を 1 から n まで動かして、x<sub>i</sub> を全部足す」。for文で書くとこうなります。</p>
 <pre><span class="code-lang">python</span><button class="code-copy" data-code="x = [3, 1, 4, 1, 5]
 n = len(x)
@@ -72,10 +72,10 @@ total = <span class="syn-number">0</span>
 <span class="syn-keyword">print</span>(<span class="syn-string">"sum で合計:"</span>, sum(x[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> <span class="syn-keyword">range</span>(n)))</code></pre>
 
 <h2 id="mean">平均と、ずれの式（MSE）</h2>
-<p>平均は「合計して、個数で割る」です。数式では、x の上に横棒を引いて <span class="st-math" data-tex="\bar{x}"><span class="st-acc"><i>x</i>̄</span></span>（エックスバー）と書きます。</p>
-<p><div class="st-math st-math-d" data-tex="\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i"><span class="st-acc"><i>x</i>̄</span> = <span class="st-frac"><span class="st-num">1</span><span class="st-den"><i>n</i></span></span><span class="st-sum"><span class="st-sum-up"><i>n</i></span><span class="st-sum-sym">Σ</span><span class="st-sum-lo"><i>i</i> = 1</span></span><i>x</i><sub><i>i</i></sub></div></p>
-<p>これがわかると、本編で何度も出てくる「ずれ（損失）」の式も読めます。<span class="st-math" data-tex="\hat{y}_i"><span class="st-acc"><i>y</i>̂</span><sub><i>i</i></sub></span>（ワイハット）はAIの予想、<span class="st-math" data-tex="y_i"><i>y</i><sub><i>i</i></sub></span> は正解です。帽子（ハット）が付いていたら「予想した値」と読みます。</p>
-<p><div class="st-math st-math-d" data-tex="L = \frac{1}{n}\sum_{i=1}^{n} (\hat{y}_i - y_i)^2"><i>L</i> = <span class="st-frac"><span class="st-num">1</span><span class="st-den"><i>n</i></span></span><span class="st-sum"><span class="st-sum-up"><i>n</i></span><span class="st-sum-sym">Σ</span><span class="st-sum-lo"><i>i</i> = 1</span></span>(<span class="st-acc"><i>y</i>̂</span><sub><i>i</i></sub> − <i>y</i><sub><i>i</i></sub>)<sup>2</sup></div></p>
+<p>平均は「合計して、個数で割る」です。数式では、x の上に横棒を引いて <span class="st-math" data-tex="\bar{x}"><span class="st-acc st-bar"><i>x</i></span></span>（エックスバー）と書きます。</p>
+<div class="st-math st-math-d" data-tex="\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i"><span class="st-acc st-bar"><i>x</i></span> = <span class="st-frac"><span class="st-num">1</span><span class="st-den"><i>n</i></span></span><span class="st-sum"><span class="st-sum-up"><i>n</i></span><span class="st-sum-sym">Σ</span><span class="st-sum-lo"><i>i</i> = 1</span></span><i>x</i><sub><i>i</i></sub></div>
+<p>これがわかると、本編で何度も出てくる「ずれ（損失）」の式も読めます。<span class="st-math" data-tex="\hat{y}_i"><span class="st-acc st-hat"><i>y</i></span><sub><i>i</i></sub></span>（ワイハット）はAIの予想、<span class="st-math" data-tex="y_i"><i>y</i><sub><i>i</i></sub></span> は正解です。帽子（ハット）が付いていたら「予想した値」と読みます。</p>
+<div class="st-math st-math-d" data-tex="L = \frac{1}{n}\sum_{i=1}^{n} (\hat{y}_i - y_i)^2"><i>L</i> = <span class="st-frac"><span class="st-num">1</span><span class="st-den"><i>n</i></span></span><span class="st-sum"><span class="st-sum-up"><i>n</i></span><span class="st-sum-sym">Σ</span><span class="st-sum-lo"><i>i</i> = 1</span></span>(<span class="st-acc st-hat"><i>y</i></span><sub><i>i</i></sub> − <i>y</i><sub><i>i</i></sub>)<sup>2</sup></div>
 <p>「予想と正解の差を2乗して、全部足して、個数で割る」。平均二乗誤差（MSE）と呼ばれる式です。レッスン17で2本のつまみを合わせたときの <code>loss2</code> も、この式でした。</p>
 <pre><span class="code-lang">python</span><button class="code-copy" data-code="y_hat = [2.5, 0.0, 2.1, 7.8]   # 予想（ハット付き）
 y     = [3.0, -0.5, 2.0, 7.0]  # 正解
@@ -104,12 +104,12 @@ L = sum((y_hat[i] - y[i]) ** <span class="syn-number">2</span> <span class="syn-
 
 <h2 id="partial">∂ と ∇：傾きの記号</h2>
 <p>レッスン16の傾きは、数式では <span class="st-math" data-tex="\frac{dL}{dw}"><span class="st-frac"><span class="st-num"><i>d</i><i>L</i></span><span class="st-den"><i>d</i><i>w</i></span></span></span> と書きます。分数のように見えますが割り算ではなく、「w を少し動かしたときの L の変化の割合」をまとめて表す記号です。</p>
-<p>つまみが2本以上あるときは、d の代わりに丸い <span class="st-math" data-tex="\partial">∂</span>（ラウンド、またはパーシャル）を使います。</p>
-<p><div class="st-math st-math-d" data-tex="\frac{\partial L}{\partial w}"><span class="st-frac"><span class="st-num">∂<i>L</i></span><span class="st-den">∂<i>w</i></span></span></div></p>
+<p>つまみが2本以上あるときは、d の代わりに丸い <span class="st-math" data-tex="\partial">∂</span>（パーシャル、デルなどと読みます）を使います。</p>
+<div class="st-math st-math-d" data-tex="\frac{\partial L}{\partial w}"><span class="st-frac"><span class="st-num">∂<i>L</i></span><span class="st-den">∂<i>w</i></span></span></div>
 <p>「ほかのつまみは止めて、w だけを少し動かしたときの L の傾き」、つまりレッスン17の<strong>偏微分</strong>です。全部のつまみの偏微分を並べた<strong>勾配</strong>は、逆三角形の <span class="st-math" data-tex="\nabla">∇</span>（ナブラ）で書きます。</p>
-<p><div class="st-math st-math-d" data-tex="\nabla L = \left( \frac{\partial L}{\partial a}, \frac{\partial L}{\partial b} \right)">∇<i>L</i> = (<span class="st-frac"><span class="st-num">∂<i>L</i></span><span class="st-den">∂<i>a</i></span></span>,<span class="st-frac"><span class="st-num">∂<i>L</i></span><span class="st-den">∂<i>b</i></span></span>)</div></p>
+<div class="st-math st-math-d" data-tex="\nabla L = \left( \frac{\partial L}{\partial a}, \frac{\partial L}{\partial b} \right)">∇<i>L</i> = (<span class="st-frac"><span class="st-num">∂<i>L</i></span><span class="st-den">∂<i>a</i></span></span>, <span class="st-frac"><span class="st-num">∂<i>L</i></span><span class="st-den">∂<i>b</i></span></span>)</div>
 <p>そして、勾配降下法の1歩は、本編ではこう書かれます。<span class="st-math" data-tex="\theta"><i>θ</i></span>（シータ）は全部のつまみをまとめたもの、<span class="st-math" data-tex="\eta"><i>η</i></span>（イータ）は学習率、<span class="st-math" data-tex="\leftarrow">←</span> は「右の値で置きかえる」という意味です。</p>
-<p><div class="st-math st-math-d" data-tex="\theta \leftarrow \theta - \eta \nabla L"><i>θ</i> ← <i>θ</i> − <i>η</i>∇<i>L</i></div></p>
+<div class="st-math st-math-d" data-tex="\theta \leftarrow \theta - \eta \nabla L"><i>θ</i> ← <i>θ</i> − <i>η</i>∇<i>L</i></div>
 <pre><span class="code-lang">python</span><button class="code-copy" data-code="import numpy as np
 
 theta = np.array([2.1, 0.8])      # つまみ a と b をまとめたもの
