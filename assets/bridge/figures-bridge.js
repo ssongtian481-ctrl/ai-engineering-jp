@@ -394,9 +394,9 @@
   // 21 動かす場所は3つ
   function local(host) {
     var b = '', cols = [
-      ['このサイト', 'ブラウザの中の Python', ['準備なしですぐ試せる', 'ファイル・大きなライブラリは不可', 'このコースはここで完結'], TINT, BP],
-      ['Google Colab', 'Google のサーバーで動く', ['Googleアカウントだけで使える', '主なライブラリが最初から入っている', '無料の範囲で GPU も試せる'], SURF, SOFT],
-      ['自分のパソコン', 'ターミナルから動かす', ['Python などを入れる準備が要る', 'ファイルもライブラリも自由', '本編を本格的に進める場所'], BG, INK]
+      ['このサイト', 'ブラウザの中の Python', ['準備なしですぐ試せる', 'ファイルの読み書きは不可', '大きなライブラリは不可', 'このコースはここで完結'], TINT, BP],
+      ['Google Colab', 'Google のサーバーで動く', ['Googleアカウントで使える', 'よく使うライブラリ入り', 'GPU も無料枠で試せる', '使える時間には上限あり'], SURF, SOFT],
+      ['自分のパソコン', 'ターミナルから動かす', ['Python 等を入れる準備', 'ファイルの読み書き自由', 'ライブラリも自由に入る', '本編を本格的に進める場所'], BG, INK]
     ];
     cols.forEach(function (c, i) {
       var x = 16 + i * 206;
@@ -404,7 +404,7 @@
       b += t(x + 96, 68, c[0], { size: 15, bold: true, fill: c[4] === SOFT ? INK : c[4] });
       b += t(x + 96, 88, c[1], { size: 11.5, fill: MUTE });
       b += line(x + 14, 100, x + 178, 100, RULE);
-      c[2].forEach(function (s, j) { b += t(x + 14, 126 + j * 26, '・' + s, { size: 12, fill: SOFT, anchor: 'start' }); });
+      c[2].forEach(function (s, j) { b += t(x + 12, 122 + j * 22, '・' + s, { size: 11.5, fill: SOFT, anchor: 'start' }); });
       if (i < 2) b += arrow(x + 194, 123, x + 204, 123, MUTE, 1.6);
     });
     b += t(16, 24, '手軽', { size: 12, fill: MUTE, anchor: 'start', bold: true });
