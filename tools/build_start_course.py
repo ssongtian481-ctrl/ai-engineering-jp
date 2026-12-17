@@ -252,7 +252,7 @@ def course_page(C, nav, side, cta):
     if C['parts']:
         starts = [p[0] for p in C['parts']] + [len(LESSONS)]
         for k, (st, name, sub) in enumerate(C['parts']):
-            h += '<h2 class="st-part">%s<span>%s</span></h2>\n' % (e(name), e(sub))
+            h += '<h2 class="st-part">%s<small class="st-part-sub">%s</small></h2>\n' % (e(name), e(sub))
             h += lesson_rows(C, LESSONS[st:starts[k + 1]])
     else:
         h += lesson_rows(C, LESSONS)
