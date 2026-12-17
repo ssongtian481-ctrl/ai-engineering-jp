@@ -15,7 +15,7 @@
 （build_learn_data.py は runnable.js も作り直すので、手元の環境で既存の判定が変わる場合は
   先に build_learn_data.py を流し、最後にこのスクリプトを流して runnable.js を整えること）
 """
-import html, json, os, re, sys
+import hashlib, html, json, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
@@ -60,6 +60,9 @@ ICON_STAR = '<svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke=
 ICON_TARGET = '<svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>'
 
 e = html.escape
+# style.css にはバージョンが付いていないので、ブラウザが古いCSSを持ったままになることがある。
+# このコースのページだけでも、中身が変わったら別のURLになるよう、中身から作った短い値を付ける。
+CSS_V = hashlib.sha1(open(os.path.join(ROOT, 'assets', 'style.css'), 'rb').read()).hexdigest()[:8]
 
 
 def lesson_url(C, L):
@@ -118,32 +121,179 @@ def highlight(code):
 
 
 def code_block(code, mode='code'):
-    """mode: code（実行できる）/ solo（前後と引き継がずに実行できる）/ show（見せるだけ）"""
+    """mode: code（実行できる）/ solo（前後と引き継がずに実行できる）/ show（見せるだけ）/ sh（ターミナルで打つコマンド。見せるだけ）"""
+    if mode == 'sh':
+        # 言語の表示が python ではないので、learn.js は実行ボタンを付けず、Python のコードの番号にも数えない
+        return '<pre class="st-shell"><span class="code-lang">ターミナル</span><button class="code-copy" data-code="%s">Copy</button><code>%s</code></pre>' % (
+            e(code, quote=True), highlight_shell(code))
     attr = ' data-run-solo' if mode == 'solo' else ''
     return '<pre%s><span class="code-lang">python</span><button class="code-copy" data-code="%s">Copy</button><code>%s</code></pre>' % (
         attr, e(code, quote=True), highlight(code))
 
 
-CODE_RE = re.compile(r'\{\{(code|solo|show):([a-z0-9_-]+)\}\}')
+def highlight_shell(code):
+    """ターミナルのコマンド。# から後ろ（説明）だけ色を変える。"""
+    out = []
+    for ln in code.split('\n'):
+        i = ln.find('#')
+        out.append(e(ln, quote=False) if i < 0 else e(ln[:i], quote=False) + '<span class="syn-comment">%s</span>' % e(ln[i:], quote=False))
+    return '\n'.join(out)
+
+
+# ---------------------------------------------------------------- 数式
+# 本文では {{m:…}}（文中）と {{M:…}}（1行で大きく）に LaTeX で書く。
+# 本編と同じ LaTeX をそのまま data-tex に残し、いまは下の小さな変換で HTML にして表示する。
+# KaTeX がページに読み込まれていれば（本編側で入る予定）、st-math の要素は data-tex から描き直される。
+GREEK = {'alpha': 'α', 'beta': 'β', 'gamma': 'γ', 'delta': 'δ', 'epsilon': 'ε', 'eta': 'η', 'theta': 'θ', 'lambda': 'λ',
+         'mu': 'μ', 'pi': 'π', 'sigma': 'σ', 'Sigma': 'Σ', 'Delta': 'Δ'}
+SYMBOLS = {'partial': '∂', 'nabla': '∇', 'cdot': '·', 'times': '×', 'leftarrow': ' ← ', 'rightarrow': ' → ', 'approx': ' ≈ ',
+           'in': ' ∈ ', 'ldots': '…', 'cdots': '⋯', 'le': ' ≤ ', 'ge': ' ≥ ', 'neq': ' ≠ ', 'top': '⊤', 'quad': '\u2003', ',': '\u2009'}
+FUNCS = {'log', 'exp', 'max', 'min', 'sin', 'cos'}
+TEX_TOKEN = re.compile(r'\\[A-Za-z]+|\\.|[{}_^]|[A-Za-z]|\d+(?:\.\d+)?|\s+|.', re.S)
+
+
+class Tex:
+    """このコースで使う範囲だけの小さな LaTeX → HTML 変換（Σ・分数・添え字・∂・∇・太字・ハットなど）。"""
+    def __init__(self, src, display):
+        self.t = [x for x in TEX_TOKEN.findall(src)]
+        self.i = 0
+        self.display = display
+
+    def peek(self):
+        return self.t[self.i] if self.i < len(self.t) else None
+
+    def take(self):
+        x = self.peek()
+        self.i += 1
+        return x
+
+    def group_raw(self):
+        """{…} の中身の LaTeX をそのまま返す"""
+        assert self.take() == '{', 'expected {'
+        depth, out = 1, []
+        while True:
+            x = self.take()
+            assert x is not None, 'unclosed {'
+            if x == '{':
+                depth += 1
+            elif x == '}':
+                depth -= 1
+                if depth == 0:
+                    return ''.join(out)
+            out.append(x)
+
+    def arg(self):
+        """1つの引数（{…} か 1文字）を HTML にする"""
+        while self.peek() is not None and self.peek().isspace():
+            self.take()
+        if self.peek() == '{':
+            return Tex(self.group_raw(), False).html()
+        return Tex(self.take(), False).html()
+
+    def scripts(self):
+        sub = sup = None
+        while self.peek() in ('_', '^'):
+            k = self.take()
+            v = self.arg()
+            if k == '_':
+                sub = v
+            else:
+                sup = v
+        return sub, sup
+
+    def html(self):
+        out = []
+        while self.peek() is not None:
+            x = self.take()
+            if x == '\\sum':
+                sub, sup = self.scripts()
+                if self.display:
+                    out.append('<span class="st-sum"><span class="st-sum-up">%s</span><span class="st-sum-sym">Σ</span><span class="st-sum-lo">%s</span></span>' % (sup or '', sub or ''))
+                else:
+                    out.append('Σ' + ('<sub>%s</sub>' % sub if sub else '') + ('<sup>%s</sup>' % sup if sup else ''))
+                continue
+            if x == '\\frac':
+                a, b = self.arg(), self.arg()
+                out.append('<span class="st-frac"><span class="st-num">%s</span><span class="st-den">%s</span></span>' % (a, b))
+            elif x in ('\\mathbf', '\\boldsymbol'):
+                out.append('<b class="st-bold">%s</b>' % re.sub(r'</?i>', '', self.arg()))
+            elif x == '\\mathbb':
+                v = self.group_raw() if self.peek() == '{' else self.take()
+                out.append({'R': 'ℝ', 'N': 'ℕ', 'E': '𝔼'}.get(v, v))
+            elif x in ('\\hat', '\\bar'):
+                out.append('<span class="st-acc">%s%s</span>' % (self.arg(), '\u0302' if x == '\\hat' else '\u0304'))
+            elif x == '\\text':
+                out.append('<span class="st-text">%s</span>' % e(self.group_raw()))
+            elif x in ('\\left', '\\right'):
+                continue
+            elif x.startswith('\\') and x[1:] in GREEK:
+                out.append('<i>%s</i>' % GREEK[x[1:]])
+            elif x.startswith('\\') and x[1:] in SYMBOLS:
+                out.append(SYMBOLS[x[1:]])
+            elif x.startswith('\\') and x[1:] in FUNCS:
+                out.append('<span class="st-text">%s</span>' % x[1:])
+            elif x.startswith('\\'):
+                raise ValueError('unknown TeX command: ' + x)
+            elif x in ('{',):
+                self.i -= 1
+                out.append(Tex(self.group_raw(), self.display).html())
+            elif x in ('_', '^'):
+                self.i -= 1
+                sub, sup = self.scripts()
+                out.append(('<sub>%s</sub>' % sub if sub else '') + ('<sup>%s</sup>' % sup if sup else ''))
+                continue
+            elif re.fullmatch(r'[A-Za-z]', x):
+                out.append('<i>%s</i>' % x)
+            elif x.isspace():
+                continue
+            elif x in '=+<>←':
+                out.append(' %s ' % e(x))
+            elif x == '-':
+                out.append(' − ')
+            elif x == "'":
+                out.append('′')
+            else:
+                out.append(e(x))
+            sub, sup = self.scripts()
+            if sub is not None or sup is not None:
+                out.append(('<sub>%s</sub>' % sub if sub is not None else '') + ('<sup>%s</sup>' % sup if sup is not None else ''))
+        return ''.join(out)
+
+
+def tex_html(src, display):
+    inner = Tex(src, display).html()
+    inner = re.sub(r' +', ' ', inner).strip()
+    tag = 'div' if display else 'span'
+    return '<%s class="st-math%s" data-tex="%s">%s</%s>' % (tag, ' st-math-d' if display else '', e(src, quote=True), inner, tag)
+
+
+MATH_RE = re.compile(r'\{\{(m|M):(.+?)\}\}(?!\})', re.S)
+
+
+def render_math(text):
+    return MATH_RE.sub(lambda m: tex_html(m.group(2), m.group(1) == 'M'), text)
+
+
+CODE_RE = re.compile(r'\{\{(code|solo|show|sh):([a-z0-9_-]+)\}\}')
 
 
 def code_slots(L):
     """本文に出てくる Python のコードの順番と種類。ブラウザ側の番号（main pre のうち python のもの）と同じ順。"""
-    return [m.group(1) for m in CODE_RE.finditer(L['body'])]
+    return [m.group(1) for m in CODE_RE.finditer(L['body']) if m.group(1) != 'sh']
 
 
 def render_body(L):
     body = L['body']
     body = re.sub(r'\{\{fig:([a-z0-9-]+)\}\}', lambda m: '<div class="lesson-figure" data-figure="%s"></div>' % m.group(1), body)
     body = CODE_RE.sub(lambda m: code_block(L['code'][m.group(2)], m.group(1)), body)
-    return body.strip()
+    return render_math(body).strip()
 
 
 def quiz_html(qs):
     out = ['<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p>']
     for stage, q, opts, correct, exp in qs:
         out.append('<div class="quiz-q" data-correct="%d"><span class="quiz-stage">%s</span><div class="quiz-question">%s</div>%s<div class="quiz-exp">%s</div></div>' % (
-            correct, e(stage), q, ''.join('<button type="button" class="quiz-opt">%s</button>' % e(o) for o in opts), e(exp)))
+            correct, e(stage), render_math(q), ''.join('<button type="button" class="quiz-opt">%s</button>' % e(o) for o in opts), e(exp)))
     out.append('</section>')
     return ''.join(out)
 
@@ -172,15 +322,24 @@ def head(title, desc, url, base, ld, og_type='article'):
 <meta name="twitter:image" content="{site}assets/og-default-v3.png">
 <script type="application/ld+json">{ld}</script>
 
-<link rel="stylesheet" href="{base}assets/style.css">
+<link rel="stylesheet" href="{base}assets/style.css?v={css_v}">
 </head>
 <body data-base="{base}">
 '''.format(full=e(full), desc=e(desc), url=e(url), base=base, og_type=og_type, site=SITE,
-           ld=json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'))
+           ld=json.dumps(ld, ensure_ascii=False).replace('</', '<\\/'), css_v=CSS_V)
 
 
-def scripts(C, base, figures):
+# KaTeX が読み込まれているページでは、HTML で代わりに出している数式を KaTeX で描き直す（無ければ何もしない）
+MATH_JS = ('<script>window.addEventListener("load",function(){if(!window.katex)return;'
+           'document.querySelectorAll(".st-math[data-tex]").forEach(function(el){try{'
+           'katex.render(el.getAttribute("data-tex"),el,{displayMode:el.classList.contains("st-math-d"),throwOnError:false});'
+           'el.classList.add("st-math-katex")}catch(err){}})});</script>\n')
+
+
+def scripts(C, base, figures, math=False):
     s = '<script src="%sassets/search-index.js"></script>\n<script src="%sassets/app.js"></script>\n<script src="%sassets/glossary.js" defer></script>\n' % (base, base, base)
+    if math:
+        s += MATH_JS
     if figures:
         s += '<script src="%sassets/figures/lesson-figures.js"></script><script src="%s%s"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>\n' % (base, base, C['figures_js'])
     return s
@@ -214,7 +373,8 @@ def lesson_page(C, i, L, nav, side, cta):
     h += '<article class="content">\n<div class="motto">%s</div>' % e(L['motto'])
     h += '<div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true">%s</span> 学習目標</div><ul>%s</ul></div>\n' % (
         ICON_TARGET, ''.join('<li>%s</li>' % e(g) for g in L['goals']))
-    h += render_body(L) + '\n' + quiz_html(L['quiz']) + '\n</article>\n'
+    body = render_body(L) + '\n' + quiz_html(L['quiz'])
+    h += body + '\n</article>\n'
     prev = ('%s%s/index.html' % (base, C['dir']), 'コースの目次') if i == 0 else (base + lesson_url(C, LESSONS[i - 1]), LESSONS[i - 1]['title'])
     if i + 1 < len(LESSONS):
         nxt = (base + lesson_url(C, LESSONS[i + 1]), LESSONS[i + 1]['title'], '次のレッスン →')
@@ -222,7 +382,7 @@ def lesson_page(C, i, L, nav, side, cta):
         nxt = (C['last_next'][0].format(base=base), C['last_next'][1], C['last_next'][2])
     h += '<nav class="pager"><a href="%s"><div class="pg-label">← %s</div><div class="pg-title">%s</div></a><a class="pg-next" href="%s"><div class="pg-label">%s</div><div class="pg-title">%s</div></a></nav>\n' % (
         prev[0], '前のレッスン' if i else 'コースのはじめ', e(prev[1]), nxt[0], nxt[2], e(nxt[1]))
-    h += rebase(cta, base) + '\n</div></main>\n</div>\n' + scripts(C, base, '{{fig:' in L['body'] or 'lesson-figure' in L['body']) + '</body>\n</html>\n'
+    h += rebase(cta, base) + '\n</div></main>\n</div>\n' + scripts(C, base, '{{fig:' in L['body'] or 'lesson-figure' in L['body'], 'st-math' in body) + '</body>\n</html>\n'
     return h
 
 
@@ -305,6 +465,29 @@ def update_runnable(C):
     open(p, 'w', encoding='utf-8').write(s[:i] + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
 
 
+def redirect_page(C, old_slug, new_slug):
+    """番号が変わったレッスンの古いURLに置く案内ページ。新しいページへすぐ移り、検索には出さない。"""
+    to = SITE + '%s/%s/' % (C['dir'], new_slug)
+    L = next(x for x in C['lessons'] if x['slug'] == new_slug)
+    return '''<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{t}｜AIエンジニアリング入門 日本語版</title>
+<meta name="robots" content="noindex">
+<link rel="canonical" href="{to}">
+<meta http-equiv="refresh" content="0; url=../{slug}/index.html">
+<link rel="stylesheet" href="../../assets/style.css?v={v}">
+</head>
+<body>
+<main class="main"><div class="wrap"><p>このレッスンは番号が変わりました。<a href="../{slug}/index.html">「{t}」へ移動します</a>。</p></div></main>
+<script>location.replace("../{slug}/index.html"+location.hash);</script>
+</body>
+</html>
+'''.format(t=e(L['title']), to=to, slug=new_slug, v=CSS_V)
+
+
 def main():
     prev_dir = None
     for C in COURSES:
@@ -315,6 +498,10 @@ def main():
             d = os.path.join(ROOT, C['dir'], L['slug'])
             os.makedirs(d, exist_ok=True)
             open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(lesson_page(C, i, L, nav, side, cta))
+        for old_slug, new_slug in C['course'].get('redirects', {}).items():
+            d = os.path.join(ROOT, C['dir'], old_slug)
+            os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, 'index.html'), 'w', encoding='utf-8').write(redirect_page(C, old_slug, new_slug))
         n = update_search_index(C)
         update_sitemap(C, prev_dir)
         update_runnable(C)

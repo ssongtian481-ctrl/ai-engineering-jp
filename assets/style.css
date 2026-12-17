@@ -261,3 +261,20 @@ code .gloss,h1 .gloss,h2 .gloss,h3 .gloss,h4 .gloss,h5 .gloss,h6 .gloss{color:in
 .st-banner .st-b-text span{font-size:14px;color:var(--sub)}
 .st-banner .st-b-go{font-weight:600;color:#0b7a5c;white-space:nowrap}
 .st-banner+.st-banner{margin-top:-14px}
+/* つなぎコースの数式（KaTeX が無いときに HTML で表示する分） */
+.st-math{font-family:"Times New Roman","Hiragino Mincho ProN","Yu Mincho",serif;font-size:1.06em;white-space:nowrap}
+.st-math i{font-style:italic}
+.st-math .st-text{font-style:normal}
+.st-math .st-bold{font-weight:700;font-style:normal}
+.st-math sub,.st-math sup{font-size:.7em;line-height:0}
+.st-math-d{display:block;text-align:center;font-size:1.25em;margin:0 0 20px;padding:14px 18px;background:var(--soft);border-radius:16px;overflow-x:auto}
+.st-math-katex{font-family:inherit;white-space:normal}
+.st-frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .12em}
+.st-frac .st-num{border-bottom:1px solid currentColor;padding:0 .2em;line-height:1.25}
+.st-frac .st-den{padding:0 .2em;line-height:1.25}
+.st-sum{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1}
+.st-sum-sym{font-size:1.6em;line-height:1}
+.st-sum-up,.st-sum-lo{font-size:.62em}
+.st-acc{display:inline-block}
+.st-shell{background:#1b1f24}
+.st-symbols td:first-child{font-size:1.15em;text-align:center;white-space:nowrap}

@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数式の読みかた：記号をコードに直す｜つなぎコース（本編への準備）｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="本編の数式によく出る添え字・Σ（合計）・平均・太字のベクトルと行列・∂（偏微分）・∇（勾配）・ギリシャ文字を、1つずつPythonのコードに直して読みます。知らない式に出会ったときの読みかたの手順も。">
+<link rel="canonical" href="https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/19-reading-math-notation/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="数式の読みかた：記号をコードに直す｜つなぎコース（本編への準備）｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="本編の数式によく出る添え字・Σ（合計）・平均・太字のベクトルと行列・∂（偏微分）・∇（勾配）・ギリシャ文字を、1つずつPythonのコードに直して読みます。知らない式に出会ったときの読みかたの手順も。">
+<meta property="og:url" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/19-reading-math-notation/">
+<meta property="og:image" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/assets/og-default-v3.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="数式の読みかた：記号をコードに直す｜つなぎコース（本編への準備）｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="本編の数式によく出る添え字・Σ（合計）・平均・太字のベクトルと行列・∂（偏微分）・∇（勾配）・ギリシャ文字を、1つずつPythonのコードに直して読みます。知らない式に出会ったときの読みかたの手順も。">
+<meta name="twitter:image" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/assets/og-default-v3.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "つなぎコース（本編への準備）", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/"}, {"@type": "ListItem", "position": 3, "name": "数式の読みかた：記号をコードに直す", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/19-reading-math-notation/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "数式の読みかた：記号をコードに直す", "description": "本編の数式によく出る添え字・Σ（合計）・平均・太字のベクトルと行列・∂（偏微分）・∇（勾配）・ギリシャ文字を、1つずつPythonのコードに直して読みます。知らない式に出会ったときの読みかたの手順も。", "inLanguage": "ja", "url": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/19-reading-math-notation/", "educationalLevel": "初心者", "timeRequired": "PT10M", "learningResourceType": "レッスン", "isAccessibleForFree": true, "isPartOf": {"@type": "Course", "name": "つなぎコース（本編への準備）", "url": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/"}}]</script>
+
+<link rel="stylesheet" href="../../assets/style.css?v=2adc5372">
+</head>
+<body data-base="../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../start/index.html"><span class="nav-num">★</span><span class="nav-title">はじめてのAI（超入門）</span><span class="nav-count">12</span></a><a class="nav-item active" href="../../bridge/index.html"><span class="nav-num">→</span><span class="nav-title">つなぎコース（本編への準備）</span><span class="nav-count">22</span></a><div class="nav-lessons"><a href="../../bridge/01-values-and-variables/index.html">01 値と変数：数・文字・True/False</a><a href="../../bridge/02-lists/index.html">02 リスト：値をならべて持つ</a><a href="../../bridge/03-dicts/index.html">03 辞書：名前で値を引く</a><a href="../../bridge/04-if/index.html">04 if：条件で分ける</a><a href="../../bridge/05-loops/index.html">05 くり返し：for と while をきわめる</a><a href="../../bridge/06-functions/index.html">06 関数：処理に名前をつける</a><a href="../../bridge/07-pythonic-idioms/index.html">07 よく見る書きかた：内包表記・並べかえ・アンパック</a><a href="../../bridge/08-reading-errors/index.html">08 エラーメッセージの読みかた</a><a href="../../bridge/09-import-and-libraries/index.html">09 import：道具箱を借りる</a><a href="../../bridge/10-numpy/index.html">10 NumPy：数のかたまりを一気に計算</a><a href="../../bridge/11-pandas-tables/index.html">11 pandasで表を読む</a><a href="../../bridge/12-plotting/index.html">12 グラフにする：matplotlib</a><a href="../../bridge/13-vectors/index.html">13 ベクトル：矢印と数のならび</a><a href="../../bridge/14-dot-product-similarity/index.html">14 内積：2つのベクトルの「似ている度」</a><a href="../../bridge/15-matrices/index.html">15 行列：ベクトルを動かす機械</a><a href="../../bridge/16-slopes-and-derivatives/index.html">16 傾き：微分のこころ</a><a href="../../bridge/17-gradient-descent/index.html">17 坂くだり：勾配降下法で学ぶ</a><a href="../../bridge/18-probability/index.html">18 確率：「どれくらいありそう」を数にする</a><a class="active" href="../../bridge/19-reading-math-notation/index.html">19 数式の読みかた：記号をコードに直す</a><a href="../../bridge/20-calling-ai-from-code/index.html">20 AIをコードから呼ぶ：APIのしくみ</a><a href="../../bridge/21-running-on-your-pc/index.html">21 自分のPCで動かす：ターミナル・Python・Jupyter</a><a href="../../bridge/22-how-to-walk-the-main-course/index.html">22 本編の歩き方：フェーズ00・01の進みかた</a></div><a class="nav-item" href="../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><div class="nav-lessons"><a href="../../phases/00-setup-and-tooling/01-dev-environment/index.html">01 開発環境</a><a href="../../phases/00-setup-and-tooling/02-git-and-collaboration/index.html">02 Git とコラボレーション</a><a href="../../phases/00-setup-and-tooling/03-gpu-setup-and-cloud/index.html">03 GPUセットアップとクラウド</a><a href="../../phases/00-setup-and-tooling/04-apis-and-keys/index.html">04 APIとキー</a><a href="../../phases/00-setup-and-tooling/05-jupyter-notebooks/index.html">05 Jupyter Notebook</a><a href="../../phases/00-setup-and-tooling/06-python-environments/index.html">06 Python環境</a><a href="../../phases/00-setup-and-tooling/07-docker-for-ai/index.html">07 AI 向け Docker</a><a href="../../phases/00-setup-and-tooling/08-editor-setup/index.html">08 エディターの設定</a><a href="../../phases/00-setup-and-tooling/09-data-management/index.html">09 データ管理</a><a href="../../phases/00-setup-and-tooling/10-terminal-and-shell/index.html">10 端末とシェル</a><a href="../../phases/00-setup-and-tooling/11-linux-for-ai/index.html">11 AI 向け Linux</a><a href="../../phases/00-setup-and-tooling/12-debugging-and-profiling/index.html">12 デバッグとプロファイリング</a><a href="../../phases/00-setup-and-tooling/13-python-for-ai-engineering/index.html">13 AIエンジニアリングのためのPython</a><a href="../../phases/00-setup-and-tooling/14-domestic-gpu-ecosystems/index.html">14 国内GPUエコシステム：Ascend、Cambricon、ハードウェア選択</a></div><a class="nav-item" href="../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../index.html">ホーム</a><span>/</span>
+<a href="../../bridge/index.html">つなぎコース（本編への準備）</a><span>/</span><span>数式の読みかた：記号をコードに直す</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">数式の読みかた：記号をコードに直す</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>手を動かす</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約10分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg>日本語版オリジナル</span></div>
+</header>
+<article class="content">
+<div class="motto">数式は、コードを短く書いたもの。記号を1つずつコードに直せば読める。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>添え字・Σ・平均の式を、for や sum のコードに直せる</li><li>太字のベクトル・行列、∂ と ∇ の記号が何を表すかわかる</li><li>本編でよく出るギリシャ文字の、ふつうの使われかたがわかる</li></ul></div>
+<h2 id="why">数式はコードの短い書きかた</h2>
+<p>本編フェーズ01の数学からは、説明に数式が出てきます。ただ、AIの本に出る数式のほとんどは、ここまでのレッスンで書いてきたコードを、記号で短く書いたものです。記号の意味を知っていれば、1つずつコードに直して読めます。</p>
+<div class="lesson-figure" data-figure="bridge-notation"></div>
+
+<h2 id="index">添え字：x<sub>i</sub> は x[i]</h2>
+<p><span class="st-math" data-tex="x_i"><i>x</i><sub><i>i</i></sub></span> のように右下に小さく付いた文字を<strong>添え字</strong>と呼び、「x の i 番目」を表します。Pythonの <code>x[i]</code> と同じです。ただし、数学では番号を<strong>1から</strong>数えることが多く、Pythonは<strong>0から</strong>数えます。数式の <span class="st-math" data-tex="x_1"><i>x</i><sub>1</sub></span> は、コードでは <code>x[0]</code> です。</p>
+<p>本編では <span class="st-math" data-tex="x^{(i)}"><i>x</i><sup>(<i>i</i>)</sup></span> のように、右上にかっこ付きの番号が付くこともあります。これは「x の i 乗」ではなく、「i 番目のデータ」という意味です。かっこが付いていたら番号、と覚えておきます。</p>
+
+<h2 id="sigma">Σ（シグマ）は合計のfor文</h2>
+<p><div class="st-math st-math-d" data-tex="\sum_{i=1}^{n} x_i"><span class="st-sum"><span class="st-sum-up"><i>n</i></span><span class="st-sum-sym">Σ</span><span class="st-sum-lo"><i>i</i> = 1</span></span><i>x</i><sub><i>i</i></sub></div></p>
+<p>大きな Σ は「合計」です。下の <span class="st-math" data-tex="i=1"><i>i</i> = 1</span> が数えはじめ、上の <span class="st-math" data-tex="n"><i>n</i></span> が数え終わり、右の <span class="st-math" data-tex="x_i"><i>x</i><sub><i>i</i></sub></span> が足すものです。つまり「i を 1 から n まで動かして、x<sub>i</sub> を全部足す」。for文で書くとこうなります。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="x = [3, 1, 4, 1, 5]
+n = len(x)
+
+total = 0
+for i in range(n):     # 数式の i=1..n は、Python では 0..n-1
+    total = total + x[i]
+print(&quot;for で合計:&quot;, total)
+print(&quot;sum で合計:&quot;, sum(x[i] for i in range(n)))">Copy</button><code>x = [<span class="syn-number">3</span>, <span class="syn-number">1</span>, <span class="syn-number">4</span>, <span class="syn-number">1</span>, <span class="syn-number">5</span>]
+n = <span class="syn-keyword">len</span>(x)
+
+total = <span class="syn-number">0</span>
+<span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> <span class="syn-keyword">range</span>(n):     <span class="syn-comment"># 数式の i=1..n は、Python では 0..n-1</span>
+    total = total + x[i]
+<span class="syn-keyword">print</span>(<span class="syn-string">"for で合計:"</span>, total)
+<span class="syn-keyword">print</span>(<span class="syn-string">"sum で合計:"</span>, sum(x[i] <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> <span class="syn-keyword">range</span>(n)))</code></pre>
+
+<h2 id="mean">平均と、ずれの式（MSE）</h2>
+<p>平均は「合計して、個数で割る」です。数式では、x の上に横棒を引いて <span class="st-math" data-tex="\bar{x}"><span class="st-acc"><i>x</i>̄</span></span>（エックスバー）と書きます。</p>
+<p><div class="st-math st-math-d" data-tex="\bar{x} = \frac{1}{n}\sum_{i=1}^{n} x_i"><span class="st-acc"><i>x</i>̄</span> = <span class="st-frac"><span class="st-num">1</span><span class="st-den"><i>n</i></span></span><span class="st-sum"><span class="st-sum-up"><i>n</i></span><span class="st-sum-sym">Σ</span><span class="st-sum-lo"><i>i</i> = 1</span></span><i>x</i><sub><i>i</i></sub></div></p>
+<p>これがわかると、本編で何度も出てくる「ずれ（損失）」の式も読めます。<span class="st-math" data-tex="\hat{y}_i"><span class="st-acc"><i>y</i>̂</span><sub><i>i</i></sub></span>（ワイハット）はAIの予想、<span class="st-math" data-tex="y_i"><i>y</i><sub><i>i</i></sub></span> は正解です。帽子（ハット）が付いていたら「予想した値」と読みます。</p>
+<p><div class="st-math st-math-d" data-tex="L = \frac{1}{n}\sum_{i=1}^{n} (\hat{y}_i - y_i)^2"><i>L</i> = <span class="st-frac"><span class="st-num">1</span><span class="st-den"><i>n</i></span></span><span class="st-sum"><span class="st-sum-up"><i>n</i></span><span class="st-sum-sym">Σ</span><span class="st-sum-lo"><i>i</i> = 1</span></span>(<span class="st-acc"><i>y</i>̂</span><sub><i>i</i></sub> − <i>y</i><sub><i>i</i></sub>)<sup>2</sup></div></p>
+<p>「予想と正解の差を2乗して、全部足して、個数で割る」。平均二乗誤差（MSE）と呼ばれる式です。レッスン17で2本のつまみを合わせたときの <code>loss2</code> も、この式でした。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="y_hat = [2.5, 0.0, 2.1, 7.8]   # 予想（ハット付き）
+y     = [3.0, -0.5, 2.0, 7.0]  # 正解
+n = len(y)
+
+L = sum((y_hat[i] - y[i]) ** 2 for i in range(n)) / n
+print(&quot;平均二乗誤差 L =&quot;, round(L, 4))">Copy</button><code>y_hat = [<span class="syn-number">2.5</span>, <span class="syn-number">0.0</span>, <span class="syn-number">2.1</span>, <span class="syn-number">7.8</span>]   <span class="syn-comment"># 予想（ハット付き）</span>
+y     = [<span class="syn-number">3.0</span>, -<span class="syn-number">0.5</span>, <span class="syn-number">2.0</span>, <span class="syn-number">7.0</span>]  <span class="syn-comment"># 正解</span>
+n = <span class="syn-keyword">len</span>(y)
+
+L = sum((y_hat[i] - y[i]) ** <span class="syn-number">2</span> <span class="syn-keyword">for</span> i <span class="syn-keyword">in</span> <span class="syn-keyword">range</span>(n)) / n
+<span class="syn-keyword">print</span>(<span class="syn-string">"平均二乗誤差 L ="</span>, round(L, <span class="syn-number">4</span>))</code></pre>
+
+<h2 id="bold">太字はベクトル・行列</h2>
+<p>本編の数式では、太字の小文字 <span class="st-math" data-tex="\mathbf{x}"><b class="st-bold">x</b></span> がベクトル（数の並び）、大文字 <span class="st-math" data-tex="W"><i>W</i></span> が行列（数の表）を表すことが多いです。NumPyのコードとはこう対応します。</p>
+<table class="st-symbols">
+<thead><tr><th>数式</th><th>読みかた</th><th>NumPyでは</th></tr></thead>
+<tbody>
+<tr><td><span class="st-math" data-tex="\mathbf{x} \in \mathbb{R}^n"><b class="st-bold">x</b> ∈ ℝ<sup><i>n</i></sup></span></td><td>x は n 個の数が並んだベクトル</td><td><code>x.shape</code> が <code>(n,)</code></td></tr>
+<tr><td><span class="st-math" data-tex="\mathbf{a} \cdot \mathbf{b}"><b class="st-bold">a</b>·<b class="st-bold">b</b></span></td><td>a と b の内積（レッスン14）</td><td><code>a @ b</code></td></tr>
+<tr><td><span class="st-math" data-tex="W\mathbf{x} + \mathbf{b}"><i>W</i><b class="st-bold">x</b> + <b class="st-bold">b</b></span></td><td>行列 W をかけて、b を足す（レッスン15）</td><td><code>W @ x + b</code></td></tr>
+<tr><td><span class="st-math" data-tex="W^\top"><i>W</i><sup>⊤</sup></span></td><td>W の転置（行と列の入れかえ）</td><td><code>W.T</code></td></tr>
+</tbody>
+</table>
+<p>レッスン14の最後に出てきた「QKᵀ」も、この表の組み合わせです。行列 Q と、K を転置したものをかける、つまり <code>Q @ K.T</code> です。</p>
+
+<h2 id="partial">∂ と ∇：傾きの記号</h2>
+<p>レッスン16の傾きは、数式では <span class="st-math" data-tex="\frac{dL}{dw}"><span class="st-frac"><span class="st-num"><i>d</i><i>L</i></span><span class="st-den"><i>d</i><i>w</i></span></span></span> と書きます。分数のように見えますが割り算ではなく、「w を少し動かしたときの L の変化の割合」をまとめて表す記号です。</p>
+<p>つまみが2本以上あるときは、d の代わりに丸い <span class="st-math" data-tex="\partial">∂</span>（ラウンド、またはパーシャル）を使います。</p>
+<p><div class="st-math st-math-d" data-tex="\frac{\partial L}{\partial w}"><span class="st-frac"><span class="st-num">∂<i>L</i></span><span class="st-den">∂<i>w</i></span></span></div></p>
+<p>「ほかのつまみは止めて、w だけを少し動かしたときの L の傾き」、つまりレッスン17の<strong>偏微分</strong>です。全部のつまみの偏微分を並べた<strong>勾配</strong>は、逆三角形の <span class="st-math" data-tex="\nabla">∇</span>（ナブラ）で書きます。</p>
+<p><div class="st-math st-math-d" data-tex="\nabla L = \left( \frac{\partial L}{\partial a}, \frac{\partial L}{\partial b} \right)">∇<i>L</i> = (<span class="st-frac"><span class="st-num">∂<i>L</i></span><span class="st-den">∂<i>a</i></span></span>,<span class="st-frac"><span class="st-num">∂<i>L</i></span><span class="st-den">∂<i>b</i></span></span>)</div></p>
+<p>そして、勾配降下法の1歩は、本編ではこう書かれます。<span class="st-math" data-tex="\theta"><i>θ</i></span>（シータ）は全部のつまみをまとめたもの、<span class="st-math" data-tex="\eta"><i>η</i></span>（イータ）は学習率、<span class="st-math" data-tex="\leftarrow">←</span> は「右の値で置きかえる」という意味です。</p>
+<p><div class="st-math st-math-d" data-tex="\theta \leftarrow \theta - \eta \nabla L"><i>θ</i> ← <i>θ</i> − <i>η</i>∇<i>L</i></div></p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="import numpy as np
+
+theta = np.array([2.1, 0.8])      # つまみ a と b をまとめたもの
+nabla_L = np.array([1.0, -2.0])   # それぞれの偏微分（勾配）
+eta = 0.1                         # 学習率
+
+theta = theta - eta * nabla_L     # θ ← θ − η∇L
+print(&quot;θ =&quot;, theta.round(3))">Copy</button><code><span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+
+theta = np.array([<span class="syn-number">2.1</span>, <span class="syn-number">0.8</span>])      <span class="syn-comment"># つまみ a と b をまとめたもの</span>
+nabla_L = np.array([<span class="syn-number">1.0</span>, -<span class="syn-number">2.0</span>])   <span class="syn-comment"># それぞれの偏微分（勾配）</span>
+eta = <span class="syn-number">0.1</span>                         <span class="syn-comment"># 学習率</span>
+
+theta = theta - eta * nabla_L     <span class="syn-comment"># θ ← θ − η∇L</span>
+<span class="syn-keyword">print</span>(<span class="syn-string">"θ ="</span>, theta.round(<span class="syn-number">3</span>))</code></pre>
+<p>レッスン17でやった <code>a, b = a - lr * da, b - lr * db</code> を、NumPyの配列で1行にまとめたものです。</p>
+
+<h2 id="greek">よく出るギリシャ文字</h2>
+<table class="st-symbols">
+<thead><tr><th>文字</th><th>読み</th><th>よくある意味</th></tr></thead>
+<tbody>
+<tr><td><span class="st-math" data-tex="\theta"><i>θ</i></span></td><td>シータ</td><td>モデルのつまみ（パラメータ）全部</td></tr>
+<tr><td><span class="st-math" data-tex="\eta"><i>η</i></span>・<span class="st-math" data-tex="\alpha"><i>α</i></span></td><td>イータ・アルファ</td><td>学習率</td></tr>
+<tr><td><span class="st-math" data-tex="\mu"><i>μ</i></span></td><td>ミュー</td><td>平均</td></tr>
+<tr><td><span class="st-math" data-tex="\sigma"><i>σ</i></span></td><td>シグマ（小文字）</td><td>標準偏差（ばらつき）。シグモイド関数を表すこともある</td></tr>
+<tr><td><span class="st-math" data-tex="\lambda"><i>λ</i></span></td><td>ラムダ</td><td>正則化の強さなど、調整用の数</td></tr>
+<tr><td><span class="st-math" data-tex="\epsilon"><i>ε</i></span></td><td>イプシロン</td><td>とても小さい数（0で割るのを防ぐなど）</td></tr>
+</tbody>
+</table>
+<p>これは「よくある使いかた」で、本やレッスンによって別の意味に使うこともあります。迷ったら、その式の近くの説明を確かめます。</p>
+
+<h2 id="how">知らない式に出会ったら</h2>
+<ol>
+<li><strong>記号を1つずつ確かめる</strong>：この記号は数？ベクトル？行列？（太字や大文字かどうか、近くの説明を見る）</li>
+<li><strong>形を決める</strong>：それぞれ何個の数が並んでいるか（<code>shape</code>）を考える。</li>
+<li><strong>小さい数で計算する</strong>：n=3 くらいの小さな例を作って、手か Python で計算してみる。</li>
+<li><strong>コードに直す</strong>：Σ は for や sum、太字どうしのかけ算は <code>@</code> にして、結果が合うか確かめる。</li>
+</ol>
+<div class="st-note"><b>本編とのつながり</b>本編のレッスンにも数式とコードが並べて書かれています。式がわからないときは、すぐ下のコードを先に読み、このレッスンの表で記号と見くらべると近道です。</div>
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">確認</span><div class="quiz-question">x = [2, 4, 6] のとき、Σ（i=1 から 3 まで）x<sub>i</sub> はいくつ？</div><button type="button" class="quiz-opt">6</button><button type="button" class="quiz-opt">12</button><button type="button" class="quiz-opt">48</button><button type="button" class="quiz-opt">3</button><div class="quiz-exp">Σ は合計なので、2 + 4 + 6 = 12 です。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">確認</span><div class="quiz-question">数式の x<sub>1</sub>（1番目の x）は、Pythonのリストではどう書く？</div><button type="button" class="quiz-opt">x[1]</button><button type="button" class="quiz-opt">x[0]</button><button type="button" class="quiz-opt">x ** 1</button><button type="button" class="quiz-opt">x(1)</button><div class="quiz-exp">数学では1から、Pythonは0から数えるので、1番目は x[0] です。</div></div><div class="quiz-q" data-correct="0"><span class="quiz-stage">考えてみよう</span><div class="quiz-question">数式 θ ← θ − η∇L をコードにしたものとして、いちばん近いのは？</div><button type="button" class="quiz-opt">theta = theta - eta * grad</button><button type="button" class="quiz-opt">theta = eta - theta * grad</button><button type="button" class="quiz-opt">theta = grad</button><button type="button" class="quiz-opt">theta = theta + eta * grad</button><div class="quiz-exp">←は「置きかえる」、η は学習率、∇L は勾配です。つまみを勾配の逆向きに、学習率の分だけ動かす勾配降下法の1歩です。</div></div></section>
+</article>
+<nav class="pager"><a href="../../bridge/18-probability/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">確率：「どれくらいありそう」を数にする</div></a><a class="pg-next" href="../../bridge/20-calling-ai-from-code/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">AIをコードから呼ぶ：APIのしくみ</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../about/index.html">このサイトについて</a><a href="../../license/index.html">ライセンス・クレジット</a><a href="../../privacy/index.html">プライバシーポリシー</a><a href="../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener">AI Engineering from Scratch（Rohit Ghumare）</a> · 英中版: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">markhunter123/AI-engineering（Musen.Lin）</a> · MIT License<br>
+「つなぎコース（本編への準備）」は日本語版のオリジナル教材で、原典の翻訳ではありません。用語辞書（タップで説明表示）も日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+<script>window.addEventListener("load",function(){if(!window.katex)return;document.querySelectorAll(".st-math[data-tex]").forEach(function(el){try{katex.render(el.getAttribute("data-tex"),el,{displayMode:el.classList.contains("st-math-d"),throwOnError:false});el.classList.add("st-math-katex")}catch(err){}})});</script>
+<script src="../../assets/figures/lesson-figures.js"></script><script src="../../assets/bridge/figures-bridge.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
+</body>
+</html>

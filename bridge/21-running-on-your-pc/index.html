@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>自分のPCで動かす：ターミナル・Python・Jupyter｜つなぎコース（本編への準備）｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="このサイトのブラウザ実行とGoogle Colab、自分のパソコンの違いを知り、ターミナルの基本、Pythonの確認、仮想環境（venv）、ライブラリの入れかた、.pyファイルとJupyterの動かしかたまで、本編を手元で進めるための準備をします。">
+<link rel="canonical" href="https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/21-running-on-your-pc/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="自分のPCで動かす：ターミナル・Python・Jupyter｜つなぎコース（本編への準備）｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="このサイトのブラウザ実行とGoogle Colab、自分のパソコンの違いを知り、ターミナルの基本、Pythonの確認、仮想環境（venv）、ライブラリの入れかた、.pyファイルとJupyterの動かしかたまで、本編を手元で進めるための準備をします。">
+<meta property="og:url" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/21-running-on-your-pc/">
+<meta property="og:image" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/assets/og-default-v3.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="自分のPCで動かす：ターミナル・Python・Jupyter｜つなぎコース（本編への準備）｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="このサイトのブラウザ実行とGoogle Colab、自分のパソコンの違いを知り、ターミナルの基本、Pythonの確認、仮想環境（venv）、ライブラリの入れかた、.pyファイルとJupyterの動かしかたまで、本編を手元で進めるための準備をします。">
+<meta name="twitter:image" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/assets/og-default-v3.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "つなぎコース（本編への準備）", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/"}, {"@type": "ListItem", "position": 3, "name": "自分のPCで動かす：ターミナル・Python・Jupyter", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/21-running-on-your-pc/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "自分のPCで動かす：ターミナル・Python・Jupyter", "description": "このサイトのブラウザ実行とGoogle Colab、自分のパソコンの違いを知り、ターミナルの基本、Pythonの確認、仮想環境（venv）、ライブラリの入れかた、.pyファイルとJupyterの動かしかたまで、本編を手元で進めるための準備をします。", "inLanguage": "ja", "url": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/21-running-on-your-pc/", "educationalLevel": "初心者", "timeRequired": "PT10M", "learningResourceType": "レッスン", "isAccessibleForFree": true, "isPartOf": {"@type": "Course", "name": "つなぎコース（本編への準備）", "url": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/bridge/"}}]</script>
+
+<link rel="stylesheet" href="../../assets/style.css?v=2adc5372">
+</head>
+<body data-base="../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../../start/index.html"><span class="nav-num">★</span><span class="nav-title">はじめてのAI（超入門）</span><span class="nav-count">12</span></a><a class="nav-item active" href="../../bridge/index.html"><span class="nav-num">→</span><span class="nav-title">つなぎコース（本編への準備）</span><span class="nav-count">22</span></a><div class="nav-lessons"><a href="../../bridge/01-values-and-variables/index.html">01 値と変数：数・文字・True/False</a><a href="../../bridge/02-lists/index.html">02 リスト：値をならべて持つ</a><a href="../../bridge/03-dicts/index.html">03 辞書：名前で値を引く</a><a href="../../bridge/04-if/index.html">04 if：条件で分ける</a><a href="../../bridge/05-loops/index.html">05 くり返し：for と while をきわめる</a><a href="../../bridge/06-functions/index.html">06 関数：処理に名前をつける</a><a href="../../bridge/07-pythonic-idioms/index.html">07 よく見る書きかた：内包表記・並べかえ・アンパック</a><a href="../../bridge/08-reading-errors/index.html">08 エラーメッセージの読みかた</a><a href="../../bridge/09-import-and-libraries/index.html">09 import：道具箱を借りる</a><a href="../../bridge/10-numpy/index.html">10 NumPy：数のかたまりを一気に計算</a><a href="../../bridge/11-pandas-tables/index.html">11 pandasで表を読む</a><a href="../../bridge/12-plotting/index.html">12 グラフにする：matplotlib</a><a href="../../bridge/13-vectors/index.html">13 ベクトル：矢印と数のならび</a><a href="../../bridge/14-dot-product-similarity/index.html">14 内積：2つのベクトルの「似ている度」</a><a href="../../bridge/15-matrices/index.html">15 行列：ベクトルを動かす機械</a><a href="../../bridge/16-slopes-and-derivatives/index.html">16 傾き：微分のこころ</a><a href="../../bridge/17-gradient-descent/index.html">17 坂くだり：勾配降下法で学ぶ</a><a href="../../bridge/18-probability/index.html">18 確率：「どれくらいありそう」を数にする</a><a href="../../bridge/19-reading-math-notation/index.html">19 数式の読みかた：記号をコードに直す</a><a href="../../bridge/20-calling-ai-from-code/index.html">20 AIをコードから呼ぶ：APIのしくみ</a><a class="active" href="../../bridge/21-running-on-your-pc/index.html">21 自分のPCで動かす：ターミナル・Python・Jupyter</a><a href="../../bridge/22-how-to-walk-the-main-course/index.html">22 本編の歩き方：フェーズ00・01の進みかた</a></div><a class="nav-item" href="../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><div class="nav-lessons"><a href="../../phases/00-setup-and-tooling/01-dev-environment/index.html">01 開発環境</a><a href="../../phases/00-setup-and-tooling/02-git-and-collaboration/index.html">02 Git とコラボレーション</a><a href="../../phases/00-setup-and-tooling/03-gpu-setup-and-cloud/index.html">03 GPUセットアップとクラウド</a><a href="../../phases/00-setup-and-tooling/04-apis-and-keys/index.html">04 APIとキー</a><a href="../../phases/00-setup-and-tooling/05-jupyter-notebooks/index.html">05 Jupyter Notebook</a><a href="../../phases/00-setup-and-tooling/06-python-environments/index.html">06 Python環境</a><a href="../../phases/00-setup-and-tooling/07-docker-for-ai/index.html">07 AI 向け Docker</a><a href="../../phases/00-setup-and-tooling/08-editor-setup/index.html">08 エディターの設定</a><a href="../../phases/00-setup-and-tooling/09-data-management/index.html">09 データ管理</a><a href="../../phases/00-setup-and-tooling/10-terminal-and-shell/index.html">10 端末とシェル</a><a href="../../phases/00-setup-and-tooling/11-linux-for-ai/index.html">11 AI 向け Linux</a><a href="../../phases/00-setup-and-tooling/12-debugging-and-profiling/index.html">12 デバッグとプロファイリング</a><a href="../../phases/00-setup-and-tooling/13-python-for-ai-engineering/index.html">13 AIエンジニアリングのためのPython</a><a href="../../phases/00-setup-and-tooling/14-domestic-gpu-ecosystems/index.html">14 国内GPUエコシステム：Ascend、Cambricon、ハードウェア選択</a></div><a class="nav-item" href="../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../index.html">ホーム</a><span>/</span>
+<a href="../../bridge/index.html">つなぎコース（本編への準備）</a><span>/</span><span>自分のPCで動かす：ターミナル・Python・Jupyter</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">自分のPCで動かす：ターミナル・Python・Jupyter</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>手を動かす</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約10分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg>日本語版オリジナル</span></div>
+</header>
+<article class="content">
+<div class="motto">ブラウザで動いたコードは、手元でもそのまま動く。違うのは準備だけ。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>このサイト・Google Colab・自分のパソコンの違いと、使い分けがわかる</li><li>ターミナルで、いる場所の確認と移動（pwd・ls・cd）ができる</li><li>仮想環境を作ってライブラリを入れ、.pyファイルとJupyterを動かす手順がわかる</li></ul></div>
+<h2 id="where">このページのPythonは、どこで動いている？</h2>
+<p>ここまでの「▶ 実行」は、あなたのパソコンにPythonを入れなくても動きました。ブラウザの中で動く Python（Pyodide）を使っているからです。確かめてみましょう。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="import sys, platform
+
+print(sys.version)
+print(&quot;OS:&quot;, platform.system())">Copy</button><code><span class="syn-keyword">import</span> sys, platform
+
+<span class="syn-keyword">print</span>(sys.version)
+<span class="syn-keyword">print</span>(<span class="syn-string">"OS:"</span>, platform.system())</code></pre>
+<p>OS が「Emscripten」と出たら、ブラウザの中で動いている印です（自分のパソコンで実行すると Windows・Darwin（Mac）・Linux などと出ます）。ブラウザの Python は手軽ですが、できないこともあります。</p>
+<ul>
+<li>自分のパソコンのファイルを自由に読み書きできない</li>
+<li>APIを呼ぶ、大きなデータを取ってくるなど、インターネットとのやりとりに制限がある</li>
+<li>PyTorch のような大きなライブラリや GPU は使えない</li>
+</ul>
+<p>本編では、こうしたことをするレッスンが増えるので、手元で動かす準備をしておきます。</p>
+
+<h2 id="choices">動かす場所は3つ</h2>
+<div class="lesson-figure" data-figure="bridge-local"></div>
+<p>いちばん手軽な次の一歩は <strong>Google Colab</strong> です。Googleアカウントでブラウザから開くだけで、Python と NumPy・pandas・matplotlib などが最初から使え、無料の範囲で GPU も試せます（無料で使える量や時間には上限があり、変わることもあります）。本編のコードを1つずつ試すだけなら、Colab から始めても十分です。</p>
+<p>ファイルを手元に置いて長く使うなら、自分のパソコンに環境を作ります。ここから先はその手順です。</p>
+
+<h2 id="terminal">ターミナルの基本</h2>
+<p>手元の Python は、<strong>ターミナル</strong>（文字で命令する画面）から動かします。Mac は「ターミナル」、Windows は「PowerShell」を開きます。まずは「いまどこにいるか」と「移動」だけ覚えれば十分です。</p>
+<pre class="st-shell"><span class="code-lang">ターミナル</span><button class="code-copy" data-code="pwd          # いまいる場所（フォルダ）を表示
+ls           # その場所にあるものを一覧
+cd Desktop   # Desktop フォルダへ移動
+cd ..        # 1つ上のフォルダへ戻る">Copy</button><code>pwd          <span class="syn-comment"># いまいる場所（フォルダ）を表示</span>
+ls           <span class="syn-comment"># その場所にあるものを一覧</span>
+cd Desktop   <span class="syn-comment"># Desktop フォルダへ移動</span>
+cd ..        <span class="syn-comment"># 1つ上のフォルダへ戻る</span></code></pre>
+<p><code>#</code> から右はメモ（コメント）なので、打たなくて大丈夫です。どれも PowerShell でもそのまま使えます。</p>
+<div class="st-note"><b>Windowsの人へ</b>本編フェーズ00の「開発環境」では、Windows で WSL2（Windowsの中で Linux を動かすしくみ）を使う方法をすすめています。最初はこのレッスンのように PowerShell で始め、慣れてから WSL2 に移っても大丈夫です。</div>
+
+<h2 id="python">Pythonが入っているか確かめる</h2>
+<pre class="st-shell"><span class="code-lang">ターミナル</span><button class="code-copy" data-code="python3 --version   # Mac
+python --version    # Windows（動かなければ py --version）">Copy</button><code>python3 --version   <span class="syn-comment"># Mac</span>
+python --version    <span class="syn-comment"># Windows（動かなければ py --version）</span></code></pre>
+<p>「Python 3.12.○」のように表示されれば入っています（本編は 3.12 を使っています）。表示されないときは、python.org から入れます。Windows でインストールするときは、最初の画面の「Add python.exe to PATH」にチェックを入れてください。Windows で <code>python</code> と打って Microsoft Store が開いたら、まだ入っていないという意味です。</p>
+
+<h2 id="venv">プロジェクトごとの入れもの（仮想環境）</h2>
+<p>ライブラリは、パソコン全体ではなく、プロジェクトごとの<strong>仮想環境</strong>に入れるのが基本です。プロジェクトによって必要なライブラリやバージョンが違っても、ぶつからずに済みます。</p>
+<pre class="st-shell"><span class="code-lang">ターミナル</span><button class="code-copy" data-code="mkdir ai-practice                  # 練習用のフォルダを作る
+cd ai-practice
+python3 -m venv .venv              # 仮想環境を作る（Windows は python -m venv .venv）
+source .venv/bin/activate          # 有効にする（Mac）
+.venv\Scripts\activate             # 有効にする（Windows）
+pip install numpy pandas matplotlib jupyterlab">Copy</button><code>mkdir ai-practice                  <span class="syn-comment"># 練習用のフォルダを作る</span>
+cd ai-practice
+python3 -m venv .venv              <span class="syn-comment"># 仮想環境を作る（Windows は python -m venv .venv）</span>
+source .venv/bin/activate          <span class="syn-comment"># 有効にする（Mac）</span>
+.venv\Scripts\activate             <span class="syn-comment"># 有効にする（Windows）</span>
+pip install numpy pandas matplotlib jupyterlab</code></pre>
+<p>有効にすると、ターミナルの行の先頭に <code>(.venv)</code> と出ます。ターミナルを開き直したときは、有効にするコマンドをもう一度打ちます。Windows の PowerShell で「スクリプトの実行が無効」というエラーが出たら、「コマンドプロンプト」を開いて同じことをすると動きます。本編フェーズ00の「Python環境」では、もっと速い <code>uv</code> という道具も紹介しています。</p>
+
+<h2 id="script">.py ファイルを動かす</h2>
+<p>このコースで書いたコードは、テキストファイルに保存すれば手元でもそのまま動きます。次の内容を、メモ帳やエディターで <code>hello.py</code> という名前で保存します（このページでも実行できます）。</p>
+<pre><span class="code-lang">python</span><button class="code-copy" data-code="import numpy as np
+
+scores = np.array([72, 85, 90])
+print(&quot;平均点:&quot;, round(scores.mean(), 1))">Copy</button><code><span class="syn-keyword">import</span> numpy <span class="syn-keyword">as</span> np
+
+scores = np.array([<span class="syn-number">72</span>, <span class="syn-number">85</span>, <span class="syn-number">90</span>])
+<span class="syn-keyword">print</span>(<span class="syn-string">"平均点:"</span>, round(scores.mean(), <span class="syn-number">1</span>))</code></pre>
+<p>保存したフォルダで、仮想環境を有効にした状態のまま実行します。</p>
+<pre class="st-shell"><span class="code-lang">ターミナル</span><button class="code-copy" data-code="python hello.py      # Mac で動かないときは python3 hello.py">Copy</button><code>python hello.py      <span class="syn-comment"># Mac で動かないときは python3 hello.py</span></code></pre>
+
+<h2 id="jupyter">Jupyterで少しずつ試す</h2>
+<p>このサイトのように、コードを小分けにして1つずつ実行したいときは <strong>JupyterLab</strong> を使います。さきほどの <code>pip install</code> で一緒に入っています。</p>
+<pre class="st-shell"><span class="code-lang">ターミナル</span><button class="code-copy" data-code="jupyter lab">Copy</button><code>jupyter lab</code></pre>
+<p>ブラウザに画面が開くので、「Notebook」の「Python 3」を選びます。コードを書いて <strong>Shift + Enter</strong> で実行です。終わるときは、ターミナルに戻って Ctrl + C を押し、確認が出たら y を押します。</p>
+<div class="st-note"><b>APIキーも手元で</b>レッスン20の本物のAPI呼び出しは、この手元の環境で動かします。APIキーは、コードではなく環境変数に入れることを忘れずに。</div>
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">確認</span><div class="quiz-question">このサイトのブラウザ実行（Pyodide）について正しいのは？</div><button type="button" class="quiz-opt">GPUを使ってPyTorchの大きなモデルを学習できる</button><button type="button" class="quiz-opt">インストールなしで手軽に動くが、ファイルの読み書きや大きなライブラリには制限がある</button><button type="button" class="quiz-opt">自分のパソコンのファイルを自由に書きかえられる</button><button type="button" class="quiz-opt">自分のパソコンのPythonと同じもの</button><div class="quiz-exp">ブラウザの中で動くので手軽ですが、できないこともあります。本編ではColabや自分のパソコンも使います。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">確認</span><div class="quiz-question">ターミナルで「1つ上のフォルダへ戻る」コマンドは？</div><button type="button" class="quiz-opt">pwd</button><button type="button" class="quiz-opt">ls</button><button type="button" class="quiz-opt">cd ..</button><button type="button" class="quiz-opt">pip install</button><div class="quiz-exp">cd は移動、.. は「1つ上」の意味です。pwd はいまの場所、ls は中身の一覧です。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">考えてみよう</span><div class="quiz-question">仮想環境（venv）を作る主な理由は？</div><button type="button" class="quiz-opt">パソコンを速くするため</button><button type="button" class="quiz-opt">プロジェクトごとにライブラリを分けて、ぶつからないようにするため</button><button type="button" class="quiz-opt">インターネットにつなぐため</button><button type="button" class="quiz-opt">APIキーを作るため</button><div class="quiz-exp">プロジェクトごとに必要なライブラリやバージョンが違っても、仮想環境を分ければ互いに影響しません。</div></div></section>
+</article>
+<nav class="pager"><a href="../../bridge/20-calling-ai-from-code/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">AIをコードから呼ぶ：APIのしくみ</div></a><a class="pg-next" href="../../bridge/22-how-to-walk-the-main-course/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">本編の歩き方：フェーズ00・01の進みかた</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../about/index.html">このサイトについて</a><a href="../../license/index.html">ライセンス・クレジット</a><a href="../../privacy/index.html">プライバシーポリシー</a><a href="../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener">AI Engineering from Scratch（Rohit Ghumare）</a> · 英中版: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">markhunter123/AI-engineering（Musen.Lin）</a> · MIT License<br>
+「つなぎコース（本編への準備）」は日本語版のオリジナル教材で、原典の翻訳ではありません。用語辞書（タップで説明表示）も日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+<script src="../../assets/figures/lesson-figures.js"></script><script src="../../assets/bridge/figures-bridge.js"></script><script>if(window.mountLessonFigures)mountLessonFigures();</script>
+</body>
+</html>
