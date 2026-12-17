@@ -275,6 +275,6 @@ code .gloss,h1 .gloss,h2 .gloss,h3 .gloss,h4 .gloss,h5 .gloss,h6 .gloss{color:in
 .st-sum{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 .15em;line-height:1}
 .st-sum-sym{font-size:1.6em;line-height:1}
 .st-sum-up,.st-sum-lo{font-size:.62em}
-.st-acc{display:inline-block;position:relative}.st-bar{text-decoration:overline;text-decoration-thickness:.06em}.st-hat::before{content:"^";position:absolute;left:52%;top:-.5em;transform:translateX(-50%);font-style:normal;font-size:.85em;line-height:1}
+.st-acc{display:inline-block;position:relative}.st-bar{text-decoration:overline;text-decoration-thickness:.06em}.st-hat::before{content:"\02C6";position:absolute;left:60%;top:-.18em;transform:translateX(-50%);font-style:normal;font-size:1em;line-height:1}
 .st-shell{background:#1b1f24}
 .st-symbols td:first-child{font-size:1.15em;text-align:center;white-space:nowrap}
