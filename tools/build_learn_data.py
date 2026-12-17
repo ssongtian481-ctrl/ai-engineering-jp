@@ -7,7 +7,7 @@
 
 出力:
     assets/learn/search-data.js  レッスンごとの見出し（検索の精度向上用、検索を開いたときだけ読み込む）
-    assets/learn/terms.js        用語1,573語の説明・表記ゆれ・関連レッスン（検索と復習カード用、必要なときだけ読み込む）
+    assets/learn/terms.js        用語の説明・表記ゆれ・関連レッスン（検索と復習カード用、必要なときだけ読み込む）
     assets/learn/runnable.js     ブラウザ（Pyodide）で実行できるPythonコードブロックの一覧
 
 サイトを再生成したあとにこのスクリプトを流せば、レッスンの増減に追従する。
