@@ -32,6 +32,7 @@ document.querySelectorAll('.quiz-q').forEach(function(q){
 // search
 var base=document.body.getAttribute('data-base')||'';
 function renderResults(box,q){
+  if(window.LearnSearch){window.LearnSearch(box,q);return;} // 強化版の検索（assets/learn.js）
   if(!window.SEARCH_INDEX)return;
   q=q.trim().toLowerCase();
   if(!q){box.classList.remove('open');box.innerHTML='';return;}
@@ -78,4 +79,7 @@ if(send&&composer){send.addEventListener('click',function(){composer.dispatchEve
 // scroll active nav into view
 var active=document.querySelector('.nav-lessons a.active')||document.querySelector('.nav-item.active');
 if(active){active.scrollIntoView({block:'center'});}
+// 学習機能（進捗・検索強化・コード実行・用語の関連レッスン・クイズ記録・目的別パス）を読み込む
+var lc=document.createElement('link');lc.rel='stylesheet';lc.href=base+'assets/learn.css';document.head.appendChild(lc);
+var ls=document.createElement('script');ls.src=base+'assets/learn.js';ls.async=true;document.body.appendChild(ls);
 })();

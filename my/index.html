@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>学習の記録・復習｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="このブラウザに保存した学習の進捗、クイズの間違えた問題、用語の復習カードをまとめて見られるページです。">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://ssongtian481-ctrl.github.io/ai-engineering-jp/my/">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="学習の記録・復習｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="このブラウザに保存した学習の進捗、クイズの間違えた問題、用語の復習カードをまとめて見られるページです。">
+<meta property="og:url" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/my/">
+<meta property="og:image" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/assets/og-default-v3.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="学習の記録・復習｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="このブラウザに保存した学習の進捗、クイズの間違えた問題、用語の復習カードをまとめて見られるページです。">
+<meta name="twitter:image" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/assets/og-default-v3.png">
+
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+
+<body data-base="../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item" href="../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a><a class="nav-item active" id="lpNavMy" href="../my/index.html"><span class="nav-num">✓</span><span class="nav-title">学習の記録・復習</span><span class="nav-count"></span></a></div><a class="nav-item" href="../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><a class="nav-item" href="../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../index.html">ホーム</a><span>/</span><span>学習の記録・復習</span></nav>
+<div class="content lp-my" id="learnMy">
+<h1 class="lesson-title">学習の記録・復習</h1>
+<p class="lp-sec-sub">進捗・クイズの結果・復習カードは、このブラウザの中だけに保存されます（サーバーには送りません）。別の端末で続けるときは、下の「バックアップ」で書き出して読み込んでください。</p>
+<section><h2>進捗</h2><div id="lpMyProgress"><p class="lp-empty">読み込み中…</p></div></section>
+<section><h2>クイズの復習（間違えた問題だけ）</h2><div id="lpMyQuiz"></div></section>
+<section><h2>用語の復習カード</h2><p class="lp-sec-sub">覚えていたカードは1日後、3日後、7日後…と間隔をあけて出てきます。</p><div id="lpMyCards"></div></section>
+<section id="lpMyBackup"><h2>バックアップ</h2><div class="lp-backup"><button type="button" class="btn" data-act="export">記録をファイルに書き出す</button><button type="button" class="btn" data-act="import">ファイルから読み込む</button><button type="button" class="btn danger" data-act="clear">記録をすべて消す</button><input type="file" accept="application/json,.json" hidden></div><div class="lp-card-msg"></div></section>
+</div>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../about/index.html">このサイトについて</a><a href="../license/index.html">ライセンス・クレジット</a><a href="../privacy/index.html">プライバシーポリシー</a><a href="../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener">AI Engineering from Scratch（Rohit Ghumare）</a> · 英中版: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">markhunter123/AI-engineering（Musen.Lin）</a> · MIT License<br>
+本サイトは原典教材の日本語版です。用語辞書（タップで説明表示）は日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../assets/search-index.js"></script>
+<script src="../assets/app.js"></script>
+<script src="../assets/glossary.js" defer></script>
+</body>
+</html>
