@@ -2,6 +2,19 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url><loc>https://ssongtian481-ctrl.github.io/ai-engineering-jp/</loc><priority>1.0</priority></url>
 <url><loc>https://ssongtian481-ctrl.github.io/ai-engineering-jp/learning-paths/</loc><priority>0.8</priority></url>
+<url><loc>https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/</loc><priority>0.9</priority></url>
+<url><loc>https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/01-what-is-ai/</loc><priority>0.7</priority></url>
+<url><loc>https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/02-machine-learning/</loc><priority>0.7</priority></url>
+<url><loc>https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/03-training-vs-inference/</loc><priority>0.7</priority></url>
+<url><loc>https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/04-neural-networks/</loc><priority>0.7</priority></url>
+<url><loc>https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/05-how-chatgpt-works/</loc><priority>0.7</priority></url>
+<url><loc>https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/06-tokens/</loc><priority>0.7</priority></url>
+<url><loc>https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/07-why-ai-makes-mistakes/</loc><priority>0.7</priority></url>
+<url><loc>https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/08-prompting-basics/</loc><priority>0.7</priority></url>
+<url><loc>https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/09-first-python/</loc><priority>0.7</priority></url>
+<url><loc>https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/10-python-next-word/</loc><priority>0.7</priority></url>
+<url><loc>https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/11-using-ai-safely/</loc><priority>0.7</priority></url>
+<url><loc>https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/12-where-to-go-next/</loc><priority>0.7</priority></url>
 <url><loc>https://ssongtian481-ctrl.github.io/ai-engineering-jp/phases/00-setup-and-tooling/01-dev-environment/</loc><priority>0.6</priority></url>
 <url><loc>https://ssongtian481-ctrl.github.io/ai-engineering-jp/phases/00-setup-and-tooling/02-git-and-collaboration/</loc><priority>0.6</priority></url>
 <url><loc>https://ssongtian481-ctrl.github.io/ai-engineering-jp/phases/00-setup-and-tooling/03-gpu-setup-and-cloud/</loc><priority>0.6</priority></url>

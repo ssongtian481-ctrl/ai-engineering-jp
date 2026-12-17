@@ -43,7 +43,8 @@
   }
   var LIDX = {};
   IDX.forEach(function (e, i) { LIDX[e.u] = i; });
-  function phaseOf(u) { var m = /^phases\/([^/]+)\//.exec(u); return m ? m[1] : ''; }
+  // phases/NN-…/ が本編のフェーズ、start/ は日本語版オリジナルの「はじめてのAI（超入門）」コース
+  function phaseOf(u) { var m = /^(?:phases\/([^/]+)|(start))\//.exec(u); return m ? (m[1] || m[2]) : ''; }
   var PHASES = {};
   IDX.forEach(function (e) {
     var p = phaseOf(e.u);
@@ -177,9 +178,10 @@
       a.classList.toggle('lp-is-done', !!done[u]);
     });
     document.querySelectorAll('.sidebar a.nav-item').forEach(function (a) {
-      var m = /phases\/([^/]+)\/index\.html$/.exec(a.getAttribute('href') || '');
-      if (!m || !PHASES[m[1]]) return;
-      var list = PHASES[m[1]].lessons, n = doneCount(list, done);
+      var m = /(?:phases\/([^/]+)|(start))\/index\.html$/.exec(a.getAttribute('href') || '');
+      var k = m ? (m[1] || m[2]) : '';
+      if (!k || !PHASES[k]) return;
+      var list = PHASES[k].lessons, n = doneCount(list, done);
       var c = a.querySelector('.nav-count');
       if (!c) return;
       if (!c.hasAttribute('data-orig')) c.setAttribute('data-orig', c.textContent);
@@ -198,7 +200,7 @@
     a.href = href;
     var p = decodeURIComponent(a.pathname);
     if (/\/$/.test(p)) p += 'index.html';
-    var m = /(phases\/.*)$/.exec(p);
+    var m = /((?:phases|start)\/.*)$/.exec(p);
     return m ? m[1] : p;
   }
   function addNavMy() {
@@ -210,10 +212,21 @@
     if (PAGE === 'my/index.html') a.classList.add('active');
     sp.appendChild(a);
   }
+  // 「はじめてのAI（超入門）」への入口をサイドバーのいちばん上に足す（コースのページには最初から入っている）
+  function addNavStart() {
+    var sp = document.querySelector('.sidebar .nav-special');
+    if (!sp || !PHASES.start || sp.querySelector('a[href$="start/index.html"]')) return;
+    var a = el('a', 'nav-item', '<span class="nav-num">★</span><span class="nav-title"></span><span class="nav-count"></span>');
+    a.href = BASE + 'start/index.html';
+    a.querySelector('.nav-title').textContent = PHASES.start.name;
+    a.querySelector('.nav-count').textContent = PHASES.start.lessons.length;
+    sp.insertBefore(a, sp.firstChild);
+  }
   function phasePage() {
-    var m = /^phases\/([^/]+)\/index\.html$/.exec(PAGE);
-    if (!m || !PHASES[m[1]]) return;
-    var done = S.done(), list = PHASES[m[1]].lessons;
+    var m = /^(?:phases\/([^/]+)|(start))\/index\.html$/.exec(PAGE);
+    var k = m ? (m[1] || m[2]) : '';
+    if (!k || !PHASES[k]) return;
+    var done = S.done(), list = PHASES[k].lessons;
     document.querySelectorAll('.lesson-row').forEach(function (a) {
       var u = hrefToPage(a.getAttribute('href'));
       if (done[u]) {
@@ -836,7 +849,7 @@
       }
       h += '</div><div class="lp-phase-grid">' + Object.keys(PHASES).map(function (k) {
         var P = PHASES[k], n = doneCount(P.lessons, done);
-        return '<a class="lp-phase-row" href="' + BASE + 'phases/' + esc(k) + '/index.html"><span>' + esc(P.name) + '</span><span class="lp-phase-n">' + n + '/' + P.lessons.length + '</span>' + bar(n, P.lessons.length) + '</a>';
+        return '<a class="lp-phase-row" href="' + BASE + (k === 'start' ? 'start' : 'phases/' + esc(k)) + '/index.html"><span>' + esc(P.name) + '</span><span class="lp-phase-n">' + n + '/' + P.lessons.length + '</span>' + bar(n, P.lessons.length) + '</a>';
       }).join('') + '</div>';
       root.querySelector('#lpMyProgress').innerHTML = h;
     }
@@ -1013,6 +1026,7 @@
   // ---------------------------------------------------------------- 起動
   function start() {
     recordVisit();
+    addNavStart();
     addNavMy();
     lessonControls();
     lessonQuiz();

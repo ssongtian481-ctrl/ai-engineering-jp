@@ -230,3 +230,31 @@ code .gloss,h1 .gloss,h2 .gloss,h3 .gloss,h4 .gloss,h5 .gloss,h6 .gloss{color:in
 /* 原典の図(assets/figures)をサイトの色に合わせる */
 .lesson-figure[data-figure]{text-align:left;--bg:#fff;--bg-surface:#f7f7f8;--bg-surface-hover:#efefef;--ink:#0d0d0d;--ink-soft:#4a4a4a;--ink-mute:#6e6e73;--rule:#0d0d0d;--rule-soft:rgba(0,0,0,.14);--paper-rule:rgba(0,0,0,.07);--blueprint:#10a37f;--blueprint-tint:rgba(16,163,127,.10);--blueprint-tint-strong:rgba(16,163,127,.22);--warn:#b8870f;--danger:#d92d20;--code-bg:#f4f4f4;--font-mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--font-body:inherit;--font-display:ui-monospace,monospace;--motion-press:160ms;--motion-feedback:180ms;--motion-drawer:250ms;--ease-out:cubic-bezier(.23,1,.32,1);--ease-in-out:cubic-bezier(.77,0,.175,1)}
 .lesson-figure.lf-animated,.lesson-figure .lf{border-radius:18px;overflow:hidden}
+
+/* ---- 「はじめてのAI（超入門）」コース（日本語版オリジナル） ---- */
+.st-note{margin:22px 0;padding:14px 18px;border-radius:12px;background:var(--accent-soft);border:1px solid rgba(16,163,127,.18);line-height:1.8}
+.st-note b{display:block;margin-bottom:4px;color:#0b7a5c}
+.st-dot{border-bottom:1.5px dotted #10a37f;color:#0b7a5c}
+.st-prompt{margin:10px 0 18px;padding:12px 16px;border-radius:12px;border:1px solid var(--border2);background:var(--soft);line-height:1.8;position:relative}
+.st-prompt::before{display:block;font-size:12px;font-weight:600;margin-bottom:4px}
+.st-bad::before{content:"△ ぼんやりした頼みかた";color:var(--sub)}
+.st-good::before{content:"◎ 伝わる頼みかた";color:#0b7a5c}
+.st-good{border-color:rgba(16,163,127,.35);background:#fff}
+.st-routes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin:18px 0}
+.st-route{padding:16px 18px;border:1px solid var(--border2);border-radius:14px;background:#fff}
+.st-route h3{margin:0 0 6px;font-size:16px}
+.st-route p{margin:0 0 8px;font-size:14px;color:var(--sub)}
+.st-route ul{margin:0;padding-left:1.2em}
+.st-route li{margin:4px 0}
+.st-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:0 0 26px}
+.st-facts div{padding:12px 16px;border-radius:12px;background:var(--soft);border:1px solid var(--border)}
+.st-facts b{display:block;font-size:12px;color:var(--tert);font-weight:600;margin-bottom:2px}
+.st-cta{margin:26px 0 10px}
+.st-origin{font-size:13px;color:var(--tert);margin:18px 0 0;line-height:1.7}
+.st-banner{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 26px;padding:14px 18px;border-radius:14px;background:var(--accent-soft);border:1px solid rgba(16,163,127,.2);color:inherit;text-decoration:none;transition:.15s}
+.st-banner:hover{border-color:rgba(16,163,127,.5)}
+.st-banner .st-b-tag{font-size:12px;font-weight:700;color:#fff;background:var(--accent);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.st-banner .st-b-text{flex:1;min-width:200px;line-height:1.6}
+.st-banner .st-b-text b{display:block;font-size:16px}
+.st-banner .st-b-text span{font-size:14px;color:var(--sub)}
+.st-banner .st-b-go{font-weight:600;color:#0b7a5c;white-space:nowrap}

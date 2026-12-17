@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AIと安全につき合う｜はじめてのAI（超入門）｜AIエンジニアリング入門 日本語版</title>
+<meta name="description" content="チャットAIを使うときに気をつけたいこと（個人情報や会社の秘密を入れない、設定を確かめる、権利やかたよりに注意する）を、初心者向けにまとめました。">
+<link rel="canonical" href="https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/11-using-ai-safely/">
+<link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="AIエンジニアリング入門 日本語版">
+<meta property="og:title" content="AIと安全につき合う｜はじめてのAI（超入門）｜AIエンジニアリング入門 日本語版">
+<meta property="og:description" content="チャットAIを使うときに気をつけたいこと（個人情報や会社の秘密を入れない、設定を確かめる、権利やかたよりに注意する）を、初心者向けにまとめました。">
+<meta property="og:url" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/11-using-ai-safely/">
+<meta property="og:image" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/assets/og-default-v3.png">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AIと安全につき合う｜はじめてのAI（超入門）｜AIエンジニアリング入門 日本語版">
+<meta name="twitter:description" content="チャットAIを使うときに気をつけたいこと（個人情報や会社の秘密を入れない、設定を確かめる、権利やかたよりに注意する）を、初心者向けにまとめました。">
+<meta name="twitter:image" content="https://ssongtian481-ctrl.github.io/ai-engineering-jp/assets/og-default-v3.png">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "ホーム", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/"}, {"@type": "ListItem", "position": 2, "name": "はじめてのAI（超入門）", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/"}, {"@type": "ListItem", "position": 3, "name": "AIと安全につき合う", "item": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/11-using-ai-safely/"}]}, {"@context": "https://schema.org", "@type": "LearningResource", "name": "AIと安全につき合う", "description": "チャットAIを使うときに気をつけたいこと（個人情報や会社の秘密を入れない、設定を確かめる、権利やかたよりに注意する）を、初心者向けにまとめました。", "inLanguage": "ja", "url": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/11-using-ai-safely/", "educationalLevel": "初心者", "timeRequired": "PT5M", "learningResourceType": "レッスン", "isAccessibleForFree": true, "isPartOf": {"@type": "Course", "name": "はじめてのAI（超入門）", "url": "https://ssongtian481-ctrl.github.io/ai-engineering-jp/start/"}}]</script>
+
+<link rel="stylesheet" href="../../assets/style.css">
+</head>
+<body data-base="../../">
+<header class="navbar">
+<button type="button" class="icon-btn menu-btn" id="menuBtn" aria-label="ナビゲーションを開く"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="18" y2="18"/></svg></button>
+<a class="brand" href="../../index.html"><span class="brand-mark"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="12" cy="12" r="5"/></svg></span><span>AIエンジニアリング入門</span></a>
+<span class="spacer"></span>
+<div class="search-wrap">
+<button type="button" class="search" id="searchBtn" aria-label="検索"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span class="search-text">検索</span><kbd>Ctrl K</kbd></button>
+<div class="search-panel" id="searchPanel"><input id="searchInput" type="search" placeholder="レッスンを検索…"><div class="search-results" id="searchResults"></div></div>
+</div>
+<nav class="lang" aria-label="言語"><a href="../../index.html" aria-current="true">日本語</a><a href="https://www.ai-engineering.com.cn/en/">EN</a><a href="https://www.ai-engineering.com.cn/zh/">中文</a></nav>
+</header>
+<div class="scrim"></div>
+<div class="shell">
+<aside class="sidebar" aria-label="ナビゲーション"><div class="nav-special"><a class="nav-item active" href="../../start/index.html"><span class="nav-num">★</span><span class="nav-title">はじめてのAI（超入門）</span><span class="nav-count">12</span></a><div class="nav-lessons"><a href="../../start/01-what-is-ai/index.html">01 AIってそもそも何？</a><a href="../../start/02-machine-learning/index.html">02 機械学習：例から「くせ」を見つける</a><a href="../../start/03-training-vs-inference/index.html">03 学習と推論のちがい</a><a href="../../start/04-neural-networks/index.html">04 ニューラルネットワークは「つまみ」のかたまり</a><a href="../../start/05-how-chatgpt-works/index.html">05 ChatGPTの中で何が起きている？</a><a href="../../start/06-tokens/index.html">06 トークン：AIは文章を「かけら」で読む</a><a href="../../start/07-why-ai-makes-mistakes/index.html">07 AIがまちがえる理由：ハルシネーション</a><a href="../../start/08-prompting-basics/index.html">08 プロンプトのコツ：伝わる頼みかた</a><a href="../../start/09-first-python/index.html">09 はじめてのPython：ブラウザで動かしてみる</a><a href="../../start/10-python-next-word/index.html">10 Pythonで「次の言葉あて」をまねしてみる</a><a class="active" href="../../start/11-using-ai-safely/index.html">11 AIと安全につき合う</a><a href="../../start/12-where-to-go-next/index.html">12 次はどこへ？目的別の進みかた</a></div><a class="nav-item" href="../../learning-paths/index.html"><span class="nav-num">◈</span><span class="nav-title">学習パス</span><span class="nav-count">13</span></a></div><a class="nav-item" href="../../phases/00-setup-and-tooling/index.html"><span class="nav-num">00</span><span class="nav-title">セットアップとツール</span><span class="nav-count">14</span></a><div class="nav-lessons"><a href="../../phases/00-setup-and-tooling/01-dev-environment/index.html">01 開発環境</a><a href="../../phases/00-setup-and-tooling/02-git-and-collaboration/index.html">02 Git とコラボレーション</a><a href="../../phases/00-setup-and-tooling/03-gpu-setup-and-cloud/index.html">03 GPUセットアップとクラウド</a><a href="../../phases/00-setup-and-tooling/04-apis-and-keys/index.html">04 APIとキー</a><a href="../../phases/00-setup-and-tooling/05-jupyter-notebooks/index.html">05 Jupyter Notebook</a><a href="../../phases/00-setup-and-tooling/06-python-environments/index.html">06 Python環境</a><a href="../../phases/00-setup-and-tooling/07-docker-for-ai/index.html">07 AI 向け Docker</a><a href="../../phases/00-setup-and-tooling/08-editor-setup/index.html">08 エディターの設定</a><a href="../../phases/00-setup-and-tooling/09-data-management/index.html">09 データ管理</a><a href="../../phases/00-setup-and-tooling/10-terminal-and-shell/index.html">10 端末とシェル</a><a href="../../phases/00-setup-and-tooling/11-linux-for-ai/index.html">11 AI 向け Linux</a><a href="../../phases/00-setup-and-tooling/12-debugging-and-profiling/index.html">12 デバッグとプロファイリング</a><a href="../../phases/00-setup-and-tooling/13-python-for-ai-engineering/index.html">13 AIエンジニアリングのためのPython</a><a href="../../phases/00-setup-and-tooling/14-domestic-gpu-ecosystems/index.html">14 国内GPUエコシステム：Ascend、Cambricon、ハードウェア選択</a></div><a class="nav-item" href="../../phases/01-math-foundations/index.html"><span class="nav-num">01</span><span class="nav-title">数学の基礎</span><span class="nav-count">22</span></a><a class="nav-item" href="../../phases/02-ml-fundamentals/index.html"><span class="nav-num">02</span><span class="nav-title">機械学習の基礎</span><span class="nav-count">21</span></a><a class="nav-item" href="../../phases/03-deep-learning-core/index.html"><span class="nav-num">03</span><span class="nav-title">ディープラーニングのコア</span><span class="nav-count">14</span></a><a class="nav-item" href="../../phases/04-computer-vision/index.html"><span class="nav-num">04</span><span class="nav-title">コンピュータビジョン</span><span class="nav-count">28</span></a><a class="nav-item" href="../../phases/05-nlp-foundations-to-advanced/index.html"><span class="nav-num">05</span><span class="nav-title">NLP：基礎から応用まで</span><span class="nav-count">29</span></a><a class="nav-item" href="../../phases/06-speech-and-audio/index.html"><span class="nav-num">06</span><span class="nav-title">音声とオーディオ</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/07-transformers-deep-dive/index.html"><span class="nav-num">07</span><span class="nav-title">Transformerの深掘り</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/08-generative-ai/index.html"><span class="nav-num">08</span><span class="nav-title">生成AI</span><span class="nav-count">15</span></a><a class="nav-item" href="../../phases/09-reinforcement-learning/index.html"><span class="nav-num">09</span><span class="nav-title">強化学習</span><span class="nav-count">13</span></a><a class="nav-item" href="../../phases/10-llms-from-scratch/index.html"><span class="nav-num">10</span><span class="nav-title">ゼロから作るLLM</span><span class="nav-count">26</span></a><a class="nav-item" href="../../phases/11-llm-engineering/index.html"><span class="nav-num">11</span><span class="nav-title">LLMエンジニアリング</span><span class="nav-count">17</span></a><a class="nav-item" href="../../phases/12-multimodal-ai/index.html"><span class="nav-num">12</span><span class="nav-title">マルチモーダルAI</span><span class="nav-count">25</span></a><a class="nav-item" href="../../phases/13-tools-and-protocols/index.html"><span class="nav-num">13</span><span class="nav-title">ツールとプロトコル</span><span class="nav-count">45</span></a><a class="nav-item" href="../../phases/14-agent-engineering/index.html"><span class="nav-num">14</span><span class="nav-title">エージェントエンジニアリング</span><span class="nav-count">54</span></a><a class="nav-item" href="../../phases/15-autonomous-systems/index.html"><span class="nav-num">15</span><span class="nav-title">自律システム</span><span class="nav-count">22</span></a><a class="nav-item" href="../../phases/16-multi-agent-and-swarms/index.html"><span class="nav-num">16</span><span class="nav-title">マルチエージェントとスウォーム</span><span class="nav-count">25</span></a><a class="nav-item" href="../../phases/17-infrastructure-and-production/index.html"><span class="nav-num">17</span><span class="nav-title">インフラと本番運用</span><span class="nav-count">32</span></a><a class="nav-item" href="../../phases/18-ethics-safety-alignment/index.html"><span class="nav-num">18</span><span class="nav-title">倫理・安全性・アライメント</span><span class="nav-count">30</span></a><a class="nav-item" href="../../phases/19-capstone-projects/index.html"><span class="nav-num">19</span><span class="nav-title">キャップストーンプロジェクト</span><span class="nav-count">87</span></a></aside>
+<main class="main"><div class="wrap">
+<nav class="breadcrumb"><a href="../../index.html">ホーム</a><span>/</span>
+<a href="../../start/index.html">はじめてのAI（超入門）</a><span>/</span><span>AIと安全につき合う</span></nav>
+<header class="lesson-header"><h1 class="lesson-title">AIと安全につき合う</h1>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>読む</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約5分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z"></path></svg>日本語版オリジナル</span></div>
+</header>
+<article class="content">
+<div class="motto">便利な道具ほど、使いかたのルールを先に決めておく。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>AIに入力してはいけない情報がわかる</li><li>入力内容の扱いは、サービスや設定によってちがうことがわかる</li><li>権利やかたよりなど、AIの答えを使うときの注意点がわかる</li></ul></div>
+<h2 id="dont-input">入れないほうがいい情報</h2>
+<p>チャットAIに入力した内容は、そのサービスを運営する会社のコンピュータに送られます。次のような情報は、基本的に入力しないようにしましょう。</p>
+<ul>
+<li>パスワード、クレジットカードの番号、マイナンバーなどの番号</li>
+<li>自分や他人の住所・電話番号など、個人を特定できる情報</li>
+<li>会社の秘密の情報、お客さまの情報、まだ発表していない計画</li>
+</ul>
+<p>どうしても具体例が必要なときは、名前を「Aさん」にする、数字をダミーに変えるなど、特定できない形にしてから使います。</p>
+
+<h2 id="settings">入力内容の扱いは、サービスと設定でちがう</h2>
+<p>入力した内容が、AIの改善（今後の学習）に使われるかどうか、どれくらいの期間保存されるかは、サービスや料金プラン、設定によってちがいます。使い始める前に、設定画面やプライバシーポリシーを一度確認しておくと安心です。</p>
+<p>仕事で使う場合は、会社でどのAIを、どんなルールで使ってよいか決まっていることがあります。まず社内のルールを確認しましょう。</p>
+
+<h2 id="using-output">答えを使うときの注意</h2>
+<ul>
+<li><strong>事実の確認</strong>：レッスン07のとおり、大事なことは元の情報で確かめます。</li>
+<li><strong>権利</strong>：AIが作った文章や画像が、既存の作品とよく似てしまうことがあります。そのまま公開したり販売したりする前に、問題がないか注意しましょう。仕事なら会社や依頼主のルールに従います。</li>
+<li><strong>かたより</strong>：AIは学習データのかたよりを引き継ぐことがあります。人の評価や採用など、人に影響する判断をAIの答えだけで決めないようにします。</li>
+<li><strong>最後に決めるのは人</strong>：AIの答えは「たたき台」です。使うかどうか、どう直すかを決める責任は、使う人にあります。</li>
+</ul>
+<div class="st-note"><b>迷ったときの合い言葉</b>「この内容を、知らない人に見られても大丈夫？」と自分に聞いてみてください。大丈夫と言えないものは、入力しないのがいちばん安全です。</div>
+<section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="1"><span class="quiz-stage">確認</span><div class="quiz-question">チャットAIに入力しないほうがよい情報は？</div><button type="button" class="quiz-opt">今日の天気について</button><button type="button" class="quiz-opt">クレジットカードの番号やパスワード</button><button type="button" class="quiz-opt">料理の材料</button><button type="button" class="quiz-opt">一般的な歴史の質問</button><div class="quiz-exp">入力内容は運営会社のコンピュータに送られます。パスワードやカード番号、個人情報、会社の秘密は入力しないのが基本です。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">確認</span><div class="quiz-question">入力した内容が今後の学習に使われるかどうかは？</div><button type="button" class="quiz-opt">どのサービスでも必ず使われる</button><button type="button" class="quiz-opt">どのサービスでも絶対に使われない</button><button type="button" class="quiz-opt">サービスや料金プラン、設定によってちがう</button><button type="button" class="quiz-opt">天気によって変わる</button><div class="quiz-exp">扱いはサービスや設定ごとにちがいます。使う前に設定画面やプライバシーポリシーを確認しましょう。</div></div><div class="quiz-q" data-correct="1"><span class="quiz-stage">考えてみよう</span><div class="quiz-question">AIに採用面接の合否を決めてもらおうとしている。いちばん適切な考えかたは？</div><button type="button" class="quiz-opt">AIは公平なので、そのまま従えばよい</button><button type="button" class="quiz-opt">AIはデータのかたよりを引き継ぐことがあるので、最後は人が判断する</button><button type="button" class="quiz-opt">AIの答えが長いほど正しい</button><button type="button" class="quiz-opt">AIに2回聞いて同じなら確定</button><div class="quiz-exp">人に影響する判断は、AIの答えだけで決めないのが原則です。AIはたたき台として使い、最後は人が責任を持って判断します。</div></div></section>
+</article>
+<nav class="pager"><a href="../../start/10-python-next-word/index.html"><div class="pg-label">← 前のレッスン</div><div class="pg-title">Pythonで「次の言葉あて」をまねしてみる</div></a><a class="pg-next" href="../../start/12-where-to-go-next/index.html"><div class="pg-label">次のレッスン →</div><div class="pg-title">次はどこへ？目的別の進みかた</div></a></nav>
+<section class="cta-box">
+<h2>AI導入・自動化の相談はこちら</h2>
+<p>「自社の業務にAIをどう使えばいいか分からない」「ChatGPTや自動化ツールを導入したいが進め方が見えない」——そんな相談を受け付けています。まずは気軽にどうぞ。</p>
+<!-- TODO: 相談導線のリンク先（フォーム/LINE等）を決めたら href を差し替え -->
+<a class="cta-btn" href="../../contact/index.html">無料で相談する</a>
+</section>
+<footer class="footer">
+<div class="f-nav"><a href="../../about/index.html">このサイトについて</a><a href="../../license/index.html">ライセンス・クレジット</a><a href="../../privacy/index.html">プライバシーポリシー</a><a href="../../contact/index.html">お問い合わせ</a></div>
+AIエンジニアリング入門 日本語版 · 原典: <a href="https://github.com/rohitg00/ai-engineering-from-scratch" target="_blank" rel="noopener">AI Engineering from Scratch（Rohit Ghumare）</a> · 英中版: <a href="https://github.com/markhunter123/AI-engineering" target="_blank" rel="noopener">markhunter123/AI-engineering（Musen.Lin）</a> · MIT License<br>
+「はじめてのAI（超入門）」は日本語版のオリジナル教材で、原典の翻訳ではありません。用語辞書（タップで説明表示）も日本語版の独自追加です。
+</footer>
+</div></main>
+</div>
+<script src="../../assets/search-index.js"></script>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/glossary.js" defer></script>
+</body>
+</html>
