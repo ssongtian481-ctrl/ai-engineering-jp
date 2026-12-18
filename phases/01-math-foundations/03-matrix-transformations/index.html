@@ -40,82 +40,83 @@
 <nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
 <a href="../../../phases/01-math-foundations/index.html">01 数学の基礎</a><span>/</span><span>行列の変換</span></nav>
 <header class="lesson-header"><h1 class="lesson-title">行列の変換</h1>
-<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python、Julia</span><span class="meta-chip meta-level lv-2" title="難易度" aria-label="難易度：初級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>初級</span></div>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip" title="手を動かして学ぶ時間の目安（原典の表示）"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python、Julia</span><span class="meta-chip meta-level lv-2" title="難易度" aria-label="難易度：初級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>初級</span></div>
 <div class="lesson-prereq"><b>前提レッスン</b><a href="../01-linear-algebra-intuition/index.html">フェーズ01 · 01 線形代数の直観</a><span class="sep">/</span><a href="../02-vectors-matrices-operations/index.html">フェーズ01 · 02 ベクトル、行列、演算</a></div>
+<div class="lesson-glance"><div class="glance-row glance-time"><span class="glance-label">読む時間の目安</span><div class="glance-body"><b>約18分</b><span class="glance-note">読むだけの目安です。コードを書いて動かすなら約75分</span></div></div><div class="glance-row glance-sum"><span class="glance-label">この回でわかること</span><div class="glance-body"><ul><li>回転・拡大縮小・せん断・反射を行列で表し、点に適用する方法</li><li>変換を行列積で合成すると、掛ける順序で結果が変わること</li><li>固有値・固有ベクトルの意味と、PCA や RNN の安定性との関係</li></ul></div></div></div>
 </header>
 <article class="content">
 <div class="motto">行列は空間を書き換える機械です。すべての点に何をするか学べば、変換全体を理解できます。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>回転・拡大縮小・せん断・反射の行列を構築し、それらを2Dおよび3Dの点に適用する</li><li>複数の変換を行列積で合成し、順序が重要であることを検証する</li><li>特性方程式から2×2行列の固有値と固有ベクトルを計算する</li><li>固有値が PCA の方向、RNN の安定性、スペクトラルクラスタリングの挙動を決める理由を説明する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">PCA について読むと、「共分散行列の固有ベクトルを見つける」と書かれています。モデルの安定性について読むと、「すべての固有値の大きさが 1 未満か確認する」と書かれています。データ拡張について読むと、「ランダムな回転を適用する」と書かれています。行列が空間を幾何学的にどう変化させるかを理解するまでは、どれも意味が分かりません。</p><p>行列は単なる数字のグリッドではない。行列は空間的な機械である。回転行列は点を回転させる。スケーリング行列は点を引き伸ばす。せん断行列は点を傾ける。ニューラルネットワークがデータに適用するあらゆる変換は、これらの一つ、またはそれらの合成である。このレッスンでは、これらの操作を具体的に理解できるようにする。</p><h2 id="the-concept" class="">概念</h2><h3 id="transformations-as-matrices">行列としての変換</h3><p>2Dのすべての線形変換は2x2行列で表せる。行列は基底ベクトル [1, 0] と [0, 1] がどこに移動するかを正確に示す。それ以外はすべてそこから導かれる。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph LR
-    subgraph Before["Standard Basis"]
-        e1["e1 = [1, 0] (along x)"]
-        e2["e2 = [0, 1] (along y)"]
+    subgraph Before["標準基底"]
+        e1["e1 = [1, 0]（x方向）"]
+        e2["e2 = [0, 1]（y方向）"]
     end
-    subgraph Transform["Matrix M"]
-        M["M = columns are new basis vectors"]
+    subgraph Transform["行列M"]
+        M["M = 列が新しい&lt;br/&gt;基底ベクトル"]
     end
-    subgraph After["After Transformation M"]
-        e1p["e1' = new x-basis"]
-        e2p["e2' = new y-basis"]
+    subgraph After["Mで変換した後"]
+        e1p["e1' = 新しいx基底"]
+        e2p["e2' = 新しいy基底"]
     end
     e1 --&gt; M --&gt; e1p
     e2 --&gt; M --&gt; e2p</div></div></div></details><h3 id="rotation">回転</h3><p>角度 <span class="math-inline" data-math="inline">\theta</span> による2D回転は、距離と角度を保ちます。すべての点を円弧に沿って動かします。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph LR
-    subgraph Before["Before Rotation"]
+    subgraph Before["回転前"]
         A["A(2, 1)"]
         B["B(0, 2)"]
     end
-    subgraph Rot["Rotate 45 degrees"]
+    subgraph Rot["45度回転"]
         R["R(θ) = [[cos θ, -sin θ], [sin θ, cos θ]]"]
     end
-    subgraph After["After Rotation"]
+    subgraph After["回転後"]
         Ap["A'(0.71, 2.12)"]
         Bp["B'(-1.41, 1.41)"]
     end
     A --&gt; R --&gt; Ap
     B --&gt; R --&gt; Bp</div></div></div></details><p>3Dでは、軸の周りに回転します。各軸には独自の回転行列があります：</p><div class="math-display" data-math="display">\begin{aligned}
-R_z(\theta) &amp;= \begin{bmatrix} \cos\theta &amp; -\sin\theta &amp; 0 \\ \sin\theta &amp; \cos\theta &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix} \quad \text{Rotate around z-axis (x-y plane spins, z stays)} \\[6pt]
-R_x(\theta) &amp;= \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; \cos\theta &amp; -\sin\theta \\ 0 &amp; \sin\theta &amp; \cos\theta \end{bmatrix} \quad \text{Rotate around x-axis (y-z plane spins, x stays)} \\[6pt]
-R_y(\theta) &amp;= \begin{bmatrix} \cos\theta &amp; 0 &amp; \sin\theta \\ 0 &amp; 1 &amp; 0 \\ -\sin\theta &amp; 0 &amp; \cos\theta \end{bmatrix} \quad \text{Rotate around y-axis (x-z plane spins, y stays)}
+R_z(\theta) &amp;= \begin{bmatrix} \cos\theta &amp; -\sin\theta &amp; 0 \\ \sin\theta &amp; \cos\theta &amp; 0 \\ 0 &amp; 0 &amp; 1 \end{bmatrix} \quad \text{z 軸まわりの回転（x-y 平面が回り、z は動かない）} \\[6pt]
+R_x(\theta) &amp;= \begin{bmatrix} 1 &amp; 0 &amp; 0 \\ 0 &amp; \cos\theta &amp; -\sin\theta \\ 0 &amp; \sin\theta &amp; \cos\theta \end{bmatrix} \quad \text{x 軸まわりの回転（y-z 平面が回り、x は動かない）} \\[6pt]
+R_y(\theta) &amp;= \begin{bmatrix} \cos\theta &amp; 0 &amp; \sin\theta \\ 0 &amp; 1 &amp; 0 \\ -\sin\theta &amp; 0 &amp; \cos\theta \end{bmatrix} \quad \text{y 軸まわりの回転（x-z 平面が回り、y は動かない）}
 \end{aligned}</div><h3 id="scaling">スケーリング</h3><p>スケーリングは各軸に沿って独立に伸縮または圧縮する。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">graph LR
-    subgraph Before["Before Scaling"]
+    subgraph Before["拡大縮小前"]
         A["A(2, 1)"]
         B["B(0, 2)"]
     end
-    subgraph Scale["Scale sx=2, sy=0.5"]
+    subgraph Scale["拡大縮小 sx=2, sy=0.5"]
         S["S = [[2, 0], [0, 0.5]]"]
     end
-    subgraph After["After Scaling"]
+    subgraph After["拡大縮小後"]
         Ap["A'(4, 0.5)"]
         Bp["B'(0, 1)"]
     end
     A --&gt; S --&gt; Ap
     B --&gt; S --&gt; Bp</div></div></div></details><h3 id="shearing">せん断</h3><p>せん断は一方の軸を傾け、他方を固定します。長方形を平行四辺形に変えます。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="4"><div class="mermaid mermaid-source" id="mermaid-4">graph LR
-    subgraph Before["Before Shear"]
+    subgraph Before["せん断前"]
         A["A(1, 0)"]
         B["B(0, 1)"]
     end
-    subgraph Shear["Shear in x, k=1"]
+    subgraph Shear["x方向のせん断 k=1"]
         Sh["Shx = [[1, k], [0, 1]]"]
     end
-    subgraph After["After Shear"]
-        Ap["A(1, 0) unchanged"]
-        Bp["B'(1, 1) shifted"]
+    subgraph After["せん断後"]
+        Ap["A(1, 0) 変化なし"]
+        Bp["B'(1, 1) ずれる"]
     end
     A --&gt; Sh --&gt; Ap
     B --&gt; Sh --&gt; Bp</div></div></div></details><p>せん断行列：</p><ul><li><code>Shx = [[1, k], [0, 1]]</code> は <span class="math-inline" data-math="inline">x</span> を <span class="math-inline" data-math="inline">k \cdot y</span> だけシフトします</li><li><code>Shy = [[1, 0], [k, 1]]</code> は <span class="math-inline" data-math="inline">y</span> を <span class="math-inline" data-math="inline">k \cdot x</span> だけシフトします</li></ul><h3 id="reflection">反射</h3><p>反射は点を軸や直線に関して鏡映する。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="5"><div class="mermaid mermaid-source" id="mermaid-5">graph LR
-    subgraph Before["Before Reflection"]
+    subgraph Before["反射前"]
         A["A(2, 1)"]
     end
-    subgraph Reflect["Reflect across y-axis"]
+    subgraph Reflect["y軸で反射"]
         R["[[-1, 0], [0, 1]]"]
     end
-    subgraph After["After Reflection"]
+    subgraph After["反射後"]
         Ap["A'(-2, 1)"]
     end
     A --&gt; R --&gt; Ap</div></div></div></details><p>反射行列:</p><ul><li>y軸に関して反射: <code>[[-1, 0], [0, 1]]</code></li><li>x軸に関して反射: <code>[[1, 0], [0, -1]]</code></li></ul><h3 id="composition-chaining-transformations">合成：変換の連鎖</h3><p>変換 A の後に B を適用することは、その行列を乗算することと同じです：<code>result = B @ A @ point</code>。順序は重要です。回転してから拡大縮小する場合と、拡大縮小してから回転する場合で結果が異なります。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="6"><div class="mermaid mermaid-source" id="mermaid-6">graph LR
-    subgraph Path1["Rotate 90 then Scale (2, 0.5)"]
-        P1["(1, 0)"] --&gt;|"Rotate 90"| P2["(0, 1)"] --&gt;|"Scale"| P3["(0, 0.5)"]
+    subgraph Path1["90度回転してから拡大縮小 (2, 0.5)"]
+        P1["(1, 0)"] --&gt;|"90度回転"| P2["(0, 1)"] --&gt;|"拡大縮小"| P3["(0, 0.5)"]
     end</div></div></div></details><p>合成結果： <code>S @ R = [[0, -2], [0.5, 0]]</code></p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="7"><div class="mermaid mermaid-source" id="mermaid-7">graph LR
-    subgraph Path2["Scale (2, 0.5) then Rotate 90"]
-        Q1["(1, 0)"] --&gt;|"Scale"| Q2["(2, 0)"] --&gt;|"Rotate 90"| Q3["(0, 2)"]
+    subgraph Path2["拡大縮小 (2, 0.5) してから90度回転"]
+        Q1["(1, 0)"] --&gt;|"拡大縮小"| Q2["(2, 0)"] --&gt;|"90度回転"| Q3["(0, 2)"]
     end</div></div></div></details><p>合成結果： <code>R @ S = [[0, -0.5], [2, 0]]</code></p><p>結果が異なる。行列積は可換ではない。</p><h3 id="eigenvalues-and-eigenvectors">固有値と固有ベクトル</h3><p>ほとんどのベクトルは、行列が作用すると方向が変わる。固有ベクトルは特別である。行列はそれらをスケールするだけで、回転させない。スケール倍率が固有値である。</p><pre><button class="code-copy" data-code="A @ v = lambda * v
 
 v is the eigenvector (direction that survives)
@@ -474,7 +475,7 @@ rotated_x = rotation_3d_x(np.pi / <span class="syn-number">2</span>) @ point_3d
 
 <span class="syn-keyword">print</span>(f<span class="syn-string">"\n3D point: {point_3d}"</span>)
 <span class="syn-keyword">print</span>(f<span class="syn-string">"Rotate 90 around z: {np.round(rotated_z, 4)}"</span>)
-<span class="syn-keyword">print</span>(f<span class="syn-string">"Rotate 90 around x: {np.round(rotated_x, 4)}"</span>)</code></pre><h2 id="ship-it" class=" section-ship">成果物にする</h2><p>このレッスンでは、PCA（フェーズ2）とニューラルネットワークの重み分析のための幾何学的基礎を構築します。ここで構築する固有値／固有ベクトルコードは、本番 ML システムにおける次元削減、スペクトルクラスタリング、安定性解析を支えるのと同じアルゴリズムです。</p><h2 id="exercises" class="">演習</h2><ol><li>単位正方形（角は [0,0]、[1,0]、[1,1]、[0,1]）に回転、拡大縮小、せん断を適用します。それぞれの変換後の角を出力します。回転が角間の距離を保つことを確認してください。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li>特性方程式を使って、行列 [[4, 2], [1, 3]] の固有値を手計算で求めてください。次に、ゼロから実装した関数とNumPyで検証してください。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li>3つの変換の合成（30度回転、[1.5, 0.8]によるスケーリング、kx=0.3のせん断）を作成し、円上に配置した8点に適用する。変換前後の座標を出力する。合成行列の行列式を計算し、個々の行列式の積に等しいことを検証する。</li></ol><h3 id="hints">ヒント</h3><p><strong>演習1.</strong> <code>rotation_2d</code>、<code>scaling_2d</code>、<code>shearing_2d</code> を <code>mat_vec_mul</code> を使って各頂点に適用します。回転については、4 辺の長さと 2 本の対角線の長さを変更前と変更後に計算し、いずれも変わらないことを確認します。</p><p><strong>演習2.</strong> 特性方程式 <span class="math-inline" data-math="inline">\lambda^2 - (\text{trace})\lambda + \det = 0</span> を書いて解き、その2つの値の和がトレース（7）、積が行列式（10）になることを確認し、<code>eigenvalues_2x2</code> と <code>np.linalg.eigvals</code> と比較してください。</p><p><strong>演習3.</strong> 3 つの行列を組み立て、せん断には <code>shearing_2d(0.3, 0)</code> を使い、適用順に <code>mat_mul</code> で掛け、その結果を <span class="math-inline" data-math="inline">(\cos\theta, \sin\theta)</span> の 8 点に適用します。回転の行列式は 1、せん断の行列式も 1 なので、合成の <code>det_2x2</code> は <span class="math-inline" data-math="inline">1.5 \times 0.8 = 1.2</span> に等しくなるはずです。</p><h2 id="key-terms" class="">主要用語</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>回転行列</td><td class="col-says">「ものを回転させる」</td><td>距離と角度を保ちながら、点を円弧に沿って動かす直交行列。行列式は常に 1</td></tr><tr><td>スケーリング行列</td><td class="col-says">「ものを大きくする」</td><td>各軸に沿って独立に伸縮または圧縮する対角行列。行列式はスケール係数の積だ。</td></tr><tr><td>せん断行列</td><td class="col-says">「物体を傾ける」</td><td>ある座標を別の座標に比例してシフトし、長方形を平行四辺形に変える行列。行列式は1です。</td></tr><tr><td>反射</td><td class="col-says">「ものを鏡に映す」</td><td>軸や平面に対して空間を反転する行列。行列式は -1 です。</td></tr><tr><td>合成</td><td class="col-says">「2つのことを行う」</td><td>変換行列を掛けて操作を連鎖させます。順序が重要です：B @ AはAを先に適用し、次にBを適用することを意味します。</td></tr><tr><td>固有ベクトル</td><td class="col-says">「特別な方向」</td><td>その行列が回転させず、ただスケールするだけの方向。変換の指紋。</td></tr><tr><td>固有値</td><td class="col-says">「どれだけ伸縮するか」</td><td>行列が固有ベクトルを拡大するスカラー係数。負（反転）や複素数（回転）になり得ます。</td></tr><tr><td>固有分解</td><td class="col-says">「行列を分解する」</td><td>行列を <span class="math-inline" data-math="inline">V D V^{-1}</span> として書き、基本的なスケーリングの方向と大きさに分解する。</td></tr><tr><td>行列式</td><td class="col-says">行列からの単一の数値</td><td>変換が面積（2D）または体積（3D）をスケールする係数。0 は変換が不可逆であることを意味します。</td></tr><tr><td>特性方程式</td><td class="col-says">「固有値はどこから来るか」</td><td><span class="math-inline" data-math="inline">\det(A - \lambda I) = 0</span>。固有値を根とする多項式。</td></tr></tbody></table></div><h2 id="further-reading" class="">参考文献</h2><ul><li><a href="https://www.3blue1brown.com/lessons/linear-transformations" target="_blank" rel="noopener">3Blue1Brown: Linear Transformations</a> -- 行列が空間をどのように変換するかの視覚的な直観</li><li><a href="https://www.3blue1brown.com/lessons/eigenvalues" target="_blank" rel="noopener">3Blue1Brown: Eigenvectors and Eigenvalues</a> -- 固有ベクトルが幾何学的に何を意味するかの最良の視覚的説明</li><li><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" target="_blank" rel="noopener">MIT 18.06 第21回講義: 固有値と固有ベクトル</a> -- Gilbert Strang の古典的な扱い</li></ul>
+<span class="syn-keyword">print</span>(f<span class="syn-string">"Rotate 90 around x: {np.round(rotated_x, 4)}"</span>)</code></pre><h2 id="ship-it" class=" section-ship">成果物にする</h2><p>このレッスンでは、PCA（フェーズ2）とニューラルネットワークの重み分析のための幾何学的基礎を構築します。ここで構築する固有値／固有ベクトルコードは、本番 ML システムにおける次元削減、スペクトルクラスタリング、安定性解析を支えるのと同じアルゴリズムです。</p><h2 id="exercises" class="">演習</h2><ol><li>単位正方形（角は [0,0]、[1,0]、[1,1]、[0,1]）に回転、拡大縮小、せん断を適用します。それぞれの変換後の角を出力します。回転が角間の距離を保つことを確認してください。</li><li>特性方程式を使って、行列 [[4, 2], [1, 3]] の固有値を手計算で求めてください。次に、ゼロから実装した関数とNumPyで検証してください。</li><li>3つの変換の合成（30度回転、[1.5, 0.8]によるスケーリング、kx=0.3のせん断）を作成し、円上に配置した8点に適用する。変換前後の座標を出力する。合成行列の行列式を計算し、個々の行列式の積に等しいことを検証する。</li></ol><h3 id="hints">ヒント</h3><p><strong>演習1.</strong> <code>rotation_2d</code>、<code>scaling_2d</code>、<code>shearing_2d</code> を <code>mat_vec_mul</code> を使って各頂点に適用します。回転については、4 辺の長さと 2 本の対角線の長さを変更前と変更後に計算し、いずれも変わらないことを確認します。</p><p><strong>演習2.</strong> 特性方程式 <span class="math-inline" data-math="inline">\lambda^2 - (\text{トレース})\lambda + \det = 0</span> を書いて解き、その2つの値の和がトレース（7）、積が行列式（10）になることを確認し、<code>eigenvalues_2x2</code> と <code>np.linalg.eigvals</code> と比較してください。</p><p><strong>演習3.</strong> 3 つの行列を組み立て、せん断には <code>shearing_2d(0.3, 0)</code> を使い、適用順に <code>mat_mul</code> で掛け、その結果を <span class="math-inline" data-math="inline">(\cos\theta, \sin\theta)</span> の 8 点に適用します。回転の行列式は 1、せん断の行列式も 1 なので、合成の <code>det_2x2</code> は <span class="math-inline" data-math="inline">1.5 \times 0.8 = 1.2</span> に等しくなるはずです。</p><h2 id="key-terms" class="">主要用語</h2><div class="table-wrap key-terms-table"><table><thead><tr><th>用語</th><th>人々が言うこと</th><th>それが実際に意味するもの</th></tr></thead><tbody><tr><td>回転行列</td><td class="col-says">「ものを回転させる」</td><td>距離と角度を保ちながら、点を円弧に沿って動かす直交行列。行列式は常に 1</td></tr><tr><td>スケーリング行列</td><td class="col-says">「ものを大きくする」</td><td>各軸に沿って独立に伸縮または圧縮する対角行列。行列式はスケール係数の積だ。</td></tr><tr><td>せん断行列</td><td class="col-says">「物体を傾ける」</td><td>ある座標を別の座標に比例してシフトし、長方形を平行四辺形に変える行列。行列式は1です。</td></tr><tr><td>反射</td><td class="col-says">「ものを鏡に映す」</td><td>軸や平面に対して空間を反転する行列。行列式は -1 です。</td></tr><tr><td>合成</td><td class="col-says">「2つのことを行う」</td><td>変換行列を掛けて操作を連鎖させます。順序が重要です：B @ AはAを先に適用し、次にBを適用することを意味します。</td></tr><tr><td>固有ベクトル</td><td class="col-says">「特別な方向」</td><td>その行列が回転させず、ただスケールするだけの方向。変換の指紋。</td></tr><tr><td>固有値</td><td class="col-says">「どれだけ伸縮するか」</td><td>行列が固有ベクトルを拡大するスカラー係数。負（反転）や複素数（回転）になり得ます。</td></tr><tr><td>固有分解</td><td class="col-says">「行列を分解する」</td><td>行列を <span class="math-inline" data-math="inline">V D V^{-1}</span> として書き、基本的なスケーリングの方向と大きさに分解する。</td></tr><tr><td>行列式</td><td class="col-says">行列からの単一の数値</td><td>変換が面積（2D）または体積（3D）をスケールする係数。0 は変換が不可逆であることを意味します。</td></tr><tr><td>特性方程式</td><td class="col-says">「固有値はどこから来るか」</td><td><span class="math-inline" data-math="inline">\det(A - \lambda I) = 0</span>。固有値を根とする多項式。</td></tr></tbody></table></div><h2 id="further-reading" class="">参考文献</h2><ul><li><a href="https://www.3blue1brown.com/lessons/linear-transformations" target="_blank" rel="noopener">3Blue1Brown: Linear Transformations</a> -- 行列が空間をどのように変換するかの視覚的な直観</li><li><a href="https://www.3blue1brown.com/lessons/eigenvalues" target="_blank" rel="noopener">3Blue1Brown: Eigenvectors and Eigenvalues</a> -- 固有ベクトルが幾何学的に何を意味するかの最良の視覚的説明</li><li><a href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" target="_blank" rel="noopener">MIT 18.06 第21回講義: 固有値と固有ベクトル</a> -- Gilbert Strang の古典的な扱い</li></ul>
 </article>
 
 <section class="quiz"><h2>クイズ</h2><p class="quiz-sub">選択肢をタップすると正解と解説が表示されます。</p><div class="quiz-q" data-correct="0"><span class="quiz-stage">事前チェック</span><div class="quiz-question">行列の固有ベクトルとは何か？</div><button type="button" class="quiz-opt">行列を掛けても向きが変わらず、スケールされるだけのベクトル</button><button type="button" class="quiz-opt">ベクトルとして表された行列の対角要素</button><button type="button" class="quiz-opt">行列の最大行</button><button type="button" class="quiz-opt">行列のすべての列に直交するベクトル</button><div class="quiz-exp">固有ベクトル v は Av = λ*v を満たし、行列 A が v の方向を変えずにスカラー因子 λ（固有値）だけを伸縮することを意味する。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">事前チェック</span><div class="quiz-question">2D変換行列の行列式は幾何学的に何を表すか？</div><button type="button" class="quiz-opt">行列が持つ固有ベクトルの数</button><button type="button" class="quiz-opt">行列が適用する回転の角度</button><button type="button" class="quiz-opt">行列が面積をスケールする倍率</button><button type="button" class="quiz-opt">行列のトレース</button><div class="quiz-exp">行列式は変換が面積をどれだけスケールするかを表す。det=1 は面積を保存する（回転）、det=2 は面積を 2 倍にし、det=0 はより低次元に潰し、det=-1 は面積を保存しつつ向きを反転する</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">なぜ行列変換の順序は重要なのか？（つまり、なぜR @ SはS @ Rと異なるのか？）</div><button type="button" class="quiz-opt">片方の順序が他方より大きい行列を生成します</button><button type="button" class="quiz-opt">行列式は順序ごとに異なります</button><button type="button" class="quiz-opt">行列の乗算は交換法則が成り立たない：回転してからスケーリングすると、スケーリングしてから回転する場合と異なる結果になる</button><button type="button" class="quiz-opt">行列の加算は交換法則が成り立たない</button><div class="quiz-exp">行列の乗算は交換法則が成り立たない。(1,0) を 90 度回転してから (2,0.5) でスケーリングすると (0,0.5) になるが、先にスケーリングしてから回転すると (0,2) になる。幾何的な操作は、合成する順序によって結果が変わる。</div></div><div class="quiz-q" data-correct="2"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">リカレントニューラルネットワークでは、重み行列の固有値の大きさが1を超えると何が起こりますか？</div><button type="button" class="quiz-opt">固有値は学習とともに1に収束します</button><button type="button" class="quiz-opt">ネットワークはより安定になります</button><button type="button" class="quiz-opt">出力はタイムステップごとに指数的に増大します（勾配爆発問題）</button><button type="button" class="quiz-opt">ネットワークはより速く学習します</button><div class="quiz-exp">行列による繰り返しの乗算は固有値の方向を増幅します。固有値が 1 より大きいと指数的増加（勾配爆発）が起こり、1 より小さいと指数的減衰（勾配消失）が起こります。</div></div><div class="quiz-q" data-correct="3"><span class="quiz-stage">理解度チェック</span><div class="quiz-question">行列 A = [[2, 1], [1, 2]] の固有値は 3 と 1 です。固有分解 A = V @ D @ V^(-1) は何を明らかにしますか？</div><button type="button" class="quiz-opt">Aはランク1であり、すべてのベクトルを1本の線に写す</button><button type="button" class="quiz-opt">Aは2つの回転に等しい</button><button type="button" class="quiz-opt">すべてのベクトルを2倍の係数で圧縮する</button><button type="button" class="quiz-opt">[1,1] 方向に3倍、[1,-1] 方向は変化しないよう、空間を伸長する</button><div class="quiz-exp">固有値 3 と固有ベクトル [1,1] は、A が対角方向に 3 倍に伸長することを意味する。固有値 1 と固有ベクトル [1,-1] は、A が反対角方向を変化させないことを意味する。D は {3,1} を、V は固有ベクトルを保持する</div></div></section>

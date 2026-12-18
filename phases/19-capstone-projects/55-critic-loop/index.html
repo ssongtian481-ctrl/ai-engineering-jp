@@ -40,31 +40,32 @@
 <nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
 <a href="../../../phases/19-capstone-projects/index.html">19 キャップストーンプロジェクト</a><span>/</span><span>クリティックループ</span></nav>
 <header class="lesson-header"><h1 class="lesson-title">クリティックループ</h1>
-<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-3" title="難易度" aria-label="難易度：中級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>中級</span></div>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip" title="手を動かして学ぶ時間の目安（原典の表示）"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-3" title="難易度" aria-label="難易度：中級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>中級</span></div>
 <div class="lesson-prereq"><b>前提レッスン</b><a href="../50-hypothesis-generator/index.html">フェーズ19 のレッスン50〜53</a></div>
+<div class="lesson-glance"><div class="glance-row glance-time"><span class="glance-label">読む時間の目安</span><div class="glance-body"><b>約7分</b><span class="glance-note">読むだけの目安です。コードを書いて動かすなら約90分</span></div></div><div class="glance-row glance-sum"><span class="glance-label">この回でわかること</span><div class="glance-body"><ul><li>いつも良いと言うクリティックも、いつも修正を求めるクリティックも壊れている理由</li><li>5つの観点でドラフトを採点し、批判を構造化された差分として適用する方法</li><li>スコアの推移から収束を判断し、反復の上限で無限ループを防ぐこと</li></ul></div></div></div>
 </header>
 <article class="content">
 <div class="motto">1回目で「良いと思います」と返すクリティックは壊れています。常に「修正が必要」と返すクリティックも壊れています。意味があるのは収束するクリティックであり、収束は設計して作り込まなければなりません。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>5つの固定次元（明瞭さ、新規性、証拠、方法論、関連研究）で論文ドラフトをスコア化する。</li><li>各ラウンドの批判を、自由形式の書き換えではなく、構造化されたリビジョンの差分として適用する。</li><li>ラウンド間のスコアを比較して収束を検出し、プラトー、目標達成、予算枯渇のいずれかで停止する。</li><li>最大反復予算でラウンドを制限し、収束しないクリティックが無限に実行されないようにする。</li><li>ダッシュボードまたは次のステージがスコアの推移（trajectory）を描画できるよう、ラウンドごとのトレースを出力する。</li></ul></div><div class="lesson-figure" data-figure="ch-critic-converge"></div><h2 id="why-five-fixed-dimensions" class="">なぜ5つの固定次元なのか</h2><p class="drop-cap">自由形式のクリティックは、提案を1段落の文章で返すモデルだ。次のラウンドの改訂は、その段落を漠然とした文脈として扱うだけである。書き直しが批判に対応したかどうかは検証できない。なぜなら、批判に構造がなかったからだ。</p><p>5つの次元がハーネスに契約を与える。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
-    Draft[Paper draft] --&gt; Critic[Critic]
-    Critic --&gt; Scores
-    Scores --&gt; Clar[clarity 0-10]
-    Scores --&gt; Nov[novelty 0-10]
-    Scores --&gt; Ev[evidence 0-10]
-    Scores --&gt; Meth[methodology 0-10]
-    Scores --&gt; Rel[related-work 0-10]
-    Scores --&gt; Revs[revision suggestions]</div></div></div></details><p>スコアはベクトルです。ハーネスは各次元をラウンドにわたって監視します。明確さは高めるが証拠を損なう改訂は、証拠の観点では後退であり、収束チェックはそれを見ます。モデルだけのクリティックにはその保証はできません。</p><h2 id="the-critique-shape" class="">Critique の構造</h2><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">flowchart TB
-    Critique[Critique] --&gt; Scores[scores dict]
-    Critique --&gt; Sugg[suggestions list]
+    Draft["論文の草稿"] --&gt; Critic["批評者"]
+    Critic --&gt; Scores["スコア"]
+    Scores --&gt; Clar["明瞭さ 0-10"]
+    Scores --&gt; Nov["新規性 0-10"]
+    Scores --&gt; Ev["根拠 0-10"]
+    Scores --&gt; Meth["方法論 0-10"]
+    Scores --&gt; Rel["関連研究 0-10"]
+    Scores --&gt; Revs["修正の提案"]</div></div></div></details><p>スコアはベクトルです。ハーネスは各次元をラウンドにわたって監視します。明確さは高めるが証拠を損なう改訂は、証拠の観点では後退であり、収束チェックはそれを見ます。モデルだけのクリティックにはその保証はできません。</p><h2 id="the-critique-shape" class="">Critique の構造</h2><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">flowchart TB
+    Critique[Critique] --&gt; Scores["scores（dict）"]
+    Critique --&gt; Sugg["suggestions（list）"]
     Sugg --&gt; S1[Suggestion: dimension, target, edit]
-    Critique --&gt; Round[round int]
-    Critique --&gt; Reason[overall reason str]</div></div></div></details><p>すべての提案は、改善する次元、対象とするセクション、およびリバイザーが適用できる <code>edit</code> 指示を持ちます。リバイザーも呼び出し可能な関数です。レッスンには、編集指示をセクションへの追加操作として解釈する決定論的リヴィザーが同梱されています。モデル駆動のリヴィザーは同じフィールドをプロンプトとして解釈します。契約は変わりません。</p><h2 id="convergence-rules-in-order" class="">収束規則、順に</h2><p>クリティックループは、3つの条件のいずれかが成立すると終了します。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">flowchart TB
-    Start[Round n complete] --&gt; A{All five dimensions ge target?}
-    A -- yes --&gt; Stop1[converged: target]
-    A -- no --&gt; B{Plateau detected?}
-    B -- yes --&gt; Stop2[converged: plateau]
-    B -- no --&gt; C{Round ge max?}
-    C -- yes --&gt; Stop3[stopped: budget]
-    C -- no --&gt; Next[Run round n plus 1]</div></div></div></details><p>目標は最も厳しいケースです。5つの次元（明確さ、新規性、証拠、方法論、related_work）すべてが <code>&gt;= target_score</code>（デフォルト <code>8.0</code>）に達するまで、ループは成功を返しません。平均が高くても1つの次元が弱ければ不十分です。プラトー検出は現在のラウンドの平均を前ラウンドの平均と比較します。改善が <code>plateau_epsilon</code>（デフォルト <code>0.1</code>）未満の状態が2ラウンド連続すると、ループは <code>plateau</code> で終了します。予算はラウンドのハード上限（デフォルト <code>5</code>）で、<code>budget</code> で終了します。</p><p>順序が重要です。ターゲットがプラトーより優先され、プラトーが予算より優先されます。3ラウンド目が、プラトーもトリガーするのと同じイテレーションでターゲットに到達した場合、結果は<code>plateau</code>ではなく<code>target</code>です。</p><h2 id="why-plateau-detection-runs-over-two-rounds" class="">なぜプラトー検出が2ラウンドにまたがるのか</h2><p>1 回のプラトーはノイズです。実際のクリティックは、ドラフトが固定されていても、決定論的なスコアリングがどの提案がどの順で適用されたかに依存するため、イテレーションごとにわずかに異なるスコアを返します。連続 2 回のプラトーを要求すると、そのノイズを除外できます。ハーネスがプラトーを報告したなら、ドラフトは本当に改善しなくなったということです。</p><h2 id="the-deterministic-critic-in-this-lesson" class="">このレッスンでの決定論的クリティック</h2><p>このレッスンはモデルを呼び出しません。同梱のクリティックは、3つの信号に基づいてドラフトをスコアリングする呼び出し可能なオブジェクトです。平均セクション本文長（明瞭さ）、図の数と引用の数（エビデンス）、論文メタデータの<code>originality_tag</code>フィールド（新規性）です。リバイザーは各スコアを上げる方法を知っています。</p><pre><span class="code-lang">text</span><button class="code-copy" data-code="clarity      grows when the average section body length increases
+    Critique --&gt; Round["round（int）"]
+    Critique --&gt; Reason["全体の理由（str）"]</div></div></div></details><p>すべての提案は、改善する次元、対象とするセクション、およびリバイザーが適用できる <code>edit</code> 指示を持ちます。リバイザーも呼び出し可能な関数です。レッスンには、編集指示をセクションへの追加操作として解釈する決定論的リヴィザーが同梱されています。モデル駆動のリヴィザーは同じフィールドをプロンプトとして解釈します。契約は変わりません。</p><h2 id="convergence-rules-in-order" class="">収束規則、順に</h2><p>クリティックループは、3つの条件のいずれかが成立すると終了します。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">flowchart TB
+    Start["ラウンド n が完了"] --&gt; A{"5 つの観点すべてが&lt;br/&gt;目標以上？"}
+    A -- はい --&gt; Stop1["収束: target"]
+    A -- いいえ --&gt; B{"停滞を検出？"}
+    B -- はい --&gt; Stop2["収束: plateau"]
+    B -- いいえ --&gt; C{"ラウンドが上限以上？"}
+    C -- はい --&gt; Stop3["停止: budget"]
+    C -- いいえ --&gt; Next["ラウンド n+1 を実行"]</div></div></div></details><p>目標は最も厳しいケースです。5つの次元（明確さ、新規性、証拠、方法論、related_work）すべてが <code>&gt;= target_score</code>（デフォルト <code>8.0</code>）に達するまで、ループは成功を返しません。平均が高くても1つの次元が弱ければ不十分です。プラトー検出は現在のラウンドの平均を前ラウンドの平均と比較します。改善が <code>plateau_epsilon</code>（デフォルト <code>0.1</code>）未満の状態が2ラウンド連続すると、ループは <code>plateau</code> で終了します。予算はラウンドのハード上限（デフォルト <code>5</code>）で、<code>budget</code> で終了します。</p><p>順序が重要です。ターゲットがプラトーより優先され、プラトーが予算より優先されます。3ラウンド目が、プラトーもトリガーするのと同じイテレーションでターゲットに到達した場合、結果は<code>plateau</code>ではなく<code>target</code>です。</p><h2 id="why-plateau-detection-runs-over-two-rounds" class="">なぜプラトー検出が2ラウンドにまたがるのか</h2><p>1 回のプラトーはノイズです。実際のクリティックは、ドラフトが固定されていても、決定論的なスコアリングがどの提案がどの順で適用されたかに依存するため、イテレーションごとにわずかに異なるスコアを返します。連続 2 回のプラトーを要求すると、そのノイズを除外できます。ハーネスがプラトーを報告したなら、ドラフトは本当に改善しなくなったということです。</p><h2 id="the-deterministic-critic-in-this-lesson" class="">このレッスンでの決定論的クリティック</h2><p>このレッスンはモデルを呼び出しません。同梱のクリティックは、3つの信号に基づいてドラフトをスコアリングする呼び出し可能なオブジェクトです。平均セクション本文長（明瞭さ）、図の数と引用の数（エビデンス）、論文メタデータの<code>originality_tag</code>フィールド（新規性）です。リバイザーは各スコアを上げる方法を知っています。</p><pre><span class="code-lang">text</span><button class="code-copy" data-code="clarity      grows when the average section body length increases
 novelty      grows when originality_tag is set to &quot;high&quot;
 evidence     grows when a section's figure_refs is non-empty
 methodology  grows when a section titled &quot;Method&quot; exists with body
@@ -74,17 +75,17 @@ evidence     grows when a section's figure_refs is non-empty
 methodology  grows when a section titled <span class="syn-string">"Method"</span> exists with body
 related-work grows when a section titled <span class="syn-string">"Related Work"</span> exists with body</code></pre><p>改訂者は各提案を的を絞った追記として解釈します。第1ラウンド後、ハーネスはスコアが上がるのを観察できます。テストはこの性質を利用し、ループがギャップを縮めることをアサートします。</p><h2 id="the-full-loop-contract" class="">完全なループ契約</h2><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="4"><div class="mermaid mermaid-source" id="mermaid-4">sequenceDiagram
     autonumber
-    participant H as Harness
-    participant C as Critic
-    participant R as Reviser
+    participant H as ハーネス
+    participant C as 批評者
+    participant R as 改訂者
     H-&gt;&gt;C: critique(draft, round=1)
     C--&gt;&gt;H: Critique{scores, suggestions}
     H-&gt;&gt;R: revise(draft, suggestions)
-    R--&gt;&gt;H: revised draft
-    H-&gt;&gt;H: convergence check
-    alt converged
-        H--&gt;&gt;H: stop with reason
-    else continue
+    R--&gt;&gt;H: 改訂後の草稿
+    H-&gt;&gt;H: 収束チェック
+    alt 収束した
+        H--&gt;&gt;H: 理由を付けて停止
+    else 継続
         H-&gt;&gt;C: critique(draft, round=2)
     end</div></div></div></details><p>ハーネスはラウンドカウンタ、トレース、収束チェックを所有します。批評家はスコアを所有します。リビジョンは差分を所有します。3つのうちどれも他の状態には触れません。</p><h2 id="the-trace-output" class="">トレース出力</h2><p>すべてのラウンドは、ラウンド番号、スコアベクトル、提案数、収束判定を含む1つのトレースイベントを出力する。完全なトレースは最終ドラフトと一緒に返される。下流のダッシュボードはラウンドごとのスコアグラフを描画できる。次のレッスンである反復スケジューラーは、ブランチを保持する価値があるかを判断するためにトレースを読む。</p><h2 id="budgets-that-protect-against-bad-critics" class="">悪い批評から守るための予算</h2><p>スコアを改善しない提案ばかり生成するクリティックは、ループを最大反復回数の上限まで回し続けさせます。トレースがそれを可視化します。5ラウンド、スコアは横ばい、判定は<code>budget</code>です。ユーザーはそれをドラフトではなくクリティックのバグだと読み取れます。最終ドラフトだけを表示するやり方では、この診断が隠れてしまいます。トレース優先の設計なら、それが見えるようになります。</p><h2 id="how-to-read-the-code" class="">コードの読み方</h2><p><code>code/main.py</code> は <code>Critique</code>、<code>Suggestion</code>、<code>Critic</code> プロトコル、<code>Reviser</code> プロトコル、<code>CriticLoop</code>、そして決定論的クリティックとそれに対応するリバイザーを返す <code>make_deterministic_critic_pair</code> ファクトリを定義します。レッスンを単体で成立させるため、最小限の <code>Paper</code> の形も含めています。</p><p><code>code/tests/test_critic_loop.py</code> が次をカバーします：1ラウンド後の単調改善、調整済みのドラフトでの目標収束、2回の平坦なラウンド後のプラトー検出、改善提案がない場合の予算枯渇、改訂者による提案の適用、トレースの形状。</p><h2 id="going-further" class="">さらに進む</h2><p>実際の実装では、2つの拡張が必要になるでしょう。まず、次元重み付けです。ワークショップ向けの論文は方法論よりも新規性を重視し、ジャーナルはその逆です。収束チェックは重み付き平均になります。次に、ペアのクリティックです。1つ目のクリティックが採点し、2つ目のクリティックがリバイザーに渡す前に提案を審査します。どちらも価値を追加し、どちらも同じ <code>Critique</code> 形状で合成できます。</p><p>このレッスンが賭けているのはスコアベクトルである。批評が構造化されていれば、収束ルール、ダッシュボード、ペアのクリティックといった他のあらゆる改善を、ループを変えずに差し込める。</p>
 </article>

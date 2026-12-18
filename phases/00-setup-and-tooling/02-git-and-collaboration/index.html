@@ -40,15 +40,16 @@
 <nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
 <a href="../../../phases/00-setup-and-tooling/index.html">00 セットアップとツール</a><span>/</span><span>Git とコラボレーション</span></nav>
 <header class="lesson-header"><h1 class="lesson-title">Git とコラボレーション</h1>
-<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>学ぶ</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約30分</span><span class="meta-chip meta-level lv-1" title="難易度" aria-label="難易度：入門"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>入門</span></div>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>学ぶ</b></span><span class="meta-chip" title="手を動かして学ぶ時間の目安（原典の表示）"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約30分</span><span class="meta-chip meta-level lv-1" title="難易度" aria-label="難易度：入門"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>入門</span></div>
 <div class="lesson-prereq"><b>前提レッスン</b><a href="../01-dev-environment/index.html">フェーズ00 · 01 開発環境</a></div>
+<div class="lesson-glance"><div class="glance-row glance-time"><span class="glance-label">読む時間の目安</span><div class="glance-body"><b>約5分</b><span class="glance-note">読むだけの目安です。コードを書いて動かすなら約30分</span></div></div><div class="glance-row glance-sum"><span class="glance-label">この回でわかること</span><div class="glance-body"><ul><li>作業を失わず、壊しても戻せるようにするための Git の基本</li><li>add・commit・push の日常の流れと、実験用ブランチの切り方</li><li>コースのリポジトリをフォークし、自分の進捗を push する方法</li></ul></div></div></div>
 </header>
 <article class="content">
 <div class="motto">バージョン管理は任意ではない。ここで構築するすべての実験、すべてのモデル、すべてのレッスンを追跡する。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>git の身元を設定し、add、commit、push の日常ワークフローを使う。</li><li>mainを壊さずに、分離された実験用のブランチを作成およびマージする</li><li>モデルチェックポイントと大きなバイナリファイルを除外する <code>.gitignore</code> を書きます。</li><li><code>git log</code> でコミット履歴をたどり、プロジェクトの進化を理解する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">20のフェーズにわたって数百のコードファイルを書くことになります。バージョン管理がなければ作業を失い、取り消せないものを壊し、他の人と協働する手段もなくなります。</p><p>Git はツールです。GitHub はコードが存在する場所です。このレッスンでは、このコースに必要なことだけを扱い、それ以上は扱いません。</p><h2 id="the-concept" class="">概念</h2><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">sequenceDiagram
-    participant WD as Working Directory
-    participant SA as Staging Area
-    participant LR as Local Repo
-    participant R as Remote (GitHub)
+    participant WD as 作業ディレクトリ
+    participant SA as ステージングエリア
+    participant LR as ローカルリポジトリ
+    participant R as リモート（GitHub）
     WD-&gt;&gt;SA: git add
     SA-&gt;&gt;LR: git commit
     LR-&gt;&gt;R: git push

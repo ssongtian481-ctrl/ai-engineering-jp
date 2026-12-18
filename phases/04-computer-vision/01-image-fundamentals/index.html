@@ -40,20 +40,21 @@
 <nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
 <a href="../../../phases/04-computer-vision/index.html">04 コンピュータビジョン</a><span>/</span><span>画像の基礎 — ピクセル、チャンネル、色空間</span></nav>
 <header class="lesson-header"><h1 class="lesson-title">画像の基礎 — ピクセル、チャンネル、色空間</h1>
-<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約45分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-1" title="難易度" aria-label="難易度：入門"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>入門</span></div>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip" title="手を動かして学ぶ時間の目安（原典の表示）"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約45分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-1" title="難易度" aria-label="難易度：入門"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>入門</span></div>
 <div class="lesson-prereq"><b>前提レッスン</b><a href="../../01-math-foundations/12-tensor-operations/index.html">フェーズ01 · 12 テンソル演算</a><span class="sep">/</span><a href="../../03-deep-learning-core/11-intro-to-pytorch/index.html">フェーズ03 · 11 PyTorch入門</a></div>
+<div class="lesson-glance"><div class="glance-row glance-time"><span class="glance-label">読む時間の目安</span><div class="glance-body"><b>約25分</b><span class="glance-note">読むだけの目安です。コードを書いて動かすなら約45分</span></div></div><div class="glance-row glance-sum"><span class="glance-label">この回でわかること</span><div class="glance-body"><ul><li>画像がピクセルの数値配列としてどのように表されるか</li><li>HWCとCHWの並び、データ型、RGB・グレースケール・HSVなどの色空間の違い</li><li>事前学習済みモデルが期待する形に正規化・リサイズする前処理の方法</li></ul></div></div></div>
 </header>
 <article class="content">
 <div class="motto">画像は光サンプルのテンソルである。あなたがこれから使うあらゆるビジョンモデルは、この1つの事実から始まる。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>連続的なシーンがどのようにピクセルに離散化されるのか、またサンプリング／量子化の決定が、後段のすべてのモデルの性能上限をどのように決めるのかを説明する</li><li>画像をNumPy配列として読み、切り分け、検査し、HWCとCHWのレイアウトを流暢に切り替える</li><li>RGB、グレースケール、HSV、YCbCr間で変換し、各色空間が存在する理由を説明できる</li><li>事前学習済み PyTorch のビジョンモデルが期待する通りに、ピクセルレベルの前処理（正規化、標準化、リサイズ、チャネルファースト化）を適用する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">あなたが読むすべての論文、ダウンロードするすべての事前学習済み重み、呼び出すすべての視覚APIは、入力の特定のエンコーディングを前提とします。モデルが <code>float32</code> を求めている場所に <code>uint8</code> 画像を渡しても実行はされます——そして静かにゴミを生成します。RGBで訓練されたネットワークにBGRを渡すと、精度は10ポイント低下します。チャネルファーストを期待するモデルにチャネルラストの入力を渡すと、最初の畳み込み層は高さを特徴チャネルとして扱います。これのどれもエラーを出しません。ただメトリクスを台無しにし、ファイルの読み込み方にあるバグを1週間探すことになります。</p><p>畳み込みが何の上をスライドしているか分かれば、複雑ではありません。難しいのは、「画像」とはカメラ、JPEGデコーダ、PIL、OpenCV、torchvision、CUDAカーネルにとってそれぞれ別のものだということです。各スタックは独自の軸の順序、バイト範囲、チャネルの規約を持ちます。これらを正確に把握できないビジョンエンジニアは、壊れたパイプラインをデプロイしてしまいます。</p><p>このレッスンでは、フェーズの残りのレッスンがその上に積み上がるよう、基盤を固めます。終えるころには、ピクセルとは何か、なぜピクセルあたり1つではなく3つの数値があるのか、「ImageNet 統計で正規化する」が実際に何をするのか、そしてこのフェーズの他のすべてのレッスンが前提とする2〜3のレイアウト間をどう行き来するのかを知るようになります。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-full-preprocessing-pipeline-at-a-glance">前処理パイプラインの全体像</h3><p>すべての本番用ビジョンシステムは、同じ可逆変換のシーケンスです。1ステップでも間違えると、モデルは学習時とは異なる入力を受け取ることになります。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
-    A["Image file&lt;br/&gt;(JPEG/PNG)"] --&gt; B["Decode&lt;br/&gt;uint8 HWC"]
-    B --&gt; C["Convert&lt;br/&gt;colorspace&lt;br/&gt;(RGB/BGR/YCbCr)"]
-    C --&gt; D["Resize&lt;br/&gt;shorter side"]
-    D --&gt; E["Center crop&lt;br/&gt;model size"]
-    E --&gt; F["Divide by 255&lt;br/&gt;float32 [0,1]"]
-    F --&gt; G["Subtract mean&lt;br/&gt;Divide by std"]
-    G --&gt; H["Transpose&lt;br/&gt;HWC → CHW"]
-    H --&gt; I["Batch&lt;br/&gt;CHW → NCHW"]
-    I --&gt; J["Model"]
+    A["画像ファイル&lt;br/&gt;（JPEG/PNG）"] --&gt; B["デコード&lt;br/&gt;uint8 HWC"]
+    B --&gt; C["色空間を変換&lt;br/&gt;（RGB/BGR/YCbCr）"]
+    C --&gt; D["リサイズ&lt;br/&gt;短辺を基準に"]
+    D --&gt; E["中央切り抜き&lt;br/&gt;モデルの入力サイズ"]
+    E --&gt; F["255で割る&lt;br/&gt;float32 [0,1]"]
+    F --&gt; G["平均を引く&lt;br/&gt;標準偏差で割る"]
+    G --&gt; H["転置&lt;br/&gt;HWC → CHW"]
+    H --&gt; I["バッチ化&lt;br/&gt;CHW → NCHW"]
+    I --&gt; J["モデル"]
 
     style A fill:#fef3c7,stroke:#d97706
     style J fill:#ddd6fe,stroke:#7c3aed
@@ -113,15 +114,15 @@ v |R G B|R G B|R G B|                   v |G G G G G G|
    almost every image file on disk       frameworks, cuDNN kernels</code></pre><p>CHW が存在するのは、畳み込みカーネルが H と W に沿ってスライドするからだ。チャネル軸を先頭に置くと、各カーネルはチャネルごとに連続した2D平面を扱えるため、ベクトル化しやすい。一方、ディスク上のフォーマットが HWC なのは、センサーから走査線が出力される順序と一致するからだ。</p><p>これから何度も書くことになる1行の変換：</p><pre><button class="code-copy" data-code="img_chw = img_hwc.transpose(2, 0, 1)      # NumPy
 img_chw = img_hwc.permute(2, 0, 1)        # PyTorch tensor">Copy</button><code>img_chw = img_hwc.transpose(<span class="syn-number">2</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>)      <span class="syn-comment"># NumPy</span>
 img_chw = img_hwc.permute(<span class="syn-number">2</span>, <span class="syn-number">0</span>, <span class="syn-number">1</span>)        <span class="syn-comment"># PyTorch tensor</span></code></pre><p>メモリレイアウトを図示すると：</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">flowchart TB
-    subgraph HWC["HWC — pixels stored interleaved (PIL, OpenCV, JPEG)"]
-        H1["row 0: R G B | R G B | R G B ..."]
-        H2["row 1: R G B | R G B | R G B ..."]
-        H3["row 2: R G B | R G B | R G B ..."]
+    subgraph HWC["HWC — 画素ごとにチャネルを交互に格納（PIL, OpenCV, JPEG）"]
+        H1["行 0: R G B | R G B | R G B ..."]
+        H2["行 1: R G B | R G B | R G B ..."]
+        H3["行 2: R G B | R G B | R G B ..."]
     end
-    subgraph CHW["CHW — channels stored as stacked planes (PyTorch, cuDNN)"]
-        C1["plane R: entire H x W of red values"]
-        C2["plane G: entire H x W of green values"]
-        C3["plane B: entire H x W of blue values"]
+    subgraph CHW["CHW — チャネルを平面として重ねて格納（PyTorch, cuDNN）"]
+        C1["R の面: H x W 全体の赤の値"]
+        C2["G の面: H x W 全体の緑の値"]
+        C3["B の面: H x W 全体の青の値"]
     end
     HWC --&gt;|"transpose(2, 0, 1)"| CHW
     CHW --&gt;|"transpose(1, 2, 0)"| HWC</div></div></div></details><h3 id="byte-ranges-and-dtype">バイト範囲とdtype</h3><p>主に3つの慣習があります：</p><div class="table-wrap"><table><thead><tr><th>慣習</th><th>dtype</th><th>範囲</th><th>見かける場所</th></tr></thead><tbody><tr><td>生（Raw）</td><td><code>uint8</code></td><td>[0, 255]</td><td>ディスク上のファイル、PIL、OpenCVの出力</td></tr><tr><td>正規化済み</td><td><code>float32</code></td><td>[0.0, 1.0]</td><td><code>img.astype('float32') / 255</code>の後</td></tr><tr><td>標準化済み</td><td><code>float32</code></td><td>おおむね[-2, +2]</td><td>平均を引いて標準偏差で割ったあと</td></tr></tbody></table></div><p>畳み込みネットワークは標準化された入力で訓練されました。ImageNet の統計値 <code>mean=[0.485, 0.456, 0.406]</code>、<code>std=[0.229, 0.224, 0.225]</code> は、ImageNet の訓練セット全体での 3 チャンネルの算術平均と標準偏差で、[0, 1] に正規化されたピクセルで計算されています。標準化された float を期待するモデルに生の <code>uint8</code> を入力するのは、応用ビジョンで最もよくある、エラーの出ない失敗です。</p><h3 id="color-spaces-and-why-they-exist">色空間と、それがなぜ存在するのか</h3><p>RGBはキャプチャ形式ですが、モデルにとって常に最も有用な表現とは限りません。</p><pre><button class="code-copy" data-code=" RGB               HSV                       YCbCr / YUV
@@ -146,7 +147,7 @@ img_chw = img_hwc.permute(<span class="syn-number">2</span>, <span class="syn-nu
                    color thresholding, UI    codecs compress the chroma
                    sliders, simple filters   channels harder because the
                                              human eye is less sensitive
-                                             to chroma detail than to Y.</code></pre><p>現代の CNN のほとんどは RGB を入力にします。他の空間に出会うのは次の場合です：</p><ul><li><strong>HSV</strong> — 古典的な CV コード、色ベースのセグメンテーション、ホワイトバランス。</li><li><strong>YCbCr</strong> — JPEG の内部構造、ビデオパイプライン、Y のみで動作する超解像モデルを扱うとき。</li><li><strong>グレースケール</strong> — OCR、文書モデル、色が信号ではなく攪乱要因になるあらゆるケース。</li></ul><p>RGB からのグレースケール変換は単純平均ではなく重み付き和です。人間の目は赤や青よりも緑に敏感だからです：</p><div class="math-display" data-math="display">Y = 0.299 R + 0.587 G + 0.114 B \qquad \text{(ITU-R BT.601, the classic weights)}</div><h3 id="aspect-ratio-resizing-and-interpolation">アスペクト比、リサイズ、補間</h3><p>すべてのモデルには固定の入力サイズがあります（ほとんどの ImageNet 分類器では 224x224、最新の検出器では 384x384 や 512x512）。手元の画像がこれと一致することはまずありません。重要なリサイズ方法は 3 つです：</p><ul><li><strong>短い辺をリサイズしてから中央クロップ</strong> — 標準のImageNetレシピ。アスペクト比を保ち、端のピクセル帯を捨てる。</li><li><strong>リサイズとパディング</strong> — アスペクト比とすべてのピクセルを保持し、黒帯を追加する。検出とOCRの標準。</li><li><strong>目標に直接リサイズ</strong> — 画像を引き伸ばす。計算が安く、形状は歪むが、多くの分類タスクには問題ない。</li></ul><p>補間方法は、新しいグリッドが古いグリッドと揃わないときに中間ピクセルをどう計算するかを決めます：</p><pre><button class="code-copy" data-code="Nearest neighbour     fastest, blocky, only choice for masks/labels
+                                             to chroma detail than to Y.</code></pre><p>現代の CNN のほとんどは RGB を入力にします。他の空間に出会うのは次の場合です：</p><ul><li><strong>HSV</strong> — 古典的な CV コード、色ベースのセグメンテーション、ホワイトバランス。</li><li><strong>YCbCr</strong> — JPEG の内部構造、ビデオパイプライン、Y のみで動作する超解像モデルを扱うとき。</li><li><strong>グレースケール</strong> — OCR、文書モデル、色が信号ではなく攪乱要因になるあらゆるケース。</li></ul><p>RGB からのグレースケール変換は単純平均ではなく重み付き和です。人間の目は赤や青よりも緑に敏感だからです：</p><div class="math-display" data-math="display">Y = 0.299 R + 0.587 G + 0.114 B \qquad \text{（ITU-R BT.601、古典的な重み）}</div><h3 id="aspect-ratio-resizing-and-interpolation">アスペクト比、リサイズ、補間</h3><p>すべてのモデルには固定の入力サイズがあります（ほとんどの ImageNet 分類器では 224x224、最新の検出器では 384x384 や 512x512）。手元の画像がこれと一致することはまずありません。重要なリサイズ方法は 3 つです：</p><ul><li><strong>短い辺をリサイズしてから中央クロップ</strong> — 標準のImageNetレシピ。アスペクト比を保ち、端のピクセル帯を捨てる。</li><li><strong>リサイズとパディング</strong> — アスペクト比とすべてのピクセルを保持し、黒帯を追加する。検出とOCRの標準。</li><li><strong>目標に直接リサイズ</strong> — 画像を引き伸ばす。計算が安く、形状は歪むが、多くの分類タスクには問題ない。</li></ul><p>補間方法は、新しいグリッドが古いグリッドと揃わないときに中間ピクセルをどう計算するかを決めます：</p><pre><button class="code-copy" data-code="Nearest neighbour     fastest, blocky, only choice for masks/labels
 Bilinear              fast, smooth, default for most image resizing
 Bicubic               slower, sharper on upscaling
 Lanczos               slowest, best quality, used for final display">Copy</button><code>Nearest neighbour     fastest, blocky, only choice <span class="syn-keyword">for</span> masks/labels

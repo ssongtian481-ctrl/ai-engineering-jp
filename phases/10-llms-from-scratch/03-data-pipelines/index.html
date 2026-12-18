@@ -40,17 +40,18 @@
 <nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
 <a href="../../../phases/10-llms-from-scratch/index.html">10 ゼロから作るLLM</a><span>/</span><span>事前学習のためのデータパイプライン</span></nav>
 <header class="lesson-header"><h1 class="lesson-title">事前学習のためのデータパイプライン</h1>
-<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-3" title="難易度" aria-label="難易度：中級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>中級</span></div>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip" title="手を動かして学ぶ時間の目安（原典の表示）"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-3" title="難易度" aria-label="難易度：中級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>中級</span></div>
 <div class="lesson-prereq"><b>前提レッスン</b><a href="../01-tokenizers/index.html">フェーズ10 · 01 トークナイザ: BPE、WordPiece、SentencePiece</a><span class="sep">/</span><a href="../02-building-a-tokenizer/index.html">フェーズ10 · 02 トークナイザをゼロから構築する</a></div>
+<div class="lesson-glance"><div class="glance-row glance-time"><span class="glance-label">読む時間の目安</span><div class="glance-body"><b>約27分</b><span class="glance-note">読むだけの目安です。コードを書いて動かすなら約90分</span></div></div><div class="glance-row glance-sum"><span class="glance-label">この回でわかること</span><div class="glance-body"><ul><li>モデルの質が学習データで決まり、汚いデータはそのまま出力に表れること</li><li>テキストのクリーニング、MinHashによる重複除去、系列のパッキングの方法</li><li>大量のテキストを学習用のバッチに流すデータローダーの組み立て方</li></ul></div></div></div>
 </header>
 <article class="content">
 <div class="motto">モデルは鏡です。与えられたデータをそのまま反映します。ゴミを入れれば、流暢さは完璧なままゴミを反映します。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>テラバイト単位のテキストを、すべてメモリに読み込まずに、トークン化、チャンク化、シャッフル、バッチ処理を行うストリーミングデータパイプラインを構築する</li><li>実際の事前学習パイプラインで使われるデータ品質フィルタ（重複排除、言語検出、コンテンツフィルタリング）を実装する</li><li>適切な注意マスクと文書境界の処理を備えた、固定長の学習シーケンスを作成する</li><li>データローダーが GPU トレーニングの速度に追従していることを確認するため、パイプラインのスループットをプロファイルする</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">トークナイザがあります。今、データが必要です。</p><p>データセットではない。CSV ファイルでもない。テラバイト単位のテキスト — クリーニングされ、重複が排除され、品質のためにフィルタされ、固定長のシーケンスにトークン化され、8 GPU のクラスタが次のバッチを一切待たずに済むほど高速に、ランダム化されたバッチで配信されるテキストだ。</p><p>ほとんどの人はLLMのトレーニングはモデルのアーキテクチャの話だと考えます。違います。Llama 3は15.6兆トークンを使用しました。GPT-3は3000億トークン。DeepSeek-V2は8.1兆トークン。3つすべてのアーキテクチャはほぼ同じで、アテンション層とフィードフォワード層からなるTransformerブロックを積み重ねたものです。出力品質の違いは、圧倒的にデータから来ます。</p><p>DeepMindのChinchilla論文はこれを精密にしました。与えられた計算予算に対して、モデルパラメータと学習トークンの最適な比率があります。Chinchillaは、2022年のほとんどのモデルが著しく未学習であったこと — 見たデータ量に対してパラメータが多すぎたこと — を示しました。1.4兆トークンで学習した70Bパラメータモデル（Chinchilla最適）は、3000億トークンで学習した280Bモデル（Gopher）を上回りました。</p><p>あなたのデータパイプラインは、モデルが言語を学ぶのかノイズを学ぶのかを決めます。</p><h2 id="the-concept" class="">概念</h2><h3 id="where-the-data-comes-from">データの出所</h3><p>すべての大規模言語モデルはさまざまなソースのミックスで学習される。正確な構成はほとんどのラボにとって厳重に守られた秘密だが、カテゴリを理解するには十分なことは分かっている。</p><div class="table-wrap"><table><thead><tr><th>ソース</th><th>サイズ</th><th>品質</th><th>利用者</th></tr></thead><tbody><tr><td>Common Crawl</td><td>約 250 TB（生データ）</td><td>低（重いフィルタリングが必要）</td><td>GPT-3、Llama、ほとんどのオープンモデル</td></tr><tr><td>Wikipedia</td><td>約 20 GB</td><td>高</td><td>すべての主要なLLM</td></tr><tr><td>GitHub コード</td><td>約 1 TB+</td><td>中程度（重複が多く、デッドコードあり）</td><td>StarCoder、CodeLlama、DeepSeek-Coder</td></tr><tr><td>書籍（BookCorpus、Pile）</td><td>約 100 GB</td><td>高</td><td>GPT-2、GPT-3、初期モデル</td></tr><tr><td>学術論文（arXiv、S2ORC）</td><td>約 100 GB</td><td>STEM向けに高い</td><td>Llama、Galactica</td></tr><tr><td>StackOverflow、Reddit</td><td>約 100 GB</td><td>中程度</td><td>Llama、Falcon</td></tr><tr><td>キュレーション済みのウェブ（C4、RefinedWeb）</td><td>約 5 TB</td><td>中程度から高い（事前フィルタ済み）</td><td>T5、Falcon</td></tr></tbody></table></div><p>Llama 3はデータミックスを開示しました。およそ50%がウェブデータ、25%がコード、13%が書籍および学術論文、8%が数学データ、4%が多言語ウェブデータです。合計は15.6兆トークンで、5TBを超える生テキストのソースから得られました。</p><p>比は総サイズと同じくらい重要である。Webデータが多すぎるとモデルはRedditの物真似になる。コードが少なすぎるとプログラムできない。数学が少なすぎると推論に失敗する。このミックスを正しくすることはLLMの学習で最も難しい部分の一つであり、公式は存在しない――実験と評価が必要である。</p><h3 id="data-cleaning">データクリーニング</h3><p>Raw の Web データは汚い。典型的な Common Crawl のダンプには次のものが含まれる：</p><ul><li>HTMLタグとJavaScript</li><li>定型ヘッダー、フッター、ナビゲーションメニュー</li><li>重複ページ（完全一致と近重複）</li><li>機械生成のスパム</li><li>個人を特定できる情報（PII）</li><li>低品質テキスト（キーワードの一覧、SEO スパム）</li><li>テキストとしてエンコードされた非テキストコンテンツ</li></ul><p>このクリーニングは任意ではない。一貫した段落を生成するモデルと、製品一覧と混ざった HTML タグを出力するモデルとの差である。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph TD
-    A[Raw Text] --&gt; B[HTML Strip]
-    B --&gt; C[Language Detection]
-    C --&gt; D[Quality Filter]
-    D --&gt; E[Deduplication]
-    E --&gt; F[PII Removal]
-    F --&gt; G[Clean Text]
+    A["生テキスト"] --&gt; B["HTML除去"]
+    B --&gt; C["言語判定"]
+    C --&gt; D["品質フィルタ"]
+    D --&gt; E["重複除去"]
+    E --&gt; F["個人情報（PII）除去"]
+    F --&gt; G["クリーンなテキスト"]
 
     style A fill:#1a1a2e,stroke:#e94560,color:#fff
     style B fill:#1a1a2e,stroke:#e94560,color:#fff
@@ -59,12 +60,12 @@
     style E fill:#1a1a2e,stroke:#e94560,color:#fff
     style F fill:#1a1a2e,stroke:#e94560,color:#fff
     style G fill:#1a1a2e,stroke:#e94560,color:#fff</div></div></div></details><p>各ステップはノイズのカテゴリを1つ排除する：</p><p><strong>HTML の除去：</strong> すべてのマークアップを削除する。可視テキストのみを残す。<code>trafilatura</code> や <code>readability</code> のようなライブラリは、ナビゲーション、広告、定型的な不要部分を捨てながら記事コンテンツを抽出する。</p><p><strong>言語検出：</strong> fastText の言語識別モデル（lid.176.bin）を使って各文書を分類する。ターゲット言語に絞り込む。英語と分類されても信頼度が 0.8 未満なら、クリーンな英語ではない可能性が高い。</p><p><strong>品質フィルタリング:</strong> ここが面白くなるところです。RefinedWeb（Falconの裏付けとなるデータセット）はパープレキシティベースのフィルタを使用します。Wikipediaで小さな言語モデルを学習させ、その後、各ドキュメントをスコアリングします。パープレキシティが高い場合、そのドキュメントはWikipediaと似ていない可能性が高い — つまりスパム、キーワードリスト、または機械生成コンテンツです。パープレキシティがしきい値を超えるドキュメントは削除されます。</p><p><strong>重複排除：</strong> 最も影響の大きいクリーニング手順です。Common Crawl には、法的免責事項、Cookie 通知、利用規約など、膨大な数の重複ページが含まれています。重複データで学習すると計算が無駄になり、モデルが特定の箇所を逐語的に記憶して再生する可能性があります。</p><p><strong>PIIの除去：</strong> 名前、メールアドレス、電話番号、社会保障番号。構造化されたPIIには正規表現ベースの検出を、文脈内の名前にはNERモデルを使用する。</p><h3 id="deduplication-with-minhash">MinHashによる重複除去</h3><p>完全一致の重複排除は簡単だ：各ドキュメントをハッシュし、重複を削除する。しかし本当の問題は近重複にある。周囲の広告が少し異なる同じニュース記事の2つのコピーは近重複だ。内容は95%同一だが、バイト単位では異なる。</p><p>MinHash＋Locality-Sensitive Hashing（LSH）がこれを効率的に解決する。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph LR
-    A[Document] --&gt; B[Shingling]
-    B --&gt; C[MinHash Signature]
-    C --&gt; D[LSH Buckets]
-    D --&gt; E[Candidate Pairs]
-    E --&gt; F[Jaccard Similarity]
-    F --&gt; G[Deduplicated Set]
+    A["文書"] --&gt; B["シングリング"]
+    B --&gt; C["MinHash署名"]
+    C --&gt; D["LSHバケット"]
+    D --&gt; E["候補ペア"]
+    E --&gt; F["Jaccard類似度"]
+    F --&gt; G["重複除去済みの集合"]
 
     style A fill:#1a1a2e,stroke:#e94560,color:#fff
     style B fill:#1a1a2e,stroke:#e94560,color:#fff
@@ -72,15 +73,15 @@
     style D fill:#1a1a2e,stroke:#e94560,color:#fff
     style E fill:#1a1a2e,stroke:#e94560,color:#fff
     style F fill:#1a1a2e,stroke:#e94560,color:#fff
-    style G fill:#1a1a2e,stroke:#e94560,color:#fff</div></div></div></details><p>そのアイデア:</p><ol><li><strong>シングリング（shingling）：</strong> 各ドキュメントを n グラムの集合に変換します（例：単語または文字の 5 グラム）。「the quick brown fox」を 3 語のシングルで変換すると {"the quick brown", "quick brown fox"} になります。</li></ol><ol start="2" style="counter-reset: ol-counter 1"><li><strong>MinHash:</strong> 各文書のシングル集合について、k 個のハッシュ値を計算する。各ハッシュ値は、それぞれ異なるハッシュ関数を適用したときの全シングルの最小ハッシュ値である。これにより、任意の 2 つの文書間の Jaccard 類似度を近似する固定サイズの「シグネチャ」ができる。</li></ol><ol start="3" style="counter-reset: ol-counter 2"><li><strong>LSH:</strong> MinHash署名のバンドに基づいて文書をバケットにグループ化する。同じバケット内の文書は候補の準重複である。これによりすべてのペアを比較する必要がなくなり、候補だけを比較すればよい。</li></ol><ol start="4" style="counter-reset: ol-counter 3"><li><strong>検証：</strong> 各候補ペアについて正確なJaccard類似度を計算する。類似度がしきい値（通常0.8）を超える場合は、1つのコピーを削除する。</li></ol><p>Llamaチームは、重複排除によってWebデータの約38%を削除したと報告しました。これは小さくない数です。Common Crawlの3分の1以上が重複または近重複コンテンツです。</p><h3 id="sequence-packing">シーケンスパッキング</h3><p>あなたのモデルは固定長の入力シーケンスを期待します。ドキュメントは可変長です。50 トークンのものもあれば、50,000 トークンのものもあります。</p><p>素朴なアプローチ：各文書を最大系列長までパディングします。これは、学習に寄与しないパディングトークンに莫大な計算を浪費します。</p><p>より良いアプローチ：複数の文書を 1 つの系列に詰め込み、系列終了トークンで区切る。2048 トークンの系列には、[EOS] トークンを挟んで連結された 3 つの短い文書が含まれることがある。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">graph TD
-    subgraph Naive Packing
-        A1["Doc A (200 tokens)"] --&gt; P1["[PAD] x 1848"]
-        A2["Doc B (500 tokens)"] --&gt; P2["[PAD] x 1548"]
-        A3["Doc C (100 tokens)"] --&gt; P3["[PAD] x 1948"]
+    style G fill:#1a1a2e,stroke:#e94560,color:#fff</div></div></div></details><p>そのアイデア:</p><ol><li><strong>シングリング（shingling）：</strong> 各ドキュメントを n グラムの集合に変換します（例：単語または文字の 5 グラム）。「the quick brown fox」を 3 語のシングルで変換すると {"the quick brown", "quick brown fox"} になります。</li><li><strong>MinHash:</strong> 各文書のシングル集合について、k 個のハッシュ値を計算する。各ハッシュ値は、それぞれ異なるハッシュ関数を適用したときの全シングルの最小ハッシュ値である。これにより、任意の 2 つの文書間の Jaccard 類似度を近似する固定サイズの「シグネチャ」ができる。</li><li><strong>LSH:</strong> MinHash署名のバンドに基づいて文書をバケットにグループ化する。同じバケット内の文書は候補の準重複である。これによりすべてのペアを比較する必要がなくなり、候補だけを比較すればよい。</li><li><strong>検証：</strong> 各候補ペアについて正確なJaccard類似度を計算する。類似度がしきい値（通常0.8）を超える場合は、1つのコピーを削除する。</li></ol><p>Llamaチームは、重複排除によってWebデータの約38%を削除したと報告しました。これは小さくない数です。Common Crawlの3分の1以上が重複または近重複コンテンツです。</p><h3 id="sequence-packing">シーケンスパッキング</h3><p>あなたのモデルは固定長の入力シーケンスを期待します。ドキュメントは可変長です。50 トークンのものもあれば、50,000 トークンのものもあります。</p><p>素朴なアプローチ：各文書を最大系列長までパディングします。これは、学習に寄与しないパディングトークンに莫大な計算を浪費します。</p><p>より良いアプローチ：複数の文書を 1 つの系列に詰め込み、系列終了トークンで区切る。2048 トークンの系列には、[EOS] トークンを挟んで連結された 3 つの短い文書が含まれることがある。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="3"><div class="mermaid mermaid-source" id="mermaid-3">graph TD
+    subgraph Naive["単純なパッキング"]
+        A1["文書A（200トークン）"] --&gt; P1["[PAD] x 1848"]
+        A2["文書B（500トークン）"] --&gt; P2["[PAD] x 1548"]
+        A3["文書C（100トークン）"] --&gt; P3["[PAD] x 1948"]
     end
 
-    subgraph Efficient Packing
-        B1["Doc A (200) | Doc B (500) | Doc C (100) | Doc D (400) | Doc E (848)"]
+    subgraph Efficient["効率的なパッキング"]
+        B1["文書A (200) | 文書B (500) |&lt;br/&gt;文書C (100) | 文書D (400) |&lt;br/&gt;文書E (848)"]
     end
 
     style A1 fill:#1a1a2e,stroke:#e94560,color:#fff

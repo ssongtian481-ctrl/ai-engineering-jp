@@ -40,25 +40,26 @@
 <nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
 <a href="../../../phases/04-computer-vision/index.html">04 コンピュータビジョン</a><span>/</span><span>SAM 3 とオープンボキャブラリ分割</span></nav>
 <header class="lesson-header"><h1 class="lesson-title">SAM 3 とオープンボキャブラリ分割</h1>
-<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>使う + ビルド</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約60分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-3" title="難易度" aria-label="難易度：中級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>中級</span></div>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>使う + ビルド</b></span><span class="meta-chip" title="手を動かして学ぶ時間の目安（原典の表示）"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約60分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-3" title="難易度" aria-label="難易度：中級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>中級</span></div>
 <div class="lesson-prereq"><b>前提レッスン</b><a href="../07-semantic-segmentation-unet/index.html">フェーズ04 · 07 セマンティックセグメンテーション — U-Net</a><span class="sep">/</span><a href="../08-instance-segmentation-mask-rcnn/index.html">フェーズ04 · 08 インスタンスセグメンテーション — Mask R-CNN</a><span class="sep">/</span><a href="../18-open-vocab-clip/index.html">フェーズ04 · 18 オープンボキャブラリの視覚 — CLIP</a></div>
+<div class="lesson-glance"><div class="glance-row glance-time"><span class="glance-label">読む時間の目安</span><div class="glance-body"><b>約18分</b><span class="glance-note">読むだけの目安です。コードを書いて動かすなら約60分</span></div></div><div class="glance-row glance-sum"><span class="glance-label">この回でわかること</span><div class="glance-body"><ul><li>テキストで指定した物体すべてのマスクを得るオープンボキャブラリ分割</li><li>SAM、Grounded SAM、SAM 3の世代ごとの違いとSAM 3の構成</li><li>遅延や用途に応じてSAM 3、Grounded SAM 2、YOLO-Worldなどを選ぶ方法</li></ul></div></div></div>
 </header>
 <article class="content">
 <div class="motto">モデルにテキストのプロンプトと画像を与えると、一致するすべてのオブジェクトのマスクが得られます。SAM 3 はそれを単一のフォワードパスにしました。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>SAM（視覚プロンプトのみ）、Grounded SAM / SAM 2（検出器 + SAM）、SAM 3（Promptable Concept Segmentation によるネイティブのテキストプロンプト）を区別する</li><li>SAM 3のアーキテクチャ（共有バックボーン＋画像検出器＋メモリベースのビデオトラッカー＋プレゼンスヘッド＋検出器とトラッカーの分離設計）を説明する</li><li>Hugging Face<code>transformers</code>のSAM 3統合を使って、テキストプロンプトによる検出、セグメンテーション、ビデオトラッキングを行う。</li><li>レイテンシ、コンセプトの複雑さ、デプロイターゲットに基づいて、SAM 3、Grounded SAM 2、YOLO-World、SAM-MIの中から選ぶ。</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">2023年の SAM は視覚プロンプトのみのモデルでした。点をクリックするか箱を描くと、マスクを返します。「この写真のオレンジをすべて教えて」という場合は、検出器（Grounding DINO）で箱を生成し、次に SAM でそれぞれをセグメントする必要がありました。Grounded SAM はこれをパイプラインにしましたが、2つの凍結モデルのカスケードであり、誤差が不可避に蓄積する点が問題でした。</p><p>SAM 3（Meta、2025 年 11 月、ICLR 2026）はカスケードを統合した。短い名詞句か画像の例をプロンプトとして受け取り、単一の順方向パスですべての一致マスクとインスタンス ID を返す。これが <strong>Promptable Concept Segmentation（PCS）</strong> である。2026 年 3 月の Object Multiplex 更新（SAM 3.1）と組み合わせると、同一概念の複数インスタンスを動画全体で効率的にトラッキングできる。</p><p>このレッスンは、それがもたらす構造的シフトについてのものです。2D セグメンテーション、検出、テキストと画像のグラウンディングは1つのモデルに統合されました。実務上の問いはもはや「どのパイプラインを組み合わせるか」ではなく、「どのプロンプト可能なモデルが自分のユースケースをエンドツーエンドで処理するか」です。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-three-generations">3つの世代</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
     subgraph SAM1["SAM (2023)"]
-        A1["Image + point/box prompt"] --&gt; A2["ViT encoder"] --&gt; A3["Mask decoder"]
-        A3 --&gt; A4["Mask for that prompt"]
+        A1["画像 + 点/ボックスのプロンプト"] --&gt; A2["ViTエンコーダ"] --&gt; A3["マスクデコーダ"]
+        A3 --&gt; A4["そのプロンプトに&lt;br/&gt;対応するマスク"]
     end
     subgraph GSAM2["Grounded SAM 2 (2024)"]
-        B1["Text"] --&gt; B2["Grounding DINO"] --&gt; B3["Boxes"] --&gt; B4["SAM 2"] --&gt; B5["Masks + tracking"]
-        B6["Image"] --&gt; B2
+        B1["テキスト"] --&gt; B2["Grounding DINO"] --&gt; B3["ボックス"] --&gt; B4["SAM 2"] --&gt; B5["マスク + 追跡"]
+        B6["画像"] --&gt; B2
         B6 --&gt; B4
     end
     subgraph SAM3["SAM 3 (2025)"]
-        C1["Text OR image exemplar"] --&gt; C2["Shared backbone"]
-        C3["Image"] --&gt; C2
-        C2 --&gt; C4["Image detector + memory tracker&lt;br/&gt;+ presence head"]
-        C4 --&gt; C5["All matching masks&lt;br/&gt;+ instance IDs"]
+        C1["テキスト または&lt;br/&gt;画像の例示"] --&gt; C2["共有バックボーン"]
+        C3["画像"] --&gt; C2
+        C2 --&gt; C4["画像検出器 + メモリトラッカー&lt;br/&gt;+ 存在ヘッド"]
+        C4 --&gt; C5["一致するすべてのマスク&lt;br/&gt;+ インスタンスID"]
     end
 
     style SAM1 fill:#e5e7eb,stroke:#6b7280

@@ -40,23 +40,24 @@
 <nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
 <a href="../../../phases/19-capstone-projects/index.html">19 キャップストーンプロジェクト</a><span>/</span><span>関数呼び出しディスパッチャー</span></nav>
 <header class="lesson-header"><h1 class="lesson-title">関数呼び出しディスパッチャー</h1>
-<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-3" title="難易度" aria-label="難易度：中級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>中級</span></div>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip" title="手を動かして学ぶ時間の目安（原典の表示）"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-3" title="難易度" aria-label="難易度：中級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>中級</span></div>
 <div class="lesson-prereq"><b>前提レッスン</b><a href="../../13-tools-and-protocols/01-the-tool-interface/index.html">フェーズ13 のレッスン01〜07</a><span class="sep">/</span><a href="../../14-agent-engineering/01-the-agent-loop/index.html">フェーズ14 · 01 エージェントループ：観察・思考・行動</a></div>
+<div class="lesson-glance"><div class="glance-row glance-time"><span class="glance-label">読む時間の目安</span><div class="glance-body"><b>約8分</b><span class="glance-note">読むだけの目安です。コードを書いて動かすなら約90分</span></div></div><div class="glance-row glance-sum"><span class="glance-label">この回でわかること</span><div class="glance-body"><ul><li>タイムアウト、リトライ、重複排除、エラー変換を1か所で扱うディスパッチャー</li><li>ジッター付き指数バックオフと冪等キーで、リトライの二重実行を防ぐ方法</li><li>同時実行数の上限で大量のツール呼び出しのファンアウトを抑えること</li></ul></div></div></div>
 </header>
 <article class="content">
 <div class="motto">ディスパッチャは、スキーマが約束したことすべてを、ハーネスが実際にコストを払って実現する場所です。タイムアウト、リトライ、重複排除、エラーマッピングを、すべて1つの継ぎ目で扱います。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>ツールハンドラーを呼び出しごとのタイムアウトでラップし、ループをハングさせる代わりに型付きエラーを返す。</li><li>ジッター付きの指数バックオフ再試行と最大試行回数を適用する。</li><li>冪等キーによってリトライを重複除去することで、遅い元の処理と競合するリトライが2回実行されないようにする。</li><li>ハンドラ例外とトランスポート障害を、ハーネスループが既に理解している単一のエラーエンベロープにマッピングする。</li><li>同時実行上限で並列ディスパッチを制限し、40 個のツール呼び出しのファンアウトがイベントループを枯渇させないようにします。</li></ul></div><div class="lesson-figure" data-figure="cf-dispatch-retry"></div><h2 id="where-the-dispatcher-sits" class="">ディスパッチャの位置づけ</h2><p class="drop-cap">ハーネスループ（レッスン20）とツールレジストリ（レッスン21）の間。トランスポート（レッスン22）がループに供給する。ループはツール呼び出しをディスパッチャーに渡す。ディスパッチャーはレジストリを呼び、ハンドラーを実行し、結果か JSON-RPC 形式のエラーエンベロープのどちらかを返す。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart TD
-    loop[harness loop]
-    disp[dispatcher]
-    reg[tool registry]
-    handler[handler]
+    loop["ハーネスのループ"]
+    disp["ディスパッチャ"]
+    reg["ツールレジストリ"]
+    handler["ハンドラ"]
     loop --&gt; disp
-    disp --&gt;|get name| reg
-    disp --&gt;|validate args| reg
+    disp --&gt;|name を取得| reg
+    disp --&gt;|引数を検証| reg
     disp --&gt;|asyncio.wait_for handler args timeout| handler
-    handler --&gt;|success| disp
-    handler --&gt;|TimeoutError -&gt; retry or fail| disp
-    handler --&gt;|Exception -&gt; map to error code| disp
-    disp --&gt;|Ok result or DispatchError| loop</div></div></div></details><p>ディスパッチャは、タイマー、リトライ、冪等性について知る唯一の層です。ループは知りません。レジストリも知りません。ハンドラも知りません。この分離が要点です。</p><h2 id="timeouts" class="">タイムアウト</h2><p>各ツールにはデフォルトのタイムアウトがあります。レジストリレコードには <code>timeout_ms</code> が保持されます。ディスパッチャは、ハーネスがオーバーライドを渡す場合、呼び出し単位のオーバーライドからそれを上書きします。<code>asyncio.wait_for</code> を使用します。タイムアウトすると、ハンドラータスクがキャンセルされ、ディスパッチャは <code>DispatchError(kind="timeout")</code> を返します。</p><p>タイムアウトは、既定では非冪等なツールに対して再試行可能なエラーではない。タイムアウトした<code>db.write</code>は、コミットしたかもしれないし、していないかもしれない。再試行すると書き込みが重複する。ディスパッチャはレジストリレコードの<code>idempotent</code>フラグを尊重する。冪等なツールは再試行する。非冪等なツールは再試行しない。</p><h2 id="retries-with-exponential-backoff" class="">指数バックオフによる再試行</h2><p>リトライポリシーは最大3回の試行です。バックオフはジッター付きの指数的です。</p><pre><span class="code-lang">text</span><button class="code-copy" data-code="attempt 1  -&gt; delay 0
+    handler --&gt;|成功| disp
+    handler --&gt;|"TimeoutError -&gt; 再試行または失敗"| disp
+    handler --&gt;|"Exception -&gt; エラーコードに対応付け"| disp
+    disp --&gt;|"Ok の結果または DispatchError"| loop</div></div></div></details><p>ディスパッチャは、タイマー、リトライ、冪等性について知る唯一の層です。ループは知りません。レジストリも知りません。ハンドラも知りません。この分離が要点です。</p><h2 id="timeouts" class="">タイムアウト</h2><p>各ツールにはデフォルトのタイムアウトがあります。レジストリレコードには <code>timeout_ms</code> が保持されます。ディスパッチャは、ハーネスがオーバーライドを渡す場合、呼び出し単位のオーバーライドからそれを上書きします。<code>asyncio.wait_for</code> を使用します。タイムアウトすると、ハンドラータスクがキャンセルされ、ディスパッチャは <code>DispatchError(kind="timeout")</code> を返します。</p><p>タイムアウトは、既定では非冪等なツールに対して再試行可能なエラーではない。タイムアウトした<code>db.write</code>は、コミットしたかもしれないし、していないかもしれない。再試行すると書き込みが重複する。ディスパッチャはレジストリレコードの<code>idempotent</code>フラグを尊重する。冪等なツールは再試行する。非冪等なツールは再試行しない。</p><h2 id="retries-with-exponential-backoff" class="">指数バックオフによる再試行</h2><p>リトライポリシーは最大3回の試行です。バックオフはジッター付きの指数的です。</p><pre><span class="code-lang">text</span><button class="code-copy" data-code="attempt 1  -&gt; delay 0
 attempt 2  -&gt; delay 0.1s * (1 + random[0..0.5])
 attempt 3  -&gt; delay 0.4s * (1 + random[0..0.5])">Copy</button><code>attempt <span class="syn-number">1</span>  -&gt; delay <span class="syn-number">0</span>
 attempt <span class="syn-number">2</span>  -&gt; delay <span class="syn-number">0.</span>1s * (<span class="syn-number">1</span> + random[<span class="syn-number">0</span>..<span class="syn-number">0.5</span>])
@@ -69,34 +70,34 @@ attempt <span class="syn-number">3</span>  -&gt; delay <span class="syn-number">
   message     : str
   attempts    : int
   jsonrpc_code: int   (one of -<span class="syn-number">32601</span>, -<span class="syn-number">32602</span>, -<span class="syn-number">32603</span>)</code></pre><p>ハーネスループは <code>kind</code> を次の状態にマップします。<code>schema</code> と <code>not_found</code> は <code>on_error</code> に進み、再計画をトリガーします。<code>timeout</code> と <code>transient</code> は <code>on_error</code> に進み、試行回数に応じて再計画する場合としない場合があります。<code>budget_exceeded</code> は <code>on_budget_exceeded</code> をトリガーします。</p><h2 id="concurrency-limit-on-fan-out" class="">ファンアウトの並行性制限</h2><p><code>gather(*calls)</code> はすべてのコルーチンを同時に実行します。ツール呼び出しが 40 個あれば、オープンソケットが 40 個、またはサブプロセスパイプが 40 個になります。ほとんどのバックエンドは、1 つのクライアントから 40 個の並列接続を好みません。</p><p>ディスパッチャは<code>gather</code>をセマフォでラップします。デフォルトの並行度の上限は8です。各呼び出しはディスパッチ前にセマフォを取得し、完了時に解放します。呼び出し側は<code>gather</code>形式の出力を見ますが、実際のスケジューリングは上限が設けられています。</p><h2 id="flow-for-one-call" class="">1回の呼び出しのフロー</h2><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">flowchart TD
-    start([caller: dispatch name, args, opts])
-    validate[registry.validate name, args]
-    schema_err[DispatchError kind=schema]
-    idem_check{idempotency cache?}
-    in_flight[await existing future]
-    cached[return cached result]
-    attempt[asyncio.wait_for handler args, timeout]
-    success[cache + return result]
-    timeout_branch{TimeoutError + idempotent?}
-    retry[retry with backoff]
+    start(["呼び出し側: dispatch name, args, opts"])
+    validate["registry.validate name, args"]
+    schema_err["DispatchError kind=schema"]
+    idem_check{"冪等性キャッシュ？"}
+    in_flight["実行中の future を await"]
+    cached["キャッシュ済みの結果を返す"]
+    attempt["asyncio.wait_for handler args, timeout"]
+    success["キャッシュして結果を返す"]
+    timeout_branch{"TimeoutError かつ&lt;br/&gt;冪等？"}
+    retry["バックオフ付きで再試行"]
     fail[DispatchError]
-    transient_branch{TransientError?}
-    other[map Exception to kind, no retry]
+    transient_branch{"TransientError？"}
+    other["Exception を kind に対応付け、&lt;br/&gt;再試行なし"]
     exhausted[DispatchError]
 
     start --&gt; validate
-    validate --&gt;|errors| schema_err
-    validate --&gt;|ok| idem_check
-    idem_check --&gt;|hit in flight| in_flight
-    idem_check --&gt;|hit recent| cached
-    idem_check --&gt;|miss| attempt
+    validate --&gt;|エラーあり| schema_err
+    validate --&gt;|OK| idem_check
+    idem_check --&gt;|"ヒット（実行中）"| in_flight
+    idem_check --&gt;|"ヒット（直近）"| cached
+    idem_check --&gt;|ミス| attempt
     attempt --&gt; success
     attempt --&gt; timeout_branch
-    timeout_branch --&gt;|yes| retry
-    timeout_branch --&gt;|no| fail
+    timeout_branch --&gt;|はい| retry
+    timeout_branch --&gt;|いいえ| fail
     attempt --&gt; transient_branch
-    transient_branch --&gt;|yes, attempts left| retry
-    transient_branch --&gt;|exhausted| exhausted
+    transient_branch --&gt;|"はい（試行回数が残っている）"| retry
+    transient_branch --&gt;|上限に到達| exhausted
     attempt --&gt; other
     retry --&gt; attempt</div></div></div></details><h2 id="how-to-read-the-code" class="">コードの読み方</h2><p><code>code/main.py</code> は <code>Dispatcher</code>、<code>DispatchError</code>、<code>TransientError</code> を定義します。ディスパッチャは構築時にレジストリを受け取ります。非同期の <code>dispatch(name, args, ...)</code> が唯一のエントリポイントです。試行ごとのタイムアウトは <code>_run_with_retries</code> 内で <code>asyncio.wait_for</code> を使ってインラインで適用します。<code>gather_bounded(calls)</code> は同時実行上限のもとで多数のディスパッチを実行します。</p><p><code>code/tests/test_dispatcher.py</code> は、タイムアウトの発火、一時的エラーでのリトライ、スキーマエラーではリトライしないこと、冪等性の重複排除（同じキーの同時呼び出し2つが1つのハンドラ呼び出しに統合される）、並行制限（セマフォの動作）をカバーします。</p><p>テストは <code>asyncio.sleep(0)</code> と決定論的な <code>Counter</code> ベースのハンドラを使うため、ミリ秒で完了し、壁時計のタイミングに依存しません。</p><h2 id="going-further" class="">さらに進む</h2><p>本番ディスパッチャーが追加する2つの拡張があります。まず、すべての遷移での構造化ログです（ループのイベントストリームですでに提供されていますが、ディスパッチャーも <code>dispatch.attempt</code> と <code>dispatch.retry</code> イベントを発行すべきです）。次に、サーキットブレーカーです。ウィンドウ内で N 回の失敗が続くと、ツールはクールダウン期間に入り、ハンドラを試みる代わりにディスパッチが <code>kind="circuit_open"</code> で即座に返ります。どちらも契約を変更せずに、このディスパッチャーの上に追加できます。</p><p>レッスン24は、ディスパッチャをプラン・アンド・エグゼキュート型のエージェントにつなぎ、4つの部品すべてが動くのを見られるようにします。</p>
 </article>

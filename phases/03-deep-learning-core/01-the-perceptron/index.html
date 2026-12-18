@@ -40,17 +40,18 @@
 <nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
 <a href="../../../phases/03-deep-learning-core/index.html">03 ディープラーニングのコア</a><span>/</span><span>パーセプトロン</span></nav>
 <header class="lesson-header"><h1 class="lesson-title">パーセプトロン</h1>
-<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約60分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-2" title="難易度" aria-label="難易度：初級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>初級</span></div>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip" title="手を動かして学ぶ時間の目安（原典の表示）"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約60分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-2" title="難易度" aria-label="難易度：初級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>初級</span></div>
 <div class="lesson-prereq"><b>前提レッスン</b><a href="../../01-math-foundations/01-linear-algebra-intuition/index.html">フェーズ01 · 01 線形代数の直観</a></div>
+<div class="lesson-glance"><div class="glance-row glance-time"><span class="glance-label">読む時間の目安</span><div class="glance-body"><b>約18分</b><span class="glance-note">読むだけの目安です。コードを書いて動かすなら約60分</span></div></div><div class="glance-row glance-sum"><span class="glance-label">この回でわかること</span><div class="glance-body"><ul><li>重み・バイアス・ステップ関数で判断する、最も単純な学習機械パーセプトロン</li><li>1つのパーセプトロンが XOR を解けない理由と、層を重ねて解く方法</li><li>シグモイドと逆伝播で、2層ネットワークに XOR を自動で学習させる方法</li></ul></div></div></div>
 </header>
 <article class="content">
 <div class="motto">パーセプトロンはニューラルネットワークの原子です。割って中を見ると、重み、バイアス、そして判断が入っています。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>パーセプトロンをPythonでゼロから実装し、重み更新規則とステップ活性化関数を含める。</li><li>単一のパーセプトロンが線形分離可能な問題しか解けない理由を説明し、XOR で失敗する例を実際に示す。</li><li>OR、NAND、ANDゲートを組み合わせてXORを解く多層パーセプトロンを構築する</li><li>シグモイド活性化と逆伝播を用いた2層ネットワークを学習して、XORを自動的に学習する。</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">ベクトルと内積を知っています。行列が入力を出力に変換することも知っています。しかし、機械はどのようにしてどの変換を使うかを<em>学習</em>するのでしょうか。</p><p>パーセプトロンがこれに答えます。これは最も単純な学習マシンです：いくつかの入力を取り、重みを掛け、バイアスを足し、二値の判断をします。その後調整します。それだけです。これまでに作られたあらゆるニューラルネットワークは、このアイデアを積み重ねた層です。</p><p>パーセプトロンを理解することは、コード内で「学習」とは実際に何を意味するかを理解することだ。出力が現実と一致するまで数値を調整することだ。</p><h2 id="the-concept" class="">概念</h2><h3 id="one-neuron-one-decision">1つのニューロン、1つの決定</h3><p>パーセプトロンは <span class="math-inline" data-math="inline">n</span> 個の入力を受け取り、それぞれに重みを掛け、合計し、バイアスを加え、結果を活性化関数に通します。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">graph LR
     x1["x1"] -- "w1" --&gt; sum["Σ(wi*xi) + b"]
     x2["x2"] -- "w2" --&gt; sum
     x3["x3"] -- "w3" --&gt; sum
-    bias["bias"] --&gt; sum
+    bias["バイアス"] --&gt; sum
     sum --&gt; step["step(z)"]
-    step --&gt; out["output (0 or 1)"]</div></div></div></details><p>ステップ関数は厳しいものです。重み付き和にバイアスを足した値が<span class="math-inline" data-math="inline">\ge 0</span>なら1を出力し、それ以外は0を出力します。</p><div class="math-display" data-math="display">\text{step}(z) = \begin{cases} 1 &amp; \text{if } z \ge 0 \\ 0 &amp; \text{if } z &lt; 0 \end{cases}</div><p>これは線形分類器だ。重みとバイアスが入力空間を 2 つの領域に分ける線（高次元ではハイパープレーン）を定義する。</p><h3 id="the-decision-boundary">決定境界</h3><p>2つの入力の場合、パーセプトロンは2D空間に線を引きます：</p><pre><button class="code-copy" data-code="  x2
+    step --&gt; out["出力（0または1）"]</div></div></div></details><p>ステップ関数は厳しいものです。重み付き和にバイアスを足した値が<span class="math-inline" data-math="inline">\ge 0</span>なら1を出力し、それ以外は0を出力します。</p><div class="math-display" data-math="display">\text{ステップ}(z) = \begin{cases} 1 &amp; z \ge 0 \text{ のとき} \\ 0 &amp; z &lt; 0 \text{ のとき} \end{cases}</div><p>これは線形分類器だ。重みとバイアスが入力空間を 2 つの領域に分ける線（高次元ではハイパープレーン）を定義する。</p><h3 id="the-decision-boundary">決定境界</h3><p>2つの入力の場合、パーセプトロンは2D空間に線を引きます：</p><pre><button class="code-copy" data-code="  x2
   ┤
   │  Class 1        /
   │    (0)          /
@@ -80,7 +81,7 @@
 
     For each weight:
         w_i = w_i + learning_rate * error * x_i
-    bias = bias + learning_rate * error</code></pre><p>予測が正しい場合、<span class="math-inline" data-math="inline">\text{error} = 0</span>となり、何も変化しません。正解が 1 なのに 0 と予測した場合、重みは増加します。正解が 0 なのに 1 と予測した場合、重みは減少します。学習率は、各調整の大きさを制御します。</p><h3 id="the-xor-problem">XOR 問題</h3><p>ここで破綻します。次の論理ゲートを見てください：</p><pre><button class="code-copy" data-code="AND gate:           OR gate:            XOR gate:
+    bias = bias + learning_rate * error</code></pre><p>予測が正しい場合、<span class="math-inline" data-math="inline">\text{誤差} = 0</span>となり、何も変化しません。正解が 1 なのに 0 と予測した場合、重みは増加します。正解が 0 なのに 1 と予測した場合、重みは減少します。学習率は、各調整の大きさを制御します。</p><h3 id="the-xor-problem">XOR 問題</h3><p>ここで破綻します。次の論理ゲートを見てください：</p><pre><button class="code-copy" data-code="AND gate:           OR gate:            XOR gate:
 x1  x2  out         x1  x2  out         x1  x2  out
 0   0   0           0   0   0           0   0   0
 0   1   0           0   1   1           0   1   1
@@ -251,13 +252,13 @@ p_xor.train(xor_data, epochs=<span class="syn-number">1000</span>)
     result = p_xor.predict(inputs)
     status = <span class="syn-string">"OK"</span> <span class="syn-keyword">if</span> result == expected <span class="syn-keyword">else</span> <span class="syn-string">"WRONG"</span>
     <span class="syn-keyword">print</span>(f<span class="syn-string">"  {inputs} -&gt; {result} (expected {expected}) {status}"</span>)</code></pre><p>決して収束しません。これは、単一のパーセプトロンがXORを学習できないという明確な証明です。</p><h3 id="step-4-solve-xor-with-two-layers">ステップ4: 2 層で XOR を解く</h3><p>トリック：<span class="math-inline" data-math="inline">\text{XOR} = (x_1 \text{ OR } x_2) \text{ AND NOT } (x_1 \text{ AND } x_2)</span>。3 つのパーセプトロンを結合します：</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="2"><div class="mermaid mermaid-source" id="mermaid-2">graph LR
-    x1["x1"] --&gt; OR["OR neuron"]
-    x1 --&gt; NAND["NAND neuron"]
+    x1["x1"] --&gt; OR["ORニューロン"]
+    x1 --&gt; NAND["NANDニューロン"]
     x2["x2"] --&gt; OR
     x2 --&gt; NAND
-    OR --&gt; AND["AND neuron"]
+    OR --&gt; AND["ANDニューロン"]
     NAND --&gt; AND
-    AND --&gt; out["output"]</div></div></div></details><pre><span class="code-lang">python</span><button class="code-copy" data-code='def xor_network(x1, x2):
+    AND --&gt; out["出力"]</div></div></div></details><pre><span class="code-lang">python</span><button class="code-copy" data-code='def xor_network(x1, x2):
     or_neuron = Perceptron(2)
     or_neuron.weights = [1.0, 1.0]
     or_neuron.bias = -0.5

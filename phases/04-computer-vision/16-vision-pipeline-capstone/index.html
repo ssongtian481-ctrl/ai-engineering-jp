@@ -40,20 +40,21 @@
 <nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
 <a href="../../../phases/04-computer-vision/index.html">04 コンピュータビジョン</a><span>/</span><span>完全なビジョンパイプラインを構築する — キャプストーン</span></nav>
 <header class="lesson-header"><h1 class="lesson-title">完全なビジョンパイプラインを構築する — キャプストーン</h1>
-<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約 120 分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-4" title="難易度" aria-label="難易度：上級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>上級</span></div>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip" title="手を動かして学ぶ時間の目安（原典の表示）"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約120分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-4" title="難易度" aria-label="難易度：上級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>上級</span></div>
 <div class="lesson-prereq"><b>前提レッスン</b><a href="../01-image-fundamentals/index.html">フェーズ04 のレッスン01〜15</a></div>
+<div class="lesson-glance"><div class="glance-row glance-time"><span class="glance-label">読む時間の目安</span><div class="glance-body"><b>約19分</b><span class="glance-note">読むだけの目安です。コードを書いて動かすなら約120分</span></div></div><div class="glance-row glance-sum"><span class="glance-label">この回でわかること</span><div class="glance-body"><ul><li>検出器や分類器などをつないで本番向けのビジョンパイプラインを組み立てる方法</li><li>Pydanticのデータ契約でモデル間の受け渡しを型付けし、失敗を見えるようにすること</li><li>画像を受け取り結果を返すFastAPIサービスと、レイテンシのボトルネックの見つけ方</li></ul></div></div></div>
 </header>
 <article class="content">
 <div class="motto">本番向けのビジョンシステムは、データ契約でつながるモデルとルールの連鎖です。部品はすでにこのフェーズにあります。キャップストーンがそれらをエンドツーエンドで接続します。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>物を検出し、分類し、構造化 JSON を出力する本番用ビジョンパイプラインを設計する。すべての失敗経路を処理する。</li><li>検出器（Mask R-CNNまたはYOLO）、分類器（ConvNeXt-Tiny）、データ契約（Pydantic）を1つのサービスに組み込む</li><li>エンドツーエンドのパイプラインをベンチマークし、最初のボトルネックを特定する（通常は前処理、次に検出器）。</li><li>画像アップロードを受け付け、パイプラインを実行し、分類付きの検出結果を返す最小のFastAPIサービスを用意する</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">個々の視覚モデルは有用ですが、視覚製品はそれらの連鎖です。小売の棚監査は、検出器＋製品分類器＋価格OCRパイプラインです。自動運転は、2D検出器＋3D検出器＋セグメンター＋トラッカー＋プランナーです。医療の事前スクリーニングは、セグメンター＋領域分類器＋臨床医向けUIです。</p><p>それらのチェーンを配線することが、MLプロトタイプと製品を区別する部分です。モデル間のすべてのインターフェースは、新しいバグの場所です。すべての座標変換、すべての正規化、すべてのマスクのリサイズは、サイレント障害の候補です。パイプラインの強さは、最も弱いインターフェースで決まります。</p><p>このキャップストーンは最小限の実行可能なパイプライン、すなわち検出 + 分類 + 構造化出力 + サービング層をセットアップします。フェーズ4 の他のすべては、この骨格に収まります。Mask R-CNN を YOLOv8 に置き換え、OCR ヘッドを追加し、セグメンテーションブランチを追加し、トラッカーを追加します。アーキテクチャは安定しており、パーツは差し替え可能です。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-pipeline">パイプライン</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
-    REQ["HTTP request&lt;br/&gt;+ image bytes"] --&gt; LOAD["Decode&lt;br/&gt;+ preprocess"]
-    LOAD --&gt; DET["Detector&lt;br/&gt;(YOLO / Mask R-CNN)"]
-    DET --&gt; CROP["Crop + resize&lt;br/&gt;each detection"]
-    CROP --&gt; CLS["Classifier&lt;br/&gt;(ConvNeXt-Tiny)"]
-    CLS --&gt; AGG["Aggregate&lt;br/&gt;detections + classes"]
-    AGG --&gt; SCHEMA["Pydantic&lt;br/&gt;validation"]
-    SCHEMA --&gt; RESP["JSON response"]
+    REQ["HTTPリクエスト&lt;br/&gt;+ 画像のバイト列"] --&gt; LOAD["デコード&lt;br/&gt;+ 前処理"]
+    LOAD --&gt; DET["検出器&lt;br/&gt;（YOLO / Mask R-CNN）"]
+    DET --&gt; CROP["各検出を&lt;br/&gt;切り抜き + リサイズ"]
+    CROP --&gt; CLS["分類器&lt;br/&gt;（ConvNeXt-Tiny）"]
+    CLS --&gt; AGG["集約&lt;br/&gt;検出 + クラス"]
+    AGG --&gt; SCHEMA["Pydantic&lt;br/&gt;による検証"]
+    SCHEMA --&gt; RESP["JSONレスポンス"]
 
-    REQ -.-&gt;|error| RESP
+    REQ -.-&gt;|"エラー"| RESP
 
     style DET fill:#fef3c7,stroke:#d97706
     style CLS fill:#dbeafe,stroke:#2563eb

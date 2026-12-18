@@ -40,8 +40,9 @@
 <nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
 <a href="../../../phases/19-capstone-projects/index.html">19 キャップストーンプロジェクト</a><span>/</span><span>タスク仕様フォーマット</span></nav>
 <header class="lesson-header"><h1 class="lesson-title">タスク仕様フォーマット</h1>
-<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-2" title="難易度" aria-label="難易度：初級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>初級</span></div>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip" title="手を動かして学ぶ時間の目安（原典の表示）"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約90分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-2" title="難易度" aria-label="難易度：初級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>初級</span></div>
 <div class="lesson-prereq"><b>前提レッスン</b><a href="../20-agent-harness-loop-contract/index.html">フェーズ19 のレッスン20〜29</a></div>
+<div class="lesson-glance"><div class="glance-row glance-time"><span class="glance-label">読む時間の目安</span><div class="glance-body"><b>約9分</b><span class="glance-note">読むだけの目安です。コードを書いて動かすなら約90分</span></div></div><div class="glance-row glance-sum"><span class="glance-label">この回でわかること</span><div class="glance-body"><ul><li>スコアリング関数より先にタスクの形式と指標の語彙を固める理由</li><li>算術・多肢選択・コード実行・分類・要約を1つのJSONL形式で表す方法</li><li>数ショット例や後処理をタスク側に持たせ、不正なレコードを厳格に拒否すること</li></ul></div></div></div>
 </header>
 <article class="content">
 <div class="motto">評価ハーネスの良し悪しは、タスクが守る契約の質で決まります。スコアリング関数を1つ書く前に、JSONLの形状とメトリクス語彙を固定してください。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>算術、多肢選択、コード実行、分類、フリーテキストの要約を1つの形式でカバーするJSONLタスクレコードスキーマを定義する。</li><li>指標名の閉じた語彙を固定し、下流のレッスン（71〜73）が単一フィールドでディスパッチできるようにする。</li><li>数ショットの例と後処理ルールを、ランナーではなくタスクの一部として指定する。そうすることで、同じプロンプトがモデル間で同じターゲットを生成する。</li><li>ランナーに到達する前に不正なレコードを拒否する、厳格なバリデータを実装する。</li><li>仕様のすべてのブランチを網羅する10タスクのフィクスチャセットを用意し、バリデータに実際に検証できるものを与えます。</li></ul></div><div class="lesson-figure" data-figure="ci-task-spec-gate"></div><h2 id="why-a-frozen-spec" class="">なぜ仕様を固定するのか</h2><p class="drop-cap">研究コードベースは、テストよりも評価スクリプトを速く増やしていきます。6か月後、すべてのノートブックが独自のJSON形式を持ち、すべてのメトリクスが2回実装され、実行間で何も比較できなくなります。解決策は地味です。スキーマを選ぶ。バリデーターを書く。それ以外は拒否する。このレッスンはそうします。</p><p>この形状はBIG-bench、HELM、lm-evalスタイルのハーネスからアイデアを借用していますが、フィールド名は独自のものです。各フィールドには単一の所有者がいます。ランナーはタスクを読み、指標はターゲットを読み、ポストプロセス工程が生成を正規化します。パイプライン途中で変更できるフィールドはありません。</p><h2 id="the-record-shape" class="">レコードの形状</h2><p>タスクは 1 行の JSON オブジェクトである。ハーネスは <code>tasks.jsonl</code> を読み、各行を独立に検証する。不正な行があってもそのレコードが除外されるだけで、実行全体は止まらない。</p><pre><span class="code-lang">json</span><button class="code-copy" data-code='{
@@ -67,21 +68,21 @@
   <span class="syn-string">"post_process"</span>: <span class="syn-string">"strip_whitespace"</span>,
   <span class="syn-string">"metadata"</span>: {<span class="syn-string">"difficulty"</span>: <span class="syn-string">"easy"</span>}
 }</code></pre><p>必須フィールドは <code>task_id</code>、<code>category</code>、<code>prompt</code>、<code>targets</code>、<code>metric_name</code>、<code>post_process</code> です。<code>few_shot_examples</code> と <code>metadata</code> は任意です。未知のトップレベルフィールドは検証に失敗します。</p><h2 id="field-rules" class="">フィールドのルール</h2><p><code>task_id</code> は空白を含まない文字列である。バリデーターはファイル全体で一意性を強制する。</p><p><code>category</code> は <code>arithmetic</code>、<code>mcq</code>、<code>code_exec</code>、<code>classification</code>、<code>summary</code> のいずれかです。category によって、どのメトリックと後処理の組み合わせが許されるかが決まります。<code>code_exec</code> タスクは <code>metric_name = code_exec</code> を使い、<code>mcq</code> タスクは1文字のターゲットに対して <code>metric_name = exact_match</code> を使わなければなりません。</p><p><code>prompt</code> は空でない文字列である。バリデータは末尾の空白を禁止し、プロンプト本文にすでに数ショットブロックを含むレコードを拒否する。数ショットのレンダリングはランナーで行われ、作成者側では行われない。</p><p><code>targets</code> は空でない文字列のリストである。<code>exact_match</code> では、一致する要素が 1 つでもあればカウントする。<code>f1</code> と <code>rouge_l</code> では、最高スコアのターゲットが勝つ。<code>mcq</code> では、リストはちょうど 1 つの要素を持つ。</p><p><code>metric_name</code> は <code>exact_match</code>、<code>f1</code>、<code>bleu_4</code>、<code>rouge_l</code>、<code>accuracy</code>、<code>code_exec</code> のいずれかである。語彙は閉じている。新しいメトリクスには新しいレッスンとここへの新しいエントリが必要である。</p><p><code>few_shot_examples</code> は <code>{prompt, completion}</code> ペアのリストである。バリデータはプロンプトを一定に保つため、このリストを8エントリで上限とする。</p><p><code>post_process</code> は <code>none</code>、<code>strip_whitespace</code>、<code>lower</code>、<code>extract_letter</code>、<code>extract_code_block</code>、<code>extract_first_line</code> のいずれかである。各ルールは単一の決定的な挙動を持つ。バリデータはルールの組み合わせを禁止する。</p><h2 id="validator-behaviour" class="">バリデータの動作</h2><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart TD
-    A[read tasks.jsonl] --&gt; B[parse line as JSON]
-    B --&gt;|error| Z[record error, continue]
-    B --&gt; C[check required fields]
-    C --&gt;|missing| Z
-    C --&gt; D[check field types]
-    D --&gt;|bad type| Z
-    D --&gt; E[check category-metric pair]
-    E --&gt;|illegal| Z
-    E --&gt; F[check task_id uniqueness]
-    F --&gt;|dup| Z
-    F --&gt; G[append to validated set]
-    Z --&gt; H{more lines?}
+    A["tasks.jsonl を読む"] --&gt; B["行を JSON として&lt;br/&gt;パース"]
+    B --&gt;|エラー| Z["エラーを記録して続行"]
+    B --&gt; C["必須フィールドを確認"]
+    C --&gt;|欠落| Z
+    C --&gt; D["フィールドの型を確認"]
+    D --&gt;|型が不正| Z
+    D --&gt; E["カテゴリとメトリクスの&lt;br/&gt;組み合わせを確認"]
+    E --&gt;|不正な組み合わせ| Z
+    E --&gt; F["task_id の一意性を確認"]
+    F --&gt;|重複| Z
+    F --&gt; G["検証済みセットに追加"]
+    Z --&gt; H{"まだ行がある？"}
     G --&gt; H
-    H --&gt;|yes| B
-    H --&gt;|no| I[return validated, errors]</div></div></div></details><p>検証器は2つのリストを返します。検証済みのレコードと、問題の行、違反したルール、原因のフィールドを持つエラーレコードです。ランナーは、明示的な <code>--allow-bad-tasks</code> フラグが設定されていない限り、エラーのリストが空でない場合に開始を拒否します。</p><h2 id="few-shot-rendering" class="">few-shot 例のレンダリング</h2><p>ランナーは、空行区切りでfew-shot例をプロンプトの前に連結します。同じコードパスがすべてのモデルで実行されるため、ばらつきの唯一の発生源はモデル自体です。作成者は例を1回だけ書き、プロバイダーごとに1回ずつ書くのではありません。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def render(task):
+    H --&gt;|はい| B
+    H --&gt;|いいえ| I["検証済みとエラーを返す"]</div></div></div></details><p>検証器は2つのリストを返します。検証済みのレコードと、問題の行、違反したルール、原因のフィールドを持つエラーレコードです。ランナーは、明示的な <code>--allow-bad-tasks</code> フラグが設定されていない限り、エラーのリストが空でない場合に開始を拒否します。</p><h2 id="few-shot-rendering" class="">few-shot 例のレンダリング</h2><p>ランナーは、空行区切りでfew-shot例をプロンプトの前に連結します。同じコードパスがすべてのモデルで実行されるため、ばらつきの唯一の発生源はモデル自体です。作成者は例を1回だけ書き、プロバイダーごとに1回ずつ書くのではありません。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code='def render(task):
     parts = []
     for ex in task.get("few_shot_examples", []):
         parts.append(ex["prompt"] + " " + ex["completion"])

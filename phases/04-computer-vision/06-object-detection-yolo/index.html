@@ -40,18 +40,19 @@
 <nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
 <a href="../../../phases/04-computer-vision/index.html">04 コンピュータビジョン</a><span>/</span><span>物体検出：YOLOをゼロから作る</span></nav>
 <header class="lesson-header"><h1 class="lesson-title">物体検出：YOLOをゼロから作る</h1>
-<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-3" title="難易度" aria-label="難易度：中級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>中級</span></div>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip" title="手を動かして学ぶ時間の目安（原典の表示）"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-3" title="難易度" aria-label="難易度：中級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>中級</span></div>
 <div class="lesson-prereq"><b>前提レッスン</b><a href="../03-cnns-lenet-to-resnet/index.html">フェーズ04 · 03 CNN — LeNetからResNetまで</a><span class="sep">/</span><a href="../04-image-classification/index.html">フェーズ04 · 04 画像分類</a><span class="sep">/</span><a href="../05-transfer-learning/index.html">フェーズ04 · 05 転移学習とファインチューニング</a></div>
+<div class="lesson-glance"><div class="glance-row glance-time"><span class="glance-label">読む時間の目安</span><div class="glance-body"><b>約24分</b><span class="glance-note">読むだけの目安です。コードを書いて動かすなら約75分</span></div></div><div class="glance-row glance-sum"><span class="glance-label">この回でわかること</span><div class="glance-body"><ul><li>画像内の複数の物体の位置とクラスを予測する物体検出という問題</li><li>グリッドとアンカー、IoU、非最大値抑制を使った最小限のYOLO風ヘッドの作り方</li><li>mAPなどの検出指標の読み方と、次に調整すべき点の選び方</li></ul></div></div></div>
 </header>
 <article class="content">
 <div class="motto">検出は分類と回帰の組み合わせで、特徴マップの各位置で実行され、その後非最大抑制で整理される。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>検出を密な予測（dense prediction）問題に変えるグリッドとアンカーの設計を説明し、出力テンソルの各数値が何を意味するかを述べる。</li><li>ボックス間の Intersection-over-Union を計算し、非最大抑制を自作する。</li><li>学習済みバックボーンの上に、分類、オブジェクトネス、ボックス回帰の損失を含む最小限のYOLOスタイルのヘッドを構築します。</li><li>検出メトリクスの行（precision@0.5、recall、mAP@0.5、mAP@0.5:0.95）を読み、次にどのノブを動かすか選んでください。</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">分類は「この画像は犬です」と言います。検出は「ピクセル(112, 40, 280, 210)に犬がいる、(400, 180, 560, 310)に猫がいる、フレーム内にそれ以外はない」と言います。この1つの構造的変更——1枚の画像につき1つのラベルではなく、可変個の有ラベルボックスを予測すること——が、あらゆる自律システム、あらゆる監視製品、あらゆる文書レイアウトパーサ、あらゆる工場のビジョンラインが依存しているものです。</p><p>検出は、視覚におけるあらゆるエンジニアリングのトレードオフが同時に現れる場所だ。正確なボックス（回帰ヘッド）が欲しくなり、各ボックスに正しいクラス（分類ヘッド）が欲しくなり、検出すべきものが何もないことをモデルが知ってほしくなり（オブジェクトネススコア）、実オブジェクトごとに1つの予測だけを得たい（非最大抑制）。これらを1つでも落とすと、パイプラインはオブジェクトを取りこぼすか、幻覚のボックスを報告するか、同じオブジェクトをわずかに異なる位置で15回予測するかのいずれかになる。</p><p>YOLO（You Only Look Once、Redmon ら 2016）は、畳み込みネットの単一のフォワードパスでそれを実行することで、これすべてをリアルタイムに動かすことを可能にした設計であり、同じ構造的な判断は現代の検出器（YOLOv8、YOLOv9、YOLO-NAS、RT-DETR）のバックボーンとしても依然として使われています。コアを学べば、すべてのバリアントは同じ部分の組み替えになります。</p><h2 id="the-concept" class="">概念</h2><h3 id="detection-as-dense-prediction">密な予測としての検出</h3><p>分類器は1枚の画像あたりC個の数値を出力する。YOLOスタイルの検出器は1枚の画像あたり<code>(S x S x (5 + C))</code>個の数値を出力する。ここでSは空間グリッドのサイズだ。</p><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
-    IMG["Input 416x416 RGB"] --&gt; BB["Backbone&lt;br/&gt;(ResNet, DarkNet, ...)"]
-    BB --&gt; FM["Feature map&lt;br/&gt;(C_feat, 13, 13)"]
-    FM --&gt; HEAD["Detection head&lt;br/&gt;(1x1 convs)"]
-    HEAD --&gt; OUT["Output tensor&lt;br/&gt;(13, 13, B * (5 + C))"]
-    OUT --&gt; DEC["Decode&lt;br/&gt;(grid + sigmoid + exp)"]
-    DEC --&gt; NMS["Non-max suppression"]
-    NMS --&gt; RESULT["Final boxes"]
+    IMG["入力 416x416 RGB"] --&gt; BB["バックボーン&lt;br/&gt;（ResNet, DarkNet, ...）"]
+    BB --&gt; FM["特徴マップ&lt;br/&gt;(C_feat, 13, 13)"]
+    FM --&gt; HEAD["検出ヘッド&lt;br/&gt;（1x1 畳み込み）"]
+    HEAD --&gt; OUT["出力テンソル&lt;br/&gt;(13, 13, B * (5 + C))"]
+    OUT --&gt; DEC["デコード&lt;br/&gt;（grid + sigmoid + exp）"]
+    DEC --&gt; NMS["非最大値抑制（NMS）"]
+    NMS --&gt; RESULT["最終的なボックス"]
 
     style IMG fill:#dbeafe,stroke:#2563eb
     style HEAD fill:#fef3c7,stroke:#d97706
@@ -69,10 +70,10 @@ At each grid cell, every anchor emits (tx, ty, tw, th, obj, c_1, ..., c_C).">Cop
   large:   (<span class="syn-number">200</span>, <span class="syn-number">380</span>)
 
 At each grid cell, every anchor emits (tx, ty, tw, th, obj, c_1, ..., c_C).</code></pre><p>現代の検出器はしばしば FPN を使い、解像度ごとに異なるアンカーセットを設定します。浅い高解像度マップには小さなアンカー、深い低解像度マップには大きなアンカーです。考え方は同じで、スケールが増えるだけです。</p><h3 id="decoding-predictions">予測のデコード</h3><p>生の <code>tx, ty, tw, th</code> はボックス座標ではなく、描画前に変換すべき回帰ターゲットである：</p><div class="math-display" data-math="display">\begin{aligned}
-\text{centre } x &amp;= (\sigma(t_x) + \text{cell}_x) \cdot \text{stride} \\
-\text{centre } y &amp;= (\sigma(t_y) + \text{cell}_y) \cdot \text{stride} \\
-\text{width} &amp;= \text{anchor}_w \cdot \exp(t_w) \\
-\text{height} &amp;= \text{anchor}_h \cdot \exp(t_h)
+\text{中心 } x &amp;= (\sigma(t_x) + \text{セル}_x) \cdot \text{ストライド} \\
+\text{中心 } y &amp;= (\sigma(t_y) + \text{セル}_y) \cdot \text{ストライド} \\
+\text{幅} &amp;= \text{アンカー}_w \cdot \exp(t_w) \\
+\text{高さ} &amp;= \text{アンカー}_h \cdot \exp(t_h)
 \end{aligned}</div><p><code>sigmoid</code>は中心オフセットをセル内に保つ。<code>exp</code>は、符号反転なしにアンカーから幅を自由にスケールできるようにする。<code>stride</code>はグリッド座標をピクセルに戻してスケールする。このデコード手順はv2以降のすべてのYOLOバージョンで同じである。</p><h3 id="iou">IoU</h3><p>2つのボックス間の検出の普遍的類似指標：</p><div class="math-display" data-math="display">\mathrm{IoU}(A, B) = \frac{\mathop{\mathrm{area}}(A \cap B)}{\mathop{\mathrm{area}}(A \cup B)}</div><p><span class="math-inline" data-math="inline">\mathrm{IoU} = 1</span> は同一を意味し、<span class="math-inline" data-math="inline">\mathrm{IoU} = 0</span> は重なりなしを意味する。予測と正解ボックスの間の IoU が、予測を真陽性とみなすかどうかを決める（通常 <span class="math-inline" data-math="inline">\mathrm{IoU} \ge 0.5</span>）。2 つの予測間の IoU は、NMS が重複排除に用いる。</p><h3 id="non-maximum-suppression">非最大値抑制</h3><p>隣接するアンカーで訓練された畳み込みネットワークは、同じオブジェクトに対して重なり合うボックスを予測することがよくあります。NMSは最も信頼度の高い予測を保持し、IoUがしきい値を超える他の予測を削除します。</p><pre><button class="code-copy" data-code="NMS(boxes, scores, iou_threshold):
     sort boxes by score descending
     keep = []
@@ -86,10 +87,10 @@ At each grid cell, every anchor emits (tx, ty, tw, th, obj, c_1, ..., c_C).</cod
         pick the top-scoring box, add to keep
         remove every box with IoU &gt; iou_threshold to the picked box
     <span class="syn-keyword">return</span> keep</code></pre><p>典型的なしきい値：物体検出では 0.45。最近の検出器は標準の NMS を <code>soft-NMS</code>、<code>DIoU-NMS</code>、または抑制を直接学習するもの（RT-DETR）に置き換えるが、構造的な目的は同じである。</p><h3 id="the-loss">損失</h3><p>YOLO の損失は、重みを付けて3つの損失を足し合わせたものです：</p><div class="math-display" data-math="display">\begin{aligned}
-L = {} &amp; \lambda_{\text{coord}} \cdot L_{\text{box}}(\text{pred}, \text{target}, \text{where obj}=1) \\
-+ {} &amp; \lambda_{\text{obj}} \cdot L_{\text{obj}}(\text{pred}, 1, \text{where obj}=1) \\
-+ {} &amp; \lambda_{\text{noobj}} \cdot L_{\text{obj}}(\text{pred}, 0, \text{where obj}=0) \\
-+ {} &amp; \lambda_{\text{cls}} \cdot L_{\text{cls}}(\text{pred}, \text{target}, \text{where obj}=1)
+L = {} &amp; \lambda_{\text{coord}} \cdot L_{\text{box}}(\text{予測}, \text{正解}, \text{obj}=1 \text{ の位置}) \\
++ {} &amp; \lambda_{\text{obj}} \cdot L_{\text{obj}}(\text{予測}, 1, \text{obj}=1 \text{ の位置}) \\
++ {} &amp; \lambda_{\text{noobj}} \cdot L_{\text{obj}}(\text{予測}, 0, \text{obj}=0 \text{ の位置}) \\
++ {} &amp; \lambda_{\text{cls}} \cdot L_{\text{cls}}(\text{予測}, \text{正解}, \text{obj}=1 \text{ の位置})
 \end{aligned}</div><p>オブジェクトを含むセルのみがボックス回帰と分類の損失に寄与する。オブジェクトを含まないセルはオブジェクトネス損失のみに寄与する（モデルに黙っていることを教える）。<code>lambda_noobj</code> は通常小さい（約0.5）。セルの大半が空であり、そうでなければ総損失を支配してしまうからである。</p><p>現代のバリアントは MSE によるボックス損失を CIoU / DIoU（IoU を直接最適化する）に置き換え、クラス不均衡にはフォーカル損失を使い、オブジェクトネスを品質フォーカル損失（quality focal loss）とバランスさせる。3 要素の構造は変わらない。</p><h3 id="detection-metrics">検出の指標</h3><p>精度は検出にはそのまま適用されない。それを示す4つの数値がある：</p><ul><li><strong>Precision@IoU=0.5</strong>: 陽性としてカウントされた予測のうち、実際にどれだけが正しいか。</li><li><strong>Recall@IoU=0.5</strong> — 実オブジェクトのうち、どれだけを検出したか。</li><li><strong>AP@0.5</strong> — IoU しきい値 0.5 における precision-recall 曲線の下の面積。クラスごとに1つの値。</li><li><strong>mAP@0.5:0.95</strong> — IoU しきい値 0.5、0.55、…、0.95 における AP の平均。COCO の指標。最も厳格で最も情報量が多い。</li></ul><p>4 つすべてを報告する。mAP@0.5 では強いが mAP@0.5:0.95 では弱い検出器は、局在化はおおよそできているがタイトにはできていない。より良いボックス回帰損失で修正する。精度が高く再現率が低い検出器は保守的すぎる。信頼度しきい値を下げるかオブジェクトネス重みを上げる。</p><div class="lesson-figure" data-figure="object-detection-nms"></div><h2 id="build-it" class=" section-build">構築する</h2><h3 id="step-1-iou">ステップ 1: IoU（Intersection over Union）</h3><p>このレッスン全体の主力です。<code>(x1, y1, x2, y2)</code> 形式の 2 つのボックス配列で動作します。</p><pre><span class="code-lang">python</span><button class="code-copy" data-code="import numpy as np
 
 def box_iou(boxes_a, boxes_b):

@@ -40,21 +40,22 @@
 <nav class="breadcrumb"><a href="../../../index.html">ホーム</a><span>/</span>
 <a href="../../../phases/04-computer-vision/index.html">04 コンピュータビジョン</a><span>/</span><span>画像分類</span></nav>
 <header class="lesson-header"><h1 class="lesson-title">画像分類</h1>
-<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-3" title="難易度" aria-label="難易度：中級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>中級</span></div>
+<div class="lesson-meta"><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"></path><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"></path><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"></path></svg><b>構築</b></span><span class="meta-chip" title="手を動かして学ぶ時間の目安（原典の表示）"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>約75分</span><span class="meta-chip"><svg viewbox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>Python</span><span class="meta-chip meta-level lv-3" title="難易度" aria-label="難易度：中級"><span class="lv-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>中級</span></div>
 <div class="lesson-prereq"><b>前提レッスン</b><a href="../../02-ml-fundamentals/09-model-evaluation/index.html">フェーズ02 · 09 モデル評価</a><span class="sep">/</span><a href="../../03-deep-learning-core/10-mini-framework/index.html">フェーズ03 · 10 ミニフレームワークを自作する</a><span class="sep">/</span><a href="../03-cnns-lenet-to-resnet/index.html">フェーズ04 · 03 CNN — LeNetからResNetまで</a></div>
+<div class="lesson-glance"><div class="glance-row glance-time"><span class="glance-label">読む時間の目安</span><div class="glance-body"><b>約25分</b><span class="glance-note">読むだけの目安です。コードを書いて動かすなら約75分</span></div></div><div class="glance-row glance-sum"><span class="glance-label">この回でわかること</span><div class="glance-body"><ul><li>データ・拡張・モデル・学習・評価をつなぐ画像分類パイプラインの全体像</li><li>mixup、cutout、ラベルスムージングを自作し、それぞれを入れる意味</li><li>混同行列とクラスごとの適合率・再現率から失敗の原因を探る方法</li></ul></div></div></div>
 </header>
 <article class="content">
 <div class="motto">分類器とは、ピクセルからクラス上の確率分布への関数だ。それ以外はすべて配管（周辺の仕組み）にすぎない。</div><div class="learning-objectives"><div class="learning-objectives-title"><span class="lo-icon" aria-hidden="true"><svg viewbox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg></span> 学習目標</div><ul><li>CIFAR-10 に対するエンドツーエンドの画像分類パイプラインを構築する：データセット、拡張、モデル、学習ループ、評価</li><li>各コンポーネント（dataloader、loss、optimizer、scheduler、augmentation）の役割を説明し、そのうち 1 つを壊すと損失曲線にどのように現れるかを予測する。</li><li>mixup、cutout、ラベルスムージングをゼロから実装し、それぞれを追加する価値がある理由を正当化する</li><li>混同行列とクラスごとの precision/recall（適合率/再現率）表を読み、集約精度を超えたデータセットとモデルの失敗を診断してください。</li></ul></div><h2 id="the-problem" class="">問題</h2><p class="drop-cap">実際に提供されるすべてのビジョンタスクは、あるレベルでは画像分類に還元される。検出は領域を分類する。セグメンテーションはピクセルを分類する。検索はクラス重心との類似度で順位付けする。分類を正しく行うこと — データセットのループ、拡張ポリシー、損失、評価 — が、このフェーズの他のあらゆるタスクに転用できるスキルである。</p><p>ほとんどの分類バグはモデルの中にはない。パイプラインにある。すなわち、壊れた正規化、シャッフルされていない学習セット、ラベルを歪める拡張、学習データで汚染された検証分割、エポック30の後に静かに発散する学習率である。正しい設定ならCIFAR-10で93%に達するはずのCNNでも、設定が壊れていると70〜75%にしかならず、損失曲線は全体としてもっともらしく見える。</p><p>このレッスンでは、パイプライン全体を手作業でつないで、すべての部品を確認できるようにします。バグを隠しうる <code>torchvision.datasets</code> の機能は使いません。</p><h2 id="the-concept" class="">概念</h2><h3 id="the-classification-pipeline">分類パイプライン</h3><details><summary>図のソース（Mermaid）</summary><div class="mermaid-container"><div class="mermaid-block" data-mermaid-index="1"><div class="mermaid mermaid-source" id="mermaid-1">flowchart LR
-    A["Dataset&lt;br/&gt;(images + labels)"] --&gt; B["Augment&lt;br/&gt;(random transforms)"]
-    B --&gt; C["Normalise&lt;br/&gt;(mean/std)"]
-    C --&gt; D["DataLoader&lt;br/&gt;(batch + shuffle)"]
-    D --&gt; E["Model&lt;br/&gt;(CNN)"]
-    E --&gt; F["Logits&lt;br/&gt;(N, C)"]
-    F --&gt; G["Cross-entropy loss"]
-    F --&gt; H["Argmax&lt;br/&gt;at eval"]
-    G --&gt; I["Backward"]
-    I --&gt; J["Optimizer step"]
-    J --&gt; K["Scheduler step"]
+    A["データセット&lt;br/&gt;（画像 + ラベル）"] --&gt; B["データ拡張&lt;br/&gt;（ランダム変換）"]
+    B --&gt; C["正規化&lt;br/&gt;（mean/std）"]
+    C --&gt; D["DataLoader&lt;br/&gt;（バッチ化 + シャッフル）"]
+    D --&gt; E["モデル&lt;br/&gt;（CNN）"]
+    E --&gt; F["ロジット&lt;br/&gt;(N, C)"]
+    F --&gt; G["交差エントロピー損失"]
+    F --&gt; H["Argmax&lt;br/&gt;（評価時）"]
+    G --&gt; I["逆伝播"]
+    I --&gt; J["オプティマイザのステップ"]
+    J --&gt; K["スケジューラのステップ"]
     K --&gt; E
 
     style A fill:#dbeafe,stroke:#2563eb
